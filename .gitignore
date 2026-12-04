@@ -43,8 +43,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# project design contract
-!docs/design/DESIGN.md
-
 # T3 Code: the dev port scripts/t3-worktree.sh assigns to this checkout
 /.dev-port
+
+# Claude Code preview launch configs hold machine-specific paths
+/.claude/launch.json
