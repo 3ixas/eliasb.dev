@@ -152,7 +152,9 @@ test.describe("axe on every page and open state", () => {
 
       if (isNarrow) {
         const menu = page.locator("button.menu-button");
-        await expect(menu).toBeVisible();
+        // The switch is down the page, where the bar has gone away; a little way back up brings it back.
+        await page.mouse.wheel(0, -120);
+        await expect(menu).toBeInViewport();
         await waitForHydration(menu);
         await menu.click();
         await expect(menu).toHaveAttribute("aria-expanded", "true");

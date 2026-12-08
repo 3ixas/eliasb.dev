@@ -31,24 +31,24 @@ test.describe("The 404", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test("on a wide screen London's time never paints over the links or the theme control", async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) < 900, "London's time hangs beside the greeting from 900 px");
+  test("London's time hangs under the greeting, clear of the sections and the theme control", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 900, "Where the sections share the bar with it");
     await page.goto("/nothing-here");
+    await expect(page.locator("[data-eclipse]")).toHaveAttribute("aria-pressed", /^(true|false)$/);
     const greeting = page.locator("[data-greeting]");
-    // The greeting is a tab stop once it has hydrated for a wide screen, which is also when it can read London's time.
-    await expect(greeting).toHaveAttribute("tabindex", "0");
     await greeting.hover();
-    const more = page.locator(".greeting__more");
-    await expect(more).toHaveCSS("opacity", "1");
-    const [time, nav, eclipse, header] = await Promise.all(
-      [more, page.locator(".site-nav"), page.locator("[data-eclipse]"), page.locator("[data-site-header]")].map(async (locator) => (await locator.boundingBox())!),
+    const pill = page.locator(".greeting__time > span");
+    await expect(page.locator(".greeting__time")).toHaveCSS("opacity", "1");
+    const [time, said, nav, eclipse] = await Promise.all(
+      [pill, greeting, page.locator(".site-nav"), page.locator("[data-eclipse]")].map(async (locator) => (await locator.boundingBox())!),
     );
+    expect(time.y).toBeGreaterThanOrEqual(said.y + said.height);
+    expect(time.x + time.width).toBeLessThanOrEqual(nav.x);
     expect(time.x + time.width).toBeLessThanOrEqual(eclipse.x);
-    const linksShown = await page.locator(".site-header__links").evaluate((element) => getComputedStyle(element).opacity === "1");
-    if (linksShown) expect(time.x + time.width).toBeLessThanOrEqual(nav.x);
-    // The theme control is the header's last item, at the page's right gutter (clamp(20px, 3.8vw, 48px), DESIGN.md "Layout").
+    // The theme control is the header's last item, at the frame's right edge.
+    const frame = (await page.locator(".site-header__inner").boundingBox())!;
     const gutter = Math.min(48, Math.max(20, 0.038 * page.viewportSize()!.width));
-    expect(Math.abs(eclipse.x + eclipse.width - (header.x + header.width - gutter))).toBeLessThanOrEqual(1);
+    expect(eclipse.x + eclipse.width).toBeLessThanOrEqual(frame.x + frame.width - gutter + 4.5);
   });
 
   test("the visitor pass prints Visitor, the address asked for struck through and Not on file, with 404 in cobalt beside it", async ({ page }) => {

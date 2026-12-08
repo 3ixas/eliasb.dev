@@ -6,8 +6,8 @@
  * `data-asm-state="assembling"` only mid-assembly. Everything here reads var(--a, 1), so without script, before it runs
  * and with reduced motion each part is in its end state from the first frame.
  *
- * Only a page that mounts these parts imports this file (today /fixtures/parts), so pages without them carry none of it
- * in their first-load CSS; a surface slice imports it when it mounts them.
+ * Every page loads it (site-document.tsx): Say hello, which ends every page, opens with a section heading, and the
+ * header's menu draws each section with its miniature.
  */
 
 /* ---- The section heading ---- */
@@ -126,8 +126,8 @@
 
 /* The drawings keep their shapes in the system's colours: the pieces in text colour, parted by the page's, and the line highlighted. */
 @media (forced-colors: active) {
-  .section-heading .mark,
-  .section-heading .mark * {
+  .mark,
+  .mark * {
     fill: CanvasText;
   }
   .mark--tile {

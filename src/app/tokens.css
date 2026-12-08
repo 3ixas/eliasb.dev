@@ -76,10 +76,10 @@
   --type-lead: 20px;
   /* The PRD's quote on its card. */
   --type-quote: clamp(20px, 1.7vw, 24px);
-  /* A row's name, Say hello's links, the header's name, and a text link. */
+  /* A row's name and a text link; the words under Say hello's objects and the menu's rows; the header's name. */
   --type-row: 18px;
-  --type-hello: 18px;
-  --type-name: 18px;
+  --type-hello: 21px;
+  --type-name: 20px;
   --type-link: 18px;
   --type-body: 16px;
   --type-ui: 15px;

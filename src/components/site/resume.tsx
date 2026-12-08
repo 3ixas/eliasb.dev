@@ -1,3 +1,4 @@
+import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import Link from "next/link";
 import { SiteLink } from "@/components/site/site-link";
 import { SayHello } from "@/components/site/say-hello";
@@ -9,7 +10,7 @@ import { resumeCopy, resumePdf, resumeSheet } from "@/content/resume";
  * prints. The desk holds the Download PDF Button on the sheet's top edge, at its right (DESIGN.md "The Résumé", R-24),
  * between the shared header and Say hello, which do not print; the
  * sheet holds only what the PDF holds. It is light paper in either theme (resume.css), set in the site's
- * own Newsreader and Instrument Sans, and the server renders all of it.
+ * own Newsreader and Instrument Sans, and the server renders all of it. The page's one ScrollAssembly brings Say hello in.
  */
 export function ResumePage() {
   const sheet = resumeSheet();
@@ -147,6 +148,7 @@ export function ResumePage() {
         </article>
       </main>
       <SayHello includeResume={false} />
+      <ScrollAssembly />
     </div>
   );
 }

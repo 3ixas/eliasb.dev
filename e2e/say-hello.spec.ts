@@ -1,44 +1,49 @@
 import { expect, test, type Page } from "@playwright/test";
 import { profile } from "../src/content/site";
 import { sayHello } from "../src/content/stretch/site-copy";
+import { expectMarksShow } from "./support/forced-colors";
+import { expectEndState, runningIn } from "./support/reduced-motion";
 import { renderedContrast } from "./support/rendered-contrast";
+import { expectStableUnderResize } from "./support/resize";
 
 /*
- * Say hello, which ends every page (docs/design/DESIGN.md "Say hello", R-10): under a 1 px ink rule, the title; the
- * email in Newsreader 300 with a cobalt underline, and Copy; then Résumé, GitHub and LinkedIn in Newsreader 21 px.
- * If the browser refuses the clipboard, Copy selects the address. No page has any other footer.
+ * Say hello, the closing scene of every page (docs/design/DESIGN.md "Say hello", the endings prototype's final hello):
+ * on soft glows under a hairline, the title; the email at display size in Newsreader 300 with a cobalt underline, and
+ * Copy; then Résumé, GitHub and LinkedIn, each under a small drawn object. From 1280 px it is two columns; on a phone
+ * the three take equal thirds. If the browser refuses the clipboard, Copy selects the address. No page has any other
+ * footer.
  */
 
 const section = (page: Page) => page.locator("section#say-hello");
 const address = profile.links.email.replace(/^mailto:/, "");
 /** Found by class, not name: its name changes to "Copied". */
 const copyButton = (page: Page) => section(page).locator(".copy-button");
-const links = (page: Page) => section(page).locator(".say-hello__links a");
+const links = (page: Page) => section(page).locator(".say-hello__things a");
 const hydrated = (page: Page) => expect(copyButton(page)).toBeVisible();
+
+/** What the scene's end state is made of: the light, the email, its underline and each object, set down. */
+const sceneState = (page: Page) =>
+  section(page).evaluate((root) => {
+    const style = (selector: string) => getComputedStyle(root.querySelector(selector)!);
+    return {
+      air: style(".say-hello__air").opacity,
+      mail: [style(".say-hello__mail").opacity, new DOMMatrix(style(".say-hello__mail").transform).isIdentity],
+      underline: style(".say-hello__address").backgroundSize.split(" ")[0],
+      objects: [...root.querySelectorAll(".say-hello__drawing")].map((drawing) => getComputedStyle(drawing).opacity),
+      words: [...root.querySelectorAll(".say-hello__word")].map((word) => getComputedStyle(word).opacity),
+      strands: [...root.querySelectorAll(".say-hello__strand")].map((strand) => parseFloat(getComputedStyle(strand).strokeDashoffset)),
+    };
+  });
 
 test.describe("Say hello", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
 
-  test("is a full-bleed band under a hairline, with the title, email and Copy, then Résumé, GitHub and LinkedIn", async ({ page }) => {
+  test("is a full-bleed scene under a hairline, with the title, email and Copy, then Résumé, GitHub and LinkedIn under their objects", async ({ page }) => {
     const heading = section(page).getByRole("heading", { level: 2, name: "Say hello", exact: true });
     await expect(heading).toHaveCount(1);
     await expect(section(page)).toHaveAttribute("aria-labelledby", (await heading.getAttribute("id"))!);
-    const { hair, band } = await page.evaluate(() => {
-      const read = (token: string) => {
-        const probe = document.createElement("i");
-        probe.style.color = `var(${token})`;
-        document.body.append(probe);
-        const colour = getComputedStyle(probe).color;
-        probe.remove();
-        return colour;
-      };
-      return { hair: read("--hair"), band: read("--band") };
-    });
-    await expect(section(page)).toHaveCSS("border-top", `1px solid ${hair}`);
-    await expect(section(page)).toHaveCSS("background-color", band);
-    await expect(heading).toHaveCSS("border-top-width", "0px");
     await expect
       .poll(async () => {
         const box = await section(page).boundingBox();
@@ -47,14 +52,11 @@ test.describe("Say hello", () => {
           pageWidth: document.body.getBoundingClientRect().width,
           overflow: document.documentElement.scrollWidth > innerWidth,
         }));
-        return {
-          flushLeft: Math.abs(box.x) <= 0.5,
-          matchesBody: Math.abs(box.width - pageWidth) <= 0.5,
-          fullBleed: box.width >= page.viewportSize()!.width - 20,
-          overflow,
-        };
+        return { flushLeft: Math.abs(box.x) <= 0.5, matchesBody: Math.abs(box.width - pageWidth) <= 0.5, overflow };
       })
-      .toEqual({ flushLeft: true, matchesBody: true, fullBleed: true, overflow: false });
+      .toEqual({ flushLeft: true, matchesBody: true, overflow: false });
+    await expect(section(page)).toHaveCSS("border-top-width", "1px");
+    await expect(section(page).locator(".say-hello__air i")).toHaveCount(3);
     // Nothing is written under the heading: the email and its button are the line.
     await expect(section(page).locator("p:visible")).toHaveCount(0);
     expect(await section(page).locator("a[href]").evaluateAll((all) => all.map((link) => link.getAttribute("href")))).toEqual([
@@ -65,8 +67,7 @@ test.describe("Say hello", () => {
     ]);
     const email = section(page).getByRole("link", { name: address, exact: true });
     await expect(email).toHaveCSS("font-weight", "300");
-    expect(await email.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Newsreader/);
-    // The underline is cobalt.
+    // The underline is cobalt, drawn whole once the scene is in.
     const cobalt = await page.evaluate(() => {
       const probe = document.createElement("i");
       probe.style.color = getComputedStyle(document.documentElement).getPropertyValue("--cobalt");
@@ -75,11 +76,42 @@ test.describe("Say hello", () => {
       probe.remove();
       return colour;
     });
-    await expect(email).toHaveCSS("text-decoration-line", "underline");
-    await expect(email).toHaveCSS("text-decoration-color", cobalt);
-    for (const [index, { label }] of sayHello.links.entries()) {
+    await section(page).scrollIntoViewIfNeeded();
+    await expect.poll(() => email.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain(cobalt);
+    await expect.poll(() => email.evaluate((element) => getComputedStyle(element).backgroundSize.split(" ")[0])).toBe("100%");
+    for (const [index, { id, label }] of sayHello.links.entries()) {
       await expect(links(page).nth(index)).toContainText(label);
-      await expect(links(page).nth(index)).toHaveCSS("font-size", "18px");
+      await expect(links(page).nth(index).locator(`svg.say-hello__object--${id}`)).toHaveAttribute("aria-hidden", "true");
+    }
+    expect(await email.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Newsreader/);
+  });
+
+  test("lays out as the prototype does: two columns from 1280 px, equal thirds on a phone", async ({ page }) => {
+    const width = page.viewportSize()!.width;
+    await section(page).scrollIntoViewIfNeeded();
+    const boxes = async () => ({
+      title: (await section(page).locator(".say-hello__title").boundingBox())!,
+      email: (await section(page).locator(".say-hello__address").boundingBox())!,
+      things: await Promise.all((await links(page).all()).map(async (link) => (await link.boundingBox())!)),
+    });
+    if (width >= 1280) {
+      // The heading and the email at the left, the three at the right, side by side.
+      await expect
+        .poll(async () => {
+          const { title, email, things } = await boxes();
+          return { rightOfEmail: things.every((thing) => thing.x >= email.x + email.width), oneRow: new Set(things.map((thing) => Math.round(thing.y))).size, emailUnderTitle: email.y > title.y };
+        })
+        .toEqual({ rightOfEmail: true, oneRow: 1, emailUnderTitle: true });
+    } else if (width <= 720) {
+      // Each of the three is a third of the row, its object and word on the middle of it.
+      await expect
+        .poll(async () => {
+          const { email, things } = await boxes();
+          const widths = things.map((thing) => Math.round(thing.width));
+          return { underEmail: things.every((thing) => thing.y > email.y + email.height), equal: Math.max(...widths) - Math.min(...widths) <= 1 };
+        })
+        .toEqual({ underEmail: true, equal: true });
+      await expect(links(page).first().locator(".say-hello__word")).toHaveCSS("font-size", "18px");
     }
   });
 
@@ -159,7 +191,7 @@ test.describe("Say hello", () => {
     const link = links(page).filter({ hasText: "Résumé" });
     await expect(link).toHaveAttribute("href", "/resume");
     await expect(link).not.toHaveAttribute("target", /.*/);
-    await expect(link.locator(".arrow")).toHaveText("→");
+    await expect(link.locator(".say-hello__arrow")).toHaveText("→");
     await expect(link).toHaveAccessibleName("Résumé");
     await link.click();
     await expect(page).toHaveURL(/\/resume$/);
@@ -171,7 +203,7 @@ test.describe("Say hello", () => {
       await expect(link).toHaveAttribute("href", profile.links[id]);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noreferrer/);
-      await expect(link.locator(".arrow")).toHaveText("\u2197\uFE0E");
+      await expect(link.locator(".say-hello__arrow")).toHaveText("\u2197\uFE0E");
       await expect(link).toHaveAccessibleName(new RegExp(`^${label} opens .+ in a new tab$`));
     }
   });
@@ -220,6 +252,61 @@ test.describe("Say hello", () => {
   });
 });
 
+test.describe("Say hello's scene", () => {
+  test("with reduced motion it is whole from the first frame and its glows hold still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const objects = sayHello.links.length;
+    await expectEndState(section(page), () => sceneState(page), {
+      air: "1",
+      mail: ["1", true],
+      underline: "100%",
+      objects: Array(objects).fill("1"),
+      words: Array(objects).fill("1"),
+      strands: [0, 0],
+    });
+  });
+
+  test("with motion the glows drift and nothing else runs once it is in", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await section(page).scrollIntoViewIfNeeded();
+    await expect.poll(() => runningIn(section(page))).toEqual(["hello-drift", "hello-drift", "hello-drift"]);
+  });
+
+  test("in forced colours every object, the hairline and the underline show", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Only Chromium emulates forced colours");
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto("/");
+    await hydrated(page);
+    await expectMarksShow(page, {
+      hairline: { selector: ".say-hello", property: "border-top-color" },
+      edges: { selector: ".say-hello__paper", property: "stroke" },
+      brass: { selector: ".say-hello__brass, .say-hello__strand", property: "stroke" },
+      underline: { selector: ".say-hello__address", property: "color" },
+    });
+    await expect(section(page).locator(".say-hello__address")).toHaveCSS("text-decoration-line", "underline");
+    await expect(section(page).locator(".say-hello__air")).toBeHidden();
+  });
+
+  test("what ScrollAssembly measures holds under resize", async ({ page }) => {
+    await page.goto("/");
+    await hydrated(page);
+    await page.evaluate(() => document.fonts.ready);
+    // Where Say hello is half way up the screen, once the page above it has laid out.
+    let at = 0;
+    await expect
+      .poll(async () => {
+        const next = Math.round(await section(page).evaluate((element) => element.getBoundingClientRect().top + scrollY - innerHeight / 2));
+        const same = next === at;
+        at = next;
+        return same;
+      })
+      .toBe(true);
+    await expectStableUnderResize(page, () => sceneState(page), { at });
+  });
+});
+
 test.describe("The shell's text", () => {
   for (const scheme of ["light", "dark"] as const) {
     test(`every text in the header and Say hello passes AA and is at least 13 px (${scheme})`, async ({ page, browserName }) => {
@@ -254,7 +341,8 @@ test.describe("No footer", () => {
       await expect(page.locator(".stretch-footer")).toHaveCount(0);
       await expect(section(page)).toHaveCount(1);
       const last = await page.evaluate(() => {
-        const content = [...document.querySelectorAll("[data-site] *")].filter((element) => element.getClientRects().length > 0);
+        // Say hello's glows reach past its edge, clipped; nothing outside it may sit lower.
+        const content = [...document.querySelectorAll("[data-site] *")].filter((element) => element.getClientRects().length > 0 && !element.closest("section#say-hello"));
         const bottom = Math.max(...content.map((element) => element.getBoundingClientRect().bottom));
         return document.querySelector("section#say-hello")!.getBoundingClientRect().bottom >= bottom - 0.5;
       });

@@ -34,7 +34,7 @@ import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts"
 import { flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { hostLabel, KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
-import { deckSection, deckSurfaces, twoWayProblems } from "./copy-gate.mjs";
+import { deckLines, deckSection, deckSurfaces, twoWayProblems } from "./copy-gate.mjs";
 import { copySurfaces } from "./copy-surfaces.mjs";
 
 const raw = readFileSync(new URL("../docs/content/redesign-copy.md", import.meta.url), "utf8");
@@ -490,10 +490,10 @@ for (const [href, expected] of [
   assert.deepEqual(Object.keys(copySurfaces), deckSurfaces(takeD), "copy-surfaces.mjs lists the Take D deck's surfaces, in its order");
   const problems = Object.entries(copySurfaces)
     .filter(([, entry]) => entry.on)
-    .flatMap(([surface, { modules = {}, built = [], files = [] }]) =>
+    .flatMap(([surface, { modules = {}, built = [], files = [], without = [] }]) =>
       twoWayProblems({
         surface,
-        section: deckSection(raw, surface),
+        section: deckSection(raw, surface, without),
         strings: [...Object.entries(modules).flatMap(([name, module]) => leaves(module, name).map(([, text]) => text)), ...built],
         files: Object.fromEntries(files.map((path) => [path, readFileSync(new URL(`../${path}`, import.meta.url), "utf8")])),
       }),
@@ -535,6 +535,10 @@ for (const [href, expected] of [
     ["a template literal's words", { files: { "test.tsx": "export const T = ({ n }) => <p>{`Page ${n} of the work`}</p>;" } }, /writes "of the work"/],
     ["a surface on with no deck section", { section: null }, /no "## Test" section/],
   ];
+  // A subsection a later slice switches on is left out of its surface's section, and only that subsection.
+  const later = ["## Test", section, "", "### Later", "", "- Pass: Valid · present", "", "### Now", "", "- Close: Close", "", "## Next", "", "- Other: Other"].join("\n");
+  assert.deepEqual(deckLines(deckSection(later, "Test", ["Later"])), ["Work", "It’s {14:28} here in London", "Menu", "Close"], "deckSection leaves out only the subsections named");
+  assert.ok(deckLines(deckSection(later, "Test")).includes("Valid"), "deckSection keeps every subsection unless told otherwise");
   for (const [name, change, expected] of breaks) {
     assert.ok(twoWayProblems({ ...holds, ...change }).some((problem) => expected.test(problem)), `The two-way gate did not fail on ${name}`);
   }

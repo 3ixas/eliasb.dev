@@ -6,20 +6,40 @@ Approved copy for the shipped Passes and panels site (first approved 8 October 2
 
 ## Site-wide
 
-| Where | Copy |
-| --- | --- |
-| Page title (home) | Elias Bennett, Software Engineer at BNP Paribas |
-| Page title (others) | {Page} · Elias Bennett |
-| Meta description (home) | I’m Elias, a software engineer in London. I build pricing and risk engines at BNP Paribas in C# and Java, and products of my own. |
-| Social image | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
-| Social image alt (home / archive / résumé) | Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own. |
-| Social image alt (Role stories) | Role story · Elias Bennett |
-| Social image alt (Case studies) | Case study · Elias Bennett |
-| Navigation links | Work · Things I make · How I work · Off the clock · Say hello |
-| Header nav landmark (home / inner) | On this page · Site |
-| Header controls | Menu · Dark theme · ← Work |
-| Greeting (header) | Kettle’s on. (05:00 to 11:59) · Nearly five? (12:00 to 16:59 on a weekday) / Nowhere to be? (12:00 to 16:59 on Saturday and Sunday) · Home yet? (17:00 to 21:59) · Still up? (22:00 to 04:59), by the visitor’s own clock and day. Hello before the browser has read it, and without script ([#300](https://github.com/3ixas/eliasb.dev/issues/300), [#180](https://github.com/3ixas/eliasb.dev/issues/180)). |
-| Greeting, London time | It’s {14:28} here in London |
+From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-wide"). The two-way gate holds this table; the subsections below it are switched on by the slices that build them.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Page title (home) | Shown | Elias Bennett, Software Engineer at BNP Paribas |
+| Page title (others) | Shown | {Page} · Elias Bennett |
+| Meta description (home) | Shown | I’m Elias, a software engineer in London. I build pricing and risk engines at BNP Paribas in C# and Java, and products of my own. |
+| Navigation links (D1) | Shown | Work · Things I make · Where I’m headed · Off the clock · Say hello |
+| Header nav landmark (home / inner) | Name | On this page · Site |
+| Header controls: the page’s miniature (no word on screen), the Eclipse, a Role story’s back link | Name · Name · Shown | Menu · Dark theme · ← Work |
+| Skip link | Shown | Skip to content |
+| Greeting, a button: Hello before the browser has read the visitor’s clock, and without script; then 05:00 to 11:59, 12:00 to 16:59 on a weekday / on Saturday and Sunday, 17:00 to 21:59, 22:00 to 04:59, by the visitor’s own clock and day ([#300](https://github.com/3ixas/eliasb.dev/issues/300), [#180](https://github.com/3ixas/eliasb.dev/issues/180)) | Shown | Hello · Kettle’s on. · Nearly five? · Nowhere to be? · Home yet? · Still up? |
+| Greeting, London time: under the greeting on hover, and read when it is pressed | Shown · Announced | It’s {14:28} here in London |
+| A link that opens a new tab, read after its name | Name | opens {host label} in a new tab |
+
+### Still to switch on
+
+Site-wide rows whose parts later slices build: the Staff pass (Take D 3 · Handled pass), the finds (Take D 4 · Homepage: the opening, Work pictures and the find), the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Social image (home) | Shown | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
+| Social image alt (home, résumé) | Name | Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own. |
+| Social image alt (archive), #590 | Name | Things I make · Elias Bennett |
+| Social image (archive), its own card | Shown | Things I make · Everything I’ve built that I’d happily talk through. · ELIAS BENNETT |
+| Social image alt (Role stories, case studies) | Name | Role story · Elias Bennett · Case study · Elias Bennett |
+| Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
+| Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
+| A picture that opens large; its dialog | Name | {its description} (view larger) · Larger view |
+| Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
+| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
+| Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
+| Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
+| Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
 
 ### 404
 
@@ -34,7 +54,7 @@ Approved copy for the shipped Passes and panels site (first approved 8 October 2
 | --- | --- |
 | Work | BNP Paribas, Joveen and Optegra |
 | Things I make | Threshold, Argus Risk, Flowtime and more |
-| How I work | Four habits, and the proof for each |
+| Where I’m headed | Judgement, depth and range |
 | Off the clock | Training, a book, a film, this week in history |
 | Say hello | The email, the résumé, GitHub and LinkedIn |
 
@@ -155,9 +175,14 @@ Where I’m headed and How I work share one full-bleed `--band` section (R-48, R
 
 ## Say hello
 
-- Heading: Say hello
-- Email: {eliasthebennett@gmail.com} · Copy (screen-reader suffix: `email address`) → Copied
-- Links: Résumé → · GitHub ↗ · LinkedIn ↗
+From the Take D deck, "Say hello". The arrows beside the links (→ on Résumé, ↗ on GitHub and LinkedIn) are drawn, not read.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Heading, email | Shown | Say hello · {eliasthebennett@gmail.com} |
+| Copy: its name ends “email address”; it says Copied, with a drawn tick, once the address is on the clipboard | Shown · Name · Shown | Copy · email address · Copied |
+| Links, each beside a drawn object with no words | Shown | Résumé · GitHub · LinkedIn |
+| On `/resume` (Résumé left out) | Shown | GitHub · LinkedIn |
 
 ## Work archive (`/things-i-make`)
 

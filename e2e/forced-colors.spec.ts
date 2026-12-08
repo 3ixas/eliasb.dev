@@ -160,11 +160,12 @@ test.describe("Forced colours", () => {
     await page.goto("/");
     const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const rules = await page.evaluate(() => {
-      const header = getComputedStyle(document.querySelector("[data-site-header]")!);
+      // The header's rule is its ::after, a 1 px hairline drawn in CanvasText.
+      const header = getComputedStyle(document.querySelector("[data-site-header]")!, "::after");
       const band = getComputedStyle(document.querySelector(".headed-how-band")!);
       const hello = getComputedStyle(document.querySelector("#say-hello")!);
       return {
-        headerBottom: [header.borderBottomWidth, header.borderBottomColor],
+        headerBottom: [header.height, header.backgroundColor],
         bandTop: [band.borderTopWidth, band.borderTopColor],
         bandBottom: [band.borderBottomWidth, band.borderBottomColor],
         helloTop: [hello.borderTopWidth, hello.borderTopColor],

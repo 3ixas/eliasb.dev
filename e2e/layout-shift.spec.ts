@@ -9,7 +9,8 @@ import { expect, test, type Page } from "@playwright/test";
 /** Largest sum the craft bar allows: one first load of Threshold measured 0.0051, so 0.01 leaves room without letting a jump through. */
 const budget = 0.01;
 // Off the clock's fixtures hold every state of its panel, each whole, so a state that shifts shows here (#465).
-const routes = ["/", "/work/bnp-paribas", "/things-i-make/threshold", "/things-i-make/flowtime", "/fixtures/off-the-clock"];
+// The Résumé and the 404 carry the fixed header and Say hello too.
+const routes = ["/", "/work/bnp-paribas", "/things-i-make/threshold", "/things-i-make/flowtime", "/fixtures/off-the-clock", "/resume", "/nothing-here"];
 
 const shift = (page: Page) =>
   page.evaluate(

@@ -9,13 +9,23 @@
 // around live values, and nothing else (notes go in the Where column). `- Name: words` bullets count as lines too.
 import ts from "typescript";
 
-/** The text of a deck's `## heading` section, up to the next `## `; null when there is none. */
-export function deckSection(markdown, heading) {
+/**
+ * The text of a deck's `## heading` section, up to the next `## `; null when there is none. Each `### ` subsection named
+ * in `without` is left out, up to the next `### ` or the section's end: rows a later slice switches on with its surface.
+ */
+export function deckSection(markdown, heading, without = []) {
   const lines = markdown.split("\n");
   const start = lines.findIndex((line) => line === `## ${heading}`);
   if (start === -1) return null;
   const end = lines.findIndex((line, index) => index > start && line.startsWith("## "));
-  return lines.slice(start + 1, end === -1 ? undefined : end).join("\n");
+  let skipping = false;
+  return lines
+    .slice(start + 1, end === -1 ? undefined : end)
+    .filter((line) => {
+      if (line.startsWith("### ")) skipping = without.includes(line.slice(4));
+      return !skipping;
+    })
+    .join("\n");
 }
 
 /** The surfaces TAKE-D-COPY.md deals with: its `## ` headings before its "Settled with Elias" record. */
@@ -105,7 +115,8 @@ export function hardCodedStrings(path, source) {
 export function twoWayProblems({ surface, section, strings, files }) {
   if (section === null) return [`${surface}: the gate is on, but docs/content/redesign-copy.md has no "## ${surface}" section`];
   const lines = deckLines(section).map((line) => ({ line, matches: pattern(line) }));
-  const parts = strings.flatMap((text) => text.split(" · ").map((part) => part.trim())).filter(hasCopy);
+  // A part that is only live values holds nothing fixed to check, on either side.
+  const parts = strings.flatMap((text) => text.split(" · ").map((part) => part.trim())).filter((part) => hasCopy(part.replace(/\{[^}]*\}/g, "")));
   const problems = [];
   for (const part of new Set(parts)) {
     if (!lines.some(({ matches }) => matches.test(part))) problems.push(`${surface}: "${part}" is in the source but missing from the deck`);

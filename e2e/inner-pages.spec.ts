@@ -21,7 +21,16 @@ for (const route of routes) {
       await page.goto(route);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
       // The page's own wrapper spans the window, and Say hello is the page's width; what sits inside the column is measured.
-      const widest = await page.locator("main :not(.stretch-wrap, .say-hello, .say-hello *)").evaluateAll((elements) => Math.max(...elements.map((element) => element.getBoundingClientRect().width)));
+      // The frame's gutters sit outside its content, so each element is measured inside its padding.
+      const widest = await page.locator("main :not(.stretch-wrap, .say-hello, .say-hello *)").evaluateAll((elements) =>
+        Math.max(
+          ...elements.map((element) => {
+            const style = getComputedStyle(element);
+            // An SVG's parts have no padding to read.
+            return element.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+          }),
+        ),
+      );
       // Every inner page is on the frame since #419; the Résumé is its A4 sheet.
       const limit = route === "/resume" ? 900 : FRAME;
       expect(widest).toBeLessThanOrEqual(limit);

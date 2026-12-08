@@ -25,7 +25,8 @@ test.describe("with motion", () => {
   test("pressing the Eclipse scales it to .97", async ({ page }) => {
     await page.goto("/nothing-here");
     const eclipse = page.locator("[data-site-header] [data-eclipse]");
-    await expect(eclipse).toHaveCSS("transition-duration", "0.15s, 0.15s");
+    // Its colour, its ground and its press.
+    await expect(eclipse).toHaveCSS("transition-duration", "0.18s, 0.15s, 0.15s");
     await hold(page, eclipse);
     await expect(eclipse).toHaveCSS("transform", scaled);
     await letGo(page);

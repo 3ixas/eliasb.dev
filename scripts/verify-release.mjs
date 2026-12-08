@@ -260,7 +260,7 @@ function verifyHomepage(markup) {
   const navHrefs = hrefs(nav).map(({ href }) => href);
   equal(navHrefs.join("|"), "#work|#things-i-make|#how-i-work|#off-the-clock|#say-hello", "Homepage primary navigation targets");
   const navLabels = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(([, content]) => plainText(content));
-  equal(navLabels.join("|"), "Work|Things I make|How I work|Off the clock|Say hello", "Homepage primary navigation labels");
+  equal(navLabels.join("|"), "Work|Things I make|Where I’m headed|Off the clock|Say hello", "Homepage primary navigation labels");
 
   const pageIds = ids(markup);
   for (const sectionId of requiredHomepageSections) {
@@ -294,10 +294,10 @@ function verifyHomepage(markup) {
   const emailAction = hrefs(helloSection).find(({ href }) => href?.startsWith("mailto:"));
   check(emailAction, "Say hello should keep the email action");
   equal(emailAction?.href, "mailto:eliasthebennett@gmail.com", "The email action should write to Elias");
-  const helloLinks = helloSection.match(/<ul class="say-hello__links"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
+  const helloLinks = helloSection.match(/<ul class="say-hello__things"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
   const cards = [...helloLinks.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
-  // A link's name is its words, before the arrow and the new-tab note.
-  const titleOf = ([, , body]) => plainText(body.split("<span")[0]);
+  // A link's name is its words under its drawn object, before the arrow and the new-tab note.
+  const titleOf = ([, , body]) => plainText(body.match(/class="say-hello__word"[^>]*>([^<]*)/)?.[1] ?? "");
   equal(cards.map(titleOf).join("|"), "Résumé|GitHub|LinkedIn", "The links should be the résumé, GitHub and LinkedIn, in that order");
   const resumeCard = cards.find((card) => titleOf(card) === "Résumé");
   equal(attribute(resumeCard?.[1] ?? "", "href"), "/resume", "Say hello's Résumé should open /resume on this site");
