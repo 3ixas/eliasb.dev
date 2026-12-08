@@ -27,8 +27,9 @@ const ringExceptions = [
  * specs and the interruption walk instead. A new transition outside 100 to 250 ms fails until it is brought in or named here.
  */
 const motionTransitions = [
-  ['.greeting__more', 'the greeting folds open'],
-  ['.site-header__links', 'the links step aside for London\'s time'],
+  ['.site-header__bar', 'the header goes away on the way down and returns on the way up (DESIGN.md "The header")'],
+  ['.theme-control svg', 'the Eclipse turns a little under a hovering pointer'],
+  ['.say-hello__drawing', "a Say hello object lifts on a spring under hover or focus"],
   ['.scene__moon', 'the late scene arrives'],
   ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],

@@ -72,19 +72,21 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request; its mobile simulation hits a
 // TCP-window cliff at 43,800 bytes on `/`, and the target there is 42,500. CI builds without GITHUB_SIGNAL_TOKEN, which
 // leaves about 3,300 bytes of GitHub year out of the homepage's HTML, so its limit on `/` sits that far under the target.
-// A route's CSS is every stylesheet its HTML links or preloads.
+// A route's CSS is every stylesheet its HTML links or preloads. Take D 2 (#597) raised `/` and `/things-i-make` by Elias's
+// decision: the header and Say hello, which sit on every page, cost about 2.7 KB of CSS and 1.7 KB of document, which puts
+// production `/` over the 43,800 cliff until #612 brings it back.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 18_600,
-    maxTransfer: 39_200,
+    maxCss: 21_300,
+    maxTransfer: 43_200,
     requiredCss: [".opening__line", ".otc__section", ".pass__card", ".project-city"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot"],
   },
   "/things-i-make": {
-    maxCss: 11_500,
-    maxTransfer: 21_200,
+    maxCss: 14_300,
+    maxTransfer: 25_400,
     requiredCss: [".archive__grid"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card"],
   },
@@ -260,7 +262,7 @@ function verifyHomepage(markup) {
   const navHrefs = hrefs(nav).map(({ href }) => href);
   equal(navHrefs.join("|"), "#work|#things-i-make|#how-i-work|#off-the-clock|#say-hello", "Homepage primary navigation targets");
   const navLabels = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(([, content]) => plainText(content));
-  equal(navLabels.join("|"), "Work|Things I make|How I work|Off the clock|Say hello", "Homepage primary navigation labels");
+  equal(navLabels.join("|"), "Work|Things I make|Where I’m headed|Off the clock|Say hello", "Homepage primary navigation labels");
 
   const pageIds = ids(markup);
   for (const sectionId of requiredHomepageSections) {
@@ -294,10 +296,10 @@ function verifyHomepage(markup) {
   const emailAction = hrefs(helloSection).find(({ href }) => href?.startsWith("mailto:"));
   check(emailAction, "Say hello should keep the email action");
   equal(emailAction?.href, "mailto:eliasthebennett@gmail.com", "The email action should write to Elias");
-  const helloLinks = helloSection.match(/<ul class="say-hello__links"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
+  const helloLinks = helloSection.match(/<ul class="say-hello__things"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
   const cards = [...helloLinks.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
-  // A link's name is its words, before the arrow and the new-tab note.
-  const titleOf = ([, , body]) => plainText(body.split("<span")[0]);
+  // A link's name is its words under its drawn object, before the arrow and the new-tab note.
+  const titleOf = ([, , body]) => plainText(body.match(/class="say-hello__word"[^>]*>([^<]*)/)?.[1] ?? "");
   equal(cards.map(titleOf).join("|"), "Résumé|GitHub|LinkedIn", "The links should be the résumé, GitHub and LinkedIn, in that order");
   const resumeCard = cards.find((card) => titleOf(card) === "Résumé");
   equal(attribute(resumeCard?.[1] ?? "", "href"), "/resume", "Say hello's Résumé should open /resume on this site");

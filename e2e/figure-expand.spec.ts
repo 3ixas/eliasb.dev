@@ -472,7 +472,8 @@ test.describe("Esc between decode and the view transition cancels the pending op
 
   const cases = [
     { route: "/work/bnp-paribas", trigger: "#take-ownership-certificate .zoom", reachable: ".chapter-rail a" },
-    { route: "/", trigger: "#off-the-clock [data-otc='training'] .zoom", reachable: "[data-site-header] .site-nav a" },
+    // The header's bar goes away as the page scrolls down to Off the clock, so what must stay clickable is beside the trigger.
+    { route: "/", trigger: "#off-the-clock [data-otc='training'] .zoom", reachable: "#off-the-clock .zoom" },
   ];
 
   for (const { route, trigger, reachable } of cases) {

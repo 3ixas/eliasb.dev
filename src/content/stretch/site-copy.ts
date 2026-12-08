@@ -24,23 +24,24 @@ export const siteCopy = {
   menu: [
     { id: "work", label: "Work" },
     { id: "things-i-make", label: "Things I make" },
-    { id: "how-i-work", label: "How I work" },
+    { id: "how-i-work", label: "Where I’m headed" },
     { id: "off-the-clock", label: "Off the clock" },
     { id: "say-hello", label: "Say hello" },
   ],
   header: {
+    skip: "Skip to content",
     darkTheme: "Dark theme",
-    /** The name of the greeting's tab stop on a wide screen, where it is a group. */
-    greeting: "Greeting",
     backToWork: "← Work",
-    /** Said beside the greeting on a wide screen while it is hovered or focused: London's time, as {HH:MM}. */
+    /** Shown under the greeting on hover, and said when it is pressed: London's time, as {HH:MM}. */
     londonTime: (time: string) => `It’s ${time} here in London`,
     /** The header's links, named for the homepage when on it, and for the site on inner routes. */
     linksLabel: "On this page",
     siteLinksLabel: "Site",
-    /** The button that opens the links under 720 px. */
+    /** The name of the page's miniature, which opens the links under 900 px; no word on screen. */
     menuButton: "Menu",
   },
+  /** Read after the name of a link that leaves the site, which opens in a new tab. */
+  newTab: (host: string) => `opens ${host} in a new tab`,
   /** The header's greeting, by the visitor's own time of day. `hello` is the line before the browser has read it, and without script. The afternoon alone knows the day: Saturday and Sunday are the visitor's own. */
   greeting: {
     hello: "Hello",
@@ -64,7 +65,7 @@ export const notFound = {
   tryLines: {
     work: "BNP Paribas, Joveen and Optegra",
     "things-i-make": "Threshold, Argus Risk, Flowtime and more",
-    "how-i-work": "Four habits, and the proof for each",
+    "how-i-work": "Judgement, depth and range",
     "off-the-clock": "Training, a book, a film, this week in history",
     "say-hello": "The email, the résumé, GitHub and LinkedIn",
   },

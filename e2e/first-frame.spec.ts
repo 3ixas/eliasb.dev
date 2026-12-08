@@ -14,16 +14,17 @@ declare global {
 /**
  * Lists every element a visitor would see that is faded or hidden, and every
  * hold mark left on the document. It skips what is meant to be out of sight
- * until asked for: aria-hidden decoration (the mini marks, a row's arrow), London's time beside the greeting
- * (shown on hover or focus), hidden, template or closed-dialog content, and an arrival armed below the fold
- * (`data-armed`, DESIGN.md "Motion"), which script sets only on what starts out of sight.
+ * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London's time under the greeting), hidden,
+ * template or closed-dialog content, an arrival armed below the fold (`data-armed`, DESIGN.md "Motion"), which script
+ * sets only on what starts out of sight, and a scroll assembly still coming in (`data-asm-state="assembling"`), which
+ * ScrollAssembly writes only once the page has hydrated.
  * It runs in the page, so it is self-contained.
  */
 const findHeld = (): Sample => {
   const describe = (element: Element) => element.tagName.toLowerCase() + (element.className ? `.${String(element.className).split(" ")[0]}` : "");
   const held: string[] = [];
   for (const element of document.querySelectorAll("body *")) {
-    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], .greeting__more, [data-armed]")) continue;
+    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-armed], [data-asm-state='assembling']")) continue;
     const style = getComputedStyle(element);
     if (style.display === "none") continue;
     if (Number(style.opacity) < 1 || style.visibility === "hidden") held.push(describe(element));

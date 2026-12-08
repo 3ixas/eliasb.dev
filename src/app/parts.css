@@ -9,8 +9,9 @@
 
 /* ---- Layout (R-03) ---- */
 
+/* The page's content is --frame wide, with its gutters outside it, as the prototypes lay it out (DESIGN.md "Layout"). */
 .frame {
-  max-width: var(--frame);
+  max-width: calc(var(--frame) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
