@@ -16,7 +16,7 @@
 }
 
 .section {
-  padding-top: var(--section-space);
+  padding-top: var(--section-gap);
 }
 
 .section__head {

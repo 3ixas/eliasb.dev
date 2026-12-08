@@ -2,13 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/story.css";
+import "@/app/ground.css";
 import { MeasurePair, MeasureSide } from "@/components/parts/measure";
+import { HeldScene } from "@/components/parts/held-scene";
 import { Count, OnView } from "@/components/parts/on-view";
+import { ScrollAssembly } from "@/components/parts/scroll-assembly";
+import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
+import { sectionLinks } from "@/components/site/sections";
 import { Arrow, Panel, PanelHead } from "@/components/parts/panel";
 import { featuredSlugs, projects } from "@/content/projects";
 import { caseStudies } from "@/content/stretch/case-studies";
 import { roleStories, roleStorySlugs } from "@/content/stretch/role-stories";
 import { workPanels } from "@/content/stretch/work-panels";
+import { HeldReadout } from "./held-readout";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -20,9 +27,12 @@ const pairs = [workPanels.roles[0].pairs[0], workPanels.roles[0].pairs[1], workP
 const others = projects.filter((project) => !(featuredSlugs as readonly string[]).includes(project.slug));
 
 /**
- * The shared parts (parts.css; DESIGN.md "The panel", "Controls" and "Motion") on the page and on every panel field,
- * as the prototype's parts.html shows them, for the end-to-end suite and its pictures. Its groups carry `data-shot`
- * for e2e/materials.spec.ts. Comparisons shows one of each unit's drawing (#456). Below the fold it holds a panel that rises, a figure that counts and bars that grow.
+ * The shared parts (parts.css and ground.css; DESIGN.md "Section headings", "Controls" and "Motion") on the page and on
+ * every panel field, for the end-to-end suite and its pictures. Its groups carry `data-shot` for e2e/materials.spec.ts:
+ * the section headings, which sit in the first screen so no scroll changes which is marked, the controls and rows on
+ * paper. Panels retire with the surfaces that draw them, so they are shown here without a picture of their own.
+ * Comparisons shows one of each unit's drawing (#456). Below the fold it holds a panel that rises, a figure that counts
+ * and bars that grow, then scroll assembly (a picture and words) and a held scene, which ScrollAssembly and HeldScene drive.
  * It exists on Vercel previews, for Elias to judge (#476), and when the server is started with BOARD_FIXTURES=1, never in production.
  */
 export default async function PartsFixtures() {
@@ -33,6 +43,16 @@ export default async function PartsFixtures() {
     <main id="main-content" tabIndex={-1} style={{ minHeight: "100vh", background: "var(--page)", color: "var(--ink)", fontFamily: "var(--sans)", paddingBottom: 144 }}>
       <div className="frame">
         <h1 style={{ fontFamily: "var(--serif)", fontWeight: 400, fontSize: "var(--type-title)", lineHeight: 0.95, letterSpacing: "-0.04em", paddingBlock: "96px 0" }}>Parts</h1>
+
+        <section aria-label="Section headings" style={{ paddingTop: 48 }}>
+          <div data-shot="headings" style={{ display: "flex", flexWrap: "wrap", gap: "24px 48px", padding: 16, background: "var(--page)" }}>
+            {sectionLinks.map(({ id, label }) => (
+              <SectionHeading key={id} id={`heading-${id}`} mark={sectionMarks[id]}>
+                {label}
+              </SectionHeading>
+            ))}
+          </div>
+        </section>
 
         <section className="section" aria-labelledby="controls" style={{ paddingTop: 64 }}>
           <h2 id="controls" className="section__title">
@@ -74,7 +94,7 @@ export default async function PartsFixtures() {
           <h2 id="panels" className="section__title">
             Panels
           </h2>
-          <div data-shot="panels" className="panels panels--three" style={{ background: "var(--page)" }}>
+          <div className="panels panels--three" style={{ background: "var(--page)" }}>
             {roleStorySlugs.map((slug) => {
               const story = roleStories[slug];
               return (
@@ -202,7 +222,37 @@ export default async function PartsFixtures() {
             </Panel>
           </OnView>
         </section>
+
+        {/* Scroll assembly: a picture finishes near the middle of the screen, words sooner. Below the fold, so both assemble. */}
+        <section className="section" aria-label="Scroll assembly" style={{ paddingTop: "max(144px, 110vh)" }}>
+          <SectionHeading id="assembly" mark={sectionMarks.work}>
+            Scroll assembly
+          </SectionHeading>
+          <div style={{ display: "grid", gap: 32, marginTop: 32 }}>
+            <div
+              data-asm="picture"
+              data-part="assembly-picture"
+              style={{ aspectRatio: "16 / 9", maxWidth: 720, borderRadius: 28, background: "#00965e", opacity: "var(--a, 1)", transform: "scale(calc(0.9 + var(--a, 1) * 0.1))" }}
+            />
+            <p data-asm="0.55" data-part="assembly-words" style={{ maxWidth: "var(--measure)", fontFamily: "var(--serif)", fontSize: "var(--type-prose)", opacity: "var(--a, 1)", transform: "translateY(calc((1 - var(--a, 1)) * 16px))" }}>
+              {roleStories["bnp-paribas"].sections.summary.paragraphs[0]}
+            </p>
+          </div>
+        </section>
+
+        {/* The held scene: from 1025 px with motion, the field stays put while the page scrolls 0.8 of a screen. */}
+        <section className="section" aria-label="Held scene" style={{ paddingBottom: "100vh" }}>
+          <SectionHeading id="held" mark={sectionMarks["things-i-make"]}>
+            Held scene
+          </SectionHeading>
+          <HeldScene className="held-fixture">
+            <div data-part="held-field" style={{ display: "grid", gap: 16, marginTop: 32, padding: 32, maxWidth: 720, minHeight: 360, borderRadius: 28, background: "#00965e", color: "#04140d" }}>
+              <HeldReadout />
+            </div>
+          </HeldScene>
+        </section>
       </div>
+      <ScrollAssembly />
     </main>
   );
 }

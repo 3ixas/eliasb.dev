@@ -18,7 +18,7 @@ The design contract for all of eliasb.dev: the homepage, the shell (header, them
 | Say hello, the 404, share cards | `docs/review/2026-12-07-endings/final/` (`hello/`, `404/`, `cards/`: the eight stills, their HTML in `cards/src/`, and `index.html` beside today's cards in `../cards/held/`) |
 | Résumé | `docs/review/2026-12-07-resume/final/` (the PDF design in `pdf/final.pdf`) |
 
-**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)); each surface's pull request moves its rows into `docs/content/redesign-copy.md`, which `verify:copy` reads. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
+**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)); each surface's pull request moves its rows into `docs/content/redesign-copy.md`, which `verify:copy` reads, and switches its surface on in `scripts/copy-surfaces.mjs`, so the gate fails both ways for it: a visitor-facing string missing from the deck, and a deck line that has left the source. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
 
 ## Principle
 
@@ -202,7 +202,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 **Employer fields** (field, ink): BNP Paribas `#00965e`, `#04140d`; Joveen `#1a1a1f`, `#f4f4f2`; Optegra `#07535b` (or `#006765`), `#f0fbf9` / `#ffffff`. **Project fields**: Threshold `#c58f5e`, `#1a1714`; Argus Risk `#4f86f7`, `#060a14`; Flowtime `#2a211b`, `#ece4d8`. They are data on each Role story and project, and a field keeps its colour in both themes. Lanyards: BNP Paribas `#0b6b47`, Joveen `#2b2b2d`, Optegra `#00aa90`.
 
-**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (values in `take.css`; Take D 1 makes them tokens). Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
+**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (from `take.css`: `--brass-light`, `--brass`, `--brass-glint`, `--brass-deep`, `--brass-line`, `--object-paper` and `--object-edge` in `tokens.css`, the same in both themes). Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
 
 ## Colour rules
 

@@ -2,10 +2,21 @@ import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { renderedContrast } from "./support/rendered-contrast";
 
-// The passes and panels tokens (src/app/tokens.css; docs/design/DESIGN.md "Tokens" and "Type"), on
+// The site's tokens (src/app/tokens.css; docs/design/DESIGN.md "Tokens" and "Type"), on
 // /fixtures/tokens. The quiet index's own token spec retired with its tokens in #420.
 
 type Scheme = "light" | "dark";
+
+/** An object's brass, paper and edge (DESIGN.md "Tokens"): printed colours, the same in both themes. */
+const objectColours = {
+  "brass-light": "rgb(247, 230, 168)",
+  brass: "rgb(209, 165, 70)",
+  "brass-glint": "rgb(242, 214, 133)",
+  "brass-deep": "rgb(148, 112, 31)",
+  "brass-line": "rgb(58, 42, 8)",
+  "object-paper": "rgb(246, 244, 238)",
+  "object-edge": "rgb(11, 8, 3)",
+};
 
 /** DESIGN.md's table, as the browser computes each colour. */
 const colours: Record<Scheme, Record<string, string>> = {
@@ -24,6 +35,7 @@ const colours: Record<Scheme, Record<string, string>> = {
     "year-2": "rgb(95, 207, 152)",
     "year-3": "rgb(31, 174, 112)",
     "year-4": "rgb(0, 128, 79)",
+    ...objectColours,
   },
   dark: {
     page: "rgb(13, 13, 15)",
@@ -40,6 +52,7 @@ const colours: Record<Scheme, Record<string, string>> = {
     "year-2": "rgb(35, 132, 90)",
     "year-3": "rgb(47, 176, 120)",
     "year-4": "rgb(70, 217, 150)",
+    ...objectColours,
   },
 };
 
@@ -60,13 +73,15 @@ const readColours = (page: Page) =>
 /** DESIGN.md "Type": the scale's sizes at a given viewport width. */
 const clamp = (least: number, vw: number, most: number, width: number) => Math.min(most, Math.max(least, (vw / 100) * width));
 const scale = (width: number): Record<string, number> => ({
+  // The section heading's h2: clamp(40px, 2.2vw + 26px, 58px).
+  heading: Math.min(58, Math.max(40, 0.022 * width + 26)),
   opening: clamp(32, 3, 44, width),
   title: clamp(40, 4.4, 64, width),
   section: clamp(28, 2.4, 36, width),
   panel: clamp(22, 2, 28, width),
   employer: clamp(36, 3.6, 52, width),
   figure: clamp(28, 2.6, 38, width),
-  prose: width < 720 ? 18 : 19,
+  prose: width <= 720 ? 18 : 19,
   row: 18,
   link: 18,
   body: 16,

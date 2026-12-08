@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect } from "react";
+import { assemblyKind, assemblyProgress, smooth } from "@/components/parts/assembly";
+import { breakpoints } from "@/components/site/breakpoints";
+import { readingIndex } from "@/components/site/use-section-in-view";
+
+/**
+ * The page's scroll assembly (DESIGN.md "Motion"), mounted once by a page that has `[data-asm]` elements or section
+ * headings. Each `[data-asm]` element gets --a, 0 to 1, as it climbs the screen, and the stylesheets read their own
+ * stages from it; `data-asm-state` reads "assembling" only mid-assembly, so clips and masks never outlive it, and
+ * "whole" once it is whole, which it then stays. Focus inside something unassembled finishes it at once.
+ *
+ * In the same frame it marks the section heading being read with `data-here`, which draws its cobalt line, by the rule
+ * the header's links use (`readingIndex`), so the two always agree.
+ *
+ * Without script, before it runs and with reduced motion, nothing is written: the stylesheets read --a as 1, the end
+ * state, from the first frame. Should reduced motion come on mid-visit, everything still assembling finishes at once. Every position is read first and every value written after, once a frame, so the scroll
+ * never forces layout element by element, and nothing measured is kept between frames, so a resize cannot leave a stale
+ * answer.
+ */
+export function ScrollAssembly() {
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia(breakpoints.phone);
+    let pending = reduced.matches
+      ? []
+      : [...document.querySelectorAll<HTMLElement>("[data-asm]")].map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
+    const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
+
+    const write = (item: (typeof pending)[number], value: number) => {
+      if (value === item.written) return;
+      item.written = value;
+      item.element.style.setProperty("--a", smooth(value).toFixed(3));
+      item.element.dataset.asmState = value < 1 ? "assembling" : "whole";
+    };
+
+    let queued = 0;
+    const frame = () => {
+      queued = 0;
+      const height = window.innerHeight;
+      const screen = { height, phone: phone.matches, rest: document.documentElement.scrollHeight - height - window.scrollY };
+      const boxes = pending.map(({ element }) => element.getBoundingClientRect());
+      const tops = headings.map((heading) => heading.getBoundingClientRect().top);
+      const here = readingIndex(tops, screen);
+      pending.forEach((item, index) => write(item, assemblyProgress(boxes[index], item.kind, screen)));
+      // A thing that has assembled stays whole.
+      pending = pending.filter((item) => item.written < 1);
+      headings.forEach((heading, index) => heading.toggleAttribute("data-here", index === here));
+    };
+    let alive = true;
+    const queue = () => {
+      if (alive && !queued) queued = requestAnimationFrame(frame);
+    };
+    const finishAll = () => {
+      if (!reduced.matches) return;
+      pending.forEach((item) => write(item, 1));
+      pending = [];
+    };
+    const finishFocused = (event: FocusEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      for (let element = target?.closest<HTMLElement>("[data-asm]"); element; element = element.parentElement?.closest<HTMLElement>("[data-asm]")) {
+        const item = pending.find((entry) => entry.element === element);
+        if (item) write(item, 1);
+      }
+      pending = pending.filter((item) => item.written < 1);
+    };
+
+    frame();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    document.addEventListener("focusin", finishFocused);
+    reduced.addEventListener("change", finishAll);
+    // Late faces move what follows them, so measure again once they are in.
+    void document.fonts?.ready.then(queue);
+    return () => {
+      alive = false;
+      reduced.removeEventListener("change", finishAll);
+      cancelAnimationFrame(queued);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      document.removeEventListener("focusin", finishFocused);
+    };
+  }, []);
+
+  return null;
+}

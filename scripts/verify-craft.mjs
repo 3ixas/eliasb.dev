@@ -47,6 +47,7 @@ const motionTransitions = [
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
   [':root[data-theme-changing]', 'the theme changes'],
+  ['.section-heading__mark::after', "the current section's cobalt line draws under its heading (DESIGN.md \"Section headings\")"],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

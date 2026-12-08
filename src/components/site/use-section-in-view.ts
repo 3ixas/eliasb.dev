@@ -6,19 +6,27 @@ import { useEffect, useState } from "react";
 const READING_LINE = 1 / 3;
 
 /**
- * The id of the last section whose top has passed the reading line, or `ids[0]` (when `fallbackFirst`) / `null` above
- * the first. At the foot of the page the last section counts as in view, since a short one never reaches the line.
+ * Which of several sections, given their tops on the screen in page order, is the one being read: the last whose top has
+ * passed the reading line, or -1 above the first. At the foot of the page the last counts, since a short one never
+ * reaches the line. The header's links and the section headings (ScrollAssembly) both mark by it, so they agree. It reads
+ * nothing itself: the caller passes what it measured, so a frame that reads first and writes after stays that way.
  */
+export function readingIndex(tops: readonly (number | undefined)[], screen: { height: number; rest: number }): number {
+  // At the foot: no more than 2 px left to scroll.
+  if (screen.rest <= 2) return tops.length - 1;
+  const line = screen.height * READING_LINE;
+  return tops.findLastIndex((top) => top !== undefined && top <= line);
+}
+
+/** The id of the section being read, or `ids[0]` (when `fallbackFirst`) / `null` above the first. */
 function sectionInView(ids: readonly string[], fallbackFirst = false): string | null {
-  const atFoot = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  if (atFoot) return ids[ids.length - 1] ?? null;
-  const line = window.innerHeight * READING_LINE;
-  let current: string | null = fallbackFirst ? (ids[0] ?? null) : null;
-  for (const id of ids) {
-    const top = document.getElementById(id)?.getBoundingClientRect().top;
-    if (top !== undefined && top <= line) current = id;
-  }
-  return current;
+  const height = window.innerHeight;
+  const rest = document.documentElement.scrollHeight - height - window.scrollY;
+  const index = readingIndex(
+    ids.map((id) => document.getElementById(id)?.getBoundingClientRect().top),
+    { height, rest },
+  );
+  return index === -1 ? (fallbackFirst ? (ids[0] ?? null) : null) : ids[index];
 }
 
 /** Tracks which section id is currently in view across scroll, resize, and hash navigation; stays `null` on SSR. */
