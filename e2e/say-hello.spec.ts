@@ -289,7 +289,8 @@ test.describe("Say hello's scene", () => {
     await expect(section(page).locator(".say-hello__air")).toBeHidden();
   });
 
-  test("what ScrollAssembly measures holds under resize", async ({ page }) => {
+  test("what ScrollAssembly measures holds under resize", async ({ page, browserName }) => {
+    test.slow(browserName === "webkit", "CI's WebKit takes about a second to settle each scroll and resize on a long page, and the check settles 28 times");
     await page.goto("/");
     await hydrated(page);
     await page.evaluate(() => document.fonts.ready);

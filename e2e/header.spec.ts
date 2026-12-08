@@ -197,7 +197,8 @@ test.describe("The header", () => {
   });
 
   for (const route of ["/", "/work/bnp-paribas", "/resume", "/this-page-does-not-exist"]) {
-    test(`what the bar measures on ${route} holds under resize`, async ({ page }) => {
+    test(`what the bar measures on ${route} holds under resize`, async ({ page, browserName }) => {
+      test.slow(browserName === "webkit", "CI's WebKit takes about a second to settle each scroll and resize on a long page, and the check settles 28 times");
       await page.goto(route);
       await hydrated(page);
       const at = await page.evaluate(() => Math.round((document.documentElement.scrollHeight - innerHeight) / 2));
