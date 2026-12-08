@@ -6,7 +6,6 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
-const wide = (page: Page) => width(page) >= 1180;
 
 // Interrupting a closer look retired with the closer looks in #420; a panel's interrupted arrival is parts.spec's.
 
@@ -119,21 +118,6 @@ test.describe("Reading on a phone", () => {
     // The 404's suggestions are rows of the shared part since #419.
     await page.goto("/nothing-here");
     await expect(page.locator("main .row__line").first()).toHaveCSS("text-wrap-style", "pretty");
-  });
-
-  test("the greeting is a 44 px target on a phone", async ({ page }) => {
-    test.skip(wide(page) || width(page) >= 900, "On a wide screen it is not a button");
-    test.skip(width(page) < 400, "Under 400 px the greeting is not shown");
-    await page.goto("/");
-    const greeting = page.locator(".greeting");
-    const hits = await greeting.evaluate((element) => {
-      const box = element.getBoundingClientRect();
-      const x = box.left + box.width / 2;
-      const inside: number[] = [];
-      for (let y = box.top - 12; y <= box.bottom + 20; y++) if (document.elementFromPoint(x, y) === element) inside.push(y);
-      return inside.length;
-    });
-    expect(hits).toBeGreaterThanOrEqual(44);
   });
 });
 

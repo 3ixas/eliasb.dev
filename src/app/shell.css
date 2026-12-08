@@ -249,6 +249,13 @@ html:has([data-site]) {
     background-color 150ms var(--out);
 }
 
+/* Just above the menu, the five links are the row's tightest fit: they close up so the Eclipse stays inside the gutter. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .site-nav a {
+    padding: 0 6px;
+  }
+}
+
 .site-nav a[aria-current] {
   color: var(--ink);
 }
