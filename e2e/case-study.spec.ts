@@ -146,7 +146,9 @@ for (const slug of caseStudySlugs) {
       const measure = () => rail.locator("a").evaluateAll((els) => els.map((el) => ({ w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height })));
       const before = await measure();
       const target = page.locator("section#how-its-built");
-      await target.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 60));
+      // The rail marks the last section whose top has passed a third of the way down the screen (useSectionInView), so
+      // the section's top goes just past that line; a short section's neighbour would pass it too at a higher scroll.
+      await target.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3 + 24));
       const active = rail.locator('a[href="#how-its-built"]');
       await expect(active).toHaveAttribute("aria-current", "location");
       await expect.poll(measure).toEqual(before);

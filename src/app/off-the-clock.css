@@ -688,6 +688,13 @@ button.stretch-gh__day[data-selected] {
   margin-left: 16px;
 }
 
+/* On a phone the legend fits the column inside the 20 px gutter at 320 px. */
+@media (max-width: 720px) {
+  .stretch-gh__legend .stretch-gh__day[data-today] {
+    margin-left: 8px;
+  }
+}
+
 /* A line of parts with a dot between them (dot-line.tsx): each dot leads its part in a gutter the line clips, so a part
  * that starts a new line loses its dot. */
 .dot-line {

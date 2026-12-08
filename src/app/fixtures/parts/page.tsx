@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/story.css";
+import "@/app/ground.css";
 import { MeasurePair, MeasureSide } from "@/components/parts/measure";
 import { HeldScene } from "@/components/parts/held-scene";
 import { Count, OnView } from "@/components/parts/on-view";
