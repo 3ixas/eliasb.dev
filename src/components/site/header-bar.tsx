@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /** How far the page may scroll, in px, before the header's parts take their pills. */
 const SCROLLED = 2;
-/** How far one frame must scroll, in px, before the header goes away or comes back, so a tremor moves nothing. */
+/** How far the page must move one way, in px, before the header goes away or comes back, so a tremor moves nothing. */
 const TURN = 3;
 
 /**
@@ -25,6 +25,8 @@ export function HeaderBar({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     let lastY = window.scrollY;
     let away = false;
+    /** How far the page has moved since it last changed direction: down positive, up negative. */
+    let run = 0;
     let queued = 0;
 
     const frame = () => {
@@ -34,9 +36,11 @@ export function HeaderBar({ children }: { children: ReactNode }) {
       const room = root.scrollHeight - window.innerHeight;
       const step = y - lastY;
       lastY = y;
+      // A slow scroll moves a pixel or two a frame, so the distance adds up until the direction changes.
+      run = step === 0 || Math.sign(step) === Math.sign(run) ? run + step : step;
       if (y <= height) away = false;
-      else if (step > TURN) away = true;
-      else if (step < -TURN) away = false;
+      else if (run > TURN) away = true;
+      else if (run < -TURN) away = false;
       header.toggleAttribute("data-scrolled", y > SCROLLED);
       header.toggleAttribute("data-away", away);
       element.style.setProperty("--sp", Math.min(1, Math.max(0, y / Math.max(1, room))).toFixed(3));

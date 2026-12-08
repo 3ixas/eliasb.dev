@@ -119,6 +119,27 @@ test.describe("The header", () => {
     await expect(page.locator(".site-header__name")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   });
 
+  test("a slow scroll, a pixel a frame, still brings it back and sends it away", async ({ page }) => {
+    await page.goto("/");
+    await hydrated(page);
+    await scrollTo(page, 1600);
+    await expect(header(page)).toHaveAttribute("data-away", "");
+    // One pixel, then two frames, so the bar reads each step on its own: no single frame passes the 3 px turn.
+    const creep = (by: number) =>
+      page.evaluate(async (step) => {
+        for (let frame = 0; frame < 12; frame++) {
+          window.scrollBy({ top: step, behavior: "instant" });
+          await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+        }
+      }, by);
+    await creep(-1);
+    await expect(header(page)).not.toHaveAttribute("data-away", /.*/);
+    await expect(bar(page)).toBeInViewport();
+    await creep(1);
+    await expect(header(page)).toHaveAttribute("data-away", "");
+    await expect(bar(page)).not.toBeInViewport();
+  });
+
   test("never goes away while something in it has focus", async ({ page }) => {
     await page.goto("/");
     await hydrated(page);
