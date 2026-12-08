@@ -1,0 +1,116 @@
+/* PROTOTYPE · Endings options round (2026-12-07): Say hello and the 404. Shared by every page, on top of Take D (loaded
+   unmodified). 1. Holds and the short page.  2. Copy, the email's button.  3. The section miniatures, enlarged.
+   4. The visitor pass, printed.  5. Forced colours.
+   Every stage reads --a (0 to 1), written by endings.js; no script, ?still and reduced motion give --a = 1. */
+
+/* ---- 1. Holds, and the short page's heading (2026-12-07-archive/shared/archive.css, copied). ---- */
+.dl-hold main { opacity: 0 !important; }
+:root { --ctl-edge: #6f6d68; --brass: #9b7432; --paper-edge: #7a7872; --env-paper: #fbfaf7; --env-paper-end: #efece4; }
+:root[data-theme="dark"] { --ctl-edge: #8a8984; --brass: #d6aa5c; --paper-edge: #8a8984; --env-paper: #e7e5de; --env-paper-end: #d9d6cd; }
+h1.sec-h { display: flex; align-items: baseline; gap: .26em; width: fit-content; max-width: 100%; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 2.8vw + 26px, 68px); line-height: 1.02; letter-spacing: -0.028em; margin: 0; }
+.arc-top { padding-top: clamp(28px, 4vw, 56px); }
+.arc-note { font-family: var(--serif); font-size: clamp(20px, 1.2vw + 14px, 26px); line-height: 1.3; color: var(--muted); margin: 14px 0 0; max-width: 30ch; text-wrap: pretty; }
+.end-short { padding-bottom: clamp(56px, 7vw, 96px); }
+@media (max-width: 720px) { h1.sec-h { gap: .22em; } }
+
+/* A heading inside a new ending is assembled by endings.js ([data-end]); Take D's stages read its --a and .is-asm. */
+
+/* ---- 2. Copy: the site's CopyButton (src/components/site/copy-button.tsx). Both words share one grid cell, so pressing
+   it never shifts anything; without script it is not shown. ---- */
+.hcopy { position: relative; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1.5px solid var(--ctl-edge); background: var(--surface); color: var(--ink); font: 500 15px/1 var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease; }
+.hcopy:hover { border-color: var(--ink); }
+.hcopy:active { transform: scale(.97); }
+.hcopy:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hcopy__face { display: grid; }
+.hcopy__face > * { grid-area: 1 / 1; text-align: center; white-space: nowrap; }
+.hcopy__room { visibility: hidden; }
+.hcopy[data-copied] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.no-js [data-hcopy] { display: none; }
+
+/* Links that leave the page: the arrow is drawn beside the word and not read out. */
+.end-arrow { display: inline-block; margin-left: .3em; }
+
+/* Résumé, GitHub and LinkedIn as plain links (options 1 and 3). */
+.hlinks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
+.hlinks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; text-underline-offset: 5px; }
+.hlinks a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1.5px; }
+.hlinks a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ---- 3. The section miniatures from Take D's phone menu (take.css "Phones and narrow screens"), drawn at --m times
+   their size, with darker edges so each picture holds against its ground. ---- */
+.mini { position: relative; display: block; flex: none; width: calc(48px * var(--mz, 1)); height: calc(36px * var(--mz, 1)); }
+.mini b { position: absolute; display: block; }
+.mini--tiles b { width: calc(26px * var(--mz, 1)); height: calc(15px * var(--mz, 1)); border-radius: calc(4px * var(--mz, 1)); background: var(--c); box-shadow: 0 0 0 1px rgba(17, 17, 19, 0.35); }
+.mini--tiles b:nth-child(1) { left: 0; top: calc(1px * var(--mz, 1)); }
+.mini--tiles b:nth-child(2) { left: calc(20px * var(--mz, 1)); top: calc(11px * var(--mz, 1)); }
+.mini--tiles b:nth-child(3) { left: calc(6px * var(--mz, 1)); top: calc(21px * var(--mz, 1)); }
+.mini--strands b { left: calc(2px * var(--mz, 1)); height: calc(2.5px * var(--mz, 1)); border-radius: 2px; background: var(--c); }
+.mini--strands b:nth-child(1) { top: calc(7px * var(--mz, 1)); width: calc(40px * var(--mz, 1)); }
+.mini--strands b:nth-child(2) { top: calc(17px * var(--mz, 1)); width: calc(30px * var(--mz, 1)); }
+.mini--strands b:nth-child(3) { top: calc(27px * var(--mz, 1)); width: calc(36px * var(--mz, 1)); }
+.mini--week { display: flex; align-items: center; gap: calc(2px * var(--mz, 1)); }
+.mini--week b { position: static; width: calc(5px * var(--mz, 1)); height: calc(14px * var(--mz, 1)); border-radius: calc(2px * var(--mz, 1)); background: color-mix(in srgb, var(--ink) 58%, transparent); }
+.mini--week b:nth-child(odd) { height: calc(20px * var(--mz, 1)); }
+.mini--hello svg { position: absolute; left: calc(4px * var(--mz, 1)); top: calc(6px * var(--mz, 1)); width: calc(36px * var(--mz, 1)); height: calc(26px * var(--mz, 1)); overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+html[data-theme="dark"] .mini--tiles b { box-shadow: 0 0 0 1px rgba(241, 240, 236, 0.4); }
+html[data-theme="dark"] .mini [style*="#2c2c34"] { --c: #55556a !important; }
+html[data-theme="dark"] .mini [style*="#07535b"] { --c: #0f7f8a !important; }
+html[data-theme="dark"] .mini [style*="#2a211b"] { --c: #8a6a55 !important; }
+
+/* ---- 4. The visitor pass, printed (src/app/pass.css "The 404's visitor pass", its values copied). It is an object: its
+   printed colours hold in both themes; only its stock is a step darker in dark. ---- */
+.vp { --card: 184px; position: relative; display: block; flex: none; width: var(--card); font-size: calc(var(--card) / 14.5); color: #141416; }
+.vp__card { position: relative; display: block; height: 14.5em; overflow: hidden; border-radius: .8em; font-family: var(--sans); line-height: 1.2; text-align: left; background-color: var(--pass-stock); background-image: linear-gradient(180deg, var(--pass-stock), var(--pass-stock-end)); box-shadow: 0 0 0 .5px rgb(0 0 0 / .28), 0 1.5px 0 #c9c8c1, 0 3px 4px -1px rgb(0 0 0 / .22), 0 22px 30px -18px var(--pass-shadow), 0 44px 60px -36px var(--pass-shadow); }
+.vp__band { display: flex; align-items: flex-end; height: 4.9em; padding: 0 1.15em .7em; color: #141416; box-shadow: inset 0 -1px 0 rgb(0 0 0 / .14); }
+.vp__band span { font-family: var(--serif); font-optical-sizing: auto; font-size: max(24px, 1.41em); font-weight: 500; line-height: 1; letter-spacing: -.012em; }
+.vp__slot { position: absolute; top: .9em; left: 50%; width: 2.9em; height: .8em; margin-left: -1.45em; border-radius: .4em; background: var(--ground); box-shadow: inset 0 .1em .14em rgb(0 0 0 / .5), 0 .5px 0 rgb(255 255 255 / .35); }
+.vp__photo { position: absolute; left: 1.15em; top: 5.6em; width: 4.3em; height: 5.2em; overflow: hidden; border-radius: .3em; background: #e9e2d6; fill: #b9b8b1; box-shadow: 0 0 0 .5px rgb(0 0 0 / .25); }
+.vp__who { position: absolute; left: 6.15em; right: .8em; top: 5.5em; display: grid; }
+.vp__address { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; color: #4b4a46; font-family: var(--serif); font-optical-sizing: auto; font-size: 1.24em; font-weight: 500; line-height: 1.12; text-decoration-thickness: 1.5px; }
+.vp__foot { position: absolute; left: 1.15em; right: 1.15em; bottom: .78em; display: flex; justify-content: space-between; align-items: center; }
+.vp__status { font-size: max(13px, .76em); font-weight: 600; color: #4b4a46; }
+
+/* ---- The 404's words: the live page's sizes (src/app/story.css "The 404", tokens.css), in Take D's colours. ---- */
+.nf { padding-top: 64px; padding-bottom: clamp(72px, 8vw, 112px); }
+.nf__title { margin: 0; font-family: var(--serif); font-optical-sizing: auto; font-size: clamp(40px, 4.4vw, 64px); font-weight: 400; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.nf__line { max-width: 28em; margin: 18px 0 0; color: var(--muted); font-family: var(--serif); font-optical-sizing: auto; font-size: 19px; line-height: 1.35; }
+.nf__404 { color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1; }
+.nf__try-h { margin: 0 0 32px; font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; font-size: clamp(28px, 2.4vw, 36px); line-height: 1; letter-spacing: -.03em; }
+.nf__note { max-width: 28em; margin: -26px 0 32px; color: var(--muted); font-family: var(--serif); font-optical-sizing: auto; font-size: 19px; line-height: 1.35; }
+@media (max-width: 720px) { .nf { padding-top: 40px; } .nf__line, .nf__note { font-size: 18px; } }
+
+/* ---- 5. Forced colours: objects keep their print; controls take the system's. ---- */
+@media (forced-colors: active) {
+  .vp__card { forced-color-adjust: none; }
+  .hcopy { border-color: ButtonText; }
+  .hcopy[data-copied] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .mini { forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hcopy { transition: none; } }
+.still .hcopy { transition: none; }
+
+/* ---- The 404's held order (src/app/story.css): the pass where the missing line was, with "404" in cobalt at its foot. ---- */
+.nf-held__pass { display: flex; align-items: flex-end; gap: 16px; margin: 48px 0 0; }
+.nf-held__try { padding-top: 96px; }
+@media (max-width: 719.98px) { .nf-held__try { padding-top: 72px; } }
+
+/* ---- The five sections as pictures (404 options 2 and 3): the miniature, enlarged, in a small frame, then its name
+   and its line. ---- */
+.nf-pics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.nf-pic { display: grid; align-content: start; gap: 6px; margin: -10px; padding: 10px 10px 14px; border-radius: 22px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease; }
+.nf-pic:hover { background: var(--band); }
+.nf-pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nf-pic__frame { --mz: 2.3; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 8px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--hair-strong), 0 16px 30px -22px rgba(0, 0, 0, 0.45); transition: translate .3s var(--spring); }
+.nf-pic:is(:hover, :focus-visible) .nf-pic__frame { translate: 0 -3px; }
+.nf-pic__name { display: inline-flex; align-items: baseline; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.15; letter-spacing: -.015em; }
+.nf-pic__name .end-arrow { color: var(--muted); font-family: var(--sans); font-size: 15px; font-weight: 400; }
+.nf-pic__line { color: var(--muted); font-size: 15px; line-height: 1.4; text-wrap: pretty; }
+@media (max-width: 1023.98px) { .nf-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 719.98px) {
+  .nf-pics { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .nf-pic { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: center; align-content: center; }
+  .nf-pic__frame { --mz: 1.5; grid-row: span 2; margin: 0; }
+  .nf-pic__name { align-self: end; }
+  .nf-pic__line { align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-pic__frame { transition: none; } }

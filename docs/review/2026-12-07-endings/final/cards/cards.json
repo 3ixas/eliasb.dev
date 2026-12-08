@@ -1,0 +1,404 @@
+{
+  "summary": {
+    "pngs": 8,
+    "allExact": true,
+    "allUnder300KB": true,
+    "sizesKB": {
+      "home": 214.8,
+      "work-bnp-paribas": 190.1,
+      "work-joveen": 165.2,
+      "work-optegra": 201.3,
+      "things-i-make-threshold": 51.5,
+      "things-i-make-argus-risk": 57.5,
+      "things-i-make-flowtime": 133,
+      "things-i-make": 206.6
+    },
+    "lowestContrastP02": 4.97,
+    "contrastUnder45": [],
+    "smallestMainCap240": 7.15,
+    "mainUnder7At240": [],
+    "smallestSecondCap390": 6.97,
+    "wordsWithin40px": [],
+    "minEdge": 48,
+    "nameSurvivesCentreCrop": [
+      "work-bnp-paribas",
+      "work-joveen",
+      "work-optegra",
+      "things-i-make-threshold",
+      "things-i-make-argus-risk",
+      "things-i-make-flowtime",
+      "things-i-make"
+    ],
+    "nameCutByCentreCrop": [
+      "home"
+    ],
+    "factProblems": [],
+    "wordsNotFromSource": [],
+    "satoriProblems": [],
+    "stillsUsed": [
+      "argus-stream.png",
+      "dial-flowtime.png",
+      "jar-home.png",
+      "pass-bnp-paribas.png",
+      "pass-joveen.png",
+      "pass-optegra.png",
+      "tag-2026.png"
+    ]
+  },
+  "cards": [
+    {
+      "id": "home",
+      "alt": "Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own.",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 214.8,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "pass-bnp-paribas.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 6.29,
+        "worstPixel": 6.29,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 50,
+        "mainCap240": 7.15,
+        "mainCap240AtLeast7": true,
+        "secondPx": null,
+        "secondCap390": null,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": false,
+        "cut": [
+          "main",
+          "name"
+        ]
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "work-bnp-paribas",
+      "alt": "Role story · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 190.1,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "pass-bnp-paribas.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 4.97,
+        "worstPixel": 4.97,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 56,
+        "mainCap240": 8.01,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": []
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "work-joveen",
+      "alt": "Role story · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 165.2,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "pass-joveen.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 15.74,
+        "worstPixel": 15.74,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 56,
+        "mainCap240": 8.01,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": []
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "work-optegra",
+      "alt": "Role story · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 201.3,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "pass-optegra.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 6.35,
+        "worstPixel": 6.35,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 52,
+        "mainCap240": 7.44,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": []
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "things-i-make-threshold",
+      "alt": "Case study · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 51.5,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "jar-home.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 6.34,
+        "worstPixel": 6.34,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 64,
+        "mainCap240": 9.15,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": []
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "things-i-make-argus-risk",
+      "alt": "Case study · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 57.5,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "argus-stream.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 5.73,
+        "worstPixel": 5.73,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 64,
+        "mainCap240": 9.15,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 48,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": [
+          "mark",
+          "second"
+        ]
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "things-i-make-flowtime",
+      "alt": "Case study · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 133,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "dial-flowtime.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 12.51,
+        "worstPixel": 12.51,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 64,
+        "mainCap240": 9.15,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": [
+          "second"
+        ]
+      },
+      "facts": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "things-i-make",
+      "alt": "Things I make · Elias Bennett",
+      "width": 1200,
+      "height": 630,
+      "exact": true,
+      "kb": 206.6,
+      "under300KB": true,
+      "satori": {
+        "disallowed": [],
+        "sectionMark": false,
+        "images": [
+          "tag-2026.png"
+        ],
+        "nameOnCard": true
+      },
+      "capRatio": 0.715,
+      "contrast": {
+        "worstP02": 6.74,
+        "worstPixel": 6.63,
+        "under45": []
+      },
+      "small": {
+        "mainPx": 52,
+        "mainCap240": 7.44,
+        "mainCap240AtLeast7": true,
+        "secondPx": 30,
+        "secondCap390": 6.97,
+        "nameCap240": 2.86,
+        "smallestPx": 20
+      },
+      "safe": {
+        "minEdge": 64,
+        "within40": []
+      },
+      "centre": {
+        "mainSurvives": true,
+        "cut": [
+          "second"
+        ]
+      },
+      "facts": {
+        "unmatched": []
+      }
+    }
+  ]
+}

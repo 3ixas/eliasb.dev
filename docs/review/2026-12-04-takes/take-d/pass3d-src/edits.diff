@@ -1,0 +1,1954 @@
+--- src/components/parts/lanyard/models.ts
++++ models.ts
+@@ -6,6 +6,7 @@
+ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+ 
+ export const em = 1 / 14.5;
++// PROTOTYPE (Take D, round 11): the card is printed on both faces, and carries Take D's pins with their clutches.
+ /** The card's thickness against its width: a CR80 card is 0.76 mm on 54 mm. */
+ const THICKNESS = 0.76 / 54;
+ /** The card's material slots: its printed face, its plain back and its edge. */
+@@ -37,10 +38,39 @@
+   const position = geometry.getAttribute("position");
+   const uv = geometry.getAttribute("uv");
+   for (let i = lids.start + half; i < lids.start + lids.count; i++) uv.setXY(i, position.getX(i) + width / 2, (position.getY(i) + height / 2) / height);
++  // PROTOTYPE (Take D, round 11): the back is printed too, read from behind, so its print runs the other way across.
++  for (let i = lids.start; i < lids.start + half; i++) uv.setXY(i, width / 2 - position.getX(i), (position.getY(i) + height / 2) / height);
+   uv.needsUpdate = true;
+   return geometry;
+ }
+ 
++/** PROTOTYPE (Take D, round 11): how far the face and the back are from the card's middle, in card widths. */
++export const FACE_Z = THICKNESS / 2;
++
++/**
++ * PROTOTYPE (Take D, round 11): an enamel pin's back, where its post comes through the card: a butterfly clutch (a
++ * pinched brass plate with its two curled wings) on a short post, `size` card widths across, facing -z.
++ */
++export function clutchModel(brass: Material, size: number) {
++  const group = new Group();
++  // PROTOTYPE (Take D, round 12): was a plate with its wings sunk into it, which read as a flat gold block. Now a smaller,
++  // thinner plate, its two wings curled over its long sides (open towards the plate), and the post's tip between them.
++  const plate = new Mesh(new RoundedBoxGeometry(size, size * 0.56, size * 0.08, 2, size * 0.04), brass);
++  plate.position.z = -size * 0.04;
++  const r = size * 0.13;
++  const wing = new CylinderGeometry(r, r, size * 0.5, 14, 1, true, Math.PI * 0.3, Math.PI * 1.4);
++  for (const side of [-1, 1]) {
++    const curl = new Mesh(wing, brass);
++    curl.position.set(side * size * 0.3, 0, -size * 0.08 - r * 0.55);
++    group.add(curl);
++  }
++  const post = new Mesh(new CylinderGeometry(size * 0.05, size * 0.035, size * 0.34, 10), brass);
++  post.rotation.x = Math.PI / 2;
++  post.position.z = -size * 0.2;
++  group.add(plate, post);
++  return group;
++}
++
+ function roundedRect(shape: Shape, x: number, y: number, w: number, h: number, r: number) {
+   shape.moveTo(x + r, y);
+   shape.lineTo(x + w - r, y);
+--- src/components/parts/lanyard/physics.ts
++++ physics.ts
+@@ -46,9 +46,43 @@
+  * and springs back when let go. Measured against the card, not the strap, so a short strap on a phone gives as much. The
+  * give eases in and out over these times (s), so the card is never jerked.
+  */
+-const STRETCH = 1;
++// PROTOTYPE (Take D, round 11): was 1. The pull cord's resistance: a pull now moves the card about half as far as the
++// hand, so the click (`click`) is felt as a give.
++const STRETCH = 0.55;
+ const GIVE_IN = 0.03;
+ const GIVE_OUT = 0.45;
++/**
++ * PROTOTYPE (Take D, round 11): the loop sleeps sooner. Once nothing has disturbed the card for CALM_AFTER seconds, the
++ * air thickens by CALM_RATE a second, up to CALM_MAX, so the last millimetres of swing die out in a second or two
++ * instead of twenty; the swing itself, in its first seconds, is the site's. Still for STILL seconds, it sleeps.
++ */
++const CALM_AFTER = 1.6;
++const CALM_RATE = 3;
++const CALM_MAX = 9;
++const STILL = 0.35;
++/**
++ * PROTOTYPE (Take D, round 11): a pass has two faces. The facing torque turns the card to whichever face it is nearer
++ * (front or back), so a card thrown past edge-on settles on its back, as a real one does. A guided turn (a flick, the
++ * arrow keys, the arrival's glance at the back) eases the card round under a limited torque with its own damping, so it
++ * turns once and settles without spinning on.
++ */
++const TURN_LIMIT = 0.95;
++const TURN_DAMPING = 7;
++/**
++ * PROTOTYPE (Take D, round 12): a tap turns the card over in TURN_TIME seconds: the hand's turn follows an eased path
++ * (off at once, slowing into the far face) and the card follows the hand on a spring a little softer than the path, so
++ * it lags, catches up and swings a few degrees past before it settles. TURN_K and TURN_C are that spring (rad/s² per
++ * radian, per rad/s). A second turn while one is under way starts from where the card is, so it reverses at once.
++ */
++const TURN_TIME = 0.56;
++const TURN_K = 120;
++const TURN_C = 12.5;
++/**
++ * PROTOTYPE (Take D, round 12): let go after a pull, the strap takes its length back in RECOIL seconds rather than
++ * GIVE_OUT, so it throws the card up past where it hangs: the strap goes slack and bows, then catches the card again.
++ * (0.07 threw the card a third of its height above its rest at 1440; 0.11 keeps the bow and halves the throw.)
++ */
++const RECOIL = 0.11;
+ 
+ type Link = { a: number; b: number; length: number; mode: "rigid" | "rope" | "apart" };
+ 
+@@ -73,8 +107,23 @@
+   /** How far the strap is stretched now (1 is its own length), and how far the pull asks it to be. */
+   private give = 1;
+   private wantGive = 1;
++  // PROTOTYPE (Take D, round 11): see CALM_AFTER and TURN_LIMIT. `side` is the face to settle on (0 the front, π the
++  // back, counted round, so turns wind the strap); `yaw` follows the card's turn continuously; `peek` is a guided glance
++  // (an angle over time); `age` is the seconds since anything moved the card; `slack` is the pull cord's give.
++  private side = 0;
++  private yaw = 0;
++  private yawLast = 0;
++  private guided = false;
++  private peekAt: { t: number; length: number; angle: number } | null = null;
++  private age = 0;
++  private slack = 0;
++  private landing: { t: number; at: number; amount: number } | null = null;
++  // PROTOTYPE (Take D, round 12): the timed turn under way (see TURN_TIME), and how fast the strap takes its length back.
++  private turning: { from: number; to: number; t: number; length: number } | null = null;
++  private recoil = GIVE_OUT;
++  private settling = false;
+ 
+-  constructor(rest: Rest, shape: CardShape) {
++  constructor(rest: Rest, shape: CardShape, facing: 0 | 1 = 0) {
+     const { width, height, hangY } = shape;
+     this.room = width * STRETCH;
+     const depth = width / 2;
+@@ -109,8 +158,11 @@
+         this.set(index, { x: rest.crimp.x + (top.x - rest.crimp.x) * t, y: rest.crimp.y + (top.y - rest.crimp.y) * t, z: rest.crimp.z + (top.z - rest.crimp.z) * t });
+       });
+     });
+-    this.card.forEach((index, i) => this.set(index, add(rest.centre, this.local[i])));
++    // PROTOTYPE (Take D, round 12): a card already turned over (by a tap before the scene came, or before a resize) hangs on its back.
++    const flip = facing ? -1 : 1;
++    this.card.forEach((index, i) => this.set(index, add(rest.centre, { x: this.local[i].x * flip, y: this.local[i].y, z: this.local[i].z * flip })));
+     this.prev.set(this.pos);
++    if (facing) this.side = this.yaw = this.yawLast = Math.PI;
+ 
+     // A card particle weighs enough that the card's centre of mass is its centre: the slot is above it, the corners below.
+     const cornerMass = 1;
+@@ -171,8 +223,91 @@
+       this.prev[i + 2] = p.z - vz * STEP;
+     });
+     this.still = 0;
++    this.age = 0;
+   }
+ 
++  /**
++   * PROTOTYPE (Take D, round 11): a small push that adds to the card's motion rather than setting it (the draught of the
++   * page scrolling past, a pointer brushing by, a finger landing on it). `velocity` in card widths a second.
++   */
++  nudge(velocity: Vec3, spin = 0) {
++    const centre = this.cardCentre();
++    this.card.forEach((index) => {
++      const i = index * 3;
++      const p = this.get(index);
++      this.prev[i] -= (velocity.x + spin * (p.z - centre.z)) * STEP;
++      this.prev[i + 1] -= velocity.y * STEP;
++      this.prev[i + 2] -= (velocity.z - spin * (p.x - centre.x)) * STEP;
++    });
++    this.still = 0;
++    this.age = 0;
++  }
++
++  /**
++   * PROTOTYPE (Take D, round 11, timed in round 12): turns the card over, one way (+1) or the other (-1), from the face
++   * it is settling on (or `from`), in TURN_TIME from wherever it is now; a glance under way gives way to it.
++   */
++  turn(direction: 1 | -1, from = this.side) {
++    this.side = from + Math.PI * direction;
++    const left = Math.abs(this.side - this.yaw);
++    this.turning = { from: this.yaw, to: this.side, t: 0, length: Math.max(0.22, TURN_TIME * Math.min(1.25, left / Math.PI)) };
++    this.peekAt = null;
++    this.guided = this.settling = true;
++    this.still = 0;
++    this.age = 0;
++  }
++
++  /** PROTOTYPE (Take D, round 11): the turn (rad) the card is settling on; a flick turns over from it. */
++  get settlesOn() {
++    return this.side;
++  }
++
++  /** PROTOTYPE (Take D, round 11): which face is towards the viewer once the card settles: 0 the front, 1 the back. */
++  get facing(): 0 | 1 {
++    return (((Math.round(this.side / Math.PI) % 2) + 2) % 2) as 0 | 1;
++  }
++
++  /** PROTOTYPE (Take D, round 11): the card's turn now, in radians from its front, counted round. */
++  get turned() {
++    return this.yaw;
++  }
++
++  /** PROTOTYPE (Take D, round 11): a guided glance: turns `angle` (rad) and back over `length` seconds. */
++  peek(angle: number, length: number) {
++    this.peekAt = { t: 0, length, angle };
++    this.guided = true;
++    this.still = 0;
++    this.age = 0;
++  }
++
++  /** PROTOTYPE (Take D, round 11): the pull cord's click: while held, the strap gives `units` more, at once. */
++  click(units: number) {
++    this.slack = units;
++    this.age = 0;
++  }
++
++  /** PROTOTYPE (Take D, round 11): for the captures only: turns the card to `angle` (rad from its front) and keeps it there. */
++  aim(angle: number) {
++    this.side = angle;
++    this.turning = null;
++    this.settling = false;
++    this.guided = true;
++    this.still = 0;
++    this.age = 0;
++  }
++
++  /**
++   * PROTOTYPE (Take D, round 11): the arrival's catch. `seconds` after a drop, as the strap takes the card's weight, it
++   * gives by `amount` of its length for a moment and takes it back over GIVE_OUT, so the card lands with weight.
++   */
++  catchAt(seconds: number, amount: number) {
++    this.landing = { t: 0, at: seconds, amount };
++  }
++
++  private nearestSide() {
++    return Math.round(this.yaw / Math.PI) * Math.PI;
++  }
++
+   /** The card's frame: its centre, and its x (right), y (up) and z (out of the face) axes in world space. */
+   frame() {
+     const [s, l, r] = this.card.map((index) => this.get(index));
+@@ -198,6 +333,11 @@
+     const reach = this.strapLength + this.clipLength + distance(point, o);
+     this.grab = { weights: [1 - weights.x - weights.y - weights.z, weights.x, weights.y, weights.z], target, reach };
+     this.still = 0;
++    // PROTOTYPE (Take D, round 11): a hand overrides any guided turn.
++    this.age = 0;
++    this.guided = this.settling = false;
++    this.turning = null;
++    this.peekAt = null;
+   }
+ 
+   move(target: Vec3) {
+@@ -207,6 +347,12 @@
+   release() {
+     this.grab = null;
+     this.wantGive = 1;
++    // PROTOTYPE (Take D, round 12): a stretched strap recoils (see RECOIL).
++    this.recoil = this.give > 1.02 ? RECOIL : GIVE_OUT;
++    // PROTOTYPE (Take D, round 11): let go, the card settles on the face it is nearer; the give goes with the hand.
++    this.slack = 0;
++    this.age = 0;
++    this.side = this.nearestSide();
+   }
+ 
+   get held() {
+@@ -215,11 +361,13 @@
+ 
+   /** True once nothing has moved for a second, the card is not held and the strap is back to its length: the loop can sleep. */
+   get asleep() {
+-    return !this.grab && this.give === 1 && this.still > 1 / STEP;
++    // PROTOTYPE (Take D, round 11): was `this.still > 1 / STEP`; see STILL. A guided turn is never asleep.
++    return !this.grab && this.give === 1 && !this.guided && this.still > STILL / STEP;
+   }
+ 
+   wake() {
+     this.still = 0;
++    this.age = 0;
+   }
+ 
+   /**
+@@ -244,16 +392,30 @@
+   step() {
+     const { pos, prev, inverseMass } = this;
+     // The strap's give follows the pull, quickly while held and more slowly as it springs back.
+-    if (this.grab) this.wantGive = this.pulled(this.grab);
+-    const ease = this.wantGive > this.give ? GIVE_IN : GIVE_OUT;
++    // PROTOTYPE (Take D, round 11): plus the pull cord's click, `slack`.
++    if (this.grab) this.wantGive = this.pulled(this.grab) + this.slack / this.strapLength;
++    else if (this.landing) {
++      const landing = this.landing;
++      landing.t += STEP;
++      if (landing.t >= landing.at) this.wantGive = landing.t < landing.at + 0.07 ? 1 + landing.amount : 1;
++      if (landing.t >= landing.at + 0.07) this.landing = null;
++    }
++    const ease = this.wantGive > this.give ? GIVE_IN : this.grab ? GIVE_OUT : this.recoil;
+     this.give += (this.wantGive - this.give) * Math.min(1, STEP / ease);
+-    if (Math.abs(this.give - this.wantGive) < 1e-4) this.give = this.wantGive;
++    if (Math.abs(this.give - this.wantGive) < 1e-4) {
++      this.give = this.wantGive;
++      if (this.give === 1) this.recoil = GIVE_OUT;
++    }
+     const aim = this.grab && this.withinReach(this.grab);
+     const card = new Set(this.card);
+     let fastest = 0;
++    // PROTOTYPE (Take D, round 11): see CALM_AFTER.
++    this.age += STEP;
++    if (this.peekAt) this.age = 0;
++    const calm = this.grab ? 0 : Math.min(CALM_MAX, Math.max(0, (this.age - CALM_AFTER) * CALM_RATE));
+     for (let index = 0; index < inverseMass.length; index++) {
+       if (inverseMass[index] === 0) continue;
+-      const keep = 1 - (card.has(index) ? CARD_DAMPING : STRAP_DAMPING) * STEP;
++      const keep = 1 - ((card.has(index) ? CARD_DAMPING : STRAP_DAMPING) + calm) * STEP;
+       const i = index * 3;
+       for (let k = 0; k < 3; k++) {
+         const velocity = (pos[i + k] - prev[i + k]) * keep;
+@@ -272,10 +434,45 @@
+ 
+   /** Turns the card back towards the viewer about the vertical axis through its centre, as an angular acceleration. */
+   private face() {
+-    if (this.grab) return;
++    // PROTOTYPE (Take D, round 11): the turn is followed round (held or not), and the card is turned to its `side`
++    // (front or back) rather than always to its front; a guided turn limits the torque and damps the turn's speed.
+     const { centre, x } = this.frame();
+-    const yaw = Math.atan2(x.z, x.x);
+-    const angle = FACING * yaw * STEP * STEP;
++    const now = Math.atan2(x.z, x.x);
++    const delta = wrap(now - this.yawLast);
++    this.yawLast = now;
++    this.yaw += delta;
++    if (this.grab) return;
++    let target = this.side;
++    // PROTOTYPE (Take D, round 12): the timed turn: the hand's path and its speed (see TURN_TIME).
++    let rate = 0;
++    if (this.turning) {
++      const turn = this.turning;
++      turn.t += STEP;
++      const u = Math.min(1, turn.t / turn.length);
++      const span = turn.to - turn.from;
++      const rest = 1 - u;
++      target = turn.from + span * (1 - rest * rest * rest);
++      rate = (span * 3 * rest * rest) / turn.length;
++      if (u >= 1) this.turning = null;
++    }
++    if (this.peekAt) {
++      const peek = this.peekAt;
++      peek.t += STEP;
++      const u = Math.min(1, peek.t / peek.length);
++      target += peek.angle * Math.sin(Math.PI * u) ** 2;
++      if (u >= 1) this.peekAt = null;
++    }
++    const error = this.yaw - target;
++    let acceleration = -FACING * error;
++    if (this.guided && this.settling) {
++      // PROTOTYPE (Take D, round 12): a tapped turn, and its settling on the far face, on the turn's own spring.
++      acceleration = -TURN_K * error - TURN_C * (delta / STEP - rate);
++      if (!this.turning && Math.abs(error) < 0.02 && Math.abs(delta / STEP) < 0.15) this.guided = this.settling = false;
++    } else if (this.guided) {
++      acceleration = -FACING * Math.max(-TURN_LIMIT, Math.min(TURN_LIMIT, error)) - TURN_DAMPING * (delta / STEP);
++      if (!this.peekAt && Math.abs(error) < 0.02 && Math.abs(delta / STEP) < 0.15) this.guided = false;
++    }
++    const angle = -acceleration * STEP * STEP;
+     const cos = Math.cos(angle);
+     const sin = Math.sin(angle);
+     for (const index of this.card) {
+@@ -335,6 +532,8 @@
+ export const distance = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+ export const midpoint = (a: Vec3, b: Vec3): Vec3 => scale(add(a, b), 0.5);
+ export const normalise = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(a.x, a.y, a.z) || 1));
++/** PROTOTYPE (Take D, round 11): an angle brought into (-π, π]. */
++const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+ 
+ /** Solves a·u + b·v + c·w = p for (u, v, w), by Cramer's rule. */
+ function solveAffine(a: Vec3, b: Vec3, c: Vec3, p: Vec3): Vec3 {
+--- src/components/parts/lanyard/hanging.ts
++++ hanging.ts
+@@ -3,17 +3,22 @@
+  * moves them. The scene lays it where its printed card is and draws it each frame; materials shared between passes (the
+  * stock, the metal) are the scene's.
+  */
+-import { CanvasTexture, Matrix4, Mesh, MeshPhysicalMaterial, SRGBColorSpace, Vector3, type Group, type Material, type Texture } from "three";
+-import { paintPrint, type Print } from "./face";
+-import { BACK, CLIP, EDGE, FACE, SLOT, cardGeometry, clipModel } from "./models";
++import { CanvasTexture, CircleGeometry, DoubleSide, Group, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Texture, Vector3, type Material } from "three";
++import { paintPrint, type Pin, type Print } from "./face";
++import { BACK, CLIP, EDGE, FACE, FACE_Z, SLOT, cardGeometry, clipModel, clutchModel } from "./models";
+ import { Lanyard, add, cross, dot, normalise, scale, sub, type Vec3 } from "./physics";
+ import { Strap } from "./strap";
+ 
+-/** How far the plies open from vertical, each way (DESIGN.md "The staff pass"). */
+-const SPREAD = (4.5 * Math.PI) / 180;
++/** How far the plies open from vertical, each way (DESIGN.md "The staff pass"). PROTOTYPE (Take D, round 12): was 4.5°;
++ *  with more strap in view, a little wider, so both plies read as a lanyard's two sides rather than one band. */
++const SPREAD = (6 * Math.PI) / 180;
+ 
+ export type Shared = {
+   back: Material;
++  /** PROTOTYPE (Take D, round 11): the pins' brass, for their clutches on the back. */
++  brass: Material;
++  /** PROTOTYPE (Take D, round 11): the laminate's finish, for the face and the printed back. */
++  look: Look;
+   edge: Material;
+   metal: Material;
+   rivet: Material;
+@@ -29,8 +34,6 @@
+   readonly card: Mesh;
+   readonly clip: Group;
+   readonly plies: readonly [Strap, Strap];
+-  /** The homepage's pass is a link to its employer in Work; a Role story's is not. */
+-  readonly link: HTMLAnchorElement | null;
+   /** The printed card it takes the place of. */
+   readonly printed: HTMLElement;
+   lanyard!: Lanyard;
+@@ -38,7 +41,14 @@
+   private readonly aspect: number;
+   private readonly face: MeshPhysicalMaterial;
+   private readonly foil: HTMLImageElement | null;
+-  private readonly textures: [CanvasTexture, CanvasTexture, CanvasTexture];
++  private readonly textures: [CanvasTexture];
++  // PROTOTYPE (Take D, round 12): the hologram is its own disc of foil laid on the print (see holoDisc).
++  private readonly holo: Mesh | null;
++  // PROTOTYPE (Take D, round 11): the printed back, and the pins with their clutches, which stand on the card.
++  private readonly backFace: MeshPhysicalMaterial;
++  private readonly backTexture: CanvasTexture;
++  private readonly pinned = new Group();
++  private readonly shared: Shared;
+ 
+   static async paint(pass: HTMLElement, shared: Shared) {
+     return new HangingPass(pass, await paintPrint(pass, shared.foil), shared);
+@@ -48,38 +58,29 @@
+     const printed = pass.querySelector<HTMLElement>(".pass__card");
+     if (!printed) throw new Error("The pass has no card");
+     this.printed = printed;
+-    this.link = pass instanceof HTMLAnchorElement ? pass : null;
+     this.aspect = print.aspect;
+     this.foil = shared.foil;
++    this.shared = shared;
+ 
+     const colour = new CanvasTexture(print.canvas);
+     colour.colorSpace = SRGBColorSpace;
+     colour.anisotropy = shared.anisotropy;
+-    const surface = new CanvasTexture(print.surface);
+-    const foil = new CanvasTexture(print.foil);
+-    this.textures = [colour, surface, foil];
+-    // A laminated card: satin print under a glossy film. Where the hologram is, the print is metal foil under a thin film whose
+-    // thickness varies across the disc, so it changes colour as the card turns (the maps are painted in face.ts).
+-    this.face = new MeshPhysicalMaterial({
+-      map: colour,
+-      roughness: 1,
+-      roughnessMap: surface,
+-      metalness: 1,
+-      metalnessMap: surface,
+-      clearcoat: 0.6,
+-      clearcoatRoughness: 0.18,
+-      iridescence: 1,
+-      iridescenceMap: foil,
+-      iridescenceThicknessMap: foil,
+-      iridescenceThicknessMinimum: 250,
+-      iridescenceThicknessMaximum: 750,
+-      iridescenceIOR: 1.6,
+-      envMap: shared.environment,
+-      envMapIntensity: 0.6,
+-    });
++    this.textures = [colour];
++    // A laminated card: satin print under a glossy film.
++    // PROTOTYPE (Take D, round 12): the print is plain satin (was metal and thin film over the whole face, by maps that
++    // were zero everywhere but the hologram); the hologram is a disc of its own (holoDisc), so the face's shading is cheaper.
++    this.face = new MeshPhysicalMaterial({ map: colour, roughness: 0.5, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.18, envMap: shared.environment, envMapIntensity: 0.6 });
++    // PROTOTYPE (Take D, round 11): the laminate's finish comes from Look (see scene.ts), and the back is printed.
++    laminate(this.face, shared.look);
++    this.backTexture = new CanvasTexture(print.back);
++    this.backTexture.colorSpace = SRGBColorSpace;
++    this.backTexture.anisotropy = shared.anisotropy;
++    this.backFace = new MeshPhysicalMaterial({ map: this.backTexture, envMap: shared.environment });
++    laminate(this.backFace, shared.look);
++    this.backFace.roughness = shared.look.printRoughness;
+     const materials: Material[] = [];
+     materials[FACE] = this.face;
+-    materials[BACK] = shared.back;
++    materials[BACK] = this.backFace;
+     materials[EDGE] = shared.edge;
+     this.card = new Mesh(cardGeometry(this.aspect), materials);
+     this.card.castShadow = true;
+@@ -88,21 +89,55 @@
+     this.clip.matrixAutoUpdate = false;
+     const fabric = shared.fabric(getComputedStyle(pass).getPropertyValue("--lanyard").trim() || "#0b6b47");
+     this.plies = [new Strap(fabric, -0.6), new Strap(fabric, 0.6)];
++    this.card.add(this.pinned);
++    this.pin(print.pins);
++    this.holo = print.holo ? holoDisc(print.holo, this.aspect, shared) : null;
++    if (this.holo) this.card.add(this.holo);
+   }
+ 
++  /**
++   * PROTOTYPE (Take D, round 11): Take D's pins as enamel pins on the band: each its drawing, die-cut, standing a little
++   * proud of the face on a brass edge, under a glossy enamel coat with its gold parts metal; and behind the card, where
++   * each post comes through, its butterfly clutch.
++   */
++  private pin(pins: Pin[]) {
++    this.pinned.children.forEach((part) => part.traverse((mesh) => {
++      if (!(mesh instanceof Mesh)) return;
++      mesh.geometry.dispose();
++      if (mesh.userData.own) [mesh.material].flat().forEach((material: Material & { map?: Texture | null; metalnessMap?: Texture | null }) => { material.map?.dispose(); material.metalnessMap?.dispose(); material.dispose(); });
++    }));
++    this.pinned.clear();
++    const { look, brass, environment } = this.shared;
++    for (const pin of pins) {
++      const { colour, finish } = enamel(pin.image);
++      const x = pin.x - 0.5;
++      const y = (0.5 - pin.y) * this.aspect;
++      const top = new MeshPhysicalMaterial({ map: colour, metalness: 1, metalnessMap: finish, roughness: 1, roughnessMap: finish, clearcoat: 1, clearcoatRoughness: 0.08, alphaTest: 0.5, envMap: environment, envMapIntensity: look.pinEnv });
++      const edge = new MeshStandardMaterial({ map: colour, color: 0x6e5216, metalness: 0.85, roughness: 0.35, alphaTest: 0.5, side: DoubleSide, envMap: environment, envMapIntensity: look.pinEnv });
++      const face = new Mesh(new PlaneGeometry(pin.w, pin.h * this.aspect), top);
++      face.position.set(x, y, FACE_Z + look.pinLift);
++      const rim = new Mesh(new PlaneGeometry(pin.w * 1.05, pin.h * this.aspect * 1.05), edge);
++      rim.position.set(x + 0.0012, y - 0.0016, FACE_Z + look.pinLift * 0.35);
++      const clutch = clutchModel(brass, pin.w * 0.36);
++      clutch.position.set(x, y, -FACE_Z);
++      face.userData.own = rim.userData.own = true;
++      this.pinned.add(face, rim, clutch);
++    }
++  }
++
+   get meshes() {
+     return [this.card, this.clip, ...this.plies.map((ply) => ply.mesh)];
+   }
+ 
+   /** Hangs the pass at rest with its card's centre at `centre`, `size` units wide, its plies leaving the view at `top`. */
+-  layout(centre: Vec3, size: number, top: number) {
++  layout(centre: Vec3, size: number, top: number, facing: 0 | 1 = 0) {
+     this.size = size;
+     const height = size * this.aspect;
+     const hangY = height / 2 - SLOT * size;
+     const crimp = add(centre, { x: 0, y: hangY + CLIP * size, z: 0 });
+     const rise = top - crimp.y;
+     const anchors = [-1, 1].map((side) => ({ x: crimp.x + side * Math.tan(SPREAD) * rise, y: top, z: 0 })) as [Vec3, Vec3];
+-    this.lanyard = new Lanyard({ anchors, crimp, centre }, { width: size, height, hangY });
++    this.lanyard = new Lanyard({ anchors, crimp, centre }, { width: size, height, hangY }, facing);
+     this.plies.forEach((ply) => (ply.scale = size));
+   }
+ 
+@@ -127,16 +162,34 @@
+   /** Paints the card again, for a change of theme (its stock is a step darker in dark). */
+   async reprint() {
+     const print = await paintPrint(this.pass, this.foil);
+-    [print.canvas, print.surface, print.foil].forEach((image, i) => {
++    [print.canvas].forEach((image, i) => {
+       this.textures[i].image = image;
+       this.textures[i].needsUpdate = true;
+     });
++    // PROTOTYPE (Take D, round 11): the back and the pins too.
++    this.backTexture.image = print.back;
++    this.backTexture.needsUpdate = true;
++    this.pin(print.pins);
+   }
+ 
++  /** PROTOTYPE (Take D, round 11): the card's lower edge, at rest, as a fraction of its width below its centre. */
++  get halfHeight() {
++    return this.aspect / 2;
++  }
++
+   dispose() {
++    this.pin([]);
+     for (const mesh of this.meshes) mesh.traverse((part) => part instanceof Mesh && part.geometry.dispose());
+     this.face.dispose();
++    this.backFace.dispose();
++    this.backTexture.dispose();
+     this.textures.forEach((texture) => texture.dispose());
++    if (this.holo) {
++      this.holo.geometry.dispose();
++      const material = this.holo.material as MeshPhysicalMaterial;
++      [material.map, material.roughnessMap, material.iridescenceMap].forEach((texture) => texture?.dispose());
++      material.dispose();
++    }
+   }
+ }
+ 
+@@ -148,3 +201,92 @@
+   object.matrix.copy(basis.makeBasis(v(x), v(y), v(z)).scale(new Vector3(size, size, size)).setPosition(at.x, at.y, at.z));
+   object.matrixWorldNeedsUpdate = true;
+ }
++
++/**
++ * PROTOTYPE (Take D, round 11): the laminate. The print is satin under a clear film (clearcoat) that carries a soft, moving
++ * sheen; Look sets how glossy and how much of the room it shows.
++ */
++export type Look = {
++  /** PROTOTYPE (Take D, round 12): the hologram's light from the room, and its film's thinnest and thickest (nm). */
++  holoEnv: number;
++  holoFilm: [number, number];
++  clearcoat: number;
++  clearcoatRoughness: number;
++  faceEnv: number;
++  printRoughness: number;
++  printSpecular: number;
++  pinEnv: number;
++  pinLift: number;
++};
++
++function laminate(material: MeshPhysicalMaterial, look: Look) {
++  material.clearcoat = look.clearcoat;
++  material.clearcoatRoughness = look.clearcoatRoughness;
++  material.envMapIntensity = look.faceEnv;
++  // The print itself is ink on paper: it reflects little of the room; the film over it carries the sheen.
++  material.specularIntensity = look.printSpecular;
++}
++
++/**
++ * PROTOTYPE (Take D, round 11): an enamel pin's colour and finish from its drawing. The finish map puts roughness in green
++ * and metalness in blue (as three.js reads them): the drawing's gold (its stamped brass) is metal and smoother; its
++ * enamel colours are not metal.
++ */
++function enamel(image: HTMLImageElement) {
++  const size = 128;
++  const canvas = document.createElement("canvas");
++  canvas.width = canvas.height = size;
++  const context = canvas.getContext("2d")!;
++  context.drawImage(image, 0, 0, size, size);
++  const finish = document.createElement("canvas");
++  finish.width = finish.height = size;
++  const paint = finish.getContext("2d")!;
++  const data = context.getImageData(0, 0, size, size).data;
++  const out = paint.createImageData(size, size);
++  for (let i = 0; i < data.length; i += 4) {
++    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
++    const gold = r > 140 && g > 95 && b < 150 && r - b > 60 && r - g < 95 && g - b > 25;
++    out.data[i] = 0;
++    out.data[i + 1] = gold ? 70 : 115;
++    out.data[i + 2] = gold ? 235 : 0;
++    out.data[i + 3] = 255;
++  }
++  paint.putImageData(out, 0, 0);
++  const colour = new CanvasTexture(canvas);
++  colour.colorSpace = SRGBColorSpace;
++  return { colour, finish: new CanvasTexture(finish) };
++}
++
++/**
++ * PROTOTYPE (Take D, round 12): the hologram, a disc of metal foil laid on the print. Its engraved guilloche (face.ts) sets
++ * where it is rougher and how thick its film is, so face-on it shows the silver pattern with a little colour, and as the
++ * card turns a band of colour sweeps across it. Only this disc pays for the foil's shading, not the whole face.
++ */
++function holoDisc(holo: NonNullable<Print["holo"]>, aspect: number, shared: Shared) {
++  const colour = new Texture(holo.image);
++  colour.colorSpace = SRGBColorSpace;
++  colour.anisotropy = shared.anisotropy;
++  colour.needsUpdate = true;
++  const surface = new CanvasTexture(holo.surface);
++  const film = new CanvasTexture(holo.film);
++  const material = new MeshPhysicalMaterial({
++    map: colour,
++    metalness: 1,
++    roughness: 1,
++    roughnessMap: surface,
++    clearcoat: shared.look.clearcoat,
++    clearcoatRoughness: shared.look.clearcoatRoughness,
++    iridescence: 1,
++    iridescenceMap: film,
++    iridescenceThicknessMap: film,
++    iridescenceThicknessMinimum: shared.look.holoFilm[0],
++    iridescenceThicknessMaximum: shared.look.holoFilm[1],
++    iridescenceIOR: 1.6,
++    envMap: shared.environment,
++    envMapIntensity: shared.look.holoEnv,
++  });
++  material.userData.film = film;
++  const disc = new Mesh(new CircleGeometry(holo.r, 48), material);
++  disc.position.set(holo.x - 0.5, (0.5 - holo.y) * aspect, FACE_Z + 0.0004);
++  return disc;
++}
+--- src/components/parts/lanyard/scene.ts
++++ scene.ts
+@@ -6,12 +6,37 @@
+  *
+  * A mouse or pen takes hold of a card at once. A touch takes hold only after a short press, so a swipe across the passes
+  * scrolls the page or the rail as before. A press that does not drag follows the pass's link, if it has one.
++ * (PROTOTYPE, round 12: no longer; see below.)
++ *
++ * PROTOTYPE (Take D, round 11), marked where it differs from the site's scene.ts:
++ * PROTOTYPE (Take D, round 12):
++ * - A tap or a click on the card (or its strap) turns it over, and the next turns it back: a press that moves less than
++ *   SLOP and lets go within TAP_MS. A press that moves is a hold (a swing, a pull, a flick). Touch no longer takes hold by
++ *   waiting; the pass is a button, so Enter and Space turn it too (mount.js).
++ * - The canvas reaches above the stage by the stage's --rise, where the strap fades in, so the lanyard comes from above
++ *   rather than stopping at the stage's edge.
++ * - The shadow is cast and received only round the card (its own camera and wall follow it), on a 256 px map.
++ * - A press inside the card's resting box counts as on the card, so a second tap lands even while it is edge-on.
++ * - The light is a small studio (studio(), Look): a soft box high to the left, a strip to the right, a dim room, so the
++ *   laminate shows a soft sheen that moves as the card turns, rather than a grey haze over the whole print. In the dark,
++ *   the wall behind the card takes a faint pool of the same light, and the card is the lit thing in it.
++ * - The card's shadow falls on a wall behind it, far enough back for the card to turn over, and grows softer and fainter as the card swings away from it.
++ * - A card has two printed faces and settles on whichever is nearer; a flick, the arrow keys (mount.js) or the first
++ *   arrival's glance turn it over (physics.ts). Take D's pins stand on it as enamel pins (hanging.ts).
++ * - Touch: a deliberate pull down on the card or the strap takes hold at once, a sideways drag too; a quick swipe still
++ *   scrolls. Pulled past the cord's reach the card resists, then gives with a click, and the clip glints: the pull cord.
++ * - The page scrolling past and a mouse brushing by nudge the card a little; the loop then sleeps within seconds.
++ * - A held card is lifted above the page's next section; the focus ring follows the card as drawn (an SVG over the canvas).
+  */
+ import {
+   AmbientLight,
++  BackSide,
++  BufferAttribute,
++  CanvasTexture,
+   Color,
+   DirectionalLight,
+   Mesh,
++  MeshBasicMaterial,
+   MeshPhysicalMaterial,
+   MeshStandardMaterial,
+   NeutralToneMapping,
+@@ -22,22 +47,25 @@
+   Raycaster,
+   Scene,
+   ShadowMaterial,
++  SphereGeometry,
+   SRGBColorSpace,
+   VSMShadowMap,
+   Vector2,
+   Vector3,
+   WebGLRenderer,
+ } from "three";
+-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+-import { HangingPass } from "./hanging";
++import { HangingPass, type Look as Laminate } from "./hanging";
++import { FACE_Z, em } from "./models";
+ import { STEP, type Vec3 } from "./physics";
+ import { createWebbing, strapMaterial } from "./strap";
+ 
+ /** The camera's vertical field of view: long, so the cards are not distorted near the edges of the view. */
+ const FOV = 20;
+-/** How long a touch rests on a card before it takes hold, and how far a press may wander and still be a tap. */
+-const HOLD_MS = 250;
++/** How far a press may wander and still be a tap. PROTOTYPE (Take D, round 12): and how long it may last; touch no longer
++ *  takes hold by resting (was HOLD_MS, 250 ms), only by moving. */
+ const SLOP = 8;
++const TOUCH_SLOP = 10;
++const TAP_MS = 650;
+ /** A frame that takes longer than this (ms) is drawn on the processor, not a graphics chip. */
+ const SLOW = 50;
+ /** How far the canvas draws below its stage: as far as the rails' clip lets a card hang (opening.css, story.css). At the sides it reaches the window's edges. */
+@@ -55,6 +83,55 @@
+   { velocity: { x: 0.16, y: 0, z: -0.45 }, spin: 1.3 },
+ ];
+ 
++/**
++ * PROTOTYPE (Take D, round 11): the look, in one place. `wall` is how far behind the card its shadow falls (card widths),
++ * and `caster` where the light that casts it comes from (x tall, as the key);
++ * the shadow's blur grows by `soften` texels for each card width the card swings away from the wall. `peek` is the
++ * first arrival's glance at the back (rad, s). `deliberate` is how long (ms) a touch must rest before a pull down is
++ * taken as a pull rather than a swipe; `pull` is how far down (card widths) the cord clicks; `flick` how fast (px/ms) a
++ * sideways throw turns the card over. A capture script may override any of it (window.__p3look) before the page loads.
++ */
++const LOOK = {
++  exposure: 1.7,
++  key: 2.1,
++  ambient: 0.05,
++  room: 1,
++  softbox: 10.5,
++  strip: 2.2,
++  front: 1,
++  clearcoat: 0.55,
++  clearcoatRoughness: 0.4,
++  faceEnv: 1.5,
++  printRoughness: 0.62,
++  printSpecular: 0.25,
++  metalEnv: 2,
++  strapEnv: 2,
++  pinEnv: 1.2,
++  pinLift: 0.006,
++  wall: 0.62,
++  caster: [-0.2, 0.3, 1.4] as [number, number, number],
++  casterBias: -0.001,
++  shadow: { light: 0.24, dark: 0.55 },
++  blur: 14,
++  soften: 70,
++  pool: 0.075,
++  peek: { angle: 2.3, length: 1.7 },
++  land: 0.035,
++  deliberate: 110,
++  pull: 0.36,
++  click: 0.07,
++  flick: 0.75,
++  // PROTOTYPE (Take D, round 12): the hologram's disc; the shadow's map (texels a side) and blur samples; how far the
++  // shadow's region reaches round the card (card widths); how big the dark theme's pool of light is (card widths, at most).
++  holoEnv: 2.4,
++  holoFilm: [280, 820] as [number, number],
++  shadowMap: 256,
++  blurSamples: 16,
++  reach: 1.5,
++  poolSize: 2.6,
++  ...((globalThis as { __p3look?: object }).__p3look ?? {}),
++};
++
+ export type Mount = {
+   stage: HTMLElement;
+   passes: HTMLElement[];
+@@ -63,9 +140,43 @@
+   onReady: () => void;
+   onHide: () => void;
+   onContextLost: () => void;
++  // PROTOTYPE (Take D, round 10): how the prototype drives the scene. `arrive: false` hangs the passes at rest, without
++  // the arrival swing, for the prototype's load assembly to cue; `onRelease` reports how far a held card was dragged
++  // (screen px); `onControl` hands over the drop, the swing and a reprint (for the pins).
++  arrive?: boolean;
++  onRelease?: (drag: { dx: number; dy: number }) => void;
++  onControl?: (control: Control) => void;
++  // PROTOTYPE (Take D, round 11): the pull cord clicked (the scene has given way and glinted); a card turned over.
++  onPull?: () => void;
++  onTurn?: (facing: 0 | 1) => void;
++  // PROTOTYPE (Take D, round 12): a tap on a card (mount.js turns it); and the face the cards start on.
++  onTap?: () => void;
++  facing?: 0 | 1;
+ };
+ 
+-export async function mountLanyard({ stage, passes, textures, isWanted, onReady, onHide, onContextLost }: Mount): Promise<(() => void) | undefined> {
++// PROTOTYPE (Take D, round 10, extended in round 11): see Mount.
++export type Control = {
++  /** Lifts each card `px` screen pixels, at rest, and lets it fall onto its lanyard, with the arrival swing; `glance` adds a look at its back. */
++  drop: (px: number, glance?: boolean) => void;
++  /** The arrival swing (the site's), scaled by `k`. */
++  swing: (k?: number) => void;
++  /** Paints the cards again from their prints. */
++  reprint: () => Promise<void>;
++  /** Turns the cards over (+1 one way, -1 the other; by default the way that unwinds the strap). Returns the face now shown. */
++  turn: (direction?: 1 | -1) => 0 | 1;
++  /** The face each card is settling on: 0 the front, 1 the back. */
++  facing: () => 0 | 1;
++  /** The focus ring on the card as drawn, or not. */
++  ring: (on: boolean) => void;
++  /** For the captures only: turns the cards to `degrees` and holds them there (null lets go). */
++  pose: (degrees: number | null) => void;
++  /** For the captures only: whether the loop is drawing. */
++  awake: () => boolean;
++  /** PROTOTYPE (Take D, round 12), for the captures only: the first card's turn now, in degrees from its front. */
++  angle: () => number;
++};
++
++export async function mountLanyard({ stage, passes, textures, isWanted, onReady, onHide, onContextLost, arrive = true, onRelease, onControl, onPull, onTurn, onTap, facing = 0 }: Mount): Promise<(() => void) | undefined> {
+   const { webbing: webbingImage, foil: foilImage } = textures;
+ 
+   // The canvas reaches the window's sides, and multisampling resolves all of it every frame: at twice the pixels it cost
+@@ -75,6 +186,7 @@
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+   renderer.outputColorSpace = SRGBColorSpace;
+   renderer.toneMapping = NeutralToneMapping;
++  renderer.toneMappingExposure = LOOK.exposure;
+   renderer.shadowMap.enabled = true;
+   // Variance shadows blur into a wide penumbra, like the CSS pass's soft shadows; only the backdrop receives them.
+   renderer.shadowMap.type = VSMShadowMap;
+@@ -86,34 +198,61 @@
+   const pad = document.createElement("div");
+   pad.className = "lanyard__pad";
+   pad.setAttribute("aria-hidden", "true");
++  // PROTOTYPE (Take D, round 11): the focus ring, drawn round the card where the scene has put it.
++  const SVG = "http://www.w3.org/2000/svg";
++  const ringSvg = document.createElementNS(SVG, "svg");
++  ringSvg.setAttribute("class", "lanyard__ring");
++  ringSvg.setAttribute("aria-hidden", "true");
++  const ringPath = document.createElementNS(SVG, "path");
++  ringSvg.append(ringPath);
+ 
+   const scene = new Scene();
+   const pmrem = new PMREMGenerator(renderer);
+-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
++  // PROTOTYPE (Take D, round 11): was the RoomEnvironment at 0.04; see studio().
++  const environment = pmrem.fromScene(studio(), 0.035).texture;
+   pmrem.dispose();
+   scene.environment = environment;
+-  scene.environmentIntensity = 0.4;
++  scene.environmentIntensity = LOOK.room * 0.4;
+ 
+   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
+-  const key = new DirectionalLight(0xffffff, 0.95);
+-  key.castShadow = true;
+-  key.shadow.mapSize.set(1024, 1024);
+-  key.shadow.radius = 14;
+-  key.shadow.blurSamples = 16;
+-  scene.add(key, key.target, new AmbientLight(0xffffff, 0.12));
++  const key = new DirectionalLight(0xffffff, LOOK.key);
++  // PROTOTYPE (Take D, round 11): the shadow comes from its own light, which adds no light: the key stays high to the
++  // left (where its highlight keeps off the print), while the shadow is cast from nearer the viewer, so it sits close
++  // under the card on a wall far enough back for the card to turn over in front of it.
++  const caster = new DirectionalLight(0xffffff, 0);
++  caster.castShadow = true;
++  // PROTOTYPE (Take D, round 12): was 1024 at 16 samples over the whole canvas; now 256 at 16 over the card's own region.
++  caster.shadow.mapSize.set(LOOK.shadowMap, LOOK.shadowMap);
++  caster.shadow.radius = 14;
++  caster.shadow.blurSamples = LOOK.blurSamples;
++  // Without a little bias the wall shadows itself in a fine grain where the light meets it this squarely.
++  caster.shadow.bias = LOOK.casterBias;
++  scene.add(key, key.target, caster, caster.target, new AmbientLight(0xffffff, LOOK.ambient));
+ 
+   const shadow = new ShadowMaterial();
+   const backdrop = new Mesh(new PlaneGeometry(1, 1), shadow);
+   backdrop.receiveShadow = true;
+-  backdrop.position.z = -0.35;
++  // PROTOTYPE (Take D, round 11): was 0.35; now behind any turn of the card (Look.wall).
++  backdrop.position.z = -LOOK.wall;
++  backdrop.renderOrder = 1;
+   scene.add(backdrop);
++  // PROTOTYPE (Take D, round 11): in the dark, the light's pool on the wall behind the card.
++  const poolTexture = new CanvasTexture(radial());
++  const pool = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: poolTexture, transparent: true, depthWrite: false, toneMapped: false }));
++  pool.position.z = -LOOK.wall - 0.001;
++  pool.renderOrder = 0;
++  scene.add(pool);
+ 
+   // Shared by every pass: the card's plain back and its edge (the white core, a step greyer than its face), the clip's
+   // nickel-plated steel, brushed along it, and the darker steel of its rivet, lit more by the room than the card is.
+   const back = new MeshStandardMaterial({ roughness: 0.72 });
+-  const edge = new MeshStandardMaterial({ roughness: 0.7 });
+-  const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMap: environment, envMapIntensity: 1.3 });
++  // PROTOTYPE (Take D, round 11): the edge is the white core between two films: satin, a touch glossy.
++  const edge = new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3 });
++  const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMap: environment, envMapIntensity: LOOK.metalEnv });
+   const rivet = new MeshPhysicalMaterial({ color: 0x55565c, metalness: 1, roughness: 0.4, envMap: environment, envMapIntensity: 1 });
++  // PROTOTYPE (Take D, round 11): the pins' brass, for their clutches.
++  const brass = new MeshPhysicalMaterial({ color: 0xc9a24c, metalness: 1, roughness: 0.32, envMap: environment, envMapIntensity: LOOK.pinEnv });
++  const look: Laminate = { holoEnv: LOOK.holoEnv, holoFilm: LOOK.holoFilm, clearcoat: LOOK.clearcoat, clearcoatRoughness: LOOK.clearcoatRoughness, faceEnv: LOOK.faceEnv, printRoughness: LOOK.printRoughness, printSpecular: LOOK.printSpecular, pinEnv: LOOK.pinEnv, pinLift: LOOK.pinLift };
+   const fabrics = new Map<string, MeshPhysicalMaterial>();
+   const anisotropy = renderer.capabilities.getMaxAnisotropy();
+   let webbing: ReturnType<typeof createWebbing> | null = null;
+@@ -124,9 +263,12 @@
+     canvas.removeEventListener("webglcontextlost", lost);
+     canvas.remove();
+     pad.remove();
++    ringSvg.remove();
+     hanging.forEach((pass) => pass.dispose());
+     backdrop.geometry.dispose();
+-    [back, edge, metal, rivet, shadow, ...fabrics.values()].forEach((material) => material.dispose());
++    pool.geometry.dispose();
++    poolTexture.dispose();
++    [back, edge, metal, rivet, brass, shadow, pool.material, ...fabrics.values()].forEach((material) => material.dispose());
+     [...fabrics.values()].forEach((material) => material.map?.dispose());
+     webbing?.normalMap.dispose();
+     environment.dispose();
+@@ -144,11 +286,16 @@
+     webbing = createWebbing(webbingImage, anisotropy);
+     const loadedWebbing = webbing;
+     const fabric = (colour: string) => {
+-      if (!fabrics.has(colour)) fabrics.set(colour, strapMaterial(colour, loadedWebbing, anisotropy));
++      if (!fabrics.has(colour)) {
++        const material = strapMaterial(colour, loadedWebbing, anisotropy);
++        // PROTOTYPE (Take D, round 11): the dyed yarn takes the room's light on its shaded side too.
++        material.envMapIntensity = LOOK.strapEnv;
++        fabrics.set(colour, material);
++      }
+       return fabrics.get(colour)!;
+     };
+     const painted = await Promise.allSettled(
+-      passes.map((pass) => HangingPass.paint(pass, { back, edge, metal, rivet, environment, anisotropy, foil: foilImage, fabric })),
++      passes.map((pass) => HangingPass.paint(pass, { back, edge, metal, rivet, brass, look, environment, anisotropy, foil: foilImage, fabric })),
+     );
+     hanging = painted.filter((result): result is PromiseFulfilledResult<HangingPass> => result.status === "fulfilled").map((result) => result.value);
+     const failed = painted.find((result): result is PromiseRejectedResult => result.status === "rejected");
+@@ -171,15 +318,16 @@
+ 
+   // Laying out: the stage's pixels map to world units at the cards' plane, where the widest card's width is 1. Where the
+   // stage scrolls sideways (the homepage's rail on a phone), the canvas spans all it scrolls through.
+-  let view = { width: 0, height: 0, unit: 0, left: 0, right: 0, bottom: 0 };
++  // PROTOTYPE (Take D, round 12): `top` is how far the canvas reaches above the stage (the stage's --rise).
++  let view = { width: 0, height: 0, unit: 0, left: 0, right: 0, bottom: 0, top: 0 };
+   const measure = () => ({ width: contentWidth(), height: stage.clientHeight, unit: Math.max(...hanging.map((pass) => pass.printed.offsetWidth)), ...bleed() });
+   // The canvas and the pad overflow the stage at their last size, so they are taken out of the measure: a narrower stage
+   // shrinks them.
+   const contentWidth = () => {
+-    const was = [canvas.style.width, pad.style.width];
+-    canvas.style.width = pad.style.width = "0";
++    const was = [canvas.style.width, pad.style.width, ringSvg.style.width];
++    canvas.style.width = pad.style.width = ringSvg.style.width = "0";
+     const width = stage.scrollWidth;
+-    [canvas.style.width, pad.style.width] = was;
++    [canvas.style.width, pad.style.width, ringSvg.style.width] = was;
+     return width;
+   };
+   // Nearest horizontally clipping ancestor, or the window's sides when nothing clips.
+@@ -192,26 +340,32 @@
+   // How far the canvas draws past the stage: to its clipping bounds (the window's sides or enclosing panel), never past
+   // them, BLEED below, and not at all where the stage scrolls sideways itself.
+   const bleed = () => {
+-    if (getComputedStyle(stage).overflowX !== "visible") return { left: 0, right: 0, bottom: 0 };
++    const top = Math.max(0, Math.round(parseFloat(getComputedStyle(stage).getPropertyValue("--rise")) || 0));
++    if (getComputedStyle(stage).overflowX !== "visible") return { left: 0, right: 0, bottom: 0, top };
+     const { left, right } = stage.getBoundingClientRect();
+     const bounds = clipBounds();
+     const side = (room: number) => Math.max(0, Math.floor(room));
+-    return { left: side(left - bounds.left), right: side(bounds.right - right), bottom: BLEED };
++    return { left: side(left - bounds.left), right: side(bounds.right - right), bottom: BLEED, top };
+   };
+   // A point in the stage, in world units: the camera looks at the middle of the canvas, which reaches past the stage.
+   const toWorld = (x: number, y: number): Vec3 => {
+     const width = view.left + view.width + view.right;
+-    const height = view.height + view.bottom;
+-    return { x: (view.left + x - width / 2) / view.unit, y: (height / 2 - y) / view.unit, z: 0 };
++    const height = view.top + view.height + view.bottom;
++    return { x: (view.left + x - width / 2) / view.unit, y: (height / 2 - view.top - y) / view.unit, z: 0 };
+   };
+ 
+   function layout(arrive: boolean) {
+     view = measure();
+     const width = view.left + view.width + view.right;
+-    const height = view.height + view.bottom;
++    const height = view.top + view.height + view.bottom;
+     renderer.setSize(width, height);
+     canvas.style.left = `${-view.left}px`;
++    // PROTOTYPE (Take D, round 12): above the stage by its rise, where the strap fades in (take.css masks the canvas).
++    canvas.style.top = `${-view.top}px`;
+     Object.assign(pad.style, { width: `${view.width}px`, height: `${view.height}px` });
++    // PROTOTYPE (Take D, round 11): the ring's layer lies over the canvas.
++    ringSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
++    Object.assign(ringSvg.style, { left: `${-view.left}px`, top: `${-view.top}px`, width: `${width}px`, height: `${height}px` });
+     const tall = height / view.unit;
+     const wide = width / view.unit;
+     camera.aspect = width / height;
+@@ -219,27 +373,101 @@
+     camera.far = camera.position.z + 20;
+     camera.updateProjectionMatrix();
+ 
+-    backdrop.scale.set(wide * 1.5, tall * 1.5, 1);
+     key.position.set(-tall * 0.5, tall * 0.9, tall * 1.4);
+-    const reach = Math.max(wide, tall);
+-    Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.1, far: tall * 4 });
+-    key.shadow.camera.updateProjectionMatrix();
++    // PROTOTYPE (Take D, round 12): the caster's direction; draw() moves it, its camera and the wall with the card.
++    castFrom.set(tall * LOOK.caster[0], tall * LOOK.caster[1], tall * LOOK.caster[2]);
++    canvasTop = tall / 2;
++    Object.assign(caster.shadow.camera, { near: 0.1, far: tall * 4 });
++    // PROTOTYPE (Take D, round 11): VSM's blur is in shadow-map texels; this many texels make one card width.
++    texelsPerCard = LOOK.shadowMap / (2 * LOOK.reach);
+ 
+     hanging.forEach((pass, i) => {
+       const card = pass.printed;
+       const { left, top } = offsetWithin(card, stage);
+-      pass.layout(toWorld(left + card.offsetWidth / 2, top + card.offsetHeight / 2), card.offsetWidth / view.unit, tall / 2 + 0.3);
++      const centre = toWorld(left + card.offsetWidth / 2, top + card.offsetHeight / 2);
++      // PROTOTYPE (Take D, round 12): a card already turned over stays turned over when it is laid out again.
++      pass.layout(centre, card.offsetWidth / view.unit, tall / 2 + 0.3, pass.lanyard ? pass.lanyard.facing : facing);
+       const { velocity, spin } = ARRIVALS[i % ARRIVALS.length];
+       if (arrive) pass.lanyard.push(velocity, spin);
++      // PROTOTYPE (Take D, round 11): the pool of light sits behind the first card, a little up and to the left (the light's
++      // side). Round 12: never larger than the canvas has room for above the card, so it never meets the canvas's edge.
++      if (i === 0) {
++        const room = 2 * Math.min(tall / 2 - centre.y, centre.y + tall / 2, wide / 2 + Math.abs(centre.x)) * 0.94;
++        const size = Math.min((card.offsetWidth / view.unit) * LOOK.poolSize, room);
++        pool.scale.set(size, size, 1);
++        pool.position.set(centre.x - size * 0.03, centre.y + size * 0.03, pool.position.z);
++      }
+     });
+     draw();
+   }
+ 
++  // PROTOTYPE (Take D, round 11): the state the draw reads.
++  let texelsPerCard = 100;
++  // PROTOTYPE (Take D, round 12): the caster's offset from the card, and the canvas's top edge, in world units.
++  const castFrom = new Vector3();
++  let canvasTop = 1;
++  let region = { left: 0, right: 0, top: 0, bottom: 0 };
++  let ringOn = false;
++  let glint = 0;
++  const outline = ringOutline();
++  const point = new Vector3();
++
+   function draw() {
+     hanging.forEach((pass) => pass.draw());
++    // PROTOTYPE (Take D, round 11): the shadow softens and fades as the card swings away from the wall; the clip
++    // glints when the cord clicks; the ring follows the card.
++    const first = hanging[0];
++    if (first) {
++      const centre = first.lanyard.cardCentre();
++      const away = Math.max(0.02, centre.z + LOOK.wall);
++      // PROTOTYPE (Take D, round 12): the blur scaled to the map (LOOK.blur was set for about 100 texels to a card width).
++      caster.shadow.radius = (LOOK.blur + LOOK.soften * (away - LOOK.wall)) * (texelsPerCard / 100);
++      shadow.opacity = shadowBase * Math.min(1.15, Math.sqrt(LOOK.wall / away));
++      follow(centre);
++    }
++    const shine = glint ? Math.max(0, 1 - (performance.now() - glint) / 380) : 0;
++    metal.emissive.setScalar(0.55 * shine * shine);
++    if (!shine) glint = 0;
+     renderer.render(scene, camera);
++    if (ringOn && first) traceRing(first);
+   }
+ 
++  /**
++   * PROTOTYPE (Take D, round 12): the shadow is cast and caught only round the card: the caster and its camera, and the
++   * wall that catches it, follow the card's centre, reaching LOOK.reach card widths to either side and below it, and up
++   * to the canvas's top edge so the strap's shadow is never cut short.
++   */
++  function follow(centre: Vec3) {
++    const r = LOOK.reach;
++    const next = { left: -r, right: r, bottom: -r, top: Math.max(r, canvasTop - centre.y + 0.1) };
++    caster.position.set(centre.x + castFrom.x, centre.y + castFrom.y, castFrom.z);
++    caster.target.position.set(centre.x, centre.y, 0);
++    caster.target.updateMatrixWorld();
++    if (next.top !== region.top || next.left !== region.left) {
++      region = next;
++      Object.assign(caster.shadow.camera, next);
++      caster.shadow.camera.updateProjectionMatrix();
++    }
++    // The wall's shadow falls a little down and to the right of the card, the way the caster's light runs.
++    backdrop.scale.set(next.right - next.left + 0.6, next.top - next.bottom + 0.6, 1);
++    backdrop.position.set(centre.x + 0.08, centre.y + (next.top + next.bottom) / 2 - 0.1, -LOOK.wall);
++  }
++
++  function traceRing(pass: HangingPass) {
++    const width = view.left + view.width + view.right;
++    const height = view.top + view.height + view.bottom;
++    const out = 5 / pass.printed.offsetWidth;
++    const half = pass.halfHeight;
++    pass.card.updateMatrixWorld();
++    const d = outline(0.5 + out, half + out, 0.8 * em + out)
++      .map(([x, y], i) => {
++        point.set(x, y, FACE_Z).applyMatrix4(pass.card.matrixWorld).project(camera);
++        return `${i ? "L" : "M"}${(((point.x + 1) / 2) * width).toFixed(1)} ${(((1 - point.y) / 2) * height).toFixed(1)}`;
++      })
++      .join("");
++    ringPath.setAttribute("d", `${d}Z`);
++  }
++
+   // The loop: fixed steps, drawn each frame while the stage is in view and something is moving.
+   let frame = 0;
+   let last = 0;
+@@ -260,7 +488,8 @@
+     }
+     draw();
+     // Off screen the loop ends here; the observer starts it again when the stage returns.
+-    if (visible && hanging.some((pass) => !pass.lanyard.asleep)) frame = requestAnimationFrame(tick);
++    // PROTOTYPE (Take D, round 11): a glint still fading keeps it going.
++    if (visible && (glint || hanging.some((pass) => !pass.lanyard.asleep))) frame = requestAnimationFrame(tick);
+   }
+ 
+   // Holding a card: the point pressed follows the pointer in the card's plane until let go.
+@@ -276,11 +505,50 @@
+     aim(event);
+     hanging.forEach((pass) => pass.card.updateMatrixWorld());
+     const found = raycaster.intersectObjects(hanging.map((pass) => pass.card), false)[0];
+-    return found && { pass: hanging.find((pass) => pass.card === found.object)!, point: found.point };
++    return found && { pass: hanging.find((pass) => pass.card === found.object)!, point: found.point, strap: false };
+   };
+-
+-  type Press = { pass: HangingPass; point: Vector3; id: number; touch: boolean; x: number; y: number; held: boolean; moved: boolean; timer: number; middle: boolean };
++  // PROTOTYPE (Take D, round 12): a press where the card hangs at rest (the flat card's box) counts as on the card even
++  // while it is turned edge-on, so a second tap mid-turn always lands; it takes hold at the card's centre.
++  const atRest = (event: PointerEvent) => {
++    for (const pass of hanging) {
++      const box = pass.printed.getBoundingClientRect();
++      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) continue;
++      const centre = pass.lanyard.cardCentre();
++      return { pass, point: new Vector3(centre.x, centre.y, centre.z), strap: false };
++    }
++    return null;
++  };
++  // PROTOTYPE (Take D, round 11): the strap is a handle too, and a forgiving one: a press within `reach` px of either ply
++  // (or of the clip) takes hold of the card at its slot, which then follows the press at the same distance below it.
++  const toScreen = (at: Vec3) => {
++    const box = canvas.getBoundingClientRect();
++    point.set(at.x, at.y, at.z).project(camera);
++    return { x: box.left + ((point.x + 1) / 2) * box.width, y: box.top + ((1 - point.y) / 2) * box.height };
++  };
++  const strapAt = (event: PointerEvent) => {
++    const reach = event.pointerType === "touch" ? 22 : 9;
++    for (const pass of hanging) {
++      const { lanyard } = pass;
++      const runs = [...lanyard.plies.map((ply) => ply.map((index) => lanyard.get(index))), [lanyard.get(lanyard.crimp), lanyard.get(lanyard.card[0])]];
++      for (const run of runs) {
++        const pts = run.map(toScreen);
++        for (let i = 0; i < pts.length - 1; i++) {
++          if (distanceToSegment(event.clientX, event.clientY, pts[i], pts[i + 1]) > reach) continue;
++          aim(event);
++          const slot = lanyard.get(lanyard.card[0]);
++          plane.constant = -slot.z;
++          if (!raycaster.ray.intersectPlane(plane, hit)) return null;
++          return { pass, point: new Vector3(slot.x, slot.y, slot.z), strap: true };
++        }
++      }
++    }
++    return null;
++  };
++
++  // PROTOTYPE (Take D, round 12): a press is a tap until it moves; then it takes hold (see SLOP, TAP_MS).
++  type Press = { pass: HangingPass; point: Vector3; offset: Vector3; id: number; touch: boolean; x: number; y: number; t0: number; side: number; held: boolean; moved: boolean; strap: boolean; clicked: boolean; trail: { x: number; y: number; t: number }[] };
+   let press: Press | null = null;
++  let lift = 0;
+   const grab = () => {
+     if (!press) return;
+     const { pass, point, id } = press;
+@@ -295,64 +563,105 @@
+     pass.hold(point);
+     press.held = true;
+     pad.dataset.holding = "";
++    // PROTOTYPE (Take D, round 11): held, the card is lifted over the page's next section (take.css), until it is back.
++    clearTimeout(lift);
++    stage.dataset.held = "";
+     run();
+   };
+   const down = (event: PointerEvent) => {
+-    if (event.button > 1 || press) return;
+-    const found = cast(event);
++    // PROTOTYPE (Take D, round 12): the pass is a button, not a link, so a middle press does nothing.
++    if (event.button !== 0 || press) return;
++    const found = cast(event) ?? strapAt(event) ?? atRest(event);
+     if (!found) return;
+     const touch = event.pointerType === "touch";
+-    const middle = event.button === 1;
+-    press = { ...found, id: event.pointerId, touch, x: event.clientX, y: event.clientY, held: false, moved: false, timer: 0, middle };
+-    // A middle press only opens the link, as it would on the printed pass; it never takes hold. It is captured, so its
+-    // release reaches the pad wherever it happens and the press is always cleared.
+-    if (middle) {
+-      if (found.pass.link) event.preventDefault();
+-      try {
+-        pad.setPointerCapture(event.pointerId);
+-      } catch {
+-        press = null;
++    aim(event);
++    plane.constant = -found.point.z;
++    const offset = raycaster.ray.intersectPlane(plane, hit) ? found.point.clone().sub(hit) : new Vector3();
++    press = { ...found, offset, id: event.pointerId, touch, x: event.clientX, y: event.clientY, t0: performance.now(), side: found.pass.lanyard.settlesOn, held: false, moved: false, clicked: false, trail: [] };
++    if (touch) {
++      // PROTOTYPE (Take D, round 11): a finger landing on the card presses it back a little: it is there to take. Round 12:
++      // not on the strap, where the push tipped the card back over its slot as the pull took hold.
++      if (!found.strap) {
++        found.pass.lanyard.nudge({ x: 0, y: 0, z: -0.2 });
++        run();
+       }
+       return;
+     }
+-    if (touch) {
+-      press.timer = window.setTimeout(grab, HOLD_MS);
+-      return;
+-    }
++    // A mouse or pen press is kept (captured) until it lets go, wherever that is; it takes hold once it moves.
+     event.preventDefault();
+-    grab();
++    try {
++      pad.setPointerCapture(event.pointerId);
++    } catch {
++      press = null;
++    }
+   };
+   const move = (event: PointerEvent) => {
+     if (press?.id === event.pointerId) {
+-      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > SLOP) {
++      const now = performance.now();
++      // PROTOTYPE (Take D, round 11): every sample of the move, at the time it was made (a phone may hand several over at once).
++      const samples = typeof event.getCoalescedEvents === "function" ? event.getCoalescedEvents() : [];
++      for (const sample of samples.length ? samples : [event]) press.trail.push({ x: sample.clientX, y: sample.clientY, t: sample.timeStamp });
++      while (press.trail.length > 2 && event.timeStamp - press.trail[0].t > 90) press.trail.shift();
++      const dx = event.clientX - press.x;
++      const dy = event.clientY - press.y;
++      if (!press.moved && Math.hypot(dx, dy) > (press.touch ? TOUCH_SLOP : SLOP)) {
+         press.moved = true;
+-        // A touch that moves before it takes hold is a swipe: the page or the rail scrolls.
+-        clearTimeout(press.timer);
++        // PROTOTYPE (Take D, round 12): moved past the slop it is no longer a tap. A mouse or pen takes hold. A touch takes
++        // hold if it goes sideways (a swing or a flick) or down after resting a moment (the pull cord); a quick swipe is
++        // left to the page, which scrolls.
++        const sideways = Math.abs(dx) > Math.abs(dy) * 1.1;
++        const pull = dy > 0 && dy >= Math.abs(dx) && now - press.t0 >= LOOK.deliberate;
++        if (!press.touch || sideways || pull) grab();
+       }
+-      if (press.held) {
++      if (press?.held) {
+         aim(event);
+-        if (raycaster.ray.intersectPlane(plane, hit)) press.pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
++        if (raycaster.ray.intersectPlane(plane, hit)) {
++          hit.add(press.offset);
++          press.pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
++        }
++        // PROTOTYPE (Take D, round 11): the pull cord. Down past `pull` card widths, it clicks: the strap gives a little
++        // more at once, the clip glints, and the lights change (take.js).
++        const card = press.pass.printed.offsetWidth;
++        if (!press.clicked && dy > LOOK.pull * card && dy > Math.abs(dx) * 1.2) {
++          press.clicked = true;
++          press.pass.lanyard.click((LOOK.click * card) / view.unit);
++          glint = performance.now();
++          onPull?.();
++        }
+       }
+       return;
+     }
+-    if (event.pointerType === "mouse") pad.style.cursor = cast(event) ? "grab" : "";
++    if (event.pointerType === "mouse") pad.style.cursor = cast(event) || strapAt(event) ? "pointer" : "";
+   };
+   const end = (event: PointerEvent) => {
+     if (press?.id !== event.pointerId) return;
+-    const { pass, held, moved, touch, timer, middle } = press;
+-    clearTimeout(timer);
++    const { pass, held, moved, x, y, t0, side, clicked, trail } = press;
+     press = null;
+     if (held) {
+       pass.lanyard.release();
+       delete pad.dataset.holding;
++      // PROTOTYPE (Take D, round 11): thrown sideways fast enough, the card turns over (the way it was thrown), from the
++      // face it showed when taken hold of. Fast enough is the last moments' speed, or the whole gesture: a short, quick
++      // sideways sweep across a third of the card.
++      const first = trail[0];
++      const lastAt = trail[trail.length - 1];
++      const span = event.timeStamp - t0;
++      const across = event.clientX - x;
++      const sweep = span < 450 && Math.abs(across) > 0.33 * pass.printed.offsetWidth && Math.abs(across) > Math.abs(event.clientY - y);
++      const fling = !!first && !!lastAt && lastAt.t > first.t && Math.abs(lastAt.x - first.x) > Math.abs(lastAt.y - first.y) && Math.abs(lastAt.x - first.x) / (lastAt.t - first.t) > LOOK.flick;
++      if (!clicked && (fling || sweep)) {
++        const rightwards = fling ? lastAt.x > first.x : across > 0;
++        pass.lanyard.turn(rightwards ? -1 : 1, side);
++        onTurn?.(pass.lanyard.facing);
++      }
+       run();
++      lift = window.setTimeout(() => delete stage.dataset.held, 1200);
++      // PROTOTYPE (Take D, round 10): the pull cord.
++      onRelease?.({ dx: event.clientX - x, dy: event.clientY - y });
+     }
+     if (pad.hasPointerCapture(event.pointerId)) pad.releasePointerCapture(event.pointerId);
+-    // A press that did not drag is a click on the pass; a touch held to take hold of the card is not. A middle click, or
+-    // one with Ctrl, Cmd or Shift, opens the link in a new tab as the printed link would.
+-    if (event.type !== "pointerup" || moved || (touch && held) || !pass.link) return;
+-    if (middle || event.ctrlKey || event.metaKey || event.shiftKey) window.open(pass.link.href, "_blank", "noopener");
+-    else pass.link.click();
++    // PROTOTYPE (Take D, round 12): a press that did not move and let go soon is a tap: the pass turns over (mount.js).
++    if (event.type === "pointerup" && !held && !moved && performance.now() - t0 < TAP_MS) onTap?.();
+   };
+   // Once a touch has taken hold, its moves drag the card rather than scroll, and a long press opens no menu.
+   const holdTouch = (event: TouchEvent) => {
+@@ -367,6 +676,42 @@
+   pad.addEventListener("pointercancel", end);
+   pad.addEventListener("touchmove", holdTouch, { passive: false });
+   pad.addEventListener("contextmenu", noMenu);
++
++  // PROTOTYPE (Take D, round 11): the reader's draught. The page scrolling past sways the card a little, and a mouse
++  // moving close by brushes it; both are small, both wait for the arrival to finish, and neither runs with reduced motion
++  // (the scene is not there).
++  const root = document.documentElement;
++  let scrolled = window.scrollY;
++  let draught = 0;
++  let brush = { x: 0, y: 0, t: 0 };
++  const settled = () => hanging.length && visible && !press && !root.classList.contains("dl");
++  const breathe = () => {
++    draught = 0;
++    const dy = window.scrollY - scrolled;
++    scrolled = window.scrollY;
++    if (!settled() || !dy) return;
++    const k = Math.max(-1, Math.min(1, dy / 60));
++    hanging.forEach((pass) => pass.lanyard.nudge({ x: 0, y: 0, z: -0.09 * k }, 0.1 * k));
++    run();
++  };
++  const onScroll = () => {
++    if (!draught) draught = requestAnimationFrame(breathe);
++  };
++  const onPointer = (event: PointerEvent) => {
++    if (event.pointerType !== "mouse" || !settled()) return;
++    const now = performance.now();
++    const vx = brush.t ? (event.clientX - brush.x) / Math.max(8, now - brush.t) : 0;
++    brush = { x: event.clientX, y: event.clientY, t: now };
++    const box = hanging[0].printed.getBoundingClientRect();
++    const near = event.clientX > box.left - 70 && event.clientX < box.right + 70 && event.clientY > box.top - 90 && event.clientY < box.bottom + 50;
++    const over = event.clientX > box.left && event.clientX < box.right && event.clientY > box.top && event.clientY < box.bottom;
++    if (!near || over || Math.abs(vx) < 0.2) return;
++    const k = Math.max(-1, Math.min(1, vx / 2.5));
++    hanging[0].lanyard.nudge({ x: 0.03 * k, y: 0, z: -0.03 * Math.abs(k) }, -0.12 * k);
++    run();
++  };
++  window.addEventListener("scroll", onScroll, { passive: true });
++  window.addEventListener("pointermove", onPointer, { passive: true });
+ 
+   // Off screen the loop stops; a resize lays the passes out again at rest; a theme change reprints the card stock.
+   const seen = new IntersectionObserver(([entry]) => {
+@@ -391,10 +736,14 @@
+     });
+   };
+   const resized = new ResizeObserver(relayout);
++  let shadowBase = LOOK.shadow.light;
+   const shade = () => {
+     const dark = getComputedStyle(document.documentElement).getPropertyValue("--dark").trim() === "1";
+-    shadow.opacity = dark ? 0.5 : 0.22;
++    // PROTOTYPE (Take D, round 11): was 0.5 / 0.22 at a fixed blur; the pool of light only in the dark.
++    shadowBase = dark ? LOOK.shadow.dark : LOOK.shadow.light;
+     shadow.color.set(dark ? 0x000000 : 0x1e1c16);
++    pool.visible = dark;
++    (pool.material as MeshBasicMaterial).opacity = LOOK.pool / 0.1;
+     const stock = getComputedStyle(hanging[0].printed).getPropertyValue("--stock-end").trim() || "#f5f4f0";
+     back.color.set(stock);
+     edge.color.set(stock).lerp(EDGE, 0.6);
+@@ -415,10 +764,14 @@
+   const dispose = () => {
+     cancelAnimationFrame(frame);
+     cancelAnimationFrame(resizing);
+-    if (press) clearTimeout(press.timer);
++    cancelAnimationFrame(draught);
++    clearTimeout(lift);
++    delete stage.dataset.held;
+     seen.disconnect();
+     resized.disconnect();
+     window.removeEventListener("resize", relayout);
++    window.removeEventListener("scroll", onScroll);
++    window.removeEventListener("pointermove", onPointer);
+     themed.disconnect();
+     scheme.removeEventListener("change", schemeChanged);
+     cleanupInit();
+@@ -432,8 +785,9 @@
+   }
+ 
+   shade();
+-  stage.append(canvas, pad);
+-  layout(true);
++  stage.append(canvas, pad, ringSvg);
++  // PROTOTYPE (Take D, round 10): was layout(true).
++  layout(arrive);
+   // The first frame compiled the shaders; the second, read back once drawn, says what a frame costs here. Drawn on the
+   // processor (a software renderer that names itself as a GPU), it would take the page's time from everything else, so
+   // the printed passes stay. Reading one pixel waits for the frame to finish, as finish() does not everywhere.
+@@ -456,6 +810,61 @@
+   window.addEventListener("resize", relayout);
+   onReady();
+   run();
++  // PROTOTYPE (Take D, round 10): see Control. A lifted card's lanyard is left slack (the strap only resists stretching),
++  // so it falls freely until the strap takes its weight.
++  onControl?.({
++    drop: (px, glance = false) => {
++      const rise = px / view.unit;
++      hanging.forEach((pass) => {
++        const { pos, prev } = pass.lanyard;
++        for (let index = 0; index < pos.length / 3; index++) {
++          if (index === 1 || index === 2) continue;
++          pos[index * 3 + 1] += rise;
++        }
++        prev.set(pos);
++      });
++      hanging.forEach((pass, i) => {
++        const { velocity, spin } = ARRIVALS[i % ARRIVALS.length];
++        pass.lanyard.push(velocity, spin);
++        // PROTOTYPE (Take D, round 11): it lands with weight (the strap gives as it catches), and on a first visit it
++        // turns far enough on its catch to show an edge of its back, then comes round again.
++        pass.lanyard.catchAt(Math.sqrt((2 * rise) / pass.lanyard.gravity), LOOK.land);
++        if (glance) pass.lanyard.peek(LOOK.peek.angle, LOOK.peek.length);
++      });
++      draw();
++      run();
++    },
++    swing: (k = 1) => {
++      hanging.forEach((pass, i) => {
++        const { velocity, spin } = ARRIVALS[i % ARRIVALS.length];
++        pass.lanyard.push({ x: velocity.x * k, y: velocity.y * k, z: velocity.z * k }, spin * k);
++      });
++      run();
++    },
++    reprint: async () => {
++      await reprint();
++      run();
++    },
++    turn: (direction) => {
++      hanging.forEach((pass) => pass.lanyard.turn(direction ?? (pass.lanyard.facing === 0 ? 1 : -1)));
++      run();
++      const facing = hanging[0]?.lanyard.facing ?? 0;
++      onTurn?.(facing);
++      return facing;
++    },
++    facing: () => hanging[0]?.lanyard.facing ?? 0,
++    ring: (on) => {
++      ringOn = on;
++      ringSvg.toggleAttribute("data-on", on);
++      if (on) draw();
++    },
++    pose: (degrees) => {
++      hanging.forEach((pass) => (degrees === null ? pass.lanyard.release() : pass.lanyard.aim((degrees * Math.PI) / 180)));
++      run();
++    },
++    awake: () => frame !== 0,
++    angle: () => ((hanging[0]?.lanyard.turned ?? 0) * 180) / Math.PI,
++  });
+   return dispose;
+ }
+ 
+@@ -474,3 +883,86 @@
+   }
+   return { left, top };
+ }
++
++/**
++ * PROTOTYPE (Take D, round 11): the room the card's finish reflects, for PMREM. A dim, slightly warm room (darker below,
++ * lighter above); a large soft box high to the left and in front, where the key light is; a narrow cool strip to the
++ * right; and a faint wash behind the viewer. Facing the viewer, the laminate reflects the faint wash, so the print keeps
++ * its colours; turned or tipped, it catches the soft box or the strip, and the sheen moves across it.
++ */
++function studio() {
++  const room = new Scene();
++  const sphere = new SphereGeometry(20, 32, 16);
++  const colours: number[] = [];
++  const position = sphere.getAttribute("position");
++  for (let i = 0; i < position.count; i++) {
++    const y = position.getY(i) / 20;
++    const v = 0.05 + 0.16 * Math.max(0, y) + 0.04 * (1 + Math.min(0, y));
++    colours.push(v * 1.01, v, v * 0.98);
++  }
++  sphere.setAttribute("color", new BufferAttribute(new Float32Array(colours), 3));
++  room.add(new Mesh(sphere, new MeshBasicMaterial({ vertexColors: true, side: BackSide })));
++  // Each light is brightest in its middle and fades to nothing at its edges, so what the film reflects has no hard line.
++  const panel = (w: number, h: number, intensity: number, tint: number, at: [number, number, number]) => {
++    const material = new MeshBasicMaterial({ color: new Color(tint).multiplyScalar(intensity), side: BackSide, vertexColors: true });
++    const plane = new PlaneGeometry(w, h, 12, 12);
++    const corners = plane.getAttribute("position");
++    const fade: number[] = [];
++    const soft = (u: number) => Math.min(1, Math.max(0, u / 0.36)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, u / 0.36)));
++    for (let i = 0; i < corners.count; i++) {
++      const v = soft(0.5 - Math.abs(corners.getX(i) / w)) * soft(0.5 - Math.abs(corners.getY(i) / h));
++      fade.push(v, v, v);
++    }
++    plane.setAttribute("color", new BufferAttribute(new Float32Array(fade), 3));
++    const mesh = new Mesh(plane, material);
++    mesh.position.set(...at);
++    mesh.lookAt(0, 0, 0);
++    // A plane faces +z; lookAt turns -z towards the target, so the lit side (BackSide) faces the room's middle.
++    room.add(mesh);
++  };
++  panel(11, 8, LOOK.softbox, 0xfffaf3, [-6, 8, 9]);
++  panel(2.6, 12, LOOK.strip, 0xeaf2ff, [10, 1, -2]);
++  panel(18, 11, LOOK.front, 0xffffff, [0, -1, 15]);
++  return room;
++}
++
++/** PROTOTYPE (Take D, round 11): the pool of light's falloff, white with its alpha fading from the middle. */
++function radial() {
++  const canvas = document.createElement("canvas");
++  canvas.width = canvas.height = 128;
++  const context = canvas.getContext("2d")!;
++  const glow = context.createRadialGradient(64, 64, 0, 64, 64, 64);
++  glow.addColorStop(0, "rgb(255 248 236 / 0.1)");
++  glow.addColorStop(0.45, "rgb(255 248 236 / 0.055)");
++  glow.addColorStop(1, "rgb(255 248 236 / 0)");
++  context.fillStyle = glow;
++  context.fillRect(0, 0, 128, 128);
++  return canvas;
++}
++
++/** PROTOTYPE (Take D, round 11): a rounded rectangle's outline about the card's middle, as points, for the focus ring. */
++function ringOutline() {
++  return (halfWidth: number, halfHeight: number, radius: number) => {
++    const points: [number, number][] = [];
++    const corners: [number, number, number][] = [
++      [halfWidth - radius, halfHeight - radius, 0],
++      [-halfWidth + radius, halfHeight - radius, Math.PI / 2],
++      [-halfWidth + radius, -halfHeight + radius, Math.PI],
++      [halfWidth - radius, -halfHeight + radius, (3 * Math.PI) / 2],
++    ];
++    for (const [cx, cy, start] of corners) {
++      for (let k = 0; k <= 6; k++) {
++        const a = start + (k / 6) * (Math.PI / 2);
++        points.push([cx + Math.cos(a) * radius, cy + Math.sin(a) * radius]);
++      }
++    }
++    return points;
++  };
++}
++
++function distanceToSegment(x: number, y: number, a: { x: number; y: number }, b: { x: number; y: number }) {
++  const dx = b.x - a.x;
++  const dy = b.y - a.y;
++  const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
++  return Math.hypot(x - a.x - t * dx, y - a.y - t * dy);
++}
+--- src/components/parts/lanyard/face.ts
++++ face.ts
+@@ -2,6 +2,11 @@
+  * Paints the card's print onto a canvas from the CSS pass itself (#448): a copy of the pass is laid out off screen, unturned,
+  * and every word, rule, photo and mark is drawn where the browser put it. The scene and its fallback print the same values
+  * from the same markup (PassCard), so they cannot disagree. The back is plain stock, so it needs no print.
++ *
++ * PROTOTYPE (Take D, round 11): the copy is laid out with the site's own pass layout (pass.css's card, em-based, in
++ * take.css under .p3print), built from the words of the prototype's flat pass, so the 3D card prints as the site's does:
++ * its band lines, its 1.5 em hologram, its sizes. The back is printed as well (see sitePrint), and Take D's pins come out
++ * as pins to stand on the card (Print.pins), with only their shadows in the print.
+  */
+ 
+ /** The face's width in texture pixels; its height follows the card. */
+@@ -10,31 +15,29 @@
+ const PHOTO_WAIT = 4000;
+ 
+ /**
+- * `canvas` is the colour; `surface` and `foil` are data maps over the same layout, at half the width so the hologram's
+- * engraved guilloche reads cleanly under the light. `surface`: green is roughness and blue metalness (three.js reads them
+- * from those channels). `foil`: red is where the hologram's film is, and green the film's thickness derived from the
+- * generated foil texture, which sets the colour each wave shows as the card turns (#486).
++ * `canvas` is the colour. PROTOTYPE (Take D, round 12): the hologram is a disc of its own (Holo), with its own maps, so
++ * the face's print is plain laminate and needs no surface or foil maps. PROTOTYPE (Take D, round 11): `back` is the
++ * back's colour, read from behind; `pins` are Take D's pins, each its drawing and its box as fractions of the card (x, y
++ * its centre from the top left).
+  */
+-export type Print = { canvas: HTMLCanvasElement; surface: HTMLCanvasElement; foil: HTMLCanvasElement; aspect: number };
++export type Pin = { image: HTMLImageElement; key: string; x: number; y: number; w: number; h: number };
++/** PROTOTYPE (Take D, round 12): the hologram as a disc of its own: the foil, its roughness (green) and its film (red the film, green its thickness), square over the disc; its centre and radius as fractions of the card's width and height. */
++export type Holo = { image: HTMLImageElement; surface: HTMLCanvasElement; film: HTMLCanvasElement; x: number; y: number; r: number };
++export type Print = { canvas: HTMLCanvasElement; aspect: number; back: HTMLCanvasElement; pins: Pin[]; holo: Holo | null };
+ 
+ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement | null): Promise<Print> {
+   const holder = document.createElement("div");
+   holder.setAttribute("aria-hidden", "true");
+   holder.inert = true;
+   holder.style.cssText = "position:fixed;left:-10000px;top:0;pointer-events:none;contain:layout paint";
+-  const copy = pass.cloneNode(true) as HTMLElement;
+-  copy.style.transform = "none";
+-  copy.style.animation = "none";
+-  copy.style.transition = "none";
+-  copy.style.opacity = "1";
+-  // The copy hangs outside its rail, so it keeps the card width the rail gave it (the opening's are smaller, #493).
+-  copy.style.setProperty("--card", getComputedStyle(pass).getPropertyValue("--card"));
+-  copy.removeAttribute("id");
++  // PROTOTYPE (Take D, round 11): was a clone of the pass; now the site's layout, filled from the pass's own words.
++  const copy = sitePrint(pass);
+   holder.append(copy);
+-  document.body.append(holder);
++  (pass.parentElement ?? document.body).append(holder);
+   try {
+-    const card = copy.querySelector<HTMLElement>(".pass__card");
+-    if (!card) throw new Error("The pass has no card to paint");
++    const card = copy.querySelector<HTMLElement>(".pass__card:not(.pass__card--back)");
++    const backCard = copy.querySelector<HTMLElement>(".pass__card--back");
++    if (!card || !backCard) throw new Error("The pass has no card to paint");
+     await document.fonts.ready;
+     // The copy is off screen, where a lazy image may never load (iOS Safari leaves it waiting): it loads at once, and the
+     // print waits for it a few seconds at most, then prints without the photo rather than not at all.
+@@ -44,13 +47,63 @@
+         return Promise.race([image.decode().catch(() => undefined), new Promise((done) => setTimeout(done, PHOTO_WAIT))]);
+       }),
+     );
+-    return paint(card, copy.dataset.state === "returned", foilImage);
++    const print = paint(card, copy.dataset.state === "returned", foilImage);
++    paintSlotShadow(print.canvas, card);
++    // PROTOTYPE (Take D, round 11): the pins stand on the card as pins; the print keeps only their shadows.
++    const pins = await pinsOf(card);
++    paintPinShadows(print.canvas, pins);
++    const back = await paintBack(backCard, print.canvas.height);
++    return { ...print, back, pins };
+   } finally {
+     holder.remove();
+   }
+ }
+ 
+-function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement | null): Print {
++/**
++ * PROTOTYPE (Take D, round 11): the pass in the site's own layout (pass.css, as .p3print in take.css), at the flat
++ * card's width, with the flat pass's words, photo and pins; and its back. The back prints only what the pass and the
++ * page already say: the employer's colour, the dates as a tick for each month from the first ("Jul 2025") to "now", and
++ * the seven sockets of Take D's receipt, each holding its object once found (take.js prints them into .pass-3d__back's .pk, which the flat pass shows when turned).
++ */
++function sitePrint(pass: HTMLElement): HTMLElement {
++  const flat = pass.querySelector<HTMLElement>(".pass-3d__card");
++  if (!flat) throw new Error("The pass has no card to paint");
++  const text = (selector: string) => flat.querySelector(selector)?.textContent?.replace(/\s+/g, " ").trim() ?? "";
++  const who = [...flat.querySelectorAll(".pass-3d__who span")].map((span) => span.textContent?.trim() ?? "");
++  const photo = flat.querySelector<HTMLImageElement>(".pass-3d__photo");
++  const dates = who[1] ?? "";
++  const root = document.createElement("div");
++  root.className = "p3print";
++  root.style.setProperty("--card", `${flat.offsetWidth}px`);
++  const el = (tag: string, className = "", content?: string | Node[]) => {
++    const node = document.createElement(tag);
++    if (className) node.className = className;
++    if (typeof content === "string") node.textContent = content;
++    else if (content) node.append(...content);
++    return node;
++  };
++  const band = el("span", "pass__band", [el("span", "", text(".pass-3d__band > span:not(.pins)"))]);
++  const pins = flat.querySelector(".pins:not(.is-due)");
++  if (pins) band.append(pins.cloneNode(true));
++  const image = el("img", "pass__photo") as HTMLImageElement;
++  image.alt = "";
++  if (photo) image.src = photo.currentSrc || photo.src;
++  const status = el("span", "pass__status", [...(flat.querySelector(".pass-3d__holo") ? [el("i", "pass__holo")] : []), document.createTextNode(text(".pass-3d__status"))]);
++  const front = el("span", "pass__card", [
++    band,
++    image,
++    el("span", "pass__who", [el("b", "", text(".pass-3d__who b")), el("span", "", who[0] ?? ""), el("span", "", dates)]),
++    el("span", "pass__foot", [status, el("i", "pass__code")]),
++  ]);
++  // PROTOTYPE (Take D, round 12): the back is the page's own (.pass-3d__back, drawn by take.js from the pass's dates and
++  // the seven finds; the flat pass shows it when turned), laid out here at the card's size and painted from that.
++  const drawn = flat.querySelector(".pk");
++  const back = el("span", "pass__card pass__card--back", drawn ? [drawn.cloneNode(true)] : []);
++  root.append(front, back);
++  return root;
++}
++
++function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement | null): Omit<Print, "back" | "pins"> {
+   const box = card.getBoundingClientRect();
+   const s = FACE_WIDTH / box.width;
+   const height = Math.round(box.height * s);
+@@ -78,6 +131,8 @@
+     light.addColorStop(1, "rgb(255 255 255 / 0)");
+     context.fillStyle = light;
+     context.fillRect(x, y, w, h);
++    // PROTOTYPE (Take D, round 11): the band's faint diagonal lines (pass.css: 1 px in every 6, at 118°).
++    bandLines(context, x, y, w, h, s);
+   }
+ 
+   const photo = card.querySelector<HTMLImageElement>(".pass__photo");
+@@ -138,83 +193,51 @@
+   }
+ 
+   paintWords(context, card, box, s);
+-  const finish = paintFinish(box, height, holo && foilImage ? { holo, foilImage } : null);
+-  return { canvas, ...finish, aspect: box.height / box.width };
++  return { canvas, holo: holo && foilImage ? holoMaps(box, holo, foilImage) : null, aspect: box.height / box.width };
+ }
+ 
+-/** The laminate's satin, and the hologram's metal foil and thin film derived from the generated guilloche texture (#486). */
+-function paintFinish(box: DOMRect, faceHeight: number, hologram: { holo: HTMLElement; foilImage: HTMLImageElement } | null) {
+-  const k = 1 / 2;
+-  const width = FACE_WIDTH * k;
+-  const height = Math.round(faceHeight * k);
++/**
++ * The hologram's metal foil and thin film, derived from the generated guilloche texture (#486). PROTOTYPE (Take D, round
++ * 12): square over the disc alone (was over the whole card at half its width), for the disc the scene lays on the print.
++ */
++function holoMaps(box: DOMRect, holo: HTMLElement, foilImage: HTMLImageElement): Holo {
++  const rect = holo.getBoundingClientRect();
++  const size = 256;
++  const r = size / 2;
+   const surface = document.createElement("canvas");
+-  const foil = document.createElement("canvas");
+-  for (const canvas of [surface, foil]) {
+-    canvas.width = width;
+-    canvas.height = height;
+-  }
++  const film = document.createElement("canvas");
++  for (const canvas of [surface, film]) canvas.width = canvas.height = size;
+   const paint = surface.getContext("2d");
+-  const film = foil.getContext("2d");
+-  if (!paint || !film) throw new Error("No 2D canvas");
+-  paint.fillStyle = "rgb(0 128 0)";
+-  paint.fillRect(0, 0, width, height);
+-  film.fillStyle = "#000";
+-  film.fillRect(0, 0, width, height);
+-
+-  if (hologram) {
+-    const { holo, foilImage } = hologram;
+-    const rect = holo.getBoundingClientRect();
+-    const s = width / box.width;
+-    const r = (rect.width / 2) * s;
+-    const cx = (rect.left - box.left) * s + r;
+-    const cy = (rect.top - box.top) * s + r;
+-    const x0 = Math.floor(cx - r);
+-    const y0 = Math.floor(cy - r);
+-    const size = Math.ceil(r * 2) + 1;
+-
+-    // Sample the generated foil at the disc's exact pixel resolution so its engraved guilloche drives roughness, metalness
+-    // and thin-film thickness under the scene's light.
+-    const sample = document.createElement("canvas");
+-    sample.width = size;
+-    sample.height = size;
+-    const sampleContext = sample.getContext("2d")!;
+-    sampleContext.drawImage(foilImage, 0, 0, size, size);
+-    const src = sampleContext.getImageData(0, 0, size, size).data;
+-
+-    const surfacePatch = paint.getImageData(x0, y0, size, size);
+-    const filmPatch = film.createImageData(size, size);
+-    for (let y = 0; y < size; y++) {
+-      for (let x = 0; x < size; x++) {
+-        const dx = x0 + x + 0.5 - cx;
+-        const dy = y0 + y + 0.5 - cy;
+-        const dist = Math.hypot(dx, dy);
+-        // Smooth 1 px edge coverage around the circular foil stamp.
+-        const mask = Math.max(0, Math.min(1, r - dist + 0.5));
+-        if (mask <= 0) continue;
+-        const i = (y * size + x) * 4;
+-        const luma = pixelLuma(src, i) / 255;
+-        // Raised guilloche waves stay glossier and slightly more metallic than the recessed diamond mesh.
+-        const roughness = 58 + (1 - luma) * 38;
+-        const metalness = 118 + luma * 44;
+-        surfacePatch.data[i] = 0;
+-        surfacePatch.data[i + 1] = Math.round(surfacePatch.data[i + 1] * (1 - mask) + roughness * mask);
+-        surfacePatch.data[i + 2] = Math.round(surfacePatch.data[i + 2] * (1 - mask) + metalness * mask);
+-        surfacePatch.data[i + 3] = 255;
+-
+-        // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
+-        // face-on and a clean diffraction band sweeps across the waves as the card turns.
+-        const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
+-        const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
+-        const strength = (145 + luma * 75) * mask;
+-        filmPatch.data[i] = Math.round(strength);
+-        filmPatch.data[i + 1] = Math.round(255 * thickness);
+-        filmPatch.data[i + 3] = 255;
+-      }
+-    }
+-    paint.putImageData(surfacePatch, x0, y0);
+-    film.putImageData(filmPatch, x0, y0);
++  const thin = film.getContext("2d");
++  if (!paint || !thin) throw new Error("No 2D canvas");
++  const sample = document.createElement("canvas");
++  sample.width = sample.height = size;
++  const sampleContext = sample.getContext("2d")!;
++  sampleContext.drawImage(foilImage, 0, 0, size, size);
++  const src = sampleContext.getImageData(0, 0, size, size).data;
++  const surfacePatch = paint.createImageData(size, size);
++  const filmPatch = thin.createImageData(size, size);
++  for (let y = 0; y < size; y++) {
++    for (let x = 0; x < size; x++) {
++      const dx = x + 0.5 - r;
++      const dy = y + 0.5 - r;
++      const i = (y * size + x) * 4;
++      const luma = pixelLuma(src, i) / 255;
++      // Raised guilloche waves stay glossier than the recessed diamond mesh.
++      surfacePatch.data[i + 1] = Math.round(58 + (1 - luma) * 38);
++      surfacePatch.data[i + 3] = 255;
++      // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
++      // face-on and a clean diffraction band sweeps across the waves as the card turns.
++      const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
++      const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
++      filmPatch.data[i] = Math.round(145 + luma * 75);
++      filmPatch.data[i + 1] = Math.round(255 * thickness);
++      filmPatch.data[i + 3] = 255;
++    }
+   }
+-  return { surface, foil };
++  paint.putImageData(surfacePatch, 0, 0);
++  thin.putImageData(filmPatch, 0, 0);
++  return { image: foilImage, surface, film, x: (rect.left + rect.width / 2 - box.left) / box.width, y: (rect.top + rect.height / 2 - box.top) / box.height, r: rect.width / 2 / box.width };
+ }
+ 
+ /**
+@@ -291,3 +314,151 @@
+   context.beginPath();
+   context.roundRect(x, y, w, h, r);
+ }
++
++/** PROTOTYPE (Take D, round 11): pass.css's band lines, white at 5%, 1 px wide every 6 px, at 118°. */
++function bandLines(context: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, s: number) {
++  context.save();
++  context.beginPath();
++  context.rect(x, y, w, h);
++  context.clip();
++  context.fillStyle = "rgb(255 255 255 / 0.05)";
++  context.translate(x, y);
++  context.rotate(((118 - 90) * Math.PI) / 180);
++  const reach = Math.hypot(w, h);
++  for (let at = -reach; at < reach; at += 6 * s) context.fillRect(at, -reach, s, reach * 2);
++  context.restore();
++}
++
++/** An inline SVG drawn through an image, with the gradients it uses from the page. */
++async function svgImage(svg: SVGSVGElement, width = 192, height = width) {
++  const ids = [...new Set([...svg.innerHTML.matchAll(/url\(#([\w-]+)\)/g)].map((match) => match[1]))];
++  const defs = ids.map((id) => document.getElementById(id)?.outerHTML ?? "").join("");
++  const image = new Image();
++  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${svg.getAttribute("viewBox")}" preserveAspectRatio="${svg.getAttribute("preserveAspectRatio") ?? "xMidYMid meet"}" width="${Math.ceil(width)}" height="${Math.ceil(height)}"><defs>${defs}</defs>${svg.innerHTML}</svg>`)}`;
++  await image.decode().catch(() => undefined);
++  return image;
++}
++
++/**
++ * PROTOTYPE (Take D, round 11; round 10 painted them flat): Take D's pins (take.js), where the site's layout puts them on
++ * the band, as drawings for the scene to stand on the card as enamel pins. Pins still waiting to be seen (.is-due) are
++ * left off.
++ */
++async function pinsOf(card: HTMLElement): Promise<Pin[]> {
++  const box = card.getBoundingClientRect();
++  const items = [...card.querySelectorAll<HTMLElement>(".pins:not(.is-due) i")];
++  const pins = await Promise.all(
++    items.map(async (item, i) => {
++      const svg = item.querySelector("svg");
++      if (!svg) return null;
++      item.style.animation = "none";
++      const rect = svg.getBoundingClientRect();
++      const image = await svgImage(svg);
++      if (!image.naturalWidth) return null;
++      return { image, key: item.dataset.k ?? String(i), x: (rect.left + rect.width / 2 - box.left) / box.width, y: (rect.top + rect.height / 2 - box.top) / box.height, w: rect.width / box.width, h: rect.height / box.height };
++    }),
++  );
++  return pins.filter((pin): pin is Pin => pin !== null);
++}
++
++/** PROTOTYPE (Take D, round 11): each pin's soft shadow on the band, under the light from the upper left. */
++function paintPinShadows(canvas: HTMLCanvasElement, pins: Pin[]) {
++  const context = canvas.getContext("2d");
++  if (!context || !pins.length) return;
++  const W = canvas.width;
++  const H = canvas.height;
++  context.save();
++  // The drawing is placed far off the canvas and only its shadow is thrown back onto it.
++  const away = W * 4;
++  context.shadowColor = "rgb(0 0 0 / 0.42)";
++  context.shadowBlur = W * 0.006;
++  context.shadowOffsetX = away + W * 0.004;
++  context.shadowOffsetY = W * 0.007;
++  for (const { image, x, y, w, h } of pins) context.drawImage(image, (x - w / 2) * W - away, (y - h / 2) * H, w * W, h * H);
++  context.restore();
++}
++
++/**
++ * PROTOTYPE (Take D, round 11, round 12): the back, from its layout: the stock, then in the order the page draws them every
++ * box with a fill or a border (the slot) and every drawing (the back's art, each found object in its socket), each
++ * drawn at the texture's own size, then the words (the dates). Printed at the face's size; the scene maps it so it reads
++ * from behind.
++ */
++async function paintBack(card: HTMLElement, height: number) {
++  const box = card.getBoundingClientRect();
++  const s = FACE_WIDTH / box.width;
++  const canvas = document.createElement("canvas");
++  canvas.width = FACE_WIDTH;
++  canvas.height = height;
++  const context = canvas.getContext("2d");
++  if (!context) throw new Error("No 2D canvas");
++  const style = getComputedStyle(card);
++  const stock = context.createLinearGradient(0, 0, 0, height);
++  stock.addColorStop(0, style.getPropertyValue("--stock").trim() || "#fff");
++  stock.addColorStop(1, style.getPropertyValue("--stock-end").trim() || "#f5f4f0");
++  context.fillStyle = stock;
++  context.fillRect(0, 0, FACE_WIDTH, height);
++  const at = (rect: DOMRect) => ({ x: (rect.left - box.left) * s, y: (rect.top - box.top) * s, w: rect.width * s, h: rect.height * s });
++  const parts = [...card.querySelectorAll<HTMLElement | SVGSVGElement>("*")].filter((element) => !element.parentElement?.closest("svg"));
++  const drawings = new Map(
++    await Promise.all(
++      parts.filter((part): part is SVGSVGElement => part instanceof SVGSVGElement).map(async (svg) => {
++        const rect = at(svg.getBoundingClientRect());
++        return [svg, { image: await svgImage(svg, rect.w, rect.h), rect }] as const;
++      }),
++    ),
++  );
++  for (const element of parts) {
++    const drawing = drawings.get(element as SVGSVGElement);
++    if (drawing) {
++      if (drawing.image.naturalWidth) context.drawImage(drawing.image, drawing.rect.x, drawing.rect.y, drawing.rect.w, drawing.rect.h);
++      continue;
++    }
++    if (element instanceof SVGElement) continue;
++    const computed = getComputedStyle(element);
++    const { x, y, w, h } = at(element.getBoundingClientRect());
++    if (!w || !h) continue;
++    const radius = Math.min(parseFloat(computed.borderTopLeftRadius) * s, w / 2, h / 2);
++    const fill = computed.backgroundColor;
++    if (fill && !/rgba\(0, 0, 0, 0\)|transparent/.test(fill)) {
++      context.fillStyle = fill;
++      roundRect(context, x, y, w, h, radius);
++      context.fill();
++    }
++    const border = parseFloat(computed.borderTopWidth);
++    if (border && computed.borderTopStyle !== "none") {
++      context.save();
++      context.strokeStyle = computed.borderTopColor;
++      context.lineWidth = border * s;
++      roundRect(context, x + (border * s) / 2, y + (border * s) / 2, w - border * s, h - border * s, Math.max(0, radius - (border * s) / 2));
++      context.stroke();
++      context.restore();
++    }
++  }
++  paintWords(context, card, box, s);
++  return canvas;
++}
++
++/**
++ * PROTOTYPE (Take D, round 12): where the clip's loop goes through the slot it stands a little off the face and throws a
++ * soft shadow onto the print just below the slot, under the light from the upper left. The clip always hangs there, so
++ * the shadow is printed rather than cast.
++ */
++function paintSlotShadow(canvas: HTMLCanvasElement, card: HTMLElement) {
++  const context = canvas.getContext("2d");
++  if (!context) return;
++  const box = card.getBoundingClientRect();
++  const s = canvas.width / box.width;
++  const em = box.width / 14.5;
++  const cx = canvas.width / 2 + 0.12 * em * s;
++  const cy = (0.9 + 0.8 + 0.42) * em * s;
++  context.save();
++  context.translate(cx, cy);
++  context.scale(1, 0.42);
++  const shade = context.createRadialGradient(0, 0, 0, 0, 0, 0.9 * em * s);
++  shade.addColorStop(0, "rgb(0 0 0 / 0.16)");
++  shade.addColorStop(1, "rgb(0 0 0 / 0)");
++  context.fillStyle = shade;
++  context.fillRect(-em * s, -em * s, 2 * em * s, 2 * em * s);
++  context.restore();
++}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowtime · final · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <!-- Take D's system, loaded unmodified from the takes folder; everything new is in shared-stories/ and this option's own files. -->
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/base.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/common.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/take-d/take.css">
+  <link rel="stylesheet" href="../shared-stories/stories.css">
+  <link rel="stylesheet" href="./final.css">
+</head>
+<body data-story="flowtime">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Take D's load assembly (bnp.html): only on a fresh arrival with motion. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+
+  <header class="dh" data-dh data-page="flowtime">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="../../2026-12-04-takes/take-d/index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="Site">
+            <ul>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <!-- The opening: the homepage's Flowtime picture, grown and working. The timer's sweep brings the picture in; the dial
+         is a tick a minute round to 90, the focus counted up from the top and then the break it earns. The slider sets it,
+         with a Pomodoro beside it (the site's flowtime-break). The page's own object, a coffee cup (not one of the
+         homepage's seven), turns it over to the break at each setting. -->
+    <section class="story-c fo-open fo-open--flo" aria-labelledby="case-title">
+      <div class="fo-open__words">
+        <a class="story-back" href="../../2026-12-04-takes/take-d/index.html#things-i-make">← Things I make</a>
+        <h1 id="case-title" data-rise>Flowtime</h1>
+        <div class="fo-open__side">
+          <p class="story-c__meta" data-rise style="--i:1">Offline-first interaction&nbsp;· 2026</p>
+          <p class="story-c__lede" data-rise style="--i:2">A focus timer that counts up, sets breaks in proportion to your focus and keeps your history on your device.
+</p>
+          <div class="st-acts fo-acts" data-rise style="--i:3">
+            <ul class="st-stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Service Worker</li></ul>
+            <a class="st-act st-act--main" href="https://flowtime-focus-timer.vercel.app" target="_blank" rel="noreferrer">Live site&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="st-act" href="https://github.com/3ixas/flowtime-focus-timer" target="_blank" rel="noreferrer">Code&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fo-pic" id="picture">
+        <div class="fo-field fo-field--flo st-field" data-own="ratios">
+          <div class="fo-dialbox" aria-hidden="true">
+            <svg class="fo-dial" viewBox="0 0 160 160"></svg>
+          </div>
+          <div class="fo-flow">
+            <label class="fo-flow__label" for="flow-range">How long you focused</label>
+            <input class="fo-flow__range" id="flow-range" type="range" min="5" max="90" step="1" value="45" aria-valuetext="45 minutes of focus, a 9-minute break">
+            <div class="fo-flow__set" aria-hidden="true">
+              <p class="fo-flow__h">Flowtime</p>
+              <div class="fo-flow__row"><span>Focus</span><b data-ft-focus>45 min</b><span class="fo-ticks" data-ticks="ft-focus"></span></div>
+              <div class="fo-flow__row fo-flow__row--brk"><span>Break</span><b data-ft-break>9 min</b><span class="fo-ticks" data-ticks="ft-break"></span></div>
+            </div>
+            <div class="fo-flow__set fo-flow__set--pom" aria-hidden="true">
+              <p class="fo-flow__h">A Pomodoro</p>
+              <div class="fo-flow__row"><span>Focus</span><b>25 min</b><span class="fo-ticks" data-ticks="pom-focus"></span></div>
+              <div class="fo-flow__row"><span>Break</span><b>5 min</b><span class="fo-ticks" data-ticks="pom-break"></span></div>
+            </div>
+          </div>
+          <div class="fo-sweep" aria-hidden="true"></div>
+          <button type="button" class="handle own" data-own-obj="cup" data-back="Turn back the Flowtime picture" aria-expanded="false" aria-controls="u-fratio" style="--x: calc(100% - 74px); --y: 12px; --r: -8deg"><span class="sr-only">Look behind the Flowtime picture</span></button>
+          <!-- Behind the timer: the same focus, and the break at each setting it allows, a third to an eighth, rounded up. -->
+          <div class="under under--draw fo-under" id="u-fratio">
+            <p class="under__h">The break follows the focus.</p>
+            <div class="ud fo-ratios" role="img" aria-label=""></div>
+          </div>
+        </div>
+        <figcaption class="fo-cap"><span class="fo-cap__t">Flowtime’s break is a fifth of your focus, rounded up to the minute. A Pomodoro is 25 and 5, however the work is going.</span><a class="fo-return" href="#" hidden></a></figcaption>
+      </figure>
+    </section>
+
+    <div class="essay fo-essay">
+      <section class="essay__prose essay__prose--l chapter" id="where-it-started" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><circle class="mk--paper" cx="20" cy="19" r="14"/></g><path class="mk mk--flo-w" style="--k:1" d="M20 19V5a14 14 0 0 1 13.3 9.7z"/><path class="mk mk--crack" style="--k:2" d="M38 6l-6 26"/></svg></span><span class="sec-h__t">Where it started</span></h2>
+<p class="st-lead">Pomodoro kept cutting me off.</p>
+<p><span data-ff="cut">Twenty-five minutes in</span>, the timer would cut me off mid-flow. Flowtime counts up while you focus, then sets a break in proportion. In a browser that has two catches: background tabs slow timers down, and closing the tab loses the session.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--r chapter" id="on-paper" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="6" y="2" width="26" height="32" rx="2.5"/><rect class="mk--line" x="10.5" y="9" width="15" height="2.2" rx="1.1"/><rect class="mk--line" x="10.5" y="15" width="17" height="2.2" rx="1.1"/><rect class="mk--line" x="10.5" y="21" width="11" height="2.2" rx="1.1"/></g><path class="mk mk--flo-s" style="--k:1" d="M42.5 6.5l3 3-14 14-4.4 1.4 1.4-4.4z"/></svg></span><span class="sec-h__t">On paper</span></h2>
+<p class="st-lead">The problem, on paper.</p>
+
+        <figure class="st-sheet fo-sheet fo-sheet--flo">
+<blockquote class="prd__quote"><span class="prd__mark">“</span>Practitioners manually time sessions with phone stopwatches, calculate break durations mentally.”</blockquote>
+<p class="prd__around">The spec’s test: finish a first full cycle within two minutes of landing.</p>
+<figcaption>From the PRD · 3 January 2026</figcaption>
+
+        </figure>
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="decisions" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><circle class="mk--paper" cx="24" cy="18" r="15"/></g><path class="mk mk--flo" style="--k:1" d="M24 18V3a15 15 0 0 1 14.3 10.4z"/><path class="mk mk--flo-w" style="--k:2" d="M24 18l14.3-4.6a15 15 0 0 1 .2 6.8z"/></svg></span><span class="sec-h__t">Decisions</span></h2>
+<p class="st-lead">Count from a fixed point, and ask instead of guessing.</p>
+<ul>
+  <li><strong>Time comes from a timestamp.</strong> <span data-ff="sleep">A sleeping tab never loses minutes.</span></li>
+  <li><strong>The break follows the focus.</strong> It is a fifth by default, adjustable from a third to an eighth.</li>
+  <li><strong>Every state has a name.</strong> There are six, so the interface always knows what to show.</li>
+  <li><strong>Ask, don’t assume.</strong> Come back to an unfinished session and Flowtime asks what to do.</li>
+</ul>
+
+      </section>
+
+      <section class="essay__prose essay__prose--r chapter" id="how-its-built" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="4" width="42" height="28" rx="3"/></g><rect class="mk mk--flo" style="--k:1" x="3" y="4" width="42" height="7" rx="3"/><g class="mk" style="--k:2"><rect class="mk--flo-w" x="18" y="17" width="12" height="10" rx="2"/><path class="mk--flo-loop" d="M20.5 17v-2.5a3.5 3.5 0 0 1 7 0V17"/></g></svg></span><span class="sec-h__t">How it’s built</span></h2>
+<p class="st-lead">Everything stays in your browser.</p>
+<p>Sessions, tags, notes and settings live on your device, with a CSV export. A service worker keeps it working offline. It works from the keyboard and announces changes to screen readers.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="where-it-stands" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="5" width="42" height="27" rx="2.5"/></g><circle class="mk mk--flo" style="--k:1" cx="17" cy="18.5" r="7"/><rect class="mk mk--flo-w" style="--k:2" x="28" y="15" width="12" height="7" rx="2"/></svg></span><span class="sec-h__t">Where it stands</span></h2>
+<p class="st-lead">Used for real.</p>
+<p>I use it for my own focused work.</p>
+
+      </section>
+
+      <!-- Used for real: the product's own screen, after a 38-minute session (the site's hero screenshot). -->
+      <figure class="essay__scene essay__scene--right st-scene fo-shot" data-in data-par data-asm="0.55">
+        <div class="essay__field st-field fo-field--flo">
+          <img class="fo-shot__img" src="../../../../public/work/flowtime/break.webp" alt="Flowtime after a 38-minute focus session, offering the 8-minute break it earned" width="2080" height="1400" loading="lazy">
+        </div>
+      </figure>
+
+      <section class="essay__prose essay__prose--r chapter" id="whats-next" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="2" y="8" width="26" height="18" rx="2.5"/></g><g class="mk" style="--k:1"><rect class="mk--paper" x="33" y="5" width="13" height="25" rx="3"/></g><path class="mk mk--hand" style="--k:2" d="M22 31c5 2 10 1 14-3"/></svg></span><span class="sec-h__t">What’s next</span></h2>
+<ul>
+  <li><strong>Move between devices.</strong> Sync or transfer sessions between devices while keeping local storage as the default.</li>
+  <li><strong>See when you focus best.</strong> Show the time of day you tend to focus longest.</li>
+</ul>
+
+      </section>
+    </div>
+
+    <a class="next-role st-next fo-next--all" href="https://www.eliasb.dev/things-i-make" data-rise>
+      <span class="next-role__k">All projects<small>Everything I’ve built that I’d happily talk through.</small></span>
+      <span class="next-role__name">Things I make <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+    <section class="hello-band" id="say-hello" aria-labelledby="hello-h">
+      <div class="frame hello__inner">
+        <div>
+          <h2 class="hello__title asm-h sec-h" id="hello-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+          <div class="hello__email-row">
+            <a class="hello__email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-text="eliasthebennett@gmail.com"><span data-copy-label>Copy</span></button>
+          </div>
+        </div>
+        <nav class="hello__links" aria-label="Profiles and résumé">
+          <a href="https://www.eliasb.dev/resume">Résumé →</a>
+          <a href="https://github.com/3ixas" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/eliasbennett/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </section>
+
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype · final</span>
+    <a href="./joveen.html" data-page="joveen">Joveen</a>
+    <a href="./optegra.html" data-page="optegra">Optegra</a>
+    <a href="./threshold.html" data-page="threshold">Threshold</a>
+    <a href="./argus-risk.html" data-page="argus-risk">Argus Risk</a>
+    <a href="./flowtime.html" data-page="flowtime">Flowtime</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="../../2026-12-04-takes/take-d/index.html">Take D home</a>
+    <a href="../../2026-12-04-takes/take-d/bnp.html">BNP Paribas story</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-page="flowtime"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="../../2026-12-04-takes/shared/app.js"></script>
+  <script src="../../2026-12-04-takes/shared/motion.js"></script>
+  <script src="../../2026-12-04-takes/shared/figures.js"></script>
+  <script src="../../2026-12-04-takes/take-d/take.js"></script>
+  <script src="../shared-stories/stories.js?v=2"></script>
+  <script src="./final.js?v=2"></script>
+</body>
+</html>
+

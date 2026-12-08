@@ -12,7 +12,7 @@ Before pushing to, re-running checks on, or merging a pull request, read `docs/r
 
 Before running Playwright, a verify script or a build locally, read `docs/runbooks/local-testing.md`.
 
-Before changing the design, read `docs/design/DESIGN.md` (the contract) and `GLOSSARY.md`; `docs/specs/PASSES-AND-PANELS-SPEC.md` and `docs/specs/PASSES-AND-PANELS-REFINEMENT-SPEC.md` hold its requirements. Pull requests target `main`.
+Before changing the design, read `docs/design/DESIGN.md` (the contract) and `GLOSSARY.md`. The two passes and panels specs in `docs/specs/` are history: the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593) carry the acceptance criteria, and words come from the copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`. Pull requests target `main`; the Take D build slices target `integration/passes-and-pictures`, as each ticket says.
 
 ## Code Review Rules
 

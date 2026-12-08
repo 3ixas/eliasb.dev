@@ -1,0 +1,678 @@
+{
+ "engine": "webkit",
+ "generated": "2026-12-07T15:19:50.730Z",
+ "pages": {
+  "404": {
+   "text": {
+    "1440-light": {
+     "texts": 39,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 39,
+     "smallerThan13": [],
+     "minRatio": 7.04,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 34,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 34,
+     "smallerThan13": [],
+     "minRatio": 7.04,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.82
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 6.29
+     }
+    ],
+    "1440-dark": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.84
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 7.81
+     }
+    ],
+    "390-light": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.82
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 6.29
+     }
+    ],
+    "390-dark": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.84
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 7.81
+     }
+    ]
+   },
+   "helloPixels": {},
+   "targets-1440": {
+    "count": 19,
+    "under44": []
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 15,
+    "under44": []
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.04deg",
+      "fy": "-0.0deg"
+     }
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.04deg",
+      "fy": "-0.0deg"
+     }
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.12deg",
+      "fy": "0.0deg"
+     }
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.13deg",
+      "fy": "0.0deg"
+     }
+    }
+   },
+   "cls": {
+    "390": "not measured (no layout-shift API in WebKit)",
+    "1440": "not measured (no layout-shift API in WebKit)"
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "menuEscape": "true → false",
+   "pass": {
+    "390": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": "not measured"
+    },
+    "1440": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": "not measured"
+    }
+   },
+   "longPath-1440": {
+    "shown": "/things-i-make/…-somewhere-else",
+    "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+    "overflow": 0
+   },
+   "longPath-390": {
+    "shown": "/things-i-make/…-somewhere-else",
+    "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+    "overflow": 0
+   },
+   "touch": {
+    "taps": "20/20"
+   }
+  },
+  "hello": {
+   "text": {
+    "1440-light": {
+     "texts": 56,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 56,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 51,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 51,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [],
+    "1440-dark": [],
+    "390-light": [],
+    "390-dark": []
+   },
+   "helloPixels": {},
+   "targets-1440": {
+    "count": 20,
+    "under44": [
+     "button.leaf “21 November 178319 Septe” 183×38"
+    ]
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 16,
+    "under44": [
+     "button.leaf “21 November 178319 Septe” 183×38"
+    ]
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "cls": {
+    "390": "not measured (no layout-shift API in WebKit)",
+    "1440": "not measured (no layout-shift API in WebKit)"
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "menuEscape": "true → false"
+  },
+  "hello-short": {
+   "text": {
+    "1440-light": {
+     "texts": 18,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 18,
+     "smallerThan13": [],
+     "minRatio": 8.15,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 13,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 13,
+     "smallerThan13": [],
+     "minRatio": 8.15,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [],
+    "1440-dark": [],
+    "390-light": [],
+    "390-dark": []
+   },
+   "helloPixels": {},
+   "targets-1440": {
+    "count": 13,
+    "under44": []
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 9,
+    "under44": []
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "cls": {
+    "390": "not measured (no layout-shift API in WebKit)",
+    "1440": "not measured (no layout-shift API in WebKit)"
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": "not measured"
+   },
+   "menuEscape": "true → false"
+  }
+ },
+ "consoleErrors": []
+}

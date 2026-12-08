@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{arg}} · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <!-- Take D's system, loaded unmodified from the takes folder; everything new is in ../shared/. -->
+  <link rel="stylesheet" href="{{rv}}/2026-12-04-takes/shared/base.css">
+  <link rel="stylesheet" href="{{rv}}/2026-12-04-takes/shared/common.css">
+  <link rel="stylesheet" href="{{rv}}/2026-12-04-takes/take-d/take.css">
+  <!-- The settled endings (Say hello, the last scene), loaded unmodified from the endings round. -->
+  <link rel="stylesheet" href="{{rv}}/2026-12-07-endings/final/shared/endings.css">
+  <link rel="stylesheet" href="{{rv}}/2026-12-07-endings/final/shared/hello.css">
+  <!-- The site's sheet (src/app/resume.css, copied) and this final: the desk, the redrawn sheet and its objects. -->
+  <link rel="stylesheet" href="shared/resume.css">
+  <link rel="stylesheet" href="shared/final.css">
+
+</head>
+<body data-surface="resume" data-resume data-page="final">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Take D's load hold, copied from take-d/index.html: on a fresh arrival with motion the words wait (450 ms at most)
+       for their faces, so nothing re-wraps once seen. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>

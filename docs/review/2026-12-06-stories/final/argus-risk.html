@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argus Risk · final · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <!-- Take D's system, loaded unmodified from the takes folder; everything new is in shared-stories/ and this option's own files. -->
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/base.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/common.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/take-d/take.css">
+  <link rel="stylesheet" href="../shared-stories/stories.css">
+  <link rel="stylesheet" href="./final.css">
+</head>
+<body data-story="argus-risk">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Take D's load assembly (bnp.html): only on a fresh arrival with motion. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+
+  <header class="dh" data-dh data-page="argus-risk">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="../../2026-12-04-takes/take-d/index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="Site">
+            <ul>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <!-- The opening: the homepage's Argus Risk picture, grown and playable. Each price tick hangs on the stream with the
+         number it priced; press a number for the price it came from and how old it is (the site's argus-provenance, in
+         the picture). New event brings a new price for the oldest. The page's own object, a price tag (not one of the
+         homepage's seven), turns it over to the sum behind the number. -->
+    <section class="story-c fo-open fo-open--arg" aria-labelledby="case-title">
+      <div class="fo-open__words">
+        <a class="story-back" href="../../2026-12-04-takes/take-d/index.html#things-i-make">← Things I make</a>
+        <h1 id="case-title" data-rise>Argus Risk</h1>
+        <div class="fo-open__side">
+          <p class="story-c__meta" data-rise style="--i:1">Event-driven systems&nbsp;· 2026</p>
+          <p class="story-c__lede" data-rise style="--i:2">A local simulator for a multi-currency risk platform, where every number on the dashboard shows where it came from and how old it is.
+</p>
+          <div class="st-acts fo-acts" data-rise style="--i:3">
+            <ul class="st-stack" aria-label="Stack"><li>.NET 8</li><li>Kafka</li><li>PostgreSQL</li><li>SignalR</li></ul>
+            <a class="st-act st-act--main" href="https://github.com/3ixas/argus-risk" target="_blank" rel="noreferrer">Code&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fo-pic" id="picture" aria-labelledby="arg-name">
+        <div class="fo-field fo-field--arg st-field" data-own="sum">
+          <img class="fo-arg__shot" src="../../../../public/work/argus/dashboard.webp" alt="Argus Risk dashboard: net, unrealised and realised profit and loss, open positions, and exposure by sector and currency" width="1900" height="1070">
+          <div class="fo-stream" data-arg>
+            <p class="fo-stream__k" id="arg-name">Unrealised P&amp;L (USD)</p>
+            <ul class="fo-tags" aria-labelledby="arg-name">
+              <li data-sym="AAPL" data-qty="120" data-cost="171.2" data-ccy="USD" data-price="182.4" data-age="1"><span class="tag__sym">AAPL</span><button type="button" class="fo-tag__v" aria-expanded="false" aria-controls="arg-from"><b data-v>+$1,344</b><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></button><span class="tag__src" aria-hidden="true"><i data-p>182.40</i> USD <span class="tag__dot">·</span> <i data-age>1 s</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+              <li data-sym="HSBA.L" data-qty="2000" data-cost="6.31" data-ccy="GBP" data-price="6.52" data-age="3"><span class="tag__sym">HSBA.L</span><button type="button" class="fo-tag__v" aria-expanded="false" aria-controls="arg-from"><b data-v>+$533</b><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></button><span class="tag__src" aria-hidden="true"><i data-p>6.52</i> GBP <span class="tag__dot">·</span> <i data-age>3 s</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+              <li data-sym="TTE.PA" data-qty="150" data-cost="64.1" data-ccy="EUR" data-price="61.85" data-age="7"><span class="tag__sym">TTE.PA</span><button type="button" class="fo-tag__v" aria-expanded="false" aria-controls="arg-from"><b data-v>−$364</b><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></button><span class="tag__src" aria-hidden="true"><i data-p>61.85</i> EUR <span class="tag__dot">·</span> <i data-age>Stale</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+            </ul>
+            <div class="fo-from" id="arg-from" hidden>
+              <div><p class="fo-from__k">From</p><p>A price tick on market-data.prices</p><p data-from-at>AAPL at 182.40 USD</p><p data-from-fx hidden>Converted at GBP/USD 1.27</p></div>
+              <div><p class="fo-from__k">Age</p><p><span data-from-age>1 s</span> <span class="fo-from__stale" data-from-stale hidden>Stale</span></p></div>
+            </div>
+            <div class="stream__src fo-stream__src"><button type="button" class="key key--field" data-arg-new>New event</button><span class="stream__note">Illustrative</span></div>
+            <span class="sr-only" aria-live="polite" data-arg-live></span>
+          </div>
+          <button type="button" class="handle own" data-own-obj="tag" data-back="Turn back the Argus Risk picture" aria-expanded="false" aria-controls="u-asum" style="--x: calc(100% - 74px); --y: 12px; --r: 10deg"><span class="sr-only">Look behind the Argus Risk picture</span></button>
+          <!-- Behind the number: the sum it came from, the plain function in Argus's own shapes. -->
+          <div class="under under--draw fo-under" id="u-asum">
+            <p class="under__h">The maths is plain functions.</p>
+            <div class="ud fo-sum" role="img" aria-label="">
+              <p class="fo-sum__sym" aria-hidden="true" data-sum-sym>AAPL</p>
+              <p class="fo-sum__eq" aria-hidden="true" data-sum-eq></p>
+              <p class="fo-sum__fx" aria-hidden="true" data-sum-fx hidden></p>
+            </div>
+            <p class="st-ill st-ill--back">Illustrative</p>
+          </div>
+        </div>
+        <figcaption class="fo-cap"><span class="fo-cap__t">Press a number to see the price it came from and how old it is. New event brings a new price for the oldest one.</span><a class="fo-return" href="#" hidden></a></figcaption>
+      </figure>
+    </section>
+
+    <div class="essay fo-essay">
+      <section class="essay__prose essay__prose--l chapter" id="where-it-started" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="9" width="28" height="18" rx="3"/><rect class="mk--line" x="7" y="16" width="16" height="4" rx="2"/></g><g class="mk" style="--k:1"><circle class="mk--arg-ring" cx="37" cy="12" r="8"/></g><path class="mk mk--hand" style="--k:2" d="M37 12V7.5M37 12l3 2"/></svg></span><span class="sec-h__t">Where it started</span></h2>
+<p class="st-lead">A total doesn’t say how old it is.</p>
+<p>I work on pricing and risk systems, and I wanted to build a small version of that world end to end, with a front end that makes it easy to see. Most risk dashboards show a portfolio’s value, but not how old it is, which feed it came from, or whether the system is keeping up. Argus is a simulator: its prices, FX rates and trades are generated, and it runs on your machine.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--r chapter" id="on-paper" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="6" y="2" width="26" height="32" rx="2.5"/><rect class="mk--line" x="10.5" y="9" width="15" height="2.2" rx="1.1"/><rect class="mk--line" x="10.5" y="15" width="17" height="2.2" rx="1.1"/><rect class="mk--line" x="10.5" y="21" width="11" height="2.2" rx="1.1"/></g><path class="mk mk--arg-s" style="--k:1" d="M42.5 6.5l3 3-14 14-4.4 1.4 1.4-4.4z"/></svg></span><span class="sec-h__t">On paper</span></h2>
+<p class="st-lead">Two users, on paper.</p>
+
+        <figure class="st-sheet fo-sheet fo-sheet--arg">
+<p class="prd__around">The spec names the simulated user, a risk or portfolio manager, and the real audience:</p>
+<blockquote class="prd__quote"><span class="prd__mark">“</span>hiring managers and engineers at banks, hedge funds, and trading firms”</blockquote>
+<figcaption>From the PRD</figcaption>
+
+        </figure>
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="decisions" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><path class="mk mk--wire-arg" style="--k:0" d="M2 8h44"/><rect class="mk mk--arg" style="--k:1" x="5" y="14" width="11" height="15" rx="2.5"/><rect class="mk mk--arg" style="--k:2" x="18.5" y="14" width="11" height="15" rx="2.5"/><rect class="mk mk--paper" style="--k:3" x="32" y="14" width="11" height="15" rx="2.5"/></svg></span><span class="sec-h__t">Decisions</span></h2>
+<p class="st-lead">Show the number with its history.</p>
+<ul>
+  <li><strong>Every change is an event.</strong> Replay them and you can see any position at any point in time.</li>
+  <li><strong>Freshness sits next to the value.</strong> If a feed stalls, you see what failed and how old the number is.</li>
+  <li><strong>The maths is plain functions.</strong> FIFO cost basis, P&amp;L and Value at Risk: same inputs, same answer.</li>
+  <li><strong>Check the answer.</strong> A reconciliation run replays history and compares it with the live state.</li>
+</ul>
+
+      </section>
+
+      <figure class="essay__scene essay__scene--right st-scene fo-shot" data-in data-par data-asm="0.55">
+        <div class="essay__field st-field fo-field--arg">
+          <img class="fo-shot__img" src="../../../../public/work/argus/positions.webp" alt="Argus Risk positions table with live price and freshness data" width="2854" height="1716" loading="lazy">
+        </div>
+        <figcaption>Open positions, each with its live price and how fresh it is.</figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--r chapter" id="how-its-built" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><path class="mk mk--wire-arg" style="--k:0" d="M4 18h40"/><rect class="mk mk--arg" style="--k:1" x="2" y="12" width="9" height="12" rx="2"/><rect class="mk mk--paper" style="--k:1" x="13.5" y="12" width="9" height="12" rx="2"/><rect class="mk mk--paper" style="--k:2" x="25.5" y="12" width="9" height="12" rx="2"/><rect class="mk mk--arg" style="--k:2" x="37" y="12" width="9" height="12" rx="2"/></svg></span><span class="sec-h__t">How it’s built</span></h2>
+<p class="st-lead">Four services and a stream.</p>
+<p>Two simulators publish prices, FX rates and trades to Kafka (Redpanda locally). The risk engine publishes a snapshot every second, and SignalR pushes it to a Next.js dashboard. Marten keeps position events in PostgreSQL, so history replays at <span data-ff="speed">up to 60 times speed</span>.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="where-it-stands" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="4" width="42" height="28" rx="3"/></g><path class="mk mk--code" style="--k:1" d="M10 13l6 5-6 5"/><rect class="mk mk--arg" style="--k:2" x="20" y="21.5" width="12" height="3" rx="1.5"/></svg></span><span class="sec-h__t">Where it stands</span></h2>
+<p class="st-lead">Runs locally with one command.</p>
+<p>One Docker command runs the whole stack on your machine. I designed it for <span data-ff="latency">under 500&nbsp;ms</span> from a price change to the dashboard.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--r chapter" id="whats-next" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><path class="mk mk--arc-arg" style="--k:0" d="M37 12.5A14 14 0 1 0 38 23"/><path class="mk mk--arg-tri" style="--k:1" d="M31.5 4.5l8.5 9.2-11.8 2.2z"/></svg></span><span class="sec-h__t">What’s next</span></h2>
+<ul>
+  <li><strong>Measure the latency.</strong> Add a benchmark and publish the result.</li>
+  <li><strong>Make it easier to see.</strong> Add a recorded replay or a hosted read-only demo.</li>
+  <li><strong>Stress testing.</strong> Shock a currency or a sector and watch the portfolio react.</li>
+</ul>
+
+      </section>
+    </div>
+
+    <a class="next-role st-next fo-next--flo" href="./flowtime.html" data-rise>
+      <span class="next-role__k">Next project<small>Breaks that match how long you actually focused.</small></span>
+      <span class="next-role__name">Flowtime <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+    <section class="hello-band" id="say-hello" aria-labelledby="hello-h">
+      <div class="frame hello__inner">
+        <div>
+          <h2 class="hello__title asm-h sec-h" id="hello-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+          <div class="hello__email-row">
+            <a class="hello__email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-text="eliasthebennett@gmail.com"><span data-copy-label>Copy</span></button>
+          </div>
+        </div>
+        <nav class="hello__links" aria-label="Profiles and résumé">
+          <a href="https://www.eliasb.dev/resume">Résumé →</a>
+          <a href="https://github.com/3ixas" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/eliasbennett/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </section>
+
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype · final</span>
+    <a href="./joveen.html" data-page="joveen">Joveen</a>
+    <a href="./optegra.html" data-page="optegra">Optegra</a>
+    <a href="./threshold.html" data-page="threshold">Threshold</a>
+    <a href="./argus-risk.html" data-page="argus-risk">Argus Risk</a>
+    <a href="./flowtime.html" data-page="flowtime">Flowtime</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="../../2026-12-04-takes/take-d/index.html">Take D home</a>
+    <a href="../../2026-12-04-takes/take-d/bnp.html">BNP Paribas story</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-page="argus-risk"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="../../2026-12-04-takes/shared/app.js"></script>
+  <script src="../../2026-12-04-takes/shared/motion.js"></script>
+  <script src="../../2026-12-04-takes/shared/figures.js"></script>
+  <script src="../../2026-12-04-takes/take-d/take.js"></script>
+  <script src="../shared-stories/stories.js?v=2"></script>
+  <script src="./final.js?v=2"></script>
+</body>
+</html>
+

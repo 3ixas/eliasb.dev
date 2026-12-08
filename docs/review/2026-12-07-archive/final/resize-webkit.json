@@ -1,0 +1,78 @@
+[
+ {
+  "engine": "webkit",
+  "page": "final/index.html",
+  "width": 390,
+  "blocks": 27,
+  "page_px": [
+   4377,
+   4377
+  ],
+  "strand": {
+   "pathLength": "5079.0",
+   "knots": 6,
+   "unchanged": true,
+   "changed": []
+  },
+  "stable": true,
+  "changed": [],
+  "errors": []
+ },
+ {
+  "engine": "webkit",
+  "page": "final/index.html",
+  "width": 1440,
+  "blocks": 27,
+  "page_px": [
+   4799,
+   4799
+  ],
+  "strand": {
+   "pathLength": "5063.0",
+   "knots": 6,
+   "unchanged": true,
+   "changed": []
+  },
+  "stable": true,
+  "changed": [],
+  "errors": []
+ },
+ {
+  "engine": "webkit",
+  "page": "final/scale.html",
+  "width": 390,
+  "blocks": 59,
+  "page_px": [
+   9422,
+   9422
+  ],
+  "strand": {
+   "pathLength": "11956.0",
+   "knots": 14,
+   "unchanged": true,
+   "changed": []
+  },
+  "stable": true,
+  "changed": [],
+  "errors": []
+ },
+ {
+  "engine": "webkit",
+  "page": "final/scale.html",
+  "width": 1440,
+  "blocks": 59,
+  "page_px": [
+   8622,
+   8622
+  ],
+  "strand": {
+   "pathLength": "12536.7",
+   "knots": 14,
+   "unchanged": true,
+   "changed": []
+  },
+  "stable": true,
+  "changed": [],
+  "errors": []
+ }
+]

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local agent worktrees and their checkouts (git-ignored).
     ".claude/**",
+    // Design references: static prototypes kept as they were approved, not site source.
+    "docs/review/**",
   ]),
 ]);
 

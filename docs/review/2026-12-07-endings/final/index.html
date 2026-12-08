@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endings · final · PROTOTYPE</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light dark; --ground: #eeede9; --ink: #111113; --muted: #504f4a; --accent: #2443d6; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #0d0d0e; --ink: #ecebe6; --muted: #aaa8a0; --accent: #8fa2ff; } }
+  :root[data-theme="light"] { --ground: #eeede9; --ink: #111113; --muted: #504f4a; --accent: #2443d6; }
+  :root[data-theme="dark"] { --ground: #0d0d0e; --ink: #ecebe6; --muted: #aaa8a0; --accent: #8fa2ff; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.4 system-ui, sans-serif; }
+  main { max-width: 40rem; padding: 48px 16px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 500; margin: 0 0 24px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .short { font-size: 16px; }
+</style>
+<script>(function(){var p=new URLSearchParams(location.search).get("theme");if(p==="dark"||p==="light")document.documentElement.setAttribute("data-theme",p)})();</script>
+</head>
+<body>
+<main>
+  <h1>Endings, final</h1>
+  <h2>Say hello</h2>
+  <ul>
+    <li><a href="hello/index.html">Under Off the clock</a><a class="short" href="hello/index.html?theme=dark">Dark</a></li>
+    <li><a href="hello/short.html">Under a short page</a><a class="short" href="hello/short.html?theme=dark">Dark</a></li>
+  </ul>
+  <h2>404</h2>
+  <ul>
+    <li><a href="404/index.html">This page doesn’t exist</a><a class="short" href="404/index.html?theme=dark">Dark</a></li>
+    <li><a href="404/index.html?path=/things-i-make/a-project-with-a-very-long-name-that-moved">A long address</a></li>
+  </ul>
+  <h2>Share cards</h2>
+  <ul>
+    <li><a href="cards/index.html">All eight, beside today’s</a></li>
+    <li><a href="cards/previews.html">In link previews and at 240 px</a></li>
+  </ul>
+  <h2>Notes</h2>
+  <ul>
+    <li><a href="NOTES.md">NOTES.md</a><a class="short" href="report.json">report.json</a></li>
+    <li><a href="../index.html">The options round</a></li>
+  </ul>
+</main>
+</body>
+</html>

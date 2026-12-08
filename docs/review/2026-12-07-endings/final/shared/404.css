@@ -1,0 +1,67 @@
+/* PROTOTYPE · 404, final (option 1, refined): a bigger pass with roomier rows on its back (48 px rows; at 390 the pass is
+   304 px, was 256), a glance at its back on arrival, a pointer cursor and a small sway on hover, vertical swipes on it
+   scroll the page, and "404" set under the pass on a phone. Was option 1: The visitor pass hangs on a lanyard from the header's rule, as Take D's
+   Staff pass does on the homepage (take.css, base.css ".pass-3d"; flat, with no three.js). 404-o1.js swings it: it drops
+   in and settles, sways a little when the page scrolls, follows a drag (side to side it swings, down it tugs and
+   rebounds), and turns over on a tap, a click, Enter or Space. Its back holds the way home. The sections are listed
+   beside it too, as in Take D's phone menu, so nothing needs the pass. ?still and reduced motion: it hangs at rest and
+   turns at once. */
+.nf1 { padding-top: 0; }
+.nf1__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: start; }
+.nf1__words { padding-top: 64px; }
+.nf1__try { padding-top: 72px; }
+
+/* The list beside the pass: Take D's phone menu (take.css "the page in miniature opens the sections"), with each line. */
+.nf1__list { list-style: none; margin: 0; padding: 8px; max-width: 560px; display: grid; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px var(--hair-strong), 0 22px 44px -30px rgba(0, 0, 0, 0.45); }
+.nf1__list a { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 64px; padding: 8px 14px 8px 10px; border-radius: 16px; color: inherit; text-decoration: none; transition: background-color .15s ease; }
+.nf1__list a:hover { background: var(--band); }
+.nf1__list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.nf1__list .mini { grid-row: span 2; }
+.nf1__name { font-family: var(--serif); font-size: 21px; line-height: 1.15; }
+.nf1__line { color: var(--muted); font-size: 15px; line-height: 1.35; }
+.nf1__list li { --l: clamp(0, calc((var(--a, 1) - var(--k) * .12) / .5), 1); }
+.nf1__list .mini > * { transform: translateY(calc((1 - var(--l)) * -6px)) scale(calc(.85 + var(--l) * .15)); opacity: clamp(0, calc(var(--l) * 2 - .3), 1); }
+
+/* The stage: the lanyard hangs from the top; --sw swings the whole from its anchor, --pl tugs the card down (a translate,
+   so the tug is never a layout shift), --fy turns it. */
+.nf1__stage { --pc: 288px; --drop: 160px; position: relative; clip-path: inset(0 -100vw -400px -100vw); display: flex; justify-content: center; height: calc(var(--drop) + var(--pc) + 96px); }
+.nf1__hang { position: relative; width: var(--pc); height: calc(var(--drop) + var(--pc)); transform-origin: 50% 0; transform: rotate(var(--sw, 0deg)); }
+.nf1__lanyard { position: absolute; left: 50%; top: -2px; height: calc(var(--drop) - 18px + var(--pl, 0px)); pointer-events: none; }
+.nf1__lanyard i { position: absolute; bottom: 0; left: -9px; width: 18px; height: calc(100% + 40px); transform-origin: 50% 100%;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px), linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 20% 80%, rgba(0, 0, 0, 0.3)), #55534d; }
+.nf1__lanyard i:first-child { transform: rotate(-5deg); filter: brightness(.84); }
+.nf1__lanyard i:last-child { transform: rotate(5deg); box-shadow: -1px 0 3px rgba(0, 0, 0, 0.25); }
+.nf1__clip { position: absolute; left: 50%; top: calc(var(--drop) - 32px); translate: 0 var(--pl, 0px); z-index: 5; width: 44px; height: 68px; margin-left: -22px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.32)); pointer-events: none; }
+.nf1__flip, .nf1__turn { position: absolute; left: 0; top: var(--drop); translate: 0 var(--pl, 0px); width: var(--pc); height: var(--pc); }
+.nf1__flip { z-index: 3; transform-style: preserve-3d; transform: perspective(1100px) rotateY(var(--fy, 0deg)); pointer-events: none; }
+.nf1__face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.nf1 .vp { --card: var(--pc); }
+.nf1__face--back { transform: rotateY(180deg); overflow: hidden; border-radius: calc(var(--pc) / 14.5 * .8); color: #141416; background-color: var(--pass-stock); background-image: linear-gradient(180deg, var(--pass-stock), var(--pass-stock-end));
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .28), 0 1.5px 0 #c9c8c1, 0 3px 4px -1px rgb(0 0 0 / .22), 0 22px 30px -18px var(--pass-shadow), 0 44px 60px -36px var(--pass-shadow); font-size: calc(var(--pc) / 14.5); }
+.is-turned .nf1__face--back { pointer-events: auto; touch-action: pan-y; }
+.nf1__way { list-style: none; margin: 0; padding: 1.9em 10px 0; display: grid; }
+.nf1__way a { --mz: .62; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 12px; color: #141416; font-family: var(--serif); font-size: 19px; line-height: 1.1; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nf1__way a:hover { background: rgba(17, 17, 19, 0.07); }
+.nf1__way a:focus-visible { outline: 2px solid #2443d6; outline-offset: -2px; }
+.nf1__way .mini--hello svg { stroke: #2443d6; }
+.nf1__way .mini--week b { background: #6a6964; }
+/* The card is the control: the button lies over it, transparent; turned, the back (and its links) lies over the button. */
+.nf1__turn { z-index: 4; padding: 0; border: 0; border-radius: calc(var(--pc) / 14.5 * .8); background: none; cursor: pointer; touch-action: pan-y; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.is-turned .nf1__turn { z-index: 2; }
+.is-held .nf1__turn, .is-held .nf1__face--back { cursor: grabbing; }
+.nf1__turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.nf1__404 { position: absolute; left: calc(50% + var(--pc) / 2 + 16px); top: calc(var(--drop) + var(--pc) - 20px); }
+@media (max-width: 899.98px) {
+  .nf1__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nf1__words { display: contents; }
+  .nf1__words > :first-child { padding-top: 40px; }
+  .nf1__stage { order: 1; --pc: min(304px, calc(100vw - 72px)); --drop: 112px; height: calc(var(--drop) + var(--pc) + 52px); margin-top: 28px; border-top: 1px solid var(--hair); }
+  .nf1__try { order: 2; padding-top: 40px; }
+  /* "404" under the pass's right corner, so the larger pass leaves it room. */
+  .nf1__404 { left: auto; right: calc(50% - var(--pc) / 2); top: calc(var(--drop) + var(--pc) + 18px); }
+}
+@media (forced-colors: active) {
+  .nf1__face--back, .nf1__lanyard, .nf1__way { forced-color-adjust: none; }
+  .nf1__way a:focus-visible { outline-color: Highlight; }
+  .nf1__turn:focus-visible { outline-color: Highlight; }
+}
