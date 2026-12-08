@@ -1,0 +1,156 @@
+/* PROTOTYPE · the final Work archive: option 1's plates, scenes and scroll assembly, hung on option 3's timeline.
+   1. Option 1's placements and entrances, carried over.  2. The timeline: years as tags threaded on one strand, each
+   project strung on it between its picture and its words.  3. Narrow screens: each picture leaves a lane on one side,
+   and the strand runs down it.  4. Forced colours, stillness. */
+
+/* Colours: --c-* are the projects' own (the h1 mark's tiles); --s-* are the strand's, a step deeper so each holds 3:1
+   on the page in both themes. */
+:root { --c-thr: #c58f5e; --c-arg: #4f86f7; --c-flo: #2a211b; --c-hs: #2a6b55; --c-ret: #2b3d4c; --c-apl: #6b4a33;
+  --s-thr: #96592a; --s-arg: #2f62d6; --s-flo: #b1452b; --s-hs: #2a6b55; --s-ret: #3d5a72; --s-apl: #7a5236; --s-yr: #5f5d57; --brass: #9b7432;
+  --l-thr: #f2c99c; --l-arg: #a8c3ff; --l-flo: #eeaa8c; --l-hs: #9edcc0; --l-ret: #a9c3d8; --l-apl: #e7c39c; }
+:root[data-theme="dark"] { --c-flo: #8a6a55; --c-hs: #4f9a80; --c-ret: #5d7a90; --c-apl: #a77a58;
+  --s-thr: #e3b083; --s-arg: #8fb0ff; --s-flo: #f08a6a; --s-hs: #62c29b; --s-ret: #93b4cc; --s-apl: #d2a37a; --s-yr: #a9a79f; --brass: #d6aa5c; }
+
+/* ---- 1. Option 1, as built (o1/o1.css). ---- */
+.arc { overflow-x: clip; }
+.arc-top { margin-bottom: clamp(8px, 2vw, 24px); }
+.arc .plate__meta { font-size: 15px; font-weight: 500; color: var(--muted); }
+.arc .plate__line { max-width: 26ch; }
+@media (min-width: 1025px) {
+  .plate--g .plate__pic { grid-column: 2 / 9; }
+  .plate--g .plate__text { grid-column: 9 / 13; align-self: center; }
+  .plate--h .plate__pic { grid-column: 6 / 13; }
+  .plate--h .plate__text { grid-column: 1 / 6; align-self: start; padding-top: 10%; }
+  .plate--i .plate__pic { grid-column: 1 / 8; }
+  .plate--i .plate__text { grid-column: 8 / 12; }
+}
+.plate--g .plate__pic { --k: clamp(0, calc(var(--a, 1) / .26), 1); opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 34px)) rotate(calc((1 - var(--k)) * 1.4deg)); }
+.plate--h .plate__pic { --k: clamp(0, calc(var(--a, 1) / .3), 1); clip-path: inset(-80px -80px -80px calc((1 - var(--k)) * (100% + 80px) - 80px)); }
+.plate--h:not(.is-asm) .plate__pic { clip-path: none; }
+.plate--i .plate__pic { --k: clamp(0, calc(var(--a, 1) / .3), 1); opacity: var(--k); filter: brightness(calc(.55 + var(--k) * .45)); }
+.plate--i:not(.is-asm) .plate__pic { filter: none; }
+
+/* ---- 2. The timeline. ---- */
+.tl { position: relative; padding-bottom: 56px; }
+.tl__line { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.tl__line path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* Where the strand will run: a pencilled dotted guide. The ink follows the reading. */
+.tl__bed { stroke: var(--hair-strong); stroke-width: 2.2; stroke-dasharray: .01 8; }
+.tl__ink { stroke-width: 3; }
+.tl__end { fill: var(--s-yr); }
+.yr { position: relative; z-index: 1; }
+.tl .plate { margin-bottom: clamp(88px, 9vw, 132px); }
+.tl .yr > .plate:last-child { margin-bottom: clamp(48px, 5vw, 72px); }
+.tl .yr:last-child > .plate:last-child { margin-bottom: 0; }
+
+/* A year: a paper tag, threaded on the strand by a loop of the same string, with a tile for each of its projects that
+   colours in as the strand reaches that project. The row is the year's own, so nothing of another year sits beside it. */
+.yr__head { position: relative; padding: clamp(20px, 3vw, 40px) 0 clamp(36px, 4vw, 56px); }
+.yr:first-of-type .yr__head { padding-top: clamp(64px, 7vw, 96px); }
+/* The year's air: a pale wash of its first two projects' colours behind the tag, as the pictures' fields have. */
+.yr__head::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -8px; bottom: 0; left: calc(var(--tx) - 190px); width: 640px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--l1) 55%, transparent), transparent) 4% 46% / 58% 96% no-repeat,
+              radial-gradient(closest-side, color-mix(in srgb, var(--l2) 45%, transparent), transparent) 96% 62% / 52% 86% no-repeat;
+  opacity: 0; transition: opacity 1.4s var(--out); }
+.yr__head.is-lit::before { opacity: 1; }
+:root[data-theme="dark"] .yr__head::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--g1) 30%, transparent), transparent) 4% 46% / 58% 96% no-repeat, radial-gradient(closest-side, color-mix(in srgb, var(--g2) 24%, transparent), transparent) 96% 62% / 52% 86% no-repeat; }
+.yr__tag { display: inline-block; margin: 0 0 0 var(--tx); font: inherit; vertical-align: top; }
+.yr:nth-of-type(odd) { --rest: -2.4deg; } .yr:nth-of-type(even) { --rest: 2deg; }
+.yr__swing { position: relative; display: block; padding-top: 34px; transform-origin: 50% 0; rotate: var(--rest); }
+/* The loop round the strand, and the string down to the eyelet. */
+.yr__swing::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--s-yr); box-sizing: border-box; }
+.yr__swing::after { content: ""; position: absolute; left: 50%; top: 6px; width: 2px; height: 41px; margin-left: -1px; border-radius: 1px; background: var(--s-yr); z-index: 2; }
+.yr__card { position: relative; display: flex; align-items: center; gap: 16px; padding: 26px 22px 16px 24px; border-radius: 16px;
+  background: linear-gradient(160deg, var(--surface) 35%, color-mix(in srgb, var(--surface) 86%, var(--l1))); border: 1px solid var(--hair-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 3px rgba(0, 0, 0, 0.08), 0 22px 34px -22px rgba(0, 0, 0, 0.5); }
+:root[data-theme="dark"] .yr__card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 34px -20px rgba(0, 0, 0, 0.9); }
+/* The punched hole and its brass eyelet. */
+.yr__card::before { content: ""; position: absolute; left: 50%; top: 9px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 2.5px var(--brass), inset 0 1px 2px rgba(0, 0, 0, 0.35); }
+.yr__n { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 1.2vw + 24px, 44px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
+.yr__tiles { display: grid; grid-auto-flow: column; grid-template-rows: 12px 12px; gap: 4px 3px; padding-right: 10px; }
+.yr__tiles i { display: block; width: 21px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--e); transition: background-color .45s var(--out), box-shadow .45s var(--out); }
+.yr__tiles i:nth-child(even) { translate: 10px 0; }
+.yr__tiles i.is-lit { background-color: var(--c); box-shadow: inset 0 0 0 1.5px var(--e); }
+.t--thr { --c: var(--c-thr); --e: var(--s-thr); } .t--arg { --c: var(--c-arg); --e: var(--s-arg); } .t--flo { --c: var(--c-flo); --e: var(--s-flo); } .t--hs { --c: var(--c-hs); --e: var(--s-hs); } .t--ret { --c: var(--c-ret); --e: var(--s-ret); } .t--apl { --c: var(--c-apl); --e: var(--s-apl); }
+/* The tag swings on its loop once, when the strand reaches it. */
+@keyframes yr-swing { 0% { rotate: calc(var(--rest) + 10deg); } 30% { rotate: calc(var(--rest) - 6deg); } 56% { rotate: calc(var(--rest) + 3deg); } 78% { rotate: calc(var(--rest) - 1.2deg); } 100% { rotate: var(--rest); } }
+@media (prefers-reduced-motion: no-preference) { .js:not(.still) .yr__head.is-swung .yr__swing { animation: yr-swing 1.7s cubic-bezier(.3, .7, .4, 1) both; } }
+
+/* Each project's knot on the strand, and the stitch from it to the picture's edge, in the project's colour. */
+.tl__ties g { --s: var(--s-yr); }
+.tl__ties circle { fill: var(--ground); stroke: var(--hair-strong); stroke-width: 2; transform-box: fill-box; transform-origin: 50% 50%; transition: fill .35s var(--out), stroke .35s var(--out); }
+.tl__ties line { stroke: var(--s); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: var(--len, 40); stroke-dashoffset: var(--len, 40); transition: stroke-dashoffset .5s var(--out) .1s; }
+.tl__ties .is-lit circle { fill: var(--s); stroke: var(--ground); }
+.tl__ties .is-lit line { stroke-dashoffset: 0; }
+@keyframes tl-knot { 0% { scale: .4; } 60% { scale: 1.35; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: no-preference) { .js:not(.still) .tl__ties .is-lit circle { animation: tl-knot .55s var(--out); } }
+.k--thr { --s: var(--s-thr); } .k--arg { --s: var(--s-arg); } .k--flo { --s: var(--s-flo); } .k--hs { --s: var(--s-hs); } .k--ret { --s: var(--s-ret); } .k--apl { --s: var(--s-apl); }
+
+/* On wide screens the strand runs between each picture and its words, so the words step a little further off. */
+@media (min-width: 1025px) {
+  .tl :is(.plate--d, .plate--f, .plate--h) .plate__text { padding-right: 28px; }
+  .tl :is(.plate--e, .plate--g, .plate--i) .plate__text { padding-left: 28px; }
+}
+
+/* A row: two or three projects hung from a run of the strand across the page, each on its own stitch at its own drop.
+   Each keeps its scene and its assembly; its words sit under its picture. Rows alternate which side is wide. */
+@media (min-width: 1025px) {
+  .tl .row { display: grid; column-gap: 48px; align-items: start; padding: 64px 5.5% 0; margin-bottom: clamp(88px, 9vw, 132px); }
+  .tl .row--2.row--a { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .tl .row--2.row--b { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .tl .row--3.row--a { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4.4fr); }
+  .tl .row--3.row--b { grid-template-columns: minmax(0, 4.4fr) minmax(0, 4fr) minmax(0, 5fr); }
+  /* Hung at different drops, so the row never lines up into a grid. */
+  .tl .row > .plate:nth-child(2) { margin-top: 92px; }
+  .tl .row > .plate:nth-child(3) { margin-top: 34px; }
+  .tl .row--b > .plate:nth-child(1) { margin-top: 30px; }
+  .tl .yr > .row:last-child { margin-bottom: clamp(48px, 5vw, 72px); }
+  .tl .yr:last-child > .row:last-child { margin-bottom: 0; }
+  .tl .row > .plate { grid-template-columns: minmax(0, 1fr); row-gap: 20px; margin: 0; }
+  .tl .row > .plate > .plate__pic, .tl .row > .plate > .plate__text { grid-column: 1 / -1; grid-row: auto; align-self: auto; padding: 0; }
+  .tl .row .plate__name { font-size: clamp(34px, 2vw + 8px, 46px); }
+  .tl .row .plate__line { font-size: 19px; }
+}
+@media (max-width: 1024px) { .tl .row { display: contents; } }
+
+/* ---- 3. Narrow screens: a lane on one side of each picture and its words; the strand crosses between plates. ---- */
+@media (max-width: 1024px) {
+  .tl .plate--d { --lane: 12%; } .tl .plate--e { --lane: 13%; } .tl .plate--f { --lane: 15%; }
+  .tl .plate--g { --lane: 12%; } .tl .plate--h { --lane: 14%; } .tl .plate--i { --lane: 11%; }
+  .tl .plate .plate__pic { margin-left: 0; margin-right: 0; }
+  .tl .plate[data-lane="l"] .plate__pic { margin-left: var(--lane); }
+  .tl .plate[data-lane="r"] .plate__pic { margin-right: var(--lane); }
+  .tl .plate[data-lane="l"] .plate__text > :not(.plate__name) { margin-left: var(--lane); margin-right: 0; width: auto; max-width: calc(100% - var(--lane)); }
+  .tl .plate[data-lane="r"] .plate__text > :not(.plate__name) { margin-left: 0; margin-right: var(--lane); width: auto; max-width: calc(100% - var(--lane)); }
+  .tl .plate[data-lane] .plate__text > .flow { width: calc(100% - var(--lane)); }
+  .tl .plate { margin-bottom: 96px; }
+  .yr__tag { margin-left: var(--tx-n); }
+  .yr__head::before { left: calc(var(--tx-n) - 120px); width: 520px; }
+}
+@media (max-width: 720px) {
+  .tl .plate--h .plate__name { align-self: flex-end; padding: 10px 0 0 16px; border-radius: 20px 0 0 0; }
+  .tl .plate { margin-bottom: 80px; }
+  .yr__head { padding: 12px 0 34px; }
+  .yr:first-of-type .yr__head { padding-top: 52px; }
+  .yr__swing { padding-top: 30px; }
+  .yr__swing::after { height: 37px; }
+  .yr__card { gap: 14px; padding: 24px 18px 14px 20px; border-radius: 14px; }
+  .yr__n { font-size: 34px; }
+  .tl__ink { stroke-width: 2.6; }
+}
+
+/* ---- 4. Forced colours, stillness, the layout test's banner. ---- */
+@media (forced-colors: active) {
+  .tl__ink, .tl__bed { stroke: CanvasText; }
+  .tl__bed { stroke-dasharray: 2 6; }
+  .tl__ties circle, .tl__end { fill: CanvasText; stroke: Canvas; }
+  .tl__ties line { stroke: CanvasText; }
+  .yr__card { border: 1px solid CanvasText; }
+  .yr__swing::after { background: CanvasText; } .yr__swing::before { border-color: CanvasText; }
+  .yr__tiles i { forced-color-adjust: none; box-shadow: inset 0 0 0 1.5px CanvasText; }
+  .yr__tiles i.is-lit { background: CanvasText; }
+  .yr__head::before { display: none; }
+}
+.still .yr__head::before, .still .yr__tiles i, .still .tl__ties * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .yr__head::before, .yr__tiles i, .tl__ties * { transition: none !important; } }
+.scale-banner { margin: 0; padding: 12px 16px; text-align: center; font-size: 15px; font-weight: 600; background: var(--ink); color: var(--ground); }

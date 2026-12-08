@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Software Engineer at Joveen · final · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <!-- Take D's system, loaded unmodified from the takes folder; everything new is in shared-stories/ and this option's own files. -->
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/base.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/common.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/take-d/take.css">
+  <link rel="stylesheet" href="../shared-stories/stories.css">
+  <link rel="stylesheet" href="./final.css">
+</head>
+<body data-story="joveen">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Take D's load assembly (bnp.html): only on a fresh arrival with motion. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+
+  <!-- Take D's live 3D Staff pass (take-d/pass3d), unmodified; three.js from Take D's local copy. -->
+  <script type="importmap">{"imports":{"three":"../../2026-12-04-takes/take-d/vendor/three/three.module.min.js","three/addons/":"../../2026-12-04-takes/take-d/vendor/three/addons/"}}</script>
+  <script type="module" src="../../2026-12-04-takes/take-d/pass3d/mount.js"></script>
+
+  <header class="dh" data-dh data-page="joveen">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="../../2026-12-04-takes/take-d/index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="Site">
+            <ul>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <section class="story-c" aria-labelledby="role-title">
+      <div>
+        <a class="story-back" href="../../2026-12-04-takes/take-d/index.html#work">← Work</a>
+        <h1 id="role-title" data-rise>Joveen</h1>
+        <p class="story-c__meta" data-rise style="--i:1">Full Stack Software Engineer&nbsp;· Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</p>
+        <p class="story-c__lede" data-rise style="--i:2">I was a full stack software engineer at Joveen, working on its e-commerce site in React, Java with Spring Boot and MySQL.
+</p>
+      </div>
+      <!-- Joveen's pass: Take D's handled pass in Joveen's band (#1a1a1f, ink #f4f4f2) and lanyard (#2b2b2d), returned. -->
+      <div class="pass-stage pass-stage--jov" data-pull>
+        <button type="button" class="pass-3d" id="jov-pass-3d" aria-pressed="false" aria-label="Joveen staff pass: Elias Bennett, Full Stack Software Engineer, Aug 2024 – Jun 2025, Returned">
+          <span class="pass-3d__lanyard" aria-hidden="true"><i></i><i></i></span>
+          <svg class="pass-3d__clip" viewBox="0 0 40 70" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="pass-metal-jov" x1="0" x2="1"><stop offset="0" stop-color="#8d8e94"/><stop offset=".28" stop-color="#f6f6f7"/><stop offset=".55" stop-color="#b4b5ba"/><stop offset=".8" stop-color="#e9e9eb"/><stop offset="1" stop-color="#7f8086"/></linearGradient></defs>
+            <rect x="9" y=".5" width="22" height="15" rx="2.5" fill="url(#pass-metal-jov)" stroke="#4e4f55" stroke-width=".8"/><circle cx="20" cy="8" r="2.1" fill="#5d5e64"/><circle cx="19.5" cy="7.5" r=".8" fill="#e9e9eb"/>
+            <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill="url(#pass-metal-jov)" stroke="#4e4f55" stroke-width=".6"/>
+            <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="#4e4f55" stroke-width="4.6"/><rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="url(#pass-metal-jov)" stroke-width="3.2"/>
+          </svg>
+          <span class="pass-3d__card" aria-hidden="true">
+            <span class="pass-3d__band"><i class="pass-3d__slot"></i><span>Joveen</span></span>
+            <span class="pass-3d__body">
+              <img class="pass-3d__photo" src="../../../../public/profile/elias-evening-pass.webp" alt="" width="352" height="426">
+              <span class="pass-3d__who"><b>Elias Bennett</b><span>Full Stack Software Engineer</span><span>Aug 2024 – Jun 2025</span></span>
+            </span>
+            <span class="pass-3d__foot"><span class="pass-3d__status">Returned</span><i class="pass-3d__barcode"></i></span>
+            <span class="pass-3d__back"><span class="pk"></span></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <div class="essay">
+      <section class="essay__prose essay__prose--l chapter" id="the-role" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--jov" style="--k:0" x="4" y="25" width="40" height="8" rx="2.5"/><rect class="mk mk--jov2" style="--k:1" x="4" y="15" width="40" height="8" rx="2.5"/><g class="mk" style="--k:2"><rect class="mk--paper" x="4" y="2" width="40" height="11" rx="2.5"/><rect class="mk--line" x="8" y="5.5" width="14" height="2.4" rx="1.2"/></g></svg></span><span class="sec-h__t">The role</span></h2>
+<p>I worked across the React front end, the Java API behind it and the MySQL database underneath. I was also on a coding bootcamp alongside the job.</p>
+
+      </section>
+
+      <!-- The shop, built from the floor up: the database, the API, the front end, then the pages on it. The page's own
+           object, a shopping bag (not one of the homepage's seven), turns it over to what is under the window. -->
+      <figure class="essay__scene essay__scene--full st-scene st-shop" data-in data-par data-asm="0.55">
+        <div class="essay__field st-field st-field--jov" data-light data-own="shop">
+          <div class="st-strata" aria-hidden="true">
+            <span class="st-stratum" style="--s:2"><span>the React front end</span></span>
+            <span class="st-stratum" style="--s:1"><span>the Java API behind it</span></span>
+            <span class="st-stratum" style="--s:0"><span>the MySQL database underneath</span></span>
+          </div>
+          <img class="plate__shot st-shop__desk" src="../../../../public/work/joveen/home-desktop.webp" alt="The joveen.com homepage on a desktop: the Joveen wordmark and menu above a hero for CliniCare skincare, with a Shop the Range button and a row of the range’s products." width="1600" height="800" loading="lazy">
+          <img class="plate__shot plate__shot--phone st-shop__phone" src="../../../../public/work/joveen/home-phone.webp" alt="The same joveen.com hero on a phone, stacked: the CliniCare line, the Shop the Range button and the products." width="585" height="796" loading="lazy">
+          <button type="button" class="handle handle--top own" data-own-obj="bag" data-back="Turn back the Joveen shop" aria-expanded="false" aria-controls="u-jshop" style="--r: 8deg"><span class="sr-only">Look behind the Joveen shop</span></button>
+          <div class="under under--draw st-under" id="u-jshop">
+            <div class="ud st-ujov" role="img" aria-label="Make the front end do less up front. Move PHP to Spring Boot in pieces. Test across browsers, then fix. Measure the database. Illustrative.">
+              <div class="st-ujov__row" aria-hidden="true"><span>Make the front end do less up front.</span><div class="ud-jov__cards"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="st-ujov__row" aria-hidden="true"><span>Move PHP to Spring Boot in pieces.</span><div class="st-mods"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="st-ujov__row" aria-hidden="true"><span>Test across browsers, then fix.</span><div class="st-devs"><i class="is-phone"></i><i></i><i class="is-phone"></i><i class="is-tab"></i><i></i><i class="is-phone"></i></div></div>
+              <div class="st-ujov__row" aria-hidden="true"><span>Measure the database.</span><svg class="ud-jov__tree" viewBox="0 0 240 60" preserveAspectRatio="xMidYMid meet"><g class="ud-jov__branches"><path d="M120 8 L40 30 M120 8 L200 30 M40 30 L16 54 M40 30 L40 54 M40 30 L64 54 M200 30 L176 54 M200 30 L200 54 M200 30 L224 54 M120 30 L94 54 M120 30 L146 54"/></g><path class="ud-jov__path" d="M120 8 L120 30 L120 54"/><g class="ud-jov__nodes"><circle cx="120" cy="8" r="4"/><circle cx="40" cy="30" r="3.5"/><circle cx="120" cy="30" r="3.5"/><circle cx="200" cy="30" r="3.5"/><circle cx="16" cy="54" r="3"/><circle cx="40" cy="54" r="3"/><circle cx="64" cy="54" r="3"/><circle cx="94" cy="54" r="3"/><circle cx="146" cy="54" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="200" cy="54" r="3"/><circle cx="224" cy="54" r="3"/></g><circle class="ud-jov__leaf" cx="120" cy="54" r="4.5"/></svg></div>
+            </div>
+            <p class="st-ill st-ill--back">Illustrative</p>
+          </div>
+        </div>
+        <figcaption><a class="st-source" href="https://www.joveen.com/" target="_blank" rel="noreferrer">joveen.com&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> opens joveen.com in a new tab</span></a></figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--r chapter" id="the-problems" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="15" y="2" width="18" height="32" rx="4"/></g><path class="mk mk--crack" style="--k:1" d="M18 9l7 6-5 4 9 8"/><rect class="mk mk--jov" style="--k:2" x="20" y="28.5" width="8" height="2" rx="1"/></svg></span><span class="sec-h__t">The problems</span></h2>
+<p>Pages took too long to load. Some modules were still in PHP and had to move to Spring Boot. Layouts and features <span data-find="broke">broke on some phones and browsers</span>, and a key API was slower than it needed to be.</p>
+
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="decisions" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--soft-jov" style="--k:0" x="2" y="13" width="9" height="10" rx="2"/><rect class="mk mk--soft-jov" style="--k:1" x="13.5" y="13" width="9" height="10" rx="2"/><rect class="mk mk--jov" style="--k:2" x="25" y="13" width="9" height="10" rx="2"/><rect class="mk mk--jov" style="--k:3" x="36.5" y="13" width="9" height="10" rx="2"/></svg></span><span class="sec-h__t">Decisions</span></h2>
+<ul>
+  <li><strong>Make the front end do less up front.</strong> We refactored React components and lazy-loaded assets, so a page loads what it needs first.</li>
+  <li><strong>Move PHP to Spring Boot in pieces.</strong> Migrating <span data-find="modules">module by module</span> let us release in smaller steps. I wrote endpoints, validation and tests, and fixed defects along the way.</li>
+  <li><strong>Test across browsers, then fix.</strong> A cross-browser testing pipeline caught the mobile layout and functionality bugs, and I fixed them.</li>
+  <li><strong>Measure the database.</strong> We added indexes and rewrote slow queries, starting with the API that mattered most.</li>
+</ul>
+
+      </section>
+
+      <!-- The front end's two results, each in its own unit and drawn from 100, at the size of the BNP Paribas scenes: the
+           same page painting a frame for each tenth of the old load, before and after on one clock; and the phones that
+           stayed, one for every ten, ten before and thirteen after. -->
+      <figure class="essay__scene essay__scene--full st-scene fj-front" data-in data-par data-asm="0.6">
+        <div class="essay__field st-field st-field--jov">
+          <div class="fj-unit fj-film" role="img" aria-label="Page load: −40%. A change in per cent is drawn from 100.">
+            <p class="st-unit__h" aria-hidden="true">Page load</p>
+            <div class="fj-film__row" data-whole="10" aria-hidden="true"><span class="fj-k">Before</span><span class="fj-frames"></span></div>
+            <div class="fj-film__row" data-whole="6" aria-hidden="true"><span class="fj-k">After <b>−40%</b></span><span class="fj-frames"></span></div>
+          </div>
+          <div class="fj-unit fj-keep" role="img" aria-label="Mobile retention: +30%. A change in per cent is drawn from 100.">
+            <p class="st-unit__h" aria-hidden="true">Mobile retention</p>
+            <div class="fj-keep__row" aria-hidden="true"><span class="fj-k">Before</span><span class="fj-phones" data-n="10"></span></div>
+            <div class="fj-keep__row" aria-hidden="true"><span class="fj-k">After <b>+30%</b></span><span class="fj-phones" data-n="13" data-was="10"></span></div>
+          </div>
+        </div>
+        <figcaption>Bars to scale. A change in per cent is drawn from 100.</figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--r chapter" id="what-changed" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><circle class="mk--paper" cx="24" cy="19" r="15"/><rect class="mk--line" x="21" y="1" width="6" height="3" rx="1"/></g><path class="mk mk--sweep" style="--k:1" d="M24 19V8a11 11 0 0 1 8.4 3.9z"/><path class="mk mk--hand" style="--k:2" d="M24 19l6-7"/></svg></span><span class="sec-h__t">What changed</span></h2>
+<p>Page load fell by 40% once the front end did less up front, and mobile retention rose by 30% after the cross-browser fixes. Indexes and rewritten queries took the key API’s p95 from 520&nbsp;ms to 230&nbsp;ms, and deploys went from 10 minutes to under 2. Cloud costs <span data-find="cloud">fell by 18%</span>.</p>
+
+      </section>
+
+      <!-- The back end's two, at the same size: the key API's request on a line ticked every 100 ms, both leaving together and
+           the faster arriving first; and deploys on a clock of ten minutes, a tick a minute. -->
+      <figure class="essay__scene essay__scene--full st-scene fj-back" data-in data-par data-asm="0.6">
+        <div class="essay__field st-field st-field--jov">
+          <div class="fj-unit fj-query" role="img" aria-label="Key API p95: from 520 ms to 230 ms.">
+            <p class="st-unit__h" aria-hidden="true">Key API p95</p>
+            <div class="fj-q__lanes" aria-hidden="true">
+              <div class="fj-q fj-q--was" style="--ms: 520"><span class="fj-k">Before</span><span class="fj-q__track"><i></i></span><b>520 ms</b></div>
+              <div class="fj-q" style="--ms: 230"><span class="fj-k">After</span><span class="fj-q__track"><i></i></span><b>230 ms</b></div>
+            </div>
+          </div>
+          <div class="fj-unit fj-deploy" role="img" aria-label="Time to deploy: from 10 minutes to under 2.">
+            <p class="st-unit__h" aria-hidden="true">Time to deploy</p>
+            <div class="fj-dials" aria-hidden="true">
+              <div class="fj-dialbox fj-dialbox--was"><span class="fj-dial" style="--max: 10"><i class="fj-dial__hand"></i></span><span>Before <b>10 min</b></span></div>
+              <div class="fj-dialbox"><span class="fj-dial fj-dial--under" style="--max: 2"><i class="fj-dial__hand"></i></span><span>After <b>under 2 min</b></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Bars to scale.</figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--l chapter" id="what-i-took" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="5" width="42" height="27" rx="2.5"/></g><path class="mk mk--code" style="--k:1" d="M16 12l-6 6.5 6 6.5M32 12l6 6.5-6 6.5"/><path class="mk mk--code2" style="--k:2" d="M26.5 10.5l-5 16"/></svg></span><span class="sec-h__t">What I took with me</span></h2>
+<p>Alongside the job I did freelance AI training, reviewing 1,000 code items across TypeScript, Python, Java, C# and SQL at 97% QA precision. It was my first sustained work with AI on code, and the start of the thread that leads to the workflow I built at BNP Paribas.</p>
+
+      </section>
+    </div>
+
+    <a class="next-role st-next st-next--opt" href="./optegra.html" data-rise>
+      <span class="next-role__k">Next role<small>Marketing Executive · Sep 2021 – Aug 2024</small></span>
+      <span class="next-role__name">Optegra <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+    <section class="hello-band" id="say-hello" aria-labelledby="hello-h">
+      <div class="frame hello__inner">
+        <div>
+          <h2 class="hello__title asm-h sec-h" id="hello-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+          <div class="hello__email-row">
+            <a class="hello__email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-text="eliasthebennett@gmail.com"><span data-copy-label>Copy</span></button>
+          </div>
+        </div>
+        <nav class="hello__links" aria-label="Profiles and résumé">
+          <a href="https://www.eliasb.dev/resume">Résumé →</a>
+          <a href="https://github.com/3ixas" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/eliasbennett/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </section>
+
+  <!-- Three finds, three gestures: drag (module by module), hold (fell by 18%), press (1,000 code items, final.js). The
+       press on "broke" (shared partial, option 1) would be a second press, so it stays words here. -->
+  <script>document.querySelectorAll('[data-find="broke"]').forEach(function(s){s.removeAttribute("data-find")});</script>
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype · final</span>
+    <a href="./joveen.html" data-page="joveen">Joveen</a>
+    <a href="./optegra.html" data-page="optegra">Optegra</a>
+    <a href="./threshold.html" data-page="threshold">Threshold</a>
+    <a href="./argus-risk.html" data-page="argus-risk">Argus Risk</a>
+    <a href="./flowtime.html" data-page="flowtime">Flowtime</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="../../2026-12-04-takes/take-d/index.html">Take D home</a>
+    <a href="../../2026-12-04-takes/take-d/bnp.html">BNP Paribas story</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-page="joveen"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="../../2026-12-04-takes/shared/app.js"></script>
+  <script src="../../2026-12-04-takes/shared/motion.js"></script>
+  <script src="../../2026-12-04-takes/shared/figures.js"></script>
+  <script src="../../2026-12-04-takes/take-d/take.js"></script>
+  <script src="../shared-stories/stories.js?v=2"></script>
+  <script src="./final.js?v=2"></script>
+</body>
+</html>
+

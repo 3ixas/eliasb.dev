@@ -1,0 +1,3859 @@
+{
+ "note": "PROTOTYPE · endings finals. Measured by gates.mjs (Chromium full, WebKit subset), resize.mjs (both engines), cards/gates.mjs and cap.mjs (review pages). By-eye verdicts are in NOTES.md.",
+ "generated": "2026-12-07T15:22:18.567Z",
+ "summary": {
+  "chromium": {
+   "consoleErrors": 0,
+   "overflow": [],
+   "textUnder13": [],
+   "lowTextContrast": [],
+   "minTextContrastOffBand": 6.29,
+   "helloOverGlows": {
+    "textWorstPixel": 9.31,
+    "markWorstPixel": 3.54
+   },
+   "marks": 6.29,
+   "under44": [
+    "hello targets-1440 button.leaf “21 November 178319 Septe” 183×38",
+    "hello targets-390 button.leaf “21 November 178319 Septe” 183×38"
+   ],
+   "unnamed": [],
+   "movesByDefault": [
+    "404 390 true",
+    "404 1440 true",
+    "hello 390 true",
+    "hello 1440 true",
+    "hello-short 390 true",
+    "hello-short 1440 true"
+   ],
+   "stillAndReducedFirstFrame": [],
+   "stuckAfterScroll": [],
+   "cls": [
+    "404 390: load 0, scroll 0",
+    "404 1440: load 0, scroll 0",
+    "404 copy-1440-allowed: 0",
+    "404 copy-390-allowed: 0",
+    "404 copy-1440-refused: 0",
+    "404 copy-390-refused: 0",
+    "404 pass 390: 0",
+    "404 pass 1440: 0",
+    "hello 390: load 0, scroll 0",
+    "hello 1440: load 0, scroll 0",
+    "hello copy-1440-allowed: 0",
+    "hello copy-390-allowed: 0",
+    "hello copy-1440-refused: 0",
+    "hello copy-390-refused: 0",
+    "hello-short 390: load 0, scroll 0",
+    "hello-short 1440: load 0, scroll 0",
+    "hello-short copy-1440-allowed: 0",
+    "hello-short copy-390-allowed: 0",
+    "hello-short copy-1440-refused: 0",
+    "hello-short copy-390-refused: 0"
+   ],
+   "copy": [
+    "404 copy-1440-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "404 copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "404 copy-390-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "404 copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello copy-1440-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "hello copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello copy-390-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "hello copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello-short copy-1440-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "hello-short copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello-short copy-390-allowed: label ✓︎ Copied, status \"Copied\", selected \"\", moved no/no, after \"Copy\"",
+    "hello-short copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\""
+   ],
+   "menuEscape": [
+    "404 true → false",
+    "hello true → false",
+    "hello-short true → false"
+   ],
+   "keyboard": [
+    "404: 20 stops, no ring 0, unnamed 0, reaches the pass, reaches Copy",
+    "hello: 21 stops, no ring 0, unnamed 0, reaches Copy",
+    "hello-short: 14 stops, no ring 0, unnamed 0, reaches Copy"
+   ],
+   "forced": [
+    "404 390: overflow 0, stuck 0",
+    "404 1440: overflow 0, stuck 0",
+    "hello 390: overflow 0, stuck 0",
+    "hello 1440: overflow 0, stuck 0",
+    "hello-short 390: overflow 0, stuck 0",
+    "hello-short 1440: overflow 0, stuck 0"
+   ],
+   "pass": {
+    "390": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": 0
+    },
+    "1440": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": 0
+    }
+   },
+   "touch": {
+    "taps": "20/20",
+    "swipesBesideScroll": "10/10",
+    "swipesOnCardScroll": "10/10",
+    "interruptedHoldsReleased": "10/10",
+    "restedAfter": "10/10",
+    "tapWorksAfter": "10/10"
+   },
+   "longPath": [
+    "longPath-390: \"/things-i-make/…-somewhere-else\", overflow 0",
+    "longPath-1440: \"/things-i-make/…-somewhere-else\", overflow 0"
+   ]
+  },
+  "webkit": {
+   "consoleErrors": 0,
+   "overflow": [],
+   "textUnder13": [],
+   "lowTextContrast": [],
+   "minTextContrastOffBand": 6.29,
+   "helloOverGlows": "not measured",
+   "marks": 6.29,
+   "under44": [
+    "hello targets-1440 button.leaf “21 November 178319 Septe” 183×38",
+    "hello targets-390 button.leaf “21 November 178319 Septe” 183×38"
+   ],
+   "unnamed": [],
+   "movesByDefault": [
+    "404 390 true",
+    "404 1440 true",
+    "hello 390 true",
+    "hello 1440 true",
+    "hello-short 390 true",
+    "hello-short 1440 true"
+   ],
+   "stillAndReducedFirstFrame": [],
+   "stuckAfterScroll": [],
+   "cls": "not measured (no layout-shift API in WebKit)",
+   "copy": [
+    "404 copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "404 copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello-short copy-1440-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\"",
+    "hello-short copy-390-refused: label Copy, status \"\", selected \"eliasthebennett@gmail.com\", moved no/no, after \"Copy\""
+   ],
+   "menuEscape": [
+    "404 true → false",
+    "hello true → false",
+    "hello-short true → false"
+   ],
+   "keyboard": "not run",
+   "forced": "not run",
+   "pass": {
+    "390": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": "not measured"
+    },
+    "1440": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": "not measured"
+    }
+   },
+   "touch": {
+    "taps": "20/20"
+   },
+   "longPath": [
+    "longPath-390: \"/things-i-make/…-somewhere-else\", overflow 0",
+    "longPath-1440: \"/things-i-make/…-somewhere-else\", overflow 0"
+   ]
+  },
+  "noScript": {
+   "404": {
+    "address": "",
+    "buttonHidden": true,
+    "picture": "Visitor. Not on file.",
+    "listLinks": 5,
+    "copyShown": false
+   },
+   "helloCopyShown": false
+  },
+  "resize": {
+   "chromium": {
+    "runs": 12,
+    "stable": 12,
+    "unstable": [],
+    "errors": []
+   },
+   "webkit": {
+    "runs": 12,
+    "stable": 12,
+    "unstable": [],
+    "errors": []
+   }
+  },
+  "cards": {
+   "pngs": 8,
+   "allExact": true,
+   "allUnder300KB": true,
+   "sizesKB": {
+    "home": 214.8,
+    "work-bnp-paribas": 190.1,
+    "work-joveen": 165.2,
+    "work-optegra": 201.3,
+    "things-i-make-threshold": 51.5,
+    "things-i-make-argus-risk": 57.5,
+    "things-i-make-flowtime": 133,
+    "things-i-make": 206.6
+   },
+   "lowestContrastP02": 4.97,
+   "contrastUnder45": [],
+   "smallestMainCap240": 7.15,
+   "mainUnder7At240": [],
+   "smallestSecondCap390": 6.97,
+   "wordsWithin40px": [],
+   "minEdge": 48,
+   "nameSurvivesCentreCrop": [
+    "work-bnp-paribas",
+    "work-joveen",
+    "work-optegra",
+    "things-i-make-threshold",
+    "things-i-make-argus-risk",
+    "things-i-make-flowtime",
+    "things-i-make"
+   ],
+   "nameCutByCentreCrop": [
+    "home"
+   ],
+   "factProblems": [],
+   "wordsNotFromSource": [],
+   "satoriProblems": [],
+   "stillsUsed": [
+    "argus-stream.png",
+    "dial-flowtime.png",
+    "jar-home.png",
+    "pass-bnp-paribas.png",
+    "pass-joveen.png",
+    "pass-optegra.png",
+    "tag-2026.png"
+   ]
+  },
+  "reviewPages": [
+   {
+    "page": "cards-index-390-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 6.29,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-index-390-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 7.81,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-index-1440-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 6.29,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-index-1440-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 7.81,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-previews-390-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 5.94,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-previews-390-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 5.94,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-previews-1440-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 5.94,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "cards-previews-1440-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 5.94,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "final-index-390-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 6.29,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "final-index-390-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 8.12,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "final-index-1440-light",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 6.29,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   },
+   {
+    "page": "final-index-1440-dark",
+    "overflow": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "textUnder13px": 0,
+    "minContrast": 8.12,
+    "imagesWithoutAlt": 0,
+    "brokenImages": 0,
+    "targetsUnder44": []
+   }
+  ]
+ },
+ "chromium": {
+  "engine": "chromium",
+  "generated": "2026-12-07T15:08:44.028Z",
+  "pages": {
+   "404": {
+    "text": {
+     "1440-light": {
+      "texts": 39,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 39,
+      "smallerThan13": [],
+      "minRatio": 7.04,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 34,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 34,
+      "smallerThan13": [],
+      "minRatio": 7.04,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.82
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 6.29
+      }
+     ],
+     "1440-dark": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.84
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 7.81
+      }
+     ],
+     "390-light": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.82
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 6.29
+      }
+     ],
+     "390-dark": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.84
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 7.81
+      }
+     ]
+    },
+    "helloPixels": {
+     "1440-light": {
+      "textWorstPixel": 11.59,
+      "markWorstPixel": 3.83,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.54,
+        "p02": 12.64
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.59,
+        "p02": 11.71
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.58,
+        "p02": 12.68
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 11.71,
+        "p02": 11.71
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 12.03,
+        "p02": 12.13
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.53,
+        "p02": 4.53
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.83,
+        "p02": 3.86
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.14,
+        "p02": 5.14
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.39,
+        "p02": 4.39
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 3.94,
+        "p02": 3.98
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.12,
+        "p02": 4.16
+       }
+      ]
+     },
+     "1440-dark": {
+      "textWorstPixel": 9.92,
+      "markWorstPixel": 4.08,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.16,
+        "p02": 12.33
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 9.92,
+        "p02": 10.24
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.02,
+        "p02": 12.18
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 9.94,
+        "p02": 10.05
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 10.78,
+        "p02": 10.94
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.55,
+        "p02": 4.56
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.85,
+        "p02": 4.85
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 6.17,
+        "p02": 6.26
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 5.33,
+        "p02": 5.36
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.08,
+        "p02": 4.14
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.58,
+        "p02": 4.65
+       }
+      ]
+     },
+     "390-light": {
+      "textWorstPixel": 11.24,
+      "markWorstPixel": 3.57,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 14.04,
+        "p02": 14.16
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.71,
+        "p02": 12.03
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 11.24,
+        "p02": 11.27
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.16,
+        "p02": 13.28
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 14.31,
+        "p02": 14.44
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.74,
+        "p02": 4.78
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.57,
+        "p02": 3.57
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.6,
+        "p02": 5.64
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 3.92,
+        "p02": 3.93
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.59,
+        "p02": 4.59
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.74,
+        "p02": 4.77
+       }
+      ]
+     },
+     "390-dark": {
+      "textWorstPixel": 9.31,
+      "markWorstPixel": 4.12,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.71,
+        "p02": 13.02
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 9.9,
+        "p02": 10.63
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 9.31,
+        "p02": 9.42
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.47,
+        "p02": 13.62
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 15.85,
+        "p02": 15.99
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 5.09,
+        "p02": 5.16
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.25,
+        "p02": 4.25
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 7.26,
+        "p02": 7.34
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.12,
+        "p02": 4.19
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 5.99,
+        "p02": 6.07
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 6.39,
+        "p02": 6.47
+       }
+      ]
+     }
+    },
+    "targets-1440": {
+     "count": 19,
+     "under44": []
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 15,
+     "under44": []
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.04deg",
+       "fy": "-0.0deg"
+      }
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.04deg",
+       "fy": "-0.0deg"
+      }
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.13deg",
+       "fy": "-0.0deg"
+      }
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.13deg",
+       "fy": "-0.0deg"
+      }
+     }
+    },
+    "cls": {
+     "390": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     },
+     "1440": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     }
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "menuEscape": "true → false",
+    "pass": {
+     "390": {
+      "turned": {
+       "pressed": "true",
+       "backInert": false,
+       "rows": [
+        {
+         "name": "Work",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Things I make",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "How I work",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Off the clock",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Say hello",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        }
+       ]
+      },
+      "tabAfterTurn": "Work",
+      "escape": {
+       "pressed": "false",
+       "focusOnCard": true,
+       "backInert": true
+      },
+      "bySpace": "true",
+      "backBySpace": "false",
+      "byClick": "true",
+      "backByClick": "false",
+      "layoutBoxesMoved": 0,
+      "clsWhileTurning": 0
+     },
+     "1440": {
+      "turned": {
+       "pressed": "true",
+       "backInert": false,
+       "rows": [
+        {
+         "name": "Work",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Things I make",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "How I work",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Off the clock",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Say hello",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        }
+       ]
+      },
+      "tabAfterTurn": "Work",
+      "escape": {
+       "pressed": "false",
+       "focusOnCard": true,
+       "backInert": true
+      },
+      "bySpace": "true",
+      "backBySpace": "false",
+      "byClick": "true",
+      "backByClick": "false",
+      "layoutBoxesMoved": 0,
+      "clsWhileTurning": 0
+     }
+    },
+    "longPath-1440": {
+     "shown": "/things-i-make/…-somewhere-else",
+     "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+     "overflow": 0
+    },
+    "longPath-390": {
+     "shown": "/things-i-make/…-somewhere-else",
+     "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+     "overflow": 0
+    },
+    "touch": {
+     "taps": "20/20",
+     "swipesBesideScroll": "10/10",
+     "swipesOnCardScroll": "10/10",
+     "interruptedHoldsReleased": "10/10",
+     "restedAfter": "10/10",
+     "tapWorksAfter": "10/10"
+    },
+    "keyboard": {
+     "tabStops": 20,
+     "noVisibleRing": [],
+     "unnamed": [],
+     "reachesPass": true,
+     "reachesCopy": true
+    },
+    "forced": {
+     "390": {
+      "overflow": 0,
+      "endState": 0
+     },
+     "1440": {
+      "overflow": 0,
+      "endState": 0
+     }
+    }
+   },
+   "hello": {
+    "text": {
+     "1440-light": {
+      "texts": 56,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 56,
+      "smallerThan13": [],
+      "minRatio": 7.14,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 51,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 51,
+      "smallerThan13": [],
+      "minRatio": 7.14,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [],
+     "1440-dark": [],
+     "390-light": [],
+     "390-dark": []
+    },
+    "helloPixels": {
+     "1440-light": {
+      "textWorstPixel": 11.48,
+      "markWorstPixel": 3.82,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.54,
+        "p02": 12.65
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.48,
+        "p02": 11.7
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.58,
+        "p02": 12.68
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 11.62,
+        "p02": 11.71
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 12.03,
+        "p02": 12.13
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.49,
+        "p02": 4.52
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.82,
+        "p02": 3.82
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.14,
+        "p02": 5.15
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.38,
+        "p02": 4.39
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 3.93,
+        "p02": 3.97
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.12,
+        "p02": 4.12
+       }
+      ]
+     },
+     "1440-dark": {
+      "textWorstPixel": 9.9,
+      "markWorstPixel": 4.08,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.21,
+        "p02": 12.35
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 10.07,
+        "p02": 10.37
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.02,
+        "p02": 12.18
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 9.9,
+        "p02": 9.94
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 10.78,
+        "p02": 10.94
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.62,
+        "p02": 4.62
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.85,
+        "p02": 4.85
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 6.17,
+        "p02": 6.26
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 5.36,
+        "p02": 5.41
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.08,
+        "p02": 4.2
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.63,
+        "p02": 4.65
+       }
+      ]
+     },
+     "390-light": {
+      "textWorstPixel": 11.24,
+      "markWorstPixel": 3.57,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 14.04,
+        "p02": 14.16
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.71,
+        "p02": 12.03
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 11.24,
+        "p02": 11.27
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.16,
+        "p02": 13.28
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 14.31,
+        "p02": 14.44
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.74,
+        "p02": 4.75
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.57,
+        "p02": 3.57
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.6,
+        "p02": 5.64
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 3.92,
+        "p02": 3.93
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.59,
+        "p02": 4.59
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.74,
+        "p02": 4.77
+       }
+      ]
+     },
+     "390-dark": {
+      "textWorstPixel": 9.31,
+      "markWorstPixel": 4.12,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.83,
+        "p02": 13.02
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 9.9,
+        "p02": 10.63
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 9.31,
+        "p02": 9.43
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.47,
+        "p02": 13.62
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 15.85,
+        "p02": 15.99
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 5.09,
+        "p02": 5.18
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.25,
+        "p02": 4.25
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 7.26,
+        "p02": 7.33
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.12,
+        "p02": 4.19
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 5.99,
+        "p02": 6.07
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 6.39,
+        "p02": 6.47
+       }
+      ]
+     }
+    },
+    "targets-1440": {
+     "count": 20,
+     "under44": [
+      "button.leaf “21 November 178319 Septe” 183×38"
+     ]
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 16,
+     "under44": [
+      "button.leaf “21 November 178319 Septe” 183×38"
+     ]
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "cls": {
+     "390": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     },
+     "1440": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     }
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "menuEscape": "true → false",
+    "keyboard": {
+     "tabStops": 21,
+     "noVisibleRing": [],
+     "unnamed": [],
+     "reachesPass": false,
+     "reachesCopy": true
+    },
+    "forced": {
+     "390": {
+      "overflow": 0,
+      "endState": 0
+     },
+     "1440": {
+      "overflow": 0,
+      "endState": 0
+     }
+    }
+   },
+   "hello-short": {
+    "text": {
+     "1440-light": {
+      "texts": 18,
+      "smallerThan13": [],
+      "minRatio": 7.01,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 18,
+      "smallerThan13": [],
+      "minRatio": 8.15,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 13,
+      "smallerThan13": [],
+      "minRatio": 7.01,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 13,
+      "smallerThan13": [],
+      "minRatio": 8.15,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [],
+     "1440-dark": [],
+     "390-light": [],
+     "390-dark": []
+    },
+    "helloPixels": {
+     "1440-light": {
+      "textWorstPixel": 11.48,
+      "markWorstPixel": 3.82,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.54,
+        "p02": 12.65
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.48,
+        "p02": 11.7
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.58,
+        "p02": 12.68
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 11.62,
+        "p02": 11.71
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 12.03,
+        "p02": 12.13
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.49,
+        "p02": 4.52
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.82,
+        "p02": 3.82
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.14,
+        "p02": 5.15
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.38,
+        "p02": 4.39
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 3.93,
+        "p02": 3.97
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.12,
+        "p02": 4.12
+       }
+      ]
+     },
+     "1440-dark": {
+      "textWorstPixel": 9.9,
+      "markWorstPixel": 4.08,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.21,
+        "p02": 12.35
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 10.07,
+        "p02": 10.37
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 12.02,
+        "p02": 12.18
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 9.9,
+        "p02": 9.94
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 10.78,
+        "p02": 10.94
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.62,
+        "p02": 4.62
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.85,
+        "p02": 4.85
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 6.17,
+        "p02": 6.26
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 5.36,
+        "p02": 5.41
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.08,
+        "p02": 4.2
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.63,
+        "p02": 4.65
+       }
+      ]
+     },
+     "390-light": {
+      "textWorstPixel": 11.24,
+      "markWorstPixel": 3.54,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 14.04,
+        "p02": 14.16
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 11.59,
+        "p02": 11.93
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 17.44,
+        "p02": 17.44
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 11.24,
+        "p02": 11.27
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.16,
+        "p02": 13.28
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 14.31,
+        "p02": 14.35
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 4.74,
+        "p02": 4.79
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 3.54,
+        "p02": 3.54
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 5.6,
+        "p02": 5.64
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 3.88,
+        "p02": 3.92
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 4.59,
+        "p02": 4.59
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 4.74,
+        "p02": 4.78
+       }
+      ]
+     },
+     "390-dark": {
+      "textWorstPixel": 9.31,
+      "markWorstPixel": 4.13,
+      "runs": [
+       {
+        "kind": "text",
+        "what": "Say hello",
+        "worstPixel": 12.84,
+        "p02": 13.02
+       },
+       {
+        "kind": "text",
+        "what": "eliasthebennett@gmail.com",
+        "worstPixel": 9.95,
+        "p02": 10.74
+       },
+       {
+        "kind": "text",
+        "what": "Copy",
+        "worstPixel": 14.9,
+        "p02": 14.9
+       },
+       {
+        "kind": "text",
+        "what": "Résumé→",
+        "worstPixel": 9.31,
+        "p02": 9.43
+       },
+       {
+        "kind": "text",
+        "what": "GitHub↗",
+        "worstPixel": 13.47,
+        "p02": 13.62
+       },
+       {
+        "kind": "text",
+        "what": "LinkedIn↗",
+        "worstPixel": 15.85,
+        "p02": 15.99
+       },
+       {
+        "kind": "mark",
+        "what": "email underline",
+        "worstPixel": 5.04,
+        "p02": 5.11
+       },
+       {
+        "kind": "mark",
+        "what": "Copy border",
+        "worstPixel": 4.3,
+        "p02": 4.3
+       },
+       {
+        "kind": "mark",
+        "what": "envelope mark",
+        "worstPixel": 7.26,
+        "p02": 7.33
+       },
+       {
+        "kind": "mark",
+        "what": "object 1 edge",
+        "worstPixel": 4.13,
+        "p02": 4.2
+       },
+       {
+        "kind": "mark",
+        "what": "object 2 edge",
+        "worstPixel": 5.99,
+        "p02": 6.07
+       },
+       {
+        "kind": "mark",
+        "what": "object 3 edge",
+        "worstPixel": 6.39,
+        "p02": 6.47
+       }
+      ]
+     }
+    },
+    "targets-1440": {
+     "count": 13,
+     "under44": []
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 9,
+     "under44": []
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "cls": {
+     "390": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     },
+     "1440": {
+      "load": 0,
+      "afterScroll": 0,
+      "shifts": []
+     }
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-allowed": {
+     "label": "✓︎ Copied",
+     "copied": true,
+     "status": "Copied",
+     "selected": "",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": 0
+    },
+    "menuEscape": "true → false",
+    "keyboard": {
+     "tabStops": 14,
+     "noVisibleRing": [],
+     "unnamed": [],
+     "reachesPass": false,
+     "reachesCopy": true
+    },
+    "forced": {
+     "390": {
+      "overflow": 0,
+      "endState": 0
+     },
+     "1440": {
+      "overflow": 0,
+      "endState": 0
+     }
+    }
+   }
+  },
+  "noScript404": {
+   "address": "",
+   "buttonHidden": true,
+   "picture": "Visitor. Not on file.",
+   "listLinks": 5,
+   "copyShown": false
+  },
+  "noScriptCopyShown": false,
+  "consoleErrors": []
+ },
+ "webkit": {
+  "engine": "webkit",
+  "generated": "2026-12-07T15:19:50.730Z",
+  "pages": {
+   "404": {
+    "text": {
+     "1440-light": {
+      "texts": 39,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 39,
+      "smallerThan13": [],
+      "minRatio": 7.04,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 34,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 34,
+      "smallerThan13": [],
+      "minRatio": 7.04,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0",
+       "fy": "0"
+      }
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.82
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 6.29
+      }
+     ],
+     "1440-dark": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.84
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 7.81
+      }
+     ],
+     "390-light": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.82
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 6.29
+      }
+     ],
+     "390-dark": [
+      {
+       "mark": ".mini--hello svg stroke",
+       "ratio": 6.84
+      },
+      {
+       "mark": ".nf__404 color",
+       "ratio": 7.81
+      }
+     ]
+    },
+    "helloPixels": {},
+    "targets-1440": {
+     "count": 19,
+     "under44": []
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 15,
+     "under44": []
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.04deg",
+       "fy": "-0.0deg"
+      }
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.04deg",
+       "fy": "-0.0deg"
+      }
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.12deg",
+       "fy": "0.0deg"
+      }
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": {
+       "sw": "0.13deg",
+       "fy": "0.0deg"
+      }
+     }
+    },
+    "cls": {
+     "390": "not measured (no layout-shift API in WebKit)",
+     "1440": "not measured (no layout-shift API in WebKit)"
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "menuEscape": "true → false",
+    "pass": {
+     "390": {
+      "turned": {
+       "pressed": "true",
+       "backInert": false,
+       "rows": [
+        {
+         "name": "Work",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Things I make",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "How I work",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Off the clock",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        },
+        {
+         "name": "Say hello",
+         "w": 285,
+         "h": 52,
+         "font": 19
+        }
+       ]
+      },
+      "tabAfterTurn": "Work",
+      "escape": {
+       "pressed": "false",
+       "focusOnCard": true,
+       "backInert": true
+      },
+      "bySpace": "true",
+      "backBySpace": "false",
+      "byClick": "true",
+      "backByClick": "false",
+      "layoutBoxesMoved": 0,
+      "clsWhileTurning": "not measured"
+     },
+     "1440": {
+      "turned": {
+       "pressed": "true",
+       "backInert": false,
+       "rows": [
+        {
+         "name": "Work",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Things I make",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "How I work",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Off the clock",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        },
+        {
+         "name": "Say hello",
+         "w": 269,
+         "h": 51,
+         "font": 19
+        }
+       ]
+      },
+      "tabAfterTurn": "Work",
+      "escape": {
+       "pressed": "false",
+       "focusOnCard": true,
+       "backInert": true
+      },
+      "bySpace": "true",
+      "backBySpace": "false",
+      "byClick": "true",
+      "backByClick": "false",
+      "layoutBoxesMoved": 0,
+      "clsWhileTurning": "not measured"
+     }
+    },
+    "longPath-1440": {
+     "shown": "/things-i-make/…-somewhere-else",
+     "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+     "overflow": 0
+    },
+    "longPath-390": {
+     "shown": "/things-i-make/…-somewhere-else",
+     "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+     "overflow": 0
+    },
+    "touch": {
+     "taps": "20/20"
+    }
+   },
+   "hello": {
+    "text": {
+     "1440-light": {
+      "texts": 56,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 56,
+      "smallerThan13": [],
+      "minRatio": 7.14,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 51,
+      "smallerThan13": [],
+      "minRatio": 6.29,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 51,
+      "smallerThan13": [],
+      "minRatio": 7.14,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [],
+     "1440-dark": [],
+     "390-light": [],
+     "390-dark": []
+    },
+    "helloPixels": {},
+    "targets-1440": {
+     "count": 20,
+     "under44": [
+      "button.leaf “21 November 178319 Septe” 183×38"
+     ]
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 16,
+     "under44": [
+      "button.leaf “21 November 178319 Septe” 183×38"
+     ]
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "cls": {
+     "390": "not measured (no layout-shift API in WebKit)",
+     "1440": "not measured (no layout-shift API in WebKit)"
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "menuEscape": "true → false"
+   },
+   "hello-short": {
+    "text": {
+     "1440-light": {
+      "texts": 18,
+      "smallerThan13": [],
+      "minRatio": 7.01,
+      "lowContrast": []
+     },
+     "1440-dark": {
+      "texts": 18,
+      "smallerThan13": [],
+      "minRatio": 8.15,
+      "lowContrast": []
+     },
+     "390-light": {
+      "texts": 13,
+      "smallerThan13": [],
+      "minRatio": 7.01,
+      "lowContrast": []
+     },
+     "390-dark": {
+      "texts": 13,
+      "smallerThan13": [],
+      "minRatio": 8.15,
+      "lowContrast": []
+     }
+    },
+    "still": {
+     "1440-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-light": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-dark": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "overflow": {
+     "1440-light-still": 0,
+     "1440-dark-still": 0,
+     "390-light-still": 0,
+     "390-dark-still": 0,
+     "390-moving": 0,
+     "1440-moving": 0
+    },
+    "marks": {
+     "1440-light": [],
+     "1440-dark": [],
+     "390-light": [],
+     "390-dark": []
+    },
+    "helloPixels": {},
+    "targets-1440": {
+     "count": 13,
+     "under44": []
+    },
+    "unnamed-1440": [],
+    "targets-390": {
+     "count": 9,
+     "under44": []
+    },
+    "unnamed-390": [],
+    "reducedFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "reducedFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "stillFirstFrame-390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "afterScroll": {
+     "390": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "390-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     },
+     "1440-jumpedToFoot": {
+      "notWhole": [],
+      "stuck": [],
+      "stuckCount": 0,
+      "pass": null
+     }
+    },
+    "cls": {
+     "390": "not measured (no layout-shift API in WebKit)",
+     "1440": "not measured (no layout-shift API in WebKit)"
+    },
+    "moves": {
+     "390": true,
+     "1440": true
+    },
+    "copy-1440-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 33,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "copy-390-refused": {
+     "label": "Copy",
+     "copied": false,
+     "status": "",
+     "selected": "eliasthebennett@gmail.com",
+     "boxes": 34,
+     "movedWhilePressed": 0,
+     "movedAfterReturn": 0,
+     "labelAfter": "Copy",
+     "cls": "not measured"
+    },
+    "menuEscape": "true → false"
+   }
+  },
+  "consoleErrors": []
+ },
+ "resize": {
+  "chromium": [
+   {
+    "engine": "chromium",
+    "page": "hello/index",
+    "width": 390,
+    "blocks": 18,
+    "sameTwice": true,
+    "height": [
+     2602,
+     2602
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "hello/index",
+    "width": 1440,
+    "blocks": 18,
+    "sameTwice": true,
+    "height": [
+     1916,
+     1916
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "hello/short",
+    "width": 390,
+    "blocks": 7,
+    "sameTwice": true,
+    "height": [
+     844,
+     844
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "hello/short",
+    "width": 1440,
+    "blocks": 7,
+    "sameTwice": true,
+    "height": [
+     936,
+     936
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "404/index",
+    "width": 390,
+    "blocks": 22,
+    "sameTwice": true,
+    "height": [
+     1768,
+     1768
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "404/index",
+    "width": 1440,
+    "blocks": 22,
+    "sameTwice": true,
+    "height": [
+     1335,
+     1335
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "cards/index",
+    "width": 390,
+    "blocks": 34,
+    "sameTwice": true,
+    "height": [
+     4816,
+     4816
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "cards/index",
+    "width": 1440,
+    "blocks": 34,
+    "sameTwice": true,
+    "height": [
+     4009,
+     4009
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "cards/previews",
+    "width": 390,
+    "blocks": 60,
+    "sameTwice": true,
+    "height": [
+     19731,
+     19731
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "cards/previews",
+    "width": 1440,
+    "blocks": 60,
+    "sameTwice": true,
+    "height": [
+     10332,
+     10332
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "index",
+    "width": 390,
+    "blocks": 8,
+    "sameTwice": true,
+    "height": [
+     844,
+     844
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "chromium",
+    "page": "index",
+    "width": 1440,
+    "blocks": 8,
+    "sameTwice": true,
+    "height": [
+     900,
+     900
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   }
+  ],
+  "webkit": [
+   {
+    "engine": "webkit",
+    "page": "hello/index",
+    "width": 390,
+    "blocks": 18,
+    "sameTwice": true,
+    "height": [
+     2600,
+     2600
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "hello/index",
+    "width": 1440,
+    "blocks": 18,
+    "sameTwice": true,
+    "height": [
+     1915,
+     1915
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "hello/short",
+    "width": 390,
+    "blocks": 7,
+    "sameTwice": true,
+    "height": [
+     844,
+     844
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "hello/short",
+    "width": 1440,
+    "blocks": 7,
+    "sameTwice": true,
+    "height": [
+     935,
+     935
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "404/index",
+    "width": 390,
+    "blocks": 22,
+    "sameTwice": true,
+    "height": [
+     1767,
+     1767
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "404/index",
+    "width": 1440,
+    "blocks": 22,
+    "sameTwice": true,
+    "height": [
+     1334,
+     1334
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "cards/index",
+    "width": 390,
+    "blocks": 34,
+    "sameTwice": true,
+    "height": [
+     4816,
+     4816
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "cards/index",
+    "width": 1440,
+    "blocks": 34,
+    "sameTwice": true,
+    "height": [
+     4009,
+     4009
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "cards/previews",
+    "width": 390,
+    "blocks": 60,
+    "sameTwice": true,
+    "height": [
+     19731,
+     19731
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "cards/previews",
+    "width": 1440,
+    "blocks": 60,
+    "sameTwice": true,
+    "height": [
+     10332,
+     10332
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "index",
+    "width": 390,
+    "blocks": 8,
+    "sameTwice": true,
+    "height": [
+     844,
+     844
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   },
+   {
+    "engine": "webkit",
+    "page": "index",
+    "width": 1440,
+    "blocks": 8,
+    "sameTwice": true,
+    "height": [
+     900,
+     900
+    ],
+    "stable": true,
+    "changed": [],
+    "errors": []
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "home",
+   "alt": "Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own.",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 214.8,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "pass-bnp-paribas.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 6.29,
+    "worstPixel": 6.29,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 50,
+    "mainCap240": 7.15,
+    "mainCap240AtLeast7": true,
+    "secondPx": null,
+    "secondCap390": null,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": false,
+    "cut": [
+     "main",
+     "name"
+    ]
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "work-bnp-paribas",
+   "alt": "Role story · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 190.1,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "pass-bnp-paribas.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 4.97,
+    "worstPixel": 4.97,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 56,
+    "mainCap240": 8.01,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": []
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "work-joveen",
+   "alt": "Role story · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 165.2,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "pass-joveen.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 15.74,
+    "worstPixel": 15.74,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 56,
+    "mainCap240": 8.01,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": []
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "work-optegra",
+   "alt": "Role story · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 201.3,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "pass-optegra.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 6.35,
+    "worstPixel": 6.35,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 52,
+    "mainCap240": 7.44,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": []
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "things-i-make-threshold",
+   "alt": "Case study · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 51.5,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "jar-home.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 6.34,
+    "worstPixel": 6.34,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 64,
+    "mainCap240": 9.15,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": []
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "things-i-make-argus-risk",
+   "alt": "Case study · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 57.5,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "argus-stream.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 5.73,
+    "worstPixel": 5.73,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 64,
+    "mainCap240": 9.15,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 48,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": [
+     "mark",
+     "second"
+    ]
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "things-i-make-flowtime",
+   "alt": "Case study · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 133,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "dial-flowtime.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 12.51,
+    "worstPixel": 12.51,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 64,
+    "mainCap240": 9.15,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": [
+     "second"
+    ]
+   },
+   "facts": {
+    "unmatched": []
+   }
+  },
+  {
+   "id": "things-i-make",
+   "alt": "Things I make · Elias Bennett",
+   "width": 1200,
+   "height": 630,
+   "exact": true,
+   "kb": 206.6,
+   "under300KB": true,
+   "satori": {
+    "disallowed": [],
+    "sectionMark": false,
+    "images": [
+     "tag-2026.png"
+    ],
+    "nameOnCard": true
+   },
+   "capRatio": 0.715,
+   "contrast": {
+    "worstP02": 6.74,
+    "worstPixel": 6.63,
+    "under45": []
+   },
+   "small": {
+    "mainPx": 52,
+    "mainCap240": 7.44,
+    "mainCap240AtLeast7": true,
+    "secondPx": 30,
+    "secondCap390": 6.97,
+    "nameCap240": 2.86,
+    "smallestPx": 20
+   },
+   "safe": {
+    "minEdge": 64,
+    "within40": []
+   },
+   "centre": {
+    "mainSurvives": true,
+    "cut": [
+     "second"
+    ]
+   },
+   "facts": {
+    "unmatched": []
+   }
+  }
+ ],
+ "reviewPages": [
+  {
+   "tag": "cards-index-390-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 6.29,
+   "images": 16,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-index-390-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 7.81,
+   "images": 16,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-index-1440-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 6.29,
+   "images": 16,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-index-1440-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 7.81,
+   "images": 16,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-previews-390-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 5.94,
+   "images": 64,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-previews-390-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 5.94,
+   "images": 64,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-previews-1440-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 5.94,
+   "images": 64,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "cards-previews-1440-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 5.94,
+   "images": 64,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "final-index-390-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 6.29,
+   "images": 0,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "final-index-390-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 8.12,
+   "images": 0,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "final-index-1440-light",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 6.29,
+   "images": 0,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  },
+  {
+   "tag": "final-index-1440-dark",
+   "overflow": 0,
+   "small": [],
+   "low": [],
+   "minContrast": 8.12,
+   "images": 0,
+   "noAlt": 0,
+   "broken": [],
+   "under44": [],
+   "errs": [],
+   "failed": []
+  }
+ ]
+}

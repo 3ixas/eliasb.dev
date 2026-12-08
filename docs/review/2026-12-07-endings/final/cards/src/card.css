@@ -1,0 +1,13 @@
+/* PROTOTYPE · Share cards, final (copied from ../../cards/src/card.css, the 500 face removed: the final uses 400 only): the authoring rules every card page keeps, so it can be rebuilt in Satori (the production
+   renderer): flex boxes and absolute positions only, no grid, no filters, no blend modes, no script; anything drawn or
+   pictured is a still PNG (../../assets/); words are text in Newsreader from the repository's own font files. */
+@font-face { font-family: "Card Serif"; font-weight: 400; src: url("/src/app/fonts/newsreader/og-400-opsz72.ttf") format("truetype"); }
+html, body { margin: 0; padding: 0; background: transparent; }
+* { box-sizing: border-box; }
+.card { position: relative; display: flex; width: 1200px; height: 630px; overflow: hidden; font-family: "Card Serif"; font-weight: 400; font-variation-settings: "opsz" 72; -webkit-font-smoothing: antialiased; }
+.card div { display: flex; }
+.card img { display: block; }
+.abs { position: absolute; }
+.col { flex-direction: column; }
+.wrap { flex-wrap: wrap; }
+.name { letter-spacing: 0.2em; }

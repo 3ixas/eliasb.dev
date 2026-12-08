@@ -1,0 +1,23 @@
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype</span>
+    <a href="../index.html">Final</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="../hello/index.html" data-at="hello-index">Say hello</a>
+    <a href="../hello/short.html" data-at="hello-short">Short</a>
+    <a href="../404/index.html" data-at="404-index">404</a>
+    <a href="../cards/index.html">Cards</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-at="{{surface}}-{{page}}"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="{{rv}}/2026-12-04-takes/shared/app.js"></script>
+  <script src="{{rv}}/2026-12-04-takes/shared/motion.js"></script>
+  <script src="{{rv}}/2026-12-04-takes/shared/figures.js"></script>
+  <script src="{{rv}}/2026-12-04-takes/take-d/take.js"></script>
+  <script src="../shared/endings.js"></script>
+{{scripts}}
+</body>
+</html>

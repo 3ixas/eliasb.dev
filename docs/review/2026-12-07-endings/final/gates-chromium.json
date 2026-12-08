@@ -1,0 +1,1771 @@
+{
+ "engine": "chromium",
+ "generated": "2026-12-07T15:08:44.028Z",
+ "pages": {
+  "404": {
+   "text": {
+    "1440-light": {
+     "texts": 39,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 39,
+     "smallerThan13": [],
+     "minRatio": 7.04,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 34,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 34,
+     "smallerThan13": [],
+     "minRatio": 7.04,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0",
+      "fy": "0"
+     }
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.82
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 6.29
+     }
+    ],
+    "1440-dark": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.84
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 7.81
+     }
+    ],
+    "390-light": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.82
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 6.29
+     }
+    ],
+    "390-dark": [
+     {
+      "mark": ".mini--hello svg stroke",
+      "ratio": 6.84
+     },
+     {
+      "mark": ".nf__404 color",
+      "ratio": 7.81
+     }
+    ]
+   },
+   "helloPixels": {
+    "1440-light": {
+     "textWorstPixel": 11.59,
+     "markWorstPixel": 3.83,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.54,
+       "p02": 12.64
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.59,
+       "p02": 11.71
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.58,
+       "p02": 12.68
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 11.71,
+       "p02": 11.71
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 12.03,
+       "p02": 12.13
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.53,
+       "p02": 4.53
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.83,
+       "p02": 3.86
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.14,
+       "p02": 5.14
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.39,
+       "p02": 4.39
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 3.94,
+       "p02": 3.98
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.12,
+       "p02": 4.16
+      }
+     ]
+    },
+    "1440-dark": {
+     "textWorstPixel": 9.92,
+     "markWorstPixel": 4.08,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.16,
+       "p02": 12.33
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 9.92,
+       "p02": 10.24
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.02,
+       "p02": 12.18
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 9.94,
+       "p02": 10.05
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 10.78,
+       "p02": 10.94
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.55,
+       "p02": 4.56
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.85,
+       "p02": 4.85
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 6.17,
+       "p02": 6.26
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 5.33,
+       "p02": 5.36
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.08,
+       "p02": 4.14
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.58,
+       "p02": 4.65
+      }
+     ]
+    },
+    "390-light": {
+     "textWorstPixel": 11.24,
+     "markWorstPixel": 3.57,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 14.04,
+       "p02": 14.16
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.71,
+       "p02": 12.03
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 11.24,
+       "p02": 11.27
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.16,
+       "p02": 13.28
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 14.31,
+       "p02": 14.44
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.74,
+       "p02": 4.78
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.57,
+       "p02": 3.57
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.6,
+       "p02": 5.64
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 3.92,
+       "p02": 3.93
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.59,
+       "p02": 4.59
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.74,
+       "p02": 4.77
+      }
+     ]
+    },
+    "390-dark": {
+     "textWorstPixel": 9.31,
+     "markWorstPixel": 4.12,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.71,
+       "p02": 13.02
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 9.9,
+       "p02": 10.63
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 9.31,
+       "p02": 9.42
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.47,
+       "p02": 13.62
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 15.85,
+       "p02": 15.99
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 5.09,
+       "p02": 5.16
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.25,
+       "p02": 4.25
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 7.26,
+       "p02": 7.34
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.12,
+       "p02": 4.19
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 5.99,
+       "p02": 6.07
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 6.39,
+       "p02": 6.47
+      }
+     ]
+    }
+   },
+   "targets-1440": {
+    "count": 19,
+    "under44": []
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 15,
+    "under44": []
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": {
+     "sw": "0",
+     "fy": "0"
+    }
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.04deg",
+      "fy": "-0.0deg"
+     }
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.04deg",
+      "fy": "-0.0deg"
+     }
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.13deg",
+      "fy": "-0.0deg"
+     }
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": {
+      "sw": "0.13deg",
+      "fy": "-0.0deg"
+     }
+    }
+   },
+   "cls": {
+    "390": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    },
+    "1440": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    }
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "menuEscape": "true → false",
+   "pass": {
+    "390": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 285,
+        "h": 52,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": 0
+    },
+    "1440": {
+     "turned": {
+      "pressed": "true",
+      "backInert": false,
+      "rows": [
+       {
+        "name": "Work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Things I make",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "How I work",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Off the clock",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       },
+       {
+        "name": "Say hello",
+        "w": 269,
+        "h": 51,
+        "font": 19
+       }
+      ]
+     },
+     "tabAfterTurn": "Work",
+     "escape": {
+      "pressed": "false",
+      "focusOnCard": true,
+      "backInert": true
+     },
+     "bySpace": "true",
+     "backBySpace": "false",
+     "byClick": "true",
+     "backByClick": "false",
+     "layoutBoxesMoved": 0,
+     "clsWhileTurning": 0
+    }
+   },
+   "longPath-1440": {
+    "shown": "/things-i-make/…-somewhere-else",
+    "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+    "overflow": 0
+   },
+   "longPath-390": {
+    "shown": "/things-i-make/…-somewhere-else",
+    "name": "Visitor. /things-i-make/a-project-with-a-very-long-name-that-moved-somewhere-else, struck through. Not on file.",
+    "overflow": 0
+   },
+   "touch": {
+    "taps": "20/20",
+    "swipesBesideScroll": "10/10",
+    "swipesOnCardScroll": "10/10",
+    "interruptedHoldsReleased": "10/10",
+    "restedAfter": "10/10",
+    "tapWorksAfter": "10/10"
+   },
+   "keyboard": {
+    "tabStops": 20,
+    "noVisibleRing": [],
+    "unnamed": [],
+    "reachesPass": true,
+    "reachesCopy": true
+   },
+   "forced": {
+    "390": {
+     "overflow": 0,
+     "endState": 0
+    },
+    "1440": {
+     "overflow": 0,
+     "endState": 0
+    }
+   }
+  },
+  "hello": {
+   "text": {
+    "1440-light": {
+     "texts": 56,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 56,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 51,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 51,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [],
+    "1440-dark": [],
+    "390-light": [],
+    "390-dark": []
+   },
+   "helloPixels": {
+    "1440-light": {
+     "textWorstPixel": 11.48,
+     "markWorstPixel": 3.82,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.54,
+       "p02": 12.65
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.48,
+       "p02": 11.7
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.58,
+       "p02": 12.68
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 11.62,
+       "p02": 11.71
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 12.03,
+       "p02": 12.13
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.49,
+       "p02": 4.52
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.82,
+       "p02": 3.82
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.14,
+       "p02": 5.15
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.38,
+       "p02": 4.39
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 3.93,
+       "p02": 3.97
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.12,
+       "p02": 4.12
+      }
+     ]
+    },
+    "1440-dark": {
+     "textWorstPixel": 9.9,
+     "markWorstPixel": 4.08,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.21,
+       "p02": 12.35
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 10.07,
+       "p02": 10.37
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.02,
+       "p02": 12.18
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 9.9,
+       "p02": 9.94
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 10.78,
+       "p02": 10.94
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.62,
+       "p02": 4.62
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.85,
+       "p02": 4.85
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 6.17,
+       "p02": 6.26
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 5.36,
+       "p02": 5.41
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.08,
+       "p02": 4.2
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.63,
+       "p02": 4.65
+      }
+     ]
+    },
+    "390-light": {
+     "textWorstPixel": 11.24,
+     "markWorstPixel": 3.57,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 14.04,
+       "p02": 14.16
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.71,
+       "p02": 12.03
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 11.24,
+       "p02": 11.27
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.16,
+       "p02": 13.28
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 14.31,
+       "p02": 14.44
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.74,
+       "p02": 4.75
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.57,
+       "p02": 3.57
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.6,
+       "p02": 5.64
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 3.92,
+       "p02": 3.93
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.59,
+       "p02": 4.59
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.74,
+       "p02": 4.77
+      }
+     ]
+    },
+    "390-dark": {
+     "textWorstPixel": 9.31,
+     "markWorstPixel": 4.12,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.83,
+       "p02": 13.02
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 9.9,
+       "p02": 10.63
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 9.31,
+       "p02": 9.43
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.47,
+       "p02": 13.62
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 15.85,
+       "p02": 15.99
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 5.09,
+       "p02": 5.18
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.25,
+       "p02": 4.25
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 7.26,
+       "p02": 7.33
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.12,
+       "p02": 4.19
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 5.99,
+       "p02": 6.07
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 6.39,
+       "p02": 6.47
+      }
+     ]
+    }
+   },
+   "targets-1440": {
+    "count": 20,
+    "under44": [
+     "button.leaf “21 November 178319 Septe” 183×38"
+    ]
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 16,
+    "under44": [
+     "button.leaf “21 November 178319 Septe” 183×38"
+    ]
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "cls": {
+    "390": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    },
+    "1440": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    }
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "menuEscape": "true → false",
+   "keyboard": {
+    "tabStops": 21,
+    "noVisibleRing": [],
+    "unnamed": [],
+    "reachesPass": false,
+    "reachesCopy": true
+   },
+   "forced": {
+    "390": {
+     "overflow": 0,
+     "endState": 0
+    },
+    "1440": {
+     "overflow": 0,
+     "endState": 0
+    }
+   }
+  },
+  "hello-short": {
+   "text": {
+    "1440-light": {
+     "texts": 18,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 18,
+     "smallerThan13": [],
+     "minRatio": 8.15,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 13,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 13,
+     "smallerThan13": [],
+     "minRatio": 8.15,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-light": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-dark": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "overflow": {
+    "1440-light-still": 0,
+    "1440-dark-still": 0,
+    "390-light-still": 0,
+    "390-dark-still": 0,
+    "390-moving": 0,
+    "1440-moving": 0
+   },
+   "marks": {
+    "1440-light": [],
+    "1440-dark": [],
+    "390-light": [],
+    "390-dark": []
+   },
+   "helloPixels": {
+    "1440-light": {
+     "textWorstPixel": 11.48,
+     "markWorstPixel": 3.82,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.54,
+       "p02": 12.65
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.48,
+       "p02": 11.7
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.58,
+       "p02": 12.68
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 11.62,
+       "p02": 11.71
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 12.03,
+       "p02": 12.13
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.49,
+       "p02": 4.52
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.82,
+       "p02": 3.82
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.14,
+       "p02": 5.15
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.38,
+       "p02": 4.39
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 3.93,
+       "p02": 3.97
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.12,
+       "p02": 4.12
+      }
+     ]
+    },
+    "1440-dark": {
+     "textWorstPixel": 9.9,
+     "markWorstPixel": 4.08,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.21,
+       "p02": 12.35
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 10.07,
+       "p02": 10.37
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 12.02,
+       "p02": 12.18
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 9.9,
+       "p02": 9.94
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 10.78,
+       "p02": 10.94
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.62,
+       "p02": 4.62
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.85,
+       "p02": 4.85
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 6.17,
+       "p02": 6.26
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 5.36,
+       "p02": 5.41
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.08,
+       "p02": 4.2
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.63,
+       "p02": 4.65
+      }
+     ]
+    },
+    "390-light": {
+     "textWorstPixel": 11.24,
+     "markWorstPixel": 3.54,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 14.04,
+       "p02": 14.16
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 11.59,
+       "p02": 11.93
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 17.44,
+       "p02": 17.44
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 11.24,
+       "p02": 11.27
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.16,
+       "p02": 13.28
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 14.31,
+       "p02": 14.35
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 4.74,
+       "p02": 4.79
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 3.54,
+       "p02": 3.54
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 5.6,
+       "p02": 5.64
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 3.88,
+       "p02": 3.92
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 4.59,
+       "p02": 4.59
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 4.74,
+       "p02": 4.78
+      }
+     ]
+    },
+    "390-dark": {
+     "textWorstPixel": 9.31,
+     "markWorstPixel": 4.13,
+     "runs": [
+      {
+       "kind": "text",
+       "what": "Say hello",
+       "worstPixel": 12.84,
+       "p02": 13.02
+      },
+      {
+       "kind": "text",
+       "what": "eliasthebennett@gmail.com",
+       "worstPixel": 9.95,
+       "p02": 10.74
+      },
+      {
+       "kind": "text",
+       "what": "Copy",
+       "worstPixel": 14.9,
+       "p02": 14.9
+      },
+      {
+       "kind": "text",
+       "what": "Résumé→",
+       "worstPixel": 9.31,
+       "p02": 9.43
+      },
+      {
+       "kind": "text",
+       "what": "GitHub↗",
+       "worstPixel": 13.47,
+       "p02": 13.62
+      },
+      {
+       "kind": "text",
+       "what": "LinkedIn↗",
+       "worstPixel": 15.85,
+       "p02": 15.99
+      },
+      {
+       "kind": "mark",
+       "what": "email underline",
+       "worstPixel": 5.04,
+       "p02": 5.11
+      },
+      {
+       "kind": "mark",
+       "what": "Copy border",
+       "worstPixel": 4.3,
+       "p02": 4.3
+      },
+      {
+       "kind": "mark",
+       "what": "envelope mark",
+       "worstPixel": 7.26,
+       "p02": 7.33
+      },
+      {
+       "kind": "mark",
+       "what": "object 1 edge",
+       "worstPixel": 4.13,
+       "p02": 4.2
+      },
+      {
+       "kind": "mark",
+       "what": "object 2 edge",
+       "worstPixel": 5.99,
+       "p02": 6.07
+      },
+      {
+       "kind": "mark",
+       "what": "object 3 edge",
+       "worstPixel": 6.39,
+       "p02": 6.47
+      }
+     ]
+    }
+   },
+   "targets-1440": {
+    "count": 13,
+    "under44": []
+   },
+   "unnamed-1440": [],
+   "targets-390": {
+    "count": 9,
+    "under44": []
+   },
+   "unnamed-390": [],
+   "reducedFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "reducedFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-1440": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "stillFirstFrame-390": {
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "pass": null
+   },
+   "afterScroll": {
+    "390": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "390-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    },
+    "1440-jumpedToFoot": {
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "pass": null
+    }
+   },
+   "cls": {
+    "390": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    },
+    "1440": {
+     "load": 0,
+     "afterScroll": 0,
+     "shifts": []
+    }
+   },
+   "moves": {
+    "390": true,
+    "1440": true
+   },
+   "copy-1440-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-1440-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 33,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-allowed": {
+    "label": "✓︎ Copied",
+    "copied": true,
+    "status": "Copied",
+    "selected": "",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "copy-390-refused": {
+    "label": "Copy",
+    "copied": false,
+    "status": "",
+    "selected": "eliasthebennett@gmail.com",
+    "boxes": 34,
+    "movedWhilePressed": 0,
+    "movedAfterReturn": 0,
+    "labelAfter": "Copy",
+    "cls": 0
+   },
+   "menuEscape": "true → false",
+   "keyboard": {
+    "tabStops": 14,
+    "noVisibleRing": [],
+    "unnamed": [],
+    "reachesPass": false,
+    "reachesCopy": true
+   },
+   "forced": {
+    "390": {
+     "overflow": 0,
+     "endState": 0
+    },
+    "1440": {
+     "overflow": 0,
+     "endState": 0
+    }
+   }
+  }
+ },
+ "noScript404": {
+  "address": "",
+  "buttonHidden": true,
+  "picture": "Visitor. Not on file.",
+  "listLinks": 5,
+  "copyShown": false
+ },
+ "noScriptCopyShown": false,
+ "consoleErrors": []
+}

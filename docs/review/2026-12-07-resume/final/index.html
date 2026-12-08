@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé · final · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <!-- Take D's system, loaded unmodified from the takes folder; everything new is in ../shared/. -->
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/base.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/shared/common.css">
+  <link rel="stylesheet" href="../../2026-12-04-takes/take-d/take.css">
+  <!-- The settled endings (Say hello, the last scene), loaded unmodified from the endings round. -->
+  <link rel="stylesheet" href="../../2026-12-07-endings/final/shared/endings.css">
+  <link rel="stylesheet" href="../../2026-12-07-endings/final/shared/hello.css">
+  <!-- The site's sheet (src/app/resume.css, copied) and this final: the desk, the redrawn sheet and its objects. -->
+  <link rel="stylesheet" href="shared/resume.css">
+  <link rel="stylesheet" href="shared/final.css">
+
+</head>
+<body data-surface="resume" data-resume data-page="final">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Take D's load hold, copied from take-d/index.html: on a fresh arrival with motion the words wait (450 ms at most)
+       for their faces, so nothing re-wraps once seen. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+
+  <header class="dh" data-dh data-page="resume">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="../../2026-12-04-takes/take-d/index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="Site">
+            <ul>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="../../2026-12-04-takes/take-d/index.html#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Final: option 3's sheet, redrawn in Take D's hand, set down on option 3's desk (off-centre from 1100 px with Download
+       PDF beside it; a paper edge and a margin on a phone), and each subject's own object in the sheet's rail: the
+       employers' passes hang from the strand under their date tags, and each project's object stands in its row. Each
+       object is a link to the subject's story, the same address as its text link. White paper in both themes. The objects
+       and Illustrative are screen only: the sheet prints its own text, strand, knots and tags on one A4 page. -->
+  <main id="main" class="desk desk--redrawn">
+    <div class="desk__air" aria-hidden="true" data-end="0.9" data-end-ms="2400"><i></i><i></i><i></i></div>
+    <div class="desk__frame">
+      <div class="desk__side" data-end="0.9" data-end-delay="650" data-end-ms="700">
+        <a class="button resume__download" href="pdf/final.pdf" download="Elias-Bennett-Resume.pdf">Download PDF</a>
+      </div>
+      <div class="desk__set" data-end="0.9" data-end-ms="1250">
+        <span class="desk__lift" aria-hidden="true"></span>
+        <article class="resume__sheet r3" aria-labelledby="resume-name">
+          <header class="r3-head">
+            <h1 id="resume-name" class="r3-name" data-end="0.9" data-end-delay="700" data-end-ms="900"><span class="r3-name__t">Elias Bennett</span></h1>
+            <p class="r3-role"><span class="r3-role__job">Software Engineer</span> <span class="r3-role__place">London</span></p>
+            <ul class="r3-contacts"><li><a href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a></li><li><a href="https://www.eliasb.dev/">eliasb.dev</a></li><li><a href="https://github.com/3ixas" target="_blank" rel="noopener noreferrer">github.com/3ixas<span class="resume__away" aria-hidden="true"> ↗</span></a></li><li><a href="https://linkedin.com/in/elias-t-bennett/" target="_blank" rel="noopener noreferrer">linkedin.com/in/elias-t-bennett<span class="resume__away" aria-hidden="true"> ↗</span></a></li></ul>
+          </header>
+          <p class="r3-summary">I build pricing and risk engines at BNP Paribas, and products of my own.</p>
+          <div class="r3-cols">
+          <section class="r3-section r3-section--exp" aria-labelledby="resume-experience">
+            <h2 id="resume-experience" class="r3-h"><span class="r3-mark r3-mark--exp" aria-hidden="true"></span><span>Experience</span></h2>
+            <div class="r3-strand" data-end="0.5" data-end-delay="650" data-end-ms="2600">
+              <div class="resume__entry r3-entry" data-resume-entry data-subject="bnp-paribas" style="--c:#00965e;--i:0">
+                <i class="r3-knot" aria-hidden="true"></i>
+                <h3 class="r3-line"><span class="r3-who"><strong data-resume="role">Software Engineer</strong><span class="resume__sep">, </span><span class="r3-employer" data-resume="employer">BNP Paribas</span></span><span class="r3-dates" data-resume="dates"><span class="r3-nw">Jul 2025 –</span> <span class="r3-nw">now</span></span></h3>
+                <div class="r3-rail r3-rail--pass"><a class="r3-obj r3-obj--pass" href="https://www.eliasb.dev/work/bnp-paribas" aria-label="BNP Paribas" tabindex="-1"><span class="r3-obj__in"><img src="assets/pass-bnp-paribas.png" alt="" width="300" height="333" decoding="async" draggable="false"></span></a></div>
+                <ul class="r3-results"><li>Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer.</li><li>Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test.</li><li>Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it.</li><li>Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5.</li></ul>
+                <p class="r3-link"><a href="https://www.eliasb.dev/work/bnp-paribas">eliasb.dev/work/bnp-paribas</a></p>
+              </div>
+              <div class="resume__entry r3-entry" data-resume-entry data-subject="joveen" style="--c:#2c2c34;--i:1">
+                <i class="r3-knot" aria-hidden="true"></i>
+                <h3 class="r3-line"><span class="r3-who"><strong data-resume="role">Full Stack Software Engineer</strong><span class="resume__sep">, </span><span class="r3-employer" data-resume="employer">Joveen</span></span><span class="r3-dates" data-resume="dates"><span class="r3-nw">Aug 2024 –</span> <span class="r3-nw">Jun 2025</span></span></h3>
+                <div class="r3-rail r3-rail--pass"><a class="r3-obj r3-obj--pass" href="https://www.eliasb.dev/work/joveen" aria-label="Joveen" tabindex="-1"><span class="r3-obj__in"><img src="assets/pass-joveen.png" alt="" width="300" height="332" decoding="async" draggable="false"></span></a></div>
+                <ul class="r3-results"><li>Cut page load by 40% by refactoring React components and lazy-loading assets.</li><li>Moved PHP modules to Spring Boot module by module, with endpoints, validation and tests.</li><li>Fixed mobile layout and browser bugs found by a cross-browser testing pipeline; mobile retention rose by 30%.</li><li>Added indexes and rewrote slow queries, taking the key API’s p95 from 520 ms to 230 ms.</li></ul>
+                <p class="r3-link"><a href="https://www.eliasb.dev/work/joveen">eliasb.dev/work/joveen</a></p>
+              </div>
+              <div class="resume__entry r3-entry" data-resume-entry data-subject="optegra" style="--c:#07535b;--i:2">
+                <i class="r3-knot" aria-hidden="true"></i>
+                <h3 class="r3-line"><span class="r3-who"><strong data-resume="role">Marketing Executive</strong><span class="resume__sep">, </span><span class="r3-employer" data-resume="employer">Optegra Eye Healthcare &amp; Kensington Medical</span></span><span class="r3-dates" data-resume="dates"><span class="r3-nw">Sep 2021 –</span> <span class="r3-nw">Aug 2024</span></span></h3>
+                <div class="r3-rail r3-rail--pass"><a class="r3-obj r3-obj--pass" href="https://www.eliasb.dev/work/optegra" aria-label="Optegra" tabindex="-1"><span class="r3-obj__in"><img src="assets/pass-optegra.png" alt="" width="300" height="331" decoding="async" draggable="false"></span></a></div>
+                <ul class="r3-results"><li>Scoped performance fixes with the engineers and ticketed them, taking the Core Web Vitals pass rate from 62% to 88% and cutting p95 page load by 30%.</li><li>Ran split tests and built analytics dashboards that showed which changes brought in consultations and guided what the engineers built next; consultation conversion rose by 15%.</li></ul>
+                <p class="r3-link"><a href="https://www.eliasb.dev/work/optegra">eliasb.dev/work/optegra</a></p>
+              </div>
+            </div>
+          </section>
+          <section class="r3-section r3-section--proj" aria-labelledby="resume-projects">
+            <h2 id="resume-projects" class="r3-h"><span class="r3-mark r3-mark--proj" aria-hidden="true"></span><span>Selected projects</span></h2>
+            <ul class="r3-projects" data-end="0.45" data-end-ms="1500">
+                <li class="r3-project" data-subject="threshold" style="--c:#c58f5e;--i:0"><i class="r3-knot" aria-hidden="true"></i><p class="r3-project-head"><strong>Threshold</strong> <span class="r3-outcome">A clearer view of what moving could cost.</span></p><div class="r3-rail r3-rail--jar"><a class="r3-obj r3-obj--jar" href="https://www.eliasb.dev/things-i-make/threshold" aria-label="Threshold" tabindex="-1"><span class="r3-obj__in"><img src="assets/jar-threshold.png" alt="" width="120" height="370" decoding="async" draggable="false"></span></a></div><p class="r3-link"><span class="r3-meta">Product · Data visualisation · 2026</span> <a href="https://www.eliasb.dev/things-i-make/threshold">eliasb.dev/things-i-make/threshold</a></p></li>
+                <li class="r3-project" data-subject="argus-risk" style="--c:#4f86f7;--i:1"><i class="r3-knot" aria-hidden="true"></i><p class="r3-project-head"><strong>Argus Risk</strong> <span class="r3-outcome">Every number shows where it came from and how old it is.</span></p><div class="r3-rail r3-rail--tag"><a class="r3-obj r3-obj--tag" href="https://www.eliasb.dev/things-i-make/argus-risk" aria-label="Argus Risk" tabindex="-1"><span class="r3-obj__in"><img src="assets/tag-argus-risk.png" alt="" width="300" height="178" decoding="async" draggable="false"></span></a><span class="r3-ill" aria-hidden="true">Illustrative</span></div><p class="r3-link"><span class="r3-meta">Event-driven systems · 2026</span> <a href="https://www.eliasb.dev/things-i-make/argus-risk">eliasb.dev/things-i-make/argus-risk</a></p></li>
+                <li class="r3-project" data-subject="flowtime" style="--c:#5a4334;--i:2"><i class="r3-knot" aria-hidden="true"></i><p class="r3-project-head"><strong>Flowtime</strong> <span class="r3-outcome">Breaks that match how long you actually focused.</span></p><div class="r3-rail r3-rail--dial"><a class="r3-obj r3-obj--dial" href="https://www.eliasb.dev/things-i-make/flowtime" aria-label="Flowtime" tabindex="-1"><span class="r3-obj__in"><img src="assets/dial-flowtime.png" alt="" width="240" height="240" decoding="async" draggable="false"></span></a></div><p class="r3-link"><span class="r3-meta">Offline-first interaction · 2026</span> <a href="https://www.eliasb.dev/things-i-make/flowtime">eliasb.dev/things-i-make/flowtime</a></p></li>
+            </ul>
+          </section>
+          <section class="r3-section r3-section--awards" aria-labelledby="resume-awards">
+            <h2 id="resume-awards" class="r3-h"><span class="r3-mark r3-mark--awards" aria-hidden="true"></span><span>Awards</span></h2>
+            <ul class="r3-awards" data-end="0.4" data-end-ms="900"><li style="--i:0"><i class="r3-pin" aria-hidden="true"></i><strong>Winner</strong> <span class="r3-award-detail">Digitisation · 2025</span></li><li style="--i:1"><i class="r3-pin" aria-hidden="true"></i><strong>Take Ownership</strong> <span class="r3-award-detail">Q1 2026</span></li><li style="--i:2"><i class="r3-pin" aria-hidden="true"></i><strong>AI Champion</strong> <span class="r3-award-detail">2026</span></li></ul>
+          </section>
+          <section class="r3-section r3-section--skills" aria-labelledby="resume-skills">
+            <h2 id="resume-skills" class="r3-h"><span class="r3-mark r3-mark--skills" aria-hidden="true"></span><span>Skills</span></h2>
+            <dl class="r3-skills"><div><dt>Languages</dt><dd>C#, Java, TypeScript, Python, SQL</dd></div><div><dt>Frameworks</dt><dd>.NET, Spring Boot, React, Next.js</dd></div><div><dt>Data and messaging</dt><dd>PostgreSQL, MySQL, Kafka</dd></div><div><dt>Practice</dt><dd>Docker, feature flags, CPU and GPU testing</dd></div></dl>
+          </section>
+          <section class="r3-section r3-section--edu" aria-labelledby="resume-education">
+            <h2 id="resume-education" class="r3-h"><span class="r3-mark r3-mark--edu" aria-hidden="true"></span><span>Education</span></h2>
+            <ul class="r3-education"><li><strong>University of Derby</strong><span class="resume__sep">, </span><span class="r3-course">Computing and Information Technologies BSc (Hons)</span> <span class="r3-dates">Expected Jun 2027</span></li><li><strong>University of Essex</strong><span class="resume__sep">, </span><span class="r3-course">Diploma of Higher Education, History</span> <span class="r3-dates">Jul 2021</span></li></ul>
+          </section>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+    <!-- The settled Say hello (endings final, "the last scene"), as it stands on /resume: the Résumé link and its object
+         are left out, leaving GitHub and LinkedIn. Unchanged otherwise. -->
+    <section class="hello-band ho2" id="say-hello" aria-labelledby="hello-h">
+      <div class="ho2__air" aria-hidden="true" data-end="0.75" data-end-ms="2200"><i></i><i></i><i></i></div>
+      <div class="frame ho2__inner">
+        <h2 class="hello__title asm-h sec-h" id="hello-h" data-end="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+
+        <div class="ho2__scene">
+          <div class="ho2__mail" data-end="0.5" data-end-delay="180">
+            <a class="ho2__email" id="hello-email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="hcopy" data-hcopy="eliasthebennett@gmail.com" data-hcopy-for="hello-email" aria-label="Copy email address"><span class="hcopy__face"><span class="hcopy__word" data-hcopy-word>Copy</span><span class="hcopy__room" aria-hidden="true">Copy</span><span class="hcopy__room" aria-hidden="true"><span class="hcopy__check">✓︎</span> Copied</span></span></button><span class="sr-only" role="status" data-hcopy-status></span>
+
+          </div>
+          <ul class="ho2__things" data-end="0.42" data-end-delay="420" data-end-ms="1900">
+            <li style="--k:0"><a class="ho2__thing" href="https://github.com/3ixas" target="_blank" rel="noreferrer"><svg class="ho2__obj ob ob--tag" viewBox="0 0 88 72" aria-hidden="true" focusable="false"><g class="ob__g"><path class="ob__string" d="M44 0v10"/><rect class="ob__paper" x="24" y="8" width="40" height="60" rx="6"/><circle class="ob__eyelet" cx="44" cy="15" r="3"/><path class="ob__strand" pathLength="1" d="M36 27v32"/><path class="ob__strand" pathLength="1" d="M36 32c0 6 16 4 16 12v3c0 6-16 4-16 10"/><circle class="ob__node" cx="36" cy="27" r="3.4"/><circle class="ob__node" cx="52" cy="45" r="3.4"/><circle class="ob__node" cx="36" cy="59" r="3.4"/></g></svg><span class="ho2__word">GitHub<span class="end-arrow" aria-hidden="true">↗</span></span><span class="sr-only"> opens GitHub in a new tab</span></a></li>
+            <li style="--k:1"><a class="ho2__thing" href="https://linkedin.com/in/elias-t-bennett/" target="_blank" rel="noreferrer"><svg class="ho2__obj ob ob--card" viewBox="0 0 88 72" aria-hidden="true" focusable="false"><g class="ob__g"><rect class="ob__paper" x="10" y="25" width="68" height="42" rx="4"/><circle class="ob__face" cx="26" cy="42" r="7"/><path class="ob__ink" d="M39 38h29M39 45h20M18 57h50"/><path class="ob__brass" d="M10 34v-9h9M78 58v9h-9"/></g></svg><span class="ho2__word">LinkedIn<span class="end-arrow" aria-hidden="true">↗</span></span><span class="sr-only"> opens LinkedIn in a new tab</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script src="../../2026-12-04-takes/shared/app.js"></script>
+  <script src="../../2026-12-04-takes/shared/motion.js"></script>
+  <script src="../../2026-12-04-takes/shared/figures.js"></script>
+  <script src="../../2026-12-04-takes/take-d/take.js"></script>
+  <script src="../../2026-12-07-endings/final/shared/endings.js"></script>
+</body>
+</html>
+

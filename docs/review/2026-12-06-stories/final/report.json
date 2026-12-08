@@ -1,0 +1,3935 @@
+{
+ "pages": {
+  "threshold": {
+   "length": {
+    "390": {
+     "px": 5669,
+     "screens": 6.72,
+     "viewport": "390×844"
+    },
+    "1440": {
+     "px": 5174,
+     "screens": 5.75,
+     "viewport": "1440×900"
+    }
+   },
+   "firstScreen390": {
+    "answer": 482,
+    "firstControl": 588,
+    "screen": 844
+   },
+   "text": {
+    "1440-light": {
+     "texts": 124,
+     "smallerThan13": [],
+     "minRatio": 5.47,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 124,
+     "smallerThan13": [],
+     "minRatio": 5.47,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 119,
+     "smallerThan13": [],
+     "minRatio": 5.47,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 119,
+     "smallerThan13": [],
+     "minRatio": 5.47,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "1440-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    },
+    "390-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "390-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    }
+   },
+   "targets-1440": {
+    "count": 40,
+    "under44": [
+     {
+      "el": "span.fo-ref “Upfront and monthly stay separ”",
+      "w": 318,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref.ans “Move now”",
+      "w": 111,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref.ans “not yet, and how many months o”",
+      "w": 352,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “33 London boroughs”",
+      "w": 171,
+      "h": 30,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “Zurich’s 12 Kreise”",
+      "w": 147,
+      "h": 30,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “Basel in seven areas”",
+      "w": 157,
+      "h": 30,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--hold.sf--wv “19 Wohnviertel”",
+      "w": 171,
+      "h": 30,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-1440": [],
+   "targets-390": {
+    "count": 36,
+    "under44": [
+     {
+      "el": "span.fo-ref “Upfront and monthly stay separ”",
+      "w": 301,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref.ans “Move now”",
+      "w": 105,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “33 London boroughs”",
+      "w": 162,
+      "h": 29,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “Zurich’s 12 Kreise”",
+      "w": 139,
+      "h": 29,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--city “Basel in seven areas”",
+      "w": 149,
+      "h": 29,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--hold.sf--wv “19 Wohnviertel”",
+      "w": 164,
+      "h": 29,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-390": [],
+   "reducedFirstFrame": {
+    "asm": 9,
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "inView": {
+     "notWholeInView": [],
+     "fadedInView": 0,
+     "headerVisible": true
+    }
+   },
+   "overflow": {
+    "320": 0,
+    "390": 0,
+    "1440": 0,
+    "320-still": 0,
+    "390-still": 0,
+    "1440-still": 0
+   },
+   "afterScroll": {
+    "320": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 16
+    },
+    "390": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 14
+    },
+    "1440": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 12
+    }
+   },
+   "cls": {
+    "320": 0,
+    "390": 0,
+    "1440": 0
+   },
+   "arrivals": {
+    "320": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li.answers 0.00",
+       "strong. 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.st-field--thr 0.00",
+       "div.st-piles 0.00",
+       "div.st-pile.st-pile--up 0.00",
+       "p.st-pile__h 0.00",
+       "b. 0.00",
+       "div.st-pile__body 0.00",
+       "div.st-pile__stack 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00"
+      ],
+      "stuckCount": 136
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "390": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li.answers 0.00",
+       "strong. 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.st-field--thr 0.00",
+       "div.st-piles 0.00",
+       "div.st-pile.st-pile--up 0.00",
+       "p.st-pile__h 0.00",
+       "b. 0.00",
+       "div.st-pile__body 0.00",
+       "div.st-pile__stack 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00"
+      ],
+      "stuckCount": 136
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "1440": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li.answers 0.00",
+       "strong. 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "span.fo-ref.ans 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.st-field--thr 0.00",
+       "div.st-piles 0.00",
+       "div.st-pile.st-pile--up 0.00",
+       "p.st-pile__h 0.00",
+       "b. 0.00",
+       "div.st-pile__body 0.00",
+       "div.st-pile__stack 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00"
+      ],
+      "stuckCount": 136
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    }
+   },
+   "keyboard": {
+    "focusable": 46,
+    "tabStops": 47,
+    "noVisibleRing": [],
+    "ops": {
+     "own": {
+      "opens": "true",
+      "nameOpen": "Close the moving box",
+      "backShown": true,
+      "frontInert": true,
+      "counted": null,
+      "escapeCloses": "false",
+      "nameClosed": "Look inside the moving box",
+      "focusBack": true
+     },
+     "port": {
+      "city1bedJustMe": {
+       "upfront": 8561.54,
+       "monthly": 3103.69,
+       "status": "INCOME_INSUFFICIENT",
+       "surplus": -703.69,
+       "months": null,
+       "shortfall": 6061.54
+      },
+      "hackneyRoom3": {
+       "upfront": 5492.31,
+       "monthly": 903.97,
+       "status": "NOT_YET",
+       "surplus": 1496.03,
+       "months": 3,
+       "shortfall": 2992.31
+      },
+      "hackneyMoveNow": {
+       "upfront": 5492.31,
+       "monthly": 903.97,
+       "status": "CAN_AFFORD_NOW",
+       "surplus": 1496.03,
+       "months": 0,
+       "shortfall": 0
+      },
+      "hackneyShort": {
+       "upfront": 5492.31,
+       "monthly": 903.97,
+       "status": "INCOME_INSUFFICIENT",
+       "surplus": -103.97,
+       "months": null,
+       "shortfall": 2992.31
+      }
+     },
+     "opening": {
+      "answer": "three months until you can move in",
+      "upfront": "£5,492",
+      "monthly": "£904"
+     },
+     "payTyped": {
+      "answer": "Your income doesn’t cover the monthly costs",
+      "rangeFollows": "800",
+      "announced": [
+       "Your income doesn’t cover the monthly costs. £104 monthly shortfall."
+      ]
+     },
+     "payRange": {
+      "pay": "2400",
+      "answer": "three months until you can move in",
+      "announcedOnce": [
+       "three months until you can move in. £2,992 still needed upfront, £1,496 monthly surplus."
+      ]
+     },
+     "cityOneBed": {
+      "upfront": "£8,562",
+      "monthly": "£3,104",
+      "box": "Before you get the keys, for a 1-bed in City of London: security deposit £2,712, five weeks’ deposit; first month’s rent £2,350; moving costs £1,000; furniture and setup £2,500. Total upfront £8,562."
+     },
+     "referBack": {
+      "focusAfter": "Back to Decisions",
+      "answer": "three months until you can move in",
+      "pay": "2400",
+      "saved": "2500",
+      "returnsTo": true
+     },
+     "apartRef": {
+      "district": "city-of-london",
+      "upfront": "£8,562",
+      "monthly": "£3,104"
+     },
+     "weeksFind": "true",
+     "baselFind": "true",
+     "linkDemo": "SELECT",
+     "nextLink": "./argus-risk.html",
+     "themeToggle": "light → dark"
+    }
+   },
+   "forced": {
+    "390": {
+     "capture": "shots/final/threshold-390-forced-full.jpg",
+     "overflow": 0
+    },
+    "1440": {
+     "capture": "shots/final/threshold-1440-forced-full.jpg",
+     "overflow": 0
+    }
+   },
+   "touch": [
+    {
+     "name": "the answer and jar",
+     "at": {
+      "x": 115,
+      "y": 389
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the pay box (on it)",
+     "at": {
+      "x": 275,
+      "y": 422
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the pay slider (on it)",
+     "at": {
+      "x": 195,
+      "y": 422
+     },
+     "scrolled": 295,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the savings slider (on it)",
+     "at": {
+      "x": 195,
+      "y": 422
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the district (on it)",
+     "at": {
+      "x": 195,
+      "y": 422
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the moving box (on it)",
+     "at": {
+      "x": 326,
+      "y": 285
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the link demo",
+     "at": {
+      "x": 195,
+      "y": 405
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the weeks find (on it)",
+     "at": {
+      "x": 119,
+      "y": 422
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "a city find (on it)",
+     "at": {
+      "x": 85,
+      "y": 404
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the Wohnviertel find (on it)",
+     "at": {
+      "x": 141,
+      "y": 404
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    }
+   ],
+   "frames": {
+    "390": {
+     "frames": 248,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "over50ms": 0
+    },
+    "1440": {
+     "frames": 231,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.3,
+     "over50ms": 0
+    }
+   }
+  },
+  "joveen": {
+   "length": {
+    "390": {
+     "px": 5019,
+     "screens": 5.95,
+     "viewport": "390×844"
+    },
+    "1440": {
+     "px": 4841,
+     "screens": 5.38,
+     "viewport": "1440×900"
+    }
+   },
+   "firstScreen390": {
+    "answer": null,
+    "firstControl": null,
+    "screen": 844
+   },
+   "text": {
+    "1440-light": {
+     "texts": 72,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 72,
+     "smallerThan13": [],
+     "minRatio": 6.7,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 67,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 67,
+     "smallerThan13": [],
+     "minRatio": 6.7,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "1440-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    },
+    "390-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "390-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    }
+   },
+   "targets-1440": {
+    "count": 22,
+    "under44": [
+     {
+      "el": "span.sf-mods “”",
+      "w": 115,
+      "h": 21,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--hold “fell by 18%”",
+      "w": 127,
+      "h": 30,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-1440": [],
+   "targets-390": {
+    "count": 18,
+    "under44": [
+     {
+      "el": "span.sf-mods “”",
+      "w": 115,
+      "h": 21,
+      "inline": true
+     },
+     {
+      "el": "button.sf.sf--hold “fell by 18%”",
+      "w": 121,
+      "h": 29,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--items “1,000 code items”",
+      "w": 204,
+      "h": 19,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-390": [],
+   "reducedFirstFrame": {
+    "asm": 9,
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "inView": {
+     "notWholeInView": [],
+     "fadedInView": 0,
+     "headerVisible": true
+    }
+   },
+   "overflow": {
+    "320": 0,
+    "390": 0,
+    "1440": 0,
+    "320-still": 0,
+    "390-still": 0,
+    "1440-still": 0
+   },
+   "afterScroll": {
+    "320": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 14
+    },
+    "390": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 13
+    },
+    "1440": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    }
+   },
+   "cls": {
+    "320": 0.0003,
+    "390": 0.0008,
+    "1440": 0.0003
+   },
+   "arrivals": {
+    "320": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p. 0.00",
+       "div.essay__field.st-field.st-field--jov 0.00",
+       "div.st-strata 0.00",
+       "img.plate__shot.st-shop__desk 0.00",
+       "img.plate__shot.plate__shot--phone.st-shop__phone 0.00",
+       "button.handle.handle--top.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span. 0.00",
+       "span.sf-mods 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 139
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "390": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p. 0.00",
+       "div.essay__field.st-field.st-field--jov 0.00",
+       "div.st-strata 0.00",
+       "img.plate__shot.st-shop__desk 0.00",
+       "img.plate__shot.plate__shot--phone.st-shop__phone 0.00",
+       "button.handle.handle--top.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span. 0.00",
+       "span.sf-mods 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 139
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "1440": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "div.essay__field.st-field.st-field--jov 0.01",
+       "div.st-strata 0.01",
+       "span.st-stratum 0.01",
+       "img.plate__shot.st-shop__desk 0.00",
+       "img.plate__shot.plate__shot--phone.st-shop__phone 0.00",
+       "button.handle.handle--top.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span. 0.00",
+       "span.sf-mods 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "i. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 139
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    }
+   },
+   "keyboard": {
+    "focusable": 28,
+    "tabStops": 29,
+    "noVisibleRing": [
+     "button.pass-3d.pass “Joveen Elias BennettFull Sta”"
+    ],
+    "ops": {
+     "own": {
+      "opens": "true",
+      "nameOpen": "Turn back the Joveen shop",
+      "backShown": true,
+      "frontInert": true,
+      "counted": null,
+      "escapeCloses": "false",
+      "nameClosed": "Look behind the Joveen shop",
+      "focusBack": true
+     },
+     "itemsFind": "true",
+     "modulesFind": {
+      "role": "slider",
+      "valuetext": "8 of 8"
+     },
+     "brokeIsWords": true,
+     "cloudFind": "true",
+     "pass": "true",
+     "nextLink": "./optegra.html",
+     "themeToggle": "light → dark"
+    }
+   },
+   "forced": {
+    "390": {
+     "capture": "shots/final/joveen-390-forced-full.jpg",
+     "overflow": 0
+    },
+    "1440": {
+     "capture": "shots/final/joveen-1440-forced-full.jpg",
+     "overflow": 0
+    }
+   },
+   "touch": [
+    {
+     "name": "pass stage, beside the pass",
+     "at": {
+      "x": 34,
+      "y": 422
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the shop picture",
+     "at": {
+      "x": 160,
+      "y": 412
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the shop's bag (on it)",
+     "at": {
+      "x": 322,
+      "y": 435
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the filmstrip",
+     "at": {
+      "x": 195,
+      "y": 436
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the query lanes",
+     "at": {
+      "x": 195,
+      "y": 407
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the items find (on it)",
+     "at": {
+      "x": 161,
+      "y": 422
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the modules find (on it)",
+     "at": {
+      "x": 310,
+      "y": 422
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the cloud find (on it)",
+     "at": {
+      "x": 56,
+      "y": 404
+     },
+     "scrolled": 304,
+     "ok": true,
+     "zoom": 1
+    }
+   ],
+   "frames": {
+    "390": {
+     "frames": 222,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "over50ms": 0
+    },
+    "1440": {
+     "frames": 218,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "over50ms": 0
+    }
+   }
+  },
+  "optegra": {
+   "length": {
+    "390": {
+     "px": 4597,
+     "screens": 5.45,
+     "viewport": "390×844"
+    },
+    "1440": {
+     "px": 4820,
+     "screens": 5.36,
+     "viewport": "1440×900"
+    }
+   },
+   "firstScreen390": {
+    "answer": null,
+    "firstControl": null,
+    "screen": 844
+   },
+   "text": {
+    "1440-light": {
+     "texts": 60,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 60,
+     "smallerThan13": [],
+     "minRatio": 6.35,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 55,
+     "smallerThan13": [],
+     "minRatio": 6.29,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 55,
+     "smallerThan13": [],
+     "minRatio": 6.35,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "1440-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    },
+    "390-light": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "390-dark": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    }
+   },
+   "targets-1440": {
+    "count": 23,
+    "under44": [
+     {
+      "el": "span.sf.ff.ff--ab “split tests”",
+      "w": 109,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--ticket “ticketed them”",
+      "w": 155,
+      "h": 20,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-1440": [],
+   "targets-390": {
+    "count": 19,
+    "under44": [
+     {
+      "el": "span.sf.ff.ff--ab “split tests”",
+      "w": 104,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--ticket “ticketed them”",
+      "w": 147,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--code.sf--hold “I started coding in my spare t”",
+      "w": 285,
+      "h": 19,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-390": [],
+   "reducedFirstFrame": {
+    "asm": 9,
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "inView": {
+     "notWholeInView": [],
+     "fadedInView": 0,
+     "headerVisible": true
+    }
+   },
+   "overflow": {
+    "320": 0,
+    "390": 0,
+    "1440": 0,
+    "320-still": 0,
+    "390-still": 0,
+    "1440-still": 0
+   },
+   "afterScroll": {
+    "320": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 12
+    },
+    "390": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 12
+    },
+    "1440": {
+     "asm": 9,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    }
+   },
+   "cls": {
+    "320": 0,
+    "390": 0,
+    "1440": 0.0009
+   },
+   "arrivals": {
+    "320": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-page__shot 0.00",
+       "span.opt-lens.fo-lens 0.00",
+       "button.handle.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-amd__shot 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "div.fo-unit.fo-cwv 0.00",
+       "p.st-unit__h 0.00",
+       "div.fo-cwv__body 0.00",
+       "p.fo-cwv__v 0.00",
+       "span. 0.00",
+       "b. 0.00"
+      ],
+      "stuckCount": 97
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "390": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-page__shot 0.00",
+       "span.opt-lens.fo-lens 0.00",
+       "button.handle.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-amd__shot 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "div.fo-unit.fo-cwv 0.00",
+       "p.st-unit__h 0.00",
+       "div.fo-cwv__body 0.00",
+       "p.fo-cwv__v 0.00",
+       "span. 0.00",
+       "b. 0.00"
+      ],
+      "stuckCount": 97
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "1440": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 9,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__scene.essay__scene--full.st-scene",
+       "essay__prose.essay__prose--l.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p. 0.91",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-page__shot 0.00",
+       "span.opt-lens.fo-lens 0.00",
+       "button.handle.own 0.00",
+       "span.handle__obj 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "img.fo-amd__shot 0.00",
+       "figcaption. 0.00",
+       "a.st-source 0.00",
+       "span. 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--opt 0.00",
+       "div.fo-unit.fo-cwv 0.00",
+       "p.st-unit__h 0.00",
+       "div.fo-cwv__body 0.00",
+       "p.fo-cwv__v 0.00",
+       "span. 0.00",
+       "b. 0.00"
+      ],
+      "stuckCount": 97
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    }
+   },
+   "keyboard": {
+    "focusable": 29,
+    "tabStops": 29,
+    "noVisibleRing": [
+     "button.pass-3d.pass “Optegra Elias BennettMarketi”"
+    ],
+    "ops": {
+     "own": {
+      "opens": "true",
+      "nameOpen": "Turn back the Optegra homepage",
+      "backShown": true,
+      "frontInert": true,
+      "counted": null,
+      "escapeCloses": "false",
+      "nameClosed": "Look behind the Optegra homepage",
+      "focusBack": true
+     },
+     "abFind": "true",
+     "ticketFind": {
+      "role": "switch",
+      "checked": "true"
+     },
+     "codeFind": "true",
+     "pass": {
+      "pressed": "true",
+      "name": "Optegra staff pass: Elias Bennett, Marketing Executive, Sep 2021 – Aug 2024, Returned",
+      "backFixed": true,
+      "returnedPrint": "no print copy"
+     },
+     "end": [
+      "← Work"
+     ],
+     "themeToggle": "light → dark"
+    }
+   },
+   "forced": {
+    "390": {
+     "capture": "shots/final/optegra-390-forced-full.jpg",
+     "overflow": 0
+    },
+    "1440": {
+     "capture": "shots/final/optegra-1440-forced-full.jpg",
+     "overflow": 0
+    }
+   },
+   "touch": [
+    {
+     "name": "pass stage, beside the pass",
+     "at": {
+      "x": 34,
+      "y": 422
+     },
+     "scrolled": 295,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the homepage picture",
+     "at": {
+      "x": 160,
+      "y": 381
+     },
+     "scrolled": 294,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the eye chart (on it)",
+     "at": {
+      "x": 320,
+      "y": 428
+     },
+     "scrolled": 298,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the results",
+     "at": {
+      "x": 195,
+      "y": 269
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the ticket find (on it)",
+     "at": {
+      "x": 205,
+      "y": 422
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the split-test find (on it)",
+     "at": {
+      "x": 61,
+      "y": 422
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the code find (on it)",
+     "at": {
+      "x": 181,
+      "y": 404
+     },
+     "scrolled": 231,
+     "ok": true,
+     "zoom": 1
+    }
+   ],
+   "frames": {
+    "390": {
+     "frames": 209,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "over50ms": 0
+    },
+    "1440": {
+     "frames": 216,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.5,
+     "over50ms": 0
+    }
+   }
+  },
+  "argus-risk": {
+   "length": {
+    "390": {
+     "px": 4551,
+     "screens": 5.39,
+     "viewport": "390×844"
+    },
+    "1440": {
+     "px": 4618,
+     "screens": 5.13,
+     "viewport": "1440×900"
+    }
+   },
+   "firstScreen390": {
+    "answer": null,
+    "firstControl": 671,
+    "screen": 844
+   },
+   "text": {
+    "1440-light": {
+     "texts": 84,
+     "smallerThan13": [],
+     "minRatio": 5.73,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 84,
+     "smallerThan13": [],
+     "minRatio": 5.73,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 76,
+     "smallerThan13": [],
+     "minRatio": 5.73,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 76,
+     "smallerThan13": [],
+     "minRatio": 5.73,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "1440-dark": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    },
+    "390-light": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "390-dark": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    }
+   },
+   "targets-1440": {
+    "count": 26,
+    "under44": [
+     {
+      "el": "span.fo-ref “Every change is an event.”",
+      "w": 232,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref “Freshness sits next to the val”",
+      "w": 282,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--speed.sf--hold “up to 60 times speed”",
+      "w": 233,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--latency “under 500 ms”",
+      "w": 164,
+      "h": 20,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-1440": [],
+   "targets-390": {
+    "count": 22,
+    "under44": [
+     {
+      "el": "span.fo-ref “Every change is an event.”",
+      "w": 220,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref “Freshness sits next to the val”",
+      "w": 268,
+      "h": 19,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-390": [],
+   "reducedFirstFrame": {
+    "asm": 8,
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "inView": {
+     "notWholeInView": [],
+     "fadedInView": 0,
+     "headerVisible": true
+    }
+   },
+   "overflow": {
+    "320": 0,
+    "390": 0,
+    "1440": 0,
+    "320-still": 0,
+    "390-still": 0,
+    "1440-still": 0
+   },
+   "afterScroll": {
+    "320": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 12
+    },
+    "390": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    },
+    "1440": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    }
+   },
+   "cls": {
+    "320": 0,
+    "390": 0,
+    "1440": 0
+   },
+   "arrivals": {
+    "320": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--arg 0.00",
+       "p.prd__around 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--arg 0.00",
+       "img.fo-shot__img 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 32
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "390": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--arg 0.00",
+       "p.prd__around 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--arg 0.00",
+       "img.fo-shot__img 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 32
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "1440": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--arg 0.00",
+       "p.prd__around 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "div.essay__field.st-field.fo-field--arg 0.00",
+       "img.fo-shot__img 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 32
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    }
+   },
+   "keyboard": {
+    "focusable": 32,
+    "tabStops": 33,
+    "noVisibleRing": [],
+    "ops": {
+     "own": {
+      "opens": "true",
+      "nameOpen": "Turn back the Argus Risk picture",
+      "backShown": true,
+      "frontInert": true,
+      "counted": null,
+      "escapeCloses": "false",
+      "nameClosed": "Look behind the Argus Risk picture",
+      "focusBack": true
+     },
+     "tagOpens": {
+      "expanded": "true",
+      "from": "FromA price tick on market-data.pricesAAPL at 182.40 USDConverted at USD/USD 1.00 Age3 s Stale",
+      "hidden": false
+     },
+     "tagCloses": "false",
+     "newEvent": {
+      "announced": [
+       "TTE.PA: a new price of 62.10, unrealised P&L −$324"
+      ],
+      "values": [
+       "AAPL +$1,344 3 s",
+       "HSBA.L +$533 5 s",
+       "TTE.PA −$324 0 s"
+      ]
+     },
+     "freshRef": {
+      "focus": "fo-return"
+     },
+     "speedFind": "true",
+     "latencyFind": true,
+     "links": [
+      "Code ↗ (opens in a new tab)"
+     ],
+     "nextLink": "./flowtime.html",
+     "themeToggle": "light → dark"
+    }
+   },
+   "forced": {
+    "390": {
+     "capture": "shots/final/argus-risk-390-forced-full.jpg",
+     "overflow": 0
+    },
+    "1440": {
+     "capture": "shots/final/argus-risk-1440-forced-full.jpg",
+     "overflow": 0
+    }
+   },
+   "touch": [
+    {
+     "name": "the dashboard shot",
+     "at": {
+      "x": 195,
+      "y": 355
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "a number (on it)",
+     "at": {
+      "x": 84,
+      "y": 422
+     },
+     "scrolled": 297,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "New event (on it)",
+     "at": {
+      "x": 83,
+      "y": 422
+     },
+     "scrolled": 305,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the price tag (on it)",
+     "at": {
+      "x": 322,
+      "y": 287
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the speed find (on it)",
+     "at": {
+      "x": 146,
+      "y": 404
+     },
+     "scrolled": 304,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the latency find (on it)",
+     "at": {
+      "x": 143,
+      "y": 422
+     },
+     "scrolled": 304,
+     "ok": true,
+     "zoom": 1
+    }
+   ],
+   "frames": {
+    "390": {
+     "frames": 216,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 33.3,
+     "over50ms": 0
+    },
+    "1440": {
+     "frames": 211,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 33.4,
+     "over50ms": 0
+    }
+   }
+  },
+  "flowtime": {
+   "length": {
+    "390": {
+     "px": 4064,
+     "screens": 4.82,
+     "viewport": "390×844"
+    },
+    "1440": {
+     "px": 4538,
+     "screens": 5.04,
+     "viewport": "1440×900"
+    }
+   },
+   "firstScreen390": {
+    "answer": null,
+    "firstControl": 401,
+    "screen": 844
+   },
+   "text": {
+    "1440-light": {
+     "texts": 71,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "1440-dark": {
+     "texts": 71,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    },
+    "390-light": {
+     "texts": 66,
+     "smallerThan13": [],
+     "minRatio": 7.01,
+     "lowContrast": []
+    },
+    "390-dark": {
+     "texts": 66,
+     "smallerThan13": [],
+     "minRatio": 7.14,
+     "lowContrast": []
+    }
+   },
+   "still": {
+    "1440-light": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "1440-dark": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    },
+    "390-light": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "light"
+    },
+    "390-dark": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "theme": "dark"
+    }
+   },
+   "targets-1440": {
+    "count": 23,
+    "under44": [
+     {
+      "el": "span.sf.ff.ff--cut “Twenty-five minutes in”",
+      "w": 255,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--sleep.sf--hold “A sleeping tab never loses min”",
+      "w": 326,
+      "h": 20,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref “The break follows the focus.”",
+      "w": 256,
+      "h": 20,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-1440": [],
+   "targets-390": {
+    "count": 19,
+    "under44": [
+     {
+      "el": "span.sf.ff.ff--cut “Twenty-five minutes in”",
+      "w": 245,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.sf.ff.ff--sleep.sf--hold “A sleeping tab never loses min”",
+      "w": 312,
+      "h": 19,
+      "inline": true
+     },
+     {
+      "el": "span.fo-ref “The break follows the focus.”",
+      "w": 242,
+      "h": 19,
+      "inline": true
+     }
+    ],
+    "under24": []
+   },
+   "inputsUnder16-390": [],
+   "reducedFirstFrame": {
+    "asm": 8,
+    "notWhole": [],
+    "stuck": [],
+    "stuckCount": 0,
+    "inView": {
+     "notWholeInView": [],
+     "fadedInView": 0,
+     "headerVisible": true
+    }
+   },
+   "overflow": {
+    "320": 0,
+    "390": 0,
+    "1440": 0,
+    "320-still": 0,
+    "390-still": 0,
+    "1440-still": 0
+   },
+   "afterScroll": {
+    "320": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    },
+    "390": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 10
+    },
+    "1440": {
+     "asm": 8,
+     "notWhole": [],
+     "stuck": [],
+     "stuckCount": 0,
+     "headerHiddenSteps": 11
+    }
+   },
+   "cls": {
+    "320": 0,
+    "390": 0,
+    "1440": 0
+   },
+   "arrivals": {
+    "320": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--flo 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "p.prd__around 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--flo 0.00",
+       "img.fo-shot__img 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 28
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "390": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--flo 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "p.prd__around 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--flo 0.00",
+       "img.fo-shot__img 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 28
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    },
+    "1440": {
+     "jumpTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "jumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "flickUp": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "backToTop": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     },
+     "endState": {
+      "asm": 8,
+      "notWhole": [
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__prose.essay__prose--r.chapter",
+       "essay__prose.essay__prose--l.chapter",
+       "essay__scene.essay__scene--right.st-scene",
+       "essay__prose.essay__prose--r.chapter",
+       "hello__title.asm-h.sec-h"
+      ],
+      "stuck": [
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "figure.st-sheet.fo-sheet.fo-sheet--flo 0.00",
+       "blockquote.prd__quote 0.00",
+       "span.prd__mark 0.00",
+       "p.prd__around 0.00",
+       "figcaption. 0.00",
+       "p.st-lead 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "span.fo-ref 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "p.st-lead 0.00",
+       "p. 0.00",
+       "div.essay__field.st-field.fo-field--flo 0.00",
+       "img.fo-shot__img 0.00",
+       "li. 0.00",
+       "strong. 0.00",
+       "li. 0.00",
+       "strong. 0.00"
+      ],
+      "stuckCount": 28
+     },
+     "freshJumpEnd": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": false
+     },
+     "freshJumpBack": {
+      "notWholeInView": [],
+      "fadedInView": 0,
+      "headerVisible": true
+     }
+    }
+   },
+   "keyboard": {
+    "focusable": 29,
+    "tabStops": 29,
+    "noVisibleRing": [],
+    "ops": {
+     "own": {
+      "opens": "true",
+      "nameOpen": "Turn back the Flowtime picture",
+      "backShown": true,
+      "frontInert": true,
+      "counted": null,
+      "escapeCloses": "false",
+      "nameClosed": "Look behind the Flowtime picture",
+      "focusBack": true
+     },
+     "home": "5 minutes of focus, a 1-minute break",
+     "at50": {
+      "valuetext": "50 minutes of focus, a 10-minute break",
+      "focus": "50 min",
+      "brk": "10 min"
+     },
+     "end": "90 minutes of focus, an 18-minute break",
+     "followsRef": {
+      "valuetext": "38 minutes of focus, an 8-minute break",
+      "focus": "fo-return"
+     },
+     "cutFind": "true",
+     "sleepFind": "true",
+     "nextLink": "https://www.eliasb.dev/things-i-make",
+     "themeToggle": "light → dark"
+    }
+   },
+   "forced": {
+    "390": {
+     "capture": "shots/final/flowtime-390-forced-full.jpg",
+     "overflow": 0
+    },
+    "1440": {
+     "capture": "shots/final/flowtime-1440-forced-full.jpg",
+     "overflow": 0
+    }
+   },
+   "touch": [
+    {
+     "name": "the dial",
+     "at": {
+      "x": 94,
+      "y": 325
+     },
+     "scrolled": 302,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the slider (on it)",
+     "at": {
+      "x": 262,
+      "y": 353
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the ticks",
+     "at": {
+      "x": 227,
+      "y": 422
+     },
+     "scrolled": 300,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the cup (on it)",
+     "at": {
+      "x": 322,
+      "y": 287
+     },
+     "scrolled": 301,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the sleep find (on it)",
+     "at": {
+      "x": 145,
+      "y": 404
+     },
+     "scrolled": 299,
+     "ok": true,
+     "zoom": 1
+    },
+    {
+     "name": "the cut find (on it)",
+     "at": {
+      "x": 94,
+      "y": 422
+     },
+     "scrolled": 303,
+     "ok": true,
+     "zoom": 1
+    }
+   ],
+   "frames": {
+    "390": {
+     "frames": 189,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 33.4,
+     "over50ms": 0
+    },
+    "1440": {
+     "frames": 213,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "over50ms": 0
+    }
+   }
+  }
+ },
+ "generated": "2026-12-06T19:21:42.651Z",
+ "consoleErrors": [],
+ "marks": [
+  {
+   "name": "Joveen scenes: frames, phones, lanes, dials (#f4f4f2 on #1a1a1f)",
+   "ratio": 15.74,
+   "ok": true
+  },
+  {
+   "name": "Joveen scenes: after marks (#8c9eff on #1a1a1f)",
+   "ratio": 6.97,
+   "ok": true
+  },
+  {
+   "name": "Optegra field: marks (#f0fbf9 on #07535b)",
+   "ratio": 8.29,
+   "ok": true
+  },
+  {
+   "name": "Optegra field: gains (#7fe3d8 on #07535b)",
+   "ratio": 5.79,
+   "ok": true
+  },
+  {
+   "name": "Optegra field, lit corner (#7fe3d8 on #1b7a80)",
+   "ratio": 3.35,
+   "ok": true
+  },
+  {
+   "name": "Optegra back: months (#7fe3d8 on #03272b)",
+   "ratio": 10.45,
+   "ok": true
+  },
+  {
+   "name": "Threshold: jar and blocks (#33210f on #c58f5e)",
+   "ratio": 5.47,
+   "ok": true
+  },
+  {
+   "name": "Threshold: jar, lit corner (#33210f on #ecc49b)",
+   "ratio": 9.48,
+   "ok": true
+  },
+  {
+   "name": "Threshold: select border (#33210f at 70% on #faf8f4)",
+   "ratio": 5.51,
+   "ok": true
+  },
+  {
+   "name": "Threshold: amount underline (#6f675c on #efede6)",
+   "ratio": 4.75,
+   "ok": true
+  },
+  {
+   "name": "Threshold: slider (#33210f on #faf8f4)",
+   "ratio": 14.5,
+   "ok": true
+  },
+  {
+   "name": "Threshold: focus ring (#2443d6 on #faf8f4)",
+   "ratio": 6.95,
+   "ok": true
+  },
+  {
+   "name": "Threshold box back: weeks (#f6e7d4 on #33210f)",
+   "ratio": 12.67,
+   "ok": true
+  },
+  {
+   "name": "Argus: stream line, tag edges, ring (#060a14 on #4f86f7)",
+   "ratio": 5.73,
+   "ok": true
+  },
+  {
+   "name": "Argus: tag ring on the tag (#060a14 on #f4f7fe)",
+   "ratio": 18.45,
+   "ok": true
+  },
+  {
+   "name": "Argus: lit corner (#060a14 on #8fb2fb)",
+   "ratio": 9.36,
+   "ok": true
+  },
+  {
+   "name": "Flowtime: focus ticks (#ece4d8 on #1c1612)",
+   "ratio": 14.2,
+   "ok": true
+  },
+  {
+   "name": "Flowtime: break ticks (#e0a07c on #1c1612)",
+   "ratio": 8.09,
+   "ok": true
+  },
+  {
+   "name": "Flowtime: slider track (#ece4d8 on #2a211b)",
+   "ratio": 12.51,
+   "ok": true
+  },
+  {
+   "name": "Flowtime: slider thumb (#e0a07c on #2a211b)",
+   "ratio": 7.12,
+   "ok": true
+  },
+  {
+   "name": "Flowtime, lit corner: ticks (#ece4d8 on #4a3a2e)",
+   "ratio": 8.6,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Argus (#2d66de on #eeede9)",
+   "ratio": 4.41,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Argus dark (#7aa6ff on #0d0d0f)",
+   "ratio": 8.07,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Flowtime (#a5643f on #eeede9)",
+   "ratio": 3.99,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Flowtime dark (#e0a07c on #0d0d0f)",
+   "ratio": 8.77,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Optegra ring (#07535b on #eeede9)",
+   "ratio": 7.48,
+   "ok": true
+  },
+  {
+   "name": "Section marks: Optegra dark (#4fc4cd on #0d0d0f)",
+   "ratio": 9.35,
+   "ok": true
+  },
+  {
+   "name": "Finds and refer-back glyphs (#2443d6 on #eeede9)",
+   "ratio": 6.29,
+   "ok": true
+  },
+  {
+   "name": "Finds and refer-back glyphs, dark (#8c9eff on #0d0d0f)",
+   "ratio": 7.81,
+   "ok": true
+  },
+  {
+   "name": "Way-back pill (#111113 on #eeede9)",
+   "ratio": 16.1,
+   "ok": true
+  }
+ ],
+ "framesRepeated": {
+  "method": "p95 of rAF intervals, full wheel scroll, 4x CPU slowdown, 3 runs per page and width (finalframes.mjs), machine settled after a reboot",
+  "runs": {
+   "joveen": {
+    "390": [
+     {
+      "frames": 208,
+      "p50": 16.7,
+      "p95": 33.3,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 214,
+      "p50": 16.7,
+      "p95": 33.4,
+      "max": 133.4,
+      "over50ms": 4
+     },
+     {
+      "frames": 226,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ],
+    "1440": [
+     {
+      "frames": 219,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 220,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 219,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ]
+   },
+   "optegra": {
+    "390": [
+     {
+      "frames": 204,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 208,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 217,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ],
+    "1440": [
+     {
+      "frames": 215,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 219,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3,
+      "over50ms": 0
+     },
+     {
+      "frames": 209,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ]
+   },
+   "threshold": {
+    "390": [
+     {
+      "frames": 237,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 50,
+      "over50ms": 0
+     },
+     {
+      "frames": 239,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3,
+      "over50ms": 0
+     },
+     {
+      "frames": 241,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50.1,
+      "over50ms": 1
+     }
+    ],
+    "1440": [
+     {
+      "frames": 224,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 50,
+      "over50ms": 0
+     },
+     {
+      "frames": 229,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 50,
+      "over50ms": 0
+     },
+     {
+      "frames": 223,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50,
+      "over50ms": 0
+     }
+    ]
+   },
+   "argus-risk": {
+    "390": [
+     {
+      "frames": 204,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 204,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 207,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50,
+      "over50ms": 0
+     }
+    ],
+    "1440": [
+     {
+      "frames": 208,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50,
+      "over50ms": 0
+     },
+     {
+      "frames": 209,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 49.9,
+      "over50ms": 0
+     },
+     {
+      "frames": 207,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50,
+      "over50ms": 0
+     }
+    ]
+   },
+   "flowtime": {
+    "390": [
+     {
+      "frames": 186,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.3,
+      "over50ms": 0
+     },
+     {
+      "frames": 192,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 16.8,
+      "over50ms": 0
+     },
+     {
+      "frames": 190,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ],
+    "1440": [
+     {
+      "frames": 196,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 203,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+     },
+     {
+      "frames": 201,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.4,
+      "over50ms": 0
+     }
+    ]
+   }
+  }
+ },
+ "words": {
+  "joveen": {
+   "visible": [
+    {
+     "text": "joveen.com ↗ opens joveen.com in a new tab",
+     "in": "none"
+    },
+    {
+     "text": "After −40%",
+     "in": "none"
+    },
+    {
+     "text": "After +30%",
+     "in": "none"
+    },
+    {
+     "text": "Before 10 min",
+     "in": "none"
+    },
+    {
+     "text": "After under 2 min",
+     "in": "none"
+    },
+    {
+     "text": "Next role Marketing Executive",
+     "in": "none"
+    },
+    {
+     "text": "Optegra →",
+     "in": "none"
+    }
+   ],
+   "names": [
+    {
+     "text": "Joveen staff pass:",
+     "in": "none"
+    },
+    {
+     "text": "Elias Bennett, Full Stack Software Engineer, Aug 2024 – Jun 2025, Returned",
+     "in": "none"
+    },
+    {
+     "text": "0 of 8",
+     "in": "none"
+    },
+    {
+     "text": "Profiles and résumé",
+     "in": "none"
+    },
+    {
+     "text": "Enlarged image",
+     "in": "none"
+    },
+    {
+     "text": "On its back:",
+     "in": "none"
+    },
+    {
+     "text": "a hole punched for each month, Aug 2024 to Jun 2025, and sockets for the 7 things to find on this site, 0 found.",
+     "in": "none"
+    },
+    {
+     "text": "Look behind the Joveen shop",
+     "in": "none"
+    },
+    {
+     "text": "opens joveen.com in a new tab",
+     "in": "none"
+    }
+   ]
+  },
+  "optegra": {
+   "visible": [
+    {
+     "text": "Optegra’s homepage in June 2024, on the Wayback Machine ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "I scoped performance fixes with the engineers and ticketed them , so each one was something they could build and I could measure.",
+     "in": "none"
+    },
+    {
+     "text": "Optegra’s dry AMD page in June 2024, on the Wayback Machine ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Before 62%",
+     "in": "none"
+    },
+    {
+     "text": "After 88%",
+     "in": "none"
+    },
+    {
+     "text": "After −30%",
+     "in": "none"
+    },
+    {
+     "text": "After +15%",
+     "in": "none"
+    }
+   ],
+   "names": [
+    {
+     "text": "Optegra staff pass:",
+     "in": "none"
+    },
+    {
+     "text": "Elias Bennett, Marketing Executive, Sep 2021 – Aug 2024, Returned",
+     "in": "none"
+    },
+    {
+     "text": "From September 2021 at Kensington Medical, from October 2022 at Optegra.",
+     "in": "none"
+    },
+    {
+     "text": "Profiles and résumé",
+     "in": "none"
+    },
+    {
+     "text": "Enlarged image",
+     "in": "none"
+    },
+    {
+     "text": "On its back:",
+     "in": "none"
+    },
+    {
+     "text": "a hole punched for each month, Sep 2021 to Aug 2024, and sockets for the 7 things to find on this site, 0 found.",
+     "in": "none"
+    },
+    {
+     "text": "Look behind the Optegra homepage",
+     "in": "none"
+    },
+    {
+     "text": "(opens in a new tab)",
+     "in": "none"
+    }
+   ]
+  },
+  "threshold": {
+   "visible": [
+    {
+     "text": "Live site ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Code ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Total upfront",
+     "in": "none"
+    },
+    {
+     "text": "£5,492",
+     "in": "none"
+    },
+    {
+     "text": "Total monthly",
+     "in": "none"
+    },
+    {
+     "text": "£904",
+     "in": "none"
+    },
+    {
+     "text": "Monthly take-home pay",
+     "in": "none"
+    },
+    {
+     "text": "Current savings",
+     "in": "none"
+    },
+    {
+     "text": "Property type",
+     "in": "none"
+    },
+    {
+     "text": "Living arrangement",
+     "in": "none"
+    },
+    {
+     "text": "Just me",
+     "in": "none"
+    },
+    {
+     "text": "With 1 other",
+     "in": "none"
+    },
+    {
+     "text": "With 2 others",
+     "in": "none"
+    },
+    {
+     "text": "With 3 others",
+     "in": "none"
+    },
+    {
+     "text": "“ People in their 20s and 30s make the decision to move out … without a clear, honest view of what it will actually cost.”",
+     "in": "none"
+    },
+    {
+     "text": "Total upfront £8,562",
+     "in": "none"
+    },
+    {
+     "text": "£8,562",
+     "in": "none"
+    },
+    {
+     "text": "Security deposit £2,712",
+     "in": "none"
+    },
+    {
+     "text": "£2,712",
+     "in": "none"
+    },
+    {
+     "text": "First month’s rent £2,350",
+     "in": "none"
+    },
+    {
+     "text": "£2,350",
+     "in": "none"
+    },
+    {
+     "text": "Moving costs £1,000",
+     "in": "none"
+    },
+    {
+     "text": "£1,000",
+     "in": "none"
+    },
+    {
+     "text": "Furniture & setup £2,500",
+     "in": "none"
+    },
+    {
+     "text": "Total monthly £3,104",
+     "in": "none"
+    },
+    {
+     "text": "£3,104",
+     "in": "none"
+    },
+    {
+     "text": "Rent £2,350",
+     "in": "none"
+    },
+    {
+     "text": "Council tax £89",
+     "in": "none"
+    },
+    {
+     "text": "£89",
+     "in": "none"
+    },
+    {
+     "text": "Utilities £154",
+     "in": "none"
+    },
+    {
+     "text": "£154",
+     "in": "none"
+    },
+    {
+     "text": "Broadband £32",
+     "in": "none"
+    },
+    {
+     "text": "£32",
+     "in": "none"
+    },
+    {
+     "text": "TV licence £15",
+     "in": "none"
+    },
+    {
+     "text": "£15",
+     "in": "none"
+    },
+    {
+     "text": "Contents insurance £15",
+     "in": "none"
+    },
+    {
+     "text": "Transport £149",
+     "in": "none"
+    },
+    {
+     "text": "£149",
+     "in": "none"
+    },
+    {
+     "text": "Food £300",
+     "in": "none"
+    },
+    {
+     "text": "£300",
+     "in": "none"
+    },
+    {
+     "text": "Open this scenario ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Next project Every number shows where it came from and how old it is.",
+     "in": "none"
+    },
+    {
+     "text": "Argus Risk →",
+     "in": "none"
+    }
+   ],
+   "names": [
+    {
+     "text": "Monthly take-home pay",
+     "in": "none"
+    },
+    {
+     "text": "Current savings",
+     "in": "none"
+    },
+    {
+     "text": "Before you get the keys, for a room in Hackney:",
+     "in": "none"
+    },
+    {
+     "text": "security deposit £1,067, five weeks’ deposit;",
+     "in": "none"
+    },
+    {
+     "text": "first month’s rent £925;",
+     "in": "none"
+    },
+    {
+     "text": "moving costs £1,000;",
+     "in": "none"
+    },
+    {
+     "text": "furniture and setup £2,500.",
+     "in": "none"
+    },
+    {
+     "text": "Total upfront £5,492.",
+     "in": "none"
+    },
+    {
+     "text": "1-bed, City of London, Just me.",
+     "in": "none"
+    },
+    {
+     "text": "Total upfront £8,562:",
+     "in": "none"
+    },
+    {
+     "text": "security deposit £2,712, first month’s rent £2,350, moving costs £1,000, furniture and setup £2,500.",
+     "in": "none"
+    },
+    {
+     "text": "Total monthly £3,104:",
+     "in": "none"
+    },
+    {
+     "text": "rent £2,350, council tax £89, utilities £154, broadband £32, TV licence £15, contents insurance £15, transport £149, food £300.",
+     "in": "none"
+    },
+    {
+     "text": "Profiles and résumé",
+     "in": "none"
+    },
+    {
+     "text": "Enlarged image",
+     "in": "none"
+    },
+    {
+     "text": "(opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Threshold’s calculator",
+     "in": "none"
+    },
+    {
+     "text": "Look inside the moving box",
+     "in": "none"
+    },
+    {
+     "text": "Shows it in the picture at the top",
+     "in": "none"
+    }
+   ]
+  },
+  "argus-risk": {
+   "visible": [
+    {
+     "text": "Code ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "1 s",
+     "in": "take-d"
+    },
+    {
+     "text": "+$533",
+     "in": "take-d"
+    },
+    {
+     "text": "6.52 GBP",
+     "in": "take-d"
+    },
+    {
+     "text": "−$364",
+     "in": "take-d"
+    },
+    {
+     "text": "61.85 EUR",
+     "in": "take-d"
+    },
+    {
+     "text": "Converted at USD/USD 1.00",
+     "in": "none"
+    },
+    {
+     "text": "“ hiring managers and engineers at banks, hedge funds, and trading firms”",
+     "in": "none"
+    },
+    {
+     "text": "Marten keeps position events in PostgreSQL, so history replays at up to 60 times speed .",
+     "in": "none"
+    },
+    {
+     "text": "Next project Breaks that match how long you actually focused.",
+     "in": "none"
+    },
+    {
+     "text": "Flowtime →",
+     "in": "none"
+    }
+   ],
+   "names": [
+    {
+     "text": "AAPL, +$1,344",
+     "in": "none"
+    },
+    {
+     "text": "HSBA.L, +$533",
+     "in": "none"
+    },
+    {
+     "text": "TTE.PA, −$364",
+     "in": "none"
+    },
+    {
+     "text": "120 × (182.40 − 171.20) × 1.00 = +$1,344.",
+     "in": "none"
+    },
+    {
+     "text": "Profiles and résumé",
+     "in": "none"
+    },
+    {
+     "text": "Enlarged image",
+     "in": "none"
+    },
+    {
+     "text": "(opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Look behind the Argus Risk picture",
+     "in": "take-d"
+    },
+    {
+     "text": "Shows it in the picture at the top",
+     "in": "none"
+    }
+   ]
+  },
+  "flowtime": {
+   "visible": [
+    {
+     "text": "Live site ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Code ↗ (opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "9 min",
+     "in": "none"
+    },
+    {
+     "text": "25 min",
+     "in": "take-d"
+    },
+    {
+     "text": "Twenty-five minutes in , the timer would cut me off mid-flow.",
+     "in": "none"
+    },
+    {
+     "text": "“ Practitioners manually time sessions with phone stopwatches, calculate break durations mentally.”",
+     "in": "none"
+    },
+    {
+     "text": "All projects Everything I’ve built that I’d happily talk through.",
+     "in": "none"
+    },
+    {
+     "text": "Things I make →",
+     "in": "none"
+    }
+   ],
+   "names": [
+    {
+     "text": "The break at each setting, rounded up to the minute:",
+     "in": "none"
+    },
+    {
+     "text": "a third, 15 min;",
+     "in": "none"
+    },
+    {
+     "text": "a quarter, 12 min;",
+     "in": "none"
+    },
+    {
+     "text": "a fifth, 9 min;",
+     "in": "none"
+    },
+    {
+     "text": "a sixth, 8 min;",
+     "in": "none"
+    },
+    {
+     "text": "a seventh, 7 min;",
+     "in": "none"
+    },
+    {
+     "text": "an eighth, 6 min.",
+     "in": "none"
+    },
+    {
+     "text": "A fifth is the default.",
+     "in": "none"
+    },
+    {
+     "text": "Profiles and résumé",
+     "in": "none"
+    },
+    {
+     "text": "Enlarged image",
+     "in": "none"
+    },
+    {
+     "text": "(opens in a new tab)",
+     "in": "none"
+    },
+    {
+     "text": "Look behind the Flowtime picture",
+     "in": "take-d"
+    },
+    {
+     "text": "Shows it in the picture at the top",
+     "in": "none"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "threshold": {
+   "screens1440x900": 5.75,
+   "screens390x844": 6.72,
+   "overflow": 0,
+   "cls": 0,
+   "minContrast": 5.47,
+   "under13px": 0,
+   "stuckAfterScroll": 0,
+   "reducedFirstFrameNotWhole": 0,
+   "touchSwipesScrolled": "10/10",
+   "tabStopsWithoutRing": [],
+   "p95FrameMsGate": {
+    "390": 16.8,
+    "1440": 16.8
+   },
+   "p95FrameMsRepeated": {
+    "390": [
+     16.7,
+     16.8,
+     16.8
+    ],
+    "1440": [
+     16.7,
+     16.7,
+     16.8
+    ]
+   }
+  },
+  "joveen": {
+   "screens1440x900": 5.38,
+   "screens390x844": 5.95,
+   "overflow": 0,
+   "cls": 0.0008,
+   "minContrast": 6.29,
+   "under13px": 0,
+   "stuckAfterScroll": 0,
+   "reducedFirstFrameNotWhole": 0,
+   "touchSwipesScrolled": "8/8",
+   "tabStopsWithoutRing": [
+    "button.pass-3d.pass “Joveen Elias BennettFull Sta”"
+   ],
+   "p95FrameMsGate": {
+    "390": 16.8,
+    "1440": 16.7
+   },
+   "p95FrameMsRepeated": {
+    "390": [
+     33.3,
+     33.4,
+     16.8
+    ],
+    "1440": [
+     16.8,
+     16.8,
+     16.8
+    ]
+   }
+  },
+  "optegra": {
+   "screens1440x900": 5.36,
+   "screens390x844": 5.45,
+   "overflow": 0,
+   "cls": 0.0009,
+   "minContrast": 6.29,
+   "under13px": 0,
+   "stuckAfterScroll": 0,
+   "reducedFirstFrameNotWhole": 0,
+   "touchSwipesScrolled": "7/7",
+   "tabStopsWithoutRing": [
+    "button.pass-3d.pass “Optegra Elias BennettMarketi”"
+   ],
+   "p95FrameMsGate": {
+    "390": 33.4,
+    "1440": 33.3
+   },
+   "p95FrameMsRepeated": {
+    "390": [
+     16.8,
+     16.8,
+     16.7
+    ],
+    "1440": [
+     16.8,
+     16.8,
+     16.8
+    ]
+   }
+  },
+  "argus-risk": {
+   "screens1440x900": 5.13,
+   "screens390x844": 5.39,
+   "overflow": 0,
+   "cls": 0,
+   "minContrast": 5.73,
+   "under13px": 0,
+   "stuckAfterScroll": 0,
+   "reducedFirstFrameNotWhole": 0,
+   "touchSwipesScrolled": "6/6",
+   "tabStopsWithoutRing": [],
+   "p95FrameMsGate": {
+    "390": 16.7,
+    "1440": 16.7
+   },
+   "p95FrameMsRepeated": {
+    "390": [
+     16.8,
+     16.7,
+     16.8
+    ],
+    "1440": [
+     16.8,
+     16.7,
+     16.8
+    ]
+   }
+  },
+  "flowtime": {
+   "screens1440x900": 5.04,
+   "screens390x844": 4.82,
+   "overflow": 0,
+   "cls": 0,
+   "minContrast": 7.01,
+   "under13px": 0,
+   "stuckAfterScroll": 0,
+   "reducedFirstFrameNotWhole": 0,
+   "touchSwipesScrolled": "6/6",
+   "tabStopsWithoutRing": [],
+   "p95FrameMsGate": {
+    "390": 16.7,
+    "1440": 49.9
+   },
+   "p95FrameMsRepeated": {
+    "390": [
+     16.7,
+     16.8,
+     16.8
+    ],
+    "1440": [
+     16.8,
+     16.8,
+     16.7
+    ]
+   }
+  }
+ }
+}

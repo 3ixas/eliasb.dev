@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elias Bennett · Take D · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="./take.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Take D's own header (round 5). The load assembly: html.dl, set here before first paint, only on a fresh arrival
+       with motion (no ?still, no reduced motion, no #anchor, not back or forward); take.js lifts it once it has played.
+       html.dl-hold keeps the words back (at most 450 ms) until their faces have loaded, so no line re-wraps once seen. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+  <!-- Round 10: the live 3D Staff pass (take-d/pass3d, compiled from the site's parts/lanyard). three.js is a local copy,
+       found through this import map; the scene loads after the first paint, when the pass is near the view. -->
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="./pass3d/mount.js"></script>
+  <header class="dh" data-dh data-page="index">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="./index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <!-- On a phone the way around is a miniature of the page: its pictures in their colours, and where you are. -->
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="frame opening" aria-label="Introduction">
+      <div class="opening__grid">
+        <div class="opening__copy">
+          <h1 class="opening__h1" data-rise><span class="hl">I build pricing <span class="hb">and risk engines</span></span> <span class="hl">at <u>BNP Paribas</u>,</span> <span class="hl">and <em>products of my own.</em></span></h1>
+          <!-- On a fresh arrival the line reads in a word at a time: each word is wrapped, inline, before first paint. -->
+          <script>(function(){if(!document.documentElement.classList.contains("dl"))return;var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===1)return walk(c);if(c.nodeType!==3)return;var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))return f.appendChild(document.createTextNode(t));var s=document.createElement("span");s.className="lw";s.style.setProperty("--w",i++);s.textContent=t;f.appendChild(s)});n.replaceChild(f,c)})})(document.querySelector(".opening__h1"))})();</script>
+          <p class="opening__lead" data-rise style="--i:1"><span class="ld">I’m the team’s only C# engineer, and the engines run on CPU and GPU.</span> <span class="ld">I’ve won the bank’s digitisation competition and a Take Ownership award.</span></p>
+          <div class="opening__actions" data-rise style="--i:2">
+            <a class="btn btn--primary" href="#work"><span>See my work</span> <span class="btn__arrow">↓</span></a>
+            <a class="btn btn--quiet btn--hello" href="#say-hello">Say hello</a>
+          </div>
+        </div>
+        <div class="pass-stage" data-pull>
+          <!-- Round 12: Take D's own pass (the shared partial, a link, is unchanged). A button: a tap, a click, Enter or Space
+               turns it over and back; its back (.pk) is drawn by take.js, shown flat when there is no 3D scene and printed
+               onto the 3D card's back. The BNP Paribas story stays one tap away on the BNP Paribas plate. -->
+          <button type="button" class="pass-3d" id="bnp-pass-3d" aria-pressed="false" aria-label="BNP Paribas staff pass: Elias Bennett, Software Engineer, Jul 2025 – now, Valid, present">
+            <span class="pass-3d__lanyard" aria-hidden="true"><i></i><i></i></span>
+            <svg class="pass-3d__clip" viewBox="0 0 40 70" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="pass-metal-bnp" x1="0" x2="1"><stop offset="0" stop-color="#8d8e94"/><stop offset=".28" stop-color="#f6f6f7"/><stop offset=".55" stop-color="#b4b5ba"/><stop offset=".8" stop-color="#e9e9eb"/><stop offset="1" stop-color="#7f8086"/></linearGradient></defs>
+              <rect x="9" y=".5" width="22" height="15" rx="2.5" fill="url(#pass-metal-bnp)" stroke="#4e4f55" stroke-width=".8"/><circle cx="20" cy="8" r="2.1" fill="#5d5e64"/><circle cx="19.5" cy="7.5" r=".8" fill="#e9e9eb"/>
+              <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill="url(#pass-metal-bnp)" stroke="#4e4f55" stroke-width=".6"/>
+              <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="#4e4f55" stroke-width="4.6"/><rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="url(#pass-metal-bnp)" stroke-width="3.2"/>
+            </svg>
+            <span class="pass-3d__card" aria-hidden="true">
+              <span class="pass-3d__band"><i class="pass-3d__slot"></i><span>BNP Paribas</span></span>
+              <span class="pass-3d__body">
+                <img class="pass-3d__photo" src="../../../../public/profile/elias-evening-pass.webp" alt="" width="352" height="426">
+                <span class="pass-3d__who"><b>Elias Bennett</b><span>Software Engineer</span><span>Jul 2025 – now</span></span>
+              </span>
+              <span class="pass-3d__foot"><span class="pass-3d__status"><i class="pass-3d__holo"></i>Valid · present</span><i class="pass-3d__barcode"></i></span>
+              <span class="pass-3d__back"><span class="pk"></span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- C's staggered gallery. Each picture is lit (A), runs the thing it is about (B), and has an underside to find. -->
+    <section class="section section--tight-top gallery" id="work" aria-labelledby="work-h">
+      <div class="frame">
+        <h2 class="gallery__h asm-h sec-h" id="work-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--bnp" style="--k:0" x="1" y="2" width="26" height="15" rx="4"/><rect class="mk mk--jov" style="--k:1" x="21" y="11" width="26" height="15" rx="4"/><rect class="mk mk--opt" style="--k:2" x="7" y="20" width="26" height="15" rx="4"/></svg></span><span class="sec-h__t">Work</span></h2>
+
+        <div class="hold" data-hold>
+        <article class="plate plate--a" id="bnp-paribas" data-plate data-asm="0.55" data-run>
+          <div class="plate__pic plate__pic--bnp" data-light data-under="bnp">
+            <div class="asm-cells" aria-hidden="true"></div>
+            <div class="plate__sim sim"><canvas role="img" aria-label="Illustrative simulated paths from today to the horizon. As the page scrolls the engine runs ten, a hundred, then a thousand paths, and the dashed line at their average, labelled one price, settles."></canvas></div>
+            <dl class="readout" aria-live="off">
+              <div><dt>Paths</dt><dd data-run-n>300</dd></div>
+              <div><dt>One price</dt><dd data-run-price>100.0</dd></div>
+              <div><dt>10th–90th spread</dt><dd data-run-spread>0.0 pts</dd></div>
+            </dl>
+            <!-- Round 13: the readout comes from the illustrative simulation (its canvas's name says so); now the picture does too. -->
+            <p class="readout-mark">Illustrative</p>
+            <button type="button" class="handle" data-obj="chip" aria-expanded="false" aria-controls="u-bnp" style="--x: calc(50% - 30px); --y: calc(100% - 64px); --r: -12deg"><span class="sr-only">Look behind the BNP Paribas picture</span></button>
+            <div class="under under--draw" id="u-bnp">
+              <p class="under__h">A pricer, a phase at a time, into the engine.</p>
+              <div class="ud ud-bnp" role="img" aria-label="A drawing of the phased agentic workflow: a pricer passes through five phases, each with its own scoped agent, grill the problem, plan, build test-first, self-review and a health review, then drops into an engine of around 70 projects.">
+                <ol class="ud-bnp__phases" aria-hidden="true"><li style="--i:0">Grill the problem</li><li style="--i:1">Plan</li><li style="--i:2">Build test-first</li><li style="--i:3">Self-review</li><li style="--i:4">Health review</li></ol>
+                <span class="ud-bnp__token" aria-hidden="true"></span>
+                <div class="ud-bnp__engine" data-tiles="70" data-lit="27" aria-hidden="true"></div>
+              </div>
+              <dl><div><dt>Each phase</dt><dd>its own scoped agent</dd></div><div><dt>The engine</dt><dd>around 70 projects</dd></div><div><dt>Integrating a pricer</dt><dd>a couple of days, not two weeks</dd></div></dl>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">BNP Paribas</h3>
+            <p class="plate__meta" style="--i:1">Software Engineer&nbsp;· Jul&nbsp;2025&nbsp;–&nbsp;now</p>
+            <p class="plate__line" style="--i:2">Six months from never writing C# to shipping production code.</p>
+            <div class="pics" style="--i:3">
+              <div class="pics__block" role="img" aria-label="Integrating a pricer: usually about two weeks, ten working days crossed off a calendar; with my phased agentic workflow, a couple of days, two crossed off.">
+                <p class="unit-block__title" aria-hidden="true">Integrating a pricer</p>
+                <div class="pics__pair" aria-hidden="true">
+                  <div class="pics__one pics__one--soft"><span class="cal" data-cal="10"></span><span>Usually</span> <b>about two weeks</b></div>
+                  <div class="pics__one"><span class="cal" data-cal="2"></span><span>With my phased agentic workflow</span> <b>a couple of days</b></div>
+                </div>
+              </div>
+              <div class="pics__block" role="img" aria-label="The competition dashboard’s data load, on a clock a tick a minute: before, 30 to 40 minutes; after, under 5.">
+                <p class="unit-block__title" aria-hidden="true">The competition dashboard’s data load</p>
+                <div class="pics__pair" aria-hidden="true">
+                  <div class="pics__one pics__one--soft"><svg class="clock" viewBox="0 0 64 64" data-min="30" data-max="40"></svg><span>Before</span> <b>30–40 min</b></div>
+                  <div class="pics__one"><svg class="clock" viewBox="0 0 64 64" data-min="3" data-max="5"></svg><span>After</span> <b>under 5 min</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="plate__links" style="--i:4">
+              <a class="plate__link" href="./bnp.html">The BNP Paribas story →</a>
+              <button type="button" class="plate__again" data-again>Run again</button>
+            </div>
+          </div>
+          <aside class="note note--a" data-asm>
+            <h4>Ship it so it’s safe to undo.</h4>
+            <p>Taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for.</p>
+            <div class="flag-route">
+              <button type="button" class="flag-btn" role="switch" aria-checked="false" data-flag-switch data-flag-status="home-flag-status">
+                <span class="flag-btn__track" aria-hidden="true"><span class="flag-btn__knob"></span></span>
+                <span data-flag-label>Off</span>
+              </button>
+              <span class="route-chip" id="route-old" data-live="true">Today’s path</span>
+              <span class="route-chip" id="route-new" data-live="false">New cached path</span>
+            </div>
+            <span class="sr-only" id="home-flag-status" aria-live="polite">Live pricing on today’s path · new path off by default</span>
+          </aside>
+        </article>
+        <div class="hold__room" aria-hidden="true"></div>
+        </div>
+
+        <article class="plate plate--b" id="work-joveen" data-plate data-asm="0.55">
+          <div class="plate__pic plate__pic--joveen" data-light data-under="joveen" data-play="0.16">
+            <img class="plate__shot" src="../../../../public/work/joveen/home-desktop.webp" alt="Joveen’s home page on desktop" width="1600" height="800" loading="lazy">
+            <!-- The page loads what it needs first: the menu, the line and its button, the picture, then each product as it is needed. -->
+            <div class="jl" aria-hidden="true"><i class="jl__nav"></i><i class="jl__hero"></i><i class="jl__line"></i><i class="jl__cta"></i><i class="jl__p" style="--k:0; --l:25%; --w:8%"></i><i class="jl__p" style="--k:1; --l:33%; --w:5%"></i><i class="jl__p" style="--k:2; --l:37.5%; --w:14%"></i><i class="jl__p" style="--k:3; --l:50.5%; --w:7%"></i><i class="jl__p" style="--k:4; --l:57.5%; --w:7.5%"></i></div>
+            <img class="plate__shot plate__shot--phone" src="../../../../public/work/joveen/home-phone.webp" alt="Joveen’s home page on a phone" width="585" height="796" loading="lazy">
+            <!-- The load as a filmstrip, a frame for each tenth of the old load: whole by the sixth now; the last four are the time saved. -->
+            <div class="jt" data-frames="10" data-whole="6" role="img" aria-label="Page load fell by 40%: a filmstrip of the page loading, a frame for each tenth of the old load time. The page is now whole by the sixth frame, where it used to take all ten."><b class="jt__v" aria-hidden="true">−40%</b></div>
+            <button type="button" class="handle" data-obj="watch" aria-expanded="false" aria-controls="u-joveen" style="--x: calc(100% - 80px); --y: calc(100% - 78px); --r: -14deg"><span class="sr-only">Look behind the Joveen picture</span></button>
+            <div class="under under--draw" id="u-joveen">
+              <p class="under__h">Under the shop window.</p>
+              <div class="ud ud-jov" role="img" aria-label="A cross-section of Joveen’s site: the React front end loads what a page needs first; the Java API moves off PHP to Spring Boot a module at a time; in MySQL a request finds its row through a new index. The key API’s p95 fell from 520 to 230 milliseconds.">
+                <div class="ud-jov__band" aria-hidden="true"><span>React</span><div class="ud-jov__cards"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="ud-jov__band" aria-hidden="true"><span>PHP to Spring Boot</span><div class="ud-jov__mods"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="ud-jov__band" aria-hidden="true"><span>MySQL</span><svg class="ud-jov__tree" viewBox="0 0 240 60" preserveAspectRatio="xMidYMid meet"><g class="ud-jov__branches"><path d="M120 8 L40 30 M120 8 L200 30 M40 30 L16 54 M40 30 L40 54 M40 30 L64 54 M200 30 L176 54 M200 30 L200 54 M200 30 L224 54 M120 30 L94 54 M120 30 L146 54"/></g><path class="ud-jov__path" d="M120 8 L120 30 L120 54"/><g class="ud-jov__nodes"><circle cx="120" cy="8" r="4"/><circle cx="40" cy="30" r="3.5"/><circle cx="120" cy="30" r="3.5"/><circle cx="200" cy="30" r="3.5"/><circle cx="16" cy="54" r="3"/><circle cx="40" cy="54" r="3"/><circle cx="64" cy="54" r="3"/><circle cx="94" cy="54" r="3"/><circle cx="146" cy="54" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="200" cy="54" r="3"/><circle cx="224" cy="54" r="3"/></g><circle class="ud-jov__leaf" cx="120" cy="54" r="4.5"/></svg></div>
+                <span class="ud-jov__req" aria-hidden="true"></span>
+              </div>
+              <div class="ud-lat" aria-hidden="true"><span>Key API p95<em>Played three times slower</em></span><i style="--w: 100%; --ms: 520; --d: 1.56s"><b></b></i><i style="--w: 44.2%; --ms: 230; --d: .69s"><b></b></i></div>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">Joveen</h3>
+            <p class="plate__meta" style="--i:1">Full Stack Software Engineer&nbsp;· Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</p>
+            <!-- Key API p95 on a stopwatch: one lap is 600 ms, a tick every 10 ms; both requests start together, the faster stops first. -->
+            <div class="plate__unit lap-fig" style="--i:2" role="img" aria-label="Key API p95, on a stopwatch ticked every 10 milliseconds: 520 ms before, 230 ms after.">
+              <p class="unit-block__title" aria-hidden="true">Key API p95</p>
+              <div class="pics__pair" aria-hidden="true">
+                <div class="pics__one pics__one--soft"><svg class="lap" viewBox="0 0 64 64" data-ms="520"></svg><span>Before</span> <b>520 ms</b></div>
+                <div class="pics__one"><svg class="lap" viewBox="0 0 64 64" data-ms="230"></svg><span>After</span> <b>230 ms</b></div>
+              </div>
+            </div>
+            <a class="plate__link" href="#" style="--i:3">The Joveen story →</a>
+          </div>
+        </article>
+
+        <article class="plate plate--c" id="work-optegra" data-plate data-asm="0.55">
+          <div class="plate__pic plate__pic--optegra" data-light data-under="optegra" data-play="0.34">
+            <img class="plate__shot" src="../../../../public/work/optegra/home.webp" alt="Optegra’s home page" width="1440" height="900" loading="lazy">
+            <!-- The page arrives soft; a trial lens passes over it and leaves it clear, then is set down. -->
+            <span class="opt-fog" aria-hidden="true"></span>
+            <span class="opt-lens" aria-hidden="true"><svg viewBox="0 0 100 100"><rect class="opt-lens__tab" x="44" y="84" width="12" height="15" rx="3"/><circle class="opt-lens__glass" cx="50" cy="50" r="36"/><circle class="opt-lens__rim" cx="50" cy="50" r="38"/><circle class="opt-lens__ring" cx="50" cy="50" r="38"/><g class="opt-lens__ticks"></g><path class="opt-lens__shine" d="M28 38a25 25 0 0 1 16-14"/></svg></span>
+            <span class="lids" aria-hidden="true"></span>
+            <button type="button" class="handle" data-obj="eye" aria-expanded="false" aria-controls="u-optegra" style="--x: calc(7% - 4px); --y: calc(100% - 68px); --r: -8deg"><span class="sr-only">Look behind the Optegra picture</span></button>
+            <div class="under under--draw" id="u-optegra">
+              <p class="under__h">Measured first, then built.</p>
+              <div class="ud ud-opt" role="img" aria-label="A drawing of Optegra’s results. Core Web Vitals passing, drawn as a hundred squares: 62 passing before the performance fixes, 88 after. Beside it, p95 page load falls by 30% and consultation conversion rises by 15%.">
+                <div class="ud-opt__grid" data-cells="100" data-was="62" data-now="88" aria-hidden="true"></div>
+                <div class="ud-opt__side" aria-hidden="true">
+                  <p class="ud-opt__pct"><b></b><span>Core Web Vitals passing</span></p>
+                  <div class="ud-opt__bar ud-opt__bar--down"><span>p95 page load</span><u style="--was: 100%; --w: 70%"><i></i><b>−30%</b></u></div>
+                  <div class="ud-opt__bar ud-opt__bar--up"><span>Consultation conversion</span><u style="--was: 86.96%; --w: 100%"><i></i><b>+15%</b></u></div>
+                </div>
+              </div>
+              <dl><div><dt>Each fix</dt><dd>scoped with the engineers, then ticketed</dd></div><div><dt>What to build next</dt><dd>shown by split tests</dd></div></dl>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">Optegra</h3>
+            <p class="plate__meta" style="--i:1">Marketing Executive&nbsp;· Sep&nbsp;2021&nbsp;–&nbsp;Aug&nbsp;2024</p>
+            <div class="plate__unit iris-fig" style="--i:2" role="img" aria-label="Core Web Vitals pass rate, as an iris of a hundred ticks: 62 passing before the fixes, 88 after.">
+              <svg class="iris" viewBox="0 0 120 120" data-was="62" data-now="88" aria-hidden="true"></svg>
+              <div aria-hidden="true"><p class="unit-block__title">Core Web Vitals</p><p class="iris-fig__v"><span>62% passing</span><b>88%</b></p></div>
+            </div>
+            <a class="plate__link" href="#" style="--i:3">The Optegra story →</a>
+          </div>
+          <aside class="note note--c" data-asm>
+            <h4>Measure whether it works.</h4>
+            <p>I learned this in marketing. Split tests and analytics dashboards showed which changes brought in consultations and guided what the engineers built next.</p>
+          </aside>
+        </article>
+
+        <h2 class="gallery__h gallery__h--offset asm-h sec-h" id="things-i-make" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--thr" style="--k:0" x="1" y="2" width="26" height="15" rx="4"/><rect class="mk mk--arg" style="--k:1" x="21" y="11" width="26" height="15" rx="4"/><rect class="mk mk--flo" style="--k:2" x="7" y="20" width="26" height="15" rx="4"/></svg></span><span class="sec-h__t">Things I make</span></h2>
+
+        <!-- Threshold: the link builds itself a part at a time and the product follows. -->
+        <article class="plate plate--d" data-plate data-asm="0.55" data-link>
+          <div class="plate__pic plate__pic--threshold" data-light data-under="threshold">
+            <span class="asm-sun" aria-hidden="true"><i></i></span>
+            <span class="thr-slices" aria-hidden="true"></span>
+            <img class="plate__shot is-on" data-shot src="../../../../public/work/threshold/calculator.webp" alt="Threshold’s calculator with London chosen" width="2296" height="1748" loading="lazy">
+            <img class="plate__shot" data-shot src="../../../../public/work/threshold/costs.webp" alt="Threshold’s costs for a district" width="2298" height="1750" loading="lazy">
+            <img class="plate__shot" data-shot src="../../../../public/work/threshold/answer.webp" alt="Threshold’s answer for a room in Hackney: three months until you can move in, £2,992 still needed upfront and a £1,496 monthly surplus" width="1472" height="1056" loading="lazy">
+            <!-- How long until you can move: what is saved, then a month's surplus at a time, up to what the move needs upfront. -->
+            <div class="jar" role="img" aria-label="A savings jar for that answer: £2,500 already saved, then the £1,496 monthly surplus twice, which covers the £2,992 still needed upfront.">
+              <span class="jar__lid" aria-hidden="true"></span>
+              <span class="jar__glass" aria-hidden="true"><i class="jar__line"></i><i class="jar__fill jar__fill--saved" style="--h: 45.52%; --o: 0%; --k: 0"><s>£2,500</s></i><i class="jar__fill" style="--h: 27.24%; --o: 45.52%; --k: 1"><s>£1,496</s></i><i class="jar__fill" style="--h: 27.24%; --o: 72.76%; --k: 2"><s>£1,496</s></i></span>
+            </div>
+            <button type="button" class="handle" data-obj="key" aria-expanded="false" aria-controls="u-threshold" style="--x: calc(4% - 4px); --y: calc(100% - 72px); --r: -32deg"><span class="sr-only">Look behind the Threshold picture</span></button>
+            <div class="under under--draw" id="u-threshold">
+              <p class="under__h">On paper first, then a day of slices.</p>
+              <div class="ud ud-thr" role="img" aria-label="A drawing of how Threshold was made: 57 user stories written down before any code, then 13 slices built in a day, then 182 tests.">
+                <div class="ud-thr__row" aria-hidden="true"><div class="ud-thr__stories" data-cards="57"></div><span>57 user stories</span></div>
+                <div class="ud-thr__row" aria-hidden="true"><div class="ud-thr__day"><span class="ud-thr__sun"></span><div class="ud-thr__slices"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span>13 slices, built in a day</span></div>
+                <div class="ud-thr__row" aria-hidden="true"><div class="ud-thr__tests" data-dots="182"></div><span>182 tests</span></div>
+              </div>
+              <dl><div><dt>The link is the save file</dt><dd>no account, no backend</dd></div></dl>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">Threshold</h3>
+            <p class="plate__line" style="--i:1">A clearer view of what moving could cost.</p>
+            <div class="link__bar" style="--i:2">
+              <div class="link__keys" role="group" aria-label="Build the link">
+                <button type="button" class="key" data-step="0" aria-pressed="true">City</button>
+                <button type="button" class="key" data-step="1" aria-pressed="false">District</button>
+                <button type="button" class="key" data-step="2" aria-pressed="false">Place</button>
+              </div>
+              <code class="link__url" aria-live="polite"><span>threshold-beta.vercel.app/</span><wbr><span class="link__part is-on">?city=london</span><wbr><span class="link__part">&amp;district=hackney</span><wbr><span class="link__part">&amp;place=room</span></code>
+            </div>
+            <a class="plate__link" href="#" style="--i:3">The Threshold case study →</a>
+          </div>
+          <aside class="note note--d" data-asm>
+            <h4>Start from a real problem.</h4>
+            <p>Threshold started because my friends had no clear idea what renting would cost by area.</p>
+            <!-- Round 7: a pencil rests on the habit; pressed, it writes out the first line Threshold's PRD put down. -->
+            <div class="wd">
+              <h4>Write it down first.</h4>
+              <button type="button" class="pencil" aria-pressed="false"><span class="sr-only">What I wrote down first for Threshold</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="pencil__wood" d="M12 36 34.5 13.5l4 4L16 40z"/><path class="pencil__band" d="M34.5 13.5l2.2-2.2a2.8 2.8 0 0 1 4 0l0 0a2.8 2.8 0 0 1 0 4l-2.2 2.2z"/><path class="pencil__tip" d="M12 36l4 4-6.2 2.2z"/><path class="pencil__lead" d="M9.8 42.2l1.1-3.1 2 2z"/><path class="pencil__edge" d="M14 38 36.5 15.5"/></svg></button>
+              <div class="writ">
+                <p class="writ__said">Before I build, I write down the problem, who it’s for, and what’s out of scope.</p>
+                <p class="writ__page" aria-hidden="true">People in their 20s and 30s make the decision to move out … without a clear, honest view of what it will actually cost.<span>Threshold’s PRD · 16 April 2026</span></p>
+              </div>
+            </div>
+          </aside>
+        </article>
+
+        <!-- Argus Risk: every number shows its source and age, and the ages are counting. -->
+        <article class="plate plate--e" data-plate data-asm="0.55">
+          <div class="plate__pic plate__pic--argus" data-light data-under="argus">
+            <img class="plate__shot" src="../../../../public/work/argus/dashboard.webp" alt="Argus Risk’s dashboard" width="1900" height="1070" loading="lazy">
+            <!-- The stream: each price tick hangs on it with the number it priced, and ages; past 5 seconds it is stale. -->
+            <div class="stream" data-argus>
+              <ul class="stream__tags" aria-label="Illustrative positions in Argus’s own shapes: unrealised P&amp;L in US dollars, each with the price tick it came from and how old that price is.">
+                <li data-qty="120" data-cost="171.2" data-ccy="USD" data-age="1"><span class="tag__sym">AAPL</span><b data-v>+$1,344</b><span class="tag__src"><i data-p>182.40</i> USD <span class="tag__dot">·</span> <i data-age>1 s</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+                <li data-qty="2000" data-cost="6.31" data-ccy="GBP" data-age="3"><span class="tag__sym">HSBA.L</span><b data-v>+$533</b><span class="tag__src"><i data-p>6.52</i> GBP <span class="tag__dot">·</span> <i data-age>3 s</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+                <li data-qty="150" data-cost="64.1" data-ccy="EUR" data-age="7"><span class="tag__sym">TTE.PA</span><b data-v>−$364</b><span class="tag__src"><i data-p>61.85</i> EUR <span class="tag__dot">·</span> <i data-age>Stale</i></span><svg class="tag__ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle class="tag__left" cx="10" cy="10" r="7"/></svg></li>
+              </ul>
+              <div class="stream__src"><button type="button" class="key key--field" data-argus-new>New event</button><span class="stream__note">Illustrative</span></div>
+              <span class="sr-only" aria-live="polite" data-argus-live></span>
+            </div>
+            <button type="button" class="handle" data-obj="glass" aria-expanded="false" aria-controls="u-argus" style="--x: calc(4% - 2px); --y: calc(8% - 4px); --r: 14deg"><span class="sr-only">Look behind the Argus Risk picture</span></button>
+            <div class="under under--draw" id="u-argus">
+              <p class="under__h">Four services and a stream.</p>
+              <div class="ud ud-arg" role="img" aria-label="A drawing of how Argus Risk runs: two simulators publish prices, FX rates and trades to Kafka; the risk engine publishes a snapshot every second; SignalR pushes it to the dashboard; position events are kept in PostgreSQL.">
+                <div class="ud-arg__sims" aria-hidden="true"><span>Prices and FX</span><span>Trades</span></div>
+                <div class="ud-arg__pipe" aria-hidden="true"><span>Kafka</span><b><i></i><i></i><i></i><i></i><i></i></b></div>
+                <div class="ud-arg__engine" aria-hidden="true"><span>Risk engine</span></div>
+                <div class="ud-arg__push" aria-hidden="true"><span>SignalR</span><b><i></i></b></div>
+                <div class="ud-arg__dash" aria-hidden="true"><span>Dashboard</span></div>
+                <div class="ud-arg__pg" aria-hidden="true"><span>PostgreSQL</span></div>
+              </div>
+              <dl><div><dt>A snapshot</dt><dd>every second</dd></div><div><dt>History</dt><dd>replays at up to 60 times speed</dd></div></dl>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">Argus Risk</h3>
+            <p class="plate__line" style="--i:1">A risk simulator where every number shows its source and age.</p>
+            <a class="plate__link" href="#" style="--i:2">The Argus Risk case study →</a>
+          </div>
+        </article>
+
+        <!-- Flowtime: the break follows the focus. -->
+        <article class="plate plate--f" data-plate data-asm="0.55" data-flow>
+          <div class="plate__pic plate__pic--flowtime" data-light data-under="flowtime">
+            <img class="plate__shot" src="../../../../public/work/flowtime/break.webp" alt="Flowtime suggesting a break after a focus session" width="2080" height="1400" loading="lazy">
+            <!-- Flowtime's dial: a tick a minute, the focus counted up, then the break it earns, a fifth of it. -->
+            <svg class="dial" viewBox="0 0 160 160" data-dial aria-hidden="true"></svg>
+            <div class="asm-sweep" aria-hidden="true"></div>
+            <button type="button" class="handle" data-obj="tomato" aria-expanded="false" aria-controls="u-flowtime" style="--x: calc(5% - 4px); --y: calc(100% - 74px); --r: -10deg"><span class="sr-only">Look behind the Flowtime picture</span></button>
+            <div class="under under--draw" id="u-flowtime">
+              <p class="under__h">Pomodoro kept cutting me off mid-flow.</p>
+              <div class="ud ud-flo" role="img" aria-label="Illustrative: the same 38 minutes of focus under two timers. A Pomodoro timer cuts it off at 25 minutes for a fixed 5-minute break. Flowtime counts up through all 38 and sets a break of a fifth, rounded up to the minute: 8 minutes.">
+                <div class="ud-flo__row ud-flo__row--pom" aria-hidden="true"><span>Pomodoro</span><span class="ud-flo__ticks" data-focus="38" data-cut="25" data-break="5"></span><b>cut off at 25 min, then 5 off</b></div>
+                <div class="ud-flo__row ud-flo__row--flow" aria-hidden="true"><span>Flowtime</span><span class="ud-flo__ticks" data-focus="38" data-break="8"></span><b>all 38 min, then 8 off</b></div>
+                <p class="ud-flo__note">Illustrative: one 38-minute session</p>
+              </div>
+              <dl><div><dt>The break</dt><dd>a fifth of the focus, by default</dd></div><div><dt>The clock</dt><dd>counts from a timestamp, so a sleeping tab keeps its minutes</dd></div></dl>
+            </div>
+          </div>
+          <div class="plate__text" data-asm="0.55">
+            <h3 class="plate__name">Flowtime</h3>
+            <p class="plate__line" style="--i:1">Breaks that match how long you actually focused.</p>
+            <div class="flow" style="--i:2">
+              <label class="flow__label" for="flow-range">How long you focused</label>
+              <input class="flow__range" id="flow-range" type="range" min="5" max="90" step="1" value="38" aria-valuetext="38 minutes of focus, an 8-minute break">
+              <div class="flow__out"><div class="unit-row__top"><span>Focus</span><b data-flow-focus>38 min</b></div><div class="unit-row__top flow__brk"><span>Break</span><b data-flow-break>8 min</b></div></div>
+            </div>
+            <a class="plate__link" href="#" style="--i:3">The Flowtime case study →</a>
+          </div>
+        </article>
+
+<div class="more-projects" aria-label="More projects">
+          <a class="more-row" href="https://github.com/3ixas/home-secretary-prototype" target="_blank" rel="noreferrer"><span class="more-row__thumb"><img src="../../../../public/work/home-secretary/coming-up.webp" alt="" width="836" height="604" loading="lazy"></span><span class="more-row__name">Home Secretary</span><span class="more-row__outcome">A household coordination prototype, built for coursework.</span><span class="more-row__meta">2026 ↗</span></a>
+          <a class="more-row" href="https://github.com/3ixas/risk-event-tracker" target="_blank" rel="noreferrer"><span class="more-row__thumb"><img src="../../../../public/work/risk-event-tracker/request.webp" alt="" width="1732" height="1060" loading="lazy"></span><span class="more-row__name">Risk Event Tracker</span><span class="more-row__outcome">A tested C# Web API for managing risk events.</span><span class="more-row__meta">2025 ↗</span></a>
+          <a class="more-row" href="https://github.com/3ixas/ask-professor-past" target="_blank" rel="noreferrer"><span class="more-row__thumb"><img src="../../../../public/work/ask-professor-past/chat.webp" alt="" width="1600" height="1000" loading="lazy"></span><span class="more-row__name">Ask Professor Past</span><span class="more-row__outcome">History you can talk to. Version 1; I’m rebuilding it.</span><span class="more-row__meta">2025 ↗</span></a>
+        </div>
+        <a class="archive-link" href="#">Everything I’ve built (6) →</a>
+
+      </div>
+    </section>
+
+    <section class="section headed-c" id="how-i-work" aria-labelledby="headed-h">
+      <div class="frame">
+        <h2 class="gallery__h asm-h sec-h" id="headed-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--s0" style="--k:0"><rect x="2" y="6" width="38" height="4" rx="2"/><circle cx="41" cy="8" r="3.6"/></g><g class="mk mk--s1" style="--k:1"><rect x="2" y="16" width="26" height="4" rx="2"/><circle cx="29" cy="18" r="3.6"/></g><g class="mk mk--s2" style="--k:2"><rect x="2" y="26" width="33" height="4" rx="2"/><circle cx="36" cy="28" r="3.6"/></g></svg></span><span class="sec-h__t">Where I’m headed</span></h2>
+        <!-- Round 7: the closing statement holds its three strands; press one of its three ends and its strand lights below. -->
+        <p class="headed-c__lead" data-asm="0.55" data-words>I’m working towards the <span class="hw-n" data-s="0">judgement</span>, <span class="hw-n" data-s="1">depth</span> and <span class="hw-n" data-s="2">range</span> to be trusted to <span class="hw" role="button" tabindex="0" data-s="0" aria-pressed="false" aria-controls="strand-0">decide what to build</span>, <span class="hw" role="button" tabindex="0" data-s="1" aria-pressed="false" aria-controls="strand-1">build it well</span> and <span class="hw" role="button" tabindex="0" data-s="2" aria-pressed="false" aria-controls="strand-2">get it used</span>.</p>
+        <ol class="headed-c__parts" data-asm="0.55">
+          <li id="strand-0" style="--c: #007680; --i:0"><h3>Close enough to users to know what’s worth building.</h3><p>At Optegra, split tests and dashboards guided what the engineers built next.</p><a class="strand__link" href="#work-optegra">The Optegra story →</a></li>
+          <li id="strand-1" style="--c: #00965e; --i:1"><h3>Knowing it well enough that people can rely on it.</h3><p>Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects.</p><a class="strand__link" href="./bnp.html">The BNP Paribas story →</a></li>
+          <li id="strand-2" style="--c: #c58f5e; --i:2"><h3>All the way, from first idea to how it gets used.</h3><p>Threshold, from 57 user stories to a live site.</p><a class="strand__link" href="#">The Threshold case study →</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section otc-c" id="off-the-clock" aria-labelledby="otc-h">
+      <div class="frame">
+        <h2 class="gallery__h asm-h sec-h" id="otc-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--day mk--today" style="--k:0" x="2.0" y="8" width="4.4" height="20" rx="2"/><rect class="mk mk--day" style="--k:1" x="8.5" y="11" width="4.4" height="14" rx="2"/><rect class="mk mk--day" style="--k:2" x="15.0" y="8" width="4.4" height="20" rx="2"/><rect class="mk mk--day" style="--k:3" x="21.5" y="11" width="4.4" height="14" rx="2"/><rect class="mk mk--day" style="--k:4" x="28.0" y="8" width="4.4" height="20" rx="2"/><rect class="mk mk--day" style="--k:5" x="34.5" y="11" width="4.4" height="14" rx="2"/><rect class="mk mk--day" style="--k:6" x="41.0" y="8" width="4.4" height="20" rx="2"/></svg></span><span class="sec-h__t">Off the clock</span></h2>
+        <div class="otc-c__grid">
+          <figure class="otc-c__run" data-asm="0.55">
+            <button type="button" class="media-zoom-btn" aria-label="Open full-size photo: Out on a run, central London." data-zoom-src="../../../../public/signals/running-central-london.webp" data-zoom-alt="Out on a run, central London.">
+              <img src="../../../../public/signals/running-central-london.webp" alt="Elias mid-run on a rainy street in central London" width="960" height="1280" loading="lazy">
+            </button>
+            <figcaption>Out on a run, central London.</figcaption>
+          </figure>
+
+          <div class="otc-c__train" data-asm="0.55">
+            <h3 class="otc-c__k">Today’s workout</h3>
+            <p class="training-headline" id="training-session">Upper body gym</p>
+            <p class="training-sub" id="training-sub">My training week</p>
+            <ul class="week-strip" aria-label="My training week">
+              <li class="day-tile" data-day-tile data-long="Monday" data-session="Upper body gym" data-today="true"><strong>Mon</strong><span class="day-tile__cue">Upper</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Tuesday" data-session="Lower body gym"><strong>Tue</strong><span class="day-tile__cue">Lower</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Wednesday" data-session="Zone 2, assault bike"><strong>Wed</strong><span class="day-tile__cue">Zone 2</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Thursday" data-session="Upper body gym"><strong>Thu</strong><span class="day-tile__cue">Upper</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Friday" data-session="Lower body gym"><strong>Fri</strong><span class="day-tile__cue">Lower</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Saturday" data-session="Skipping rope intervals"><strong>Sat</strong><span class="day-tile__cue">Rope</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+              <li class="day-tile" data-day-tile data-long="Sunday" data-session="Assault bike intervals"><strong>Sun</strong><span class="day-tile__cue">Bike</span><span class="day-tile__dot" aria-hidden="true"></span></li>
+            </ul>
+          </div>
+
+          <figure class="otc-c__cover otc-c__cover--book" data-asm>
+            <img src="../../2026-11-23-gemini-explorations/assets/light-bringer.jpg" alt="Cover of Light Bringer by Pierce Brown" width="200" height="300" loading="lazy">
+            <figcaption><span class="otc-c__k">Now reading</span><strong>Light Bringer</strong><span>Pierce Brown</span><a class="media-item__link" href="https://www.goodreads.com/" target="_blank" rel="noreferrer">Goodreads ↗</a><span class="ill">Illustrative</span></figcaption>
+          </figure>
+          <figure class="otc-c__cover otc-c__cover--film" data-asm>
+            <img src="../../2026-11-23-gemini-explorations/assets/kiss-kiss-bang-bang.jpg" alt="Poster for Kiss Kiss Bang Bang (2005)" width="200" height="300" loading="lazy">
+            <figcaption><span class="otc-c__k">Last watched</span><strong>Kiss Kiss Bang Bang</strong><span>2005 · ★★★½</span><a class="media-item__link" href="https://letterboxd.com/" target="_blank" rel="noreferrer">Letterboxd ↗</a><span class="ill">Illustrative</span></figcaption>
+          </figure>
+
+          <figure class="otc-c__hist" data-asm="0.55">
+            <button type="button" class="media-zoom-btn" aria-label="Open full-size illustration: 1783 Montgolfier hot-air balloon ascent over Paris" data-zoom-src="../../../../public/signals/history/montgolfier-balloon.webp" data-zoom-alt="Historic illustration of the 1783 Montgolfier hot-air balloon ascent over Paris (Wikimedia Commons)">
+              <img src="../../../../public/signals/history/montgolfier-balloon.webp" alt="Historic illustration of the 1783 Montgolfier hot-air balloon ascent over Paris" width="800" height="600" loading="lazy">
+            </button>
+            <!-- Round 8: the picture is the November balloon, so the September flyers are not drawn into it. Turned back,
+                 the picture steps aside (it belongs to 21 November) and the three stand under their own entry. -->
+            <figcaption><span class="otc-c__k">Odd but true, from this week in history</span><strong><button type="button" class="leaf" aria-pressed="false"><span class="leaf__d leaf__d--now">21 November 1783</span><span class="leaf__d leaf__d--then" aria-hidden="true">19 September 1783</span><span class="sr-only">, and who flew before</span></button></strong><span class="leaf__txt"><span class="leaf__now">Jean-François Pilâtre de Rozier and François Laurent d’Arlandes made the first untethered hot-air balloon flight over Paris in a Montgolfier balloon, covering nine kilometres in twenty-five minutes.</span><span class="leaf__then" aria-hidden="true">The first living creatures to ride in a balloon were a sheep, a duck and a rooster. All three survived the flight at Versailles.</span><span class="flyers" aria-hidden="true"><svg viewBox="2 1.5 72 22.5" focusable="false"><path class="flyers__ground" d="M2.5 23h69"/><g class="flyers__sheep"><path d="M8 21c-3 0-4.4-2.6-3-4.6-1.6-2 .2-4.8 2.6-4.2.8-2.4 4.2-2.8 5.4-.6 2.2-1.2 4.8.4 4.6 2.8 2 .8 2 3.8 0 4.6.2 2.2-2.2 3.4-4 2.4-1.4 1.2-3.8 1-5.6-.4z"/><ellipse class="flyers__face" cx="17.4" cy="13.6" rx="2.6" ry="3.2"/><circle class="flyers__eye" cx="18.2" cy="13" r=".7"/></g><g class="flyers__duck"><path d="M30 22c-3.4 0-5.6-2.4-5-5.2.4-2 2.6-3 4.8-2.6l3.2.4c.2-3 2.2-5 4.8-5 2.6 0 4.4 1.8 4.4 4.2 0 1.4-.6 2.6-1.6 3.4.8 2.8-1.6 4.8-4.8 4.8z"/><path class="flyers__bill" d="M42 13.4l4.6.4-1 1.8-3.8-.4z"/><circle class="flyers__eye" cx="39.2" cy="12.4" r=".7"/></g><g class="flyers__rooster"><path d="M58 22c-3.6-.4-5.6-3.6-4.6-6.8l-3.4-4.8 4.6 1.6c1.2-1.6 3.4-2.2 5.2-1.2l.6-3.6c.4-2.4 3.6-3 4.8-.8 1.2 2 .4 4.6-1.2 6.2 1.6 2.6.8 6.6-2 8.6z"/><path class="flyers__comb" d="M62 4.6c.4-1.6 2-2 2.6-.8.8-1.2 2.6-.6 2.4.8 1.2.2 1.2 1.8 0 2.2l-4.4.4z"/><path class="flyers__bill" d="M66.6 8.6l3 1.2-2.6.8z"/><circle class="flyers__eye" cx="64.8" cy="8.6" r=".7"/></g></svg></span></span><span class="otc-c__src">Live from Wikipedia · Image: Wikimedia Commons</span></figcaption>
+          </figure>
+
+          <div class="otc-c__gh" data-asm="0.55">
+            <h3 class="otc-c__k">GitHub, the past year</h3>
+            <p class="otc-c__now"><span class="live-dot" aria-hidden="true"></span><strong>What I’m building now · ekit</strong> <a class="now-making__link" href="https://github.com/3ixas/ekit" target="_blank" rel="noreferrer">View on GitHub ↗</a></p>
+            <p class="otc-c__count">1,726 contributions in the past year</p>
+            <!-- Round 13: the site reads these from Goodreads, Letterboxd, Wikipedia and GitHub when the page loads; here they
+                 are stand-ins, so each is marked. -->
+            <p class="ill">Illustrative</p>
+            <div class="contrib-grid" id="contrib-grid" role="img" aria-label="GitHub contributions over the past year: 1,726."></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="frame receipt" aria-live="off"><span class="receipt__part">This visit: <b data-r-paths>0</b> paths priced</span><span class="receipt__part receipt__found"><span class="sockets" data-sockets aria-hidden="true"></span><span data-r-found>7 to find</span></span><span class="receipt__part"><b data-r-flags>0</b> flags flipped</span><span class="receipt__part"><button type="button" class="receipt__seed" data-seed>New seed</button></span></p>
+    <!-- Round 9: D's own Say hello, so its heading takes the section heading treatment (the shared partial is untouched). -->
+    <section class="hello-band" id="say-hello" aria-labelledby="hello-h">
+      <div class="frame hello__inner">
+        <div>
+          <h2 class="hello__title asm-h sec-h" id="hello-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+          <div class="hello__email-row">
+            <a class="hello__email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-text="eliasthebennett@gmail.com"><span data-copy-label>Copy</span></button>
+          </div>
+        </div>
+        <nav class="hello__links" aria-label="Profiles and résumé">
+          <a href="https://www.eliasb.dev/resume">Résumé →</a>
+          <a href="https://github.com/3ixas" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/eliasbennett/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype</span>
+    <a href="../take-a/index.html" data-take="a">A · Lit scenes</a>
+    <a href="../take-b/index.html" data-take="b">B · The work performs</a>
+    <a href="../take-c/index.html" data-take="c">C · Pictures lead</a>
+    <a href="../take-d/index.html" data-take="d">D · Together</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="./index.html" data-page="index">Home</a>
+    <a href="./bnp.html" data-page="bnp">BNP Paribas story</a>
+    <a href="../index.html">Compare</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-take="d"], .proto-bar [data-page="index"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="../shared/app.js"></script>
+  <script src="../shared/motion.js"></script>
+  <script src="../shared/figures.js"></script>
+  <script src="./take.js"></script>
+</body>
+</html>
+

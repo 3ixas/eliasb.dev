@@ -1,0 +1,271 @@
+/* PROTOTYPE · stories round (2026-12-06). Shared by every option: the subjects' fields, Joveen's returned pass, the
+   drawn things the scenes hold, the small finds in the prose, Threshold's tag and working link, the section marks and
+   the next band. Layout and scroll choreography belong to each option's own CSS. Real tokens only: base.css colours,
+   Newsreader and Instrument Sans, and each subject's colour as Take D draws it. */
+
+/* ---------- Fields: the subject's colour, its light, a slow light that drifts with the scroll. ---------- */
+.st-scene { container-type: inline-size; }
+.st-field { position: relative; overflow: hidden; overflow: clip; isolation: isolate; }
+.st-field::before { content: ""; position: absolute; inset: -10%; z-index: -1; pointer-events: none; background: radial-gradient(38% 46% at calc(18% + var(--p, .5) * 64%) 26%, rgba(255, 255, 255, 0.11), transparent 72%); }
+.st-field--jov { --deep: #0c0c10; --fi: #f4f4f2; --fi2: rgba(244, 244, 242, 0.8); --hi: #8c9eff; color: var(--fi);
+  background: radial-gradient(120% 120% at 0% 0%, #3f3f4c 0%, rgba(26, 26, 31, 0) 58%), radial-gradient(90% 36% at 55% 104%, rgba(0, 0, 0, 0.32), transparent 72%), #1a1a1f; }
+.st-field--thr { --deep: #33210f; --fi: #1a1714; --fi2: #33210f; --cream: #f6e7d4; color: var(--fi);
+  background: radial-gradient(100% 140% at 0% 0%, #ecc49b 0%, rgba(197, 143, 94, 0) 60%), radial-gradient(90% 36% at 55% 104%, rgba(80, 45, 15, 0.26), transparent 72%), #c58f5e; }
+.st-field--thr .handle:focus-visible, .st-field--thr :focus-visible { outline-color: #1a1714; }
+.st-field--jov :focus-visible { outline-color: #f4f4f2; }
+.st-unit__h { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.15; letter-spacing: -0.01em; }
+.st-ill { margin: 0; font-size: 13px; letter-spacing: .02em; }
+.st-under:not(:has(.under__h)) { grid-template-rows: minmax(0, 1fr) auto; }
+.st-under .ud { padding-right: 64px; }
+.st-ill--back { justify-self: start; align-self: end; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(243, 245, 242, 0.5); color: #f3f5f2; }
+.essay__scene figcaption .st-source { color: var(--accent); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Joveen's pass: Take D's pass in Joveen's band and lanyard, returned (the photo out of colour). ---------- */
+.pass-stage--jov { --bnp-field: #1a1a1f; --bnp-ink: #f4f4f2; }
+.pass-stage--jov .pass-3d { --lanyard: #2b2b2d; }
+.pass-stage--jov .pass-3d__lanyard i { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px), linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 20% 80%, rgba(0, 0, 0, 0.3)), #2b2b2d; }
+.pass-stage--jov .pass-3d__photo { filter: grayscale(1) contrast(1.04); }
+
+/* ---------- Joveen · the shop: three strata and the shop on them. ---------- */
+.st-strata { position: absolute; left: 0; right: 0; bottom: 0; display: grid; }
+.st-stratum { --sh: color-mix(in srgb, #1a1a1f, #fff calc(4% + var(--s) * 5%)); height: var(--strh, 46px); display: flex; align-items: center; padding: 0 clamp(16px, 3cqw, 40px); background: linear-gradient(rgba(255, 255, 255, 0.09), transparent 40%), var(--sh); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.st-stratum span { font-size: 14px; font-weight: 500; color: #f4f4f2; }
+.st-stratum:nth-child(1) span::before, .st-stratum:nth-child(2) span::before, .st-stratum:nth-child(3) span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--hi); vertical-align: 1px; }
+.st-stratum:nth-child(2) span::before { border-radius: 50%; }
+.st-stratum:nth-child(3) span::before { border-radius: 1px; transform: rotate(45deg); }
+
+/* The back: four rows, one for each decision. */
+.st-ujov { display: grid; align-content: center; gap: clamp(8px, 1.6cqw, 18px); }
+.st-ujov__row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 18px; align-items: center; min-height: 40px; border-top: 1px solid rgba(243, 245, 242, 0.18); padding-top: clamp(6px, 1.2cqw, 14px); }
+.st-ujov__row > span { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.st-ujov .ud-jov__tree { height: 56px; }
+.st-mods { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; height: 26px; }
+.st-mods i { border-radius: 5px; background: #9ad06a; border: 1.5px solid #9ad06a; }
+.st-devs { display: flex; gap: 10px; align-items: end; height: 34px; }
+.st-devs i { position: relative; width: 40px; height: 28px; border: 2px solid rgba(243, 245, 242, 0.85); border-radius: 4px; }
+.st-devs i.is-phone { width: 16px; height: 30px; border-radius: 4px; }
+.st-devs i.is-tab { width: 26px; height: 32px; }
+.st-devs i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 5px; margin: -4px 0 0 -5px; border-left: 2px solid #9ad06a; border-bottom: 2px solid #9ad06a; transform: rotate(-45deg); }
+
+/* ---------- Joveen · the front end's two results. ---------- */
+.st-front .essay__field { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(20px, 4cqw, 48px); align-items: start; }
+.st-paint__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.st-win { display: grid; gap: 8px; }
+.st-win__page { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: linear-gradient(#2c2c34 0 14%, #121216 14%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.st-win__page::before { content: ""; position: absolute; left: 7px; top: 4%; width: 22px; height: 5px; border-radius: 3px; background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 2px, transparent 2.5px) 0 50% / 8px 5px repeat-x; }
+.st-win__page img { position: absolute; left: 0; right: 0; top: 14%; width: 100%; height: 86%; object-fit: cover; object-position: top; clip-path: inset(0 0 calc((1 - var(--pf, 1)) * 100%) 0); }
+.st-win__k { font-size: 14px; color: var(--fi2); }
+.st-win__k b, .st-keep__row b, .st-q b, .st-dialbox b { font-weight: 600; color: var(--fi); }
+.st-ruler { position: relative; height: 22px; margin-top: 14px; background: linear-gradient(90deg, rgba(244, 244, 242, 0.6) 1px, transparent 1px) 0 0 / 10% 8px repeat-x, linear-gradient(rgba(244, 244, 242, 0.6), rgba(244, 244, 242, 0.6)) 0 8px / 100% 1px no-repeat; }
+.st-ruler::after { content: ""; position: absolute; right: 0; top: 0; width: 1px; height: 8px; background: rgba(244, 244, 242, 0.6); }
+.st-ruler b { position: absolute; top: 12px; left: calc(var(--at) * 100%); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px solid var(--fi); }
+.st-ruler b:first-of-type { background: var(--hi); border-color: var(--hi); }
+.st-ruler__now { position: absolute; top: -4px; left: calc(var(--t, 1) * 100%); width: 2px; height: 18px; margin-left: -1px; background: var(--hi); border-radius: 1px; }
+.st-keep { display: grid; gap: 12px; align-content: start; }
+.st-keep__row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.st-keep__k { font-size: 14px; color: var(--fi2); }
+.st-keep__row:first-of-type b { display: none; }
+.st-phones { display: flex; flex-wrap: wrap; gap: 5px; }
+.st-phones i { width: 13px; height: 22px; border-radius: 3px; border: 1.8px solid var(--fi); position: relative; }
+.st-phones i::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 3px; height: 1.5px; margin-left: -1.5px; background: var(--fi); border-radius: 1px; }
+.st-phones i.is-new { border-color: var(--hi); background: color-mix(in srgb, var(--hi) 30%, transparent); }
+
+/* ---------- Joveen · the back end's two results. ---------- */
+.st-back .essay__field { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(20px, 4cqw, 48px); align-items: start; }
+.st-query { display: grid; gap: 14px; align-content: start; }
+.st-q { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 4.4em; gap: 10px; align-items: center; }
+.st-q__k { font-size: 14px; color: var(--fi2); }
+.st-q b { font-size: 14px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-q__track { position: relative; height: 22px; background: linear-gradient(90deg, rgba(244, 244, 242, 0.5) 1px, transparent 1px) 0 100% / calc(100% / 6) 7px repeat-x, linear-gradient(rgba(244, 244, 242, 0.5), rgba(244, 244, 242, 0.5)) 0 calc(100% - 3px) / 100% 1px no-repeat; }
+.st-q__track::after { content: ""; position: absolute; right: 0; bottom: 0; width: 1px; height: 7px; background: rgba(244, 244, 242, 0.5); }
+.st-q__track::before { content: ""; position: absolute; left: 0; bottom: 3px; height: 3px; border-radius: 2px; width: calc(min(var(--t, 1) * 600, var(--ms)) * 100% / 600); background: var(--fi); }
+.st-q:not(.st-q--was) .st-q__track::before { background: var(--hi); }
+.st-q__track i { position: absolute; bottom: -2px; left: calc(min(var(--t, 1) * 600, var(--ms)) * 100% / 600); width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--fi); box-shadow: 0 0 0 3px #1a1a1f; }
+.st-q:not(.st-q--was) .st-q__track i { background: var(--hi); }
+.st-dials { display: flex; gap: clamp(16px, 3cqw, 32px); flex-wrap: wrap; }
+.st-dialbox { display: grid; justify-items: start; gap: 8px; font-size: 14px; color: var(--fi2); }
+.st-dial { --sw: calc(min(var(--t, 1) * 10, var(--max)) * 36deg); position: relative; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--fi);
+  background: repeating-conic-gradient(rgba(244, 244, 242, 0.55) 0 1.4deg, transparent 1.4deg 36deg), conic-gradient(var(--fi) 0 var(--sw), transparent var(--sw)); }
+.st-dial--under { --solid: calc(min(var(--t, 1) * 10, 1) * 36deg); background: repeating-conic-gradient(rgba(244, 244, 242, 0.55) 0 1.4deg, transparent 1.4deg 36deg), conic-gradient(var(--hi) 0 var(--solid), color-mix(in srgb, var(--hi) 40%, transparent) var(--solid) var(--sw), transparent var(--sw)); }
+.st-dial::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: #1a1a1f; }
+.st-dial__hand { position: absolute; left: 50%; top: 6%; bottom: 50%; width: 2px; margin-left: -1px; background: var(--fi); transform-origin: 50% 100%; transform: rotate(var(--sw)); z-index: 1; }
+
+/* ---------- Joveen · a thousand code items. ---------- */
+.st-review .essay__field { gap: 14px; }
+.st-items { --c: calc(100% / 50); --r: calc(100% / 20); position: relative; aspect-ratio: 50 / 20; }
+.st-items, .st-items__lit { background: linear-gradient(90deg, var(--sq) 0 74%, transparent 74%) 0 0 / var(--c) var(--r); -webkit-mask: linear-gradient(var(--m) 0 74%, transparent 74%) 0 0 / var(--c) var(--r); mask: linear-gradient(#000 0 74%, transparent 74%) 0 0 / var(--c) var(--r); }
+.st-items { --sq: rgba(244, 244, 242, 0.24); --m: #000; }
+.st-items__lit { --sq: var(--fi); --m: #000; position: absolute; inset: 0; clip-path: inset(0 0 calc(100% - round(down, var(--rv2, 1) * 20, 1) * 5%) 0); }
+.st-review__langs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 14px; color: var(--fi2); }
+
+/* ---------- Threshold · the tag beside the title. ---------- */
+.st-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; margin: 26px 0 0 clamp(0px, 8vw, 104px); }
+.st-stack { list-style: none; margin: 0 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.st-stack li { font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); color: var(--muted); }
+.st-act { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid currentColor; font: 500 15px/1 var(--sans); color: var(--ink); background: none; text-decoration: none; cursor: pointer; }
+.st-act--main { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.st-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.st-tagstage { position: relative; display: grid; justify-items: center; padding-top: 84px; min-height: 420px; }
+.st-tag__string { position: absolute; top: 0; left: 50%; width: 2px; height: 104px; margin-left: -1px; background: color-mix(in srgb, var(--ink) 55%, transparent); transform-origin: 50% 0; }
+.st-tag { --turn: 0deg; position: relative; width: 232px; height: 300px; padding: 0; border: 0; background: none; color: #1a1714; cursor: pointer; perspective: 900px; transform-origin: 50% -84px; transform: rotate(var(--sway, -3deg)); }
+.st-tag__face { position: absolute; inset: 0; display: grid; align-content: start; gap: 6px; padding: 58px 22px 22px; text-align: left; backface-visibility: hidden; transition: transform .7s var(--spring, cubic-bezier(.3, 1.3, .5, 1)); transform: rotateY(var(--turn));
+  background: radial-gradient(120% 90% at 0% 0%, #dcab7c 0%, #c58f5e 60%, #b07a4b 100%) #c58f5e; clip-path: polygon(22% 0, 78% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(51, 33, 15, 0.5); }
+.st-tag__face--back { transform: rotateY(calc(var(--turn) + 180deg)); align-content: center; gap: 10px; }
+.st-tag[aria-pressed="true"] { --turn: -180deg; }
+.st-tag__hole { position: absolute; left: 50%; top: 18px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--ground); box-shadow: inset 0 0 0 2px #33210f; }
+.st-tag__k { font-size: 14px; font-weight: 500; }
+.st-tag__big { font-family: var(--serif); font-size: 44px; line-height: 1; letter-spacing: -0.02em; margin-top: 10px; }
+.st-tag__s { font-family: var(--serif); font-size: 20px; line-height: 1.2; }
+.st-tag__line { font-family: var(--serif); font-size: 21px; line-height: 1.2; }
+.st-tag__line b { display: block; font-weight: 500; font-size: 34px; letter-spacing: -0.015em; }
+.st-tag:focus-visible { outline: none; }
+.st-tag:focus-visible .st-tag__face { box-shadow: inset 0 0 0 3px var(--accent); }
+.st-tag:focus-visible::after { content: ""; position: absolute; inset: -6px; border-radius: 10px; outline: 2px solid var(--accent); }
+
+/* ---------- Threshold · the calculator's back: before you get the keys. ---------- */
+.st-keys { display: grid; align-content: center; gap: clamp(10px, 2cqw, 20px); }
+.st-keys__row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 18px; align-items: center; }
+.st-keys__row > span:first-child, .st-thing { font-size: 15px; font-weight: 500; }
+.st-weeks { display: flex; flex-wrap: wrap; gap: 4px; }
+.st-weeks i { width: clamp(16px, 2.2cqw, 26px); aspect-ratio: 1; border-radius: 4px; background: #f6e7d4; box-shadow: inset 0 0 0 1.5px #f6e7d4, 0 1px 0 rgba(0, 0, 0, 0.3); }
+.st-keys__things { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-top: 6px; border-top: 1px solid rgba(246, 231, 212, 0.25); }
+.st-thing { display: inline-flex; align-items: center; gap: 10px; }
+.st-thing svg { width: 40px; height: 34px; fill: none; stroke: #f6e7d4; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.st-thing svg .is-fill { fill: #ecc49b; stroke: none; }
+.st-keys__note { margin: 0; font-size: 13px; color: rgba(243, 245, 242, 0.86); }
+
+/* ---------- Threshold · on paper. ---------- */
+.st-paper .essay__field { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(20px, 4cqw, 44px); align-items: start; }
+.st-sheet { margin: 0; padding: 26px 24px 22px; border-radius: 4px; background: linear-gradient(#f9eee0, #f6e7d4) #f6e7d4; color: #1a1714; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 24px 40px -26px rgba(51, 33, 15, 0.8); transform: rotate(-1.2deg); }
+.st-sheet .prd__quote { margin: 0; font-family: var(--serif); font-size: clamp(19px, 2.2cqw, 23px); line-height: 1.38; }
+.st-sheet .prd__mark { display: block; font-size: 56px; line-height: .6; height: 26px; color: #33210f; }
+.st-sheet figcaption { margin-top: 14px; font-size: 14px; color: #33210f; }
+.st-plan { display: grid; gap: 16px; align-content: start; }
+.st-plan__row { display: grid; gap: 8px; }
+.st-plan__k { font-size: 15px; font-weight: 500; }
+.st-cards { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 3px; }
+.st-cards i { aspect-ratio: 3 / 4; border-radius: 2px; background: linear-gradient(#a5815e 0 0) 22% 30% / 56% 1.5px no-repeat, linear-gradient(#a5815e 0 0) 22% 52% / 40% 1.5px no-repeat, #f6e7d4; box-shadow: 0 0 0 1px rgba(51, 33, 15, 0.75); }
+.st-day { position: relative; display: block; padding-top: 22px; container-type: inline-size; }
+.st-day__sun { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 0 1.5px #33210f, 0 0 12px rgba(255, 210, 122, 0.9); transform: translateX(calc(var(--sun, 1) * (100cqw - 14px))); }
+.st-slices { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; height: 18px; }
+.st-slices i { border-radius: 3px; background: #33210f; }
+.st-tests { display: flex; flex-wrap: wrap; gap: 3px; }
+.st-tests i { width: 7px; height: 7px; border-radius: 50%; background: #33210f; }
+.st-cities { display: flex; gap: 14px; flex-wrap: wrap; }
+.st-cities i { font-style: normal; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.st-cities i::before { content: ""; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #33210f; }
+
+/* ---------- Threshold · two totals, kept apart, to one scale. ---------- */
+.st-piles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5cqw, 56px); --H: clamp(240px, 40cqw, 360px); }
+.st-pile { display: grid; gap: 14px; align-content: start; }
+.st-pile__h { margin: 0; font-size: 15px; font-weight: 500; }
+.st-pile__h b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3.4cqw, 34px); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.st-pile__body { position: relative; display: grid; grid-template-columns: clamp(46px, 8cqw, 76px) minmax(0, 1fr); column-gap: 30px; align-items: end; }
+.st-pile__stack { display: flex; flex-direction: column-reverse; align-self: end; }
+.st-pile__stack i { display: block; height: calc(var(--v) / 8562 * var(--H)); min-height: 1px; border-top: 1px solid #c58f5e; border-radius: 2px; background: #33210f; }
+.st-pile--mo .st-pile__stack i { background: #f6e7d4; box-shadow: inset 0 0 0 1px rgba(51, 33, 15, 0.75); }
+.st-pile__stack i:nth-child(even) { filter: brightness(1.18); }
+.st-pile--mo .st-pile__stack i:nth-child(even) { filter: brightness(.93); }
+.st-pile__keys { position: relative; list-style: none; margin: 0; padding: 0; align-self: stretch; }
+.st-pile__keys li { position: absolute; left: 0; right: 0; top: var(--y, 0); font-size: 14px; line-height: 18px; transform: translateY(-50%); white-space: nowrap; }
+.st-pile__keys li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-pile__lead { position: absolute; left: calc(-30px + 2px); top: 0; width: 26px; height: 100%; overflow: visible; pointer-events: none; }
+.st-pile__lead path { fill: none; stroke: #33210f; stroke-width: 1.2; }
+
+/* ---------- Threshold · the link, working. ---------- */
+.st-ld { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "picks map" "link link"; gap: clamp(20px, 3cqw, 36px) clamp(20px, 4cqw, 48px); align-items: start; }
+.st-ld__picks { grid-area: picks; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.st-pick { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.st-pick select { min-height: 44px; width: 100%; padding: 0 34px 0 12px; border-radius: 10px; border: 1.5px solid #33210f; font: 400 16px/1.2 var(--sans); color: #1a1714; appearance: none; -webkit-appearance: none;
+  background: linear-gradient(45deg, transparent 50%, #33210f 50%) calc(100% - 17px) 50% / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, #33210f 50%) calc(100% - 12px) 50% / 6px 6px no-repeat, #f6e7d4; }
+.st-pick select:focus-visible { outline: 2px solid #1a1714; outline-offset: 2px; }
+.st-ld__map { grid-area: map; display: grid; gap: 8px; }
+.st-ld__cells { display: grid; grid-template-columns: repeat(var(--cols, 11), minmax(0, 1fr)); gap: 4px; }
+.st-ld__cells i { aspect-ratio: 1; border-radius: 4px; background: rgba(246, 231, 212, 0.55); box-shadow: inset 0 0 0 1px rgba(51, 33, 15, 0.55); transition: background-color .25s ease, transform .25s var(--out); }
+.st-ld__cells i.is-on { background: #33210f; box-shadow: none; transform: scale(1.08); }
+.st-ld__count { font-size: 14px; }
+.st-ld__link { grid-area: link; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; padding-top: clamp(14px, 2cqw, 22px); border-top: 1.5px solid rgba(51, 33, 15, 0.4); }
+.st-url { display: block; min-height: 52px; padding: 12px 16px; border-radius: 12px; background: #f6e7d4; box-shadow: inset 0 0 0 1.5px #33210f; font: 500 clamp(15px, 1.7cqw, 19px)/1.4 var(--sans); color: #1a1714; overflow-wrap: anywhere; }
+.st-url__host { color: #33210f; }
+.st-url [data-part] { border-radius: 4px; transition: background-color .5s ease; }
+.st-url [data-part].is-new { background: #ecc49b; transition: none; }
+.st-ld__acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.st-ld .st-act { color: #1a1714; }
+.st-ld .st-act--main { background: #1a1714; color: #f6e7d4; border-color: #1a1714; }
+.st-ld .st-act:focus-visible { outline-color: #1a1714; }
+
+/* ---------- Finds: small things in the words, each with its own gesture. ---------- */
+.sf { position: relative; display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sf::after { content: ""; position: absolute; inset: -12px -4px; }
+.sf:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.sf__g { display: inline-block; vertical-align: -0.12em; margin-left: .3em; width: 1.1em; height: .9em; overflow: visible; }
+li strong .sf, strong.sf { font-weight: inherit; }
+/* Press: the words break, then mend. */
+.sf--broke .w { display: inline-block; transition: transform .5s var(--spring, ease); }
+.sf--broke.is-broken .w { transition: transform .12s ease-out; transform: translate(var(--bx), var(--by)) rotate(var(--br)); }
+.sf--broke .sf__g path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sf--broke .sf__g .crack { opacity: 0; transition: opacity .2s ease; }
+.sf--broke.is-broken .sf__g .crack { opacity: 1; }
+/* Drag: eight modules, PHP to Spring Boot. */
+.sf-mods { position: relative; display: inline-flex; gap: 3px; vertical-align: -0.1em; margin-left: .4em; padding: 3px; border-radius: 6px; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+.sf-mods::after { content: ""; position: absolute; inset: -12px -6px; }
+.sf-mods i { width: 11px; height: 15px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); transition: background-color .2s ease, box-shadow .2s ease; }
+.sf-mods i.is-on { background: #9ad06a; box-shadow: inset 0 0 0 1.5px #2c2c34; }
+html[data-theme="dark"] .sf-mods i.is-on { box-shadow: inset 0 0 0 1.5px #9ad06a; }
+.sf-mods:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Hold: the cloud shrinks to what it costs now. */
+.sf--hold { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sf--hold .sf__g { width: 1.5em; }
+.sf__cloud { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s var(--out); }
+.sf--hold.is-holding .sf__cloud { transition: transform var(--hold, .9s) linear; transform: scale(var(--to, .9055)); }
+.sf--hold[aria-pressed="true"] .sf__cloud { transform: scale(var(--to, .9055)); }
+.sf__cloud { fill: color-mix(in srgb, var(--accent) 32%, transparent); stroke: var(--accent); stroke-width: 1.4; }
+.sf__was { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 1; stroke-dasharray: 2 2; }
+/* Cycle: the answer is one of three. */
+.sf__door .frame { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sf__door .leaf { fill: color-mix(in srgb, #b07a4b 70%, transparent); stroke: var(--ink); stroke-width: 1.2; transform-box: view-box; transform-origin: 4px 50%; transition: transform .35s var(--out); transform: scaleX(var(--door, 1)); }
+.ans { border-radius: 3px; transition: background-color .25s ease, color .25s ease; }
+.ans.is-on { background: color-mix(in srgb, #c58f5e 45%, transparent); color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, #c58f5e 45%, transparent); }
+/* Press a city: the working link takes it. */
+.sf--city[aria-pressed="true"] { text-decoration-style: solid; text-decoration-color: var(--accent); }
+/* Hold: Basel's seven areas split into 19. */
+.sf__wv { display: inline-grid; grid-template-columns: repeat(7, 4px); gap: 1.5px; vertical-align: 0; margin-left: .35em; }
+.sf__wv i { width: 4px; height: 10px; border-radius: 1px; background: #b07a4b; transition: opacity .2s ease; }
+html[data-theme="dark"] .sf__wv i { background: #e3b083; }
+.sf__wv i:nth-child(n+8) { display: none; }
+.sf--wv[aria-pressed="true"] .sf__wv { grid-template-columns: repeat(10, 3px); grid-template-rows: 4px 4px; gap: 2px 1.5px; }
+.sf--wv[aria-pressed="true"] .sf__wv i { display: block; width: 3px; height: 4px; }
+.sf--wv.is-holding .sf__wv i { opacity: .55; }
+
+/* ---------- Section marks this round adds (Take D's classes otherwise). ---------- */
+.mk--jov2 { fill: #45455a; } html[data-theme="dark"] .mk--jov2 { fill: #77778f; }
+.mk--soft-jov { fill: color-mix(in srgb, #2c2c34 35%, transparent); } html[data-theme="dark"] .mk--soft-jov { fill: color-mix(in srgb, #8a8aa4 45%, transparent); }
+.mk--crack, .mk--hand, .mk--code, .mk--code2 { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mk--crack { stroke: var(--accent); }
+.mk--code2 { stroke: var(--accent); }
+.mk--sweep { fill: #2c2c34; } html[data-theme="dark"] .mk--sweep { fill: #8a8aa4; }
+.mk--hand { stroke: var(--accent); }
+.mk--thr-o { fill: #b07a4b; } html[data-theme="dark"] .mk--thr-o { fill: #c58f5e; }
+.mk--thr-s { fill: #b07a4b; stroke: var(--ground); stroke-width: 1.2; stroke-linejoin: round; } html[data-theme="dark"] .mk--thr-s { fill: #c58f5e; }
+.mk--hole { fill: var(--ground); }
+.mk--arc { fill: none; stroke: #b07a4b; stroke-width: 4; stroke-linecap: round; } html[data-theme="dark"] .mk--arc { stroke: #c58f5e; }
+.sec-h .mk--thr-s, .sec-h .mk--arc, .sec-h .mk--crack, .sec-h .mk--hand, .sec-h .mk--code, .sec-h .mk--code2, .sec-h .mk--sweep, .sec-h .mk--hole { transform-box: fill-box; }
+
+/* ---------- Case-study lead lines: today's chapter heading, kept as a line of the prose. ---------- */
+.essay__prose .st-lead { font-family: var(--serif); font-size: clamp(24px, 2vw, 30px); line-height: 1.2; letter-spacing: -0.012em; margin: 0 0 14px; color: var(--ink); }
+
+/* ---------- Next band: in the next subject's own colours. ---------- */
+.st-next--opt { --joveen-field: #07535b; --joveen-ink: #fff; --joveen-muted: rgba(255, 255, 255, 0.84); --joveen-border: transparent; }
+.st-next--arg { --joveen-field: #4f86f7; --joveen-ink: #060a14; --joveen-muted: #060a14; --joveen-border: transparent; }
+.st-next:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Still, reduced motion and forced colours. ---------- */
+.still :is(.st-tag__face, .sf__cloud, .sf--broke .w, .st-ld__cells i, .sf__door .leaf) { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { :is(.st-tag__face, .sf__cloud, .sf--broke .w, .st-ld__cells i, .sf__door .leaf) { transition: none !important; } }
+@media (forced-colors: active) {
+  .st-field { forced-color-adjust: none; }
+  .sf, .sf-mods { forced-color-adjust: auto; text-decoration-color: LinkText; }
+  .st-pick select, .st-act, .st-url { forced-color-adjust: auto; border: 1px solid CanvasText; }
+  .st-tag { forced-color-adjust: none; outline: 1px solid CanvasText; }
+  .sf-mods i.is-on, .st-ld__cells i.is-on { forced-color-adjust: none; background: Highlight; }
+}

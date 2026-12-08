@@ -1,294 +1,264 @@
-# DESIGN.md: passes and panels
+# DESIGN.md: passes and pictures
 
-The design contract for all of eliasb.dev: the homepage, the shell (header and theme), the Role stories, the Case studies, the Work archive, the Résumé and the 404. It is the only live design reference. When this file and anything else disagree, this file wins.
+The design contract for all of eliasb.dev: the homepage, the shell (header, theme and Say hello), the Role stories, the Case studies, the Work archive, the Résumé, the 404 and the share cards. It is the only live design reference. When this file and anything else disagree, a prototype included, this file wins.
 
-**Keeping it current.** A tweak edits this file in place, in the same pull request as the change. A new direction first copies this file into `history/` with a superseded note at the top, then rewrites it. The directions it replaced are in `history/`: the quiet index (`QUIET-INDEX.md`), the Stretch direction (`STRETCH.md`), the Board (`BOARD.md`) and the Cabinet of Curiosities (`SELECTED-DIRECTION.md`).
+**On `main`.** `main` runs the old design, passes and panels (`history/PASSES-AND-PANELS.md`), until the build branch `integration/passes-and-pictures` merges. Each build slice lands on that branch; the close-out slice merges it whole, so production never shows half of each.
 
-The build spec, with acceptance criteria and the order of work, is `docs/specs/PASSES-AND-PANELS-SPEC.md` (requirements `R-01` to `R-40`), updated by the 23 November 2026 refinement spec in `docs/specs/PASSES-AND-PANELS-REFINEMENT-SPEC.md` (requirements `R-41` to `R-55`). How the original direction was reached is in `docs/specs/CRAFT-ELEVATION-SPEC.md`. The live visual reference for the homepage, Role stories, Case studies and archive is the approved Hybrid A + B prototype in `docs/review/2026-11-23-gemini-explorations/prototype-final/` (`index.html`, `bnp.html`, `threshold.html`, `things.html`, `style.css`, `app.js`, `README.md`); `docs/review/2026-11-11-direction-e/` remains the reference for untouched pages (`404.html`, `resume.html`, `parts.html`). What the initial redesign replaced in the code is in `docs/specs/PASSES-AND-PANELS-CODE-MAP.md`. Where a prototype and this file disagree, this file wins. Terms follow `GLOSSARY.md`; approved copy is in `docs/content/redesign-copy.md`.
+**Keeping it current.** A tweak edits this file in place, in the same pull request as the change. A new direction first copies this file into `history/` with a superseded note at the top, then rewrites it. The directions it replaced are in `history/`: passes and panels (`PASSES-AND-PANELS.md`), the quiet index (`QUIET-INDEX.md`), the Stretch direction (`STRETCH.md`), the Board (`BOARD.md`) and the Cabinet of Curiosities (`SELECTED-DIRECTION.md`).
+
+**Where it comes from.** Elias approved the prototypes below between 4 and 7 December 2026 ([Map: the next level, from Mobbin references](https://github.com/3ixas/eliasb.dev/issues/581)); they are the design, and this file is written from them, from `CLIMB.md` and from the resolutions of [#585](https://github.com/3ixas/eliasb.dev/issues/585), [#586](https://github.com/3ixas/eliasb.dev/issues/586) and [#588](https://github.com/3ixas/eliasb.dev/issues/588) to [#592](https://github.com/3ixas/eliasb.dev/issues/592). Rules from earlier directions carry no weight unless they are restated here.
+
+**References.** Each folder holds the page, its CSS and script, and a `NOTES.md` or record of what was decided and measured. Serve the repository root with a static server (`python3 -m http.server`) and open a page; each takes `?still` and `?theme=light|dark`. Each round kept only its final, so links to other takes and to a round's own index lead nowhere.
+
+| Surface | Reference |
+|---|---|
+| Homepage, BNP Paribas Role story, the Staff pass, header, section headings, scroll assembly | `docs/review/2026-12-04-takes/take-d/` (`index.html`, `bnp.html`, `take.css`, `take.js`, `pass3d/`; the pass's source and its diff against the site in `pass3d-src/`), with `shared/`; the record is `CLIMB.md` |
+| Joveen and Optegra Role stories; Threshold, Argus Risk and Flowtime case studies | `docs/review/2026-12-06-stories/final/` with `shared-stories/` |
+| Work archive (`/things-i-make`) | `docs/review/2026-12-07-archive/final/` (`scale.html` is the 14-entry layout test), with `shared/` |
+| Say hello, the 404, share cards | `docs/review/2026-12-07-endings/final/` (`hello/`, `404/`, `cards/`: the eight stills, their HTML in `cards/src/`, and `index.html` beside today's cards in `../cards/held/`) |
+| Résumé | `docs/review/2026-12-07-resume/final/` (the PDF design in `pdf/final.pdf`) |
+
+**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)); each surface's pull request moves its rows into `docs/content/redesign-copy.md`, which `verify:copy` reads. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
 
 ## Principle
 
-The work is the design. The first screen is the opening line and my current **Staff pass** (BNP Paribas), drawn as a real ID card. After it, each subject has a **panel** sized by how much it matters, in its own colour, with its proof drawn on it.
+The work is the design. The first screen is the opening line and my current **Staff pass**, a real card on a lanyard you can handle. After it, each subject is a **picture**: a scene in its own colour that assembles as it is scrolled to, shows what the subject is by doing it, and holds one **object** that turns it to its **drawn back**. Things to find are scattered through the site, and the visit keeps count of them.
 
-## The four rules
+## Qualities
 
-A change that breaks one needs Elias's decision, not a judgement in review.
+Every surface is judged against these six ([#585](https://github.com/3ixas/eliasb.dev/issues/585)).
 
-1. **Rank by importance, never by duration.** BNP Paribas is first and largest wherever employers appear.
-2. **Proof is visible without a click.** Nothing a visitor needs is behind a hover or a tap. Hover adds feedback, never content.
-3. **Text earns its place.** No eyebrows, kickers, series letters, figure numbers or helper text. A heading; a subheading only where it says something the heading does not. If text isn't needed, it isn't there.
-4. **Motion has a job.** A value arriving, a thing settling, a control answering. Nothing loops. Reduced motion shows the end state.
+1. **The work performs.** A subject demonstrates itself in the motion: the pricing engine runs its paths, Flowtime's dial follows the focus.
+2. **Pictures are scenes.** A picture has atmosphere (light, gradient, depth) and holds a real drawn thing; both, not one. Figures belong in it, drawn.
+3. **Discoveries worth finding.** One signature piece a visitor can play with (the objects, their drawn backs, the receipt and the pins), and smaller finds scattered through the pages.
+4. **Choreographed scroll.** How things arrive and assemble as the page scrolls is part of the look. The ceiling is a full-screen takeover, which this site never reaches.
+5. **Pictures do the talking.** Imagery and objects carry the page in staggered, off-centre arrangements, with type in support. No forced central column.
+6. **Calm ground, something going on.** A quiet page colour, colour that is neither dull nor harsh, and never an empty stretch.
+
+## What this design avoids
+
+1. Ruled indexes and ledger lists.
+2. Figures as big bare numerals over labels, and spec-sheet framing.
+3. Stark single-typeface fields.
+4. Harsh saturated colour, and dull colour.
+5. Full-screen cinematic takeovers.
+
+## Hard gates
+
+These hold whatever the design does, and a change that fails one is not finished: WCAG 2.2 AA, the 13 px floor, layout shift, the JavaScript budget, reduced motion and forced colours (see "Craft bar" and "Accessibility"). Words, facts and claims change only with Elias.
 
 ## Layout
 
-- **The page**: `max-width: 1216px` (`--frame`), centred, with 48 px gutters from 1024 px, 32 px from 720 px and 16 px under it (`--gutter`). At 1440 the page's side margin is 160 px.
-- **Two widths**: prose and ledes keep a measure of 640 px or less (`--measure`); passes, panels and figures take the frame's full width. No centred column.
-- **Sections**: 128 px apart (88 px under 720 px), set by `--section-space` on every page: a homepage section's top padding, and half above and half below a long-form section's hairline. Each opens with its title, 32 px above its content (28 px under 720 px); where a section has a subheading (Work, Things I make, How I work, Off the clock), it stacks directly underneath the `h2`, left-aligned, never floated to the right.
-- **Panels in a section**: 16 px apart. Two panels side by side stack under 720 px.
-- **Breakpoints**: 1260 px (wide panels stack), 960 px (the homepage's opening, Role story and case study openings, and Off the clock rows stack, [#461](https://github.com/3ixas/eliasb.dev/issues/461)), 900 px (header links move behind Menu), 720 px (phone).
-- **Length**: the homepage stays within 9 screens at 1440 × 900 and 12 at 390 × 844 (raised from 8 and 11 on 15 November 2026, when Off the clock gained its headings, a fuller workout and Now making's description). Something new takes the place of something else. A long-form page has no budget.
+- **The page**: `max-width: 1216px` (`--frame`), with gutters of `clamp(20px, 3.8vw, 48px)` (`--gutter`). Prose keeps a measure of 640 px or less; pictures take the frame and are placed off-centre.
+- **Breakpoints.** Three for the site, each written as the prototype writes it:
+  - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): pictures and their words sit side by side in the gallery's stagger, the BNP Paribas scene is held, and the archive hangs busy years in rows. At 1024 px and under, a picture sits over its words, inset from alternate sides, and openings stack.
+  - **Header, under 900 px** (`max-width: 899px`): the section links go behind the menu.
+  - **Phone, 720 px and under** (`max-width: 720px`).
+  A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints retire.
+- **Sections** open with a section heading (below) and are spaced as the prototype spaces them (`--section-gap`).
+- **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. The approved homepage measures 9.78 and 11.39.
 
-## The panel
+## Section headings
+
+Each section opens with its `h2` in Newsreader 500 at `clamp(40px, 2.2vw + 26px, 58px)`, beside a small drawing of the section in its own colours (the same miniature the menu draws, so the heading and the way around agree). Under the section you are in, a cobalt line marks it. A heading assembles as it arrives: its mark draws and the words settle. Notes under a heading appear only where the copy deck keeps them; Work has none.
+
+## The picture
+
+The block that holds one subject on the homepage, the case studies and the archive.
 
 | Part | Spec |
 |---|---|
-| Shape | 28 px radius (22 px under 720 px); contents clipped |
-| Field and ink | The subject's own colour and its ink, or paper and ink for a panel that follows the theme |
-| Header | The name at the left (`--type-panel`, `clamp(22px, 2vw, 28px)`, Newsreader); role and dates at the right in 14.5 px, two lines, where there are any. A Work panel puts them under the name instead (see "The homepage, in order") |
-| Padding | 40 to 44 px (26 × 22 px under 720 px) |
-| Inside | Cards, figures and tiles take a 16 px radius; images 10 to 12 px; featured project screenshots sit whole and uncropped inside a concentric optical bezel (`24–28 px` panel → `16 px` bezel → `10–12 px` image) tuned per field so dark UIs stay crisply separated; pills are fully round |
-| Depth ([#458](https://github.com/3ixas/eliasb.dev/issues/458), [#476](https://github.com/3ixas/eliasb.dev/issues/476), refined 23 Nov 2026) | Every panel, card and optical bezel is edged with a subtle `1 px` grey hairline (`--hair` on paper and band surfaces; a crisp subtle `1 px` edge on coloured fields in both light and dark themes so dark fields like Joveen and Flowtime stay clearly separated from the `#0d0d0f` dark page) and lit softly from above (`.surface`) in both themes (Elias retired "no depth in light" on 17 November 2026). A close contact shadow and a soft, wide one tinted by the panel's own field (neutral on paper, black in dark). A bright field (its ink darker than it: BNP Paribas, Threshold, Argus Risk) is never deepened, where its ink would fall under AA. Text is AA at every point of every field. Nothing glows in its own colour in dark: the project panels' coloured glow retired for calm (Elias, [#493](https://github.com/3ixas/eliasb.dev/issues/493), 19 November 2026); a surface keeps its tint, its subtle `1 px` edge and its black shadow. In forced colours the shadows give way to a 1 px outline. A surface tunes its knobs (`--rim`, `--edge`, `--cast`, `--lit`, `--foot` in `parts.css`), never its own shadows. How I work's cards, structured Role/Case study cards, and a case study's PRD card are bordered paper surfaces; cells and tiles inside a panel stay flat |
+| Field | The subject's own colour and ink, with its own light: a lit top edge, a soft cast shadow, and atmosphere (gradient, glow, texture) drawn from the subject. 28 px radius; contents clipped |
+| Scene | A real drawn thing that does what the subject does (below). Screenshots may sit in it as part of the scene, never as the whole of it |
+| Name and words | The name (`h3` in a section), then role and dates or a line, the figures in their own units, and the link to its story. From 1025 px they sit beside the picture; narrower, under it. On a phone the name sits in a notch at the picture's lower corner, which never covers part of a screenshot or a control |
+| Object | One small drawn thing of the subject's own, sitting in the scene. Pressing it turns the picture to its drawn back, the way the subject would; pressing it again turns it back |
+| Drawn back | A drawing of what is under the subject: how it was built, or the result behind the result. It may hold figures the front does not (Optegra's p95 page load and consultation conversion live there) |
+| Habits | A habit heading and its line sit beside the picture that proves it: Ship it so it's safe to undo (with the flag) on BNP Paribas, Measure whether it works on Optegra, Start from a real problem and Write it down first on Threshold |
 
-Pass furniture ("Valid · present", "Returned", a barcode) never appears on a panel.
+- **Figures are drawn in their own unit**, to scale, never as numeral cards: working days crossed off a calendar, minutes on a clock, a latency on a stopwatch, a page load as a filmstrip, a rate as an iris of ticks. Both sides are named and the values written out. A replay that is slowed says so.
+- **"Illustrative"** marks a drawing whose numbers are not data. It is content, not helper text, and appears only where the copy deck puts it (the simulation, Argus Risk's price tags and sum, Flowtime's 38-minute session, the Joveen shop's back).
+- **What each picture is**, from the prototype:
 
-**Text on a coloured panel is the panel's ink at full strength.** Dimmed text is allowed only where it still measures AA: on the dark fields (Joveen, Optegra, Flowtime) and on paper. BNP Paribas's panel lifts from `#2cbd86` at its top left to its field `#00965e` and is never darker than the field.
-
-## The staff pass
-
-A printed card hanging from a lanyard. It is an object, so it keeps its printed colours in both themes; its card stock is a step darker in dark.
-
-- **Card**: CR80 proportion (14.5 : 23), 0.8 em radius, white stock, a hairline edge, a 1.5 px lower edge for thickness, and two soft shadows. Sizes inside it are in em of the card's width ÷ 14.5.
-- **Lanyard**: two plies of woven ribbon in the employer's colour, 1 em wide, opening upward at 4.5° each way and running out of view at the top.
-- **Clip**: a metal crimp, a swivel and a loop. The loop's two legs cross the strip above the slot, enter the slot and end at its lower edge, so it passes behind the card.
-- **Print, top to bottom**: a header band in the employer's colour with the employer's name in Newsreader 500; the white-tux portrait (`public/profile/elias-evening.webp`; colour on the current pass, greyscale on a returned one); "Elias Bennett", the role, the dates; the status and a barcode. The card is 14.5 em square. The current pass has a hologram beside "Valid · present"; a returned pass says "Returned".
-- **Who and when, not results** ([#493](https://github.com/3ixas/eliasb.dev/issues/493), Elias, 19 November 2026): the pass prints no figures or awards. Work's panels draw each result once, so the pass and its panel never say the same thing twice.
-- **Size and placement**: on the homepage opening, **one pass only** — the current role (**BNP Paribas**, `248–264 px` wide) — hanging directly from the header's `1 px` grey hairline at the right on desktop, and from a quiet rail hairline beneath the opening actions on phones. No multi-pass rail on the homepage, and no passes hanging inside mobile Work panels. Each Role story hangs its own employer's **Staff pass** (`PassLight` + `StaffPass`, `role="img"`, not a link) from the header's `1 px` hairline beside its coloured hero banner from 960 px, and from a quiet rail hairline beneath the hero banner under 960 px. Every text on a pass is at least 13 px, so a date range may wrap, but only after its dash: a month never parts from its year.
-- **Accessible name**: the pass's whole content as a sentence; the drawing itself is hidden from assistive technology.
-- **In 3D** ([#448](https://github.com/3ixas/eliasb.dev/issues/448), [#486](https://github.com/3ixas/eliasb.dev/issues/486), `components/parts/lanyard/`): where the browser has WebGL 2 on a graphics chip (not a software renderer) and motion is on, one canvas hangs the single pass on the homepage opening (BNP Paribas) or on a Role story (that employer's current or returned pass) over the printed pass, painted from its own print at its exact size. The card hangs from a woven two-ply polyester twill strap by a nickel clip, swings once and settles, and can be dragged and thrown. The webbing (`public/lanyard/webbing.webp`, tinted in the employer's lanyard colour from its seamless grey tile with a derived normal map) and, on the current BNP Paribas pass only, the guilloche hologram foil (`public/lanyard/foil.webp`, driving its print and thin-film finish under the scene's light) are seamless generated textures that load only with the scene; the card stock stays procedural. The canvas reaches the window's sides and 320 px below its rail (clipped cleanly at its top anchor so the strap never pokes above the header or opening actions), takes no pointer so surrounding text stays live, and uses a hit pad the pass's size to take hold. It is antialiased on 1× screens only: at 2× its pixels smooth the edges, and multisampling the wider canvas cost six times the frame. Pulled down past its length, the strap stretches, harder the further it goes, up to about a card's width, and springs back when let go. A mouse takes hold at once; a touch takes hold after resting a quarter of a second, so a swipe still scrolls the page. A click or tap that does not drag follows the pass's link if it has one (the homepage pass links to `#bnp-paribas`; a Role story's pass is not a link and goes nowhere). The printed pass stays in the page, unseen, for its accessible name, link and keyboard focus ring. With no script, no WebGL or reduced motion, the printed pass is all there is. Where the scene will draw, the print never shows first: it waits unseen while the scene loads, and shows if the scene cannot draw, fails or takes more than 5 s. The scene is three.js, so it starts loading right after the first paint, fetches its textures in parallel with the scene chunk, yields between setup steps, and mounts only when its stage is near the view.
-
-## Controls
-
-One set on every page.
-
-| Control | Spec |
-|---|---|
-| Solid pill | On a panel. 44 px tall, 20 px side padding, Instrument Sans 15 px / 500. Fill is the panel's ink, text is its field |
-| Outline pill | On a panel. The same, with a 1 px outline; a 10% fill of the ink on hover |
-| Button | On the page. The same shape with a 1 px hairline/ink outline; fills with ink on hover. Copy morphs synchronously in place (`Copy` → `✓ Copied`) at one fixed width with zero layout shift |
-| Text link | Newsreader 19 px. The words are underlined in hair, turning ink on hover; the arrow is not underlined |
-| Row | The other projects and the 404's suggestions: bordered paper strips (`1 px solid var(--hair)`) with visible-at-rest `60 × 40 px` micro-thumbnails for secondary projects, name, line and metadata; the whole row takes the tint on hover |
-| Chip | 13 px / 500 to 600 in a round outline: a stack item, or a source in its colour |
-| Theme control | The live Eclipse SVG icon button (`eclipse-toggle.tsx`), borderless on the header ground (44 px hit target, soft hover tint and cobalt focus ring only, no outer ring at rest) |
-| Menu | Under 900 px: a 44 px hairline button that opens the section links as a list beneath the header |
-
-- **Hover** applies only to a hovering fine pointer. Arrows move 4 px.
-- **Press**: 0.97 scale over 150 ms. Reduced motion drops the scale.
-- **Feedback**: every control answers in 100 to 250 ms on `--out` and reverses from where it has reached.
-- **Focus**: one ring, 2 px cobalt at 3 px offset. On a coloured panel it takes the panel's ink.
-- **Targets** are at least 44 px, except links inside running text.
-
-## The header (every page)
-
-The name in Newsreader 500 at 20 px, a link to the homepage; the greeting with its live `GreetingScene` SVG glyphs; the five section links (Work, Things I make, How I work, Off the clock, Say hello) in a navigation landmark named "On this page"; and the borderless Eclipse SVG theme control. It sits over a subtle `1 px` grey hairline (`--hair`) and is 64 px tall. It is not sticky. On an inner page the links go to the homepage's sections. Under 900 px, where the full row no longer fits, the links are behind Menu; Escape or choosing one closes it. Without script the links show.
-
-**The greeting** is the existing one, whole: "Hello" before the clock is read and without script, then by the visitor's own time "Kettle’s on." (from 05:00), "Nearly five?" on a weekday or "Nowhere to be?" at the weekend (from 12:00), "Home yet?" (from 17:00), "Still up?" (from 22:00), with its small scene. The scene is icon-sized, drawn in a 30 × 22 box in one 1.8 line weight with only the detail that reads at that size ([#467](https://github.com/3ixas/eliasb.dev/issues/467), chosen by Elias on 19 November 2026 from three redraws): a prompt with a cobalt cursor for "Hello", a kettle, a clock a few minutes short of five, a table lamp with its light on, and the moon with two stars. The clock's pivot, the bulb and its light are the site's only amber (`--sun`). It is decorative; the words carry the meaning. Hover or focus adds "it’s HH:MM here in London", said in a status. It is one tab stop after the name with a 44 px hit area: a group named "Greeting" on a wide screen with a pointer, a button elsewhere. Its width is reserved for the longest line. It hides under 400 px.
+| Subject | Scene | Assembles | Object | Drawn back |
+|---|---|---|---|---|
+| BNP Paribas | The pricing engine: simulated paths to the horizon, "One price", the readout and Run again | From square tiles; then held while the engine runs 10, 100, then 1,000 paths | Chip | A pricer passing through the five phases into the engine |
+| Joveen | The shop on desktop and phone; page load as a filmstrip; the key API on stopwatches | Skeleton first, then paint | Stopwatch | A cross-section: front end, API, database |
+| Optegra | The homepage; Core Web Vitals as an iris | Through a lens, from fog into focus | Eye | Measured first, then built: p95 page load and consultation conversion |
+| Threshold | The jar filling as the steps advance | Thirteen slices drop in, then the jar draws up | Key | On paper first: the user stories and the slices |
+| Argus Risk | A rail of ageing price tags; New event | Streams in | Hourglass | The services and the stream |
+| Flowtime | The dial, driven by the focus slider | A timer's sweep | Tomato timer | The same session under two timers |
 
 ## The homepage, in order
 
 1. **Header.**
-2. **The opening**, one screen tall (`min(100svh − header, 900px)`): the opening line as the `h1`, "I build pricing and risk engines at BNP Paribas, and products of my own.", with a green underline on "BNP Paribas" and "products of my own." in cobalt; the supporting line in Newsreader 20 px, muted; the primary actions (`Work` / `Say hello` or equivalent concise pills); and **one Staff pass only — the current role (BNP Paribas)** — hanging directly from the header's `1 px` grey hairline at the right. Under 960 px the text sits above the pass, which hangs cleanly from a subtle rail hairline beneath the actions. No bottom metadata baseline (no location tag, stack tag, or `Work ↓` jump). Nothing of Work shows before a scroll at 1440 × 900 or 1280 × 720.
-3. **Work**: the title, with the subheading "History, then marketing, then code. Each move was towards the work I liked most." stacked directly underneath it.
-   - Every Work panel has one structure ([#458](https://github.com/3ixas/eliasb.dev/issues/458), refined 23 Nov 2026) and a subtle `1 px` grey hairline edge in both themes: the name leads, with the role over the dates directly under it; then the headline figure/well and evidence; then the story link.
-   - **BNP Paribas**, full width, green (`#00965e`, full-strength `#04140d` / `#03110a` ink). From 1000 px two columns: who and what on the left (the name, role and dates, "6 months" and "from never writing C# to shipping production code" in a light translucent stat well, "The BNP Paribas story →"), the evidence on the right (two comparisons in their own units — "Integrating a pricer" and "The competition dashboard's data load"). Narrower, it stacks in that order. The Monte Carlo simulation stays exclusively on its Role story ([#457](https://github.com/3ixas/eliasb.dev/issues/457)).
-   - **Joveen** (`#1a1a1f` dark slate) and **Optegra** (`#07535b` / `#006765` deep teal), side by side, crisp full-colour panels edged with subtle `1 px` grey hairlines in both themes: employer, role/dates, headline figure and label, a **compact 3-metric tray** (`520 ms → 230 ms`, `10 min → under 2`, `+30%`; `62% → 88%`, `−30%`, `+15%`; three columns from 360 px of tray width, three compact horizontal rows narrower so values never wrap awkwardly at 720–960 px or on phones), and the story link. The two share their rows from 720 px so trays and links stay level.
-4. **Things I make**: **Threshold** (`#c58f5e`) wide with an inline `London / Basel / Zurich` city URL switcher in the left column (closing the empty ochre left void and updating a live preview URL that links to that scenario on Threshold, marked `↗` in a new tab, and stays a working link for London without script); **Argus Risk** (`#4f86f7`) and **Flowtime** (`#2a211b`) side by side, level (see "The Work archive"). All three retain their full signature colours and stage their complete, uncropped screenshot inside a **concentric optical bezel** (`24–28 px` panel → `16 px` bezel → `10–12 px` image) tuned per field so dark UIs stay sharp and separated. The other projects (`Home Secretary`, `Risk Event Tracker`, `Ask Professor Past`) sit on bordered paper strips (`1 px solid var(--hair)`) with visible-at-rest `60 × 40 px` micro-thumbnails, newest first, followed by the link to the Work archive with the true count.
-5. **Where I'm headed & How I work**: grouped inside one **full-bleed warm-linen tonal band** (`--band`: `#e4e1da` light / `#14151a` dark, edged top and bottom by `1 px` grey hairlines):
-   - **Where I'm headed**: asymmetric `4 / 7` bordered paper panel (`--paper` on `--band`). Title and lead on the left; three parts on the right, each with a source-coloured chip (`Optegra`, `BNP Paribas`, `Threshold`), its heading, its "So far" line, and its bespoke drawn SVG proof (`where-im-headed.tsx`, [#459](https://github.com/3ixas/eliasb.dev/issues/459)): a split test for Optegra, six months from a hollow zero to production code for BNP Paribas, and 57 ticks leading to one filled live mark for Threshold. Each drawing takes its source's thread colour where it holds 3:1 against paper, else cobalt, never relies on colour alone, and is hidden from assistive technology because its line already says it.
-   - **How I work**: 2 × 2 bordered paper cards (see "How I work's cards"), each with its own distinct bordered inset proof tray so no two cards share the same visual shape and the 57-tick drawing is never repeated.
-6. **Off the clock**: one bordered paper panel containing **nested stone rows** (`--page` fill inside `--paper`, edged with subtle `1 px` grey hairlines), each with its Newsreader 20 px heading in a left margin column from 960 px (`184–232 px`) and content on the right (stacking under 960 px):
-   - **Today’s workout**: today’s session above a calm, scannable **7-day weekly schedule** of compact day tiles (`Mon · Upper`, `Tue · Lower`, `Wed · Zone 2`, `Thu · Upper`, `Fri · Lower`, `Sat · Rope`, `Sun · Bike`) with today highlighted — static display with no click-to-preview buttons and no redundant summary/instruction line — beside the Central London running photo (tap/click to enlarge full-size in the lightbox with `cursor: zoom-in` and zero visible `Enlarge ↗` copy).
-   - **On my shelf and screen**: book and film covers side by side as prints (112 px; 88 px under 960 px) lifting 3 px on pointer hover.
-   - **Odd but true, from this week in history**: an enlarged framed 3:2 illustration (`~216–280 px` desktop, full width on phones) that also opens full-size in the lightbox on click/tap (`cursor: zoom-in`, zero visible `Enlarge ↗` copy; an oddity with no picture shows its year in the frame, and a week with no pictures has no frame), date, fact, and an outline pill (`1 of 3`) stepping to the next oddity in place.
-   - **GitHub, the past year**: title in the left margin column matching the rows above, giving **What I’m building now** (`ekit` — live mark, repository name, and GitHub description) a full-width horizontal strip directly above the contribution grid.
-   - A stale feed says "From Goodreads, as of 2 Nov"; a feed that is down shows its authored fallback, and the panel keeps its shape.
-7. **Say hello**: full-bleed `--band` closing band under a subtle `1 px` grey hairline, ending every page.
+2. **The opening**: the opening line as the `h1`, with a drawn pen underline in BNP Paribas green on "BNP Paribas" and "products of my own." in cobalt; the supporting line; the actions, Work and Say hello (Say hello as a cobalt link); and the live **Staff pass** on its lanyard, at the right from 1025 px and under the words on a rule narrower, with 324 px kept under the rule for it. The opening draws nothing else.
+3. **Work**: the heading, then a staggered gallery of three pictures, BNP Paribas, Joveen and Optegra. Pictures span six to eight of twelve columns and alternate sides. BNP Paribas is first and given the most room, and is the only **held scene**: from 1025 px, with motion, it holds for 0.8 of a screen while its paths run.
+4. **Things I make**: the heading in the gallery's run, then Threshold, Argus Risk and Flowtime as pictures; the other three projects as rows with a thumbnail, newest first; then the archive link with the true count.
+5. **Where I'm headed**: the lead, whose three phrases each light their part of a strand below; the three parts, each with its heading, line and story link. Its anchor stays `#how-i-work`.
+6. **Off the clock**: the running photo (it opens larger); the training week, whose days can be pressed or dragged to show that day's session, with the heading saying the day; the book and the film, each a picture; this week in history, whose date is a calendar leaf that turns to the next fact; the GitHub year with **Now making**. Every item is live with a fallback, and stale data says where and when it is from. It follows the theme.
+7. **The receipt**: one line above Say hello that keeps the visit's count: paths priced, objects found (a drawn socket for each of the seven), flags flipped, and New seed, which runs the engines again.
+8. **Say hello.**
 
-Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`.
+Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each picture in Work keeps its employer's slug as its id.
 
-## Figures
+## Finds, objects and the receipt
 
-- **Employer** (a Work panel's name): Newsreader 400, `--type-employer` (`clamp(36px, 3.6vw, 52px)`), with the role over the dates at 18 px directly under it, a line each. It is the first read of a Work panel.
-- **Display figure**: Newsreader 500, `--type-figure` (`clamp(28px, 2.6vw, 38px)`), lining tabular figures, with its label in Newsreader 18 px beneath. One per panel, a clear step under its employer ([#458](https://github.com/3ixas/eliasb.dev/issues/458)). BNP Paribas's is "6 months" at `clamp(26px, 2.4vw, 34px)`.
-- **Comparisons, each in its own unit** ([#456](https://github.com/3ixas/eliasb.dev/issues/456)): the drawing says what the number says. A latency is two bars over a tick every 100 ms. Working days are same-size squares, grouped in working weeks: ten against two. Minutes are a tick a minute on the pair's one scale, every fifth taller; the minutes it took are full height, and the uncertain minutes of a range ("30–40") or a bound ("under 5") are short. A rate is one 0 to 100 axis with before filled to its mark and the gain to after solid between the marks. A change in per cent with no absolute is before at 100 against after to scale. Before is soft and after solid (white on BNP Paribas's green, the panel's ink elsewhere, cobalt on paper); bars are thin before and thicker after. Both sides are named (copy in `docs/content/redesign-copy.md`) and the values are written out. Every amount is the content's own, checked against its words.
-- **The simulation** ([#457](https://github.com/3ixas/eliasb.dev/issues/457), legibility tuned 23 Nov 2026): on the BNP Paribas Role story, under The role, on a bordered panel in BNP Paribas's colour (the homepage's panel stays a summary like Joveen's and Optegra's). Illustrative simulated paths from "Today" to "Horizon" on clearly legible hairline axes across the panel, under a small heading that names what it shows ("How the pricing engines work", set as the comparisons' headings are). Background walks stay visibly crisp at rest rather than vanishing into the green; three stand out in the panel's full-strength ink (10th, 50th and 90th percentiles, showing the spread). Each endpoint is a dot stacked in its right-edge histogram band, the mean's band white. A dashed white line at their mean is labelled "One price" at its end (above its end on a phone). Under it: "Run again" (outline pill), Paths (`10`, `100`, `1,000` segmented control), and a live tabular **`10th–90th spread`** readout: the gap between the run's 10th and 90th percentile endpoints, recomputed on every run. More paths steady the estimate from run to run; they do not narrow the spread, which the market's volatility sets. At 1,000 a dot stands for ten walks. A screen reader is told each new run's paths, price and spread. It says it is illustrative in its accessible description. It appears only on the BNP Paribas Role story.
-- **The flag** (BNP Paribas's Role story, and in compact interactive form on How I work's third card): two lanes, the live path as a solid line and the new path as a dashed one behind a switch that is off, "off by default". It is a switch you can flip ([#461](https://github.com/3ixas/eliasb.dev/issues/461)): a `button` with `role="switch"`, named by the new path's words and described by "off by default", 44 px around the drawn switch, in the panel's ink with the panel's ring. Switched on, the new path is solid and today's dashed, and a request (a dot in the panel's ink) travels the path taken over 0.9 s; the next on the new path is served from the cache, a third of the time. Switched off, a request takes today's path. Each trip is one value arriving; a switch mid-trip starts the new trip. With reduced motion the lanes change and no request travels; without script it is the still figure, drawn off.
-- **Screenshots and tap-to-enlarge imagery**: each product screenshot is caught at the state that tells its product's story (an answer, a break earned, a request and its response), never an idle screen or a list of routes, at 2× ([#460](https://github.com/3ixas/eliasb.dev/issues/460)). Inside a featured project panel or case study stage, screenshots sit **whole and uncropped** inside a concentric optical bezel (`24–28 px` panel → `16 px` bezel → `10–12 px` image) rather than bleeding off an edge; in a long-form column they take `16 px` with a subtle hairline edge. In a long-form column — and for Off the clock's running photo and history illustration — an image is also a button (`cursor: zoom-in`, accessible `aria-label`, no visible `Enlarge ↗` helper copy) that grows from where it sits into a modal large view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)): on touch devices the large view sits in a scrollable, pinch-zoomable stage where a double tap zooms to the point tapped (2× to 2.5×), a single tap on the image stays open, and Close or a tap outside dismisses while the page behind stays still; with a pointer a click anywhere or Esc closes it and focus returns to the button.
-- **Evidence figures**: a value in Newsreader 500 at `--type-figure` over its label in 14 px. In a Role story's hero banner, from 720 px, the value is `clamp(28px, 2.4vw, 34px)` and stays on one line ([#540](https://github.com/3ixas/eliasb.dev/issues/540)). Under 720 px the cards are two across, and an odd last card fills its row.
+- **Seven objects** count: one on each of the six homepage pictures, and the data file on the BNP Paribas Role story. Finding one fills its socket on the receipt and on the Staff pass's back; with all seven found they are pins on the pass. The count lasts for the visit, across both pages.
+- **Each other page has an object of its own** that turns a scene to its drawn back (Joveen's shopping bag, Optegra's eye chart, Threshold's moving box, Argus Risk's price tag, Flowtime's cup). These are not counted, so the receipt and the pins stay at seven.
+- **Small finds** sit in pictures and prose, each answering to its own gesture (press, hold or drag), and no two on a page alike: the pencil that writes Threshold's PRD line, the strand phrases, the training week, the history leaf, and the finds the Role story and case study references list.
+- An object or find is always a real control: named, reachable by keyboard, at least 44 px unless it is a phrase inside running text, and complete with reduced motion and without script (without script, a picture shows its front and nothing hides content).
 
-## How I work's cards
+## The staff pass
 
-Set inside the full-bleed `--band` tonal band as a **2 × 2 grid** (stacking to one column under 720 px) of bordered paper cards (`1 px solid var(--hair)`, `16 px` radius). Each card leads with its habit in Newsreader 500 and concise Instrument Sans story with the proof phrase highlighted in a soft cobalt tint, followed by its own **distinct bordered inset proof tray** (so the four cards never look like a repetitive wall of identical tiles and never repeat Where I'm headed's 57-tick drawing):
+A laminated ID card on a woven two-ply lanyard from a metal clip. It is an object, so it keeps its printed colours in both themes; its stock is a step darker in dark.
 
-1. **Start from a real problem:** `Threshold` and `Flowtime` micro-screenshot pills with their colour swatches, linking directly to their case studies.
-2. **Write it down first:** `57` serif numeral, a 13-slice stepped bar, and a direct `Threshold’s PRD, 16 Apr 2026 →` link inside the tray.
-3. **Ship it so it’s safe to undo:** an interactive accessible `Off / On` `role="switch"` wired to live `Today’s path` and `New cached path` routing chips that flip state when toggled.
-4. **Measure whether it works:** bold `+15%` serif figure over proportional Before / After bars.
+- **Print**: the employer's band in its colour, the white-tux portrait (`public/profile/elias-evening.webp`; greyscale on a returned pass), "Elias Bennett", the role and the dates, and the status: "Valid · present" with a hologram on the current pass, "Returned" on a past one. Who and when, never results. Every text on it is at least 13 px.
+- **The drawn back**: a hole punched for each month of the role (this month ringed on the current pass), and seven sockets that fill with found objects. A returned pass's back has its own months.
+- **Where it hangs**: the homepage opening (BNP Paribas, current) and each Role story beside its title (that employer's pass). The lanyard is plainly visible and runs out of view at the top; on a phone about 150 px of strap rises from the opening's rule.
+- **Handling** (CLIMB round 14): the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. Only the card as drawn and a band along each strap take a touch, so a swipe beside the pass scrolls the page. A press that lifts within 10 px turns it; one that moves further takes hold, and the card follows within a clamp, swinging and tugging on a spring. Pulled down past 0.3 of the card's width, it switches the theme once. Every end of a hold goes through one release, with a 1 s watchdog and a spring home, so it can never stay held. The focus ring is drawn on the card and follows it.
+- **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
+- **One input and spring module** drives the Staff pass and the Visitor pass. The Visitor pass lets a vertical swipe on it scroll (`touch-action: pan-y`); whether the Staff pass does too is settled when that module is built (Take D 3).
 
-## Long-form pages: Role stories and case studies
+## The header (every page)
 
-- **A Role story's opening**: a coloured employer hero banner edged with a subtle `1 px` grey hairline holding "← Work"; the employer as the `h1` (`--type-title`, `clamp(40px, 4.4vw, 64px)`, or `clamp(32px, 3.6vw, 52px)` for a name over 24 characters, so Optegra Eye Healthcare & Kensington Medical fits at 320 px); role, dates and setting on one line; the summary as the lede (`clamp(19px, 1.5vw, 22px)`); and a bordered evidence strip — beside that employer's real hanging **Staff pass** (`PassLight` + `StaffPass`, hanging from the header's `1 px` hairline at the right from 960 px, and from a quiet rail hairline beneath the coloured hero banner under 960 px).
-- **A case study's opening**: a **lifted open-ground header** matching Role stories' rhythm ("← Things I make", title, outcome, stack chips, Live site and Code actions, and four bordered evidence cards on `--page`), followed directly by a **full-width project-colour exhibition stage** holding the complete, uncropped screenshot in a concentric optical bezel (zoomable on click/tap). This replaces the tall full-colour `.case-open` opening slab so visitors reach the product and story immediately.
-- **Sections and chapter rail**: from 960 px, a **sticky left chapter rail** (plain section titles, zero chapter numbers; active chapter highlighted in a lifted bordered paper pill with a cobalt dot) beside the right reading column (prose measure ≤ 640 px, figures up to 760 px). Under 960 px the rail collapses cleanly above/between sections. Structured Problem and Decision entries sit in tonal bordered paper cards (`1 px solid var(--hair)`). Paragraphs are Newsreader 19 px (18 px under 720 px) at line height 1.5. No section numbers, and no "Summary" heading.
-- **Figures** sit in the text column with a 14 px muted caption, 24 px below a panel so it clears the panel's shadow. A Role story's flag and comparisons are on a bordered panel in the employer's colour. Each Role story draws every number in its evidence once, under What changed, each in its own unit ([#461](https://github.com/3ixas/eliasb.dev/issues/461)); a change in per cent is drawn from 100, with no words on its before side. Printed artefacts such as BNP Paribas's `_nology` Take Ownership certificate sit on a neutral archival mat so they separate cleanly in both themes.
-- **A working figure** ([#462](https://github.com/3ixas/eliasb.dev/issues/462)) is a slice of the product a visitor can use where the prose says what it does: a lit surface of paper tinted with the project's colour (13%), rising off the page as every panel does, 16 px corners, its caption 24 px beneath, taking the text side's width. The project's full colour is only on what a visitor presses: each control is a raised key in the project's field and ink, lit along its top with a short cast shadow, pressing to 0.97 and turning over to the project's ink with its colour as the words when it says "Copied". So a figure never melts into the project's own full-colour panels around it (Elias, 18 November 2026). The server draws it at its start, laid out as it will work, so first paint never waits and nothing moves when it starts working; its script loads as it nears the view (within 600 px). Without script it is the screenshot it stands in for, with that screenshot's caption. **Threshold's link** sits under "The link is the save file.": City, District and Place (Threshold's own options) as keys over a drawn address bar holding the live link, with synchronous `Copy link → ✓ Copied` and a direct **`Open this scenario ↗`** external link (`target="_blank"`, `rel="noopener noreferrer"`) side by side directly beneath it, opening Threshold with the chosen query. A value never breaks across lines; the link breaks between its parts, and the address keeps room for the longest link (two lines where the sticky chapter rail narrows the column, three under 720 px, four under 360 px) so the action row stays put as choices change. A choice rewrites the link at once; the part that changed arrives in 200 ms on a wash of Threshold's colour that fades over 1.2 s, and a new city starts on its first district, as Threshold does. The link is announced politely. Copy link copies the working link, which opens Threshold on those choices; if the clipboard is refused it selects the link. Reduced motion: the link changes with no motion.
-- **Argus Risk's numbers with their history** ([#463](https://github.com/3ixas/eliasb.dev/issues/463)), the second working figure, under "Show the number with its history.": three positions' unrealised P&L in USD, each a disclosure (a `button` with `aria-expanded`, never a hover; it rises into a key in Argus's colour while open) that opens on the price tick it came from and that price's age. The age is text, updated once a second only while its number is open and on screen; past 5 whole seconds it reads "Stale", Argus's own threshold. New event, a key, brings the next price for the oldest position, opens it, and says so politely; the changed number and price arrive as Threshold's link does. The data is illustrative, in Argus's shapes, and the list's description says so.
-- **Flowtime's break that follows the focus** ([#464](https://github.com/3ixas/eliasb.dev/issues/464)), the third working figure, under "Count from a fixed point, and ask instead of guessing.", beside its point "The break follows the focus.": a native range for How long you focused (5 to 90 minutes, a minute a step, 45 at the start), a 44 px row whose thumb is a key in Flowtime's colour and whose track fills in cobalt to the thumb. Beneath it two rounds, each a Focus and a Break in #456's minutes on the slider's one 90-minute scale: Flowtime's, solid in cobalt, its focus the slider's value and its break Flowtime's own rule (a fifth, rounded up to the minute); and a Pomodoro's 25 and 5, soft. The round is named once and its minutes carry the weight. The slider is announced as both numbers ("45 minutes of focus, a 9-minute break"); a changed number stays put while the wash Threshold's link uses replays behind it, with no fade, so a run of steps never blinks it out, and the ticks follow in 150 ms. Flowtime's Decisions had no screenshot, so without script the figure is its own still, held at 45 minutes. Reduced motion: the ticks jump to length. Forced colours: the track in GrayText filled in Highlight, the thumb Highlight ringed in CanvasText.
-- **The PRD** is a paper card: the quote in Newsreader at `clamp(20px, 1.7vw, 24px)`, its opening mark hanging in the card's margin in cobalt at 2.2 times the quote's size (`clamp(44px, 3.74vw, 53px)`), as a printed pull quote's does, and its source and date beneath. The colour marks the words, not the card.
-- **Ending**: the next role or project as a panel in its own colour ("Next role" or "Next project" with its line at the left, the name large at the right), then Say hello. The last Role story (Optegra) ends on "← Work"; the last case study (Flowtime) ends on a bordered paper "All projects" panel ("Things I make →") linking to `/things-i-make`.
+Fixed at the top. The name in Newsreader 500 at 20 px, a link to the homepage; the greeting with its scene, a button that says the time in London; the five section links (Work, Things I make, Where I'm headed, Off the clock, Say hello) in a navigation landmark; and the Eclipse theme control. Once the page has scrolled, its parts sit on paper pills; it hides on the way down and returns on the way up, and is hidden while the held scene holds. On an inner page the links go to the homepage's sections.
+
+- **Under 900 px** the links are behind the menu: a drawn miniature of the page, with no word on screen (its name is "Menu"), that opens the five sections as rows, each with its section's small drawing. Escape or choosing one closes it and returns focus. Without script the links show.
+- **The greeting** is the existing one, whole: its lines by the visitor's time, its icon-sized scene in one line weight (the clock's pivot, the bulb and its light are the site's only amber, `--sun`). It shows at every width, tightened under 420 px.
+- **Eclipse**: a sun while light and a crescent moon while dark, redrawn, with no ground at rest; it keeps its focus ring. Pulling the pass down is a second way to switch.
+- **Arrival on load**: the hairline and name, the greeting draws, the opening line reads in word by word, the pass drops onto its lanyard and settles, then the line and actions rise; the page is readable by 1.3 s, with no layout shift. The content is in the HTML throughout.
+
+## Controls
+
+| Control | Spec |
+|---|---|
+| Button | 44 px tall, 20 px side padding, Instrument Sans 15 px / 500, a 1 px outline at 3:1; fills with ink on hover. A changing label (Copy → Copied) keeps one width, with zero shift |
+| Text link | Newsreader; the words underlined in hair, turning ink on hover; the arrow is not underlined |
+| Row | Things I make's other projects: thumbnail, name, line and arrow; the whole row takes the tint on hover |
+| Chip | 13 px / 500 to 600 in a round outline: a stack item |
+| Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch |
+| Object | A button with `aria-expanded`, named as the copy deck gives it ("Look behind the {subject} picture" and, open, "Turn back the {subject} picture" on the homepage; each long-form object has its own pair) |
+
+- **Hover** applies only to a hovering fine pointer. Arrows move 4 px.
+- **Press**: 0.97 scale over 150 ms. Reduced motion drops the scale.
+- **Feedback**: every control answers in 100 to 250 ms on `--out` and reverses from where it has reached.
+- **Focus**: one ring, 2 px cobalt at 3 px offset; on a picture's field, its ink.
+- **Targets** are at least 44 px, except phrases inside running text.
+
+## Long-form pages
+
+- **A Role story** (`/work/[employer]`): `← Work`, the employer as the `h1`, the role and dates, the summary as the lede, and that employer's Staff pass hanging beside them, handled as on the homepage. No banner, evidence strip or chapter rail. The chapters keep their order and titles in narrow, off-centre prose that alternates sides with drawn scenes in the employer's colour. Every number in its evidence is drawn once, in its own unit and to scale, with its scale caption. BNP Paribas's story carries the simulation and the seventh object; Joveen's and Optegra's carry their own object. Small finds sit in the prose.
+- **A case study** (`/things-i-make/[slug]`): opens with its words above its homepage picture, which follows large and playable at the frame's width: "← Things I make", then the title with the meta, lede, stack chips and actions beside it (stacked under the title from 900 to 1100 px). Under 900 px the order is title, meta, picture, lede, actions. Threshold's calculator runs the product's own calculation, Argus Risk's numbers show the price they came from and its age, and Flowtime's dial follows the focus slider. The chapters read underneath with a few drawn scenes; a sentence can set the opening picture to the state it describes, with "Back to {chapter}" to return. Threshold's working link stays in the body, under "The link is the save file.". Its own object and small finds as above.
+- **Endings**: the next role or project as a **panel** in its own colour ("Next role" or "Next project" and its name), then Say hello. The last Role story (Optegra) ends on `← Work`; the last case study (Flowtime) ends on an "All projects" panel to `/things-i-make`.
+- Prose is Newsreader 19 px (18 px under 720 px) at line height 1.5. No section numbers.
 
 ## The Work archive
 
-`/things-i-make`: the `h1` and its note, then every project as a panel, three across (two under 1260 px, one under 720 px). The three with case studies take their colours; the others are on paper and link out. In the archive and the homepage's Argus Risk and Flowtime pair, every bezel has one shape (8:5) with its screenshot whole and centred inside at its own ratio, and from 720 px panels in a row share their text and screenshot rows, so bezel tops and bottoms are level ([#541](https://github.com/3ixas/eliasb.dev/issues/541)). The first screen's three screenshots load at once, the first ahead of the other two. Filters (Products, Systems, Experiments) appear once there are more than ten projects, as outline pills.
+`/things-i-make` is one page, the archive and the index of Elias's projects (`/work` redirects to it): the `h1` and its note, then every project on a timeline, newest first.
+
+- **The strand** runs from a red push pin under the title through each year's tag and down past every project in that year, and inks in as the page is read, down to a line about two thirds of the way down the screen. Reaching a tag, the tag swings and a soft glow rises behind it; reaching a project, its knot and its tile on the tag take the project's colour.
+- **A year tag** is a drawn paper card on a string, resting a degree or two off square, with one tile per project that year; it is the year's `h2`, and project names are `h3`. The year leaves each project's meta line. Tags alternate sides and never overlap the previous year's last picture.
+- **Every project is a picture** that assembles its own way. Threshold, Argus Risk and Flowtime are their homepage pictures; Home Secretary (a pinned noticeboard), Risk Event Tracker (a request sent and its 201 returned) and Ask Professor Past (an answer written by a quill) have scenes their own object replays, with no drawn back.
+- **From 1025 px** the strand drops into the gutter between each picture and its words and ties to the picture's edge with a knot. A year shows its first four projects in full, then hangs the rest in rows of two or three from a level run of strand. **Narrower**, each picture is inset from alternate sides and the strand runs down the open lane; rows dissolve into the lanes.
+- **Filters**: with more than ten projects, All, Products, Systems and Experiments appear as outline pills under the note. A filter keeps the timeline: projects of other kinds leave it, a year with none left leaves with them, and the strand runs through what remains, newest first. With ten or fewer there are no filters.
 
 ## The Résumé
 
-An A4 sheet lying on the desk (`resume.css`, [#468](https://github.com/3ixas/eliasb.dev/issues/468)), set in the site's own faces: Newsreader for the name, the summary line and the quiet left-margin section titles; Instrument Sans with tabular figures for everything else, with hairline rules between sections and 12 mm / 13 mm A4 margins. It stays light paper in both themes, prints exactly what it shows, aims for one A4 page (never more than two), and regenerates `public/Elias-Bennett-Resume.pdf` with embedded fonts and live links (`pnpm resume:pdf`, held by `verify:resume`). The page around it takes the header, the page colour and Say hello. Download PDF is the Button and sits on the sheet's edge.
+`/resume`: an A4 sheet of white paper (`#ffffff`) on the desk, in both themes, set in Newsreader and Instrument Sans. The name is larger with a cobalt pen line; experience runs down a strand with a knot and a date tag per job; Awards, Skills and Education sit in three columns at the foot and stack on a phone.
+
+- **Each subject's object** sits on the sheet, screen only: each employer's pass hangs from the strand under its date tag, and Threshold's jar, Argus Risk's tag and Flowtime's dial stand beside their projects. Each is a link to its story, named by its subject and outside the Tab order (the text link is the keyboard's stop). They are the live components, not stills. On arrival the passes drop onto the strand in order; under a hover, or while its text link has focus, an object lifts or swings. At rest nothing moves.
+- **Screen and print share words, order and links, not spacing**: the screen sheet is roomier and slightly taller than A4. In print each project has a knot in its colour in its object's place, "Illustrative" never prints, and the page is one A4 sheet. `pnpm resume:pdf` regenerates `public/Elias-Bennett-Resume.pdf`, held by `verify:resume`.
+- From 1100 px the sheet sits off-centre with Download PDF beside it; on a phone it keeps a paper edge and margin in both themes. The page around it takes the header, the page colour and Say hello (without its Résumé link).
 
 ## The 404
 
-The `h1`, "This page doesn’t exist.", and its line. Then the visitor pass, the page's one object ([#470](https://github.com/3ixas/eliasb.dev/issues/470), chosen by Elias on 19 November 2026 from three placements): a staff pass's card at 184 px, small and still, with no lanyard, no 3D scene and no drag. It prints "Visitor" in ink on a band of the card stock under a hairline, a grey silhouette where the portrait would be, the address asked for, struck through and shortened in the middle to the pass's text limit (32 characters, three lines at most), and "Not on file". It has no barcode. It is a picture (`role="img"`) named by its print with the whole address; it keeps its printed colours in both themes and in forced colours. "404" sits in cobalt at its foot. Without script the pass prints no address. Then "Try one of these" and the five homepage sections as rows, with the copy deck's lines.
+The `h1`, "This page doesn't exist.", and its line. Beside them the **Visitor pass** hangs on a lanyard (at `min(304px, 100vw − 72px)` on a phone): it prints "Visitor", a grey silhouette, the address asked for, struck through and shortened to the pass's text limit, and "Not on file", with "404" in cobalt by its corner. It drops in on arrival, glances at its back once fully in view, and turns, like the Staff pass, to show the five sections as links on its back. The same five follow as a list, each with the menu's drawing of its section. Without script the pass is a picture named "Visitor. Not on file." and prints no address.
 
 ## Say hello
 
-In a full-bleed `--band` closing band under a subtle `1 px` grey hairline (`--hair`): the title; the email in Newsreader 300 at `clamp(28px, 3.4vw, 48px)` with a cobalt underline, and a synchronous morphing `Copy → ✓ Copied` button (fixed width, zero shift); then Résumé (omitted on `/resume`), GitHub and LinkedIn in Newsreader 18 px. If the browser refuses the clipboard, Copy selects the address. No page has any other footer.
+The closing scene of every page, after everything else: the title, the email at display size with its cobalt underline, and Copy (→ Copied, at one width, selecting the address if the clipboard is refused); then Résumé (left out on `/resume`), GitHub and LinkedIn, each under a small drawn object of paper and brass (a clipped sheet, a tag, a calling card; never a logo). From 1280 px it is two columns, the email at the left and the three at the right. Its ground has soft glows of cobalt, brass and pale light, values in `2026-12-07-endings/final/NOTES.md`; text over them holds at least 9:1 measured on rendered pixels, and every mark 3:1. No page has any other footer.
 
 ## Share cards and favicon
 
-- **Share cards** ([#469](https://github.com/3ixas/eliasb.dev/issues/469), refined 23 Nov 2026): one template on 1200 × 630 with the same outer margins (`64 × 80 × 68 px`; for hanging passes, the 80 px right margin is measured to the printed card's edge while its soft shadow sits inside the margin and its lanyard meets the top edge), Newsreader at the left and "ELIAS BENNETT" at the foot, carrying each page's object on the right. The homepage's card (and any page without its own) sets the opening line on the page colour (`#eeede9`) with "products of my own." in cobalt (`#2443d6`) beside the single current BNP Paribas Staff pass hanging from the top edge (matching the single-pass opening). A Role story's card takes its employer's field and ink with that employer's pass hanging on the right. A case study's card takes its project's field and ink with its `#460` screenshot framed at 16 px radius on the right. Passes and screenshots are committed still PNGs under `public/share/` (`pnpm share:assets`), held fresh against live pass content, `tokens.css` and source screenshots by `verify:share-assets` (Satori cannot run the CSS pass and `resvg` drops WebP). Every text pair holds WCAG 2.2 AA (4.5:1) on its field. The Résumé sheet is never drawn on a card.
-- **Favicon** ([#469](https://github.com/3ixas/eliasb.dev/issues/469), chosen by Elias on 22 November 2026 from two candidates at 16, 32 and 180 px): an outlined Newsreader 18pt SemiBold "E" in today's cobalt (`#2443d6`) on paper (`#fbfbf9`) with a hairline tile edge (`src/app/icon.svg`), switching via `prefers-color-scheme: dark` to `#8c9eff` on `#0d0d0f`, paired with a 32 px PNG fallback (`src/app/icon1.png`) for Safari and a 180 px full-bleed Apple touch icon (`src/app/apple-icon.png`). Bricolage Grotesque and `#2340ff` are banned by `verify:retired`.
+- **Share cards**: 1200 × 630. The seven inner cards put one large object at the left and the page's words in a column from x 600 (so a centre-square crop keeps the name), "ELIAS BENNETT" at the top of the column; the homepage card keeps its headline at the left from x 80, "ELIAS BENNETT" at its foot, with the BNP Paribas pass hanging at the right. All use Newsreader 400 only and still images only, so the production renderer draws them. Eight cards: the homepage, the three Role stories (their passes), the three case studies (Threshold's jar, Argus Risk's tags with "Illustrative", Flowtime's dial) and Things I make (a year tag); the Résumé and the 404 use the homepage's. Each keeps its page's field and ink at AA. The stills live in `public/share/` with a manifest, held fresh by `verify:share-assets`; the year tag dates its card and is recaptured when the timeline changes.
+- **Favicon**: an outlined Newsreader 18pt SemiBold "E" in cobalt (`#2443d6`) on paper (`#fbfbf9`) with a hairline tile edge (`src/app/icon.svg`), `#8c9eff` on `#0d0d0f` in dark, with a 32 px PNG fallback and a 180 px Apple touch icon.
 
 ## Tokens
 
-Dark follows the device unless a visitor has chosen. Once script runs, the theme controller decides and a change crossfades.
+Dark follows the device unless a visitor has chosen. Once script runs, the theme controller decides, and a change crossfades.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
 | page | `#eeede9` | `#0d0d0f` | Page background |
-| band | `#e4e1da` | `#14151a` | Full-bleed tonal band (Where I'm headed & How I work; Say hello) |
-| paper | `#fbfbf9` | `#19191c` | Panels and cards that follow the theme |
+| band | `#e4e1da` | `#14151a` | Say hello's ground, under its glows |
+| paper | `#fbfbf9` | `#19191c` | Cards and pills that follow the theme |
 | ink | `#141416` | `#f0efeb` | Text |
 | muted | `#5f5e5a` | `#a3a29c` | Secondary text |
-| hair | ink at 14% | ink at 16% | Hairlines, header/band rules and subtle 1 px outlines (not text) |
+| hair | ink at 14% | ink at 16% | Hairlines and 1 px outlines (not text) |
 | tint | ink at 5% | ink at 7% | Hover fills |
 | cobalt | `#2443d6` | `#8c9eff` | The accent |
 | green | `#00965e` | `#3ecf8e` | BNP Paribas's green as a mark on the page |
 | GitHub year, 0 to 4 | tint, `#a8e6c4`, `#5fcf98`, `#1fae70`, `#00804f` | tint, `#1e5c42`, `#23845a`, `#2fb078`, `#46d996` | Contribution levels |
 
-**Employer fields** (field, ink): BNP Paribas `#00965e`, `#04140d`; Joveen `#1a1a1f` (lifted from `#0b0b0c` with a subtle `1 px` grey hairline edge so it never melts into `#0d0d0f` dark ground), `#f4f4f2`; Optegra `#07535b` (or `#006765`), `#f0fbf9` / `#ffffff`. **Project fields**: Threshold `#c58f5e`, `#1a1714`; Argus Risk `#4f86f7`, `#060a14`; Flowtime `#2a211b`, `#ece4d8`. They are data on each Role story and project, and a coloured panel keeps its field in both themes with a subtle `1 px` grey hairline edge. Lanyards: BNP Paribas `#0b6b47`, Joveen `#2b2b2d`, Optegra `#00aa90`.
+**Employer fields** (field, ink): BNP Paribas `#00965e`, `#04140d`; Joveen `#1a1a1f`, `#f4f4f2`; Optegra `#07535b` (or `#006765`), `#f0fbf9` / `#ffffff`. **Project fields**: Threshold `#c58f5e`, `#1a1714`; Argus Risk `#4f86f7`, `#060a14`; Flowtime `#2a211b`, `#ece4d8`. They are data on each Role story and project, and a field keeps its colour in both themes. Lanyards: BNP Paribas `#0b6b47`, Joveen `#2b2b2d`, Optegra `#00aa90`.
 
-Every text pair passes WCAG 2.2 AA, measured on the rendered page and on every panel field.
+**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (values in `take.css`; Take D 1 makes them tokens). Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
 
 ## Colour rules
 
-- **Cobalt** marks "products of my own.", the email's underline, focus, the habit cards' rule, the PRD's opening quote mark, highlight and proof, and the after side of a comparison on paper.
-- **Green** on the page is only the underline on "BNP Paribas". BNP Paribas's panel and pass carry it as their field.
-- **Employer and project colours** are whole panels, pass bands, lanyards, source chips, and a working figure's tint and keys. They are never text on the page, and never a stripe along one edge of a panel.
+- **Cobalt** marks "products of my own.", the opening's Say hello link, the current section's line under its heading, the email's underline, the Résumé's pen line, focus, and the after side of a comparison on paper.
+- **Green** on the page is only the pen underline on "BNP Paribas". BNP Paribas's picture and pass carry it as their field.
+- **Employer and project colours** are whole pictures and their scenes, pass bands, lanyards, the strand's knots, a year tag's tiles and glow, and a working figure's tint and keys. They are never text on the page, and never a stripe along one edge of a block.
 - **GitHub's greens** appear only on the GitHub year.
-- **Colour never carries meaning alone**: a bar has its value written, a level has a text alternative, a source chip has its name.
+- **Colour never carries meaning alone**: a bar has its value written, a level has a text alternative, a knot has its project's name beside it.
 
 ## Type
 
-- **Newsreader** (variable in weight and optical size) for the opening line, titles, figures, ledes, prose, the email, and the Résumé sheet's name, summary line and section titles. **Instrument Sans** for interface text, labels, captions, the stories on the habit cards, and the rest of the Résumé sheet (with tabular figures for dates and links). Both self-hosted through `next/font` (Newsreader as `src/app/fonts/newsreader/newsreader-var-latin.woff2`, Google's latin file instanced to the weights the site sets, 300 to 650, and cut to the characters it sets, both axes kept: 79 KB where the full file was 132 KB, so headings draw the same and the font weighs less on the first screen; `scripts/subset-newsreader.sh` rebuilds it, [#539](https://github.com/3ixas/eliasb.dev/issues/539)), with fallback faces scaled to their measured widths. No other face loads anywhere on the site ([#468](https://github.com/3ixas/eliasb.dev/issues/468)).
-- **Scale** ([#493](https://github.com/3ixas/eliasb.dev/issues/493)): display type stays Newsreader at about half its first size, so the largest step is 4× body, not 6×. Page titles `clamp(40px, 4.4vw, 64px)`; employer `clamp(36px, 3.6vw, 52px)`; opening line `clamp(32px, 3vw, 44px)` at line height 1.05 and −0.028 em; figures `clamp(28px, 2.6vw, 38px)`; section titles `clamp(28px, 2.4vw, 36px)`; panel titles `clamp(22px, 2vw, 28px)`; quote `clamp(20px, 1.7vw, 24px)`; lede `clamp(19px, 1.5vw, 22px)`; prose 19 px (18 px under 720 px); a point's lead 20 px; rows, links, names and Say hello's links one 18 px step; interface 15 to 16 px; small text 13 to 14.5 px.
-- **One floor.** Nothing a visitor reads is smaller than 13 px, on the page or printed on a pass.
+- **Newsreader** (variable in weight and optical size) for the opening line, headings, names, figures, ledes, prose, the email and the Résumé's name; **Instrument Sans** for interface text, labels, captions and the rest of the Résumé. Both self-hosted through `next/font` (Newsreader subset by `scripts/subset-newsreader.sh`). No other face loads anywhere.
+- **Scale**: page titles as each prototype sets them (a Role story `clamp(56px, 9vw, 132px)` at weight 400, Optegra's long title `clamp(44px, 5.2vw, 80px)`; a case study `clamp(56px, 7.4vw, 108px)`, `clamp(50px, 14vw, 88px)` under 900 px; the Work archive in the section-heading style at `clamp(44px, 2.8vw + 26px, 68px)`; the 404 `clamp(40px, 4.4vw, 64px)`; the Résumé's name 44 px, 38 px to 760 px); section headings `clamp(40px, 2.2vw + 26px, 58px)` at weight 500; the opening line, names, figures and ledes as the prototype sets them; prose 19 px (18 px under 720 px); interface 15 to 16 px; small text 13 to 14.5 px. `verify:type-scale` holds the tokens.
+- **One floor.** Nothing a visitor reads is smaller than 13 px: on the page, printed on a pass, on an object or in a drawn back.
 - **Figures** are lining and tabular wherever they are compared or roll.
-- **No italics for emphasis and no uppercase display.** Emphasis is colour (the opening line) or the highlight (a habit's proof).
-- **Lines of parts** (a role and its dates) wrap between parts; a dot never starts or ends a line.
+- **No italics for emphasis and no uppercase display.** Emphasis is colour or the pen underline.
+- **Lines of parts** (a role and its dates) wrap between parts; a date range breaks only after its dash.
 
 ## Motion
 
-- **Easings**: `--out: cubic-bezier(.22, 1, .36, 1)` for things that settle, `--spring: cubic-bezier(.3, 1.5, .4, 1)` for things that swing. A Staff pass's hover lean plays `--spring` over 0.8 s; its arrival swing has its own curve, `cubic-bezier(.3, 1.35, .4, 1)` (`pass.css`). The spring module (`components/site/spring.ts`, `linear()` curves) plays on no surface today: `verify:springs` holds it to Motion's `spring` for future use.
-- **Passes** swing to rest once on arrival (1.8 s, each 80 ms after the last). On hover a pass leans the other way, catches the light where the pointer is, and its hologram turns. In 3D a pass swings once on its strap where it was printed, within the gap to its neighbour, and settles; its hologram turns its colours as the card turns.
-- **Panels and cards** rise 16 px and fade in once, when 15% in view.
-- **Display and evidence figures** roll to their value once, over 1.2 s: each digit turns, behind a window that fades at its top and bottom, from its start digit to its own, all together; digits the start does not reach fade in. A screen reader is given the value, never the rolling digits.
-- **Comparisons** arrive once, in their own unit. A latency's bars fill in their real time, together and at a constant rate: 520 ms takes 520 ms and 230 ms takes 230 ms, so the faster one is felt finishing first. Working days arrive a square at a time (60 ms apart) and minutes a tick at a time from zero (14 ms apart), after following before by 300 ms. Other bars grow from the left, the after bar 300 ms behind the before. Arming is instant; only the arrival moves.
-- **The simulation** arrives once, walk by walk over 1.6 s ([#457](https://github.com/3ixas/eliasb.dev/issues/457)): each endpoint lands as a dot, sliding into its band, and "One price" appears with the first walk and follows the mean of the walks so far, so it wobbles and then settles as they add up; the featured three stand out last. It is drawn when it comes into view, never before first paint. After that it moves only when a control is pressed: each new run arrives the same way, and a control pressed mid-arrival starts the new run from an empty plot.
-- **The greeting's scene** has one arrival, played on load and again on hover or focus, finished within 1.2 s: the cursor blinks three times, steam rises from the spout, the minute hand ticks up, the lamp's light comes on, or the moon rocks as the stars come out.
-- **Screenshots** in a project panel lift 10 px on hover over 250 ms on `--out`, and return from wherever the lift has reached. On a long-form page, opening a screenshot grows it from its thumbnail into the modal dialog over 280 ms on `--out` via a same-document view transition (`zoom-shot`), and closing returns it to its live position over 220 ms ([#471](https://github.com/3ixas/eliasb.dev/issues/471)); a double tap on touch zooms to the tapped point over 220 ms. Without View Transitions support or with reduced motion, opening, closing and zooming happen at once.
-- **Panel to page** ([#472](https://github.com/3ixas/eliasb.dev/issues/472), quietened in [#493](https://github.com/3ixas/eliasb.dev/issues/493); supersedes [#364](https://github.com/3ixas/eliasb.dev/issues/364) for these navigations only): moving between a Work panel and its Role story, a project panel (homepage or archive) and its case study, a next-role or next-project panel and the next page, and back via the back link carries only the employer or project title across over 240 ms on `--out`. Screenshots do not travel, the root never fades and everything else changes at once. Browser Back and swipe-back keep native history restoration without double-animating; with reduced motion or without View Transitions support, navigation happens at once.
+- **Easings**: `--out: cubic-bezier(.22, 1, .36, 1)` for things that settle, `--spring: cubic-bezier(.3, 1.5, .4, 1)` for things that swing; the passes' handling uses the spring module (`components/site/spring.ts`, held by `verify:springs`).
+- **Scroll assembly**: each picture assembles its own way (see "The picture"), driven by the scroll rather than a timer, and finishes near the middle of the screen (46% of its height at 390 px, 52% at 1440 px). Headings, Where I'm headed's strand, Off the clock and the archive's strand assemble too. A picture that has assembled stays whole.
+- **The held scene**: from 1025 px with motion, BNP Paribas's picture holds in place for 0.8 of a screen while its engine runs 10, then 100, then 1,000 paths. Nowhere else holds, and nothing takes over the screen.
+- **Objects** catch the light once and stir as their picture comes whole, each in its own way; the turn to the drawn back plays the subject's own reveal.
+- **The passes** drop onto their lanyards on arrival, glance at their back once on first arrival, and swing, tug and turn on a spring when handled.
+- **The glows** behind Say hello and the Résumé's desk drift slowly, each pass taking 19 to 29 s, the only motion that runs on its own. They are light behind content, never on it, and hold still with reduced motion.
+- **Figures** arrive once, in their own unit. The simulation runs as its picture is scrolled; after that it moves only when Run again or New seed is pressed, and a screen reader is told each settled run.
+- **The greeting's scene** plays one arrival on load and again on hover or focus, within 1.2 s.
+- **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).
+- **Between pages** nothing is carried across: navigation is immediate, and the page that opens plays its own arrival. Browser Back keeps native history.
 - **Theme changes** crossfade over 0.3 s.
-- **Reduced motion** shows every end state at once: nothing swings, rises, rolls or draws, and theme changes are instant. Content never waits for motion.
+- **Reduced motion** shows every end state from the first frame: nothing assembles, holds, swings, rolls, drifts or draws; the passes hang still and turn at once; finds still work. Content never waits for motion.
 
 ## Craft bar
 
 What holds the finish in place. Each rule is checked by a gate, or by hand where feel is the point.
 
-- **Layout shift**: at most 0.01 over a first visit, scrolled to the bottom and back, on the homepage, BNP Paribas and Threshold, at 390 and 1440 px.
-- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the lanyard's scene (the built chunks that hold `WebGLRenderer`, which no route's HTML names), against its own `sceneChunk` figure.
+- **Layout shift**: at most 0.01 over a first visit, scrolled to the bottom and back, at 390 and 1440 px, on every route the build reaches; the load assembly and the fixed header included.
+- **Resize**: any layout measured in script gives the same answer on a second call. Every page with script-measured layout is checked by changing the viewport height 25 times while scrolling, in Chromium and WebKit, as a phone's toolbar does.
+- **Reduced motion**: every scene, object and find has an end-state check.
+- **Forced colours**: each surface keeps its data and drawings (bars, ticks, strands and knots take the text and highlight colours) and the passes keep the colours they were drawn in; checked per surface.
+- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the pass's scene chunk. The budget is re-measured when the handled pass is built (Take D 3); raising it is Elias's decision.
 - **Spacing, type, feedback, press and focus** are the values in this file; `verify:craft` and `verify:type-scale` read the CSS for them.
 - **The component checkpoint**: each shared part is the same on every route, in both themes, at 390 and 1440 px, across its variants, hover, press, focus and keyboard use.
 - **States**: every fallback, slow and fast loading, the 404 and the clipboard refusal are complete, and none flashes an indicator.
 - **Worst-case data** goes through the real boundaries and is kept as a fixture.
-- **A real iPhone** at each sign-off, or the Simulator recorded as a limit.
-- **Motion specs pause and seek.** They never wait out a transition's length.
+- **A real iPhone** at each sign-off: Elias tries each surface's preview on his phone before approving it.
+- **Motion specs pause and seek.** They never wait out a transition, and never read animated or lazily laid-out state once straight after loading.
 
 ## Accessibility
 
-- **One `h1` per page**: the opening line on the homepage, the title elsewhere. Section titles are `h2`; an employer or project name inside a section is `h3`.
-- **Every drawing has its content as text.** A pass's accessible name is its print. A bar pair's values are written beside it. The simulation has an accessible description.
-- **Keyboard**: everything that can be pressed is reachable in reading order, and focus is always visible. Menu closes on Escape and returns focus to its button.
-- **Forced colours** keep the data and the drawings: bars, day squares and minute ticks take the text colour (before) and the highlight (after), and their scales grey; Where I'm headed's and How I work's ticks, chosen split-test variant, six month segments, production code mark and live mark take the highlight while unselected variants, zero start and dividers take grey; the GitHub year keeps its five levels with a hairline on each cell, and passes keep the colours they were drawn in.
-- **The GitHub year is exempt from the 44 px target rule** (Targets, above). Its day cells are about 10 px because the year is an information-only grid drawn as GitHub draws it: nothing happens when a cell is pressed beyond reporting its count, every cell is reachable by keyboard (one tab stop, arrows, Home, End), and Escape leaves the grid. Enlarging the cells would break the drawing and the page's widest figure, so axe's `target-size` stays "incomplete" there by decision ([#533](https://github.com/3ixas/eliasb.dev/issues/533) D4, Elias, 25 November 2026).
-- **Reduced motion**: see Motion.
-- **The standing checks** hold: the skip link, content in the server HTML and complete without script, axe, AA contrast, 3:1 focus rings, external links marked `↗` that open in a new tab, the theme rules, and each page's title, description and social image.
+- **One `h1` per page**: the opening line on the homepage, the title elsewhere. Section headings are `h2`; a name inside a section is `h3`. On the archive, years are `h2` and projects `h3`.
+- **Every drawing has its content as text.** A pass's accessible name is its print, and its back has a description. A scene, a figure and a drawn back each have a description in the copy deck's words. A screen reader is told what changes (a find found, a run settled, a flag switched) in the deck's words.
+- **Objects**: pressing one opens its drawn back, its name turns to the way back, the front goes inert, and Escape turns it back and returns focus. Finds work from keys: a press with Enter, a hold with Enter as a toggle, a drag with the arrow keys, Home and End.
+- **Keyboard**: everything that can be pressed is reachable in reading order, and focus is always visible. The menu closes on Escape and returns focus to its button.
+- **Forced colours**: see "Craft bar". The GitHub year keeps its five levels with a hairline on each cell.
+- **The GitHub year is exempt from the 44 px target rule.** Its day cells are about 10 px because it is an information-only grid drawn as GitHub draws it, reachable as one named picture ([#533](https://github.com/3ixas/eliasb.dev/issues/533) D4).
+- **The standing checks** hold: the skip link, content in the server HTML and complete without script, axe, AA contrast, 3:1 focus rings and marks, external links marked `↗` that open in a new tab, the theme rules, and each page's title, description and social image.
 - **Overflow**: nothing scrolls sideways from 320 to 1440 px except the GitHub year on a phone, which scrolls inside itself. No state widens the page. 200% zoom holds.
-
-## What this design avoids
-
-Found in the lens passes and in the three rounds of concepts behind this direction. Each was built, looked at and removed.
-
-- Eyebrows, kickers, series letters, "Fig. 1" numbering and helper text under headings.
-- A panel that repeats what its heading says.
-- Ranking by length of service.
-- Proof behind a hover.
-- Italic or coloured emphasis inside headings beyond the opening line's two marks.
-- Underlines on text that is not a link.
-- Decoration for its own sake: a glow, gradient or shadow that does not model light on an object (Elias retired the old "no depth in light" rule on 17 November 2026, [#458](https://github.com/3ixas/eliasb.dev/issues/458): depth that makes a surface read as made is welcome in both themes). A surface never glows in its own colour in dark ([#493](https://github.com/3ixas/eliasb.dev/issues/493)).
-- Tilted cards and ruled-paper textures as decoration.
-- Display type so large it becomes the subject (the giant "Only").
-- A job title where the work can be described ("AI Champion", "Product engineer").
-- Charts with no labels.
-- Brutalist full-bleed colour fields and fitted, viewport-wide type.
-- A coloured stripe along one edge of a panel or card, standing in for the panel's own colour (Elias, 18 November 2026: "a typical AI design tell"). A colour is a whole surface, a tint, or a thing you press.
-
-## What retires
-
-From the quiet index, with its code, tokens, specs and baselines, each in the ticket that replaces it:
-
-- the row, the 44 px objects and the mini pass
-- closer looks, the margin, the inline fold and the dotted reveal words
-- the header portrait and its closer look
-- the pen, the calendar tiles, the shelf, the ticket and the clipping
-- enamel Pass pins and their glyphs
-- the phone carousel of featured projects
-- the removal rule, the two-width rule and the four-screen length budget
-- Bricolage Grotesque, JetBrains Mono, DM Mono and the Fine cut
-
-## Decided in review
-
-Elias agreed these between 10 and 12 November 2026, across three rounds of prototypes:
-
-1. **None of the six concepts alone.** C1 to C3 and D1 to D3 were explored and not taken; this direction combines what he kept from D1 (the opening and the passes), D2 (a panel per subject) and D3 (colour as light, in dark only).
-2. **BNP Paribas leads**, and nothing is ranked by how long it lasted.
-3. **The opening is its own screen**, with the Work section starting below it under its own heading.
-4. **Passes are realistic**: who and when printed on the card, no results (#493), and no pins on the lanyard.
-5. **The BNP Paribas panel is calm**: one figure, one chart, two comparisons.
-6. **"Where I'm headed" names no job title.**
-7. **Off the clock follows the theme.**
-8. **The header keeps the time-of-day greeting.**
-
-9. **The portrait on the passes is the white-tux photo** (`public/profile/elias-evening.webp`).
-10. **History steps on a tap**, at every width; there is no swipe.
-11. **Section notes stack directly underneath their `h2`**, left-aligned, never floated to the right (refined 23 November 2026).
-12. **"Where I'm headed" leads with** "I’m working towards the judgement, depth and range to be trusted with what to build, building it well and getting it used. Here’s how far I’ve got on each."
-
-### Refined in review (23 November 2026)
-
-Following a full `interface-design` exploration and two live preview annotation passes (`docs/review/2026-11-23-gemini-explorations/prototype-final/`), Elias approved the Hybrid A + B refinement:
-
-1. **Single current 3D Staff pass in the opening:** keep the real Three.js material pass (`components/parts/lanyard/`), simplified to BNP Paribas only, hanging from the header's `1 px` grey hairline on desktop and a quiet rail hairline below the opening actions on mobile; drop the opening's bottom metadata baseline and mobile Work-panel passes.
-2. **Subtle `1 px` grey borders (`--hair`) everywhere:** replace stark ink rules on the header and Say hello, and edge Joveen (`#1a1a1f`), Optegra (`#07535b`), project panels, bezels and cards consistently in both themes; keep the live `GreetingScene` SVG glyphs and a borderless live `EclipseToggle`.
-3. **Full-colour Work & Things I make with optical staging:** keep full signature colours on Joveen and Optegra (with compact 3-metric trays) and on Threshold (with inline city URL switcher), Argus Risk and Flowtime (with uncropped screenshots in concentric optical bezels); Monte Carlo stays inside the BNP Paribas Role story; secondary projects gain visible-at-rest micro-thumbnails on bordered paper strips.
-4. **Full-bleed `--band` for Where I'm headed & How I work:** asymmetric `4 / 7` panel with `where-im-headed.tsx` drawn proofs, plus a 2 × 2 How I work grid where each card has a distinct bordered inset proof tray (micro-screenshot pills, `57` + 13-slice bar + PRD link, interactive flag switch wired to live routing chips, and `+15%` before/after bars).
-5. **Calm nested Off the clock & tap-to-enlarge imagery:** nested stone rows inside one bordered paper panel; static scannable 7-day workout schedule with no preview chrome or redundant summary line; tap-to-enlarge lightbox on both the running photo and the enlarged history illustration with zero `Enlarge ↗` instruction copy; full-width `What I’m building now` (`ekit`) row above the GitHub grid.
-6. **Long-form reading architecture:** coloured Role story hero banner paired with each employer's hanging Staff pass (beside the hero from 960 px, beneath it on a quiet rail hairline under 960 px; refined during 24 November 2026 real-device sign-off), lifted open-ground Case study header above a full-width project-colour exhibition stage, sticky left chapter rail (no numbers, lifted paper active pill), structured tonal Problem & Decision cards, high-legibility Monte Carlo with `10th–90th spread`, archival mat for the Take Ownership certificate, `Open this scenario ↗` on Threshold's live URL builder, and Flowtime ending on a paper `All projects` panel to `/things-i-make`.

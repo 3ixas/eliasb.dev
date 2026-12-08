@@ -1,0 +1,69 @@
+/* PROTOTYPE · Share cards review pages (index.html, previews.html). Take D's tokens and type from
+   2026-12-04-takes/shared/base.css and the endings round's ../shared/endings.css; everything here is page chrome. */
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.45; }
+.rv { max-width: 1312px; margin: 0 auto; padding: 32px 16px 96px; }
+@media (min-width: 720px) { .rv { padding: 48px 40px 120px; } }
+.rv h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 2.4vw + 24px, 56px); line-height: 1.04; letter-spacing: -0.026em; margin: 0 0 12px; }
+.rv h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 1.2vw + 20px, 36px); line-height: 1.1; letter-spacing: -0.02em; margin: 56px 0 16px; }
+.rv h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 32px 0 12px; }
+.rv p { margin: 0 0 12px; max-width: 60ch; color: var(--muted); }
+.rv a { color: var(--accent); text-underline-offset: 3px; }
+.rv a:focus-visible, .rv button:focus-visible, .rv input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.theme { display: inline-flex; gap: 16px; margin-top: 4px; }
+.theme a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Cards, as large as the screen allows; each opens its PNG at full size. */
+.cards { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1100px) { .cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cards figure { margin: 0; }
+.cards a.shot { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 18px 36px -24px rgba(0, 0, 0, 0.45); }
+.cards img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.cards figcaption { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; margin-top: 10px; font-size: 15px; color: var(--muted); }
+.cards figcaption b { color: var(--ink); font-weight: 500; }
+.borrow { display: grid; place-items: center; aspect-ratio: 1200 / 630; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent); padding: 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+/* Previews: set picker, surrounds and the three generic frames. */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; border: 0; }
+.pick legend { font-size: 15px; color: var(--muted); margin-bottom: 8px; padding: 0; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ctl-edge, #6f6d68); font-weight: 500; font-size: 15px; cursor: pointer; }
+.pick input:checked + label { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.note { font-size: 15px; }
+.pv { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+@media (min-width: 1100px) { .pv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sur { border-radius: 20px; padding: 20px 16px; display: grid; gap: 28px; justify-items: center; align-content: start; }
+.sur--light { background: #f4f4f6; color: #17171a; --pm: #55555c; --bub: #e6e6ea; --line: #d4d4da; --bar: #c8c8cf; --acc: #2443d6; }
+.sur--dark { background: #121315; color: #f1f1f3; --pm: #b3b3ba; --bub: #26272b; --line: #3a3b40; --bar: #45464c; --acc: #9db0ff; }
+.sur__k { justify-self: start; font-size: 14px; color: var(--pm); margin: 0; }
+.fr { width: 100%; }
+.fr img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.fr__t { font-weight: 600; font-size: 15px; line-height: 1.3; margin: 0; }
+.fr__d { font-size: 14px; line-height: 1.35; color: var(--pm); margin: 0; }
+.fr__u { font-size: 13px; color: var(--pm); margin: 0; }
+/* A message bubble: picture about 280 px, title and domain under. */
+.fr--msg { max-width: 280px; justify-self: end; background: var(--bub); border-radius: 18px; overflow: hidden; }
+.fr--msg .fr__w { padding: 8px 12px 10px; display: grid; gap: 2px; }
+/* A feed post: the picture the full width of a 390 px phone, title and domain under. */
+.fr--feed { max-width: 390px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; gap: 10px; }
+.fr--feed .fr__who { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.fr--feed .fr__who i { width: 32px; height: 32px; border-radius: 50%; background: var(--bar); }
+.fr--feed .fr__who b { width: 120px; height: 10px; border-radius: 5px; background: var(--bar); }
+.fr--feed .fr__card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0 12px; }
+.fr--feed .fr__w { padding: 8px 12px 10px; display: grid; gap: 2px; }
+/* A chat unfurl: title and description above, picture about 360 px. */
+.fr--chat { max-width: 380px; display: grid; gap: 4px; border-left: 4px solid var(--line); padding-left: 12px; }
+.fr--chat .fr__t { color: var(--acc); }
+.fr--chat img { max-width: 360px; border-radius: 8px; margin-top: 6px; }
+.pv-card { margin-top: 40px; }
+
+/* Thumbnails: each card at 240 px. */
+.strip { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.strip li { width: 240px; max-width: 100%; }
+.strip img { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+.strip span { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+/* Inside a surround, words take the surround's colours, not the page's. */
+.rv .sur p { color: var(--pm); max-width: none; margin: 0; }
+.rv .sur .fr__t { color: inherit; }
+.rv .sur .fr--chat .fr__t { color: var(--acc); }

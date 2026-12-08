@@ -1,0 +1,114 @@
+/* PROTOTYPE · Work archive options round (2026-12-07). Shared by o1, o2, o3 and held, on top of Take D (loaded unmodified).
+   1. The page's heading and note.  2. The three smaller projects' scenes, each built from its real screenshot with a
+   drawn thing of its own; every stage reads --a (0 to 1) on its picture, written by take.js's assembly (o1) or by
+   archive.js (o2, o3). Stillness, reduced motion and no script get --a = 1: the end state. */
+
+/* ---- 1. The heading: Take D's section heading treatment, as the page's h1. ---- */
+h1.sec-h { display: flex; align-items: baseline; gap: .26em; width: fit-content; max-width: 100%; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 2.8vw + 26px, 68px); line-height: 1.02; letter-spacing: -0.028em; margin: 0; }
+.arc-top { padding-top: clamp(28px, 4vw, 56px); }
+.arc-note { font-family: var(--serif); font-size: clamp(20px, 1.2vw + 14px, 26px); line-height: 1.3; color: var(--muted); margin: 14px 0 0; max-width: 30ch; text-wrap: pretty; }
+.arc-note[data-asm] { opacity: var(--a, 1); transform: translateY(calc((1 - var(--a, 1)) * 12px)); }
+@media (max-width: 720px) { h1.sec-h { gap: .22em; } }
+.mk--hs { fill: #2a6b55; } .mk--ret { fill: #2b3d4c; } .mk--apl { fill: #6b4a33; }
+html[data-theme="dark"] .mk--hs { fill: #4f9a80; } html[data-theme="dark"] .mk--ret { fill: #5d7a90; } html[data-theme="dark"] .mk--apl { fill: #a77a58; }
+.sec-h__mark rect:is(.mk--hs, .mk--ret, .mk--apl) { stroke: var(--ground); stroke-width: 1.6; }
+
+/* ---- 2. The scenes. ---- */
+.plate__pic--hs, .plate__pic--apl { aspect-ratio: 16 / 11; }
+.plate__pic--ret { aspect-ratio: 16 / 10; }
+/* A crop of a real screenshot: the box is the crop's own ratio; the image inside is moved, never stretched. Each crop
+   sets --x --y --w --h (the crop, in the image's pixels) and --W (the image's width). */
+.crop { position: absolute; overflow: hidden; display: block; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 22px 40px -18px rgba(0, 0, 0, 0.55); background: #fff; }
+.crop img { position: absolute; display: block; max-width: none; height: auto; width: calc(var(--W) / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
+.sc-img { position: absolute; inset: 0; }
+/* The scene's own object is its control: drawn, with a crisp dark edge so it holds 3:1 on whatever it sits on. */
+.sc-obj { position: absolute; z-index: 5; display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-obj svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35)); transition: transform .25s var(--out); }
+.sc-obj:active svg { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .sc-obj:hover svg { transform: translateY(-3px) scale(1.05); } }
+.sc-obj:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 12px; box-shadow: 0 0 0 6px #111113; }
+
+/* Home Secretary: a household's noticeboard. The form is on the board; Add event pins the dinner under Coming up and the
+   household is synced. */
+.plate__pic--hs { background: #2a6b55; --cast: rgba(20, 70, 55, 0.6); --glow: rgba(255, 255, 255, 0.45); --deep: #0f2a22;
+  --air: radial-gradient(110% 120% at 0% 0%, #5fae90 0%, rgba(42, 107, 85, 0) 58%), radial-gradient(70% 60% at 100% 100%, rgba(10, 40, 30, 0.5) 0%, rgba(10, 40, 30, 0) 70%);
+  --k0: clamp(0, calc(var(--a, 1) / .24), 1); --k1: clamp(0, calc((var(--a, 1) - .12) / .3), 1); --k2: clamp(0, calc((var(--a, 1) - .42) / .14), 1);
+  --k3: clamp(0, calc((var(--a, 1) - .5) / .3), 1); --k4: clamp(0, calc((var(--a, 1) - .78) / .12), 1); --k5: clamp(0, calc((var(--a, 1) - .88) / .12), 1); }
+.hs-board { position: absolute; left: 6%; top: 7%; right: 6%; bottom: 8%; border-radius: 16px; opacity: var(--k0); transform: scale(calc(.96 + var(--k0) * .04));
+  background: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px) 0 0 / 9px 9px, radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1.4px) 4px 5px / 11px 11px, linear-gradient(160deg, #22584a, #173f34);
+  box-shadow: inset 0 0 0 9px #c9a273, inset 0 0 0 10px #8f6a40, inset 0 2px 0 9px #e3c497, inset 0 14px 24px -6px rgba(0, 0, 0, 0.45), 0 26px 40px -22px rgba(0, 0, 0, 0.6); }
+.hs-form { left: 11%; top: 13%; width: 56%; aspect-ratio: 836 / 320; opacity: var(--k1); transform: translateX(calc((1 - var(--k1)) * -40px)) rotate(calc(-1deg - (1 - var(--k1)) * 3deg)); }
+.hs-card { left: 34%; top: 47%; width: 58%; aspect-ratio: 836 / 262; overflow: visible; opacity: clamp(0, calc(var(--k3) * 3), 1); transform: translateY(calc((1 - var(--k3)) * -120%)) rotate(calc(1.6deg + (1 - var(--k3)) * 9deg)); transform-origin: 50% 0; }
+.hs-card > .hs-card__in { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+/* The pin, pushed in once the card lands. */
+.hs-pin { position: absolute; left: 50%; top: -14px; width: 34px; height: 40px; margin-left: -17px; z-index: 2; opacity: var(--k4); transform: translateY(calc((1 - var(--k4)) * -26px)) scale(calc(1.3 - var(--k4) * .3)); transform-origin: 50% 90%; }
+.hs-pin svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.4)); }
+/* The press on Add event, and the sync dot catching. */
+.hs-ring, .hs-sync { position: absolute; border-radius: 999px; pointer-events: none; }
+.hs-ring { left: 35.6%; top: 71.8%; width: 28.7%; height: 13.4%; border: 3px solid #f5c84c; opacity: clamp(0, min(var(--k2) * 4, (1 - var(--k2)) * 3), 1); transform: scale(calc(.8 + var(--k2) * .45)); }
+.hs-sync { left: 80.2%; top: 7.6%; width: 2.2%; aspect-ratio: 1; border: 2px solid #1f6b4c; opacity: clamp(0, min(var(--k5) * 5, (1 - var(--k5)) * 2.4), 1); transform: scale(calc(1 + var(--k5) * 2.2)); }
+.hs-press { left: 30.9%; top: 37.5%; width: 16.1%; height: 48px; translate: 0 -50%; border-radius: 10px; }
+.hs-press:focus-visible { outline: 3px solid #f5c84c; outline-offset: 2px; box-shadow: 0 0 0 6px #111113; }
+
+/* Risk Event Tracker: the request goes in along the wire, the API's rack lights, and 201 comes back with the event. */
+.plate__pic--ret { background: #22323f; --cast: rgba(10, 20, 30, 0.65); --glow: rgba(160, 230, 200, 0.35); --deep: #0e161d;
+  --air: radial-gradient(90% 90% at 92% 8%, rgba(127, 216, 180, 0.32) 0%, rgba(34, 50, 63, 0) 60%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 28px);
+  --k0: clamp(0, calc(var(--a, 1) / .22), 1); --k1: clamp(0, calc((var(--a, 1) - .08) / .26), 1); --kw: clamp(0, calc((var(--a, 1) - .3) / .22), 1);
+  --kl: clamp(0, calc((var(--a, 1) - .5) / .12), 1); --k3: clamp(0, calc((var(--a, 1) - .6) / .26), 1); --k4: clamp(0, calc((var(--a, 1) - .86) / .12), 1); }
+.ret-req { left: 4%; top: 7%; width: 70%; aspect-ratio: 1732 / 395; opacity: var(--k1); clip-path: inset(0 calc((1 - var(--k1)) * 100%) 0 0 round 8px); }
+.ret-res { left: 16%; top: 62%; width: 72%; aspect-ratio: 1732 / 362; overflow: visible; clip-path: inset(-12px -12px calc((1 - var(--k3)) * 100%) -12px); }
+.ret-res > .crop__in { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.ret-w { position: absolute; pointer-events: none; background: #7fd8b4; border-radius: 2px; }
+.ret-w1 { left: 74%; top: calc(20% - 1.25px); width: 14%; height: 2.5px; background: linear-gradient(90deg, #7fd8b4 calc(var(--kw) * 100%), rgba(127, 216, 180, 0.22) 0); }
+.ret-w2 { left: calc(88% - 1.25px); top: 20%; width: 2.5px; height: 7%; background: linear-gradient(180deg, #7fd8b4 calc(clamp(0, calc((var(--kw) - .8) * 5), 1) * 100%), rgba(127, 216, 180, 0.22) 0); }
+.ret-w3 { left: calc(88% - 1.25px); top: 54%; width: 2.5px; height: 8%; background: linear-gradient(180deg, #7fd8b4 calc(clamp(0, calc(var(--k3) * 4), 1) * 100%), rgba(127, 216, 180, 0.22) 0); }
+/* The request, as a sealed envelope, running along the wire into the rack. */
+.ret-env { position: absolute; inset: 0; z-index: 3; pointer-events: none; translate: calc(var(--kw) * 14%) calc(clamp(0, calc((var(--kw) - .8) * 5), 1) * 6%); opacity: clamp(0, min(var(--kw) * 12, (1 - var(--kw)) * 7), 1); }
+.ret-env svg { position: absolute; display: block; left: 74%; top: 20%; width: 7.5%; height: auto; aspect-ratio: 1.45; transform: translate(-50%, -50%) rotate(calc(-6deg + var(--kw) * 6deg)); }
+.ret-rack { right: 5%; top: 27%; width: 14%; min-width: 56px; aspect-ratio: .82; opacity: var(--k0); }
+.ret-rack .led { fill: #2f4a40; }
+.plate__pic--ret .ret-rack .led { fill: color-mix(in srgb, #7fffc4 calc(var(--kl) * 100%), #2f4a40); }
+.plate__pic--ret.is-sent .ret-rack .led { animation: ret-blink .9s steps(2, jump-none) 2; }
+@keyframes ret-blink { 50% { fill: #2f4a40; } }
+/* 201: ringed once it comes back. */
+.ret-201 { position: absolute; left: .4%; top: 1%; width: 8%; height: 14%; border: 2.5px solid #0f7a4f; border-radius: 999px; opacity: var(--k4); transform: scale(calc(1.5 - var(--k4) * .5)); pointer-events: none; }
+
+/* Ask Professor Past: in the professor's study, you ask; the answer is written out a line at a time with a quill. */
+.plate__pic--apl { background: #3a2618; --cast: rgba(40, 22, 10, 0.65); --glow: rgba(240, 190, 120, 0.4); --deep: #170e08;
+  --air: radial-gradient(80% 90% at 88% 0%, rgba(240, 186, 110, 0.55) 0%, rgba(58, 38, 24, 0) 62%), radial-gradient(60% 50% at 0% 100%, rgba(10, 5, 2, 0.45) 0%, rgba(10, 5, 2, 0) 70%);
+  --k0: clamp(0, calc(var(--a, 1) / .22), 1); --k1: clamp(0, calc((var(--a, 1) - .14) / .22), 1); --k2: clamp(0, calc((var(--a, 1) - .3) / .26), 1); --k3: clamp(0, calc((var(--a, 1) - .4) / .52), 1); }
+.apl-q { right: 7%; top: 9%; width: 42%; aspect-ratio: 530 / 120; border-radius: 12px; opacity: var(--k1); transform: translateX(calc((1 - var(--k1)) * 50px)); }
+.apl-a { left: 5%; top: 28%; width: 78%; aspect-ratio: 1315 / 422; overflow: visible; background: none; box-shadow: none; opacity: clamp(0, calc(var(--k2) * 3), 1); }
+.apl-a > .crop__in { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 22px 40px -18px rgba(0, 0, 0, 0.55); clip-path: inset(0 0 calc(76% - var(--k2) * 46% - var(--k3) * 30%) 0 round 10px); }
+/* The quill follows the line being written, then rests by its inkwell. */
+.apl-quill { position: absolute; inset: 0; z-index: 3; pointer-events: none; translate: calc(var(--k3) * 60%) calc(var(--k2) * 12% + var(--k3) * 28%); opacity: var(--k0); }
+.apl-quill svg, .apl-well svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 6px 6px rgba(0, 0, 0, 0.4)); }
+.apl-quill svg { position: absolute; left: 28%; top: 24%; width: 13%; height: auto; aspect-ratio: .5; transform: translate(-6%, -92%) rotate(calc(18deg - var(--k3) * 8deg)); transform-origin: 6% 96%; }
+.apl-well { right: 5%; bottom: 5%; width: 13%; min-width: 52px; aspect-ratio: 1; opacity: var(--k0); }
+
+/* Replays: a scene runs its performance again when its object is pressed (archive.js). */
+.still .crop, .still .sc-obj svg { transition: none; }
+@media (forced-colors: active) {
+  .crop, .hs-board { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .ret-w { background: CanvasText !important; }
+  .sc-obj:focus-visible, .hs-press:focus-visible { outline-color: Highlight; }
+}
+/* The envelope and the quill travel by translate on a layer the size of the picture, so nothing they do shifts layout.
+   Under ?still and reduced motion, Take D's link and picture fades land at once. */
+@media (prefers-reduced-motion: reduce) { .link__part, .plate__shot { transition: none !important; } }
+html.still .link__part, html.still .plate__shot { transition: none !important; }
+/* Take D holds its header and opening while the faces load; these pages hold their main the same way. */
+.dl-hold main { opacity: 0 !important; }
+/* Forced colours drop the sliders' painted tracks; an edge keeps each one's length and thumb visible. */
+@media (forced-colors: active) {
+  :is(.tc__range, .flow__range)::-webkit-slider-runnable-track { border: 1px solid CanvasText; }
+  :is(.tc__range, .flow__range)::-moz-range-track { border: 1px solid CanvasText; }
+  :is(.tc__range, .flow__range)::-webkit-slider-thumb { border: 2px solid CanvasText; }
+  :is(.tc__range, .flow__range)::-moz-range-thumb { border: 2px solid CanvasText; }
+}
+/* Take D's Flowtime slider is drawn for its dark field; here it sits on the page, so its track takes colours that hold
+   3:1 there (filled 3.99 and unfilled 3.42 on the light ground; 8.77 and 3.97 on the dark). */
+:root { --flow-on: #a5643f; --flow-off: rgba(17, 17, 19, 0.5); }
+:root[data-theme="dark"] { --flow-on: #e0a07c; --flow-off: rgba(236, 235, 230, 0.45); }
+.flow__range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--flow-on) var(--fill), var(--flow-off) var(--fill)); }
+.flow__range::-moz-range-track { background: linear-gradient(90deg, var(--flow-on) var(--fill), var(--flow-off) var(--fill)); }

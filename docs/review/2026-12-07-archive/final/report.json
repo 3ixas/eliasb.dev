@@ -1,0 +1,1284 @@
+{
+ "generated": "2026-12-07T10:12:00.108Z",
+ "viewports": {
+  "390": "390×844",
+  "1440": "1440×900"
+ },
+ "engines": [
+  "chromium",
+  "webkit"
+ ],
+ "frameTimeMethod": "Chromium, CDP CPU throttling 4x, light theme, motion on; scrolled 24 px per animation frame from top to foot; rAF deltas in ms",
+ "frameTimeRepeatRuns": {
+  "note": "extra runs of scale.html at 390 to separate the strand's cost from machine noise (same method)",
+  "390 strand on": [
+   "p95 50.0",
+   "p95 16.8",
+   "p95 16.8"
+  ],
+  "390 strand hidden": [
+   "p95 16.8",
+   "p95 16.8",
+   "p95 16.8"
+  ],
+  "1440 strand on": [
+   "p95 33.4"
+  ],
+  "1440 strand hidden": [
+   "p95 33.4"
+  ]
+ },
+ "marks": [
+  {
+   "name": "light: strand, knot and stitch for thr (#96592a) on the page",
+   "ratio": 4.77,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for thr (#96592a) on the tag",
+   "ratio": 5.17,
+   "ok": true
+  },
+  {
+   "name": "light: strand, knot and stitch for arg (#2f62d6) on the page",
+   "ratio": 4.67,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for arg (#2f62d6) on the tag",
+   "ratio": 5.06,
+   "ok": true
+  },
+  {
+   "name": "light: strand, knot and stitch for flo (#b1452b) on the page",
+   "ratio": 4.77,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for flo (#b1452b) on the tag",
+   "ratio": 5.17,
+   "ok": true
+  },
+  {
+   "name": "light: strand, knot and stitch for hs (#2a6b55) on the page",
+   "ratio": 5.38,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for hs (#2a6b55) on the tag",
+   "ratio": 5.83,
+   "ok": true
+  },
+  {
+   "name": "light: strand, knot and stitch for ret (#3d5a72) on the page",
+   "ratio": 6.17,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for ret (#3d5a72) on the tag",
+   "ratio": 6.69,
+   "ok": true
+  },
+  {
+   "name": "light: strand, knot and stitch for apl (#7a5236) on the page",
+   "ratio": 5.81,
+   "ok": true
+  },
+  {
+   "name": "light: year tile edge for apl (#7a5236) on the tag",
+   "ratio": 6.29,
+   "ok": true
+  },
+  {
+   "name": "light: strand between projects, tag loop and string (#5f5d57) on the page",
+   "ratio": 5.62,
+   "ok": true
+  },
+  {
+   "name": "light: tag eyelet (#9b7432) on the tag",
+   "ratio": 3.93,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for thr (#e3b083) on the page",
+   "ratio": 9.99,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for thr (#e3b083) on the tag",
+   "ratio": 8.74,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for arg (#8fb0ff) on the page",
+   "ratio": 9.08,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for arg (#8fb0ff) on the tag",
+   "ratio": 7.95,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for flo (#f08a6a) on the page",
+   "ratio": 7.9,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for flo (#f08a6a) on the tag",
+   "ratio": 6.92,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for hs (#62c29b) on the page",
+   "ratio": 8.98,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for hs (#62c29b) on the tag",
+   "ratio": 7.86,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for ret (#93b4cc) on the page",
+   "ratio": 8.91,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for ret (#93b4cc) on the tag",
+   "ratio": 7.8,
+   "ok": true
+  },
+  {
+   "name": "dark: strand, knot and stitch for apl (#d2a37a) on the page",
+   "ratio": 8.56,
+   "ok": true
+  },
+  {
+   "name": "dark: year tile edge for apl (#d2a37a) on the tag",
+   "ratio": 7.49,
+   "ok": true
+  },
+  {
+   "name": "dark: strand between projects, tag loop and string (#a9a79f) on the page",
+   "ratio": 8.06,
+   "ok": true
+  },
+  {
+   "name": "dark: tag eyelet (#d6aa5c) on the tag",
+   "ratio": 7.9,
+   "ok": true
+  },
+  {
+   "name": "Decorative, not held to 3:1: the dotted guide ahead of the ink, a knot before the ink reaches it, and the tag's paper edge (rgba of the ink at .24, as Take D's hairlines); the year's words and the tiles' edges carry the tag",
+   "ratio": null,
+   "ok": true
+  }
+ ],
+ "pages": {
+  "final": {
+   "page": "final/index.html",
+   "gates": {
+    "pageLengthScreens": {
+     "result": {
+      "chromium": {
+       "390": {
+        "px": 4379,
+        "screens": 5.19,
+        "viewport": "390×844"
+       },
+       "1440": {
+        "px": 4800,
+        "screens": 5.33,
+        "viewport": "1440×900"
+       }
+      },
+      "webkit": {
+       "390": {
+        "px": 4377,
+        "screens": 5.19,
+        "viewport": "390×844"
+       },
+       "1440": {
+        "px": 4799,
+        "screens": 5.33,
+        "viewport": "1440×900"
+       }
+      }
+     },
+     "pass": true
+    },
+    "textContrast": {
+     "result": {
+      "chromium": {
+       "minRatio": 5.73,
+       "under": []
+      },
+      "webkit": {
+       "minRatio": 5.73,
+       "under": []
+      }
+     },
+     "pass": true,
+     "note": "every visible word, 390 and 1440, light and dark; 4.5:1 (3:1 at 24 px and over)"
+    },
+    "textUnder13px": {
+     "result": {
+      "chromium": [],
+      "webkit": []
+     },
+     "pass": true
+    },
+    "marksAndControlEdges": {
+     "result": {
+      "lowest": 3.93,
+      "failing": []
+     },
+     "pass": true,
+     "note": "3:1, from the drawn colours (marks.mjs); scenes carried from option 1 keep that round's results"
+    },
+    "targets": {
+     "result": {
+      "chromium": {
+       "390": {
+        "count": 27,
+        "under44NonInline": [],
+        "under44Inline": 0
+       },
+       "1440": {
+        "count": 31,
+        "under44NonInline": [],
+        "under44Inline": 0
+       }
+      },
+      "webkit": {
+       "390": {
+        "count": 27,
+        "under44NonInline": [],
+        "under44Inline": 0
+       },
+       "1440": {
+        "count": 31,
+        "under44NonInline": [],
+        "under44Inline": 0
+       }
+      }
+     },
+     "pass": true
+    },
+    "namedControls": {
+     "result": {
+      "chromium": {
+       "unnamed": []
+      },
+      "webkit": {
+       "unnamed": []
+      }
+     },
+     "pass": true
+    },
+    "keyboard": {
+     "result": {
+      "tabStops": 31,
+      "withoutVisibleRing": [],
+      "operations": {
+       "thresholdKey": {
+        "pressed": "true",
+        "url": "threshold-beta.vercel.app/?city=london&district=hackney&place=room"
+       },
+       "flowEnd": "90 minutes of focus, a 18-minute break",
+       "hs": {
+        "announced": [
+         "Coming up: John’s birthday dinner."
+        ],
+        "name": "Add event"
+       },
+       "ret": {
+        "announced": [
+         "201. Counterparty limit breach."
+        ],
+        "name": "Send the request again"
+       },
+       "apl": {
+        "announced": [
+         "Professor Past: Ah, ancient Egypt!"
+        ],
+        "name": "Ask again"
+       },
+       "themeToggle": "light → dark"
+      }
+     },
+     "pass": true,
+     "note": "Chromium, 1440"
+    },
+    "stillEndStateFirstFrame": {
+     "result": {
+      "chromium": {
+       "1440-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "1440-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true
+    },
+    "reducedMotionEndStateFirstFrame": {
+     "result": {
+      "chromium": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true
+    },
+    "nothingHiddenAfterFullScroll": {
+     "result": {
+      "chromium": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true,
+     "note": "after a full scroll with motion on; also what is in view after a fresh page jumps straight to the end"
+    },
+    "horizontalOverflowPx": {
+     "result": {
+      "chromium": {
+       "390": 0,
+       "1440": 0,
+       "390-still-dark": 0,
+       "1440-still-dark": 0
+      },
+      "webkit": {
+       "390": 0,
+       "1440": 0,
+       "390-still-dark": 0,
+       "1440-still-dark": 0
+      }
+     },
+     "pass": true
+    },
+    "layoutShift": {
+     "result": {
+      "chromium": {
+       "390": {
+        "load": 0,
+        "afterScroll": 0,
+        "shifts": []
+       },
+       "1440": {
+        "load": 0,
+        "afterScroll": 0,
+        "shifts": []
+       }
+      },
+      "webkit": "not measured: WebKit has no layout-shift API"
+     },
+     "pass": true,
+     "note": "Chromium, fresh load then a full scroll, 390 and 1440"
+    },
+    "forcedColours": {
+     "result": {
+      "390": {
+       "capture": "shots/final/final-390-forced-full.jpg",
+       "overflow": 0,
+       "endState": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "1440": {
+       "capture": "shots/final/final-1440-forced-full.jpg",
+       "overflow": 0,
+       "endState": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true,
+     "note": "Chromium forced-colors emulation; judged by eye from the captures as well"
+    },
+    "themes": {
+     "result": {
+      "chromium": {
+       "1440-light": "light",
+       "1440-dark": "dark",
+       "390-light": "light",
+       "390-dark": "dark"
+      },
+      "webkit": {
+       "1440-light": "light",
+       "1440-dark": "dark",
+       "390-light": "light",
+       "390-dark": "dark"
+      }
+     },
+     "pass": true,
+     "note": "?theme=dark and ?theme=light honoured; the header's toggle flips it (keyboard.operations.themeToggle)"
+    },
+    "frameTimeP95Ms": {
+     "result": {
+      "390": {
+       "frames": 147,
+       "p50": 16.7,
+       "p95": 16.8,
+       "max": 33.3,
+       "over50ms": 0
+      },
+      "1440": {
+       "frames": 162,
+       "p50": 16.7,
+       "p95": 16.8,
+       "max": 49.9,
+       "over50ms": 0
+      }
+     },
+     "budget": 16.8,
+     "pass": true,
+     "note": "reported, against one 60 Hz frame; see frameTimeRepeatRuns"
+    },
+    "consoleErrorsAndFailedRequests": {
+     "result": {
+      "chromium": [],
+      "webkit": []
+     },
+     "pass": true
+    },
+    "resizeStability": {
+     "result": {
+      "chromium": [
+       {
+        "width": 390,
+        "blocksMeasured": 27,
+        "pageHeightBeforeAfter": [
+         4379,
+         4379
+        ],
+        "strand": {
+         "pathLength": "5079.0",
+         "knots": 6,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       },
+       {
+        "width": 1440,
+        "blocksMeasured": 27,
+        "pageHeightBeforeAfter": [
+         4800,
+         4800
+        ],
+        "strand": {
+         "pathLength": "5063.0",
+         "knots": 6,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       }
+      ],
+      "webkit": [
+       {
+        "width": 390,
+        "blocksMeasured": 27,
+        "pageHeightBeforeAfter": [
+         4377,
+         4377
+        ],
+        "strand": {
+         "pathLength": "5079.0",
+         "knots": 6,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       },
+       {
+        "width": 1440,
+        "blocksMeasured": 27,
+        "pageHeightBeforeAfter": [
+         4799,
+         4799
+        ],
+        "strand": {
+         "pathLength": "5063.0",
+         "knots": 6,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       }
+      ]
+     },
+     "pass": true,
+     "note": "load, full scroll, 25 viewport-height changes while scrolling, back to the foot; every block's height and the strand's geometry compared"
+    }
+   },
+   "notClean": []
+  },
+  "scale": {
+   "page": "final/scale.html",
+   "gates": {
+    "pageLengthScreens": {
+     "result": {
+      "chromium": {
+       "390": {
+        "px": 9424,
+        "screens": 11.17,
+        "viewport": "390×844"
+       },
+       "1440": {
+        "px": 8623,
+        "screens": 9.58,
+        "viewport": "1440×900"
+       }
+      },
+      "webkit": {
+       "390": {
+        "px": 9422,
+        "screens": 11.16,
+        "viewport": "390×844"
+       },
+       "1440": {
+        "px": 8622,
+        "screens": 9.58,
+        "viewport": "1440×900"
+       }
+      }
+     },
+     "pass": true
+    },
+    "textContrast": {
+     "result": {
+      "chromium": {
+       "minRatio": 5.73,
+       "under": []
+      },
+      "webkit": {
+       "minRatio": 5.73,
+       "under": []
+      }
+     },
+     "pass": true,
+     "note": "every visible word, 390 and 1440, light and dark; 4.5:1 (3:1 at 24 px and over)"
+    },
+    "textUnder13px": {
+     "result": {
+      "chromium": [],
+      "webkit": []
+     },
+     "pass": true
+    },
+    "marksAndControlEdges": {
+     "result": {
+      "lowest": 3.93,
+      "failing": []
+     },
+     "pass": true,
+     "note": "3:1, from the drawn colours (marks.mjs); scenes carried from option 1 keep that round's results"
+    },
+    "targets": {
+     "result": {
+      "chromium": {
+       "390": {
+        "count": 52,
+        "under44NonInline": [],
+        "under44Inline": 0
+       },
+       "1440": {
+        "count": 56,
+        "under44NonInline": [],
+        "under44Inline": 0
+       }
+      },
+      "webkit": {
+       "390": {
+        "count": 52,
+        "under44NonInline": [],
+        "under44Inline": 0
+       },
+       "1440": {
+        "count": 56,
+        "under44NonInline": [],
+        "under44Inline": 0
+       }
+      }
+     },
+     "pass": true
+    },
+    "namedControls": {
+     "result": {
+      "chromium": {
+       "unnamed": []
+      },
+      "webkit": {
+       "unnamed": []
+      }
+     },
+     "pass": true
+    },
+    "keyboard": {
+     "result": {
+      "tabStops": 56,
+      "withoutVisibleRing": [],
+      "operations": {
+       "thresholdKey": {
+        "pressed": "true",
+        "url": "threshold-beta.vercel.app/?city=london&district=hackney&place=room"
+       },
+       "flowEnd": "90 minutes of focus, a 18-minute break",
+       "hs": {
+        "announced": [
+         "Coming up: John’s birthday dinner."
+        ],
+        "name": "Add event"
+       },
+       "ret": {
+        "announced": [
+         "201. Counterparty limit breach."
+        ],
+        "name": "Send the request again"
+       },
+       "apl": {
+        "announced": [
+         "Professor Past: Ah, ancient Egypt!"
+        ],
+        "name": "Ask again"
+       },
+       "themeToggle": "light → dark"
+      }
+     },
+     "pass": true,
+     "note": "Chromium, 1440"
+    },
+    "stillEndStateFirstFrame": {
+     "result": {
+      "chromium": {
+       "1440-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "1440-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-light": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-dark": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true
+    },
+    "reducedMotionEndStateFirstFrame": {
+     "result": {
+      "chromium": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true
+    },
+    "nothingHiddenAfterFullScroll": {
+     "result": {
+      "chromium": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "webkit": {
+       "390": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "390-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       },
+       "1440-jumpedToEnd-inView": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true,
+     "note": "after a full scroll with motion on; also what is in view after a fresh page jumps straight to the end"
+    },
+    "horizontalOverflowPx": {
+     "result": {
+      "chromium": {
+       "390": 0,
+       "1440": 0,
+       "390-still-dark": 0,
+       "1440-still-dark": 0
+      },
+      "webkit": {
+       "390": 0,
+       "1440": 0,
+       "390-still-dark": 0,
+       "1440-still-dark": 0
+      }
+     },
+     "pass": true
+    },
+    "layoutShift": {
+     "result": {
+      "chromium": {
+       "390": {
+        "load": 0,
+        "afterScroll": 0,
+        "shifts": []
+       },
+       "1440": {
+        "load": 0,
+        "afterScroll": 0,
+        "shifts": []
+       }
+      },
+      "webkit": "not measured: WebKit has no layout-shift API"
+     },
+     "pass": true,
+     "note": "Chromium, fresh load then a full scroll, 390 and 1440"
+    },
+    "forcedColours": {
+     "result": {
+      "390": {
+       "capture": "shots/final/scale-390-forced-full.jpg",
+       "overflow": 0,
+       "endState": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      },
+      "1440": {
+       "capture": "shots/final/scale-1440-forced-full.jpg",
+       "overflow": 0,
+       "endState": {
+        "notWhole": 0,
+        "scenesNotWhole": 0,
+        "faded": 0,
+        "detail": []
+       }
+      }
+     },
+     "pass": true,
+     "note": "Chromium forced-colors emulation; judged by eye from the captures as well"
+    },
+    "themes": {
+     "result": {
+      "chromium": {
+       "1440-light": "light",
+       "1440-dark": "dark",
+       "390-light": "light",
+       "390-dark": "dark"
+      },
+      "webkit": {
+       "1440-light": "light",
+       "1440-dark": "dark",
+       "390-light": "light",
+       "390-dark": "dark"
+      }
+     },
+     "pass": true,
+     "note": "?theme=dark and ?theme=light honoured; the header's toggle flips it (keyboard.operations.themeToggle)"
+    },
+    "frameTimeP95Ms": {
+     "result": {
+      "390": {
+       "frames": 357,
+       "p50": 16.7,
+       "p95": 33.3,
+       "max": 66.7,
+       "over50ms": 2
+      },
+      "1440": {
+       "frames": 321,
+       "p50": 16.7,
+       "p95": 33.3,
+       "max": 133.4,
+       "over50ms": 2
+      }
+     },
+     "budget": 16.8,
+     "pass": false,
+     "note": "reported, against one 60 Hz frame; see frameTimeRepeatRuns"
+    },
+    "consoleErrorsAndFailedRequests": {
+     "result": {
+      "chromium": [],
+      "webkit": []
+     },
+     "pass": true
+    },
+    "resizeStability": {
+     "result": {
+      "chromium": [
+       {
+        "width": 390,
+        "blocksMeasured": 59,
+        "pageHeightBeforeAfter": [
+         9424,
+         9424
+        ],
+        "strand": {
+         "pathLength": "11956.0",
+         "knots": 14,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       },
+       {
+        "width": 1440,
+        "blocksMeasured": 59,
+        "pageHeightBeforeAfter": [
+         8623,
+         8623
+        ],
+        "strand": {
+         "pathLength": "12536.7",
+         "knots": 14,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       }
+      ],
+      "webkit": [
+       {
+        "width": 390,
+        "blocksMeasured": 59,
+        "pageHeightBeforeAfter": [
+         9422,
+         9422
+        ],
+        "strand": {
+         "pathLength": "11956.0",
+         "knots": 14,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       },
+       {
+        "width": 1440,
+        "blocksMeasured": 59,
+        "pageHeightBeforeAfter": [
+         8622,
+         8622
+        ],
+        "strand": {
+         "pathLength": "12536.7",
+         "knots": 14,
+         "unchanged": true,
+         "changed": []
+        },
+        "stable": true,
+        "changed": []
+       }
+      ]
+     },
+     "pass": true,
+     "note": "load, full scroll, 25 viewport-height changes while scrolling, back to the foot; every block's height and the strand's geometry compared"
+    }
+   },
+   "notClean": [
+    "frameTimeP95Ms"
+   ]
+  }
+ },
+ "consoleErrors": {
+  "chromium": [],
+  "webkit": []
+ },
+ "shots": [
+  {
+   "file": "shots/final/final-1440-dark-rest-full.jpg",
+   "kB": 283
+  },
+  {
+   "file": "shots/final/final-1440-forced-full.jpg",
+   "kB": 261
+  },
+  {
+   "file": "shots/final/final-1440-keyboard-focus.jpg",
+   "kB": 76
+  },
+  {
+   "file": "shots/final/final-1440-light-rest-full.jpg",
+   "kB": 287
+  },
+  {
+   "file": "shots/final/final-1440-motion-01-arrival-ink-running.jpg",
+   "kB": 31
+  },
+  {
+   "file": "shots/final/final-1440-motion-02.jpg",
+   "kB": 55
+  },
+  {
+   "file": "shots/final/final-1440-motion-03.jpg",
+   "kB": 53
+  },
+  {
+   "file": "shots/final/final-1440-motion-04.jpg",
+   "kB": 65
+  },
+  {
+   "file": "shots/final/final-1440-motion-05.jpg",
+   "kB": 76
+  },
+  {
+   "file": "shots/final/final-1440-motion-06.jpg",
+   "kB": 70
+  },
+  {
+   "file": "shots/final/final-1440-motion-07.jpg",
+   "kB": 64
+  },
+  {
+   "file": "shots/final/final-1440-motion-08.jpg",
+   "kB": 69
+  },
+  {
+   "file": "shots/final/final-1440-motion-09.jpg",
+   "kB": 62
+  },
+  {
+   "file": "shots/final/final-1440-motion-10.jpg",
+   "kB": 80
+  },
+  {
+   "file": "shots/final/final-1440-motion-11-2025-tag-swinging.jpg",
+   "kB": 15
+  },
+  {
+   "file": "shots/final/final-1440-replay-risk-event-tracker-mid-play.jpg",
+   "kB": 55
+  },
+  {
+   "file": "shots/final/final-1440-year-join-2026-2025.jpg",
+   "kB": 75
+  },
+  {
+   "file": "shots/final/final-1440-year-marker-2026.jpg",
+   "kB": 12
+  },
+  {
+   "file": "shots/final/final-390-dark-rest-full.jpg",
+   "kB": 149
+  },
+  {
+   "file": "shots/final/final-390-forced-full.jpg",
+   "kB": 145
+  },
+  {
+   "file": "shots/final/final-390-light-rest-full.jpg",
+   "kB": 150
+  },
+  {
+   "file": "shots/final/final-390-motion-01-arrival-ink-running.jpg",
+   "kB": 24
+  },
+  {
+   "file": "shots/final/final-390-motion-02.jpg",
+   "kB": 30
+  },
+  {
+   "file": "shots/final/final-390-motion-03.jpg",
+   "kB": 29
+  },
+  {
+   "file": "shots/final/final-390-motion-04.jpg",
+   "kB": 34
+  },
+  {
+   "file": "shots/final/final-390-motion-05.jpg",
+   "kB": 31
+  },
+  {
+   "file": "shots/final/final-390-motion-06.jpg",
+   "kB": 25
+  },
+  {
+   "file": "shots/final/final-390-motion-07.jpg",
+   "kB": 32
+  },
+  {
+   "file": "shots/final/final-390-motion-08.jpg",
+   "kB": 30
+  },
+  {
+   "file": "shots/final/final-390-motion-09.jpg",
+   "kB": 28
+  },
+  {
+   "file": "shots/final/final-390-motion-10.jpg",
+   "kB": 32
+  },
+  {
+   "file": "shots/final/final-390-motion-11-2025-tag-swinging.jpg",
+   "kB": 8
+  },
+  {
+   "file": "shots/final/final-390-replay-risk-event-tracker-mid-play.jpg",
+   "kB": 31
+  },
+  {
+   "file": "shots/final/final-390-year-join-2026-2025.jpg",
+   "kB": 37
+  },
+  {
+   "file": "shots/final/final-390-year-marker-2026.jpg",
+   "kB": 8
+  },
+  {
+   "file": "shots/final/scale-1440-forced-full.jpg",
+   "kB": 474
+  },
+  {
+   "file": "shots/final/scale-1440-keyboard-focus.jpg",
+   "kB": 71
+  },
+  {
+   "file": "shots/final/scale-1440-light-rest-full.jpg",
+   "kB": 458
+  },
+  {
+   "file": "shots/final/scale-390-forced-full.jpg",
+   "kB": 318
+  },
+  {
+   "file": "shots/final/scale-390-light-rest-full.jpg",
+   "kB": 291
+  }
+ ]
+}

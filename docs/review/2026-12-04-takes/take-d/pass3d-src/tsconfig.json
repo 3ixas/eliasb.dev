@@ -1,0 +1,17 @@
+{
+  "//": "PROTOTYPE (Take D, round 10): compiles the site's lanyard scene to plain ES modules in ../pass3d. Run build.mjs.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "removeComments": false,
+    "outDir": "../pass3d",
+    "rootDir": "."
+  },
+  "files": ["models.ts", "physics.ts", "strap.ts", "face.ts", "hanging.ts", "scene.ts"]
+}

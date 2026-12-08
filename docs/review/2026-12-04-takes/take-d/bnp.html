@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js take-d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineer at BNP Paribas · Take D · PROTOTYPE</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");(function(){var p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("eb-final-theme")}catch(e){}document.documentElement.setAttribute("data-theme",p==="dark"||p==="light"?p:(s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")));if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="./take.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Take D's own header (round 5). The load assembly: html.dl, set here before first paint, only on a fresh arrival
+       with motion (no ?still, no reduced motion, no #anchor, not back or forward); take.js lifts it once it has played.
+       html.dl-hold keeps the words back (at most 450 ms) until their faces have loaded, so no line re-wraps once seen. -->
+  <script>(function(){var d=document.documentElement,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(d.classList.contains("still")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||(n&&n.type==="back_forward")||scrollY>0)return;d.classList.add("dl");var f=document.fonts;if(!f||!f.check)return;var w=["500 20px Newsreader","400 48px Newsreader","400 16px 'Instrument Sans'"];if(w.every(function(s){return f.check(s)}))return;d.classList.add("dl-hold");var go=function(){if(!d.classList.contains("dl-hold"))return;d.classList.remove("dl-hold");d.setAttribute("data-dl-t",Math.round(performance.now()))};Promise.all(w.map(function(s){return f.load(s)})).then(go,go);setTimeout(go,450)})();</script>
+  <!-- Round 10: the live 3D Staff pass (take-d/pass3d, compiled from the site's parts/lanyard). three.js is a local copy,
+       found through this import map; the scene loads after the first paint, when the pass is near the view. -->
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="./pass3d/mount.js"></script>
+  <header class="dh" data-dh data-page="bnp">
+    <div class="dh__bar">
+      <div class="frame dh__inner">
+        <a class="dh__name" href="./index.html">Elias Bennett</a>
+        <button type="button" class="dh__greet" aria-expanded="false">
+          <svg class="scene" id="greeting-scene" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path class="scene__ink" d="M7 6.5 12 11l-5 4.5" /><path class="scene__cursor" d="M15 16h8" /></svg>
+          <span class="dh__words" id="greeting">Hello</span>
+          <span class="dh__time" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="dh__tools">
+          <!-- On a phone the way around is a miniature of the page: its pictures in their colours, and where you are. -->
+          <button type="button" class="dh__map" aria-expanded="false" aria-controls="dh-nav">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 22 30" aria-hidden="true" focusable="false"><rect class="dh__page" x="1" y="1" width="20" height="28" rx="3.5"/><rect x="4" y="5" width="10" height="3" rx="1" fill="#00965e"/><rect x="9" y="9.5" width="9" height="2.5" rx="1" fill="#55556a"/><rect x="4" y="13" width="8" height="2.5" rx="1" fill="#0f7f8a"/><rect x="8" y="16.5" width="10" height="3" rx="1" fill="#c58f5e"/><rect x="4" y="20.5" width="9" height="2.5" rx="1" fill="#4f86f7"/><rect x="10" y="24" width="8" height="2.5" rx="1" fill="#8a6a55"/><path class="dh__here" d="M2.5 4h17"/></svg>
+          </button>
+          <nav class="dh__nav" id="dh-nav" aria-label="Site">
+            <ul>
+              <li><a href="./index.html#work" data-sec="work"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#00965e"></b><b style="--c:#2c2c34"></b><b style="--c:#07535b"></b></i><span>Work</span></a></li>
+              <li><a href="./index.html#things-i-make" data-sec="things-i-make"><i class="dh__mini dh__mini--tiles" aria-hidden="true"><b style="--c:#c58f5e"></b><b style="--c:#4f86f7"></b><b style="--c:#2a211b"></b></i><span>Things I make</span></a></li>
+              <li><a href="./index.html#how-i-work" data-sec="how-i-work"><i class="dh__mini dh__mini--strands" aria-hidden="true"><b style="--c:#007680"></b><b style="--c:#00965e"></b><b style="--c:#c58f5e"></b></i><span>How I work</span></a></li>
+              <li><a href="./index.html#off-the-clock" data-sec="off-the-clock"><i class="dh__mini dh__mini--week" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Off the clock</span></a></li>
+              <li><a href="./index.html#say-hello" data-sec="say-hello"><i class="dh__mini dh__mini--hello" aria-hidden="true"><svg viewBox="0 0 28 20" focusable="false"><rect x="1.5" y="1.5" width="25" height="17" rx="3"/><path d="M2.5 3 14 11.5 25.5 3"/></svg></i><span>Say hello</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-control" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="eclipse-bite"><rect x="-4" y="-4" width="32" height="32" fill="#fff" /><circle class="eclipse__shadow" cx="12" cy="12" r="6.8" fill="#000" /></mask>
+              <circle class="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
+              <g class="eclipse__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="19" y1="12" x2="22" y2="12" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="7.05" y1="16.95" x2="4.93" y2="19.07" /><line x1="5" y1="12" x2="2" y2="12" /><line x1="7.05" y1="7.05" x2="4.93" y2="4.93" /><line x1="12" y1="5" x2="12" y2="2" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" /></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section class="story-c" aria-labelledby="role-title">
+      <div>
+        <a class="story-back" href="./index.html#work">← Work</a>
+        <h1 id="role-title" data-rise>BNP Paribas</h1>
+        <p class="story-c__meta" data-rise style="--i:1">Software Engineer&nbsp;· Jul&nbsp;2025&nbsp;–&nbsp;now&nbsp;· Risk division&nbsp;· London</p>
+        <p class="story-c__lede" data-rise style="--i:2">I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer.</p>
+      </div>
+      <div class="pass-stage" data-pull>
+          <!-- Round 12: Take D's own pass (the shared partial, a link, is unchanged). A button: a tap, a click, Enter or Space
+               turns it over and back; its back (.pk) is drawn by take.js, shown flat when there is no 3D scene and printed
+               onto the 3D card's back. The BNP Paribas story stays one tap away on the BNP Paribas plate. -->
+          <button type="button" class="pass-3d" id="bnp-pass-3d" aria-pressed="false" aria-label="BNP Paribas staff pass: Elias Bennett, Software Engineer, Jul 2025 – now, Valid, present">
+            <span class="pass-3d__lanyard" aria-hidden="true"><i></i><i></i></span>
+            <svg class="pass-3d__clip" viewBox="0 0 40 70" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="pass-metal-bnp" x1="0" x2="1"><stop offset="0" stop-color="#8d8e94"/><stop offset=".28" stop-color="#f6f6f7"/><stop offset=".55" stop-color="#b4b5ba"/><stop offset=".8" stop-color="#e9e9eb"/><stop offset="1" stop-color="#7f8086"/></linearGradient></defs>
+              <rect x="9" y=".5" width="22" height="15" rx="2.5" fill="url(#pass-metal-bnp)" stroke="#4e4f55" stroke-width=".8"/><circle cx="20" cy="8" r="2.1" fill="#5d5e64"/><circle cx="19.5" cy="7.5" r=".8" fill="#e9e9eb"/>
+              <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill="url(#pass-metal-bnp)" stroke="#4e4f55" stroke-width=".6"/>
+              <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="#4e4f55" stroke-width="4.6"/><rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="url(#pass-metal-bnp)" stroke-width="3.2"/>
+            </svg>
+            <span class="pass-3d__card" aria-hidden="true">
+              <span class="pass-3d__band"><i class="pass-3d__slot"></i><span>BNP Paribas</span></span>
+              <span class="pass-3d__body">
+                <img class="pass-3d__photo" src="../../../../public/profile/elias-evening-pass.webp" alt="" width="352" height="426">
+                <span class="pass-3d__who"><b>Elias Bennett</b><span>Software Engineer</span><span>Jul 2025 – now</span></span>
+              </span>
+              <span class="pass-3d__foot"><span class="pass-3d__status"><i class="pass-3d__holo"></i>Valid · present</span><i class="pass-3d__barcode"></i></span>
+              <span class="pass-3d__back"><span class="pk"></span></span>
+            </span>
+          </button>
+      </div>
+    </section>
+
+    <!-- Full-width scenes alternate with narrow prose set off-centre. No chapter rail. -->
+    <div class="essay">
+      <section class="essay__prose essay__prose--l chapter" id="the-role" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="9" y="3" width="30" height="31" rx="4"/></g><path class="mk mk--bnp" style="--k:1" d="M9 7a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v6H9z"/><g class="mk mk--line" style="--k:2"><rect x="13" y="18" width="8" height="11" rx="1.6"/><rect x="24" y="19.5" width="11" height="2.6" rx="1.3"/><rect x="24" y="24.5" width="8" height="2.6" rx="1.3"/></g></svg></span><span class="sec-h__t">The role</span></h2>
+<p>The engines run large simulation-based calculations across several asset classes. It’s a big codebase, around 70 projects, and some of the C# is translated to run on the GPU.</p>
+<p>I joined in July 2025 having never written C#. Today I own implementation and delivery on the C# side, from planning through review.</p>
+
+      </section>
+
+      <figure class="essay__scene essay__scene--full essay__scene--sim" data-in data-par data-asm="0.55">
+        <div class="plate__pic--bnp essay__field" data-under="loader">
+<figure class="sim-card" data-sim="100" aria-label="How the pricing engines work">
+  <div class="sim-head">
+    <h3>How the pricing engines work</h3>
+    <div class="sim-readout"><span>One price <strong data-sim-price>100.0</strong></span><span>10th–90th spread <strong data-sim-spread>0.0 pts</strong></span></div>
+  </div>
+  <div class="sim-canvas-wrap sim"><canvas role="img" aria-label="Illustrative simulated paths from today to the horizon. Each endpoint is a dot stacked at the right edge, and a dashed line at their average is labelled one price."></canvas></div>
+  <div class="sim-controls">
+    <div class="sim-steps" role="group" aria-label="Paths">
+      <span class="sim-steps__label">Paths</span>
+      <button type="button" class="sim-btn" data-sim-paths="10" aria-pressed="false">10</button>
+      <button type="button" class="sim-btn" data-sim-paths="100" aria-pressed="true">100</button>
+      <button type="button" class="sim-btn" data-sim-paths="1000" aria-pressed="false">1,000</button>
+    </div>
+    <button type="button" class="sim-btn sim-btn--run" data-sim-run>Run again</button>
+  </div>
+  <span class="sr-only" data-sim-live aria-live="polite"></span>
+</figure>
+
+          <button type="button" class="handle handle--top" data-obj="file" aria-expanded="false" aria-controls="u-loader" style="--r: 10deg"><span class="sr-only">Look behind the simulation</span></button>
+          <div class="under under--draw" id="u-loader">
+            <p class="under__h">Under the paths, the market data, checked on load.</p>
+            <div class="ud ud-load" role="img" aria-label="A drawing of the commodity loader: ten file types, records linked to each other, and one orphaned record caught on load rather than showing up as a strange number in a simulation.">
+              <div class="ud-load__files" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <svg class="ud-load__links" viewBox="0 0 400 130" aria-hidden="true"><g class="ud-load__lines"><path d="M20 20 60 45M20 70 60 45M20 70 60 100M60 100 100 70M100 20 140 45M100 70 140 100M140 45 180 20M140 100 180 70M180 20 220 45M180 70 220 100M220 45 260 20M220 100 260 70M260 20 300 45M260 70 300 100M300 45 340 20M300 100 340 70M340 20 380 45M340 70 380 100"/></g><g class="ud-load__recs"><circle cx="20" cy="20" r="5"/><circle cx="20" cy="70" r="5"/><circle cx="60" cy="45" r="5"/><circle cx="60" cy="100" r="5"/><circle cx="100" cy="20" r="5"/><circle cx="100" cy="70" r="5"/><circle cx="140" cy="45" r="5"/><circle cx="140" cy="100" r="5"/><circle cx="180" cy="20" r="5"/><circle cx="180" cy="70" r="5"/><circle cx="220" cy="45" r="5"/><circle cx="220" cy="100" r="5"/><circle cx="260" cy="20" r="5"/><circle cx="260" cy="70" r="5"/><circle cx="300" cy="45" r="5"/><circle cx="300" cy="100" r="5"/><circle cx="340" cy="20" r="5"/><circle cx="340" cy="70" r="5"/><circle cx="380" cy="45" r="5"/><circle cx="380" cy="100" r="5"/></g><circle class="ud-load__orphan" cx="262" cy="116" r="5"/><circle class="ud-load__catch" cx="262" cy="116" r="12"/></svg>
+            </div>
+            <dl><div><dt>The commodity loader</dt><dd>ten file types, records linked to each other</dd></div><div><dt>An orphaned record</dt><dd>caught on load</dd></div></dl>
+          </div>
+        </div>
+        <figcaption>Illustrative. More paths steady the price from run to run; the market sets the spread.</figcaption>
+      </figure>
+      <!-- PROTOTYPE: the scroll draws these walks, so the card does not play itself on arrival. -->
+      <script>document.querySelector(".essay__scene--sim [data-sim]")?.setAttribute("data-sim-manual", "");</script>
+
+      <section class="essay__prose essay__prose--r chapter" id="the-problems" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><path class="mk mk--wire" style="--k:0" d="M7 10 19 24 31 10"/><circle class="mk mk--bnp" style="--k:0" cx="7" cy="10" r="4"/><circle class="mk mk--bnp" style="--k:1" cx="19" cy="24" r="4"/><circle class="mk mk--bnp" style="--k:1" cx="31" cy="10" r="4"/><circle class="mk mk--orphan" style="--k:2" cx="41" cy="27" r="4"/></svg></span><span class="sec-h__t">The problems</span></h2>
+        <ul>
+          <!-- Round 7: D's own copy of st-problems; the last one's two paths can be run, the same tests on each. -->
+          <li><strong>Market data.</strong> Loaders written in Java had to be ported to C#, pulling data from several sources into one place and checking it on the way.</li>
+          <li><strong>A stale dependency.</strong> The live pricing pipeline relied on a data file that was no longer reliably available in production.</li>
+          <li><strong>Quant code.</strong> Pricing code written by quantitative developers had to be integrated into the engine.</li>
+          <li><strong>Two execution paths.</strong> The same tests had to run on <span class="runs" role="button" tabindex="0">both <span class="runs__p">CPU</span> and <span class="runs__p">GPU</span></span>.<span class="sr-only" aria-live="polite" data-runs-live></span></li>
+        </ul>
+      </section>
+
+      <section class="essay__prose essay__prose--l chapter" id="decisions" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><path class="mk mk--wire" style="--k:0" d="M5 30 14 25 23 20 32 15 41 10"/><rect class="mk mk--bnp" style="--k:0" x="1.5" y="26.5" width="7" height="7" rx="1.8"/><rect class="mk mk--bnp" style="--k:1" x="10.5" y="21.5" width="7" height="7" rx="1.8"/><rect class="mk mk--bnp" style="--k:2" x="19.5" y="16.5" width="7" height="7" rx="1.8"/><rect class="mk mk--bnp" style="--k:3" x="28.5" y="11.5" width="7" height="7" rx="1.8"/><rect class="mk mk--bnp" style="--k:4" x="37.5" y="6.5" width="7" height="7" rx="1.8"/></svg></span><span class="sec-h__t">Decisions</span></h2>
+        <ul>
+          <li><strong>Ship the risky change behind a flag, switched off.</strong> Removing the dependency touched live pricing, so I put the new path behind a feature flag that defaults to off, added caching and wrote an end-to-end test nobody had asked for. The architect’s view was that the thing to protect was the blast radius, not only correctness. I’d have called that a nice-to-have before; now it’s how I start.
+</li>
+          <li><strong>Validate the data before trusting it.</strong> The commodity loader was the harder one: ten file types, correlation groups, unit conversions and records linked to each other. I checked the links, so an orphaned record gets caught on load rather than showing up as a strange number in a simulation.
+</li>
+          <!-- Round 7: D's own copy of st-d3, its phases marked; try skipping ahead and the workflow takes them in order. -->
+          <li class="phased"><strong>Give AI work phases.</strong> I built a phased agentic workflow where each stage has its own scoped agent: <span class="ph">grill the problem</span>, <span class="ph">plan</span>, <span class="ph">build test-first</span>, <span class="ph">self-review</span>, then <span class="ph">a health review</span>. Each agent only sees what that stage needs, which keeps it from <span class="skip__btn" role="button" tabindex="0">skipping ahead</span>.<span class="sr-only" aria-live="polite" data-skip-live></span></li>
+        </ul>
+      </section>
+
+      <figure class="essay__scene essay__scene--right essay__scene--flag" data-in data-par data-asm="0.55">
+        <div class="plate__pic--bnp essay__field">
+<figure class="lanes" data-lanes>
+  <div class="lane lane--live">
+    <span class="lane__label">Live pricing · today’s path</span>
+    <span class="lane__row"><span class="lane__line"><i class="lane__dot"></i></span></span>
+  </div>
+  <div class="lane lane--new">
+    <span class="lane__label">New path · no stale file · cached</span>
+    <span class="lane__row">
+      <button type="button" class="lane__switch" role="switch" aria-checked="false" aria-label="New path, no stale file, cached. Off by default."><i></i></button>
+      <span class="lane__line"><i class="lane__dot"></i></span>
+      <span class="lane__state" data-lane-state>off by default</span>
+    </span>
+  </div>
+  <span class="sr-only" aria-live="polite" data-lane-live></span>
+</figure>
+
+        </div>
+        <figcaption>Protect the blast radius.</figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--r chapter" id="what-changed" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><rect class="mk mk--soft" style="--k:0" x="1.0" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:0" x="5.7" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:0" x="10.4" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:0" x="15.1" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:1" x="19.8" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:1" x="24.5" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:1" x="29.2" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:1" x="33.9" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:2" x="38.6" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--soft" style="--k:2" x="43.3" y="7" width="3.6" height="7" rx="1"/><rect class="mk mk--bnp" style="--k:3" x="1.0" y="21" width="3.6" height="7" rx="1"/><rect class="mk mk--bnp" style="--k:3" x="5.7" y="21" width="3.6" height="7" rx="1"/></svg></span><span class="sec-h__t">What changed</span></h2>
+<p>I used that workflow to integrate a pricer into the calculation engine in a couple of days. For an experienced integration engineer it takes about two weeks, and I was new to it.</p>
+<p>The bank’s digitisation competition is the other half of this. I led a team of four and co-built a dashboard from our users’ requirements, which cut a 30–40 minute data load to under 5. We won, out of five groups, and presented it to the Head of Risk Systems.</p>
+
+      </section>
+
+      <figure class="essay__scene essay__scene--left essay__scene--six" data-in data-par data-asm="0.55">
+        <div class="plate__pic--bnp essay__field">
+          <!-- Round 7: hold on to the six months. The months run from July 2025; at six, production code; held on, to now. -->
+          <p class="essay__stat"><button type="button" class="hold6"><strong>6 months</strong><span class="sr-only">, from July 2025</span><span class="months" aria-hidden="true"></span></button><span>from never writing C# to shipping production code</span><span class="sr-only" aria-live="polite" data-hold6-live></span></p>
+<div class="compare" data-units>
+  <div class="unit-block">
+    <p class="unit-block__title">Integrating a pricer</p>
+    <div class="unit-row"><div class="unit-row__top"><span>Usually</span><b>about two weeks</b></div><span class="days days--soft" data-n="10"></span></div>
+    <div class="unit-row" style="--after: 900ms"><div class="unit-row__top"><span>With my phased agentic workflow</span><b>a couple of days</b></div><span class="days" data-n="2"></span></div>
+  </div>
+  <div class="unit-block" style="--gap: 14ms">
+    <p class="unit-block__title">The competition dashboard’s data load</p>
+    <div class="unit-row"><div class="unit-row__top"><span>Before</span><b>30–40 min</b></div><span class="mins mins--soft" data-n="40" data-unsure="10"></span></div>
+    <div class="unit-row" style="--after: 860ms"><div class="unit-row__top"><span>After</span><b>under 5 min</b></div><span class="mins" data-n="5" data-unsure="2"></span></div>
+  </div>
+</div>
+
+        </div>
+        <figcaption>Bars to scale. Two weeks is taken as ten working days.</figcaption>
+      </figure>
+
+      <section class="essay__prose essay__prose--l chapter" id="what-i-took" data-asm>
+        <h2 class="sec-h"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk" style="--k:0"><rect class="mk--paper" x="3" y="5" width="42" height="27" rx="2.5"/></g><g class="mk mk--line" style="--k:1"><rect x="8" y="11" width="22" height="2.6" rx="1.3"/><rect x="8" y="17" width="16" height="2.6" rx="1.3"/></g><circle class="mk mk--bnp" style="--k:2" cx="36" cy="24" r="5.5"/></svg></span><span class="sec-h__t">What I took with me</span></h2>
+<p>I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award.</p>
+<p>The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo.</p>
+
+      </section>
+
+      <div class="essay__scene essay__scene--right essay__scene--cert" data-in data-asm="0.55">
+<figure class="archival-mat cert">
+  <button type="button" class="media-zoom-btn archival-mat__inner" aria-label="Open the Take Ownership certificate full size" data-zoom-src="../../../../public/work/bnp-paribas/take-ownership.png" data-zoom-alt="_nology’s Q1 2026 Take Ownership award certificate for Elias Bennett">
+    <img src="../../../../public/work/bnp-paribas/take-ownership.png" alt="_nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project." width="1600" height="900" loading="lazy">
+  </button>
+  <figcaption>Take Ownership · _nology · Q1 2026 · awarded May 2026</figcaption>
+</figure>
+
+      </div>
+    </div>
+<a class="next-role" href="#" data-rise>
+  <span class="next-role__k">Next role<small>Full Stack Software Engineer · Aug 2024 – Jun 2025</small></span>
+  <span class="next-role__name">Joveen <span aria-hidden="true">→</span></span>
+</a>
+
+  </main>
+    <!-- Round 9: D's own Say hello, so its heading takes the section heading treatment (the shared partial is untouched). -->
+    <section class="hello-band" id="say-hello" aria-labelledby="hello-h">
+      <div class="frame hello__inner">
+        <div>
+          <h2 class="hello__title asm-h sec-h" id="hello-h" data-asm="0.4"><span class="sec-h__mark" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><g class="mk mk--env" style="--k:0"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></g></svg></span><span class="sec-h__t">Say hello</span></h2>
+          <div class="hello__email-row">
+            <a class="hello__email" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-text="eliasthebennett@gmail.com"><span data-copy-label>Copy</span></button>
+          </div>
+        </div>
+        <nav class="hello__links" aria-label="Profiles and résumé">
+          <a href="https://www.eliasb.dev/resume">Résumé →</a>
+          <a href="https://github.com/3ixas" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/eliasbennett/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </section>
+  <nav class="proto-bar" aria-label="Prototype switcher">
+    <span class="proto-bar__tag">Prototype</span>
+    <a href="../take-a/bnp.html" data-take="a">A · Lit scenes</a>
+    <a href="../take-b/bnp.html" data-take="b">B · The work performs</a>
+    <a href="../take-c/bnp.html" data-take="c">C · Pictures lead</a>
+    <a href="../take-d/bnp.html" data-take="d">D · Together</a>
+    <span class="proto-bar__sep" aria-hidden="true"></span>
+    <a href="./index.html" data-page="index">Home</a>
+    <a href="./bnp.html" data-page="bnp">BNP Paribas story</a>
+    <a href="../index.html">Compare</a>
+  </nav>
+  <dialog class="lightbox" id="zoom-dialog" aria-label="Enlarged image">
+    <div class="lightbox__bar"><span class="lightbox__cap" style="font-size: 14px; color: var(--muted);"></span><button type="button" class="btn btn--quiet" data-close-zoom>Close</button></div>
+    <div class="lightbox__slot"></div>
+  </dialog>
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+  <script>document.querySelectorAll('.proto-bar [data-take="d"], .proto-bar [data-page="bnp"]').forEach(function(a){a.setAttribute("aria-current","page")});</script>
+  <script src="../shared/app.js"></script>
+  <script src="../shared/motion.js"></script>
+  <script src="../shared/figures.js"></script>
+  <script src="./take.js"></script>
+</body>
+</html>
+

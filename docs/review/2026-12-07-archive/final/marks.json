@@ -1,0 +1,147 @@
+[
+ {
+  "name": "light: strand, knot and stitch for thr (#96592a) on the page",
+  "ratio": 4.77,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for thr (#96592a) on the tag",
+  "ratio": 5.17,
+  "ok": true
+ },
+ {
+  "name": "light: strand, knot and stitch for arg (#2f62d6) on the page",
+  "ratio": 4.67,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for arg (#2f62d6) on the tag",
+  "ratio": 5.06,
+  "ok": true
+ },
+ {
+  "name": "light: strand, knot and stitch for flo (#b1452b) on the page",
+  "ratio": 4.77,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for flo (#b1452b) on the tag",
+  "ratio": 5.17,
+  "ok": true
+ },
+ {
+  "name": "light: strand, knot and stitch for hs (#2a6b55) on the page",
+  "ratio": 5.38,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for hs (#2a6b55) on the tag",
+  "ratio": 5.83,
+  "ok": true
+ },
+ {
+  "name": "light: strand, knot and stitch for ret (#3d5a72) on the page",
+  "ratio": 6.17,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for ret (#3d5a72) on the tag",
+  "ratio": 6.69,
+  "ok": true
+ },
+ {
+  "name": "light: strand, knot and stitch for apl (#7a5236) on the page",
+  "ratio": 5.81,
+  "ok": true
+ },
+ {
+  "name": "light: year tile edge for apl (#7a5236) on the tag",
+  "ratio": 6.29,
+  "ok": true
+ },
+ {
+  "name": "light: strand between projects, tag loop and string (#5f5d57) on the page",
+  "ratio": 5.62,
+  "ok": true
+ },
+ {
+  "name": "light: tag eyelet (#9b7432) on the tag",
+  "ratio": 3.93,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for thr (#e3b083) on the page",
+  "ratio": 9.99,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for thr (#e3b083) on the tag",
+  "ratio": 8.74,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for arg (#8fb0ff) on the page",
+  "ratio": 9.08,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for arg (#8fb0ff) on the tag",
+  "ratio": 7.95,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for flo (#f08a6a) on the page",
+  "ratio": 7.9,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for flo (#f08a6a) on the tag",
+  "ratio": 6.92,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for hs (#62c29b) on the page",
+  "ratio": 8.98,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for hs (#62c29b) on the tag",
+  "ratio": 7.86,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for ret (#93b4cc) on the page",
+  "ratio": 8.91,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for ret (#93b4cc) on the tag",
+  "ratio": 7.8,
+  "ok": true
+ },
+ {
+  "name": "dark: strand, knot and stitch for apl (#d2a37a) on the page",
+  "ratio": 8.56,
+  "ok": true
+ },
+ {
+  "name": "dark: year tile edge for apl (#d2a37a) on the tag",
+  "ratio": 7.49,
+  "ok": true
+ },
+ {
+  "name": "dark: strand between projects, tag loop and string (#a9a79f) on the page",
+  "ratio": 8.06,
+  "ok": true
+ },
+ {
+  "name": "dark: tag eyelet (#d6aa5c) on the tag",
+  "ratio": 7.9,
+  "ok": true
+ },
+ {
+  "name": "Decorative, not held to 3:1: the dotted guide ahead of the ink, a knot before the ink reaches it, and the tag's paper edge (rgba of the ink at .24, as Take D's hairlines); the year's words and the tiles' edges carry the tag",
+  "ratio": null,
+  "ok": true
+ }
+]

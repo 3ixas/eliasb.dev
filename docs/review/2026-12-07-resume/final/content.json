@@ -1,0 +1,225 @@
+{
+ "sheet": {
+  "name": "Elias Bennett",
+  "role": "Software Engineer",
+  "location": "London",
+  "contacts": [
+   {
+    "label": "eliasthebennett@gmail.com",
+    "href": "mailto:eliasthebennett@gmail.com"
+   },
+   {
+    "label": "eliasb.dev",
+    "href": "/"
+   },
+   {
+    "label": "github.com/3ixas",
+    "href": "https://github.com/3ixas"
+   },
+   {
+    "label": "linkedin.com/in/elias-t-bennett",
+    "href": "https://linkedin.com/in/elias-t-bennett/"
+   }
+  ],
+  "summary": "I build pricing and risk engines at BNP Paribas, and products of my own.",
+  "experience": [
+   {
+    "role": "Software Engineer",
+    "employer": "BNP Paribas",
+    "dates": "Jul 2025 – now",
+    "results": [
+     "Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer.",
+     "Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test.",
+     "Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it.",
+     "Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5."
+    ],
+    "story": {
+     "label": "eliasb.dev/work/bnp-paribas",
+     "href": "/work/bnp-paribas"
+    }
+   },
+   {
+    "role": "Full Stack Software Engineer",
+    "employer": "Joveen",
+    "dates": "Aug 2024 – Jun 2025",
+    "results": [
+     "Cut page load by 40% by refactoring React components and lazy-loading assets.",
+     "Moved PHP modules to Spring Boot module by module, with endpoints, validation and tests.",
+     "Fixed mobile layout and browser bugs found by a cross-browser testing pipeline; mobile retention rose by 30%.",
+     "Added indexes and rewrote slow queries, taking the key API’s p95 from 520 ms to 230 ms."
+    ],
+    "story": {
+     "label": "eliasb.dev/work/joveen",
+     "href": "/work/joveen"
+    }
+   },
+   {
+    "role": "Marketing Executive",
+    "employer": "Optegra Eye Healthcare & Kensington Medical",
+    "dates": "Sep 2021 – Aug 2024",
+    "results": [
+     "Scoped performance fixes with the engineers and ticketed them, taking the Core Web Vitals pass rate from 62% to 88% and cutting p95 page load by 30%.",
+     "Ran split tests and built analytics dashboards that showed which changes brought in consultations and guided what the engineers built next; consultation conversion rose by 15%."
+    ],
+    "story": {
+     "label": "eliasb.dev/work/optegra",
+     "href": "/work/optegra"
+    }
+   }
+  ],
+  "projects": [
+   {
+    "name": "Threshold",
+    "outcome": "A clearer view of what moving could cost.",
+    "meta": "Product · Data visualisation · 2026",
+    "study": {
+     "label": "eliasb.dev/things-i-make/threshold",
+     "href": "/things-i-make/threshold"
+    }
+   },
+   {
+    "name": "Argus Risk",
+    "outcome": "Every number shows where it came from and how old it is.",
+    "meta": "Event-driven systems · 2026",
+    "study": {
+     "label": "eliasb.dev/things-i-make/argus-risk",
+     "href": "/things-i-make/argus-risk"
+    }
+   },
+   {
+    "name": "Flowtime",
+    "outcome": "Breaks that match how long you actually focused.",
+    "meta": "Offline-first interaction · 2026",
+    "study": {
+     "label": "eliasb.dev/things-i-make/flowtime",
+     "href": "/things-i-make/flowtime"
+    }
+   }
+  ],
+  "awards": [
+   {
+    "label": "Winner",
+    "detail": "Digitisation · 2025"
+   },
+   {
+    "label": "Take Ownership",
+    "detail": "Q1 2026"
+   },
+   {
+    "label": "AI Champion",
+    "detail": "2026"
+   }
+  ],
+  "skills": [
+   {
+    "group": "Languages",
+    "items": "C#, Java, TypeScript, Python, SQL"
+   },
+   {
+    "group": "Frameworks",
+    "items": ".NET, Spring Boot, React, Next.js"
+   },
+   {
+    "group": "Data and messaging",
+    "items": "PostgreSQL, MySQL, Kafka"
+   },
+   {
+    "group": "Practice",
+    "items": "Docker, feature flags, CPU and GPU testing"
+   }
+  ],
+  "education": [
+   {
+    "school": "University of Derby",
+    "course": "Computing and Information Technologies BSc (Hons)",
+    "dates": "Expected Jun 2027"
+   },
+   {
+    "school": "University of Essex",
+    "course": "Diploma of Higher Education, History",
+    "dates": "Jul 2021"
+   }
+  ]
+ },
+ "copy": {
+  "title": "Résumé",
+  "description": "My résumé on one page: my roles at BNP Paribas, Joveen and Optegra, three projects, awards, skills and education.",
+  "download": "Download PDF",
+  "sections": {
+   "experience": "Experience",
+   "projects": "Selected projects",
+   "awards": "Awards",
+   "skills": "Skills",
+   "education": "Education"
+  }
+ },
+ "text": [
+  "Elias Bennett",
+  "Software Engineer",
+  "London",
+  "eliasthebennett@gmail.com",
+  "eliasb.dev",
+  "github.com/3ixas",
+  "linkedin.com/in/elias-t-bennett",
+  "I build pricing and risk engines at BNP Paribas, and products of my own.",
+  "Experience",
+  "Software Engineer",
+  "BNP Paribas",
+  "Jul 2025 – now",
+  "Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer.",
+  "Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test.",
+  "Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it.",
+  "Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5.",
+  "eliasb.dev/work/bnp-paribas",
+  "Full Stack Software Engineer",
+  "Joveen",
+  "Aug 2024 – Jun 2025",
+  "Cut page load by 40% by refactoring React components and lazy-loading assets.",
+  "Moved PHP modules to Spring Boot module by module, with endpoints, validation and tests.",
+  "Fixed mobile layout and browser bugs found by a cross-browser testing pipeline; mobile retention rose by 30%.",
+  "Added indexes and rewrote slow queries, taking the key API’s p95 from 520 ms to 230 ms.",
+  "eliasb.dev/work/joveen",
+  "Marketing Executive",
+  "Optegra Eye Healthcare & Kensington Medical",
+  "Sep 2021 – Aug 2024",
+  "Scoped performance fixes with the engineers and ticketed them, taking the Core Web Vitals pass rate from 62% to 88% and cutting p95 page load by 30%.",
+  "Ran split tests and built analytics dashboards that showed which changes brought in consultations and guided what the engineers built next; consultation conversion rose by 15%.",
+  "eliasb.dev/work/optegra",
+  "Selected projects",
+  "Threshold",
+  "A clearer view of what moving could cost.",
+  "Product · Data visualisation · 2026",
+  "eliasb.dev/things-i-make/threshold",
+  "Argus Risk",
+  "Every number shows where it came from and how old it is.",
+  "Event-driven systems · 2026",
+  "eliasb.dev/things-i-make/argus-risk",
+  "Flowtime",
+  "Breaks that match how long you actually focused.",
+  "Offline-first interaction · 2026",
+  "eliasb.dev/things-i-make/flowtime",
+  "Awards",
+  "Winner",
+  "Digitisation · 2025",
+  "Take Ownership",
+  "Q1 2026",
+  "AI Champion",
+  "2026",
+  "Skills",
+  "Languages",
+  "C#, Java, TypeScript, Python, SQL",
+  "Frameworks",
+  ".NET, Spring Boot, React, Next.js",
+  "Data and messaging",
+  "PostgreSQL, MySQL, Kafka",
+  "Practice",
+  "Docker, feature flags, CPU and GPU testing",
+  "Education",
+  "University of Derby",
+  "Computing and Information Technologies BSc (Hons)",
+  "Expected Jun 2027",
+  "University of Essex",
+  "Diploma of Higher Education, History",
+  "Jul 2021"
+ ]
+}
