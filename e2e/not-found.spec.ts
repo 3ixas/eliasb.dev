@@ -46,8 +46,9 @@ test.describe("The 404", () => {
     expect(time.x + time.width).toBeLessThanOrEqual(eclipse.x);
     const linksShown = await page.locator(".site-header__links").evaluate((element) => getComputedStyle(element).opacity === "1");
     if (linksShown) expect(time.x + time.width).toBeLessThanOrEqual(nav.x);
-    // The theme control is the header's last item, at the page's right gutter (48 px from 1024 px, #493).
-    expect(Math.abs(eclipse.x + eclipse.width - (header.x + header.width - 48))).toBeLessThanOrEqual(1);
+    // The theme control is the header's last item, at the page's right gutter (clamp(20px, 3.8vw, 48px), DESIGN.md "Layout").
+    const gutter = Math.min(48, Math.max(20, 0.038 * page.viewportSize()!.width));
+    expect(Math.abs(eclipse.x + eclipse.width - (header.x + header.width - gutter))).toBeLessThanOrEqual(1);
   });
 
   test("the visitor pass prints Visitor, the address asked for struck through and Not on file, with 404 in cobalt beside it", async ({ page }) => {

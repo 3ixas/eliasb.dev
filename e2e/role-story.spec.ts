@@ -183,9 +183,10 @@ for (const slug of roleStorySlugs) {
           expect((await fig.boundingBox())!.width).toBeLessThanOrEqual(760.5);
         }
       }
-      // A hairline and 64 px between sections (44 px on a phone).
+      // A hairline and half the section gap between sections (tokens.css --section-gap).
       const section = page.locator(`section#${sectionKeys[1]}`);
-      await expect(section).toHaveCSS("padding-top", width(page) < 720 ? "44px" : "64px");
+      const gap = width(page) <= 720 ? 56 : Math.min(120, Math.max(76, 0.085 * width(page)));
+      expect(Number.parseFloat(await section.evaluate((element) => getComputedStyle(element).paddingTop))).toBeCloseTo(gap / 2, 0);
       await expect(section).toHaveCSS("border-top-width", "1px");
     });
 

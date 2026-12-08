@@ -34,6 +34,8 @@ import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts"
 import { flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { hostLabel, KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
+import { deckSection, deckSurfaces, twoWayProblems } from "./copy-gate.mjs";
+import { copySurfaces } from "./copy-surfaces.mjs";
 
 const raw = readFileSync(new URL("../docs/content/redesign-copy.md", import.meta.url), "utf8");
 // Emphasis stars and the {braces} around live values are markup, not words.
@@ -479,6 +481,65 @@ for (const [href, expected] of [
   const offTheClockLines = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello")));
   assert.deepEqual(offTheClockLines.filter((line) => !line.startsWith("- ")), listed("/index.md"), "/index.md: its Off the clock lines");
   assert.deepEqual(Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")), listed("Host label"), "Host labels");
+}
+
+// ---- The two-way gate, one deck surface at a time (copy-gate.mjs, copy-surfaces.mjs) ------------------------------
+
+{
+  const takeD = readFileSync(new URL("../docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md", import.meta.url), "utf8");
+  assert.deepEqual(Object.keys(copySurfaces), deckSurfaces(takeD), "copy-surfaces.mjs lists the Take D deck's surfaces, in its order");
+  const problems = Object.entries(copySurfaces)
+    .filter(([, entry]) => entry.on)
+    .flatMap(([surface, { modules = {}, built = [], files = [] }]) =>
+      twoWayProblems({
+        surface,
+        section: deckSection(raw, surface),
+        strings: [...Object.entries(modules).flatMap(([name, module]) => leaves(module, name).map(([, text]) => text)), ...built],
+        files: Object.fromEntries(files.map((path) => [path, readFileSync(new URL(`../${path}`, import.meta.url), "utf8")])),
+      }),
+    );
+  assert.deepEqual(problems, [], `The two-way copy gate fails:\n- ${problems.join("\n- ")}`);
+
+  // The gate is shown passing on a surface that holds, and failing on each deliberate break, so it cannot go blind
+  // while every surface is still off.
+  const section = ["| Where | Kind | Copy |", "| --- | --- | --- |", "| Heading | Shown | Work |", "| London time | Announced | It’s {14:28} here in London |", "", "- Menu: Menu"].join("\n");
+  const component = [
+    "export const T = ({ copy, open, time }) => (",
+    "  <h2 aria-label={open ? copy.close : copy.label} lang=\"en-GB\" data-x={`w-${time}`}>",
+    "    {copy.work} · {copy.time}{time.toLocaleString(\"en-GB\")}",
+    "  </h2>",
+    ");",
+  ].join("\n");
+  const holds = { surface: "Test", section, strings: ["Work · Menu", "It’s 09:00 here in London"], files: { "test.tsx": component } };
+  assert.deepEqual(twoWayProblems(holds), [], "The two-way gate passes a surface whose source and deck agree");
+  const breaks = [
+    ["a source string missing from the deck", { strings: [...holds.strings, "Things I make"] }, /"Things I make" is in the source but missing from the deck/],
+    ["a deck line that has left the source", { strings: ["It’s 09:00 here in London", "Menu"] }, /the deck line "Work" has left the source/],
+    ["a live value's line that has left the source", { strings: ["Work", "Menu"] }, /the deck line "It’s \{14:28\} here in London" has left the source/],
+    ["a source string with words the deck line lacks", { strings: ["Work", "It’s 09:00 here in London, mostly", "Menu"] }, /"It’s 09:00 here in London, mostly" is in the source/],
+    ["a source string beside a deck row of live values only", { section: `${section}\n\n| Where | Kind | Copy |\n| --- | --- | --- |\n| Dates | Shown | {Jul 2025} · {now} |`, strings: [...holds.strings, "Anything at all"] }, /"Anything at all" is in the source/],
+    ["a deck figure that has left the source", { section: `${section}\n\n- Saving: −40%`, strings: [...holds.strings] }, /the deck line "−40%" has left the source/],
+    ["a figure in the source the deck does not list", { strings: [...holds.strings, "+99%"] }, /"\+99%" is in the source/],
+    ["a bullet's part that has left the source", { section: `${section}\n\n- Actions: Work · Say hello` }, /the deck line "Say hello" has left the source/],
+    ["a source string that is a table's heading or Where cell", { strings: [...holds.strings, "Where", "London time"] }, /"London time" is in the source/],
+    ["a source string that is only part of a deck line", { strings: ["Work", "here in London", "Menu"] }, /"here in London" is in the source/],
+    ["a deck line found only inside a longer source string", { strings: ["Work at home", "It’s 09:00 here in London", "Menu"] }, /the deck line "Work" has left the source/],
+    ["a source fragment outside the deck after a ` · `", { strings: ["Work · Play", "It’s 09:00 here in London", "Menu"] }, /"Play" is in the source/],
+    ["words written in a component", { files: { "test.tsx": "export const T = () => <h2>Work</h2>;" } }, /test\.tsx:1 writes "Work" in the component/],
+    ["a string child in a component", { files: { "test.tsx": "export const T = () => <h2>{\"Work\"}</h2>;" } }, /writes "Work"/],
+    ["a spoken attribute written in a component", { files: { "test.tsx": "export const T = () => <button aria-label=\"Menu\" />;" } }, /writes "Menu"/],
+    ["words either side of a condition", { files: { "test.tsx": "export const T = ({ open, copy }) => <p>{open ? \"Close\" : copy.menu}</p>;" } }, /writes "Close"/],
+    ["a fallback in a spoken attribute", { files: { "test.tsx": "export const T = ({ copy }) => <a title={copy.title ?? \"Say hello\"} />;" } }, /writes "Say hello"/],
+    ["words joined with +", { files: { "test.tsx": "export const T = ({ n }) => <p>{n + \" extra\"}</p>;" } }, /writes "extra"/],
+    ["words inside a template's ${…}", { files: { "test.tsx": "export const T = ({ open }) => <a aria-label={`${open ? \"Close\" : \"Open\"}`} />;" } }, /writes "Close"/],
+    ["a template literal's words", { files: { "test.tsx": "export const T = ({ n }) => <p>{`Page ${n} of the work`}</p>;" } }, /writes "of the work"/],
+    ["a surface on with no deck section", { section: null }, /no "## Test" section/],
+  ];
+  for (const [name, change, expected] of breaks) {
+    assert.ok(twoWayProblems({ ...holds, ...change }).some((problem) => expected.test(problem)), `The two-way gate did not fail on ${name}`);
+  }
+  const on = Object.values(copySurfaces).filter((entry) => entry.on).length;
+  console.log(`Two-way copy gate on for ${on} of ${Object.keys(copySurfaces).length} deck surfaces.`);
 }
 
 console.log("Redesign copy checks passed.");

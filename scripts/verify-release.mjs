@@ -317,7 +317,8 @@ function verifyHomepage(markup) {
   check(imageTags.some((tag) => (attribute(tag, "srcset") ?? "").includes("/_next/image")), "Homepage imagery should use responsive Next Image sources");
 
   // Nothing from the retired Board, or from the sources dropped before it.
-  check(!/data-board-|data-pin\b|board-surface|data-fixing/.test(markup), "No Board markup should remain on the homepage");
+  // `data-pin` is free again: passes and pictures pins found objects to the Staff pass (Take D 1).
+  check(!/data-board-|board-surface|data-fixing/.test(markup), "No Board markup should remain on the homepage");
   check(!/id="outside-work"|id="about"|id="contact"|id="experiments"/.test(markup), "The Board's section anchors are gone");
   check(!/spotify/i.test(markup), "Nothing from Spotify should remain on the homepage");
   check(!/sleeper|NFL fantasy/i.test(markup), "Nothing from Sleeper or fantasy football should remain on the homepage");

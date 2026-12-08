@@ -1,8 +1,12 @@
 // Fails when something retired is written anywhere in the source, the stylesheets, the scripts or the specs: the old
 // Subpage header and its classes, the Fastener and its tape token, the quiet index's parts (R-32: the row, closer
-// looks, the margin, reveal words, the pen, the 44 px objects, Pass pins, the Stretch shell and tokens), and the
-// retired faces (Bricolage Grotesque, JetBrains Mono and DM Mono). Documents are exempt: the glossary and the design
-// history keep the words as history.
+// looks, the margin, reveal words, the 44 px habit and day tiles, the old mini and full passes, the Stretch shell and
+// tokens), and the retired faces (Bricolage Grotesque, JetBrains Mono and DM Mono). Documents are exempt: the glossary
+// and the design history keep the words as history.
+//
+// Passes and pictures (Take D 1) brings back three names the quiet index used: the pen (the opening's pen underline and
+// other pen marks), objects (each picture's object) and pins (found objects pinned to the Staff pass). They are free
+// again: `Pen`, `ProjectObject` and `PassPins` are no longer banned. Close-out bans the old parts this build replaces.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
@@ -17,7 +21,7 @@ const retired = [
   [/quiet-(index|long-form|opening|forced-colors)\.css/, "a quiet index stylesheet"],
   [/stretch-(shell|tokens|type|resume)\b|--stretch-|data-stretch-shell/, "the Stretch shell, its tokens, its hook or the old Résumé stylesheet"],
   [/CloserLook|closer-look|RevealWord|reveal-word|data-look-(tap|slot)|MarginPlacement|ScrollHold/, "a closer look, the margin or a reveal word"],
-  [/\bPen\b|habit-number|HabitNumber|TodayTile|CalendarTile|ProjectObject|MiniPass|FullPass|PassPins|finished-pass/, "the pen, a 44 px object or the old pass and its pins"],
+  [/habit-number|HabitNumber|TodayTile|CalendarTile|MiniPass|FullPass|finished-pass/, "a 44 px habit or day tile, or the old mini or full pass"],
   [/DM_Mono|--font-dm-mono/, "DM Mono"],
   [/Bricolage_Grotesque|--font-bricolage|Bricolage Fallback/, "Bricolage Grotesque"],
   [/JetBrains_Mono|--font-jetbrains-mono/, "JetBrains Mono"],

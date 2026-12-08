@@ -7,7 +7,7 @@
 /* ---- Shared full-bleed warm-linen tonal band (R-48) ---- */
 
 .headed-how-band {
-  margin-top: var(--section-space);
+  margin-top: var(--section-gap);
   padding-block: 80px;
   border-top: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);

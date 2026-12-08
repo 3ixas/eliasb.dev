@@ -37,13 +37,20 @@ In CI, Playwright runs a failing test again, twice at most (`retries: 2`), so a 
 
 The ruleset can require only a check that `main` already reports. Merge the workflow that adds the check first, then add it to the ruleset's `required_status_checks` with integration_id `15368` (GitHub Actions). Read the ruleset with `gh api repos/3ixas/eliasb.dev/rulesets/<id>` and PUT it back whole, so the other rules are kept.
 
-## The redesign's integration branch
+## The Take D build branch
 
-The passes and panels redesign ([#409](https://github.com/3ixas/eliasb.dev/issues/409)) was built on `integration/passes-and-panels` and merged into `main` by [#422](https://github.com/3ixas/eliasb.dev/issues/422). Every ticket now branches from `main` and its pull request targets `main`. Build one ticket at a time on the laptop (`docs/runbooks/local-testing.md`).
+The Take D build ("passes and pictures", [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593)) is built on `integration/passes-and-pictures`, so production keeps today's design, whole, until the close-out slice merges the branch into `main`.
+
+- **A Take D slice** branches from `integration/passes-and-pictures` and its pull request targets it. The branch has its own ruleset with `main`'s rules (`quality`, `e2e (1)` to `e2e (8)`, `codex-review`, resolved threads), and it cannot be force-pushed or deleted. Everything above applies with `integration/passes-and-pictures` in place of `main`.
+- **A production fix** branches from `main` and its pull request targets `main`, as usual. Once it has merged, merge `main` into the build branch in its own pull request (`git merge origin/main` on a branch from `integration/passes-and-pictures`), and merge that pull request with a merge commit (`gh pr merge <n> --merge --match-head-commit <sha>`), not a squash, so git records `main` as merged and the close-out merge carries no duplicate of the fix. The build never loses a fix production has.
+- **Anything else** (a ticket outside Take D) targets `main`.
+- Build one slice at a time on the laptop (`docs/runbooks/local-testing.md`).
+
+The previous redesign, passes and panels ([#409](https://github.com/3ixas/eliasb.dev/issues/409)), was built the same way on `integration/passes-and-panels` and merged into `main` by [#422](https://github.com/3ixas/eliasb.dev/issues/422).
 
 ## Before merging
 
-1. Check that CI ran against today's `main`: `git fetch` and `git merge-base --is-ancestor origin/main origin/<branch>`. `CLEAN` does not show this, and `baseRefOid` is the current tip of `main`, not where the branch started. If `main` has moved since the branch's last push and the new commits touch what its specs cover, run `gh pr update-branch <number>`; that is a push, so it needs CI and another `@codex review`.
+1. Check that CI ran against the target's tip (`main`, or `integration/passes-and-pictures` for a Take D slice): `git fetch` and `git merge-base --is-ancestor origin/<target> origin/<branch>`. `CLEAN` does not show this, and `baseRefOid` is the current tip of the target, not where the branch started. If the target has moved since the branch's last push and the new commits touch what its specs cover, run `gh pr update-branch <number>`; that is a push, so it needs CI and another `@codex review`.
 2. Pin the merge to the head you checked: `gh pr merge <number> --squash --match-head-commit <sha>`. It needs the full 40-character SHA; a short one fails with a GraphQL coercion error.
 3. Auto-merge pinned with `--match-head-commit` is checked again when it fires. After any later push the pull request stays armed and `CLEAN` but never merges, and GitHub reports nothing. Turn auto-merge off, then on again pinned to the new head, and only once Elias has approved that commit.
 4. The app's `set_auto_merge` works only on a pull request bound to the calling session. For one another session opened, use `gh pr merge <number> --squash --auto --match-head-commit <sha>`.
