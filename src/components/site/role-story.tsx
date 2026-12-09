@@ -101,7 +101,7 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
 function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Chapter; side: "l" | "r" }) {
   const { paragraphs, points } = story.sections[chapter];
   return (
-    <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55">
+    <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>

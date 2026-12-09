@@ -375,6 +375,13 @@ for (const slug of roleStorySlugs) {
       }
     });
 
+    test("a chapter's address opens on that chapter and focuses it", async ({ page }) => {
+      await page.goto(`/work/${slug}#decisions`);
+      await expect(page.locator("section#decisions")).toBeInViewport();
+      await expect(page.locator("section#decisions")).toBeFocused();
+      await expect.poll(() => page.locator("section#decisions h2").evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+    });
+
     test("it is titled and described for search and sharing", async ({ page }) => {
       await expect(page).toHaveTitle(pageTitle(roleStoryName(story)));
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", roleStoryDescription(story));
