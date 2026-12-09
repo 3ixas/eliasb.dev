@@ -147,8 +147,6 @@ export type Employer = {
 
 export const work = {
   heading: "Work",
-  /** The note under the heading: it frames the changes of craft. */
-  note: "History, then marketing, then code. Each move was towards the work I liked most.",
   /** Newest first. verify:copy checks it covers every Role story once. */
   employers: [
     { slug: "bnp-paribas" },

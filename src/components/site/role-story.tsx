@@ -1,3 +1,4 @@
+import { ObjectDefs } from "@/components/parts/object-art";
 import { Panel } from "@/components/parts/panel";
 import { PassLight } from "@/components/parts/pass-light";
 import { StaffPass } from "@/components/parts/staff-pass";
@@ -28,6 +29,7 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
 
   return (
     <LongForm attrs={{ "data-role-story": story.slug }}>
+      <ObjectDefs />
       <article className="frame story" aria-labelledby="role-story-title">
         <header className="story-open">
           <Panel as="div" colours={story.panel} className="story-open__card">

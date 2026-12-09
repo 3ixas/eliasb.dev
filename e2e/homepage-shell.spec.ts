@@ -8,7 +8,7 @@ import { work } from "../src/content/stretch/work";
 import { renderedContrast } from "./support/rendered-contrast";
 
 const sections = [
-  { id: "work", heading: work.heading, note: work.note },
+  { id: "work", heading: work.heading, note: null },
   { id: "things-i-make", heading: thingsIMake.heading, note: thingsIMake.note },
   { id: "how-i-work", heading: howIWork.heading, note: howIWork.note },
   { id: "off-the-clock", heading: offTheClock.heading, note: offTheClock.note },

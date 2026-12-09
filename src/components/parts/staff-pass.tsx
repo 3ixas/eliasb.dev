@@ -4,8 +4,8 @@ import { siteName } from "@/content/site";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passName } from "@/content/stretch/pass-name";
-import { dateEnds, passBackNote, passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
-import { PassBack } from "./pass-back";
+import { dateEnds, passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
+import { PassBack, PassBackNote, PassPins } from "./pass-back";
 import type { PanelColours } from "@/content/stretch/story";
 
 /**
@@ -68,6 +68,7 @@ export function PassCard({ id, name, record, hang, role, dates, panel, lead = fa
       <span className="pass__card" aria-hidden="true">
         <span className="pass__band">
           <span>{short}</span>
+          <PassPins />
         </span>
         <i className="pass__slot" />
         <Image className="pass__photo" src={passPortrait.src} width={passPortrait.width} height={passPortrait.height} alt="" sizes="80px" preload={priority} />
@@ -86,9 +87,7 @@ export function PassCard({ id, name, record, hang, role, dates, panel, lead = fa
         <i className="pass__sheen" />
       </span>
       <PassBack id={slug} from={from} to={to} field={panel.field} current={state === "current"} />
-      <span id={`${id}-back`} hidden>
-        {passBackNote(from, to, 0)}
-      </span>
+      <PassBackNote id={`${id}-back`} from={from} to={to} />
     </button>
   );
 }

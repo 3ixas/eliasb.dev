@@ -27,7 +27,9 @@ import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
 import { headedProblems, PAPER_SURFACE, shownSource, work } from "../src/content/stretch/work.ts";
-import { comparisonRow, workPanelProblems, workPanels } from "../src/content/stretch/work-panels.ts";
+import { workPairs, workPictureProblems } from "../src/content/stretch/work-picture-facts.ts";
+import { workPictures } from "../src/content/stretch/work-pictures.ts";
+import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
@@ -70,6 +72,8 @@ const modules = {
   workArchive,
   howIWork,
   work,
+  workPictures,
+  receiptSeed: receiptCopy.seed,
   offTheClock,
   caseStudyCopy,
   caseStudySectionLabels,
@@ -147,7 +151,7 @@ assert.equal([opening.headline, opening.support].join(" ").match(/BNP/g)?.length
 assert.ok(opening.headline.includes("BNP"), "The opening's one BNP is in the h1");
 
 // The opening's lines are the copy deck's, and the runs the page draws put them back together exactly.
-const openingRows = Object.fromEntries(rows(raw, "## Opening").map(([where, copy]) => [where, copy.replaceAll("*", "")]));
+const openingRows = Object.fromEntries(rows(raw, "## Opening").map(([where, , copy]) => [where, copy.replaceAll("*", "")]));
 assert.equal(opening.headline, openingRows["Opening line (`h1`)"], "The opening line");
 assert.equal(opening.support, openingRows["Supporting line"], "The supporting line");
 assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headline, "The opening's headline runs read as the headline");
@@ -227,9 +231,7 @@ assert.deepEqual(
   "Where I’m headed: bars",
 );
 
-const workSection = raw.slice(raw.indexOf("## Work\n"));
-assert.equal(work.heading, bullet(workSection, "Heading"), "Work: heading");
-assert.equal(work.note, bullet(workSection, "Subheading"), "Work: subheading");
+assert.equal(work.heading, workPictures.heading, "Work's pictures keep Work's heading");
 
 // Every link goes to a Role story or Case study that exists, and every "So far" restates a fact its source tells.
 for (const { source } of headed.bars) {
@@ -405,42 +407,20 @@ for (const [what, ids] of [["menu", siteCopy.menu.map(({ id }) => id)], ["Say he
   assert.equal(new Set(ids).size, ids.length, `the ${what} lists each id once`);
 }
 
-// Work's panels (R-13 to R-15, R-45): every string as the deck gives it, and every figure and bar its Role story's fact.
+// Work's pictures (Take D 4): the copy gate holds their words both ways; here every figure and drawing is its Role story's fact.
 {
-  const from = raw.indexOf("## Work\n");
-  const next = raw.indexOf("\n## ", from + 1);
-  const deck = raw.slice(from, next === -1 ? undefined : next);
-  const tables = deck.split("\n").filter((line) => line.startsWith("|") && !line.startsWith("|---")).map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
-  const { bnp, roles } = workPanels;
-  assert.equal(workPanels.heading, work.heading, "Work's panels keep Work's heading");
-  assert.equal(workPanels.subheading, work.note, "Work's subheading is its approved note");
-  assert.equal(`${bnp.figure.value} · ${bnp.figure.label}`, bullet(deck, "BNP Paribas figure"), "Work: BNP Paribas's figure");
-  assert.equal(simulationCopy.title, bullet(deck, "Simulation heading"), "Work: the simulation's heading");
-  assert.equal(`${simulationCopy.again} · ${simulationCopy.paths} · 10 · 100 · 1,000 · ${simulationCopy.spread}`, bullet(deck, "Simulation controls"), "Work: the simulation's controls");
   assert.equal(simulationCopy.settled("1,000", 0.012, 0.871), "1,000 paths: one price, 1.2% above today; 10th–90th spread 87.1%.", "Work: a settled run is read with its price and spread");
   assert.equal(simulationCopy.settled("10", -0.0004, 0.871), "10 paths: one price, level with today; 10th–90th spread 87.1%.", "Work: a price that rounds to nothing is level");
-  assert.equal(`${simulationCopy.start} · ${simulationCopy.end} · ${simulationCopy.price}`, bullet(deck, "Simulation"), "Work: the simulation's labels");
-  assert.equal(simulationCopy.caption, bullet(deck, "Simulation caption"), "Work: the simulation's caption");
-  assert.equal(simulationCopy.description, bullet(deck, "Simulation description"), "Work: the simulation's accessible description");
-  assert.match(simulationCopy.description, /^Illustrative/, "The simulation says it is illustrative");
-  const story = roleStories[bnp.slug];
-  assert.deepEqual(
-    bnp.comparisons.map((comparison) => [comparisonRow(story, comparison)?.what, `${comparison.before.name} · ${comparison.before.value}`, `${comparison.after.name} · ${comparison.after.value}`]),
-    tables.filter((row) => row.length === 3 && row[0] !== "Comparison" && row[0] !== "Panel" && !["Joveen", "Optegra"].includes(row[0])),
-    "Work: BNP Paribas's comparisons",
-  );
-  assert.deepEqual(
-    roles.flatMap((panel) => panel.pairs.map((pair) => [passRecords[panel.slug].short, pair.what, pair.value])),
-    tables.filter((row) => ["Joveen", "Optegra"].includes(row[0])),
-    "Work: Joveen's and Optegra's pairs",
-  );
-  assert.deepEqual(workPanelProblems(workPanels), []);
-  const pair = (index, replacement) => workPanelProblems({ ...workPanels, roles: [{ ...roles[0], pairs: roles[0].pairs.map((entry, at) => (at === index ? { ...entry, ...replacement } : entry)) }, roles[1]] });
+  assert.match(workPictures.bnp.simulation.description, /^Illustrative/, "The simulation says it is illustrative");
+  assert.match(simulationCopy.description, /^Illustrative/, "The Role story's simulation says it is illustrative");
+  assert.deepEqual(workPictureProblems(), []);
+  const { bnp } = workPictures;
+  const pair = (index, replacement) => workPictureProblems(workPictures, workPairs.map((entry, at) => (at === index ? { ...entry, ...replacement } : entry)));
   assert.match(pair(0, { value: "520 ms → 210 ms", after: { amount: 210 } })[0], /joveen's "Key API p95" says "210"/, "A pair's number must be its story's");
-  assert.match(pair(0, { after: { amount: 200 } })[0], /after side draws 200 ms, but its words state 230/, "A bar is drawn at the amount its value states");
-  assert.match(pair(2, { after: { amount: 140 } })[0], /after side draws 140 change, but its words state 130/, "A change in per cent is drawn from 100");
-  assert.match(pair(1, { after: { amount: 2 } })[0], /after side draws 2 minutes, but its words state under 2/, "An upper bound is drawn as one");
+  assert.match(pair(0, { after: { amount: 200 } })[0], /after side draws 200 ms, but its words state 230/, "A figure is drawn at the amount its value states");
+  assert.match(pair(2, { after: { amount: 60 } })[0], /after side draws 60 change, but its words state 70/, "A change in per cent is drawn from 100");
   assert.match(pair(0, { unit: "rate" })[0], /words "520 ms" state no amount in rate/, "A pair is drawn in the unit its words are in");
+  const story = roleStories[bnp.slug];
   const scaleRow = (index, replacement) => {
     const figure = story.figures["what-changed"];
     const changed = { ...story, figures: { ...story.figures, "what-changed": { ...figure, rows: figure.rows.map((row, at) => (at === index ? { ...row, ...replacement } : row)) } } };
@@ -448,10 +428,11 @@ for (const [what, ids] of [["menu", siteCopy.menu.map(({ id }) => id)], ["Say he
   };
   assert.match(scaleRow(0, { before: { label: "about two weeks", amount: 14 } })[0], /before side draws 14 working-days, but its words state 10/, "Two weeks are ten working days");
   assert.match(scaleRow(1, { before: { label: "30–40 min", amount: 40 } })[0], /before side draws 40 minutes, but its words state 30–40/, "A range is drawn as one");
-  const comparison = (replacement) => workPanelProblems({ ...workPanels, bnp: { ...bnp, comparisons: [{ ...bnp.comparisons[0], ...replacement }, bnp.comparisons[1]] } });
+  const comparison = (replacement) => workPictureProblems({ ...workPictures, bnp: { ...bnp, comparisons: [{ ...bnp.comparisons[0], ...replacement }, bnp.comparisons[1]] } });
   assert.match(comparison({ after: { name: "With my phased agentic workflow", value: "an afternoon" } })[0], /writes "an afternoon"/, "A comparison's value is its scale row's");
   assert.match(comparison({ row: 4 })[0], /scale row 4/);
-  assert.match(workPanelProblems({ ...workPanels, bnp: { ...bnp, figure: { value: "6 months", label: "from never writing Rust to shipping production code" } } })[0], /figure .* is not one of its Role story's evidence items/);
+  assert.match(comparison({ title: "Integrating a model" })[0], /titled "Integrating a model"/, "A comparison is titled as its scale row");
+  assert.match(workPictureProblems({ ...workPictures, bnp: { ...bnp, figure: { value: "6 months", label: "from never writing Rust to shipping production code" } } })[0], /figure .* is not one of its Role story's evidence items/);
 }
 
 // External host labels read as human names for known sites, and strip www. otherwise (#528).

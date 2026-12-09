@@ -27,7 +27,7 @@ test.describe("Hover that needs a hover", () => {
  * reduced motion. A glow is marked `data-glow`. Glows are not counted against "one at a time", since they are light
  * behind the page rather than something moving on it.
  */
-type SelfRunning = { name: string; glow: boolean; duration: number };
+type SelfRunning = { name: string; glow: boolean; stir: string | null; duration: number };
 const GLOW_PASS_MS = [19_000, 29_000] as const;
 
 /** Every animation playing on its own: on screen right now, or anywhere with `everywhere`. */
@@ -48,7 +48,10 @@ const selfRunning = (page: Page, everywhere = false) =>
         // pointer's way and holding no words. Anything else marked data-glow counts as content.
         const glow = target.closest("[data-glow]");
         const behind = glow !== null && glow.getAttribute("aria-hidden") === "true" && getComputedStyle(glow).pointerEvents === "none" && !glow.textContent?.trim();
-        return [{ name: (animation as CSSAnimation).animationName ?? "script", glow: behind, duration }];
+        // An object catches the light once and stirs as its picture comes whole (DESIGN.md "Motion"): one motion, by object.
+        const object = target.closest(".handle");
+        const stir = object ? (object.closest("[id]")?.id ?? "object") : null;
+        return [{ name: (animation as CSSAnimation).animationName ?? "script", glow: behind, stir, duration }];
       });
   }, everywhere);
 
@@ -70,13 +73,15 @@ test.describe("One self-running motion on screen at a time", () => {
         await page.waitForTimeout(60);
         const running = await selfRunning(page);
         seen.push(...running);
-        const moving = running.filter(({ glow }) => !glow).map(({ name }) => name);
-        expect(moving.length, `at scroll ${y}px: ${moving.join(", ")}`).toBeLessThanOrEqual(1);
+        const moving = running.filter(({ glow }) => !glow).map(({ name, stir }) => stir ?? name);
+        expect(new Set(moving).size, `at scroll ${y}px: ${moving.join(", ")}`).toBeLessThanOrEqual(1);
       }
       if (await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) break;
     }
-    // Once arrived, nothing but a glow runs on its own, and a glow drifts slowly: 19 to 29 s a pass.
-    expect(seen.filter(({ glow }) => !glow).map(({ name }) => name)).toEqual([]);
+    // Once arrived, nothing but a glow runs on its own, and a glow drifts slowly: 19 to 29 s a pass. An object's stir plays
+    // once as its picture comes whole, and is quick.
+    expect(seen.filter(({ glow, stir }) => !glow && !stir).map(({ name }) => name)).toEqual([]);
+    for (const { name, duration } of seen.filter(({ stir }) => stir)) expect(duration, name).toBeLessThanOrEqual(1200);
     for (const { name, duration } of seen.filter(({ glow }) => glow)) {
       expect(duration, `the glow ${name}`).toBeGreaterThanOrEqual(GLOW_PASS_MS[0]);
       expect(duration, `the glow ${name}`).toBeLessThanOrEqual(GLOW_PASS_MS[1]);
@@ -203,20 +208,24 @@ test.describe("Panel to page title transitions", () => {
   }
 
   /**
-   * Waits until the panel holding `link` has finished its 900 ms rise (`[data-rise]`, parts.css), with its title and the
-   * link on screen. A click on a moving link is retried at other scroll positions, one of which puts the title off
-   * screen, where it takes no part in the transition (#553).
+   * Waits until the panel holding `link` has finished its 900 ms rise (`[data-rise]`, parts.css), or the Work picture
+   * holding it has come whole (`data-asm-state`, ScrollAssembly), with its title and the link on screen. A click on a
+   * moving link is retried at other scroll positions, one of which puts the title off screen, where it takes no part in
+   * the transition (#553).
    */
   async function waitForArrival(link: Locator) {
     await expect
       .poll(() =>
         link.evaluate((element) => {
-          const title = element.closest(".panel")?.querySelector(".panel__name, .project__name");
-          const rise = element.closest("[data-rise]");
-          if (!title || !rise) return false;
-          const { opacity, transform } = getComputedStyle(rise);
+          const title = element.closest(".panel, .plate")?.querySelector(".panel__name, .project__name, .plate__name");
           const inView = ({ top, bottom }: DOMRect) => bottom > 0 && top < innerHeight;
-          return parseFloat(opacity) > 0.99 && transform === "none" && inView(title.getBoundingClientRect()) && inView(element.getBoundingClientRect());
+          if (!title || !inView(title.getBoundingClientRect()) || !inView(element.getBoundingClientRect())) return false;
+          const assembly = element.closest("[data-asm]");
+          if (assembly) return assembly.getAttribute("data-asm-state") === "whole";
+          const rise = element.closest("[data-rise]");
+          if (!rise) return false;
+          const { opacity, transform } = getComputedStyle(rise);
+          return parseFloat(opacity) > 0.99 && transform === "none";
         }),
       )
       .toBe(true);
@@ -366,19 +375,20 @@ test.describe("Panel to page title transitions", () => {
     expectSingleTitleMorph(back, "route-title-project-threshold");
   });
 
-  test("Work panel, next-role panel (including Optegra) and back link carry only the employer title", async ({ page }) => {
+  test("Work picture, next-role panel (including Optegra) and back link carry only the employer title", async ({ page }) => {
     await withoutScene(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
     await page.evaluate(() => document.fonts.ready);
 
-    // Center Joveen so both its visible title (.panel__name) and story link stay on-screen.
-    await page.locator("#joveen").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    await waitForHydration(page, "#joveen .work__story");
-    await waitForArrival(page.locator("#joveen .work__story"));
+    // Center Joveen so both its visible title (.plate__name) and story link stay on-screen.
+    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    await page.locator("#joveen .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await waitForHydration(page, "#joveen .plate__link");
+    await waitForArrival(page.locator("#joveen .plate__link"));
 
-    const toJoveen = await sampleRouteTransition(page, () => page.locator("#joveen .work__story").click(), /\/work\/joveen$/);
+    const toJoveen = await sampleRouteTransition(page, () => page.locator("#joveen .plate__link").click(), /\/work\/joveen$/);
     expectSingleTitleMorph(toJoveen, "route-title-employer-joveen");
 
     const nextOptegra = page.locator(".next-panel");
@@ -387,7 +397,7 @@ test.describe("Panel to page title transitions", () => {
     const toOptegra = await sampleRouteTransition(page, () => nextOptegra.click(), /\/work\/optegra$/);
     expectSingleTitleMorph(toOptegra, "route-title-employer-optegra", "none");
 
-    // Navigate from BNP Paribas back to /#work: BNP is the first Work panel, so its title is in view at every width.
+    // Navigate from BNP Paribas back to /#work: BNP is the first Work picture, so its title is in view at every width.
     await page.goto("/work/bnp-paribas");
     await waitForHydration(page, ".story-back");
     const backToWork = await sampleRouteTransition(page, () => page.locator(".story-back").first().click(), /\/#work$/);

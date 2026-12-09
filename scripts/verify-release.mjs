@@ -76,20 +76,25 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // decision: the header and Say hello, which sit on every page, cost about 2.7 KB of CSS and 1.7 KB of document, which puts
 // production `/` over the 43,800 cliff until #612 brings it back. Take D 3 (#598) raised `/` again, by Elias's decision,
 // for the handled pass's CSS (about 390 bytes) and button markup; its drawn back renders after hydration, off the first load.
+// Take D 4 (#599) raised `/` again, by Elias's decision, for the opening's assembly, Work's three pictures, their objects
+// and the receipt (about 5.4 KB of CSS, its review's forced colours and the opening's pen line included, and 3.5 KB of
+// document, with about 100 bytes kept for the preview round); their drawn backs, the dial ticks and the engine's cells load
+// after hydration. #612 now covers bringing `/` back under the target with this slice's bytes too.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 21_400,
-    maxTransfer: 43_700,
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot"],
+    maxCss: 27_000,
+    maxTransfer: 53_000,
+    // Work's pictures, their objects and the receipt are on the first load; their drawn backs load once the page is up.
+    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city", ".plate__sim", ".handle", ".receipt"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt"],
   },
   "/things-i-make": {
     maxCss: 14_300,
     maxTransfer: 25_400,
     requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
   },
   "/things-i-make/threshold": {
     requiredCss: [".story-open"],

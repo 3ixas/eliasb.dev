@@ -39,7 +39,6 @@ async function overflows(page: Page) {
 
 /** The cases for the parts the refinement added (#544), each with something only it draws. */
 const refinementCases = {
-  trays: ".work-metric",
   headed: ".headed__parts li",
   how: ".card__proof",
   switcher: ".project-city__btn",

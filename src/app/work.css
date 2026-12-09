@@ -1,332 +1,892 @@
 /*
- * Work (docs/design/DESIGN.md "The homepage, in order" 3 and "Figures"; R-13 to R-15, R-45): the subheading,
- * BNP Paribas's panel with its translucent stat well and two drawn comparisons (its simulation is on its Role story,
- * simulation.css), and Joveen's and Optegra's panels with a display figure and a compact three-metric tray. The panel,
- * the pill and the arrivals are parts.css's; this file lays out what is on the panels.
- *
- * Comparisons (`.measure`, `.cmp`) are parts.css's: here the after side is white on BNP Paribas's green.
+ * Work's gallery (DESIGN.md "The homepage, in order" 3, "Pictures", "Finds"; Take D 4), from the Take D prototype
+ * (take-d/take.css): three plates on a twelve-column grid, staggered, each a picture beside its words. A picture reads
+ * its assembly from --a (ScrollAssembly, `data-asm-state`), its drift from --p, its turn from --rv (Turnable:
+ * `data-open`, then `data-shown`), and the pointer's light from --lx and --ly (`data-lit`). Without script, before it
+ * runs and with reduced motion, each reads its end state. The BNP Paribas plate holds (HeldScene, ground.css).
  */
 
-/*
- * Every Work panel (#458): one structure in three. The name leads, with its role over its dates directly under it;
- * then the figure a clear step down and its quiet label; then the evidence under a hairline; then the story link.
- */
-.work .panel {
-  --soft: color-mix(in srgb, var(--panel-ink) 26%, transparent);
-  --solid: var(--panel-ink);
+.gallery {
+  --hair-strong: color-mix(in srgb, var(--ink) 28%, transparent);
+  overflow-x: clip;
+}
+.gallery .section-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* ---- The plates ---- */
+
+.plate {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+  align-items: end;
+  margin-bottom: clamp(56px, 7vw, 100px);
   scroll-margin-top: 24px;
 }
-
-/* ---- The employer leads ---- */
-
-/* What a visitor reads first is where I worked: the employer large, my role over my dates under it, one unit at every width. */
-.work .panel__head {
+.gallery .hold {
+  margin-bottom: clamp(56px, 7vw, 100px);
+}
+.gallery .hold .plate {
+  margin-bottom: 0;
+}
+.plate__pic {
+  position: relative;
+  grid-row: 1;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.12), 0 34px 54px -30px var(--cast);
+}
+.plate__pic::before,
+.plate__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plate__pic::before {
+  z-index: -1;
+  background: var(--air);
+  opacity: var(--a, 1);
+}
+.plate__pic::after {
+  z-index: 1;
+  background: radial-gradient(520px circle at calc(var(--lx, 0.5) * 100%) calc(var(--ly, 0.3) * 100%), var(--glow), transparent 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.5s var(--out);
+}
+.plate__pic[data-lit]::after {
+  opacity: 1;
+}
+.turn__front {
+  display: contents;
+}
+.plate__text {
+  grid-row: 1;
+  display: flex;
   flex-direction: column;
+  gap: 14px;
   align-items: flex-start;
-  gap: 12px;
+  padding-bottom: 8px;
 }
-
-.work .panel__name {
-  width: fit-content;
-  font-size: var(--type-employer);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+.plate__text > * {
+  --t: clamp(0, calc(var(--a, 1) * 2.2 - var(--i, 0) * 0.28), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 16px));
 }
-
-/* Role over dates, a line each, so neither breaks mid-phrase where a panel is narrow. */
-.work .panel__meta {
-  margin-left: 0;
-  text-align: left;
-  font-size: var(--type-prose);
-  line-height: 1.35;
+.plate__text > .plate__name {
+  transform: translateY(calc((1 - var(--t)) * 26px));
 }
-
-.work .panel__meta span {
+.plate__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5.4vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.plate__meta {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--muted);
+}
+.plate__meta span {
   white-space: nowrap;
 }
-
-/* ---- Figures ---- */
-
-.figure__words,
-.figure__value {
-  display: block;
+.plate__line {
+  margin: 0;
+  max-width: 24ch;
   font-family: var(--serif);
-  font-optical-sizing: auto;
+  font-size: var(--type-quote);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.plate__line b {
   font-weight: 500;
-  font-variant-numeric: lining-nums tabular-nums;
 }
-
-/* A clear step under the employer: the three panels' figures rank alike, BNP Paribas's words a touch smaller than a number. */
-.figure__value {
-  font-size: var(--type-figure);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+.plate__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
 }
-
-.figure__words {
-  font-size: clamp(26px, 2.4vw, 34px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.figure__label {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.3;
-}
-
-/* ---- BNP Paribas ---- */
-
-/* Green, lifting from #2cbd86 at the top left to its field, and never darker than the field (R-04). */
-.work .work-bnp {
-  --solid: #fff;
-  display: grid;
-  grid-template:
-    "head" auto
-    "figure" auto
-    "comparisons" auto
-    "story" auto
-    / minmax(0, 1fr);
-  /* Already lit from its top left; it is never deepened at its foot, where its dark ink would fall under AA. */
-  background: radial-gradient(120% 110% at 10% -10%, #2cbd86 0%, #0fa56d 46%, var(--field) 100%);
-}
-
-.work-bnp > .panel__head {
-  grid-area: head;
-}
-
-/* Light translucent stat well: lightens the bright green beneath dark ink so full-strength ink stays well above AA (R-45). */
-.work-bnp__figure {
-  grid-area: figure;
-  margin-top: 32px;
-  padding: 18px 22px;
-  border: 1px solid var(--edge);
-  border-radius: 16px;
-  background: rgb(255 255 255 / 0.22);
-}
-
-.work-bnp__figure .figure__label {
-  margin-top: 6px;
-}
-
-/* Comparisons under the stat well on narrower viewports. */
-.work-bnp__comparisons {
-  grid-area: comparisons;
-  margin-top: 28px;
-}
-
-.work-bnp__comparisons ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 56px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.work-bnp__comparisons h4 {
-  margin-bottom: 4px;
-  font-family: var(--sans);
-  font-size: var(--type-ui);
+.plate__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--type-body);
   font-weight: 500;
-  line-height: 1.3;
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+.plate__link:hover {
+  text-decoration-color: currentColor;
+}
+.plate__again {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+}
+.plate__again:active {
+  transform: scale(0.97);
+}
+.plate__unit {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
 }
 
-.work-bnp > .work__story {
-  grid-area: story;
-  justify-self: start;
-  margin-top: 36px;
+/* The stagger: A wide and high, B right, C left with its words beside. */
+.plate--a .plate__pic {
+  grid-column: 1 / 9;
+  align-self: start;
+  aspect-ratio: 16 / 10.5;
+}
+.plate--a .plate__text {
+  grid-column: 9 / 13;
+  align-self: start;
+  padding-top: 8px;
+}
+.plate--b .plate__pic {
+  grid-column: 6 / 13;
+  aspect-ratio: 16 / 10;
+}
+.plate--b .plate__text {
+  grid-column: 2 / 6;
+}
+.plate--c .plate__pic {
+  grid-column: 1 / 7;
+  aspect-ratio: 5 / 4;
+}
+.plate--c .plate__text {
+  grid-column: 7 / 12;
+  align-self: start;
+  padding-top: 12%;
 }
 
-/*
- * From 1000 px, two columns: on the left who and what (the name over its role and dates, then "Six months" and its
- * label, then the story link), on the right the evidence (each comparison under its own hairline, the first level with
- * the name). Every element keeps one of the panel's two left edges.
- */
-@media (min-width: 1000px) {
-  .work .work-bnp {
-    grid-template:
-      "head comparisons" auto
-      "figure comparisons" 1fr
-      "story comparisons" auto
-      / minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: 72px;
-  }
-
-  .work-bnp__figure {
-    align-self: center;
-    margin-block: 28px;
-  }
-
-  .work-bnp__comparisons {
-    margin-top: 0;
-  }
-
-  .work-bnp__comparisons ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .work-bnp__comparisons li {
-    padding-block: 22px 26px;
-    border-top: 1px solid var(--line);
-  }
-
-  .work-bnp__comparisons li:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .work-bnp > .work__story {
-    align-self: end;
-    margin-top: 0;
-  }
+/* Each picture's field, the same in both themes. */
+.plate__pic--bnp {
+  --cast: rgb(0 110 68 / 0.6);
+  --glow: rgb(255 255 255 / 0.5);
+  --deep: #052a1b;
+  --air: radial-gradient(110% 130% at 0% 0%, #3bcb95 0%, rgb(0 150 94 / 0) 62%), repeating-linear-gradient(90deg, rgb(4 20 13 / 0.07) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgb(4 20 13 / 0.07) 0 1px, transparent 1px 40px);
+  background: #00965e;
+  color: #04140d;
+}
+.plate__pic--joveen {
+  --cast: rgb(0 0 0 / 0.7);
+  --glow: rgb(255 255 255 / 0.3);
+  --deep: #0c0c10;
+  --air: radial-gradient(120% 120% at 0% 0%, #3f3f4c 0%, rgb(26 26 31 / 0) 58%);
+  background: #1a1a1f;
+}
+.plate__pic--optegra {
+  --cast: rgb(4 60 66 / 0.65);
+  --glow: rgb(255 255 255 / 0.4);
+  --deep: #03272b;
+  --air: radial-gradient(120% 120% at 100% 0%, #15909a 0%, rgb(7 83 91 / 0) 60%);
+  --lens-x: 79%;
+  --lens-y: 76.5%;
+  background: #07535b;
 }
 
-/* ---- Joveen and Optegra ---- */
+/* Screenshots travel a little against the scroll. */
+.plate__shot {
+  position: absolute;
+  left: 9%;
+  top: 10%;
+  width: 82%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px));
+}
+.plate__shot--phone {
+  left: 5%;
+  top: auto;
+  bottom: -12%;
+  width: 24%;
+  border-radius: 18px;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 96px + (1 - var(--k2, 1)) * 190px));
+}
+.plate__pic--optegra .plate__shot {
+  left: auto;
+  right: 7%;
+  top: 8%;
+}
 
-.work-role__arrival,
-.work-role {
+/* ---- BNP Paribas: the engine ---- */
+
+.plate__sim {
+  position: absolute;
+  inset: 18% 0 5% 5%;
+}
+.plate__sim canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
 }
+.readout {
+  position: absolute;
+  left: 5%;
+  top: 6%;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+  font-size: var(--type-small);
+  opacity: clamp(0, calc((var(--a, 1) - 0.6) * 7), 1);
+}
+.readout div {
+  --r: clamp(0, calc((var(--a, 1) - 0.64 - var(--d, 0) * 0.06) / 0.12), 1);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  opacity: var(--r);
+  transform: translateY(calc((1 - var(--r)) * -8px));
+}
+.readout div:nth-child(2) {
+  --d: 1;
+}
+.readout div:nth-child(3) {
+  --d: 2;
+}
+.readout dt {
+  font-weight: 500;
+}
+.readout dd {
+  min-width: 4.4em;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.readout-mark {
+  position: absolute;
+  right: 5%;
+  top: 6%;
+  z-index: 2;
+  margin: 0;
+  color: #000;
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: clamp(0, calc((var(--a, 1) - 0.45) * 8), 1);
+}
 
-.work .work-role {
+/* The engine's projects land scattered, then give way, column by column, to the paths. */
+.asm-cells {
+  --g: clamp(0, calc((var(--a, 1) - 0.46) / 0.1), 1);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  align-content: center;
+  padding: 0 1.5%;
+  pointer-events: none;
+}
+[data-asm-state="assembling"] .asm-cells {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  padding: 36px 40px 40px;
+}
+.asm-cells::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--page);
+  opacity: calc(1 - var(--g));
+}
+.asm-cells i {
+  --q: clamp(0, calc((var(--a, 1) - var(--s, 0)) / 0.07), 1);
+  --d: clamp(0, calc((var(--a, 1) - 0.58 - var(--c, 0) * 0.24) / 0.1), 1);
+  position: relative;
+  aspect-ratio: 1;
+}
+.asm-cells i::after {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border-radius: 22%;
+  background: #12a56f;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(4 20 13 / 0.18);
+  opacity: calc(var(--q) * (1 - var(--d)));
+  transform: scale(calc(0.62 + var(--q) * 0.38));
+}
+.plate__pic--bnp[data-asm-state="assembling"] {
+  box-shadow: 0 34px 54px -30px color-mix(in srgb, var(--cast) calc(var(--a, 1) * 100%), transparent);
 }
 
-.work-role__figure {
-  margin-top: 40px;
+/* ---- Joveen: the page loads what it needs first ---- */
+
+.plate__pic--joveen {
+  --k0: clamp(0, calc(var(--a, 1) / 0.2), 1);
+  --k2: clamp(0, calc((var(--a, 1) - 0.58) / 0.32), 1);
+  --pl: clamp(0, calc((var(--a, 1) - 0.16) / 0.84), 1);
+}
+.plate__pic--joveen[data-asm-state="assembling"] {
+  clip-path: inset(-80px -80px calc((1 - var(--k0)) * (100% + 80px) - 80px) -80px);
+}
+.jl {
+  position: absolute;
+  left: 9%;
+  top: 10%;
+  width: 82%;
+  aspect-ratio: 2 / 1;
+  display: none;
+  overflow: hidden;
+  border-radius: 10px;
+  pointer-events: none;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px));
+}
+.plate__pic--joveen[data-asm-state="assembling"]:not([data-open]) .jl {
+  display: block;
+}
+.jl i {
+  position: absolute;
+  opacity: clamp(0, calc(1 - (var(--pl, 1) - var(--s, 0)) / 0.07), 1);
+}
+.jl__nav {
+  --s: 0.04;
+  inset: 0 0 auto;
+  height: 16.5%;
+  background: linear-gradient(#cfccc5 0 0) 50% 32% / 13% 18% no-repeat, linear-gradient(#dedbd4 0 0) 8% 76% / 56% 12% no-repeat, #f4f3ef;
+}
+.jl__hero {
+  --s: 0.3;
+  inset: 16.5% 0 0;
+  background: linear-gradient(160deg, #ecebe6, #dcd9d1);
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat exclude, linear-gradient(#000 0 0) 32.8% 10.9% / 33% 39.5% no-repeat;
+}
+.jl__line {
+  --s: 0.12;
+  left: 22%;
+  top: 22%;
+  width: 33%;
+  height: 26%;
+  background: linear-gradient(#c9c6be 0 0) 4% 12% / 70% 30% no-repeat, linear-gradient(#d6d3cb 0 0) 4% 66% / 92% 12% no-repeat, linear-gradient(#d6d3cb 0 0) 4% 92% / 66% 12% no-repeat, #e8e6e0;
+}
+.jl__cta {
+  --s: 0.2;
+  left: 22%;
+  top: 48%;
+  width: 33%;
+  height: 7%;
+  background: linear-gradient(#b9bfb6 0 0) 36% 50% / 46% 80% no-repeat, #e8e6e0;
+}
+.jl__p {
+  --s: calc(0.46 + var(--k) * 0.09);
+  left: var(--l);
+  top: 57%;
+  width: var(--w);
+  height: 36%;
+  border-radius: 4px;
+  background: linear-gradient(#d3d0c8 0 0) 50% 70% / 64% 74% no-repeat, #e9e7e1;
 }
 
-/*
- * Side by side, Joveen and Optegra share their rows (subgrid), so a label that runs to two lines on one panel moves the
- * other's tray with it: the metric trays and the story links stay level across the pair (#458, #515).
- */
-@media (min-width: 720px) {
-  .panels--aligned {
-    grid-template-rows: repeat(4, auto);
-    row-gap: 0;
-  }
-
-  .panels--aligned > .work-role__arrival {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-  }
-
-  .panels--aligned .work-role {
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
+/* The load as a filmstrip: a frame for each tenth of the old load, whole by the sixth. */
+.jt {
+  position: absolute;
+  left: 33%;
+  right: 15%;
+  bottom: 8%;
+  z-index: 2;
+  color: #f4f4f2;
 }
-
-/*
- * Compact 3-metric tray (R-45): dark-tinted translucent well with subtle 1 px hairline border. Sized by its own inline
- * width so 1024–1440 px desktop shows three columns while narrower side-by-side panels and phones use clean rows.
- */
-.work-metrics__wrap {
-  container-type: inline-size;
+.jt__strip {
   display: grid;
-  margin-block: 28px;
-}
-
-.work-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 16px;
-  align-content: start;
-  padding: 16px 18px;
-  border: 1px solid var(--edge);
-  border-radius: 16px;
-  background: rgb(0 0 0 / 0.22);
-}
-
-.work-metric {
-  display: grid;
-  align-content: start;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 4px;
-  min-width: 0;
+}
+.jt__f {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px rgb(244 244 242 / 0.82);
+  opacity: clamp(0, calc((var(--pl, 1) - 0.1 - var(--k) * 0.08) / 0.06), 1);
+}
+.jt__f::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px 2.5px auto;
+  height: calc((100% - 5px) * var(--fill));
+  border-radius: 1px;
+  background: linear-gradient(#f4f4f2 0 0) 0 0 / 100% 2px no-repeat, linear-gradient(rgb(244 244 242 / 0.5) 0 0) 0 4px / 100% calc(100% - 4px) no-repeat;
+}
+.jt__f.is-saved {
+  box-shadow: none;
+  outline: 1.5px dashed rgb(244 244 242 / 0.72);
+  outline-offset: -1.5px;
+}
+.jt__f.is-saved::before {
+  content: none;
+}
+.jt::after {
+  content: "";
+  position: absolute;
+  left: calc(60% + 2px);
+  right: 0;
+  bottom: calc(100% + 3px);
+  height: 5px;
+  border: 1.5px solid rgb(244 244 242 / 0.72);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  opacity: clamp(0, calc((var(--pl, 1) - 0.86) / 0.08), 1);
+}
+.jt__v {
+  position: absolute;
+  left: 80%;
+  bottom: calc(100% + 11px);
+  font-size: var(--type-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  opacity: clamp(0, calc((var(--pl, 1) - 0.88) / 0.08), 1);
 }
 
-.work-metric__value {
+/* ---- Optegra: the page arrives soft, and a trial lens clears it ---- */
+
+.plate__pic--optegra {
+  --k0: clamp(0, calc(var(--a, 1) / 0.42), 1);
+  --pl: clamp(0, calc((var(--a, 1) - 0.34) / 0.66), 1);
+  --lw: calc(clamp(0, var(--pl) / 0.7, 1) * clamp(0, var(--pl) / 0.7, 1) * (3 - 2 * clamp(0, var(--pl) / 0.7, 1)));
+  --lr: calc(clamp(0, (var(--pl) - 0.74) / 0.26, 1) * clamp(0, (var(--pl) - 0.74) / 0.26, 1) * (3 - 2 * clamp(0, (var(--pl) - 0.74) / 0.26, 1)));
+}
+.plate__pic--optegra[data-asm-state="assembling"] {
+  clip-path: circle(calc(4% + var(--k0) * var(--k0) * 121%) at 50% 48%);
+}
+.opt-fog {
+  position: absolute;
+  right: 7%;
+  top: 8%;
+  z-index: 1;
+  width: 82%;
+  aspect-ratio: 1440 / 900;
+  display: none;
+  overflow: hidden;
+  border-radius: 10px;
+  pointer-events: none;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px)) translateX(calc(var(--lw) * 100%));
+}
+.plate__pic--optegra[data-asm-state="assembling"]:not([data-open]) .opt-fog {
+  display: block;
+}
+.opt-fog img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(6px);
+  transform: translateX(calc(var(--lw) * -100%)) scale(1.03);
+}
+.opt-lens {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(calc((1 - var(--lr)) * (2.5% + var(--lw) * 82%) + var(--lr) * var(--lens-x)), calc((1 - var(--lr)) * 29.5% + var(--lr) * var(--lens-y)));
+}
+.plate__pic--optegra[data-asm-state="assembling"] .opt-lens {
+  opacity: clamp(0, calc((var(--a, 1) - 0.28) / 0.1), 1);
+}
+.opt-lens svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
+  transform: rotate(calc(-24deg + var(--lr) * 10deg));
+}
+.opt-lens__glass {
+  fill: rgb(223 245 242 / 0.1);
+}
+.opt-lens__rim {
+  fill: none;
+  stroke: #03272b;
+  stroke-width: 9;
+}
+.opt-lens__ring {
+  fill: none;
+  stroke: #dff5f2;
+  stroke-width: 4;
+}
+.opt-lens__ticks line {
+  stroke: #dff5f2;
+  stroke-width: 1.4;
+}
+.opt-lens__tab {
+  fill: #dff5f2;
+  stroke: #03272b;
+  stroke-width: 2.5;
+}
+.opt-lens__shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.75);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---- The figures beside the pictures, each in its own unit ---- */
+
+.unit-block__title {
+  margin: 0;
   font-size: var(--type-ui);
   font-weight: 600;
-  line-height: 1.25;
+}
+.pics {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.pics__block {
+  --b0: 0;
+  display: grid;
+  gap: 4px;
+}
+.pics__block + .pics__block {
+  --b0: 0.45;
+}
+.pics__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.pics__one {
+  --u: clamp(0, calc((var(--t, 1) - var(--b0, 0) - var(--r0, 0)) / 0.3), 1);
+  font-size: var(--type-small);
+  line-height: 1.3;
+}
+.pics__one + .pics__one {
+  --r0: 0.18;
+}
+.pics__one > b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pics__one--soft {
+  --mark: color-mix(in srgb, var(--ink) 58%, var(--page));
+}
+.cal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 100px;
+  margin: 4px 0 6px;
+  padding: 8px 6px 6px;
+  border: 1.5px solid var(--mark, var(--ink));
+  border-top-width: 5px;
+  border-radius: 6px;
+}
+.cal__rings {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: -10px;
+  display: flex;
+  justify-content: space-between;
+}
+.cal__rings i {
+  width: 6px;
+  height: 11px;
+  border: 1.5px solid var(--mark, var(--ink));
+  border-radius: 3px;
+  background: var(--page);
+}
+.cal > i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--hair-strong);
+}
+.cal > i.is-x {
+  opacity: clamp(0, calc(var(--u) * (var(--n) + 1.5) - var(--k)), 1);
+  background: linear-gradient(45deg, transparent 40%, var(--mark, var(--ink)) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--mark, var(--ink)) 40% 60%, transparent 60%);
+}
+.pics__one:not(.pics__one--soft) .cal > i.is-x {
+  background: var(--ink);
+  box-shadow: none;
+}
+.clock,
+.lap {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 4px 0 6px;
+  overflow: visible;
+}
+.clock__face {
+  fill: none;
+  stroke: var(--hair-strong);
+  stroke-width: 1.2;
+}
+.clock line,
+.lap line {
+  stroke: color-mix(in srgb, var(--ink) 18%, var(--page));
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.clock line.is-on {
+  stroke: var(--mark, var(--ink));
+  stroke-width: 2.4;
+  opacity: clamp(0, calc(var(--u) * (var(--n) + 1.5) - var(--k)), 1);
+}
+.clock__pin {
+  fill: var(--mark, var(--ink));
+}
+.lap-fig .pics__one + .pics__one {
+  --r0: 0;
+}
+.lap line.is-on {
+  stroke: var(--mark, var(--ink));
+  stroke-width: 2.4;
+  opacity: clamp(0, calc(var(--u, 1) * 53.5 - var(--k)), 1);
+}
+.lap .lap__hand {
+  stroke: var(--mark, var(--ink));
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  transform: rotate(calc(min(var(--u, 1) * 52, var(--n)) * 6deg));
+}
+.iris-fig {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.iris {
+  display: block;
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+.iris line {
+  stroke: color-mix(in srgb, var(--ink) 26%, var(--page));
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.iris line[class] {
+  stroke-width: 1.8;
+  opacity: clamp(0, calc((var(--t, 1) * 125 - 12 - var(--k)) / 4), 1);
+}
+.iris line.is-was {
+  stroke: color-mix(in srgb, var(--ink) 58%, var(--page));
+}
+.iris line.is-gain {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.iris__pupil {
+  fill: var(--ink);
+}
+.iris__glint {
+  fill: var(--page);
+}
+.iris-fig .unit-block__title {
+  margin-bottom: 6px;
+}
+.iris-fig__v {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: var(--type-small);
+}
+.iris-fig__v b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.work-metric__label {
-  color: color-mix(in srgb, var(--panel-ink) 86%, transparent);
-  font-size: var(--type-label);
-  line-height: 1.3;
-}
+/* ---- Narrower: each plate a column, still staggered ---- */
 
-.work-role > .work__story {
-  justify-self: start;
-}
-
-/* ---- Narrower ---- */
-
-@media (max-width: 719.98px) {
-  .work-bnp__figure {
-    margin-top: 24px;
-    padding: 16px 18px;
+@media (max-width: 1024px) {
+  .plate {
+    row-gap: 22px;
+    margin-bottom: 88px;
   }
-
-  .work-bnp__comparisons ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+  .plate .plate__pic,
+  .plate .plate__text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
+    padding-top: 0;
   }
-
-  .work .work-role {
-    padding: 26px 22px 28px;
+  .plate--b .plate__pic {
+    margin-left: 8%;
   }
-
-  .work-role__figure {
-    margin-top: 28px;
-  }
-
-  .work-metrics__wrap {
-    margin-block: 22px 24px;
+  .plate--a .plate__pic,
+  .plate--c .plate__pic {
+    margin-right: 8%;
   }
 }
 
-/* Under 360 px of its own (side-by-side at 720–960 px and phones), each metric becomes one horizontal row so values never wrap awkwardly. */
-@container (max-width: 359.98px) {
-  .work-metrics {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 6px 16px;
+@media (max-width: 720px) {
+  .plate {
+    row-gap: 14px;
   }
-
-  .work-metric {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-    padding-block: 10px;
-    border-top: 1px solid var(--edge);
+  .plate .plate__pic {
+    margin-inline: 0;
+    border-radius: 22px;
   }
-
-  .work-metric:first-child {
-    border-top: 0;
+  .plate--a .plate__pic {
+    aspect-ratio: 4 / 3.4;
   }
-
-  .work-metric__value {
-    order: 2;
-    text-align: right;
+  .plate--b .plate__pic,
+  .plate--c .plate__pic {
+    aspect-ratio: 4 / 3.3;
   }
+  .plate--b .plate__pic {
+    margin-left: 13%;
+  }
+  .plate--c .plate__pic {
+    margin-right: 15%;
+  }
+  /* The name tucks into the picture's corner, and steps aside while the picture is turned. */
+  .plate:not(.plate--a) .plate__name {
+    position: relative;
+    z-index: 8;
+    margin-top: -48px;
+    padding: 10px 16px 0 0;
+    border-top-right-radius: 20px;
+    background: var(--page);
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+  .plate--c .plate__name {
+    align-self: flex-end;
+    padding: 10px 0 0 16px;
+    border-radius: 20px 0 0;
+  }
+  .plate:has([data-open]):not(.plate--a) .plate__name {
+    opacity: 0;
+    translate: 0 10px;
+    pointer-events: none;
+  }
+  .plate--b .plate__text > :not(.plate__name) {
+    width: 87%;
+    margin-left: 13%;
+  }
+  .plate--c .plate__text > :not(.plate__name) {
+    max-width: 85%;
+  }
+  .plate__sim {
+    inset: 30% 0 4% 3%;
+  }
+  .readout {
+    left: 4%;
+    right: calc(4% + 72px);
+    top: 4%;
+    gap: 2px 14px;
+    font-size: var(--type-label);
+  }
+  .readout-mark {
+    top: 4%;
+    right: 4%;
+  }
+  .plate__pic--joveen .plate__shot--phone {
+    bottom: 18%;
+  }
+  .jt {
+    left: 34%;
+    right: 22%;
+    bottom: 14%;
+  }
+  .jt__strip {
+    gap: 3px;
+  }
+  .plate__pic--optegra {
+    --lens-y: 56.5%;
+  }
+  .iris-fig {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .iris {
+    width: 80px;
+    height: 80px;
+  }
+}
 
-  .work-metric__label {
-    order: 1;
+/* Reduced motion: Run again keeps its place when pressed, and a picture's name steps aside at once. */
+@media (prefers-reduced-motion: reduce) {
+  .plate__again:active {
+    transform: none;
+  }
+  .plate:not(.plate--a) .plate__name {
+    transition: none;
+  }
+}
+
+/* Forced colours: the figures keep their data. What was, or is unsure, in grey; what it took in the text colour; the
+   after side in the highlight. */
+@media (forced-colors: active) {
+  .cal > i,
+  .cal__rings i,
+  .clock,
+  .lap,
+  .iris,
+  .jt__f {
+    forced-color-adjust: none;
+  }
+  .cal > i {
+    box-shadow: none;
+    border: 1px solid GrayText;
+  }
+  .cal > i.is-x,
+  .pics__one:not(.pics__one--soft) .cal > i.is-x {
+    background: CanvasText;
+  }
+  .cal__rings i {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .clock__face,
+  :is(.clock, .lap, .iris) line {
+    stroke: GrayText;
+  }
+  :is(.clock, .lap) line.is-on,
+  .lap .lap__hand,
+  .iris line.is-was {
+    stroke: CanvasText;
+  }
+  .iris line.is-gain {
+    stroke: Highlight;
+  }
+  .clock__pin,
+  .iris__pupil {
+    fill: CanvasText;
+  }
+  .iris__glint {
+    fill: Canvas;
+  }
+  .jt__f {
+    box-shadow: none;
+    outline: 1.5px solid CanvasText;
+    outline-offset: -1.5px;
+  }
+  .jt__f::before {
+    background: CanvasText;
+  }
+  .jt__f.is-saved {
+    outline: 1.5px dashed GrayText;
   }
 }

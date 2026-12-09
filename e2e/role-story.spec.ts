@@ -559,6 +559,8 @@ for (const slug of roleStorySlugs) {
       const scope = "[data-role-story] article, [data-role-story] nav.story-next";
       // The flag's switch exists once the page has hydrated; before it, the figure is drawn still.
       if (slug === "bnp-paribas") await expect(page.getByRole("switch")).toHaveCount(1);
+      // The pass's back is drawn once the page has hydrated (its months printed under the strip): read the order after it.
+      await expect(page.locator("[data-role-story] .pass__back svg").first()).toBeAttached();
       // A screenshot's Close button is in its dialog, which is closed.
       const order = await page.locator(`:is(${scope}) :is(a, button):not(dialog *)`).evaluateAll((elements) => elements.map((element) => element.textContent?.trim() ?? ""));
       expect(order.length).toBeGreaterThan(1);

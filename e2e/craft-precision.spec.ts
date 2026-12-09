@@ -101,11 +101,11 @@ test.describe("Reading on a phone", () => {
     });
   }
 
-  test("a role and its dates on a Work panel each stay whole", async ({ page }) => {
+  test("a role and its dates on a Work picture each stay whole", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const parts = page.locator("#work .panel__meta span");
-    expect(await parts.count()).toBeGreaterThan(0);
+    const parts = page.locator("#work .plate__meta span");
+    await expect(parts).toHaveCount(6);
     for (const part of await parts.all()) {
       const lines = await part.evaluate((element) => new Set([...element.getClientRects()].map((rect) => Math.round(rect.top))).size);
       expect(lines).toBe(1);

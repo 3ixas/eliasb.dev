@@ -1,6 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
+import { ObjectArt } from "@/components/parts/object-art";
+import { useFound } from "@/components/parts/visit";
+import { findKeys } from "@/content/stretch/finds";
+import { passBackNote } from "@/content/stretch/staff-pass";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** The seven sockets, one for each thing to find, in the art's units (the card is 145 a side). */
@@ -33,12 +37,14 @@ const round = (value: number) => Math.round(value * 100) / 100;
  * A staff pass's drawn back (DESIGN.md "The staff pass"): the employer's colour along the top, where the slot is cut; a
  * magnetic stripe; a strip with a hole punched for every month of the role, ringed on this month while it is current,
  * with a longer rule where a year turns, and its two ends printed under it; and a board of seven sockets, one for each
- * thing to find, empty until found (`.pass__board` holds what each socket takes). The flat pass shows it when turned, and the 3D card prints it (lanyard/face.ts).
+ * thing to find, empty until found, then holding its object on a raised disc (`.pass__board` holds the objects). The flat
+ * pass shows it when turned, and the 3D card prints it (lanyard/face.ts), again whenever the visit finds something.
  * It is drawn once the page has hydrated, in the visitor's own month: nothing turns the pass before then, so the page's
  * first load carries none of it (about 1.5 KB brotli on the homepage, scripts/verify-release.mjs "First-load budgets").
  */
 export function PassBack({ id, from, to, field, current }: { id: string; from: string; to: string; field: string; current: boolean }) {
   const now = useSyncExternalStore(unchanging, thisMonth, () => null);
+  const found = useFound();
   if (now === null) return <span className="pass__back" aria-hidden="true" />;
   const first = monthOf(from);
   const last = current ? now : monthOf(to);
@@ -71,6 +77,14 @@ export function PassBack({ id, from, to, field, current }: { id: string; from: s
             <stop offset=".55" stopColor="#000" stopOpacity="0" />
             <stop offset="1" stopColor="#000" stopOpacity=".1" />
           </radialGradient>
+          <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f4e0a0" />
+            <stop offset=".5" stopColor="#c99a3d" />
+            <stop offset="1" stopColor="#8f6a20" />
+          </linearGradient>
+          <filter id={`${id}-soft`} x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation=".7" />
+          </filter>
         </defs>
         <rect width="145" height="23.5" fill={field} />
         <rect width="145" height="23.5" fill={url("lines")} />
@@ -95,15 +109,24 @@ export function PassBack({ id, from, to, field, current }: { id: string; from: s
         })}
         <rect x="11.5" y="78" width="122" height="57.5" rx="5" fill="#000" fillOpacity=".03" />
         <rect x="13.3" y="79.8" width="118.4" height="53.9" rx="3.6" fill="none" stroke="#000" strokeOpacity=".2" strokeWidth=".4" strokeDasharray="1.6 1.2" />
-        {SOCKETS.map(([x, y]) => (
-          <g key={`${x} ${y}`} className="pass__socket">
-            <circle cx={x} cy={y} r="10.5" fill={url("well")} />
-            <circle cx={x} cy={y} r="10.5" fill="none" stroke="#99968d" strokeWidth=".55" strokeDasharray="1.9 1.3" />
-            <path d={`M${round(x - 8.6)} ${y + 6}A10.5 10.5 0 0 0 ${round(x + 8.6)} ${y + 6}`} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".4" />
-            <circle cx={x} cy={y} r=".95" fill="#3a3732" />
-            <circle cx={round(x - 0.28)} cy={round(y - 0.3)} r=".32" fill="#fff" fillOpacity=".55" />
-          </g>
-        ))}
+        {SOCKETS.map(([x, y], i) =>
+          found.includes(findKeys[i]) ? (
+            <g key={`${x} ${y}`} className="pass__socket" data-found="">
+              <circle cx={x + 0.5} cy={y + 1} r="10.6" fill="#000" fillOpacity=".24" filter={url("soft")} />
+              <circle cx={x} cy={y} r="10.6" fill={url("gold")} />
+              <circle cx={x} cy={y} r="9.3" fill="#f8f6f0" />
+              <circle cx={x} cy={y} r="9.3" fill="none" stroke="#000" strokeOpacity=".14" strokeWidth=".35" />
+            </g>
+          ) : (
+            <g key={`${x} ${y}`} className="pass__socket">
+              <circle cx={x} cy={y} r="10.5" fill={url("well")} />
+              <circle cx={x} cy={y} r="10.5" fill="none" stroke="#99968d" strokeWidth=".55" strokeDasharray="1.9 1.3" />
+              <path d={`M${round(x - 8.6)} ${y + 6}A10.5 10.5 0 0 0 ${round(x + 8.6)} ${y + 6}`} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".4" />
+              <circle cx={x} cy={y} r=".95" fill="#3a3732" />
+              <circle cx={round(x - 0.28)} cy={round(y - 0.3)} r=".32" fill="#fff" fillOpacity=".55" />
+            </g>
+          ),
+        )}
         <rect x="1.4" y="1.4" width="142.2" height="142.2" rx="6.6" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth=".35" />
         <rect x="1.8" y="1.8" width="141.4" height="141.4" rx="6.2" fill="none" stroke="#000" strokeOpacity=".05" strokeWidth=".35" />
       </svg>
@@ -114,9 +137,36 @@ export function PassBack({ id, from, to, field, current }: { id: string; from: s
       </span>
       <span className="pass__board">
         {SOCKETS.map(([x, y], i) => (
-          <i key={i} data-socket={i} style={{ left: `${x / 10}em`, top: `${y / 10}em` }} />
+          <i key={i} data-socket={findKeys[i]} style={{ left: `${x / 10}em`, top: `${y / 10}em` }}>
+            {found.includes(findKeys[i]) && <ObjectArt kind={findKeys[i]} />}
+          </i>
         ))}
       </span>
+    </span>
+  );
+}
+
+/** A pass's description (its back, for assistive technology): its dates, and how many of the seven the visit has found. */
+export function PassBackNote({ id, from, to }: { id: string; from: string; to: string }) {
+  const found = useFound();
+  return (
+    <span id={id} hidden>
+      {passBackNote(from, to, found.length)}
+    </span>
+  );
+}
+
+/** With all seven found, the pass wears them, pinned to its band like enamel pins: three over four, in their order. */
+export function PassPins() {
+  const found = useFound();
+  if (found.length < findKeys.length) return null;
+  return (
+    <span className="pass__pins" aria-hidden="true">
+      {findKeys.map((key, k) => (
+        <i key={key} style={{ "--k": k } as CSSProperties}>
+          <ObjectArt kind={key} />
+        </i>
+      ))}
     </span>
   );
 }
