@@ -143,9 +143,9 @@ test.describe("axe on every page and open state", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const isNarrow = (page.viewportSize()?.width ?? 0) < 900;
 
-    await test.step("/: Menu and How I work switch", async () => {
+    await test.step("/: Menu and Ship it's flag", async () => {
       await open(page, "/");
-      const howSwitch = page.locator("#how-i-work [role='switch']");
+      const howSwitch = page.locator("#bnp-paribas [role='switch']");
       await expect(howSwitch).toHaveCount(1);
       await howSwitch.click();
       await expect(howSwitch).toHaveAttribute("aria-checked", "true");
@@ -169,7 +169,7 @@ test.describe("axe on every page and open state", () => {
     });
 
     await test.step("/: lightbox", async () => {
-      const trigger = page.locator("#off-the-clock [data-otc='training'] .zoom").first();
+      const trigger = page.locator("#off-the-clock .otc__run .zoom").first();
       await trigger.scrollIntoViewIfNeeded();
       await waitForHydration(trigger);
       await trigger.click();

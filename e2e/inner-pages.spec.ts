@@ -56,8 +56,8 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
     await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".things__rows").first()).toHaveCSS("display", "grid");
-    await expect(page.locator(".cards")).toHaveCSS("display", "grid");
-    await expect(page.locator(".otc__section").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".headed__parts")).toHaveCSS("display", "grid");
+    await expect(page.locator(".otc")).toHaveCSS("display", "grid");
     await expect(page.locator(".zoom").first()).toHaveCSS("cursor", "zoom-in");
 
     await page.goto("/things-i-make");
@@ -97,8 +97,8 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".opening__actions")).toHaveCSS("display", "flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
     await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
-    await expect(page.locator(".cards")).toHaveCSS("display", "grid");
-    await expect(page.locator(".otc__section").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".headed__parts")).toHaveCSS("display", "grid");
+    await expect(page.locator(".otc")).toHaveCSS("display", "grid");
 
     // story.css is already loaded before simulation.css here; .sim figcaption must still keep simulation.css's 15px size.
     await page.locator('a[href="/work/bnp-paribas"]').first().click();

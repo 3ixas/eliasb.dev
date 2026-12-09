@@ -65,7 +65,7 @@ test.describe("The header", () => {
     }
   });
 
-  test("the sections are the five, in order, and Where I’m headed opens How I work", async ({ page }) => {
+  test("the sections are the five, in order, and Where I’m headed keeps the #how-i-work anchor", async ({ page }) => {
     await page.goto("/");
     await expect(nav(page)).toHaveAttribute("aria-label", siteCopy.header.linksLabel);
     await expect(nav(page).getByRole("link", { includeHidden: true })).toHaveText(menuLabels);

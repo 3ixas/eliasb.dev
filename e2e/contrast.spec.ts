@@ -47,7 +47,7 @@ test.describe("Contrast, measured from the rendered page", () => {
       "Home Secretary",
       "Today’s path",
       "New cached path",
-      "Threshold’s PRD, 16 Apr 2026",
+      "Write it down first.",
       "GitHub, the past year",
       "Out on a run, central London.",
     ];

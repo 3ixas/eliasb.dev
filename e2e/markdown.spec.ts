@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { profile } from "../src/content/site";
 import { projects } from "../src/content/projects";
-import { howIWork } from "../src/content/stretch/how-i-work";
+import { habits } from "../src/content/stretch/how-i-work";
 import { opening } from "../src/content/stretch/opening";
 import { roleStories } from "../src/content/stretch/role-stories";
 import { work } from "../src/content/stretch/work";
@@ -25,7 +25,10 @@ test.describe("The Markdown version", () => {
       expect(text).toContain(employer);
       expect(text).toContain(dates);
     }
-    for (const { habit } of howIWork.beats) expect(text).toContain(habit);
+    // How I work keeps the four habits with their live proofs; the lead ends at "get it used." (S2).
+    for (const { habit, proof } of habits) expect(text).toContain(`**${habit}** ${proof}`);
+    expect(text).toContain(`${work.headed.line}\n`);
+    expect(text).not.toMatch(/Here’s how far I’ve got|Four habits, and the proof|What my own time looks like/);
     for (const project of projects) expect(text, project.name).toContain(project.name);
     expect(text).toContain(profile.links.email.replace("mailto:", ""));
     // Only what is authored: nothing the page fetches live, and nothing it retired.

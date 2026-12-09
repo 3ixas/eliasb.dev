@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /*
- * Forced colours (docs/design/DESIGN.md, "Accessibility", R-29): the bars, the GitHub year and the passes keep their data. The browser drops authored backgrounds, and the bars and the
+ * Forced colours (docs/design/DESIGN.md, "Accessibility", R-29): the bars, the GitHub year and the passes keep their data;
+ * each Take D surface holds its own marks in its spec (habits, off-the-clock, things-i-make). The browser drops authored backgrounds, and the bars and the
  * GitHub year are drawn with backgrounds, so without their forced-colours rules (parts.css, off-the-clock.css) the bars and the year's levels all come out
  * as the same colour. This holds that the marks that carry data stay apart.
  */
@@ -37,40 +38,9 @@ test.describe("Forced colours", () => {
     await expect(figure.locator(".ftbreak__range")).toHaveCSS("forced-color-adjust", "none");
   });
 
-  test("Where I'm headed keeps its split test, six months to production, ticks and live mark distinct", async ({ page }) => {
-    await page.goto("/");
-    const section = page.locator("section[aria-labelledby='headed-heading']");
-    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const colours = await section.evaluate((root) => {
-      const other = root.querySelector('[data-proof="split"] [data-variant="other"] rect')!;
-      const chosen = root.querySelector('[data-proof="split"] .headed__split-box')!;
-      const zero = root.querySelector('[data-proof="months-to-prod"] .headed__zero')!;
-      const month = root.querySelector('[data-proof="months-to-prod"] .headed__month')!;
-      const prod = root.querySelector('[data-proof="months-to-prod"] .headed__prod-box')!;
-      const thresholdTick = root.querySelector('[data-proof="count-to-live"] .drawn__ticks i')!;
-      const live = root.querySelector('[data-proof="count-to-live"] .headed__live')!;
-      return {
-        other: getComputedStyle(other).stroke,
-        chosen: getComputedStyle(chosen).stroke,
-        zero: getComputedStyle(zero).stroke,
-        month: getComputedStyle(month).fill,
-        prod: getComputedStyle(prod).stroke,
-        thresholdTick: getComputedStyle(thresholdTick).backgroundColor,
-        live: getComputedStyle(live).backgroundColor,
-      };
-    });
-    expect(colours.chosen).not.toBe(colours.other);
-    expect(colours.prod).not.toBe(colours.zero);
-    for (const colour of Object.values(colours)) expect(colour).not.toBe(canvas);
-    expect(colours.month).toBe(colours.chosen);
-    expect(colours.prod).toBe(colours.chosen);
-    expect(colours.thresholdTick).toBe(colours.chosen);
-    expect(colours.live).toBe(colours.chosen);
-  });
-
   test("the GitHub year's levels are not all one colour", async ({ page }) => {
     await page.goto("/");
-    const byLevel = await page.locator(".stretch-gh__day[data-level]").evaluateAll((elements) => {
+    const byLevel = await page.locator(".gh-year__day[data-level]").evaluateAll((elements) => {
       const colours: Record<string, string> = {};
       for (const element of elements) colours[(element as HTMLElement).dataset.level!] = getComputedStyle(element).backgroundColor;
       return colours;
@@ -159,18 +129,15 @@ test.describe("Forced colours", () => {
     expect(archiveImg).not.toBe(canvas);
   });
 
-  test("the --band surfaces and header keep visible rules, and Say hello's copied state stays distinct", async ({ page }) => {
+  test("the header and Say hello keep visible rules, and Say hello's copied state stays distinct", async ({ page }) => {
     await page.goto("/");
     const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const rules = await page.evaluate(() => {
       // The header's rule is its ::after, a 1 px hairline drawn in CanvasText.
       const header = getComputedStyle(document.querySelector("[data-site-header]")!, "::after");
-      const band = getComputedStyle(document.querySelector(".headed-how-band")!);
       const hello = getComputedStyle(document.querySelector("#say-hello")!);
       return {
         headerBottom: [header.height, header.backgroundColor],
-        bandTop: [band.borderTopWidth, band.borderTopColor],
-        bandBottom: [band.borderBottomWidth, band.borderBottomColor],
         helloTop: [hello.borderTopWidth, hello.borderTopColor],
       };
     });
@@ -188,82 +155,6 @@ test.describe("Forced colours", () => {
     await expect(copy).toHaveAttribute("data-copied", "");
     await expect(copy).toHaveCSS("forced-color-adjust", "none");
     await expect(copy).not.toHaveCSS("background-color", canvas);
-  });
-
-  test("How I work keeps its trays, project pills, switch, active route chip, 13-slice bar and Before/After bars distinct", async ({ page }) => {
-    await page.goto("/");
-    const how = page.locator("section#how-i-work");
-    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const sw = how.getByRole("switch");
-    const activeChip = how.locator('.route-chip[data-live="true"]');
-    const inactiveChip = how.locator('.route-chip[data-live="false"]');
-    await expect(activeChip).toHaveCSS("forced-color-adjust", "none");
-    await expect(sw.locator(".flag-switch__track")).toHaveCSS("forced-color-adjust", "none");
-
-    const readColours = () =>
-      how.evaluate((root) => {
-        const tray = root.querySelector(".card__proof")!;
-        const pill = root.querySelector(".how-project-pill")!;
-        const swatch = root.querySelector(".how-project-pill__swatch")!;
-        const slice = root.querySelector(".how-slices__bars i")!;
-        const track = root.querySelector(".flag-switch__track")!;
-        const knob = root.querySelector(".flag-switch__knob")!;
-        const live = root.querySelector('.route-chip[data-live="true"]')!;
-        const idle = root.querySelector('.route-chip[data-live="false"]')!;
-        const before = root.querySelector('.drawn__bars .bar:not(.bar--after)')!;
-        const after = root.querySelector(".drawn__bars .bar--after")!;
-        return {
-          trayBorder: getComputedStyle(tray).borderTopColor,
-          pillBorder: getComputedStyle(pill).borderTopColor,
-          swatch: getComputedStyle(swatch).backgroundColor,
-          slice: getComputedStyle(slice).backgroundColor,
-          track: getComputedStyle(track).backgroundColor,
-          knob: getComputedStyle(knob).backgroundColor,
-          liveBg: getComputedStyle(live).backgroundColor,
-          idleBg: getComputedStyle(idle).backgroundColor,
-          before: getComputedStyle(before).backgroundColor,
-          after: getComputedStyle(after).backgroundColor,
-        };
-      });
-
-    const off = await readColours();
-    expect(off.trayBorder).not.toBe(canvas);
-    expect(off.pillBorder).not.toBe(canvas);
-    expect(off.swatch).not.toBe(canvas);
-    expect(off.slice).not.toBe(canvas);
-    expect(off.knob).not.toBe(off.track);
-    expect(off.liveBg).not.toBe(off.idleBg);
-    expect(off.liveBg).not.toBe(canvas);
-    expect(off.after).not.toBe(off.before);
-    expect(off.before).not.toBe(canvas);
-    expect(off.after).not.toBe(canvas);
-
-    await expect.poll(() => sw.evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$")))).toBe(true);
-    await sw.click();
-    await expect(sw).toHaveAttribute("aria-checked", "true");
-    await expect(inactiveChip).toBeVisible();
-    const on = await readColours();
-    expect(on.track).not.toBe(off.track);
-    expect(on.knob).not.toBe(on.track);
-    expect(on.liveBg).not.toBe(on.idleBg);
-  });
-
-  test("Off the clock keeps its nested row edges and today's workout tile distinct", async ({ page }) => {
-    await page.goto("/");
-    const section = page.locator("section#off-the-clock");
-    const today = section.locator(".otc__day[data-today]");
-    await expect(today).toHaveCount(1);
-    const other = section.locator(".otc__day:not([data-today])").first();
-    await expect(today).toHaveCSS("forced-color-adjust", "none");
-    const [todayBg, otherBg, rowBorder, canvas] = await Promise.all([
-      today.evaluate((el) => getComputedStyle(el).backgroundColor),
-      other.evaluate((el) => getComputedStyle(el).backgroundColor),
-      section.locator(".otc__section").first().evaluate((el) => getComputedStyle(el).borderTopColor),
-      page.evaluate(() => getComputedStyle(document.body).backgroundColor),
-    ]);
-    expect(todayBg).not.toBe(otherBg);
-    expect(todayBg).not.toBe(canvas);
-    expect(rowBorder).not.toBe(canvas);
   });
 
   test("Role stories keep the hanging pass, evidence strip, active chapter pill, Problem/Decision cards, archival mat and simulation spread distinct", async ({ page }) => {

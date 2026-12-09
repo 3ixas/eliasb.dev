@@ -15,6 +15,13 @@ import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../s
 import { ageText, argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
 import { foundLine, objectName, receiptCopy } from "../src/content/stretch/finds.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
+import { caseStudies } from "../src/content/stretch/case-studies.ts";
+import { filmLine } from "../src/content/stretch/film-line.ts";
+import { habits, howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
+import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
+import { shownSource, work } from "../src/content/stretch/work.ts";
+import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
+import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { passName } from "../src/content/stretch/pass-name.ts";
 import { roleStories } from "../src/content/stretch/role-stories.ts";
@@ -36,6 +43,14 @@ const pictured = ["threshold", "argus-risk", "flowtime"].map((slug) => projects.
 const rowed = projectIndex(projects, featuredSlugs).slice(0, HOMEPAGE_INDEX_ROWS);
 const link = thresholdLinkParts(thresholdStart);
 const session = thingsPictures.flowtime.session;
+const { headed } = work;
+const { training, reading, watched, curiosity, nowMaking, github } = offTheClock;
+const watchedOn = filmLine({ short: "{9 Oct}", long: "{9 October}" }, 3, watched.label);
+// /index.md and llms.txt as a machine reads them: llms.txt's own lines, and the lines /index.md has that the page does not.
+const lines = (text) => text.split("\n").filter(Boolean);
+const llms = llmsTxt();
+const index = homepageMarkdown();
+const indexOffTheClock = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello"))).filter((line) => !line.startsWith("- "));
 
 export const copySurfaces = {
   // The shell (Take D 2): the header, the titles and the new-tab name; the Staff pass (Take D 3), its name and its back;
@@ -107,8 +122,61 @@ export const copySurfaces = {
     ],
     files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx", "src/components/site/work-backs.tsx"],
   },
-  "Where I’m headed and the four habits": { on: false },
-  "Off the clock": { on: false },
+  // Take D 6: Where I'm headed, whose ends light its strands, and the four habits as notes on the pictures that prove them.
+  "Where I’m headed and the four habits": {
+    on: true,
+    modules: {
+      headed: { heading: headed.heading, line: headed.line, nouns: headed.nouns, ends: headed.ends },
+      strands: headed.bars.map(({ title, soFar }) => [title, soFar.text]),
+      habits: habits.map(({ habit, note }) => [habit, note]),
+      flag: howIWork.flag,
+      pencil: howIWork.pencil.name,
+    },
+    built: [
+      ...headed.bars.map(({ source }) => shownSource(source).link.label),
+      `${howIWork.prd.title}, ${shortPrdDate(caseStudies.threshold.prd.date)}`,
+      howIWork.pencil.said("{quote}", "{16 April 2026}"),
+    ],
+    files: [
+      "src/components/site/where-im-headed.tsx",
+      "src/components/site/headed-lead.tsx",
+      "src/components/site/habit-notes.tsx",
+      "src/components/site/habit-pencil.tsx",
+      "src/components/site/how-flag-switch.tsx",
+    ],
+  },
+  // Take D 6: the running photo and the week, the book and the film, this week in history and the GitHub year. The
+  // days are held word for word by the Training week table (verify-copy.mjs).
+  "Off the clock": {
+    on: true,
+    modules: {
+      heading: offTheClock.heading,
+      training: { title: training.title, week: training.week, photoCaption: training.photoCaption, alt: training.photo.alt },
+      labels: [reading.label, reading.fallback, watched.label, watched.fallback, curiosity.label, curiosity.fallback, nowMaking.label, github.heading, github.sourceName],
+    },
+    built: [
+      training.dayTitle("{Wednesday}"),
+      reading.coverAlt("{title}", "{author}"),
+      watched.posterAlt("{title}", "{year}"),
+      watched.posterAlt("{title}", null),
+      watchedOn.shown.replaceAll("\u00a0", " "),
+      watchedOn.spoken,
+      ...[reading.sourceName, watched.sourceName, github.sourceName].map((source) => offTheClock.fromAsOf(source, "{2 Nov}")),
+      curiosity.born("{28 September 1852}"),
+      curiosity.nextFact("{28 September 1924}"),
+      `${offTheClock.live(curiosity.sourceName)} · ${curiosity.imageCredit} {creator} · {licence}`,
+      offTheClock.live(nowMaking.sourceName),
+      github.contributions("{1,221}"),
+      github.name("{1,221}"),
+    ],
+    files: [
+      "src/components/site/off-the-clock.tsx",
+      "src/components/site/off-the-clock-cells.tsx",
+      "src/components/site/training-today.tsx",
+      "src/components/site/history-band.tsx",
+      "src/components/site/github-year.tsx",
+    ],
+  },
   Receipt: {
     on: true,
     modules: { seed: receiptCopy.seed },
@@ -125,5 +193,16 @@ export const copySurfaces = {
   "Case studies": { on: false },
   "Role stories": { on: false },
   Résumé: { on: false },
-  "Machine surfaces": { on: false },
+  // Take D 6: llms.txt, unchanged, and what /index.md says that the page does not (S2); the host labels.
+  "Machine surfaces": {
+    on: true,
+    built: [
+      ...lines(llms.slice(0, llms.indexOf("## Work")) + llms.slice(llms.indexOf("## Contact"))),
+      ...indexOffTheClock,
+      headed.bars.map(({ label }) => label).join(" · "),
+      howIWork.heading,
+      ...habits.map(({ proof }) => proof),
+      ...Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")),
+    ],
+  },
 };

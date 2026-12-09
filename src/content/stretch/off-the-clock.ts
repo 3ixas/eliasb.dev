@@ -8,15 +8,15 @@
 
 export const offTheClock = {
   heading: "Off the clock",
-  note: "What my own time looks like this week.",
   /** Shown on an item whose saved data has gone stale (from the Board's approved states copy). */
   asOf: (date: string) => `as of ${date}`,
   /** A live row's source mark, and a stale one's (docs/content/redesign-copy.md, "Source marks"). */
   live: (source: string) => `Live from ${source}`,
   fromAsOf: (source: string, date: string) => `From ${source}, as of ${date}`,
   training: {
-    /** The section's heading (Elias, 2026-11-15). */
+    /** The section's heading (Elias, 2026-11-15); with another day chosen it says that day (S7). */
     title: "Today’s workout",
+    dayTitle: (day: string) => `${day}’s workout`,
     week: "My training week",
     photoCaption: "Out on a run, central London.",
     photo: {
@@ -36,8 +36,6 @@ export const offTheClock = {
       { short: "Sun", long: "Sunday", cue: "Bike", session: "Assault bike intervals" },
     ],
   },
-  /** The heading over the book and the film together (Elias, 2026-11-15). */
-  shelf: { title: "On my shelf and screen" },
   reading: {
     label: "Now reading",
     sourceName: "Goodreads",
@@ -53,8 +51,8 @@ export const offTheClock = {
   curiosity: {
     /** The history row's title. */
     label: "Odd but true, from this week in history",
-    count: (position: number, total: number) => `${position} of ${total}`,
-    nextFact: "next fact",
+    /** The date is a calendar leaf, a button that turns to the week's next fact (D7). */
+    nextFact: (date: string) => `${date}, next fact`,
     sourceName: "Wikipedia",
     fallback: "From the archive",
     imageCredit: "Image:",
@@ -70,9 +68,8 @@ export const offTheClock = {
     heading: "GitHub, the past year",
     sourceName: "GitHub",
     contributions: (count: string) => `${count} contributions in the past year`,
-    keys: "Use the arrow keys to move between days.",
+    /** The grid is one named picture (S6). */
     name: (count: string) => `GitHub contributions over the past year: ${count}.`,
-    legend: { less: "Less", more: "More", today: "today" },
   },
 } as const;
 

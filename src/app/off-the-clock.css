@@ -1,94 +1,100 @@
 /*
- * Off the clock (docs/design/DESIGN.md "The homepage, in order" 6; R-19; R-50): one bordered paper panel holding four
- * nested stone rows (--page fill inside --paper, 1 px --hair border, 16 px radius): Today's workout, On my shelf and
- * screen, Odd but true from this week in history, and GitHub, the past year. From 960 px every row places its heading in
- * a left margin column and its content to the right; under 960 px each row stacks. The panel and pill are parts.css's;
- * the lightbox is zoom.css's; the GitHub year's grid is github-year.tsx's, styled onto the year ramps here.
+ * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7), from the Take D prototype (take-d/take.css): the running
+ * photo, the training week, the book and the film, this week in history and the GitHub year, staggered across twelve
+ * columns from 1025 px and stacked narrower. Each piece reads --a from ScrollAssembly as it assembles; without script,
+ * before it runs and with reduced motion it reads 1, its end. The larger view is zoom.css's.
  */
 
 .otc {
-  --otc-margin: clamp(184px, 17vw, 232px);
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 48px);
 }
-
-.otc__section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  padding: 24px;
-  border: 1px solid var(--hair);
-  border-radius: 16px;
-  background-color: var(--page);
-}
-
-.otc :is(h3, h4) {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: var(--type-lead);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.otc .otc__title {
+.otc__k {
+  display: block;
   margin: 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.4;
 }
-
-.otc p {
-  margin-top: 6px;
+.otc__source,
+.otc__src {
+  display: block;
   color: var(--muted);
   font-size: var(--type-small);
 }
 
-/* ---- Today's workout & Central London running photo ---- */
+/* ---- The running photo and the training week ---- */
 
-.otc__training-body {
+.otc__run {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 156px;
-  gap: 18px 28px;
-  align-items: start;
+  gap: 10px;
+  margin: 0;
 }
-
-.otc__training-main {
+.otc__run .zoom,
+.otc__hist .zoom {
+  border-radius: 24px;
+}
+.otc__run .zoom img,
+.otc__hist .zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  transform: translateY(calc((1 - var(--a, 1)) * 9%)) scale(calc(var(--hz, 1) + (1 - var(--a, 1)) * 0.14));
+  transition: transform 200ms var(--out);
+}
+.otc__run[data-asm-state="assembling"] .zoom {
+  clip-path: inset(calc((1 - var(--a, 1)) * 22%) calc((1 - var(--a, 1)) * 12%) 0 round 24px);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.otc__run, .otc__hist) .zoom:hover img {
+    --hz: 1.02;
+  }
+}
+.otc__run figcaption {
+  color: var(--muted);
+  font-size: var(--type-small);
+  opacity: clamp(0, calc(var(--a, 1) * 3 - 2), 1);
+}
+.otc__train {
   display: grid;
-  gap: 16px;
-  min-width: 0;
+  gap: 10px;
 }
-
-/* Today's session, the one strong line. Filled in once the day is known; the invisible sizer holds its height until then. */
-.otc .otc__today {
+.otc__train > .otc__k {
+  opacity: clamp(0, calc(var(--a, 1) * 2.5 - 0.2), 1);
+}
+.otc__session {
   display: grid;
   margin: 0;
-  color: var(--ink);
   font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-panel);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.05;
+  opacity: var(--a, 1);
+  transform: translateX(calc((1 - var(--a, 1)) * -40px));
 }
-
-.otc__today > * {
+.otc__session > * {
   grid-area: 1 / 1;
 }
-
-.otc__today-sizer {
+.otc__session-sizer {
   visibility: hidden;
 }
-
-/* Calm, static 7-day schedule of compact cue tiles (Mon · Upper … Sun · Bike), read in full by assistive technology. */
 .otc__week {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
-  margin: 0;
+  margin: 6px 0 0;
   padding: 0;
   list-style: none;
+  touch-action: pan-y;
 }
-
 .otc__day {
+  --k: clamp(0, calc(var(--a, 1) * 2.4 - var(--d, 0) * 0.2), 1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -98,632 +104,396 @@
   padding: 8px 4px;
   border: 1px solid var(--hair);
   border-radius: 12px;
-  background-color: var(--paper);
-  color: var(--muted);
+  background: var(--paper);
   text-align: center;
+  user-select: none;
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 18px)) scale(calc(0.9 + var(--k) * 0.1));
+  transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.15s var(--out);
 }
-
+.otc__day:nth-child(2) { --d: 1; }
+.otc__day:nth-child(3) { --d: 2; }
+.otc__day:nth-child(4) { --d: 3; }
+.otc__day:nth-child(5) { --d: 4; }
+.otc__day:nth-child(6) { --d: 5; }
+.otc__day:nth-child(7) { --d: 6; }
+.otc__day[role="radio"] {
+  cursor: pointer;
+}
+.otc__day[role="radio"]:active {
+  scale: 0.97;
+}
 .otc__week-day {
   color: var(--ink);
   font-size: var(--type-label);
   font-weight: 600;
   line-height: 1.2;
 }
-
 .otc__week-cue {
   color: var(--muted);
   font-size: var(--type-label);
   line-height: 1.15;
 }
-
-/* Today stands out without colour alone: solid inverted tile, heavier edge and a dot mark. */
-.otc__day[data-today] {
-  border-color: var(--ink);
-  background-color: var(--ink);
-  color: var(--page);
-}
-
-.otc__day[data-today] .otc__week-day,
-.otc__day[data-today] .otc__week-cue {
-  color: var(--page);
-}
-
+/* Today wears a dot; the chosen day is inked. */
 .otc__day[data-today]::after {
   content: "";
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: var(--page);
-  animation: otc-arrive 500ms var(--spring) both;
+  background: currentColor;
+}
+.otc__day[data-today] {
+  border-color: var(--ink);
+}
+.otc__day[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+.otc__day[aria-checked="true"] :is(.otc__week-day, .otc__week-cue) {
+  color: var(--page);
 }
 
-@keyframes otc-arrive {
-  from {
-    transform: scale(0);
-  }
-}
-
-/* Central London running photo: opens full-size in the shared ZoomableImage lightbox, with no clipping around .zoom's ring. */
-.otc__run-photo {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-
-.otc__run-photo .zoom {
-  border-radius: 12px;
-}
-
-.otc__run-photo .zoom img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 4.2;
-  object-fit: cover;
-  object-position: 50% 42%;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--hair);
-  transition: transform 200ms var(--out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .otc__run-photo .zoom:hover img,
-  .otc__history-image .zoom:hover img {
-    transform: scale(1.02);
-  }
-}
-
-.otc__run-caption {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-label);
-  line-height: 1.3;
-}
-
-/* ---- The book and the film ---- */
-
-.otc__shelf-cells {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 32px;
-  min-width: 0;
-}
+/* ---- The book and the film, each a picture ---- */
 
 .otc__media {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 20px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
   color: inherit;
   text-decoration: none;
+  perspective: 700px;
 }
-
-/* A cell with no cover has none, and no placeholder box. */
-.otc__media:not(:has(.otc__cover)) {
+.otc__media:not(:has(.otc__cover-img)) {
   grid-template-columns: minmax(0, 1fr);
 }
-
-.otc .otc__media h4 {
-  margin-bottom: 2px;
-}
-
-/* A cover is a print: a thin edge and a soft shadow. It lifts a little under a fine pointer (feedback, not content). */
-.otc__cover {
-  width: 88px;
+.otc__cover-img {
+  display: block;
+  width: 96px;
   height: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px var(--hair),
-    0 10px 22px -12px var(--shadow);
-  transition:
-    transform 220ms var(--out),
-    box-shadow 220ms ease;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--hair), 0 12px 24px -12px var(--shadow);
+  opacity: clamp(0, calc(var(--a, 1) * 3), 1);
+  transform: rotateY(calc((1 - var(--a, 1)) * -38deg)) translateY(calc((1 - var(--a, 1)) * 30px));
+  transform-origin: 0 50%;
 }
-
+.otc__cover--film .otc__cover-img {
+  transform: translateY(calc((1 - var(--a, 1)) * -28px)) rotate(calc((1 - var(--a, 1)) * -7deg));
+  transform-origin: 50% 0;
+}
+.otc__media-text {
+  display: grid;
+  gap: 3px;
+  font-size: var(--type-ui);
+}
+.otc__title {
+  font-family: var(--serif);
+  font-size: var(--type-name);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.otc__line {
+  color: var(--muted);
+  line-height: 1.5;
+}
 @media (hover: hover) and (pointer: fine) {
-  .otc__media:hover .otc__cover {
-    transform: translateY(-3px);
-    box-shadow:
-      0 0 0 1px var(--hair),
-      0 16px 28px -12px var(--shadow);
+  a.otc__media:hover .otc__title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-}
-
-.otc__source {
-  font-size: var(--type-label);
 }
 
 /* ---- This week in history ---- */
 
-.otc__history-body {
-  --picture: 220px;
+.otc__hist {
   display: grid;
-  grid-template-columns: var(--picture) minmax(0, 1fr);
-  align-items: start;
-  gap: 16px 24px;
-  min-width: 0;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 24px;
+  align-items: end;
+  margin: 0;
 }
-
-/* With no picture in the week there is no frame. */
-.otc__history:not([data-pictured]) .otc__history-body {
+.otc__hist:not([data-pictured]) {
   grid-template-columns: minmax(0, 1fr);
 }
-
-/*
- * Enlarged 3:2 frame shared by every oddity so stepping moves nothing; an oddity with no picture shows its year there.
- * Children fill the box absolutely so portrait or landscape images never stretch the 3:2 height, and without overflow: hidden
- * ZoomableImage's focus ring is never clipped.
- */
-.otc__history-image {
+/* One frame for every oddity, pictured or not, so turning the leaf moves nothing. */
+.otc__hist-pic {
   position: relative;
   aspect-ratio: 3 / 2;
+  opacity: clamp(0, calc(var(--a, 1) * 2.5), 1);
 }
-
-.otc__history-image .zoom,
-.otc__history-year {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.otc__history-image .zoom {
-  display: block;
-  border-radius: 12px;
-}
-
-.otc__history-image .zoom img {
-  display: block;
-  width: 100%;
+.otc__hist .zoom img {
   height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--hair);
-  transition: transform 200ms var(--out);
+  transform: translateY(calc((1 - var(--a, 1)) * 26%)) scale(var(--hz, 1));
 }
-
-.otc__history-year {
+.otc__hist-pic > *,
+.otc__hist-pic .zoom {
+  height: 100%;
+}
+.otc__hist-year {
   display: grid;
   place-items: center;
   border: 1px solid var(--hair);
-  border-radius: 12px;
-  background-color: var(--paper);
+  border-radius: 24px;
+  background: var(--paper);
   color: var(--muted);
   font-family: var(--serif);
-  font-optical-sizing: auto;
   font-size: var(--type-panel);
-  font-variant-numeric: lining-nums;
 }
-
-.otc__history-content {
+.otc__hist figcaption {
   display: grid;
-  justify-items: start;
-  gap: 12px;
-  min-width: 0;
+  gap: 6px;
+  font-size: var(--type-ui);
 }
-
-.otc__history-content p {
-  margin-top: 0;
-}
-
-.otc__history-text {
+.otc__hist-text {
   display: grid;
-  max-width: var(--measure);
 }
-
-/* Every oddity in one cell: the hidden ones hold the row at the tallest, so stepping moves nothing. */
-.otc__history-text > * {
+.otc__hist-text > * {
+  display: grid;
   grid-area: 1 / 1;
+  gap: 4px;
+  align-content: start;
 }
-
-.otc__history-sizer {
+.otc__hist-sizer {
   visibility: hidden;
 }
-
-.otc__history b {
-  margin-right: 4px;
-  color: var(--ink);
+.otc__date {
   font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-ui);
+  font-size: var(--type-name);
   font-weight: 500;
-  font-variant-numeric: lining-nums;
 }
-
-.otc__credit {
-  margin-top: 6px;
-  font-size: var(--type-label);
+.otc__fact {
+  color: var(--muted);
+  line-height: 1.5;
 }
-
-.otc__history-content .otc__credit {
-  margin-top: 6px;
+/* The date is a calendar leaf: a slip of paper with a red binding along its top, which turns to the next fact. */
+.leaf {
+  position: relative;
+  display: inline-grid;
+  margin: -5px 0 -2px -8px;
+  padding: 5px 8px 2px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: inset 0 3px 0 #b8452c, 0 0 0 1px var(--hair), 0 3px 0 -1px var(--paper), 0 3px 0 0 var(--hair);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 500px;
+  touch-action: manipulation;
 }
-
-/* The pill keeps one width whatever the count says, so stepping moves nothing. */
-.otc__step {
-  min-width: 96px;
-  font-variant-numeric: tabular-nums;
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
 }
+.leaf__d {
+  white-space: nowrap;
+  transform-origin: 50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf[data-turned] .leaf__d {
+    animation: leaf-turn 0.5s var(--out);
+  }
+}
+@keyframes leaf-turn {
+  from {
+    opacity: 0;
+    transform: rotateX(-100deg);
+  }
+}
+.otc__hist figcaption > *,
+.otc__hist-now > * {
+  --t: clamp(0, calc(var(--a, 1) * 2.2 - 0.5 - var(--n, 0) * 0.22), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 10px));
+}
+.otc__hist-now > :nth-child(1) { --n: 1; }
+.otc__hist-now > :nth-child(2) { --n: 2; }
+.otc__hist-now > :nth-child(3) { --n: 3; }
 
-/* ---- The GitHub year and Now making ---- */
+/* ---- The GitHub year ---- */
 
-.otc__github-body {
+.otc__gh {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  align-self: end;
   min-width: 0;
 }
-
-/* What I'm building now: full-width bordered paper strip directly above the contribution grid. */
-.otc__making-band {
+.otc__gh > :not(.gh-year) {
+  opacity: clamp(0, calc(var(--a, 1) * 3 - var(--n, 0) * 0.5), 1);
+}
+.otc__gh > :nth-child(2) { --n: 1; }
+.otc__gh > :nth-child(3) { --n: 2; }
+.otc__making,
+.otc__making p {
   display: grid;
-  gap: 4px;
-  padding: 12px 16px;
-  border: 1px solid var(--hair);
-  border-radius: 12px;
-  background-color: var(--paper);
+  gap: 2px;
+  margin: 0;
+  font-size: var(--type-ui);
 }
-
-.otc__making-head {
-  display: flex;
+.otc__now {
+  display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
+  gap: 6px 10px;
 }
-
-.otc .otc__subtitle {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.otc .otc__live {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: var(--type-label);
-}
-
-.otc__making-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 16px;
-}
-
-.otc__making {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-lead);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.otc .otc__making-line {
-  max-width: 46em;
-  margin: 0;
-}
-
 .otc__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--cobalt);
 }
-
-.otc__year .stretch-gh__total {
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--type-ui);
-}
-
-.otc__year .stretch-gh__count {
-  display: inline;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-panel);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-/* The year ramps (tokens.css), light and dark; today is a cobalt ring around its own level on the stone row. */
-.otc__year .stretch-gh__day {
-  background-color: var(--year-0);
-}
-
-.otc__year .stretch-gh__day[data-level="1"] { background-color: var(--year-1); }
-.otc__year .stretch-gh__day[data-level="2"] { background-color: var(--year-2); }
-.otc__year .stretch-gh__day[data-level="3"] { background-color: var(--year-3); }
-.otc__year .stretch-gh__day[data-level="4"] { background-color: var(--year-4); }
-
-.otc__year .stretch-gh__day[data-today] {
-  box-shadow:
-    0 0 0 1.5px var(--page),
-    0 0 0 3.5px var(--cobalt);
-}
-
-.otc__year .stretch-gh__months,
-.otc__year .stretch-gh__foot,
-.otc__year .stretch-gh__readout {
+.otc__live,
+.otc__making-line {
   color: var(--muted);
-  font-family: var(--sans);
 }
-
-/* ---- From 960 px: every nested stone row places its heading in the left margin column ---- */
-
-@media (min-width: 960px) {
-  .otc__section {
-    grid-template-columns: var(--otc-margin) minmax(0, 1fr);
-    gap: 16px 32px;
-    align-items: start;
-  }
-
-  .otc__section > .otc__title {
-    padding-top: 2px;
-  }
-
-  .otc__cover {
-    width: 112px;
-  }
+.otc__making-link {
+  justify-self: start;
+  color: var(--cobalt);
+  font-weight: 500;
+  text-underline-offset: 4px;
 }
-
-@media (min-width: 1200px) {
-  .otc__history-body {
-    --picture: 260px;
-  }
-}
-
-/* ---- Narrower ---- */
-
-@media (max-width: 719.98px) {
-  .otc__section {
-    padding: 16px 14px;
-  }
-
-  .otc__training-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .otc__week {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .otc__run-photo .zoom img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .otc__shelf-cells {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* On a phone the picture takes the full width, over its date and fact. */
-  .otc__history-body,
-  .otc__history:not([data-pictured]) .otc__history-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 379.98px) {
-  .otc__week {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .otc__day[data-today]::after {
-    animation: none;
-  }
-
-  .otc__cover,
-  .otc__run-photo .zoom img,
-  .otc__history-image .zoom img {
-    transition: none;
-  }
-
-  .otc__run-photo .zoom:hover img,
-  .otc__history-image .zoom:hover img {
-    transform: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .otc__section {
-    border-color: CanvasText;
-  }
-
-  /* Today keeps its distinct fill, border and dot in forced colours. */
-  .otc__day[data-today] {
-    forced-color-adjust: none;
-    border-color: Highlight;
-    background-color: Highlight;
-    color: HighlightText;
-  }
-
-  .otc__day[data-today] .otc__week-day,
-  .otc__day[data-today] .otc__week-cue {
-    color: HighlightText;
-  }
-
-  .otc__day[data-today]::after {
-    forced-color-adjust: none;
-    background-color: HighlightText;
-  }
-
-  .otc__dot {
-    forced-color-adjust: none;
-    background: CanvasText;
-  }
-}
-
-/* ---- The GitHub year's grid (site/github-year.tsx), under Off the clock's own rules above ---- */
-
-.stretch-gh__total {
+.otc__count {
   margin: 0;
   font-size: var(--type-ui);
-  line-height: 1.4;
-}
-
-.stretch-gh__count {
-  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-
-.stretch-gh__readout {
-  margin: 0;
-  min-height: 1.4em;
-  color: var(--cobalt);
-  font-size: var(--type-small);
-}
-
-/* The grid scrolls inside its own column on phones, so the page never does. The padding leaves room for today's ring. */
-.stretch-gh__scroll {
+/* The year scrolls inside itself on a phone, so the page never does; the padding leaves room for today's ring. */
+.gh-year {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding: 4px;
+  border-radius: 6px;
 }
-
-.stretch-gh__sheet {
-  position: relative;
-}
-
 @media (max-width: 760px) {
-  .stretch-gh__sheet {
+  .gh-year__sheet {
     min-width: 700px;
   }
-
-  /* The edge the grid scrolls off fades, so a cut month label reads as the year continuing. */
-  .stretch-gh__scroll {
+  .gh-year {
     mask-image: linear-gradient(to right, transparent, #000 28px);
   }
 }
-
-.stretch-gh__months,
-.stretch-gh__days {
+.gh-year__months,
+.gh-year__days {
   display: grid;
   grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
   column-gap: 3px;
 }
-
-.stretch-gh__months {
+.gh-year__months {
   margin-bottom: 6px;
   color: var(--muted);
   font-size: var(--type-label);
   white-space: nowrap;
 }
-
-.stretch-gh__days {
+.gh-year__days {
   grid-template-rows: repeat(7, auto);
   grid-auto-flow: column;
   row-gap: 3px;
 }
-
 /* GitHub's own five levels (--year-0 to --year-4), the only place their greens appear. */
-.stretch-gh__day {
-  display: block;
+.gh-year__day {
   aspect-ratio: 1;
-  padding: 0;
-  border: 0;
   border-radius: 2px;
-  background-color: var(--year-0);
+  background: var(--year-0);
 }
-
-.stretch-gh__day[data-level="1"] { background-color: var(--year-1); }
-.stretch-gh__day[data-level="2"] { background-color: var(--year-2); }
-.stretch-gh__day[data-level="3"] { background-color: var(--year-3); }
-.stretch-gh__day[data-level="4"] { background-color: var(--year-4); }
-
+.gh-year__day[data-level="1"] { background: var(--year-1); }
+.gh-year__day[data-level="2"] { background: var(--year-2); }
+.gh-year__day[data-level="3"] { background: var(--year-3); }
+.gh-year__day[data-level="4"] { background: var(--year-4); }
 /* Today is a cobalt ring around its own level, never a fill, so the greens stay true. */
-.stretch-gh__day[data-today] {
+.gh-year__day[data-today] {
   position: relative;
   z-index: 1;
-  box-shadow:
-    0 0 0 1.5px var(--page),
-    0 0 0 3.5px var(--cobalt);
+  box-shadow: 0 0 0 1.5px var(--page), 0 0 0 3.5px var(--cobalt);
 }
 
-button.stretch-gh__day {
-  cursor: pointer;
-}
+/* ---- The stagger ---- */
 
-button.stretch-gh__day[data-selected] {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 1px;
+@media (min-width: 1025px) {
+  .otc__run {
+    grid-column: 1 / 6;
+    grid-row: 1 / 3;
+  }
+  .otc__train {
+    grid-column: 7 / 13;
+    padding-top: 56px;
+  }
+  .otc__cover--reading {
+    grid-column: 7 / 10;
+  }
+  .otc__cover--film {
+    grid-column: 10 / 13;
+    margin-top: 40px;
+  }
+  .otc__hist {
+    grid-column: 2 / 8;
+  }
+  .otc__gh {
+    grid-column: 8 / 13;
+  }
 }
-
-.stretch-gh__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  color: var(--muted);
-  font-size: var(--type-label);
+@media (max-width: 1024px) {
+  .otc > * {
+    grid-column: 1 / -1;
+  }
+  .otc__run {
+    margin-right: 22%;
+  }
+  .otc .otc__cover--reading,
+  .otc .otc__cover--film {
+    grid-column: span 6;
+  }
 }
-
-.stretch-gh__legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.stretch-gh__legend .stretch-gh__day {
-  width: 12px;
-  height: 12px;
-}
-
-.stretch-gh__legend .stretch-gh__day[data-today] {
-  margin-left: 16px;
-}
-
-/* On a phone the legend fits the column inside the 20 px gutter at 320 px. */
 @media (max-width: 720px) {
-  .stretch-gh__legend .stretch-gh__day[data-today] {
-    margin-left: 8px;
+  .otc .otc__cover--reading,
+  .otc .otc__cover--film {
+    grid-column: 1 / -1;
+  }
+  .otc__hist {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+  .otc__hist-pic {
+    max-width: 70%;
   }
 }
 
-/* A line of parts with a dot between them (dot-line.tsx): each dot leads its part in a gutter the line clips, so a part
- * that starts a new line loses its dot. */
-.dot-line {
-  --dot: 0.8em;
-  display: block;
-  overflow-x: clip;
+@media (prefers-reduced-motion: reduce) {
+  .otc__run .zoom img,
+  .otc__hist .zoom img,
+  .otc__day {
+    transition: none;
+  }
 }
 
-.dot-line__in {
-  display: block;
-  margin-left: calc(-1 * var(--dot));
-}
-
-.dot-line__part {
-  display: inline-block;
-  padding-left: var(--dot);
-  vertical-align: baseline;
-}
-
-.dot-line__dot {
-  display: inline-block;
-  width: var(--dot);
-  margin-left: calc(-1 * var(--dot));
-  white-space: nowrap;
-}
-
-/* Forced colours keep the year's data: GitHub's five levels, each cell with a hairline so an empty day still shows (R-29). */
+/* Forced colours keep the week's days, the chosen day and the year's data: each cell has a hairline so an empty day still shows. */
 @media (forced-colors: active) {
-  .stretch-gh__day {
+  .otc__day {
+    border-color: CanvasText;
+  }
+  .otc__day[aria-checked="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .otc__day[aria-checked="true"] :is(.otc__week-day, .otc__week-cue),
+  .otc__day[aria-checked="true"]::after {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .otc__dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .leaf {
+    border: 1px solid ButtonText;
+  }
+  .gh-year__day {
     forced-color-adjust: none;
     outline: 1px solid GrayText;
     outline-offset: -1px;

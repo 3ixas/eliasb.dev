@@ -355,7 +355,7 @@ test.describe("Things I make with motion", () => {
       const box = element.getBoundingClientRect();
       return [Math.max(0, box.top + window.scrollY - window.innerHeight), box.bottom + window.scrollY];
     });
-    for (let top = start; top <= end; top += 90) {
+    for (let top = start; top <= end; top += 40) {
       const [step, value] = await page.evaluate(async (y) => {
         window.scrollTo({ top: y, behavior: "instant" });
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -364,10 +364,9 @@ test.describe("Things I make with motion", () => {
       steps.add(step);
       minutes.add(value!);
     }
-    // The link waits for the picture to be whole, then builds as the plate crosses the screen (the prototype's rule).
-    // District shows on the way once Take D 6 sets Where I'm headed's habit in the plate and makes it taller; until then
-    // the scroll goes from City to Place, and the keys reach all three.
-    expect([...steps].sort()).toEqual(expect.arrayContaining(["0", "2"]));
+    // The link waits for the picture to be whole, then builds as the plate crosses the screen (the prototype's rule):
+    // City, then District, then Place.
+    expect([...steps].filter((step) => step !== null).sort()).toEqual(["0", "1", "2"]);
     expect(minutes.size).toBeGreaterThan(2);
     await expect(slider(page)).toHaveValue(String(session));
     await plate(page, "argus-risk").locator(".stream").scrollIntoViewIfNeeded();

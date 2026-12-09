@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 // The page's length (DESIGN.md "Layout": no fixed limit; a screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a
-// held scene, and the approved homepage measures 9.78 and 11.39). The guard sits a little past the approved homepage, and
-// each run reports the length for the pull request.
+// held scene). With Where I'm headed alone and the habits on the pictures (Take D 6), the homepage measures 9.0 to 9.21
+// screens at 1440 and 10.95 to 11.01 at 390. The guard sits a little past that, and each run reports the length.
 
-const heightBudget = { 1440: 10 * 900, 390: 13 * 844 } as const;
+const heightBudget = { 1440: 9.5 * 900, 390: 11.5 * 844 } as const;
 
 test.describe("Homepage sign-off", () => {
   test("the page fits the length budget", async ({ page }) => {

@@ -21,12 +21,12 @@ import {
   roleStorySectionLabels,
 } from "../src/content/stretch/role-story.ts";
 import { currentPassStatus, passLinkLabel, passProblems, passRecords } from "../src/content/stretch/staff-pass.ts";
-import { howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
+import { habits, howIWork } from "../src/content/stretch/how-i-work.ts";
 import { greetingKey, greetingLine } from "../src/content/stretch/greeting.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
-import { headedProblems, PAPER_SURFACE, shownSource, work } from "../src/content/stretch/work.ts";
+import { headedProblems, shownSource, work } from "../src/content/stretch/work.ts";
 import { workPairs, workPictureProblems } from "../src/content/stretch/work-picture-facts.ts";
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
 import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
@@ -95,10 +95,9 @@ const built = [
   siteCopy.title("Page"),
   siteCopy.header.londonTime("14:28"),
   thingsIMake.allThings(6),
-  offTheClock.curiosity.count(1, 3),
   offTheClock.github.contributions("1,221"),
   ...["GitHub", "Wikipedia"].map(offTheClock.live),
-  offTheClock.fromAsOf("Goodreads", "date"),
+  offTheClock.fromAsOf("Goodreads", "2 Nov"),
   argusProvenanceCopy.announce("symbol", "price currency", "value"),
   flowtimeBreakCopy.minutes("n"),
   flowtimeBreakCopy.valueText("focus", "break"),
@@ -158,40 +157,11 @@ assert.equal(opening.headline, openingRows["Opening line (`h1`)"], "The opening 
 assert.equal(opening.support, openingRows["Supporting line"], "The supporting line");
 assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headline, "The opening's headline runs read as the headline");
 
-// How I work: four habits, their highlights, drawn proofs and PRD link.
+// The four habits: each shows its note on its picture and keeps its live proof for /index.md (S2). The flag is described
+// by Ship it's own words.
 {
-  const howSection = copyFor("How I work");
-  const howRows = rows(howSection, "### ");
-  assert.equal(howIWork.beats.length, 4, "How I work has four habits");
-  assert.equal(howIWork.note, bullet(howSection, "Note"), "How I work: note");
-  // Each card highlights a phrase of its story, so the phrase must be in the story word for word.
-  for (const beat of howIWork.beats) assert.ok(beat.proof.includes(beat.highlight), `How I work: "${beat.habit}" has no "${beat.highlight}" in its story to highlight`);
-  const drawnAs = ({ drawn }) =>
-    drawn.kind === "projects" ? drawn.projects.map((slug) => projects.find((project) => project.slug === slug)?.name).join(" · ")
-    : drawn.kind === "count" ? `${drawn.value}, ${drawn.slices} slices`
-    : drawn.kind === "switch" ? `A switch, ${drawn.off} / ${drawn.on} · ${drawn.currentPath} · ${drawn.newPath}`
-    : `${drawn.value}, ${drawn.before} · ${drawn.after}, its bar ${drawn.percent}% longer`;
-  assert.deepEqual(
-    howIWork.beats.map((beat) => [beat.habit, beat.proof, beat.highlight, drawnAs(beat)]),
-    howRows,
-    "How I work: habits, proofs, highlights and drawn proofs",
-  );
-  const prdDate = caseStudies.threshold.prd.date;
-  assert.equal(`${howIWork.prd.title}, ${shortPrdDate(prdDate)} →`, bullet(howSection, "PRD link"), "How I work: the link to the PRD");
-  // A drawing never says more than its story or Threshold's evidence: every drawn number is stated.
-  for (const beat of howIWork.beats) {
-    const { drawn } = beat;
-    const number = drawn.kind === "count" ? String(drawn.value) : drawn.kind === "change" ? String(drawn.percent) : null;
-    if (number) assert.ok(beat.highlight.includes(number), `How I work: "${beat.habit}" draws ${number}, which its highlighted phrase does not state`);
-    if (drawn.kind === "count") {
-      assert.ok(
-        caseStudies.threshold.evidence.some((item) => item.value === String(drawn.slices) && item.label.includes("slices")),
-        `How I work: "${beat.habit}" draws ${drawn.slices} slices, which Threshold's evidence does not state`,
-      );
-    }
-    if (drawn.kind === "change") assert.equal(drawn.value, `+${drawn.percent}%`, `How I work: "${beat.habit}" writes ${drawn.value} for a ${drawn.percent}% change`);
-    if (drawn.kind === "projects") for (const slug of drawn.projects) assert.ok(beat.proof.includes(projects.find((project) => project.slug === slug)?.name ?? slug), `How I work: "${beat.habit}" draws ${slug}, which its story does not name`);
-  }
+  assert.equal(habits.length, 4, "There are four habits");
+  assert.ok(howIWork.ship.note.includes(howIWork.flag.describedBy), "Ship it's note says the words that describe its flag");
 }
 
 // Off the clock: the compact 7-day cue labels (R-50, R-55) match the deck table and come from each day's session.
@@ -217,21 +187,8 @@ function copyFor(name) {
   return raw.slice(start, end === -1 ? undefined : start + 1 + end);
 }
 
-// Work and Where I'm headed, word for word.
-function bullet(text, label) {
-  return text.match(new RegExp(`^- ${label}: (.+)$`, "m"))?.[1];
-}
+// Where I'm headed: its words are held by the two-way gate; here, its links and what each strand restates.
 const { headed } = work;
-
-const headedCopy = copyFor("Where I’m headed");
-assert.equal(headed.heading, bullet(headedCopy, "Heading"), "Where I’m headed: heading");
-assert.equal(headed.line, bullet(headedCopy, "Lead"), "Where I’m headed: lead");
-assert.equal(headed.soFar, bullet(headedCopy, "Tag"), "Where I’m headed: tag");
-assert.deepEqual(
-  headed.bars.map((bar) => [bar.label, bar.title, bar.soFar.text, shownSource(bar.source).link.label]),
-  rows(headedCopy, "### "),
-  "Where I’m headed: bars",
-);
 
 assert.equal(work.heading, workPictures.heading, "Work's pictures keep Work's heading");
 
@@ -241,39 +198,16 @@ for (const { source } of headed.bars) {
   assert.ok(roleStorySlugs.some((slug) => href === `/work/${slug}`) || Object.keys(caseStudies).some((slug) => href === `/things-i-make/${slug}`), `Work links to "${href}", which does not exist`);
 }
 assert.deepEqual(headedProblems(headed.bars), []);
-assert.match(headedProblems([{ ...headed.bars[0], soFar: { ...headed.bars[0].soFar, restates: ["decided what the engineers built next"] } }])[0], /Judgement bar.*decided what the engineers built next/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, restates: ["58 user stories"] } }])[0], /Range bar.*58 user stories/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, text: "Threshold, a live site." } }])[0], /Range bar.*no longer shows "57 user stories"/);
-// Each part's drawn proof is held to its "So far" line (#459), and its colour falls back to cobalt when its thread falls under 3:1.
-assert.match(headedProblems([{ ...headed.bars[1], drawn: { kind: "months-to-prod", months: 7 } }])[0], /Depth bar draws 7 months/);
-assert.match(headedProblems([{ ...headed.bars[1], drawn: { kind: "months-to-prod", months: 0 } }])[0], /Depth bar draws 0 months.*positive whole number/);
-assert.match(headedProblems([{ ...headed.bars[1], soFar: { ...headed.bars[1].soFar, text: "Six months to production code, in a pricing engine of around 70 projects." } }])[0], /Depth bar draws a start from zero/);
-assert.match(headedProblems([{ ...headed.bars[1], soFar: { ...headed.bars[1].soFar, text: "Six months, never missing a deadline, to production code, in a pricing engine of around 70 projects." } }])[0], /Depth bar draws a start from zero/);
-assert.match(headedProblems([{ ...headed.bars[1], soFar: { ...headed.bars[1].soFar, text: "Six months from never writing C# to shipping live code, in a pricing engine of around 70 projects." } }])[0], /Depth bar draws production code/);
-assert.match(headedProblems([{ ...headed.bars[2], drawn: { kind: "count-to-live", value: 58 } }])[0], /Range bar draws 58/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, text: "Threshold, 57 user stories." } }])[0], /Range bar draws a live mark/);
-assert.match(headedProblems([{ ...headed.bars[0], soFar: { ...headed.bars[0].soFar, text: "At Optegra, dashboards guided what the engineers built next." } }])[0], /Judgement bar draws a split test/);
-assert.equal(shownSource(headed.bars[0].source).drawn, "light-dark(var(--cobalt), var(--cobalt))", "Optegra's thread falls under 3:1 on paper, so its drawing takes cobalt");
-assert.match(shownSource(headed.bars[1].source).drawn, /^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/, "BNP Paribas's thread holds 3:1 on paper in both themes");
-assert.match(shownSource(headed.bars[2].source).drawn, /^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/, "Threshold's thread holds 3:1 on paper in both themes");
-// PAPER_SURFACE stays pinned to tokens.css (--paper) and parts.css (.surface--paper light foot 3% black, .surface dark lit top 7% white).
-{
-  const tokensCss = readFileSync(new URL("../src/app/tokens.css", import.meta.url), "utf8");
-  const partsCss = readFileSync(new URL("../src/app/parts.css", import.meta.url), "utf8");
-  const papers = [...tokensCss.matchAll(/--paper:\s*(#[0-9a-f]{6});/g)].map((m) => m[1]);
-  const lightPaper = papers[0];
-  const darkPaper = papers[1];
-  const footBlack = Number(partsCss.match(/\.surface--paper\s*\{[^}]*--foot:\s*light-dark\(color-mix\(in srgb, var\(--field\), #000 (\d+)%\)/)?.[1]);
-  const surfaceBlock = partsCss.match(/\.surface\s*\{([^}]*)\}/)?.[1] ?? "";
-  const paperBlock = partsCss.match(/\.surface--paper\s*\{([^}]*)\}/)?.[1] ?? "";
-  const litSource = paperBlock.includes("--lit:") ? paperBlock : surfaceBlock;
-  const litWhite = Number(litSource.match(/--lit:\s*light-dark\(.*?,\s*color-mix\(in srgb, var\(--field\), #fff (\d+)%\)\)/)?.[1]);
-  assert.ok(lightPaper && darkPaper && footBlack > 0 && litWhite > 0, "tokens.css and parts.css define the paper surface tones");
-  const mix = (hex, target, weight) =>
-    "#" + [1, 3, 5].map((at) => Math.round(Number.parseInt(hex.slice(at, at + 2), 16) * (1 - weight) + target * weight).toString(16).padStart(2, "0")).join("");
-  assert.equal(PAPER_SURFACE.light, mix(lightPaper, 0, footBlack / 100), "PAPER_SURFACE.light matches light --paper deepened by .surface--paper's --foot");
-  assert.equal(PAPER_SURFACE.dark, mix(darkPaper, 255, litWhite / 100), "PAPER_SURFACE.dark matches dark --paper lifted by .surface's --lit");
+assert.match(headedProblems([{ ...headed.bars[0], soFar: { ...headed.bars[0].soFar, restates: ["decided what the engineers built next"] } }])[0], /Judgement strand.*decided what the engineers built next/);
+assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, restates: ["58 user stories"] } }])[0], /Range strand.*58 user stories/);
+assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, text: "Threshold, a live site." } }])[0], /Range strand.*no longer shows "57 user stories"/);
+// The lead's nouns and ends are its own words, in its order: each end lights the strand of the noun before it.
+for (const words of [headed.nouns, headed.ends]) {
+  const at = words.map((word) => headed.line.indexOf(word));
+  assert.ok(at.every((index, n) => index >= 0 && (n === 0 || index > at[n - 1])), `Where I’m headed: the lead says ${words.join(", ")}, in that order`);
 }
+assert.equal(headed.nouns.length, headed.bars.length, "Where I’m headed: a noun and an end for each strand");
+assert.equal(headed.ends.length, headed.bars.length, "Where I’m headed: an end for each strand");
 // Work has a row for every Role story exactly once, the current job first.
 assert.deepEqual([...work.employers.map((employer) => employer.slug)].sort(), [...roleStorySlugs].sort(), "Work has a row for every Role story exactly once");
 assert.equal(work.employers[0].slug, roleStorySlugs[0], "Work starts with the newest Role story");
@@ -480,6 +414,11 @@ for (const [href, expected] of [
   const index = homepageMarkdown();
   const offTheClockLines = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello")));
   assert.deepEqual(offTheClockLines.filter((line) => !line.startsWith("- ")), listed("/index.md"), "/index.md: its Off the clock lines");
+  // /index.md keeps "## How I work" with the four habits and their live proofs, and the strands' labels (S2).
+  assert.deepEqual([howIWork.heading, ...habits.map(({ proof }) => proof)], listed("/index.md, How I work"), "/index.md: How I work");
+  assert.ok(index.includes(`## ${howIWork.heading}\n\n${habits.map(({ habit, proof }, n) => `${n + 1}. **${habit}** ${proof}`).join("\n")}`), "/index.md lists the four habits with their proofs");
+  assert.deepEqual([headed.bars.map(({ label }) => label).join(" · ")], listed("/index.md, Where I’m headed"), "/index.md: the strands' labels");
+  for (const { label, title } of headed.bars) assert.ok(index.includes(`- ${label}: ${title}`), `/index.md labels the ${label} strand`);
   assert.deepEqual(Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")), listed("Host label"), "Host labels");
 }
 

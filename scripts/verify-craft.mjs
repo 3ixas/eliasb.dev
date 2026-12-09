@@ -57,6 +57,9 @@ const motionTransitions = [
   ['.jar__fill', "Threshold's jar fills a month at a time, on a spring"],
   ['.stream__tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
   ['.tag__ring .tag__left', "a tick's ring empties a second at a time"],
+  ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
+  ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
+  ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

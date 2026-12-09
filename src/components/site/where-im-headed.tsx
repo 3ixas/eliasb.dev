@@ -1,46 +1,43 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
-import { OnView } from "@/components/parts/on-view";
-import { Panel } from "@/components/parts/panel";
-import { HeadedDrawn } from "@/components/site/headed-drawn";
+import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
+import { HeadedLead } from "@/components/site/headed-lead";
 import { shownSource, work, type HeadedBar } from "@/content/stretch/work";
 
+const { heading, line, nouns, ends } = work.headed;
+
+/** The id of a strand, which its end in the lead controls. */
+export const strandId = (index: number) => `strand-${index}`;
+
 /**
- * Where I'm headed (DESIGN.md "The homepage, in order" 5, R-16, R-48, #459): sits inside the shared full-bleed `--band`
- * section as an asymmetric 4 / 7 bordered paper panel with the title and lead at the left and three parts at the right.
- * Each part starts from a chip naming where its evidence comes from, in that source's colour, then its heading, its one
- * line, and its drawn proof. No destination label and no job title.
+ * Where I'm headed (DESIGN.md "The homepage, in order" 5; the Take D prototype): the section heading, the lead, whose
+ * three ends each light their strand below, and the three strands, each with its heading, line and story link. A strand's
+ * rule draws as it assembles; lit, it takes its strand's colour (habits.css). The anchor stays `#how-i-work`.
  */
 export function WhereImHeaded({ bars = work.headed.bars }: { /** The worst-case fixture passes its own. */ bars?: readonly HeadedBar[] }) {
-  const { heading, line } = work.headed;
   return (
-    <section aria-labelledby="headed-heading">
-      <OnView motion="rise">
-        <Panel className="headed">
-          <div className="headed__lead">
-            <h2 id="headed-heading" className="headed__title">
-              {heading}
-            </h2>
-            <p>{line}</p>
-          </div>
-          <ol className="headed__parts">
-            {bars.map((bar) => {
-              const source = shownSource(bar.source);
-              return (
-                <li key={bar.label}>
-                  <span className="chip chip--source" style={{ "--source": source.thread } as CSSProperties}>
-                    {source.name}
-                  </span>
-                  <div>
-                    <h3>{bar.title}</h3>
-                    <p>{bar.soFar.text}</p>
-                    <HeadedDrawn proof={bar.drawn} colour={source.drawn} />
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </Panel>
-      </OnView>
+    <section id="how-i-work" className="section headed" aria-labelledby="headed-heading">
+      <div className="frame">
+        <SectionHeading id="headed-heading" mark={sectionMarks["how-i-work"]}>
+          {heading}
+        </SectionHeading>
+        <HeadedLead line={line} nouns={nouns} ends={ends} titles={bars.map((bar) => bar.title)} controls={bars.map((_, index) => strandId(index))} />
+        <ol className="headed__parts" data-asm="0.55">
+          {bars.map((bar, index) => {
+            const { link } = shownSource(bar.source);
+            return (
+              <li key={bar.label} id={strandId(index)} style={{ "--i": index } as CSSProperties}>
+                <h3>{bar.title}</h3>
+                <p>{bar.soFar.text}</p>
+                <Link className="headed__link" href={link.href}>
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

@@ -379,7 +379,11 @@ test("a slug with no case study is a 404", async ({ page }) => {
 
 test("the homepage's PRD link lands on the card's section", async ({ page }) => {
   await page.goto("/");
-  const link = page.locator("a.how__prd");
+  // The link is under what the pencil on Threshold's picture writes.
+  const pencil = page.locator("article#threshold .pencil");
+  await expect.poll(() => pencil.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+  await pencil.click();
+  const link = page.locator("a.writ__link");
   await expect(link).toHaveAttribute("href", "/things-i-make/threshold#written-down-first");
   await link.click();
   await expect(page).toHaveURL(/\/things-i-make\/threshold#written-down-first$/);

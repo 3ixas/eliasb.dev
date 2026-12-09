@@ -126,7 +126,7 @@ test.describe("Work's pictures", () => {
       await expect(turned).toHaveAttribute("aria-expanded", "true");
       await expect(turned).toBeFocused();
       const name = finds.find(({ key }) => key === workObjects[slug].find)!.name;
-      await expect(plate(page, slug).getByRole("status")).toHaveText(foundLine(name, index + 1));
+      await expect(plate(page, slug).locator(".plate__pic [role='status']")).toHaveText(foundLine(name, index + 1));
       // The back is shown and drawn; the front is out of reach while it is.
       const back = plate(page, slug).locator(".under");
       await expect(back).toBeVisible();
@@ -141,7 +141,7 @@ test.describe("Work's pictures", () => {
     }
     // Found once: turned again, nothing more is said or counted.
     await handle(page, "joveen").click();
-    await expect(plate(page, "joveen").getByRole("status")).toHaveText(foundLine("stopwatch", 2));
+    await expect(plate(page, "joveen").locator(".plate__pic [role='status']")).toHaveText(foundLine("stopwatch", 2));
     await expect(found).toHaveText(receiptCopy.found(3));
   });
 
@@ -177,7 +177,7 @@ test.describe("Work's pictures", () => {
     // Already found, so the object says nothing this visit.
     await handle(page, "bnp-paribas").click();
     await expect(handle(page, "bnp-paribas", true)).toHaveAttribute("aria-expanded", "true");
-    await expect(plate(page, "bnp-paribas").getByRole("status")).toHaveText("");
+    await expect(plate(page, "bnp-paribas").locator(".plate__pic [role='status']")).toHaveText("");
     // And across pages: the Role story's pass reads the same set.
     await page.goto("/work/bnp-paribas");
     await expect(page.locator(".pass").first()).toHaveAccessibleDescription(/, 2 found\.$/);
