@@ -65,7 +65,9 @@ export function ThresholdFrame({ className, id, children }: { className: string;
     const read = () => {
       if (pressed.current || !picture.dataset.asmState) return;
       const p = Number(article.style.getPropertyValue("--p") || 0);
-      setStep(picture.dataset.asmState !== "whole" ? 0 : p < 0.3 ? 0 : p < 0.42 ? 1 : 2);
+      // District holds until the plate is halfway across: at 1440 px the picture comes whole near p 0.41, so an earlier
+      // edge left District a few pixels of scroll.
+      setStep(picture.dataset.asmState !== "whole" ? 0 : p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
     };
     const watcher = new MutationObserver(read);
     watcher.observe(article, { attributes: true, attributeFilter: ["style"] });

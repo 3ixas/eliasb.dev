@@ -70,7 +70,7 @@ From the Take D deck ("Opening"). The Staff pass prints who and when only ([#493
 
 ## Work
 
-From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). The flag sits on BNP Paribas’s picture and the Measure habit on Optegra’s; both are listed under “Where I’m headed and How I work”.
+From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). The flag sits on BNP Paribas’s picture and the Measure habit on Optegra’s; both are listed under “Where I’m headed and the four habits”.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 
 ## Things I make
 
-From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)). The pencil on “Write it down first.” is listed under “Where I’m headed and How I work”.
+From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)). The pencil on “Write it down first.” is listed under “Where I’m headed and the four habits”.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -195,50 +195,52 @@ The projects’ own outcomes, types and years (`projects.ts`), which the inner p
 | Home Secretary | A household coordination prototype, built for my software engineering coursework. | Prototype | 2026 |
 | Risk Event Tracker | A tested C# Web API for managing risk events. | Systems · API | 2025 |
 
-## Where I’m headed and How I work
+## Where I’m headed and the four habits
 
-Where I’m headed and How I work share one full-bleed `--band` section (R-48, R-49, R-55). Every drawn number is checked against its highlighted phrase or source evidence by `verify:copy`.
+From the Take D deck ("Where I’m headed and the four habits"): the section is Where I’m headed alone, keeping the `#how-i-work` anchor. The four habits sit as notes on the pictures that prove them: Ship it on BNP Paribas, Measure on Optegra, and Start and Write it down on Threshold. `/index.md` keeps them under “How I work” with their live proofs (Machine surfaces).
 
 ### Where I’m headed
 
-- Heading: Where I’m headed
-- Lead: I’m working towards the judgement, depth and range to be trusted to decide what to build, build it well and get it used. Here’s how far I’ve got on each.
-- Tag: So far
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Heading | Shown | Where I’m headed |
+| Lead | Shown | I’m working towards the judgement, depth and range to be trusted to decide what to build, build it well and get it used. |
+| The lead’s three nouns, each taking its strand’s colour when lit, and its three ends, each a button that lights its strand and reads the strand’s title | Shown | judgement · depth · range · decide what to build · build it well · get it used |
+| Judgement: title, line and link | Shown | Close enough to users to know what’s worth building. · At Optegra, split tests and dashboards guided what the engineers built next. · The Optegra story → |
+| Depth: title, line and link | Shown | Knowing it well enough that people can rely on it. · Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects. · The BNP Paribas story → |
+| Range: title, line and link | Shown | All the way, from first idea to how it gets used. · Threshold, from 57 user stories to a live site. · The Threshold case study → |
 
-| Bar | Title | So far | Link |
-| --- | --- | --- | --- |
-| Judgement | Close enough to users to know what’s worth building. | At Optegra, split tests and dashboards guided what the engineers built next. | The Optegra story → |
-| Depth | Knowing it well enough that people can rely on it. | Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects. | The BNP Paribas story → |
-| Range | All the way, from first idea to how it gets used. | Threshold, from 57 user stories to a live site. | The Threshold case study → |
+### The four habits
 
-### How I work
-
-- Heading: How I work
-- Note: Four habits, and the proof for each.
-- PRD link: Threshold’s PRD, 16 Apr 2026 →
-- Flag, read when it is switched (D2): New path on. Requests are served from the cache. · New path off. Live pricing on today’s path.
-
-| Habit | Proof | Highlighted | Drawn |
-| --- | --- | --- | --- |
-| Start from a real problem. | Threshold started because my friends had no clear idea what renting would cost by area. Flowtime started because Pomodoro kept cutting me off mid-flow. | no clear idea | Threshold · Flowtime |
-| Write it down first. | Before I build, I write down the problem, who it’s for, and what’s out of scope. Threshold had 57 user stories before any code. | 57 user stories | 57, 13 slices |
-| Ship it so it’s safe to undo. | At BNP Paribas, taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. | defaults to off | A switch, Off / On · Today’s path · New cached path |
-| Measure whether it works. | I learned this in marketing. At Optegra, split tests and analytics dashboards showed which changes brought in consultations, and conversion rose by 15%. | rose by 15% | +15%, Before · After, its bar 15% longer |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| On BNP Paribas | Shown | Ship it so it’s safe to undo. · Taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. |
+| The flag | Shown | Off · On · Today’s path · New cached path |
+| The flag’s switch, named by the new path and described by its note’s words | Name | defaults to off |
+| The flag, switched on and off (D2, S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
+| On Optegra (D5) | Shown | Measure whether it works. · I learned this in marketing. Split tests and analytics dashboards showed which changes brought in consultations and guided what the engineers built next. |
+| On Threshold | Shown | Start from a real problem. · Threshold started because my friends had no clear idea what renting would cost by area. · Write it down first. · Before I build, I write down the problem, who it’s for, and what’s out of scope. |
+| The pencil, a find that writes out the first line of Threshold’s PRD (S5) | Name | What I wrote down first for Threshold |
+| Under what the pencil writes, the PRD link (its arrow drawn) | Shown | Threshold’s PRD, {16 Apr 2026} |
+| The pencil, pressed | Announced | {the PRD’s first line} Threshold’s PRD, {16 April 2026} |
 
 ## Off the clock
 
-- Heading: Off the clock
-- Note: What my own time looks like this week.
-- Section margin headings: Today’s workout · On my shelf and screen · Odd but true, from this week in history · GitHub, the past year
+From the Take D deck ("Off the clock"): the running photo and the training week, the book and the film each as a picture, this week in history, and the GitHub year as one named picture. The section has no note under its heading, and no line under the workout heading (S7).
 
-| Item | Live | When the source is empty |
+| Where | Kind | Copy |
 | --- | --- | --- |
-| Training | Today’s workout · My training week · Photo caption: Out on a run, central London. · Photo alt: Elias mid-run on a rainy street in central London | Authored, so never empty. |
-| Now reading | Now reading · {title} · {author} · Goodreads ↗ · From Goodreads, as of {date} | Between books. |
-| Last watched | Last watched {9 Oct} · {★★★½} · Letterboxd ↗ · From Letterboxd, as of {date} | Nothing logged yet. |
-| The Weekly Curiosity | Odd but true, from this week in history · {date} · {fact} · Image: {creator} · {licenseName} · {1} of {3} (screen-reader suffix: `, next fact`) · Born {date} · Live from Wikipedia | From the archive |
-| Now making | What I’m building now · Live from GitHub · {project or repository name} · {GitHub description, or the project’s line} | Hidden when GitHub can’t be reached |
-| GitHub | GitHub, the past year · {1,221} contributions in the past year · Less / More / today · Use the arrow keys to move between days. · Live from GitHub | From GitHub, as of {date} |
+| Heading | Shown | Off the clock |
+| Training, today and with another day chosen | Shown | Today’s workout · {Wednesday}’s workout |
+| Training photo, caption and description | Shown · Description | Out on a run, central London. · Elias mid-run on a rainy street in central London |
+| Training week, a day to choose; each day reads its full name and session (below) | Name | My training week |
+| Now reading, its cover, and between books | Shown · Description | Now reading · Cover of {title} by {author} · Between books. |
+| Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October}, rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
+| Saved data gone stale | Shown | From Goodreads, as of {2 Nov} · From Letterboxd, as of {2 Nov} · From GitHub, as of {2 Nov} |
+| This week in history: title, a birth’s date, and the date, a leaf that turns to the next fact (D7) | Shown · Name | Odd but true, from this week in history · Born {28 September 1852} · {28 September 1924}, next fact |
+| This week in history: fetched or not (D7), then the image credit “{creator} · {licence}” (D6) | Shown | Live from Wikipedia · From the archive · Image: {creator} |
+| Now making | Shown | What I’m building now · Live from GitHub |
+| GitHub year, its count, its name (S6), and its link when GitHub has nothing | Shown · Name | GitHub, the past year · {1,221} contributions in the past year · GitHub contributions over the past year: {1,221}. · GitHub |
 
 ### Training week
 
@@ -384,9 +386,9 @@ Shared labels: ← Work · Next role · Evidence. Chapter rail landmark name (no
 
 ## Machine surfaces
 
-What only a machine or a screen reader is given (`src/content/markdown.ts`, `src/components/site/host-label.ts`). `verify:copy` holds these line for line and in order. The Work and Case studies links of `llms.txt` and the training week of `/index.md` are built from copy listed above. A host label is the name in a link’s screen-reader suffix, “opens {name} in a new tab”; any other host is read without its “www.”.
+What only a machine or a screen reader is given (`src/content/markdown.ts`, `src/components/site/host-label.ts`). `verify:copy` holds these line for line and in order. The Work and Case studies links of `llms.txt`, and the lead, strands, habits and training week of `/index.md`, are built from copy listed above; `/index.md` keeps the strands’ labels and, under “How I work”, each habit with its live proof (S2). A host label is the name in a link’s screen-reader suffix, “opens {name} in a new tab”; any other host is read without its “www.”.
 
-| Surface | Line |
+| Surface | Copy |
 | --- | --- |
 | llms.txt | # Elias Bennett |
 | llms.txt | > Software Engineer in London. I build pricing and risk engines at BNP Paribas, and products of my own. |
@@ -400,8 +402,14 @@ What only a machine or a screen reader is given (`src/content/markdown.ts`, `src
 | llms.txt | - [GitHub](https://github.com/3ixas) |
 | llms.txt | - [LinkedIn](https://linkedin.com/in/elias-t-bennett/) |
 | /index.md | ## Off the clock |
-| /index.md | What my own time looks like this week. My usual training week: |
+| /index.md | My usual training week: |
 | /index.md | The page also shows what I’m reading, the last film I watched, an odd fact from this week in history, what I’m building now and my GitHub year, live from Goodreads, Letterboxd, Wikipedia and GitHub. |
+| /index.md, Where I’m headed | Judgement · Depth · Range |
+| /index.md, How I work | How I work |
+| /index.md, How I work | Threshold started because my friends had no clear idea what renting would cost by area. Flowtime started because Pomodoro kept cutting me off mid-flow. |
+| /index.md, How I work | Before I build, I write down the problem, who it’s for, and what’s out of scope. Threshold had 57 user stories before any code. |
+| /index.md, How I work | At BNP Paribas, taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. |
+| /index.md, How I work | I learned this in marketing. At Optegra, split tests and analytics dashboards showed which changes brought in consultations, and conversion rose by 15%. |
 | Host label | github.com → GitHub |
 | Host label | linkedin.com → LinkedIn |
 | Host label | goodreads.com → Goodreads |

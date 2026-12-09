@@ -56,7 +56,7 @@ These hold whatever the design does, and a change that fails one is not finished
   - **Phone, 720 px and under** (`max-width: 720px`).
   A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints retire.
 - **Sections** open with a section heading (below) and are spaced as the prototype spaces them (`--section-gap`).
-- **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. The approved homepage measures 9.78 and 11.39.
+- **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. Since Take D 6 it measures about 9.2 and 11.0.
 
 ## Section headings
 
@@ -207,8 +207,8 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 ## Colour rules
 
 - **Cobalt** marks "products of my own.", the opening's Say hello link, the current section's line under its heading, the email's underline, the Résumé's pen line, focus, and the after side of a comparison on paper.
-- **Green** on the page is only the pen underline on "BNP Paribas". BNP Paribas's picture and pass carry it as their field.
-- **Employer and project colours** are whole pictures and their scenes, pass bands, lanyards, the strand's knots, a year tag's tiles and glow, and a working figure's tint and keys. They are never text on the page, and never a stripe along one edge of a block.
+- **Green** on the page is only the pen underline on "BNP Paribas" and the rule of the Ship it note on its picture. BNP Paribas's picture and pass carry it as their field.
+- **Employer and project colours** are whole pictures and their scenes, pass bands, lanyards, the strand's knots, a year tag's tiles and glow, a working figure's tint and keys, a habit note's rule, and Where I'm headed's strands. As text they appear only in Where I'm headed's lead, where a lit phrase takes its strand's text tone, a darker one that holds 4.5:1 in each theme. They are never a stripe along one edge of a block.
 - **GitHub's greens** appear only on the GitHub year.
 - **Colour never carries meaning alone**: a bar has its value written, a level has a text alternative, a knot has its project's name beside it.
 

@@ -1,0 +1,524 @@
+/*
+ * The four habits as notes beside the pictures that prove them, and Where I'm headed (DESIGN.md "The picture", Habits,
+ * and "The homepage, in order" 5), from the Take D prototype (take-d/take.css). Notes, the lead and the strands read --a
+ * from ScrollAssembly: a note's rule draws and its words rise, the lead reads in word by word, and the strands' rules
+ * draw in turn. Without script, before it runs and with reduced motion they read 1, their end.
+ */
+
+/* ---- The notes ---- */
+
+.note {
+  /* How far the note has assembled: its own --a, or on BNP Paribas's held picture the hold's progress (below). */
+  --na: var(--a, 1);
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-left: 18px;
+}
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--c);
+  transform: scaleY(var(--na));
+  transform-origin: 50% 0;
+}
+.note > * {
+  --t: clamp(0, calc(var(--na) * 2.4 - 0.5 - var(--n, 0) * 0.3), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 8px));
+}
+.note > :nth-child(2) {
+  --n: 1;
+}
+.note > :nth-child(3) {
+  --n: 2;
+}
+.note h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--type-name);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.note p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.note--a {
+  --c: var(--green);
+}
+/* While BNP Paribas's picture is held its note does not move up the screen, so the hold finishes it, as the prototype's
+   does. Without script, before it runs and with reduced motion --a is 1, so this is 1 too. */
+.hold .note--a {
+  --na: max(var(--a, 1), clamp(0, calc((var(--held, 0) - 0.4) / 0.45), 1));
+}
+.note--c {
+  --c: light-dark(#07535b, #4fc4cd);
+}
+.note--d {
+  --c: #c58f5e;
+}
+
+@media (min-width: 1025px) {
+  .note--a {
+    grid-column: 3 / 9;
+    grid-row: 2;
+  }
+  /* Optegra's picture spans both rows, so its words sit at the top and the note at the foot, never over each other. */
+  .plate--c .plate__pic {
+    grid-row: 1 / 3;
+  }
+  .note--c {
+    grid-column: 7 / 12;
+    grid-row: 2;
+    align-self: end;
+  }
+  .note--d {
+    grid-column: 6 / 12;
+    grid-row: 2;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .note--d .wd {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 1024px) {
+  .plate .note {
+    grid-column: 1 / -1;
+  }
+  .note--a,
+  .note--d {
+    margin-left: 12%;
+  }
+  .note--c {
+    margin-right: 10%;
+  }
+  .note--d .wd {
+    margin-top: 12px;
+  }
+}
+
+/* The flag on Ship it: an Off / On switch and the two paths, the live one marked. */
+.flag-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 6px;
+}
+.flag-route__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+.flag-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--type-small) / 1 var(--sans);
+  touch-action: manipulation;
+  transition: transform 150ms var(--out);
+}
+button.flag-switch {
+  cursor: pointer;
+}
+button.flag-switch:active {
+  transform: scale(0.97);
+}
+.flag-switch__track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--muted);
+  transition: background-color 200ms var(--out);
+}
+.flag-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 200ms var(--out);
+}
+.flag-switch[aria-checked="true"] .flag-switch__track {
+  background: var(--cobalt);
+}
+.flag-switch[aria-checked="true"] .flag-switch__knob {
+  transform: translateX(16px);
+}
+.flag-switch__label {
+  min-width: 2.4ch;
+}
+.route-chip {
+  padding: 6px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 180ms var(--out), color 180ms var(--out), border-color 180ms var(--out);
+}
+.route-chip[data-live="true"] {
+  border-color: var(--cobalt);
+  background: color-mix(in srgb, var(--cobalt) 13%, var(--paper));
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Write it down first: a pencil rests on the habit; pressed, it writes out the PRD's first line in the habit's place. */
+.wd {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.wd > h4 {
+  padding-right: 46px;
+}
+.pencil {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pencil svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 24px 24px;
+  transition: transform 0.55s var(--spring);
+}
+.pencil__wood {
+  fill: #f2c14e;
+}
+.pencil__band {
+  fill: #c9c9cf;
+}
+.pencil__tip {
+  fill: #f3dcb6;
+}
+:is(.pencil__wood, .pencil__band, .pencil__tip) {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pencil__lead {
+  fill: currentColor;
+}
+.pencil__edge {
+  fill: none;
+  stroke: rgb(17 17 19 / 0.28);
+  stroke-width: 1.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pencil:hover svg {
+    transform: rotate(-8deg) translateY(-2px);
+  }
+}
+.pencil[aria-pressed="true"] svg {
+  transform: rotate(-40deg) translate(2px, 5px);
+}
+.writ {
+  display: grid;
+}
+.writ > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+.writ__page,
+.wd[data-written] .writ__said {
+  visibility: hidden;
+  opacity: 0;
+}
+.wd[data-written] .writ__page {
+  visibility: visible;
+  opacity: 1;
+}
+.writ__page {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.writ__page p {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--type-body);
+  line-height: 1.42;
+}
+.writ__link {
+  font-size: var(--type-small);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd[data-writing] .writ__page {
+    mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 240% 100% no-repeat;
+    animation: writ-in 1.3s cubic-bezier(0.45, 0, 0.4, 1) both;
+    transition: none;
+  }
+  .wd[data-writing] .pencil svg {
+    animation: pencil-write 1.3s ease-in-out;
+  }
+}
+@keyframes writ-in {
+  from {
+    mask-position: 100% 0;
+  }
+}
+@keyframes pencil-write {
+  12% {
+    transform: rotate(-14deg) translate(-3px, 3px);
+  }
+  36% {
+    transform: rotate(-16deg) translate(-2px, 4px);
+  }
+  64% {
+    transform: rotate(-17deg) translate(-1px, 4px);
+  }
+  100% {
+    transform: rotate(-40deg) translate(2px, 5px);
+  }
+}
+
+/* ---- Where I'm headed ---- */
+
+/* Each strand's colour for text, deep enough for AA on the page in each theme. */
+.headed {
+  --s0: light-dark(#007680, #4fc4cd);
+  --s1: light-dark(#00764e, #3ecf8e);
+  --s2: light-dark(#8c5c2c, #e3b083);
+}
+.headed .section-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.headed__lead {
+  max-width: 28ch;
+  margin: 0 0 clamp(40px, 6vw, 80px);
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+.headed__lead .w {
+  opacity: clamp(0.2, calc(var(--a, 1) * (var(--words) + 4) - var(--w)), 1);
+}
+:is(.hw, .hw-n)[data-s="0"] {
+  --sc: var(--s0);
+}
+:is(.hw, .hw-n)[data-s="1"] {
+  --sc: var(--s1);
+}
+:is(.hw, .hw-n)[data-s="2"] {
+  --sc: var(--s2);
+}
+.hw,
+.hw-n {
+  transition: color 0.35s ease, text-decoration-color 0.35s ease;
+}
+.hw {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline dotted 2px color-mix(in srgb, var(--ink) 62%, transparent);
+  text-underline-offset: 0.16em;
+}
+/* A phrase in running text, at the lead's display size: each line of it is its own touch area. */
+.hw[role="button"] {
+  cursor: pointer;
+}
+.headed__lead[data-lit="0"] [data-s="0"],
+.headed__lead[data-lit="1"] [data-s="1"],
+.headed__lead[data-lit="2"] [data-s="2"] {
+  color: var(--sc);
+  text-decoration: underline solid 3px var(--sc);
+  text-underline-offset: 0.14em;
+}
+.headed__parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 83.33%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.headed__parts li {
+  --r: clamp(0, calc(var(--a, 1) * 4.2 - var(--i) * 1.1 - 0.1), 1);
+  --k: clamp(0, calc(var(--a, 1) * 4.2 - var(--i) * 1.1 - 0.9), 1);
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-top: 16px;
+}
+.headed__parts li:nth-child(1) {
+  --c: #007680;
+}
+.headed__parts li:nth-child(2) {
+  --c: #00965e;
+}
+.headed__parts li:nth-child(3) {
+  --c: #c58f5e;
+}
+/* One line draws through the three in turn, taking each strand's colour as it lands; then each strand's words rise. */
+.headed__parts li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: color-mix(in srgb, var(--c) calc(var(--r) * 100%), var(--ink));
+  transform: scaleX(var(--r));
+  transform-origin: 0 50%;
+}
+.headed__parts li > * {
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 22px));
+}
+.headed__parts h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--type-quote);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.headed__parts p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.headed__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cobalt);
+  font-size: var(--type-body);
+  font-weight: 500;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+.headed__link:hover {
+  text-decoration-color: currentColor;
+}
+/* Lit from the lead, a strand's rule thickens and draws again. */
+.headed:has([data-lit="0"]) li:nth-child(1)::before,
+.headed:has([data-lit="1"]) li:nth-child(2)::before,
+.headed:has([data-lit="2"]) li:nth-child(3)::before {
+  top: -1px;
+  height: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headed:has([data-lit="0"]) li:nth-child(1)::before,
+  .headed:has([data-lit="1"]) li:nth-child(2)::before,
+  .headed:has([data-lit="2"]) li:nth-child(3)::before {
+    animation: strand-draw 0.9s var(--out);
+  }
+}
+@keyframes strand-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 1024px) {
+  .headed__parts {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.flag-switch:active {
+    transform: none;
+  }
+  .flag-switch__track,
+  .flag-switch__knob,
+  .route-chip,
+  .pencil svg,
+  .writ > * {
+    transition: none;
+  }
+}
+
+/* Forced colours keep the rules, the flag's states and the lit strand distinct. */
+@media (forced-colors: active) {
+  .note::before,
+  .headed__parts li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .route-chip {
+    border-color: CanvasText;
+  }
+  .flag-switch {
+    border-color: ButtonText;
+  }
+  .flag-switch__track {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+  .flag-switch__knob {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .flag-switch[aria-checked="true"] .flag-switch__track,
+  .route-chip[data-live="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .flag-switch[aria-checked="true"] .flag-switch__knob {
+    background: HighlightText;
+  }
+  .pencil :is(.pencil__wood, .pencil__band, .pencil__tip) {
+    fill: Canvas;
+    stroke: ButtonText;
+  }
+  .pencil__lead,
+  .pencil[aria-pressed="true"] .pencil__wood {
+    fill: ButtonText;
+  }
+  .headed__lead[data-lit] [data-s] {
+    color: inherit;
+    text-decoration-color: currentColor;
+  }
+  .headed:has([data-lit="0"]) li:nth-child(1)::before,
+  .headed:has([data-lit="1"]) li:nth-child(2)::before,
+  .headed:has([data-lit="2"]) li:nth-child(3)::before {
+    background: Highlight;
+  }
+}

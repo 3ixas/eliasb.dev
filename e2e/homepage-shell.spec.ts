@@ -1,6 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { howIWork } from "../src/content/stretch/how-i-work";
 import { offTheClock } from "../src/content/stretch/off-the-clock";
 import { opening } from "../src/content/stretch/opening";
 import { siteCopy, thingsIMake } from "../src/content/stretch/site-copy";
@@ -8,76 +7,43 @@ import { work } from "../src/content/stretch/work";
 import { renderedContrast } from "./support/rendered-contrast";
 
 const sections = [
-  { id: "work", heading: work.heading, note: null },
-  { id: "things-i-make", heading: thingsIMake.heading, note: null },
-  { id: "how-i-work", heading: howIWork.heading, note: howIWork.note },
-  { id: "off-the-clock", heading: offTheClock.heading, note: offTheClock.note },
-  { id: "say-hello", heading: "Say hello", note: null },
+  { id: "work", heading: work.heading },
+  { id: "things-i-make", heading: thingsIMake.heading },
+  { id: "how-i-work", heading: work.headed.heading },
+  { id: "off-the-clock", heading: offTheClock.heading },
+  { id: "say-hello", heading: "Say hello" },
 ];
 
 test.describe("Homepage shell", () => {
-  test("six top-level sections in order: opening, Work, Things I make, the shared Where I'm headed and How I work band, Off the clock, Say hello", async ({ page }) => {
+  test("six top-level sections in order: opening, Work, Things I make, Where I'm headed, Off the clock, Say hello", async ({ page }) => {
     await page.goto("/");
     const main = page.locator("#main-content");
     await expect(main.locator("> section")).toHaveCount(6);
-    expect(await main.locator("> section").evaluateAll((all) => all.map((section) => section.id))).toEqual(["", "work", "things-i-make", "", "off-the-clock", "say-hello"]);
-    await expect(main.locator("> section.headed-how-band section[aria-labelledby='headed-heading']")).toHaveCount(1);
-    await expect(main.locator("> section.headed-how-band section#how-i-work")).toHaveCount(1);
+    expect(await main.locator("> section").evaluateAll((all) => all.map((section) => section.id))).toEqual(["", ...sections.map(({ id }) => id)]);
+    await expect(main.locator("> section#how-i-work")).toHaveAttribute("aria-labelledby", "headed-heading");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(opening.headline);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText([
-      work.heading,
-      thingsIMake.heading,
-      work.headed.heading,
-      howIWork.heading,
-      offTheClock.heading,
-      "Say hello",
-    ]);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections.map(({ heading }) => heading));
   });
 
-  // Every section with a subheading (Work, Things I make, How I work, Off the clock) stacks it directly under its h2 (DESIGN.md "Layout", R-43).
-  test("each section opens with its title and stacked subheading", async ({ page }) => {
+  // No homepage section has a subheading (the Take D deck): each opens with its title alone.
+  test("each section opens with its title, and none has a subheading", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const size = await page.evaluate(() => {
-      const probe = document.createElement("i");
-      probe.style.fontSize = "var(--type-section)";
-      document.body.append(probe);
-      const value = getComputedStyle(probe).fontSize;
-      probe.remove();
-      return value;
-    });
-    for (const { id, heading, note } of sections) {
-      if (!note) continue;
-      const section = page.locator(`section#${id}`);
-      const title = section.getByRole("heading", { level: 2, name: heading, exact: true });
-      await expect(title).toHaveClass(/section__title/);
-      await expect(title).toHaveCSS("font-size", size);
+    for (const { id, heading } of sections) {
+      const title = page.locator(`section#${id}`).getByRole("heading", { level: 2, name: heading, exact: true });
+      await expect(title).toHaveClass(/section-heading/);
       await expect(title).toHaveCSS("font-family", /^Newsreader/);
-      const subheading = section.locator(".section__note");
-      await expect(subheading).toHaveText(note);
-      await expect
-        .poll(
-          async () => {
-            const [titleBox, noteBox] = await Promise.all([title.boundingBox(), subheading.boundingBox()]);
-            if (!titleBox || !noteBox) return null;
-            return {
-              under: noteBox.y >= titleBox.y + titleBox.height - 0.5,
-              aligned: Math.abs(noteBox.x - titleBox.x) <= 1,
-              measure: noteBox.width <= 640.5,
-            };
-          },
-          { message: `${id} subheading geometry` },
-        )
-        .toEqual({ under: true, aligned: true, measure: true });
     }
+    // Every section title is the same size.
+    expect(new Set(await page.locator(sections.map(({ id }) => `section#${id} h2.section-heading`).join(", ")).evaluateAll((all) => all.map((element) => getComputedStyle(element).fontSize))).size).toBe(1);
+    await expect(page.locator("#main-content .section__note")).toHaveCount(0);
   });
 
-  test("at 1440, 1024, 390 and 320 px, every section subheading stacks under its heading, left-aligned, within 640 px", async ({ browser }, testInfo) => {
+  test("at 1440, 1024, 390 and 320 px, the archive's subheading stacks under its heading, left-aligned, within 640 px", async ({ browser }, testInfo) => {
     test.skip(!/-1440-light$/.test(testInfo.project.name), "Sweeps its own widths: once per engine");
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     const page = await context.newPage();
     const checks = [
-      { path: "/", pairs: sections.filter((s) => s.note).map(({ id }) => [`section#${id} h2.section__title`, `section#${id} .section__note`] as const) },
       { path: "/things-i-make", pairs: [["h1.archive__title", ".archive__note"] as const] },
     ];
     for (const { path, pairs } of checks) {

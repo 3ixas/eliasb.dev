@@ -5,7 +5,7 @@ import { withoutScene } from "./support/scene";
 // A screenshot on a long-form page opens large in the same window: a case study's opening one (its section screenshots are now
 // the stills behind working figures, #462 and #463), and a Role story's (and its certificate).
 const pages = [
-  { route: "/", trigger: "#off-the-clock [data-otc='training'] .zoom" },
+  { route: "/", trigger: "#off-the-clock .otc__run .zoom" },
   { route: "/things-i-make/threshold", trigger: ".case-stage .zoom" },
   { route: "/things-i-make/argus-risk", trigger: ".case-stage .zoom" },
   { route: "/work/joveen", trigger: ".story-fig .zoom" },
@@ -473,7 +473,7 @@ test.describe("Esc between decode and the view transition cancels the pending op
   const cases = [
     { route: "/work/bnp-paribas", trigger: "#take-ownership-certificate .zoom", reachable: ".chapter-rail a" },
     // The header's bar goes away as the page scrolls down to Off the clock, so what must stay clickable is beside the trigger.
-    { route: "/", trigger: "#off-the-clock [data-otc='training'] .zoom", reachable: "#off-the-clock .zoom" },
+    { route: "/", trigger: "#off-the-clock .otc__run .zoom", reachable: "#off-the-clock .zoom" },
   ];
 
   for (const { route, trigger, reachable } of cases) {

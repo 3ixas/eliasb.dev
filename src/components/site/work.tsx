@@ -8,6 +8,7 @@ import { TitleTransition, employerPanelTransition, employerTitleTransition, titl
 import { Turnable } from "@/components/parts/turnable";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
+import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -114,6 +115,7 @@ function BnpPlate() {
               <RunAgain />
             </div>
           </div>
+          <ShipNote />
         </article>
       </HeldScene>
     </BnpEngine>
@@ -232,6 +234,7 @@ function OptegraPlate() {
         </div>
         <StoryLink slug={optegra.slug} at={3} />
       </div>
+      <MeasureNote />
     </article>
   );
 }

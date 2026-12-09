@@ -10,19 +10,17 @@ import { PassCard } from "@/components/parts/staff-pass";
 import { ProjectPanel } from "@/components/parts/project-panel";
 import { WorkingFigure } from "@/components/parts/working-figure";
 import { ArgusProvenanceView } from "@/components/site/argus-provenance";
-import { HowIWork } from "@/components/site/how-i-work";
 import { EvidenceFigures, NextPanel, StoryText } from "@/components/site/story-parts";
 import { ProjectRow } from "@/components/site/things-i-make";
 import { ThresholdLinkView } from "@/components/site/threshold-link";
 import { WhereImHeaded } from "@/components/site/where-im-headed";
 import { projects, type Project } from "@/content/projects";
 import { argusProvenanceCopy, type ArgusPosition } from "@/content/stretch/argus-provenance";
-import { howIWork, type Beat, type BeatProof } from "@/content/stretch/how-i-work";
 import { roleStories } from "@/content/stretch/role-stories";
 import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { MAX_EVIDENCE, TEXT_LIMITS, type EvidenceItem } from "@/content/stretch/story";
 import { thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
-import { work, type HeadedProof } from "@/content/stretch/work";
+import { work } from "@/content/stretch/work";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -45,23 +43,7 @@ const field = roleStories.joveen.panel;
 const sentence = "Reconciling intraday settlement exposure across counterparties, venues and currencies before the cut-off";
 const identifier = "PricingEngineConfigurationDependencyInjection";
 
-const longDrawn = (drawn: HeadedProof): HeadedProof =>
-  drawn.kind === "months-to-prod" ? { ...drawn, months: 12 } : drawn.kind === "count-to-live" ? { ...drawn, value: 200 } : drawn;
-const bars = work.headed.bars.map((bar) => ({ ...bar, title: `${sentence}.`, soFar: { ...bar.soFar, text: `${sentence}, ${sentence.toLowerCase()}.` }, drawn: longDrawn(bar.drawn) }));
-
-const longProof = (drawn: BeatProof): BeatProof => {
-  switch (drawn.kind) {
-    case "projects":
-      return { ...drawn, projects: ["threshold", "argus-risk", "flowtime"] };
-    case "count":
-      return { ...drawn, value: 1000 };
-    case "switch":
-      return { ...drawn, off: "Switched off", on: "Switched on", currentPath: "Today’s synchronous reference data path", newPath: "New cached asynchronous path behind the flag" };
-    case "change":
-      return { ...drawn, value: "+1,000%", before: "Last year", after: "This year" };
-  }
-};
-const beats: readonly Beat[] = howIWork.beats.map((beat) => ({ ...beat, habit: `${sentence}.`, proof: `${sentence}: ${beat.highlight}. ${beat.proof}`, drawn: longProof(beat.drawn) }));
+const bars = work.headed.bars.map((bar) => ({ ...bar, title: `${sentence}.`, soFar: { ...bar.soFar, text: `${sentence}, ${sentence.toLowerCase()}.` } }));
 
 /** Threshold's longest real link: the choices come from Threshold's own lists. */
 const longChoice: ThresholdChoice = { city: "london", district: "hammersmith-fulham", place: "studio" };
@@ -149,12 +131,8 @@ export default async function WorstCaseFixtures() {
           </div>
         </section>
 
-        <div className="section" data-case="headed">
+        <div data-case="headed">
           <WhereImHeaded bars={bars} />
-        </div>
-
-        <div data-case="how">
-          <HowIWork beats={beats} />
         </div>
 
         <section className="section" aria-labelledby="figures-working" data-case="working">

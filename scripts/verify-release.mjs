@@ -90,31 +90,31 @@ const firstLoadBudgets = {
     maxTransfer: 58_000,
     // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
     // once the page is up. The project panels are the archive's alone.
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
+    requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city", ".project__shot"],
   },
   "/things-i-make": {
     maxCss: 14_300,
     maxTransfer: 25_400,
     requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
   },
   "/things-i-make/threshold": {
     requiredCss: [".story-open"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".archive__grid"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
   },
   "/work/bnp-paribas": {
     requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".sim__plot"],
-    forbiddenCss: [".resume__sheet", ".otc__section", ".opening__line", ".archive__grid"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid"],
   },
   "/resume": {
     requiredCss: [".resume__sheet"],
-    forbiddenCss: [".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".archive__grid"],
+    forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
   },
   "/nothing-here-at-all": {
     status: 404,
     requiredCss: [".not-found", ".pass--visitor"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__section", ".opening__line", ".archive__grid"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid"],
   },
 };
 const failures = [];

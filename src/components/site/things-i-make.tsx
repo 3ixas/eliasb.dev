@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
+import { ThresholdNotes } from "@/components/site/habit-notes";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -115,6 +116,7 @@ function ThresholdPlate() {
         </div>
         <CaseStudyLink slug="threshold" at={3} />
       </div>
+      <ThresholdNotes />
     </ThresholdFrame>
   );
 }

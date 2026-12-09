@@ -94,26 +94,6 @@ export function createContributionCalendar(activity: ActivityDay[]): Contributio
   };
 }
 
-export function moveContributionCalendarIndex(
-  calendar: ContributionCalendarModel,
-  index: number,
-  key: string,
-) {
-  const week = Math.floor((calendar.startWeekday + index) / 7);
-  const weekStart = week * 7 - calendar.startWeekday;
-  const moves: Record<string, number> = {
-    ArrowLeft: index - 7,
-    ArrowRight: index + 7,
-    ArrowUp: index - 1,
-    ArrowDown: index + 1,
-    Home: Math.max(0, weekStart),
-    End: Math.min(calendar.days.length - 1, weekStart + 6),
-  };
-
-  if (!(key in moves)) return null;
-  return Math.max(0, Math.min(calendar.days.length - 1, moves[key]));
-}
-
 type ContributionDateOptions = {
   day?: "numeric";
   month?: "short" | "long";
@@ -128,25 +108,6 @@ export function formatContributionDate(value: string, options: ContributionDateO
   if (!options.weekday) return day;
   const weekday = CONTRIBUTION_WEEKDAYS[date.getUTCDay()];
   return `${options.weekday === "short" ? weekday.slice(0, 3) : weekday}, ${day}`;
-}
-
-function formatContributionTag({ date, count }: ActivityDay, format: "short" | "long") {
-  const day = dateFromIsoDay(date);
-  const weekday = CONTRIBUTION_WEEKDAYS[day.getUTCDay()];
-  const when = format === "short"
-    ? `${weekday.slice(0, 3)} ${day.getUTCDate()} ${SHORT_MONTH_NAMES[day.getUTCMonth()]}`
-    : `${weekday} ${day.getUTCDate()} ${MONTH_NAMES[day.getUTCMonth()]}`;
-  return `${count} ${count === 1 ? "contribution" : "contributions"} on ${when}`;
-}
-
-/** A day's pencilled tag: "12 contributions on Thu 15 Jan", or "0 contributions on Thu 15 Jan". */
-export function contributionTag(day: ActivityDay) {
-  return formatContributionTag(day, "short");
-}
-
-/** A day's spoken label for assistive technology: "12 contributions on Thursday 15 January". */
-export function contributionAccessibleTag(day: ActivityDay) {
-  return formatContributionTag(day, "long");
 }
 
 /** GitHub's five levels, from no contributions to busy. */
