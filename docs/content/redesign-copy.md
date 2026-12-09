@@ -125,11 +125,59 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 
 ## Things I make
 
-- Heading: Things I make
-- Note: Products of my own, from a rental calculator to a risk simulator.
-- Archive link: Everything I’ve built ({6}) →
-- Homepage row overrides: Argus Risk (`A risk simulator where every number shows its source and age.`), Home Secretary (`A household coordination prototype, built for coursework.`).
-- Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)).
+From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)). The pencil on “Write it down first.” is listed under “Where I’m headed and How I work”.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Heading | Shown | Things I make |
+| Each picture, then each row: name and line (the homepage gives Argus Risk and Home Secretary shorter lines than their own) | Shown | Threshold · A clearer view of what moving could cost. · Argus Risk · A risk simulator where every number shows its source and age. · Flowtime · Breaks that match how long you actually focused. · Ask Professor Past · History you can talk to. Version 1; I’m rebuilding it. · Home Secretary · A household coordination prototype, built for coursework. · Risk Event Tracker · A tested C# Web API for managing risk events. |
+| Each picture: case study link | Shown | The Threshold case study → · The Argus Risk case study → · The Flowtime case study → |
+| Each picture: its object, and once turned the way back | Name | Look behind the Threshold picture · Turn back the Threshold picture · Look behind the Argus Risk picture · Turn back the Argus Risk picture · Look behind the Flowtime picture · Turn back the Flowtime picture |
+| Archive link, with the true count (its arrow drawn beside it) | Shown | Everything I’ve built ({6}) |
+
+### The Threshold picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Screenshot, the answer (D8) | Description | Threshold’s answer for a room in Hackney: on £2,400 a month with £2,500 saved, three months until you can move in, £2,992 still needed upfront and a £1,496 monthly surplus |
+| Screenshots, calculator and costs (the case study’s figures) | Description | Threshold calculator with a district map and scenario controls · Threshold results showing upfront and monthly cost breakdowns |
+| Savings jar, from the answer | Shown | £2,500 · £1,496 |
+| Savings jar | Description | A savings jar for that answer: £2,500 already saved, then the £1,496 monthly surplus twice, which covers the £2,992 still needed upfront. |
+| Link keys (the case study’s), and their group’s name | Shown · Name | City · District · Place · Build the link |
+| The link, printed, built a part at a time (D8) | Shown | threshold-beta.vercel.app/london?district=hackney&type=room |
+| Drawn back, heading | Shown | On paper first, then a day of slices. |
+| Drawn back, labels (the last two over 720 px) | Shown | 57 user stories · 13 slices, built in a day · 182 tests · The link is the save file · no account, no backend |
+| Drawn back | Description | A drawing of how Threshold was made: 57 user stories written down before any code, then 13 slices built in a day, then 182 tests. |
+
+### The Argus Risk picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Screenshot (D8) | Description | Argus Risk dashboard: net, unrealised and realised profit and loss, open positions, and exposure by sector and currency |
+| Price tags: symbol, unrealised P&L, the price it came from, and its age or Stale (illustrative data) | Shown | {AAPL} · {+$1,344} · {182.40 USD} · {1} s · Stale |
+| Price tags | Description | Illustrative positions in Argus’s own shapes. Argus counts a price older than 5 seconds as stale. |
+| New event, and what it says when the price lands | Shown · Announced | New event · {symbol}: a new price of {price}, unrealised P&L {value} |
+| Mark (D7) | Shown | Illustrative |
+| Drawn back, heading | Shown | Four services and a stream. |
+| Drawn back, services and labels (the labels over 720 px) | Shown | Prices and FX · Trades · Kafka · Risk engine · SignalR · Dashboard · PostgreSQL · A snapshot · every second · History · replays at up to 60 times speed |
+| Drawn back | Description | A drawing of how Argus Risk runs: two simulators publish prices, FX rates and trades to Kafka; the risk engine publishes a snapshot every second; SignalR pushes it to the dashboard; position events are kept in PostgreSQL. |
+
+### The Flowtime picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Screenshot (D8) | Description | Flowtime after a 38-minute focus session, offering the 8-minute break it earned |
+| Slider (the case study’s) | Shown | How long you focused · Focus · Break · {38} min |
+| Slider value (“an” for a break of 8, 11 or 18) | Name | {38} minutes of focus, {an} {8}-minute break |
+| Drawn back, heading | Shown | Pomodoro kept cutting me off mid-flow. |
+| Drawn back, rows | Shown | Pomodoro · cut off at 25 min, then 5 off · Flowtime · all 38 min, then 8 off |
+| Drawn back, mark (D7) | Shown | Illustrative: one 38-minute session |
+| Drawn back, labels (over 720 px) | Shown | The break · a fifth of the focus, by default · The clock · counts from a timestamp, so a sleeping tab keeps its minutes |
+| Drawn back | Description | Illustrative: the same 38 minutes of focus under two timers. A Pomodoro timer cuts it off at 25 minutes for a fixed 5-minute break. Flowtime counts up through all 38 and sets a break of a fifth, rounded up to the minute: 8 minutes. |
+
+### The catalogue
+
+The projects’ own outcomes, types and years (`projects.ts`), which the inner pages keep.
 
 **Featured tiles** (outcome · metadata)
 

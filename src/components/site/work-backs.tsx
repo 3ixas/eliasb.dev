@@ -2,12 +2,14 @@
 
 import type { CSSProperties } from "react";
 import { Repeat } from "@/components/site/work-figures";
+import { thingsPictures } from "@/content/stretch/things-pictures";
 import { workPictures } from "@/content/stretch/work-pictures";
 import "@/app/work-backs.css";
+import "@/app/things-backs.css";
 
 /*
- * Work's drawn backs (DESIGN.md "Pictures"; Take D 4), and what happens in the picture as it turns: each picture's back
- * as the Take D prototype draws it. This module and work-backs.css are their own chunk, loaded once the page is up
+ * The homepage pictures' drawn backs (DESIGN.md "Pictures"; Take D 4 for Work, Take D 5 for Things I make), and what
+ * happens in the picture as it turns: each picture's back as the Take D prototype draws it. This module and work-backs.css are their own chunk, loaded once the page is up
  * (drawn.tsx), so the drawings stay off the homepage's first load.
  */
 
@@ -163,6 +165,126 @@ function OptegraBack() {
   );
 }
 
+/* ---- Things I make ---- */
+
+const { threshold, argus, flowtime } = thingsPictures;
+
+function ThresholdBack() {
+  const { back } = threshold;
+  const [stories, slices, tests] = back.rows;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-thr" role="img" aria-label={back.description}>
+        <div className="ud-thr__row" aria-hidden="true">
+          <div className="ud-thr__stories">
+            <Repeat count={stories.count} />
+          </div>
+          <span>{stories.label}</span>
+        </div>
+        <div className="ud-thr__row" aria-hidden="true">
+          <div className="ud-thr__day">
+            <span className="ud-thr__sun" />
+            <div className="ud-thr__slices">
+              <Repeat count={slices.count} />
+            </div>
+          </div>
+          <span>{slices.label}</span>
+        </div>
+        <div className="ud-thr__row" aria-hidden="true">
+          <div className="ud-thr__tests">
+            <Repeat count={tests.count} />
+          </div>
+          <span>{tests.label}</span>
+        </div>
+      </div>
+      <Labels labels={back.labels} />
+    </>
+  );
+}
+
+function ArgusBack() {
+  const { back } = argus;
+  const { sims, pipe, engine, push, dash, store } = back.services;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-arg" role="img" aria-label={back.description}>
+        <div className="ud-arg__sims" aria-hidden="true">
+          {sims.map((sim) => (
+            <span key={sim}>{sim}</span>
+          ))}
+        </div>
+        <div className="ud-arg__pipe" aria-hidden="true">
+          <span>{pipe}</span>
+          <b>
+            <Repeat count={5} />
+          </b>
+        </div>
+        <div className="ud-arg__engine" aria-hidden="true">
+          <span>{engine}</span>
+        </div>
+        <div className="ud-arg__push" aria-hidden="true">
+          <span>{push}</span>
+          <b>
+            <i />
+          </b>
+        </div>
+        <div className="ud-arg__dash" aria-hidden="true">
+          <span>{dash}</span>
+        </div>
+        <div className="ud-arg__pg" aria-hidden="true">
+          <span>{store}</span>
+        </div>
+      </div>
+      <Labels labels={back.labels} />
+    </>
+  );
+}
+
+/**
+ * One session as a tick a minute: the focus lived (up to the `cut`, the rest of it lost), then the break. Each tick
+ * draws in in turn, the lost ones where the cut fell.
+ */
+function Session({ focus, cut = focus, rest }: { focus: number; cut?: number; rest: number }) {
+  return (
+    <span className="ud-flo__ticks">
+      {Array.from({ length: focus + rest }, (_, minute) => {
+        const kind = minute < cut ? "" : minute < focus ? "is-lost" : "is-break";
+        const marks = [kind, minute === cut && cut < focus ? "is-cut" : "", minute === focus ? "is-first" : ""].filter(Boolean).join(" ");
+        const at = minute < cut ? minute : minute < focus ? cut : cut + (minute - focus);
+        return <i key={minute} className={marks || undefined} style={{ "--k": at } as CSSProperties} />;
+      })}
+    </span>
+  );
+}
+
+function FlowtimeBack() {
+  const { session, back } = flowtime;
+  const { pomodoro, flowtime: flow } = back;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-flo" role="img" aria-label={back.description}>
+        <div className="ud-flo__row ud-flo__row--pom" aria-hidden="true">
+          <span>{pomodoro.name}</span>
+          <Session focus={session} cut={pomodoro.cut} rest={pomodoro.rest} />
+          <b>{pomodoro.line}</b>
+        </div>
+        <div className="ud-flo__row ud-flo__row--flow" aria-hidden="true">
+          <span>{flow.name}</span>
+          <Session focus={session} rest={flow.rest} />
+          <b>{flow.line}</b>
+        </div>
+        <p className="ud-flo__note" aria-hidden="true">
+          {back.mark}
+        </p>
+      </div>
+      <Labels labels={back.labels} />
+    </>
+  );
+}
+
 /** Each drawn part, by the name a picture asks for it (`<Drawn part="bnp" />`). */
 export const drawn = {
   bnp: BnpBack,
@@ -170,6 +292,9 @@ export const drawn = {
   joveen: JoveenBack,
   optegra: OptegraBack,
   "optegra-turn": () => <span className="lids" aria-hidden="true" />,
+  threshold: ThresholdBack,
+  argus: ArgusBack,
+  flowtime: FlowtimeBack,
 };
 
 export type DrawnPart = keyof typeof drawn;

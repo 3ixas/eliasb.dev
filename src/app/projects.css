@@ -1,7 +1,6 @@
 /*
- * Things I make and the Work archive (docs/design/DESIGN.md "The homepage, in order" 4 and "The Work archive"; R-17,
- * R-23, R-46 and R-47). A project is a panel (components/parts/project-panel.tsx): its own field and ink when it has a
- * case study, else paper, staging its complete uncropped screenshot inside a concentric optical bezel tuned per field.
+ * The Things I make archive (docs/design/DESIGN.md "The Work archive"; R-17, R-23). A project is a panel
+ * (components/parts/project-panel.tsx): its own field and ink when it has a case study, else paper, staging its complete uncropped screenshot inside a concentric optical bezel tuned per field.
  * The panel, the rows, the pills and the arrivals are parts.css's.
  */
 
@@ -110,90 +109,6 @@
   align-self: center;
 }
 
-/* ---- Threshold inline city URL switcher (R-46) ---- */
-
-.project-city {
-  width: 100%;
-  margin-top: 20px;
-  padding: 12px 14px 6px;
-  border: 1px solid var(--edge);
-  border-radius: 16px;
-  background: rgb(255 255 255 / 0.24);
-  display: grid;
-  gap: 6px;
-}
-
-.project-city__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.project-city__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.3);
-  color: var(--panel-ink);
-  font-family: var(--sans);
-  font-size: var(--type-small);
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform 150ms var(--out), background-color 150ms var(--out), color 150ms var(--out), border-color 150ms var(--out);
-}
-
-.project-city__btn:active {
-  transform: scale(0.97);
-}
-
-.project-city__btn[aria-pressed="true"] {
-  border-color: var(--panel-ink);
-  background: var(--panel-ink);
-  color: var(--field);
-}
-
-.project-city__url {
-  display: block;
-  min-width: 0;
-}
-
-.project-city__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  min-height: 44px;
-  padding-block: 4px;
-  border-radius: 6px;
-  color: var(--panel-ink);
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  line-height: 1.4;
-  font-variant-numeric: lining-nums tabular-nums;
-  text-decoration: none;
-}
-
-.project-city__address {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 150ms var(--out);
-}
-
-.project-city__link .arrow {
-  flex: none;
-  margin-left: 0;
-}
-
 .project__actions {
   display: flex;
   flex-wrap: wrap;
@@ -211,79 +126,6 @@ a.project:focus-visible {
   a.project:hover .project__shot {
     transform: translateY(-10px);
   }
-
-  .project-city__btn:not([aria-pressed="true"]):hover {
-    background: rgb(255 255 255 / 0.46);
-  }
-
-  .project-city__link:hover .project-city__address {
-    text-decoration-color: currentColor;
-  }
-
-  .project-city__link:hover .arrow--out {
-    transform: translate(3px, -3px);
-  }
-}
-
-/* ---- The homepage's section ---- */
-
-/* Secondary project rows: calm bordered paper strips with visible-at-rest 60 × 40 px micro-thumbnails (R-47). */
-.things__rows {
-  display: grid;
-  gap: 10px;
-  margin-top: 24px;
-  border-top: 0;
-}
-
-.things__rows > li {
-  border-bottom: 0;
-}
-
-.things__rows .row {
-  grid-template-columns: 60px minmax(0, 3.6fr) minmax(0, 7fr) 5em;
-  gap: 4px 20px;
-  align-items: center;
-  margin-inline: 0;
-  padding: 12px 18px;
-  border: 1px solid var(--hair);
-  border-radius: 16px;
-  background-color: var(--paper);
-}
-
-.things__rows .row__thumb {
-  display: block;
-  width: 60px;
-  height: 40px;
-  overflow: hidden;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background: var(--band);
-}
-
-.things__rows .row__thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-}
-
-.things__rows .row__name {
-  overflow-wrap: anywhere;
-}
-
-.things__rows .row__meta {
-  min-width: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .things__rows .row:hover {
-    background-color: light-dark(color-mix(in srgb, var(--paper), var(--ink) 5%), color-mix(in srgb, var(--paper), var(--ink) 7%));
-  }
-}
-
-.things__all {
-  margin-top: 28px;
 }
 
 /* ---- The archive ---- */
@@ -354,34 +196,6 @@ a.project:focus-visible {
     gap: 20px;
   }
 
-  .things__rows .row {
-    grid-template-columns: 60px minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 4px 12px;
-    padding: 12px 14px;
-  }
-
-  .things__rows .row__thumb {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
-
-  .things__rows .row__name {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .things__rows .row__meta {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .things__rows .row__line {
-    grid-column: 2 / -1;
-    grid-row: 2;
-  }
-
   .archive {
     padding-top: 40px;
   }
@@ -390,28 +204,5 @@ a.project:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .project__shot {
     transition: none;
-  }
-
-  .project-city__btn:active {
-    transform: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .project-city,
-  .things__rows .row,
-  .things__rows .row__thumb {
-    border-color: CanvasText;
-  }
-
-  .project-city__btn {
-    border-color: ButtonText;
-  }
-
-  .project-city__btn[aria-pressed="true"] {
-    forced-color-adjust: none;
-    border-color: Highlight;
-    background: Highlight;
-    color: HighlightText;
   }
 }

@@ -56,8 +56,6 @@ export function homepageMarkdown(): string {
     "",
     `## ${thingsIMake.heading}`,
     "",
-    thingsIMake.note,
-    "",
     ...made,
     ...others,
     "",

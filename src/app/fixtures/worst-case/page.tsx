@@ -10,11 +10,9 @@ import { PassCard } from "@/components/parts/staff-pass";
 import { ProjectPanel } from "@/components/parts/project-panel";
 import { WorkingFigure } from "@/components/parts/working-figure";
 import { ArgusProvenanceView } from "@/components/site/argus-provenance";
-import { hostLabel } from "@/components/site/host-label";
 import { HowIWork } from "@/components/site/how-i-work";
 import { EvidenceFigures, NextPanel, StoryText } from "@/components/site/story-parts";
 import { ProjectRow } from "@/components/site/things-i-make";
-import { ThresholdCitySwitcher } from "@/components/site/threshold-city-switcher";
 import { ThresholdLinkView } from "@/components/site/threshold-link";
 import { WhereImHeaded } from "@/components/site/where-im-headed";
 import { projects, type Project } from "@/content/projects";
@@ -23,7 +21,7 @@ import { howIWork, type Beat, type BeatProof } from "@/content/stretch/how-i-wor
 import { roleStories } from "@/content/stretch/role-stories";
 import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { MAX_EVIDENCE, TEXT_LIMITS, type EvidenceItem } from "@/content/stretch/story";
-import { thresholdDisplayLink, thresholdLink, thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
+import { thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
 import { work, type HeadedProof } from "@/content/stretch/work";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -67,14 +65,6 @@ const beats: readonly Beat[] = howIWork.beats.map((beat) => ({ ...beat, habit: `
 
 /** Threshold's longest real link: the choices come from Threshold's own lists. */
 const longChoice: ThresholdChoice = { city: "london", district: "hammersmith-fulham", place: "studio" };
-const longHref = thresholdLink(longChoice);
-const longUrl = thresholdDisplayLink(longChoice);
-const longHost = hostLabel(longHref);
-const cities = [
-  { id: "london", name: "Newcastle upon Tyne", href: longHref, displayUrl: longUrl, host: longHost },
-  { id: "basel", name: "La Chaux-de-Fonds", href: longHref, displayUrl: longUrl, host: longHost },
-  { id: "zurich", name: "Affoltern am Albis", href: longHref, displayUrl: longUrl, host: longHost },
-] as const;
 const threshold = projects.find(({ slug }) => slug === "threshold")!;
 
 /** Long symbols, seven-figure values either way and an old price; every row opens, so its source shows. */
@@ -166,13 +156,6 @@ export default async function WorstCaseFixtures() {
         <div data-case="how">
           <HowIWork beats={beats} />
         </div>
-
-        <section className="section" aria-labelledby="switcher" data-case="switcher">
-          <h2 id="switcher" className="section__title">
-            City switcher
-          </h2>
-          <ProjectPanel project={threshold} line={spaced(78)} wide controls={<ThresholdCitySwitcher cities={cities} initialCity="london" label={thresholdLinkCopy.city} />} />
-        </section>
 
         <section className="section" aria-labelledby="figures-working" data-case="working">
           <h2 id="figures-working" className="section__title">

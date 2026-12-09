@@ -109,9 +109,18 @@ export const thresholdLink = ({ city, district, place }: ThresholdChoice) =>
 /** A city's first district is Threshold's own default, so a new city starts there. */
 export const firstDistrict = (city: ThresholdCity) => thresholdCities.find(({ id }) => id === city)!.districts[0][0];
 
-/** Canonical preview choice for a city on the homepage switcher: London keeps `thresholdStart` (Hackney, room); other cities open on their first district. */
-export const thresholdCityChoice = (city: ThresholdCity): ThresholdChoice =>
-  city === thresholdStart.city ? thresholdStart : { city, district: firstDistrict(city), place: thresholdStart.place };
-
 /** The canonical Threshold URL without its scheme, as shown in URL previews. */
 export const thresholdDisplayLink = (choice: ThresholdChoice) => thresholdLink(choice).replace(/^https?:\/\//, "");
+
+/**
+ * The shown link cut at the three parts a choice writes, for the homepage's picture to build a part at a time: the host,
+ * then the city, the district and the place ("london", "?district=hackney", "&type=room"). Cut from the link itself, so
+ * the parts always join back into it.
+ */
+export function thresholdLinkParts(choice: ThresholdChoice) {
+  const shown = thresholdDisplayLink(choice);
+  const path = shown.indexOf("/") + 1;
+  const place = shown.indexOf("&");
+  const query = shown.indexOf("?");
+  return { host: shown.slice(0, path), parts: [shown.slice(path, query), shown.slice(query, place), shown.slice(place)] as const };
+}
