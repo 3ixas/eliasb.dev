@@ -241,13 +241,16 @@ test.describe("Where I'm headed and the habits: contrast, sizes and layout", () 
 
   test("the strands sit three across from 1025 px and stack under it; each note sits on its picture's plate", async ({ page }) => {
     await page.goto("/");
-    const tops = await strands(page).evaluateAll((all) => all.map((element) => Math.round(element.getBoundingClientRect().top)));
-    if (width(page) >= 1025) expect(new Set(tops).size).toBe(1);
-    else expect(tops[0]).toBeLessThan(tops[1]);
+    await expect(strands(page)).toHaveCount(3);
+    const tops = () => strands(page).evaluateAll((all) => all.map((element) => Math.round(element.getBoundingClientRect().top)));
+    if (width(page) >= 1025) await expect.poll(async () => new Set(await tops()).size).toBe(1);
+    else await expect.poll(async () => { const [first, second] = await tops(); return first < second; }).toBe(true);
     for (const plate of ["bnp-paribas", "optegra", "threshold"]) {
-      const [noteBox, plateBox] = await Promise.all([page.locator(`article#${plate} .note`).boundingBox(), page.locator(`article#${plate}`).boundingBox()]);
-      expect(noteBox!.x).toBeGreaterThanOrEqual(plateBox!.x - 1);
-      expect(noteBox!.x + noteBox!.width).toBeLessThanOrEqual(plateBox!.x + plateBox!.width + 1);
+      const onPlate = async () => {
+        const [noteBox, plateBox] = await Promise.all([page.locator(`article#${plate} .note`).boundingBox(), page.locator(`article#${plate}`).boundingBox()]);
+        return !!noteBox && !!plateBox && noteBox.x >= plateBox.x - 1 && noteBox.x + noteBox.width <= plateBox.x + plateBox.width + 1;
+      };
+      await expect.poll(onPlate, `${plate}'s note sits on its plate`).toBe(true);
     }
   });
 });
