@@ -311,7 +311,7 @@ test.describe("The arrival", () => {
     const words = page.locator(".opening h1 .opening__word");
     expect(await words.count()).toBeGreaterThan(8);
     await expect(words.first()).toHaveCSS("animation-name", "arrive-fade");
-    await expect(page.locator(".opening__pen")).toHaveCSS("animation-name", "arrive-pen");
+    await expect(page.locator(".opening__pen")).toHaveCSS("animation-name", "arrive-line");
     // The words are the line, read as one sentence.
     await expect(heading(page)).toHaveAccessibleName(opening.headline);
     await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);

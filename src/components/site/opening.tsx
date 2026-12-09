@@ -25,9 +25,11 @@ function Line({ runs }: { runs: readonly Run[] }) {
   return runs.map((run, index) => {
     if (run.mark === "employer")
       return (
+        // The pen leads the run: an out-of-flow box adds a space to the heading's name where it sits, and before the name
+        // that space joins the one already there.
         <span key={index} className="opening__employer">
-          {words(run.text)}
           <span className="opening__pen" aria-hidden="true" />
+          {words(run.text)}
         </span>
       );
     if (run.mark === "emphasis") return <span key={index} className="opening__own">{words(run.text)}</span>;

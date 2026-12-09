@@ -860,13 +860,10 @@
     background: Canvas;
   }
   .clock__face,
-  .clock line,
-  .lap line,
-  .iris line {
+  :is(.clock, .lap, .iris) line {
     stroke: GrayText;
   }
-  .clock line.is-on,
-  .lap line.is-on,
+  :is(.clock, .lap) line.is-on,
   .lap .lap__hand,
   .iris line.is-was {
     stroke: CanvasText;
