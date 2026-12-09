@@ -11,17 +11,20 @@
 //   },
 //
 // Close-out requires every surface on, with nothing left `without`.
+import { passName } from "../src/content/stretch/pass-name.ts";
 import { sayHello, siteCopy } from "../src/content/stretch/site-copy.ts";
+import { passBackNote } from "../src/content/stretch/staff-pass.ts";
 
 const { titleHome, description, menu, header, greeting } = siteCopy;
 
 export const copySurfaces = {
-  // The shell (Take D 2): the header, the titles and the new-tab name. The 404's rows are Take D 10's; "Still to switch
-  // on" holds the Staff pass's, the finds', the share cards' and the larger view's, for the slices that build them.
+  // The shell (Take D 2): the header, the titles and the new-tab name; the Staff pass (Take D 3), its name and its back.
+  // The 404's rows are Take D 10's; "Still to switch on" holds the finds', the share cards' and the larger view's, for
+  // the slices that build them.
   "Site-wide": {
     on: true,
     modules: { titleHome, description, menu, header, greeting },
-    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}")],
+    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}")],
     files: [
       "src/components/site/site-header.tsx",
       "src/components/site/header-bar.tsx",
@@ -29,6 +32,8 @@ export const copySurfaces = {
       "src/components/site/site-greeting.tsx",
       "src/components/site/greeting-scene.tsx",
       "src/components/site/eclipse-toggle.tsx",
+      "src/components/parts/staff-pass.tsx",
+      "src/components/parts/pass-back.tsx",
     ],
     without: ["404", "Still to switch on"],
   },

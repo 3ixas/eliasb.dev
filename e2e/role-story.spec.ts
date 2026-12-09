@@ -223,9 +223,10 @@ for (const slug of roleStorySlugs) {
       }
     });
 
-    test("the employer's Staff pass hangs in the opening as an image named by its print, not a link", async ({ page }) => {
+    test("the employer's Staff pass hangs in the opening as a button named by its print, which turns it, not a link", async ({ page }) => {
       await expect(pass(page)).toHaveCount(1);
-      await expect(pass(page)).toHaveAttribute("role", "img");
+      await expect(pass(page)).toHaveRole("button");
+      await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
       await expect(pass(page)).toHaveAccessibleName(passName(slug));
       await expect(pass(page).locator(".pass__band span")).toHaveText(passRecords[slug].short);
       await expect(opening(page).locator(".story-open__rail a, a.pass")).toHaveCount(0);
@@ -568,8 +569,12 @@ for (const slug of roleStorySlugs) {
         const focused = await page.evaluate((within) => {
           const element = document.activeElement as HTMLElement | null;
           if (!element?.closest(within)) return null;
-          const style = getComputedStyle(element);
-          return { text: element.textContent?.trim() ?? "", ring: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2 };
+          // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned).
+          const ringed = (part: Element) => {
+            const style = getComputedStyle(part);
+            return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+          };
+          return { text: element.textContent?.trim() ?? "", ring: [element, ...element.querySelectorAll(".pass__card, .pass__back")].some(ringed) };
         }, scope);
         if (!focused) continue;
         expect(focused.ring, focused.text).toBe(true);

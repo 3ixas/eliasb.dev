@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { passHome } from "@/components/site/signature-springs";
+import { flipLights } from "@/components/site/theme";
+import { handlePresses } from "../press";
+import type { LanyardScene } from "./scene";
 
 /** Seamless material textures fetched in parallel with the scene chunk (#486). */
 const WEBBING_URL = "/lanyard/webbing.webp";
@@ -10,25 +14,70 @@ const TEXTURE_WAIT = 4000;
 /** How long the scene may take to arrive before the print shows meanwhile (ms). */
 const SLOW_MS = 5000;
 
+/** How far a flat pass follows a pull down, in card widths: it gives less the further it goes. */
+const FLAT_REACH = 0.4;
+
 /**
- * Hangs a stage's staff passes in 3D (#448). The CSS passes inside are the server render, the accessible names and the
- * fallback: with no script, no WebGL or reduced motion they are all there is. Once the page has painted its first frame
- * and the stage is near the view, the scene (three.js) and its textures load in parallel, painting each card from its
- * pass's own print and taking its place at its exact size; the passes stay in the page, unseen, for assistive technology
- * and the keyboard.
+ * Hangs a stage's staff passes in 3D (#448) and handles them (DESIGN.md "The staff pass"). The CSS passes inside are the
+ * server render, the accessible names and the flat pass: with no script, no WebGL or reduced motion they are all there
+ * is. Once the page has painted its first frame and the stage is near the view, the scene (three.js) and its textures
+ * load in parallel, painting each card from its pass's own print and taking its place at its exact size; the passes
+ * stay in the page, unseen, for assistive technology and the keyboard.
+ *
+ * Each pass is a button that turns over: a click, Enter or Space (and a tap, read by ../press.ts) turns it to its back
+ * and again turns it back, the scene's card or, without the scene, the flat pass, which then shows its drawn back. The
+ * arrow keys turn the scene's card one way or the other. Held and pulled down far enough, either switches the theme.
  */
 export function useLanyard(stage: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const element = stage.current;
-    const passes = element ? [...element.querySelectorAll<HTMLElement>(".pass")] : [];
-    if (!element || !passes.length) return;
+    const pass = element?.querySelector<HTMLElement>(".pass");
+    const card = pass?.querySelector<HTMLElement>(".pass__card");
+    const back = pass?.querySelector<HTMLElement>(".pass__back");
+    if (!element || !pass || !card || !back) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let dispose: (() => void) | undefined;
+    let scene: LanyardScene | undefined;
     let cancelPaint: (() => void) | undefined;
     let loading = false;
     let cancelled = false;
     // Loading takes a moment; if the page is left or reduced motion turns on meanwhile, the scene is not shown.
     const wanted = () => !cancelled && !still.matches;
+
+    // Turning: the face the pass shows, the scene's card or the flat pass. The flat pass shows the same face as the
+    // scene's card did, and the scene starts on the face the flat pass shows when it arrives.
+    let facing: 0 | 1 = 0;
+    const show = (next: 0 | 1) => {
+      facing = next;
+      pass.setAttribute("aria-pressed", next ? "true" : "false");
+    };
+    const flip = (direction?: 1 | -1) => show(scene ? scene.turn(direction) : facing ? 0 : 1);
+    const ring = () => scene?.ring(pass.matches(":focus-visible"));
+    // A click that reaches the pass is the keyboard's or assistive technology's: a press's own click is swallowed (press.ts).
+    const click = () => flip();
+    const arrows = (event: KeyboardEvent) => {
+      if (!scene || (event.key !== "ArrowLeft" && event.key !== "ArrowRight") || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      flip(event.key === "ArrowRight" ? -1 : 1);
+    };
+    pass.addEventListener("click", click);
+    pass.addEventListener("keydown", arrows);
+    pass.addEventListener("focus", ring);
+    pass.addEventListener("blur", ring);
+    // The flat pass is held and pulled by the same press module as the scene's card: it follows a pull down a little,
+    // giving as it goes, and springs home when let go. Only its card (or, turned, its back) takes a press (pass.css).
+    element.style.setProperty("--home-ease", passHome.easing);
+    element.style.setProperty("--home-time", `${passHome.duration}ms`);
+    const pull = (px: number) => pass.style.setProperty("--pull", `${px.toFixed(1)}px`);
+    const flat = handlePresses([card, back], () => card.offsetWidth, {
+      hold: () => (element.dataset.pulling = ""),
+      move: (press) => pull(Math.min(FLAT_REACH * card.offsetWidth, Math.max(0, press.dy) ** 0.82)),
+      pull: flipLights,
+      tap: () => flip(),
+      release: () => {
+        delete element.dataset.pulling;
+        pull(0);
+      },
+    });
 
     // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`, or
     // slow; the scene adds what a frame cost, `data-lanyard-frame`). Waiting, loading and 3d keep the printed passes
@@ -43,15 +92,16 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     const clear = () => {
       cancelPaint?.();
       cancelPaint = undefined;
-      dispose?.();
-      dispose = undefined;
+      scene?.dispose();
+      scene = undefined;
       delete element.dataset.lanyardFrame;
+      show(facing);
     };
     let slow = 0;
     // The print waits unseen from here, unless the scene cannot draw at all.
     const wait = () => {
       if (cannot) fail(cannot);
-      else if (!dispose && !loading) element.setAttribute("data-lanyard", "waiting");
+      else if (!scene && !loading) element.setAttribute("data-lanyard", "waiting");
     };
     const rearm = () => {
       clear();
@@ -61,7 +111,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     };
     const start = () => {
       cancelPaint = undefined;
-      if (!wanted() || dispose || loading) return;
+      if (!wanted() || scene || loading) return;
       // A stage hidden by CSS stays unmounted until it has non-zero layout dimensions.
       if (!element.offsetWidth || !element.offsetHeight) return;
       if (cannot) return fail(cannot);
@@ -70,7 +120,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       loading = true;
       // A scene that takes this long to arrive shows the print meanwhile; it still takes over when it draws.
       slow = window.setTimeout(() => element.dataset.lanyard === "loading" && (element.dataset.lanyard = "slow"), SLOW_MS);
-      const needsFoil = passes.some((pass) => Boolean(pass.querySelector(".pass__holo")));
+      const needsFoil = Boolean(pass.querySelector(".pass__holo"));
       Promise.all([
         import("./scene"),
         loadImage(WEBBING_URL, TEXTURE_WAIT),
@@ -80,23 +130,32 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           if (!wanted()) return undefined;
           return mountLanyard({
             stage: element,
-            passes,
+            pass,
             textures: { webbing, foil },
+            facing: () => facing,
             isWanted: wanted,
-            onReady: () => wanted() && (element.dataset.lanyard = "3d"),
+            onReady: () => {
+              if (!wanted()) return;
+              // The scene takes over from the flat pass, mid-pull or not.
+              flat.letGo();
+              element.dataset.lanyard = "3d";
+            },
             onHide: rearm,
             onContextLost: () => {
               clear();
               if (wanted()) fail("WebGL context lost");
             },
+            onTap: () => flip(),
+            onPull: flipLights,
           });
         })
-        .then((stop) => {
+        .then((mounted) => {
           loading = false;
           clearTimeout(slow);
-          if (!stop) return rearm();
-          if (wanted()) dispose = stop;
-          else stop();
+          if (!mounted) return rearm();
+          if (!wanted()) return mounted.dispose();
+          scene = mounted;
+          ring();
         })
         .catch((error: unknown) => {
           loading = false;
@@ -105,7 +164,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
         });
     };
     const scheduleStart = () => {
-      if (cancelPaint || !wanted() || dispose || loading) return;
+      if (cancelPaint || !wanted() || scene || loading) return;
       // Let the first frame paint cleanly before starting three.js chunk + texture fetches.
       cancelPaint = afterPaint(start);
     };
@@ -140,6 +199,13 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       clearTimeout(slow);
       near.disconnect();
       still.removeEventListener("change", changed);
+      pass.removeEventListener("click", click);
+      pass.removeEventListener("keydown", arrows);
+      pass.removeEventListener("focus", ring);
+      pass.removeEventListener("blur", ring);
+      pass.style.removeProperty("--pull");
+      flat.dispose();
+      delete element.dataset.pulling;
       clear();
       delete element.dataset.lanyard;
       delete element.dataset.lanyardError;

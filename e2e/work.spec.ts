@@ -142,12 +142,6 @@ test.describe("Work: the panels", () => {
     for (const { pairs } of workPanels.roles) for (const pair of pairs) await expect(section(page)).toContainText(pair.value);
   });
 
-  test("the BNP Paribas staff pass in the opening lands on its employer's panel", async ({ page }) => {
-    await page.locator('.opening a.pass[href="#bnp-paribas"]').click();
-    await expect(page).toHaveURL(/#bnp-paribas$/);
-    await expect(panel(page, "bnp-paribas")).toBeInViewport();
-  });
-
   test("a Role story's ← Work lands on this section, its heading on screen", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
     await page.locator("article").getByRole("link", { name: "Work", exact: true }).first().click();

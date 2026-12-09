@@ -239,8 +239,12 @@ test.describe("contrast and focus rings on every page", () => {
           const focused = await page.evaluate(() => {
             const element = document.activeElement as HTMLElement | null;
             if (!element || element === document.body) return null;
-            const style = getComputedStyle(element);
-            const ring = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+            // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned).
+            const ringed = (part: Element) => {
+              const style = getComputedStyle(part);
+              return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+            };
+            const ring = [element, ...element.querySelectorAll(".pass__card, .pass__back")].some(ringed);
             return { name: (element.getAttribute("aria-label") ?? element.textContent ?? element.tagName).trim().slice(0, 40), ring };
           });
           if (!focused) break;

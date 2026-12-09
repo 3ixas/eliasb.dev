@@ -28,7 +28,7 @@ export const withScene = (page: Page) =>
       delete relaxed.failIfMajorPerformanceCaveat;
       return (getContext as (...args: unknown[]) => unknown).call(this, kind, relaxed);
     } as typeof getContext;
-    // The scene times one frame, read back once drawn, and keeps the printed passes if it is slow, as software rendering is;
+    // The scene times its frames, read back once drawn, and keeps the printed pass if they are slow, as software rendering is;
     // here the draws themselves are skipped, so a frame costs nothing.
     for (const name of ["readPixels", "drawArrays", "drawElements", "drawArraysInstanced", "drawElementsInstanced", "drawRangeElements"] as const) {
       WebGL2RenderingContext.prototype[name] = () => {};

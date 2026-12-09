@@ -478,7 +478,7 @@ test.describe("Esc between decode and the view transition cancels the pending op
 
   for (const { route, trigger, reachable } of cases) {
     test(`${route}: the dialog never opens, focus stays on the trigger and the page stays clickable`, async ({ page }) => {
-      // Both routes hang a 3D staff pass (lanyard.spec). CI's WebKit builds it on the processor before it can tell it is slow
+      // Both routes hang a 3D staff pass (pass.spec). CI's WebKit builds it on the processor before it can tell it is slow
       // and keep the print, which freezes the page through the polls below (#562). The pass plays no part here.
       await withoutScene(page);
       await page.goto(route);

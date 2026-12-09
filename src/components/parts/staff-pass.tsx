@@ -4,20 +4,22 @@ import { siteName } from "@/content/site";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passName } from "@/content/stretch/pass-name";
-import { passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
+import { dateEnds, passBackNote, passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
+import { PassBack } from "./pass-back";
 import type { PanelColours } from "@/content/stretch/story";
 
 /**
  * A staff pass (DESIGN.md "The staff pass", R-12): a printed CR80 card hanging from a two-ply lanyard by a metal clip
  * whose legs pass through the slot. Top to bottom it prints the employer's band, the portrait with the name, role and
  * dates and the status with a barcode: who and when, never results, which Work draws (#493). The current pass is in colour with a hologram; a returned one is
- * greyscale. It keeps its printed colours in both themes. The drawing is hidden from assistive technology; the pass's
- * name is its print. With `href` it is a link (the homepage's, to its employer in Work); without, it is an image (a Role
- * story's own pass, which has nowhere further to go). Sizes inside are in em of the card's width ÷ 14.5 (pass.css).
+ * greyscale. It keeps its printed colours in both themes. Its back is drawn (PassBack). The pass is a button that turns
+ * over: `aria-pressed` says whether its back shows, and the rail it hangs in (PassLight, lanyard.ts) turns it and lets
+ * it be held and pulled. The drawing is hidden from assistive technology; the pass's name is its print, and its
+ * description what its back holds. Sizes inside are in em of the card's width ÷ 14.5 (pass.css).
  */
-export function StaffPass({ slug, href, lead = false, priority = false }: { slug: RoleStorySlug; href?: string; lead?: boolean; priority?: boolean }) {
+export function StaffPass({ slug, lead = false, priority = false }: { slug: RoleStorySlug; lead?: boolean; priority?: boolean }) {
   const { role, dates, panel } = roleStories[slug];
-  return <PassCard id={slug} name={passName(slug)} record={passRecords[slug]} hang={passHang[slug]} role={role} dates={dates} panel={panel} href={href} lead={lead} priority={priority} />;
+  return <PassCard id={slug} name={passName(slug)} record={passRecords[slug]} hang={passHang[slug]} role={role} dates={dates} panel={panel} lead={lead} priority={priority} />;
 }
 
 type PassCardProps = {
@@ -29,20 +31,19 @@ type PassCardProps = {
   role: string;
   dates: string;
   panel: PanelColours;
-  href?: string;
   lead?: boolean;
   priority?: boolean;
 };
 
 /** The pass from the values it prints, so a fixture can print any values through the same markup. */
-export function PassCard({ id, name, record, hang, role, dates, panel, href, lead = false, priority = false }: PassCardProps) {
+export function PassCard({ id, name, record, hang, role, dates, panel, lead = false, priority = false }: PassCardProps) {
   const { short, lanyard } = record;
   const { state, tilt } = hang;
   const slug = id;
   const style = { "--field": panel.field, "--band-ink": panel.ink, "--lanyard": lanyard, "--tilt": `${tilt}deg` } as CSSProperties;
-  const Tag = href ? "a" : "div";
+  const [from, to] = dateEnds(dates);
   return (
-    <Tag className={lead ? "pass pass--lead" : "pass"} {...(href ? { href } : { role: "img" })} style={style} data-state={state} aria-label={name}>
+    <button type="button" className={lead ? "pass pass--lead" : "pass"} style={style} data-state={state} aria-label={name} aria-pressed="false" aria-describedby={`${id}-back`}>
       <span className="pass__lanyard" aria-hidden="true">
         <i />
         <i />
@@ -84,6 +85,10 @@ export function PassCard({ id, name, record, hang, role, dates, panel, href, lea
         </span>
         <i className="pass__sheen" />
       </span>
-    </Tag>
+      <PassBack id={slug} from={from} to={to} field={panel.field} current={state === "current"} />
+      <span id={`${id}-back`} hidden>
+        {passBackNote(from, to, 0)}
+      </span>
+    </button>
   );
 }
