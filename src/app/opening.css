@@ -1,8 +1,8 @@
 /*
  * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" 2, R-11 and R-44; components/site/opening.tsx):
  * the opening line, its supporting line and primary actions at the left, and one current BNP Paribas Staff pass hanging
- * from the header's hairline at the right. One screen tall on desktop, so nothing of Work shows before a scroll. Under
- * 960 px the text and actions stack above a quiet rail hairline from which the single pass hangs cleanly.
+ * from the header's hairline at the right. One screen tall on desktop, so nothing of Work shows before a scroll. At
+ * 1024 px and under the text and actions stack above a quiet rail hairline, with 324 px kept under it for the pass.
  */
 
 .opening {
@@ -29,13 +29,40 @@
   text-wrap: balance;
 }
 
-/* BNP Paribas's green as a mark: an underline under the name only. */
+/* The marked phrases keep a line each: the bank's name from 360 px, "products of my own." from 420 px, where a reader's
+   own wider letter spacing (WCAG 1.4.12) still fits it. */
 .opening__employer {
-  background: linear-gradient(var(--green), var(--green)) 0 96% / 100% 0.06em no-repeat;
+  white-space: nowrap;
+}
+@media (min-width: 420px) {
+  .opening__own {
+    white-space: nowrap;
+  }
+}
+
+/* BNP Paribas is underlined by hand: a pen line in the bank's green, drawn by the arrival. */
+.opening__employer {
+  position: relative;
+}
+.opening__pen {
+  position: absolute;
+  inset: auto 0 -0.02em;
+  height: 0.2em;
+  background: var(--green);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.4C40 5.4 86 4.1 128 4.5c26 .3 48 1.5 69 2.7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  transform-origin: left;
+  pointer-events: none;
 }
 
 .opening__own {
   color: var(--cobalt);
+}
+
+@media (max-width: 359px) {
+  .opening__employer {
+    white-space: normal;
+  }
 }
 
 .opening__support {
@@ -53,16 +80,48 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 22px;
   margin-top: 28px;
 }
 
-/* The shared .pass-rail in parts.css handles the hanging pass's alignment, hairline clip and phone drop. */
-@media (max-width: 959.98px) {
+/* Say hello: the page's cobalt link, with a 44 px target. */
+.opening__hello {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  border-radius: 6px;
+  color: var(--cobalt);
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
+}
+.opening__hello:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The shared .pass-rail in parts.css handles the hanging pass's alignment, hairline clip and phone drop; the opening
+   stacks from 1024 px down, so it draws its own rail hairline there. */
+@media (max-width: 1024px) {
   .opening {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     min-height: 0;
+  }
+
+  .opening__rail {
+    min-height: 324px;
+    padding-bottom: 24px;
+    border-top: 1px solid var(--hair);
+  }
+
+  .opening__rail .pass {
+    --drop: 112px;
   }
 
   .opening__text {
@@ -74,7 +133,7 @@
   }
 }
 
-@media (max-width: 719.98px) {
+@media (max-width: 720px) {
   .opening__text {
     padding: 32px 0 28px;
   }
@@ -106,7 +165,7 @@
     animation: arrive-fade 0.36s ease backwards;
     animation-delay: calc(0.2s + var(--w) * 40ms);
   }
-  :root[data-arrive] .opening__employer {
+  :root[data-arrive] .opening__pen {
     animation: arrive-pen 0.5s var(--out) 0.62s backwards;
   }
   :root[data-arrive] .opening__support {
@@ -119,15 +178,15 @@
      printed (no WebGL, or a scene too slow to come): while the 3D scene loads it measures the printed pass's place, and
      then hangs its own (pass.css), so the drop stays off both. */
   :root[data-arrive] .opening .lanyard:is([data-lanyard="failed"], [data-lanyard="slow"]) .pass {
-    --drop: 0.6s;
+    --arrive-drop: 0.6s;
     animation:
-      arrive-drop 0.42s cubic-bezier(0.55, 0, 0.9, 0.45) var(--drop) backwards,
-      pass-swing 1.8s cubic-bezier(0.3, 1.35, 0.4, 1) calc(var(--drop) + 0.42s) backwards;
+      arrive-drop 0.42s cubic-bezier(0.55, 0, 0.9, 0.45) var(--arrive-drop) backwards,
+      pass-swing 1.8s cubic-bezier(0.3, 1.35, 0.4, 1) calc(var(--arrive-drop) + 0.42s) backwards;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1025px) {
   :root[data-arrive] .opening .lanyard:is([data-lanyard="failed"], [data-lanyard="slow"]) .pass {
-    --drop: 0.42s;
+    --arrive-drop: 0.42s;
   }
 }
 @keyframes arrive-line {
@@ -156,11 +215,19 @@
 }
 @keyframes arrive-pen {
   from {
-    background-size: 0% 0.06em;
+    transform: scaleX(0);
   }
 }
 @keyframes arrive-drop {
   from {
     translate: 0 calc(-100% - 120px);
+  }
+}
+
+/* Forced colours: the pen line takes the text's colour. */
+@media (forced-colors: active) {
+  .opening__pen {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }

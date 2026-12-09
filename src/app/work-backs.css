@@ -11,6 +11,11 @@
   initial-value: 0;
 }
 
+/* The back shows as it turns (objects.css shows it once round), staged in by each picture below. */
+[data-open] > .under {
+  visibility: visible;
+}
+
 .under__h {
   max-width: calc(20ch + 72px);
   margin: 0;
@@ -739,9 +744,81 @@
   }
 }
 
+/* Forced colours: the backs keep their drawings. What was in the text colour or grey, what changed in the highlight;
+   the figures' own numbers take the system's text again. */
 @media (forced-colors: active) {
   .flip-cells,
   .lids {
     display: none;
+  }
+  .ud-bnp__phases li::before,
+  .ud-bnp__phases li::after,
+  .ud-bnp__engine i,
+  .ud-bnp__token,
+  .ud-jov__cards i,
+  .ud-jov__mods i,
+  .ud-jov__tree,
+  .ud-jov__req,
+  .ud-lat i,
+  .ud-opt__grid i,
+  .ud-opt__bar u::before,
+  .ud-opt__bar i {
+    forced-color-adjust: none;
+  }
+  .ud-lat b,
+  .ud-opt__bar b {
+    forced-color-adjust: auto;
+  }
+  .ud-bnp__phases li::before,
+  .ud-jov__cards i {
+    background: CanvasText;
+  }
+  .ud-bnp__phases li::after {
+    box-shadow: none;
+    outline: 2px solid Highlight;
+  }
+  .ud-bnp__engine i,
+  .ud-lat i {
+    background: GrayText;
+  }
+  .ud-bnp__engine i.is-lit,
+  .ud-bnp__token,
+  .ud-jov__req,
+  .ud-lat i + i,
+  .ud-opt__bar i {
+    background: Highlight;
+    box-shadow: none;
+  }
+  .ud-jov__mods i {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .ud-jov__branches path {
+    stroke: GrayText;
+  }
+  .ud-jov__nodes circle {
+    fill: GrayText;
+  }
+  .ud-jov__path {
+    stroke: Highlight;
+  }
+  .ud-jov__leaf {
+    fill: Highlight;
+  }
+  .ud-opt__grid i {
+    border-color: GrayText;
+    background: Canvas;
+  }
+  .ud-opt__grid i.is-was {
+    border-color: CanvasText;
+    background: CanvasText;
+  }
+  .ud-opt__grid i.is-gain {
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: none;
+  }
+  .ud-opt__bar u::before {
+    border-color: GrayText;
   }
 }

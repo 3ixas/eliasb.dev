@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type CSSProperties } from "react";
 import { ObjectArt } from "@/components/parts/object-art";
-import { useVisit } from "@/components/parts/visit";
+import { useFound } from "@/components/parts/visit";
 import { findKeys } from "@/content/stretch/finds";
 import { passBackNote } from "@/content/stretch/staff-pass";
 
@@ -44,7 +44,7 @@ const round = (value: number) => Math.round(value * 100) / 100;
  */
 export function PassBack({ id, from, to, field, current }: { id: string; from: string; to: string; field: string; current: boolean }) {
   const now = useSyncExternalStore(unchanging, thisMonth, () => null);
-  const { found } = useVisit();
+  const found = useFound();
   if (now === null) return <span className="pass__back" aria-hidden="true" />;
   const first = monthOf(from);
   const last = current ? now : monthOf(to);
@@ -148,7 +148,7 @@ export function PassBack({ id, from, to, field, current }: { id: string; from: s
 
 /** A pass's description (its back, for assistive technology): its dates, and how many of the seven the visit has found. */
 export function PassBackNote({ id, from, to }: { id: string; from: string; to: string }) {
-  const { found } = useVisit();
+  const found = useFound();
   return (
     <span id={id} hidden>
       {passBackNote(from, to, found.length)}
@@ -158,7 +158,7 @@ export function PassBackNote({ id, from, to }: { id: string; from: string; to: s
 
 /** With all seven found, the pass wears them, pinned to its band like enamel pins: three over four, in their order. */
 export function PassPins() {
-  const { found } = useVisit();
+  const found = useFound();
   if (found.length < findKeys.length) return null;
   return (
     <span className="pass__pins" aria-hidden="true">

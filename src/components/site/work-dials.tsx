@@ -43,7 +43,7 @@ export function Clock({ least, most }: { least: number; most: number }) {
     const angle = ((minute + 0.5) * Math.PI) / 30;
     const fifth = minute % 5 === 4;
     if (minute < least) return { angle, from: fifth ? 17 : 19.5, to: 26.5, className: "is-on", at: minute };
-    if (minute < most) return { angle, from: 22.5, to: 26.5, className: "is-on is-unsure", at: minute };
+    if (minute < most) return { angle, from: 22.5, to: 26.5, className: "is-on", at: minute };
     return { angle, from: fifth ? 23 : 25, to: 26.5 };
   });
   return (

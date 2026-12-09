@@ -463,7 +463,7 @@
 .plate__pic--optegra {
   --k0: clamp(0, calc(var(--a, 1) / 0.42), 1);
   --pl: clamp(0, calc((var(--a, 1) - 0.34) / 0.66), 1);
-  --lx: calc(clamp(0, var(--pl) / 0.7, 1) * clamp(0, var(--pl) / 0.7, 1) * (3 - 2 * clamp(0, var(--pl) / 0.7, 1)));
+  --lw: calc(clamp(0, var(--pl) / 0.7, 1) * clamp(0, var(--pl) / 0.7, 1) * (3 - 2 * clamp(0, var(--pl) / 0.7, 1)));
   --lr: calc(clamp(0, (var(--pl) - 0.74) / 0.26, 1) * clamp(0, (var(--pl) - 0.74) / 0.26, 1) * (3 - 2 * clamp(0, (var(--pl) - 0.74) / 0.26, 1)));
 }
 .plate__pic--optegra[data-asm-state="assembling"] {
@@ -480,7 +480,7 @@
   overflow: hidden;
   border-radius: 10px;
   pointer-events: none;
-  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px)) translateX(calc(var(--lx) * 100%));
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px)) translateX(calc(var(--lw) * 100%));
 }
 .plate__pic--optegra[data-asm-state="assembling"]:not([data-open]) .opt-fog {
   display: block;
@@ -491,14 +491,14 @@
   width: 100%;
   height: 100%;
   filter: blur(6px);
-  transform: translateX(calc(var(--lx) * -100%)) scale(1.03);
+  transform: translateX(calc(var(--lw) * -100%)) scale(1.03);
 }
 .opt-lens {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  transform: translate(calc((1 - var(--lr)) * (2.5% + var(--lx) * 82%) + var(--lr) * var(--lens-x)), calc((1 - var(--lr)) * 29.5% + var(--lr) * var(--lens-y)));
+  transform: translate(calc((1 - var(--lr)) * (2.5% + var(--lw) * 82%) + var(--lr) * var(--lens-x)), calc((1 - var(--lr)) * 29.5% + var(--lr) * var(--lens-y)));
 }
 .plate__pic--optegra[data-asm-state="assembling"] .opt-lens {
   opacity: clamp(0, calc((var(--a, 1) - 0.28) / 0.1), 1);
@@ -722,7 +722,6 @@
 
 @media (max-width: 1024px) {
   .plate {
-    --from: -28px;
     row-gap: 22px;
     margin-bottom: 88px;
   }
@@ -824,5 +823,73 @@
   .iris {
     width: 80px;
     height: 80px;
+  }
+}
+
+/* Reduced motion: Run again keeps its place when pressed, and a picture's name steps aside at once. */
+@media (prefers-reduced-motion: reduce) {
+  .plate__again:active {
+    transform: none;
+  }
+  .plate:not(.plate--a) .plate__name {
+    transition: none;
+  }
+}
+
+/* Forced colours: the figures keep their data. What was, or is unsure, in grey; what it took in the text colour; the
+   after side in the highlight. */
+@media (forced-colors: active) {
+  .cal > i,
+  .cal__rings i,
+  .clock,
+  .lap,
+  .iris,
+  .jt__f {
+    forced-color-adjust: none;
+  }
+  .cal > i {
+    box-shadow: none;
+    border: 1px solid GrayText;
+  }
+  .cal > i.is-x,
+  .pics__one:not(.pics__one--soft) .cal > i.is-x {
+    background: CanvasText;
+  }
+  .cal__rings i {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .clock__face,
+  .clock line,
+  .lap line,
+  .iris line {
+    stroke: GrayText;
+  }
+  .clock line.is-on,
+  .lap line.is-on,
+  .lap .lap__hand,
+  .iris line.is-was {
+    stroke: CanvasText;
+  }
+  .iris line.is-gain {
+    stroke: Highlight;
+  }
+  .clock__pin,
+  .iris__pupil {
+    fill: CanvasText;
+  }
+  .iris__glint {
+    fill: Canvas;
+  }
+  .jt__f {
+    box-shadow: none;
+    outline: 1.5px solid CanvasText;
+    outline-offset: -1.5px;
+  }
+  .jt__f::before {
+    background: CanvasText;
+  }
+  .jt__f.is-saved {
+    outline: 1.5px dashed GrayText;
   }
 }

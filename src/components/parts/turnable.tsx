@@ -8,6 +8,8 @@ import { finds, foundLine, objectName, type FindKey } from "@/content/stretch/fi
 /** How the turn eases: slow at both ends opening, quick away closing. */
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
+/** How far a closed picture turns under a resting mouse: a hint of its back, never a turn. */
+const PEEK = 0.07;
 
 /**
  * A picture with a drawn back (DESIGN.md "Pictures", "Finds"): a small object of its own sits in the picture, and
@@ -137,15 +139,18 @@ export function Turnable({
     if (!box || !object_) return;
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const able = (event: PointerEvent) => event.pointerType === "mouse" && mouse.matches && !reduced.matches;
+    // Only a closed picture peeks: a turn back that is still under way (the object slides out from under the pointer as it
+    // closes) runs to its end at its own pace.
+    const peeking = (event: PointerEvent) =>
+      event.pointerType === "mouse" && mouse.matches && !reduced.matches && object_.getAttribute("aria-expanded") === "false" && state.rv <= PEEK;
     const lean = (event: PointerEvent) => {
-      if (able(event) && object_.getAttribute("aria-expanded") === "false") go(0.07, 2600, easeOut);
+      if (peeking(event)) go(PEEK, 2600, easeOut);
     };
     const settle = (event: PointerEvent) => {
-      if (able(event) && object_.getAttribute("aria-expanded") === "false") go(0, 2600, easeOut);
+      if (peeking(event)) go(0, 2600, easeOut);
     };
     const light = (event: PointerEvent) => {
-      if (!able(event)) return;
+      if (event.pointerType !== "mouse" || !mouse.matches || reduced.matches) return;
       const frame = box.getBoundingClientRect();
       box.style.setProperty("--lx", ((event.clientX - frame.left) / frame.width).toFixed(3));
       box.style.setProperty("--ly", ((event.clientY - frame.top) / frame.height).toFixed(3));
@@ -177,7 +182,7 @@ export function Turnable({
         </span>
         <span className="sr-only">{objectName(subject, open)}</span>
       </button>
-      <div ref={backBox} className="under" id={backId}>
+      <div ref={backBox} className="under" id={backId} inert={!open}>
         {back}
       </div>
       <span className="sr-only" role="status">

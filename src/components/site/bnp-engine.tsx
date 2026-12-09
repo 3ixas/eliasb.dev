@@ -80,7 +80,7 @@ export function RunAgain() {
  * faint behind; from ten, the walks ending at the 10th, 50th and 90th percentiles over them; their endpoints stacked in
  * bands at the right edge; and one price, dashed, at their mean, with Today and Horizon under the plot.
  */
-function paint(canvas: HTMLCanvasElement, run: Simulation, count: number) {
+function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats: Stats) {
   const context = canvas.getContext("2d");
   const { width, height } = canvas.getBoundingClientRect();
   if (!context || width < 1 || height < 1) return;
@@ -137,10 +137,9 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number) {
     }
     const done = Math.max(1, whole);
     const ends = run.ends.slice(0, done);
-    const order = ends.map((end, walk) => [end, walk] as const).sort((a, b) => a[0] - b[0]);
     if (whole >= 10) {
       line(0.95, 1.8);
-      for (const share of [0.1, 0.5, 0.9]) trace(run.walks[order[Math.min(order.length - 1, Math.floor(share * order.length))][1]], SIM.steps, 1);
+      for (const walk of stats.featured) trace(run.walks[walk], SIM.steps, 1);
     }
     // Endpoints, a dot for every one, two or ten walks, stacked in bands at the right edge.
     const bands = 14;
@@ -160,7 +159,7 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number) {
       }
     });
     // One price: dashed at the mean of the walks so far.
-    const mean = y(statsOf(run, done).meanHeight);
+    const mean = y(stats.meanHeight);
     line(1, 2, [6, 5]);
     context.beginPath();
     context.moveTo(padL, mean);
@@ -219,13 +218,15 @@ export function BnpSimulation({ description }: { description: string }) {
     let counted = 0;
     let current = MOST;
     let playing = 0;
+    let saying = 0;
     let alive = true;
 
     const show = (count: number, force = false) => {
       if (!force && Math.abs(count - shown) < 1e-3) return;
       shown = count;
-      paint(element, run, count);
-      readout(statsOf(run, count)).forEach((text, index) => {
+      const stats = statsOf(run, count);
+      paint(element, run, count, stats);
+      readout(stats).forEach((text, index) => {
         const value = values.current[index];
         if (value && value.textContent !== text) value.textContent = text;
       });
@@ -265,7 +266,8 @@ export function BnpSimulation({ description }: { description: string }) {
         const stats = statsOf(run, walks);
         // Emptied first, so the same line twice is still read.
         setSaid("");
-        requestAnimationFrame(() => setSaid(copy.settled(grouped.format(walks), stats.change, stats.spread)));
+        cancelAnimationFrame(saying);
+        saying = requestAnimationFrame(() => setSaid(copy.settled(grouped.format(walks), stats.change, stats.spread)));
       };
       cancelAnimationFrame(playing);
       if (reduced.matches) return settle();
@@ -304,6 +306,7 @@ export function BnpSimulation({ description }: { description: string }) {
       alive = false;
       cancelAnimationFrame(queued);
       cancelAnimationFrame(playing);
+      cancelAnimationFrame(saying);
       resized.disconnect();
       unseed();
       engine?.register(null);

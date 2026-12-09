@@ -29,6 +29,11 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
   copy.style.animation = "none";
   copy.style.transition = "none";
   copy.style.opacity = "1";
+  // Its pins and sockets are printed where they rest, not caught part way through their own entrance (pass.css).
+  copy.querySelectorAll<HTMLElement | SVGElement>("*").forEach(({ style }) => {
+    style.animation = "none";
+    style.transition = "none";
+  });
   // The copy hangs outside its rail, so it keeps the card width the rail gave it (the opening's are smaller, #493).
   copy.style.setProperty("--card", getComputedStyle(pass).getPropertyValue("--card"));
   copy.removeAttribute("id");

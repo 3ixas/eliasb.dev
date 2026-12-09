@@ -17,12 +17,14 @@ export type Pair = Measure & { slug: RoleStorySlug; what: string; value: string 
 /** Whose picture an object turns: the employer's short name, as on its pass. */
 const subjectOf = (slug: RoleStorySlug) => passRecords[slug].short;
 
-/** The pairs the pictures draw to scale: each checked against its words and its Role story. */
+const { latency } = workPictures.joveen;
+const { vitals, back } = workPictures.optegra;
+
+/** The pairs the pictures draw to scale, read from the pictures' own amounts and words. */
 export const workPairs: readonly Pair[] = [
-  { slug: "joveen", what: "Key API p95", value: "520 ms → 230 ms", unit: "ms", before: { amount: 520 }, after: { amount: 230 } },
-  { slug: "optegra", what: "Core Web Vitals", value: "62% → 88%", unit: "rate", before: { amount: 62 }, after: { amount: 88 } },
-  { slug: "optegra", what: "p95 page load", value: "−30%", unit: "change", before: { amount: 100 }, after: { amount: 70 } },
-  { slug: "optegra", what: "Consultation conversion", value: "+15%", unit: "change", before: { amount: 100 }, after: { amount: 115 } },
+  { slug: "joveen", what: latency.title, value: `${latency.before.value} → ${latency.after.value}`, unit: "ms", before: { amount: latency.ms.before }, after: { amount: latency.ms.after } },
+  { slug: "optegra", what: vitals.title, value: `${vitals.before.split(" ").at(-1)} → ${vitals.after.value}`, unit: "rate", before: { amount: vitals.rate.before }, after: { amount: vitals.rate.after } },
+  ...back.changes.map(({ what, value, from, to }): Pair => ({ slug: "optegra", what, value, unit: "change", before: { amount: from }, after: { amount: to } })),
 ];
 
 /** Each picture's object: what it is (`finds.ts`), whose picture it turns, and its two names. */

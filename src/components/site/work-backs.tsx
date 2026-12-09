@@ -69,6 +69,7 @@ function Labels({ labels }: { labels: readonly (readonly [string, string])[] }) 
 
 function JoveenBack() {
   const { back } = joveen;
+  const { ms } = joveen.latency;
   const [react, java, mysql] = back.bands;
   return (
     <>
@@ -114,47 +115,47 @@ function JoveenBack() {
           {back.latency.title}
           <em>{back.latency.note}</em>
         </span>
-        {/* Played three times slower: 520 ms over 1.56 s, 230 ms over 0.69 s, each bar to scale. */}
-        <i style={{ "--w": "100%", "--ms": 520, "--d": "1.56s" } as CSSProperties}>
-          <b />
-        </i>
-        <i style={{ "--w": "44.2%", "--ms": 230, "--d": ".69s" } as CSSProperties}>
-          <b />
-        </i>
+        {/* Played three times slower, each bar to scale against the slower. */}
+        {[ms.before, ms.after].map((took) => (
+          <i key={took} style={{ "--w": `${((took / ms.before) * 100).toFixed(1)}%`, "--ms": took, "--d": `${(took * 3) / 1000}s` } as CSSProperties}>
+            <b />
+          </i>
+        ))}
       </div>
     </>
   );
 }
 
+/** A change drawn to scale against the longer of its two lengths: the old one dashed (--was), the new one filled (--w). */
+const bar = ({ from, to }: { from: number; to: number }) => {
+  const scale = Math.max(from, to);
+  return { "--was": `${((from / scale) * 100).toFixed(2)}%`, "--w": `${((to / scale) * 100).toFixed(2)}%` } as CSSProperties;
+};
+
 function OptegraBack() {
   const { back } = optegra;
-  const [load, conversion] = back.changes;
+  const { rate } = optegra.vitals;
   return (
     <>
       <p className="under__h">{back.heading}</p>
       <div className="ud ud-opt" role="img" aria-label={back.description}>
         <div className="ud-opt__grid" aria-hidden="true">
-          <Repeat count={100} kind={(index) => (index < 62 ? { className: "is-was" } : index < 88 ? { className: "is-gain", style: { "--g": index - 62 } as CSSProperties } : undefined)} />
+          <Repeat count={100} kind={(index) => (index < rate.before ? { className: "is-was" } : index < rate.after ? { className: "is-gain", style: { "--g": index - rate.before } as CSSProperties } : undefined)} />
         </div>
         <div className="ud-opt__side" aria-hidden="true">
           <p className="ud-opt__pct">
             <b>{back.passing.value}</b>
             <span>{back.passing.label}</span>
           </p>
-          <div className="ud-opt__bar ud-opt__bar--down">
-            <span>{load.what}</span>
-            <u style={{ "--was": "100%", "--w": "70%" } as CSSProperties}>
-              <i />
-              <b>{load.value}</b>
-            </u>
-          </div>
-          <div className="ud-opt__bar ud-opt__bar--up">
-            <span>{conversion.what}</span>
-            <u style={{ "--was": "86.96%", "--w": "100%" } as CSSProperties}>
-              <i />
-              <b>{conversion.value}</b>
-            </u>
-          </div>
+          {back.changes.map((change) => (
+            <div key={change.what} className={`ud-opt__bar ${change.to < change.from ? "ud-opt__bar--down" : "ud-opt__bar--up"}`}>
+              <span>{change.what}</span>
+              <u style={bar(change)}>
+                <i />
+                <b>{change.value}</b>
+              </u>
+            </div>
+          ))}
         </div>
       </div>
       <Labels labels={back.labels} />

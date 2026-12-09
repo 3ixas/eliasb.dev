@@ -5,7 +5,9 @@
  * docs/content/redesign-copy.md and held both ways by the copy gate; every number is a fact its Role story already
  * tells, and `workPictureProblems` (work-picture-facts.ts) fails when one drifts.
  *
- * Words only, with no runtime imports: the drawn backs' own chunk carries it without the Role stories.
+ * Words only, with no runtime imports: the drawn backs' own chunk carries it without the Role stories. The amounts the
+ * figures draw sit beside their words (numbers, which the copy gate passes over), and work-picture-facts.ts checks
+ * each pair of them against its words and its Role story.
  */
 
 /** One side of a comparison: who or when, and the value written out. */
@@ -68,6 +70,7 @@ export const workPictures = {
       description: "Key API p95, on a stopwatch ticked every 10 milliseconds: 520 ms before, 230 ms after.",
       before: { name: "Before", value: "520 ms" },
       after: { name: "After", value: "230 ms" },
+      ms: { before: 520, after: 230 },
     },
     back: {
       heading: "Under the shop window.",
@@ -83,14 +86,15 @@ export const workPictures = {
       title: "Core Web Vitals pass rate",
       before: "Before 62%",
       after: { name: "After", value: "88%" },
+      rate: { before: 62, after: 88 },
       description: "Core Web Vitals pass rate, as an iris of a hundred ticks: 62 passing before the fixes, 88 after.",
     },
     back: {
       heading: "Measured first, then built.",
       passing: { value: "88%", label: "Core Web Vitals passing" },
       changes: [
-        { what: "p95 page load", value: "−30%" },
-        { what: "Consultation conversion", value: "+15%" },
+        { what: "p95 page load", value: "−30%", from: 100, to: 70 },
+        { what: "Consultation conversion", value: "+15%", from: 100, to: 115 },
       ],
       labels: [
         ["Each fix", "scoped with the engineers, then ticketed"],

@@ -28,10 +28,25 @@ const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
 /** Again's first run: the next seed on from the opening's, a thousand walks. */
 const NEXT_SEED = 7919;
+/** Each object answers a press only once React has attached its handler. */
+const hydrated = async (page: Page) => {
+  for (const slug of slugs) {
+    await expect.poll(() => handle(page, slug).evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+  }
+};
+/** Every picture turned to its back, each back's drawing loaded and shown. */
+const openAll = async (page: Page) => {
+  for (const slug of slugs) {
+    await handle(page, slug).click();
+    await expect(plate(page, slug).locator(".under .ud").first()).toBeVisible();
+  }
+};
+const { optegra: optegraPicture } = workPictures;
 
 test.describe("Work's pictures", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
+    await hydrated(page);
   });
 
   test("a heading and no subheading, then the three pictures in order, each with its name, role and dates, figures and story link", async ({ page }) => {
@@ -58,6 +73,19 @@ test.describe("Work's pictures", () => {
     const iris = plate(page, "optegra").getByRole("img", { name: optegra.vitals.description, exact: true });
     // The Optegra figure reads "Core Web Vitals pass rate · Before 62% · After 88%" (S4).
     expect(squash(await iris.innerText())).toBe("Core Web Vitals pass rate Before 62% After 88%");
+  });
+
+  test("the gallery staggers: from 1025 px BNP Paribas's and Optegra's pictures sit left of their words and Joveen's right; narrower, each picture sits over its words", async ({ page }) => {
+    const boxes = (slug: (typeof slugs)[number]) => Promise.all([plate(page, slug).locator(".plate__pic").boundingBox(), plate(page, slug).locator(".plate__text").boundingBox()]);
+    for (const slug of slugs) {
+      const [picture, text] = await boxes(slug);
+      if (width(page) >= 1025) {
+        if (slug === "joveen") expect(picture!.x, slug).toBeGreaterThanOrEqual(text!.x + text!.width - 1);
+        else expect(text!.x, slug).toBeGreaterThanOrEqual(picture!.x + picture!.width - 1);
+      } else {
+        expect(text!.y + text!.height, slug).toBeGreaterThan(picture!.y + picture!.height);
+      }
+    }
   });
 
   test("no picture says instant rollback", async ({ page }) => {
@@ -117,10 +145,17 @@ test.describe("Work's pictures", () => {
     await expect(found).toHaveText(receiptCopy.found(3));
   });
 
-  test("a press on the back turns it back", async ({ page }) => {
-    await handle(page, "optegra").click();
+  test("each back is described, Optegra's prints its figures, the labels show over 720 px, and a press on the back turns it back", async ({ page }) => {
+    await openAll(page);
+    for (const slug of slugs) {
+      const back = workPictures[slug === "bnp-paribas" ? "bnp" : slug].back;
+      await expect(plate(page, slug).locator(".under").getByRole("img", { name: back.description, exact: true }), slug).toHaveCount(1);
+      if (slug !== "joveen") await expect(plate(page, slug).locator(".under dl"), slug).toBeVisible({ visible: width(page) > 720 });
+    }
     const back = plate(page, "optegra").locator(".under");
-    await expect(back.locator(".ud-opt")).toBeVisible();
+    const { passing, changes } = optegraPicture.back;
+    // "Core Web Vitals passing {88%}", and the two changes, −30% and +15% (D5).
+    expect(squash(await back.locator(".ud-opt").innerText())).toBe(squash(`${passing.value} ${passing.label} ${changes.map(({ what, value }) => `${what} ${value}`).join(" ")}`));
     await back.click();
     await expect(handle(page, "optegra")).toHaveAttribute("aria-expanded", "false");
     await expect(back).toBeHidden();
@@ -135,6 +170,7 @@ test.describe("Work's pictures", () => {
     await expect(sockets).toHaveCount(findKeys.length);
     await expect(sockets.and(page.locator("[data-on]"))).toHaveCount(2);
     await page.reload();
+    await hydrated(page);
     await expect(receipt(page).locator(".receipt__found")).toHaveText(receiptCopy.found(2));
     await expect(pass).toHaveAccessibleDescription(/, 2 found\.$/);
     expect(await sockets.evaluateAll((all) => all.map((socket) => socket.hasAttribute("data-on")))).toEqual(findKeys.map((key) => key === "chip" || key === "eye"));
@@ -142,6 +178,9 @@ test.describe("Work's pictures", () => {
     await handle(page, "bnp-paribas").click();
     await expect(handle(page, "bnp-paribas", true)).toHaveAttribute("aria-expanded", "true");
     await expect(plate(page, "bnp-paribas").getByRole("status")).toHaveText("");
+    // And across pages: the Role story's pass reads the same set.
+    await page.goto("/work/bnp-paribas");
+    await expect(page.locator(".pass").first()).toHaveAccessibleDescription(/, 2 found\.$/);
   });
 
   test("with all seven found the receipt strings them on a thread and the pass wears them as pins", async ({ page }) => {
@@ -169,8 +208,7 @@ test.describe("Work's pictures", () => {
   });
 
   test("no text in Work or the receipt is under 13 px, a back's included, and nothing scrolls sideways", async ({ page }) => {
-    for (const slug of slugs) await handle(page, slug).click();
-    await expect(plate(page, "optegra").locator(".ud-opt")).toBeVisible();
+    await openAll(page);
     const small = await page.locator("section#work, .receipt").evaluateAll((roots) =>
       roots.flatMap((root) =>
         [...root.querySelectorAll<HTMLElement>("*")]
@@ -187,8 +225,7 @@ test.describe("Work's pictures", () => {
   test("has no axe violations with the pictures as they load and with every back open", async ({ page }) => {
     const axe = () => new AxeBuilder({ page }).include("section#work").include(".receipt").analyze();
     expect((await axe()).violations).toEqual([]);
-    for (const slug of slugs) await handle(page, slug).click();
-    await expect(plate(page, "optegra").locator(".ud-opt")).toBeVisible();
+    await openAll(page);
     expect((await axe()).violations).toEqual([]);
   });
 
@@ -197,6 +234,7 @@ test.describe("Work's pictures", () => {
       test.skip(browserName !== "chromium", "Measured in Chromium");
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.reload();
+      await hydrated(page);
       await page.evaluate(() => document.fonts.ready);
       // Figures are drawn for sight and hidden from assistive technology, which the measure skips, so they are measured shown.
       await page.evaluate(() => document.querySelectorAll("#work [aria-hidden='true'], .receipt [aria-hidden='true']").forEach((element) => element.removeAttribute("aria-hidden")));
@@ -218,6 +256,7 @@ test.describe("Work's pictures", () => {
 test.describe("Work's pictures with reduced motion", () => {
   test("each picture, object and back shows its end state from the first frame and keeps it", async ({ page }) => {
     await page.goto("/");
+    await hydrated(page);
     for (const slug of slugs) {
       const picture = plate(page, slug).locator(".plate__pic");
       await expectEndState(
@@ -230,6 +269,8 @@ test.describe("Work's pictures with reduced motion", () => {
       // Turned, it is round at once, with its drawing at its end.
       await expect(picture).toHaveAttribute("data-shown", "");
       await expectEndState(picture, () => picture.evaluate((element) => [getComputedStyle(element).getPropertyValue("--rv").trim(), element.hasAttribute("data-open")]), ["1.000", true]);
+      // The picture's name steps aside at once, and Run again keeps its place when pressed.
+      await expect(plate(page, slug).locator(".plate__name")).toHaveCSS("transition-duration", "0s");
       await page.keyboard.press("Escape");
       await expect(picture).not.toHaveAttribute("data-open", "");
     }
@@ -243,17 +284,28 @@ test.describe("Work's pictures in forced colours", () => {
     test.skip(browserName !== "chromium", "Forced-colours emulation is held on Chromium");
   });
 
-  test("the pictures keep their edge and drawing, the objects their own colours, the backs their words, and the receipt its sockets", async ({ page }) => {
+  test("the pictures keep their edge and drawing, the figures and backs their data, the objects their own colours, and the receipt its sockets", async ({ page }) => {
     await page.goto("/");
-    await handle(page, "optegra").click();
-    await expect(plate(page, "optegra").locator(".ud-opt")).toBeVisible();
-    await expectMarksShow(page, {
+    await hydrated(page);
+    await openAll(page);
+    const colours = await expectMarksShow(page, {
       picture: { selector: "#work .plate__pic", property: "border-top-color" },
       object: { selector: "#work .handle", property: "border-top-color" },
       engine: { selector: "#bnp-paribas canvas", property: "color" },
+      crossed: { selector: "#work .cal > i.is-x", property: "background-color" },
+      tick: { selector: "#work .clock line.is-on", property: "stroke" },
+      frame: { selector: "#joveen .jt__f:not(.is-saved)", property: "outline-color" },
+      was: { selector: "#optegra .iris line.is-was", property: "stroke" },
+      gain: { selector: "#optegra .iris line.is-gain", property: "stroke" },
       back: { selector: "#optegra .under", property: "color" },
+      square: { selector: "#optegra .ud-opt__grid i.is-gain", property: "background-color" },
+      change: { selector: "#optegra .ud-opt__bar i", property: "background-color" },
+      module: { selector: "#joveen .ud-jov__mods i", property: "background-color" },
+      cell: { selector: "#bnp-paribas .ud-bnp__engine i", property: "background-color" },
       socket: { selector: ".receipt .sockets i", property: "border-top-color" },
     });
+    // Before and after stay apart.
+    expect(colours.was[0]).not.toBe(colours.gain[0]);
     for (const object of await page.locator("#work .handle__obj").all()) await expect(object).toHaveCSS("forced-color-adjust", "none");
   });
 });
@@ -280,6 +332,30 @@ test.describe("Work's pictures under resizing", () => {
         };
       });
     await expectStableUnderResize(page, measure, { at });
-    expect(width(page)).toBeGreaterThan(0);
+  });
+});
+
+test.describe("BNP Paribas's engine with motion", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("scrolling through the picture runs ten, a hundred, then a thousand paths, and says nothing", async ({ page }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    await page.goto("/");
+    await hydrated(page);
+    const picture = plate(page, "bnp-paribas");
+    const paths = picture.locator(".readout dd").first();
+    const live = picture.locator("[aria-live='polite']");
+    const end = await picture.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY + window.innerHeight);
+    const seen: number[] = [];
+    for (let top = 0; top <= end; top += 120) {
+      await page.evaluate((y) => window.scrollTo(0, y), top);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      seen.push(Number((await paths.innerText()).replace(/,/g, "")));
+    }
+    await expect(paths).toHaveText("1,000");
+    expect(seen.some((count) => count <= 10), "ten or fewer").toBe(true);
+    expect(seen.some((count) => count > 10 && count <= 100), "tens").toBe(true);
+    expect(seen.some((count) => count > 100 && count < 1000), "hundreds").toBe(true);
+    await expect(live).toHaveText("");
   });
 });

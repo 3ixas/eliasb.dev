@@ -96,7 +96,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 | Comparison: the data load | Description | The competition dashboard’s data load, on a clock a tick a minute: before, 30 to 40 minutes; after, under 5. |
 | Drawn back, heading | Shown | A pricer, a phase at a time, into the engine. |
 | Drawn back, phases | Shown | Grill the problem · Plan · Build test-first · Self-review · Health review |
-| Drawn back, labels | Shown | Each phase · its own scoped agent · The engine · around 70 projects · Integrating a pricer · a couple of days, not two weeks |
+| Drawn back, labels (over 720 px) | Shown | Each phase · its own scoped agent · The engine · around 70 projects · Integrating a pricer · a couple of days, not two weeks |
 | Drawn back | Description | A drawing of the phased agentic workflow: a pricer passes through five phases, each with its own scoped agent, grill the problem, plan, build test-first, self-review and a health review, then drops into an engine of around 70 projects. |
 
 ### The Joveen picture
@@ -120,7 +120,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 | Drawn back, heading | Shown | Measured first, then built. |
 | Drawn back, the hundred squares | Shown | Core Web Vitals passing · 88% |
 | Drawn back, p95 page load and consultation conversion (D5) | Shown | p95 page load · −30% · Consultation conversion · +15% |
-| Drawn back, labels | Shown | Each fix · scoped with the engineers, then ticketed · What to build next · shown by split tests |
+| Drawn back, labels (over 720 px) | Shown | Each fix · scoped with the engineers, then ticketed · What to build next · shown by split tests |
 | Drawn back | Description | A drawing of Optegra’s results. Core Web Vitals passing, drawn as a hundred squares: 62 passing before the performance fixes, 88 after. Beside it, p95 page load falls by 30% and consultation conversion rises by 15%. |
 
 ## Things I make

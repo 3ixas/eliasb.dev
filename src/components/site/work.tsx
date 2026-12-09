@@ -177,7 +177,7 @@ function JoveenPlate() {
           <p className="unit-block__title" aria-hidden="true">
             {latency.title}
           </p>
-          <Pair before={latency.before} after={latency.after} draw={(side) => <Lap ms={side === "before" ? 520 : 230} />} />
+          <Pair before={latency.before} after={latency.after} draw={(side) => <Lap ms={latency.ms[side]} />} />
         </div>
         <StoryLink slug={joveen.slug} at={3} />
       </div>
@@ -219,7 +219,7 @@ function OptegraPlate() {
       <div className="plate__text" data-asm="0.55">
         <Head slug={optegra.slug} />
         <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
-          <Iris was={62} now={88} />
+          <Iris was={vitals.rate.before} now={vitals.rate.after} />
           <div aria-hidden="true">
             <p className="unit-block__title">{vitals.title}</p>
             <p className="iris-fig__v">

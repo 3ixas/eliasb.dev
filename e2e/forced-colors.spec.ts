@@ -96,7 +96,6 @@ test.describe("Forced colours", () => {
 
     await page.goto("/");
     await expectEdge(".opening a.pill");
-    await expectEdge(".opening a.pill--outline");
     await expectEdge("#say-hello .copy-button");
 
     await page.goto("/work/bnp-paribas");

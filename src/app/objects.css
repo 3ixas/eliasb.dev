@@ -157,10 +157,10 @@
   visibility: hidden;
   pointer-events: none;
 }
-[data-open] > .under {
-  visibility: visible;
-}
+/* A back shows once it is turned round (data-shown); while it turns, work-backs.css stages it in with its drawing, so a
+   picture never covers itself with a blank back before that sheet has loaded. */
 [data-shown] > .under {
+  visibility: visible;
   pointer-events: auto;
   cursor: pointer;
 }

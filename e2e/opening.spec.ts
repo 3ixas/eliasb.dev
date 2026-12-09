@@ -11,7 +11,7 @@ import { withoutScene } from "./support/scene";
  * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" 2 and "The staff pass", R-11, R-12 and R-44):
  * the opening line as the page's one h1, its supporting line, primary actions (`Work` and `Say hello`), and one Staff
  * pass — the current BNP Paribas pass — hanging from the header's hairline at the right on desktop and from a quiet
- * rail hairline below the actions under 960 px. No Work picture carries a pass.
+ * rail hairline below the actions at 1024 px and under. No Work picture carries a pass.
  */
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -24,23 +24,34 @@ test.describe("The opening line", () => {
     await page.goto("/");
   });
 
-  test("the page has one h1, the approved opening line, with BNP Paribas underlined in green and its tail in cobalt", async ({ page }) => {
+  test("the page has one h1, the approved opening line, with BNP Paribas pen-underlined in green and its tail in cobalt", async ({ page }) => {
     await expect(heading(page)).toHaveCount(1);
     await expect(heading(page)).toHaveAccessibleName(opening.headline);
     await expect(heading(page)).toHaveText(opening.headline);
     const employer = heading(page).locator(".opening__employer");
     await expect(employer).toHaveText("BNP Paribas");
-    await expect(employer).toHaveCSS("background-image", /linear-gradient/);
     await expect(heading(page).locator(".opening__own")).toHaveText("products of my own.");
-    const cobalt = await page.evaluate(() => {
-      const probe = document.createElement("i");
-      probe.style.color = getComputedStyle(document.documentElement).getPropertyValue("--cobalt");
-      document.body.append(probe);
-      const colour = getComputedStyle(probe).color;
-      probe.remove();
-      return colour;
-    });
-    await expect(heading(page).locator(".opening__own")).toHaveCSS("color", cobalt);
+    const token = (name: string) =>
+      page.evaluate((property) => {
+        const probe = document.createElement("i");
+        probe.style.color = getComputedStyle(document.documentElement).getPropertyValue(property);
+        document.body.append(probe);
+        const colour = getComputedStyle(probe).color;
+        probe.remove();
+        return colour;
+      }, name);
+    // The pen line: a drawn stroke (an SVG mask) in the bank's green under the name.
+    const green = await token("--green");
+    await expect
+      .poll(() =>
+        employer.evaluate((element) => {
+          const pen = getComputedStyle(element.querySelector(".opening__pen")!);
+          return [pen.backgroundColor, /svg/.test(pen.maskImage || pen.webkitMaskImage)];
+        }),
+      )
+      .toEqual([green, true]);
+    await expect(employer).toHaveCSS("white-space", width(page) >= 360 ? "nowrap" : "normal");
+    await expect(heading(page).locator(".opening__own")).toHaveCSS("color", await token("--cobalt"));
     expect(await heading(page).evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Newsreader/);
   });
 
@@ -54,6 +65,9 @@ test.describe("The opening line", () => {
     await expect(actions.nth(0)).toHaveAttribute("href", "#work");
     await expect(actions.nth(1)).toHaveText("Say hello");
     await expect(actions.nth(1)).toHaveAttribute("href", "#say-hello");
+    // Say hello is the page's cobalt link, not a second pill.
+    await expect(actions.nth(1)).toHaveCSS("text-decoration-line", "underline");
+    await expect(actions.nth(1)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const [h1, line, actionsBox] = await Promise.all([
       heading(page).boundingBox(),
       support.boundingBox(),
@@ -102,7 +116,7 @@ test.describe("The first screen", () => {
     });
   }
 
-  test("from 960 px the pass hangs from the header hairline at the right; under 960 px it hangs from a quiet rail hairline below the actions", async ({ page }) => {
+  test("from 1025 px the pass hangs from the header hairline at the right; at 1024 px and under it hangs from a quiet rail hairline below the actions, with 324 px kept for it", async ({ page }) => {
     await page.goto("/");
     await settled(page);
     const [header, text, actions, rail, section, card] = await Promise.all([
@@ -113,7 +127,7 @@ test.describe("The first screen", () => {
       page.locator(".opening").boundingBox(),
       passes(page).first().locator(".pass__card").boundingBox(),
     ]);
-    if (width(page) >= 960) {
+    if (width(page) >= 1025) {
       expect(rail!.x).toBeGreaterThanOrEqual(text!.x + text!.width);
       expect(Math.abs(rail!.y - section!.y)).toBeLessThanOrEqual(1);
       expect(rail!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
@@ -122,6 +136,7 @@ test.describe("The first screen", () => {
       expect(rail!.y).toBeGreaterThanOrEqual(actions!.y + actions!.height);
       expect(card!.y, "card sits cleanly below the rail hairline").toBeGreaterThan(rail!.y);
       await expect(page.locator(".opening__rail")).toHaveCSS("border-top-width", "1px");
+      expect(rail!.height).toBeGreaterThanOrEqual(324);
     }
     await expect(page.locator(".opening__rail")).toHaveCSS("clip-path", /^inset\(0px /);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
@@ -291,11 +306,12 @@ test.describe("The arrival", () => {
     const context = await browser.newContext({ reducedMotion: "no-preference" });
     await withoutScene(context);
     const page = await context.newPage();
-    await page.goto("/");
+    // Read as soon as the document is in: the arrival lifts 3 s after the boot script runs, whatever is still loading.
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const words = page.locator(".opening h1 .opening__word");
     expect(await words.count()).toBeGreaterThan(8);
     await expect(words.first()).toHaveCSS("animation-name", "arrive-fade");
-    await expect(page.locator(".opening__employer")).toHaveCSS("animation-name", "arrive-pen");
+    await expect(page.locator(".opening__pen")).toHaveCSS("animation-name", "arrive-pen");
     // The words are the line, read as one sentence.
     await expect(heading(page)).toHaveAccessibleName(opening.headline);
     await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
@@ -307,7 +323,8 @@ test.describe("The arrival", () => {
     const context = await browser.newContext({ reducedMotion: "no-preference" });
     await withoutScene(context);
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect.poll(() => arriving(page), { message: "the arrival is playing" }).toBe(true);
     await page.keyboard.press("Tab");
     await expect.poll(() => arriving(page)).toBe(false);
     await context.close();

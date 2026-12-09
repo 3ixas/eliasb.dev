@@ -30,7 +30,7 @@ export function ScrollAssembly() {
       ? []
       : [...document.querySelectorAll<HTMLElement>("[data-asm]")].map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
-    const drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
+    let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
 
     const write = (item: (typeof pending)[number], value: number) => {
       if (value === item.written) return;
@@ -65,6 +65,9 @@ export function ScrollAssembly() {
       if (!reduced.matches) return;
       pending.forEach((item) => write(item, 1));
       pending = [];
+      // The pictures stop drifting and rest where the stylesheets put them.
+      drifting.forEach((element) => element.style.removeProperty("--p"));
+      drifting = [];
     };
     const finishFocused = (event: FocusEvent) => {
       const target = event.target instanceof Element ? event.target : null;

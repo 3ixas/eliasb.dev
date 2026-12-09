@@ -54,6 +54,28 @@ export function useVisit(): Visit {
   return useSyncExternalStore(subscribeVisit, snapshot, () => empty);
 }
 
+const foundNow = () => snapshot().found;
+const foundAtFirst = () => empty.found;
+
+/**
+ * The objects found, alone. Pricing paths and flipping flags keep the same list, so a reader of the finds (a pass's
+ * back and pins) does not draw again while an engine counts its paths.
+ */
+export function useFound(): readonly FindKey[] {
+  return useSyncExternalStore(subscribeVisit, foundNow, foundAtFirst);
+}
+
+/** Calls `listener` only when the objects found change; returns the way to stop. */
+export function subscribeFinds(listener: () => void) {
+  let last = snapshot().found;
+  return subscribeVisit(() => {
+    const found = snapshot().found;
+    if (found === last) return;
+    last = found;
+    listener();
+  });
+}
+
 /** Records an object as found; returns how many are found now, or null when it already was. */
 export function find(key: FindKey): number | null {
   const visit = snapshot();
