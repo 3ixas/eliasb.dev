@@ -13,7 +13,7 @@ import { Arrow, Panel, PanelHead } from "@/components/parts/panel";
 import { featuredSlugs, projects } from "@/content/projects";
 import { caseStudies } from "@/content/stretch/case-studies";
 import { roleStories, roleStorySlugs } from "@/content/stretch/role-stories";
-import { workPanels } from "@/content/stretch/work-panels";
+import { workPairs, type Pair } from "@/content/stretch/work-picture-facts";
 import { HeldReadout } from "./held-readout";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -21,8 +21,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 const featured = featuredSlugs.map((slug) => projects.find((project) => project.slug === slug)!);
 const bnpScale = roleStories["bnp-paribas"].figures?.["what-changed"];
 const bnpRows = bnpScale?.kind === "scale" ? bnpScale.rows : [];
-// One pair of each unit the Work panels draw: a latency, minutes with a bound, a rate and a change.
-const pairs = [workPanels.roles[0].pairs[0], workPanels.roles[0].pairs[1], workPanels.roles[1].pairs[0], workPanels.roles[1].pairs[1]];
+// One pair of each unit a comparison draws: a latency, minutes with a bound (Joveen's deploys, from its Role story), a rate and a change.
+const deploys: Pair = { slug: "joveen", what: "Time to deploy", value: "10 min → under 2", unit: "minutes", before: { amount: 10 }, after: { amount: 2, under: true } };
+const pairs = [workPairs[0], deploys, workPairs[1], workPairs[2]];
 const others = projects.filter((project) => !(featuredSlugs as readonly string[]).includes(project.slug));
 
 /**

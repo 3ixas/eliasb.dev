@@ -13,7 +13,7 @@ import type { CaseStudySlug } from "../projects.ts";
 export type BeatProof =
   | { kind: "projects"; projects: readonly CaseStudySlug[] }
   | { kind: "count"; value: number; slices: number }
-  | { kind: "switch"; off: string; on: string; currentPath: string; newPath: string }
+  | { kind: "switch"; off: string; on: string; currentPath: string; newPath: string; said: { on: string; off: string } }
   | { kind: "change"; value: string; percent: number; before: string; after: string };
 
 /** Shortens a full month name ("16 April 2026") to its 3-letter form ("16 Apr 2026") for the compact PRD tray link. */
@@ -61,7 +61,15 @@ export const howIWork: HowIWork = {
       proof:
         "At BNP Paribas, taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for.",
       highlight: "defaults to off",
-      drawn: { kind: "switch", off: "Off", on: "On", currentPath: "Today’s path", newPath: "New cached path" },
+      drawn: {
+        kind: "switch",
+        off: "Off",
+        on: "On",
+        currentPath: "Today’s path",
+        newPath: "New cached path",
+        // Read when it is switched (D2, S10).
+        said: { on: "New path on. Requests are served from the cache.", off: "New path off. Live pricing on today’s path." },
+      },
     },
     {
       habit: "Measure whether it works.",

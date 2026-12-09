@@ -1,9 +1,15 @@
 /*
  * The BNP Paribas simulation's words (DESIGN.md "Figures", #457), on their own so the plot's client code can carry them
  * without the Role stories. They are approved copy: docs/content/redesign-copy.md ("Passes and panels · Work") lists
- * them and verify:copy checks them through `workPanels`.
+ * them and verify:copy checks them; the homepage's BNP Paribas picture reads its labels, readout and settled line here.
  */
 const formatSpread = (spread: number) => `${(spread * 100).toFixed(1)}%`;
+
+/** One price against today's level: "1.2% above today", or level with it when it rounds to nothing. */
+const formatPrice = (change: number) => {
+  const size = Math.abs(change * 100).toFixed(1);
+  return size === "0.0" ? "level with today" : `${size}% ${change > 0 ? "above" : "below"} today`;
+};
 
 export const simulationCopy = {
   title: "How the pricing engines work",
@@ -18,11 +24,8 @@ export const simulationCopy = {
   paths: "Paths",
   spread: "10th–90th spread",
   formatSpread,
-  settled: (paths, change, spread) => {
-    const size = Math.abs(change * 100).toFixed(1);
-    const price = size === "0.0" ? "level with today" : `${size}% ${change > 0 ? "above" : "below"} today`;
-    return `${paths} paths: one price, ${price}; 10th–90th spread ${formatSpread(spread)}.`;
-  },
+  formatPrice,
+  settled: (paths, change, spread) => `${paths} paths: one price, ${formatPrice(change)}; 10th–90th spread ${formatSpread(spread)}.`,
 } as const satisfies {
   title: string;
   start: string;
@@ -34,5 +37,6 @@ export const simulationCopy = {
   paths: string;
   spread: string;
   formatSpread: (spread: number) => string;
+  formatPrice: (change: number) => string;
   settled: (paths: string, change: number, spread: number) => string;
 };

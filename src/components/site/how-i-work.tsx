@@ -90,6 +90,7 @@ function ProofTray({ proof }: { proof: BeatProof }) {
           on={proof.on}
           currentPath={proof.currentPath}
           newPath={proof.newPath}
+          said={proof.said}
           describedBy={SWITCH_DESCRIPTION_ID}
         />
       );

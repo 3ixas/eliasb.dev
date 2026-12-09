@@ -1,13 +1,31 @@
+import { Fragment, type CSSProperties } from "react";
 import { PassLight } from "@/components/parts/pass-light";
 import { StaffPass } from "@/components/parts/staff-pass";
 import { opening, type Run } from "@/content/stretch/opening";
 import { siteCopy } from "@/content/stretch/site-copy";
 
-/** A run of the opening line: BNP Paribas takes its green underline and "products of my own." its cobalt; the rest is plain. */
-function RunView({ run }: { run: Run }) {
-  if (run.mark === "employer") return <span className="opening__employer">{run.text}</span>;
-  if (run.mark === "emphasis") return <span className="opening__own">{run.text}</span>;
-  return run.text;
+/**
+ * The opening line's runs, each word in its own span with its place in the line as --w, so that on a fresh arrival the
+ * line reads in a word at a time (opening.css). BNP Paribas takes its green underline and "products of my own." its
+ * cobalt; the rest is plain. The spaces stay text between the words, so the line reads and wraps as one sentence.
+ */
+function Line({ runs }: { runs: readonly Run[] }) {
+  let word = 0;
+  const words = (text: string) =>
+    text.split(/(\s+)/).map((part, index) =>
+      /^\s*$/.test(part) ? (
+        part
+      ) : (
+        <span key={index} className="opening__word" style={{ "--w": word++ } as CSSProperties}>
+          {part}
+        </span>
+      ),
+    );
+  return runs.map((run, index) => {
+    if (run.mark === "employer") return <span key={index} className="opening__employer">{words(run.text)}</span>;
+    if (run.mark === "emphasis") return <span key={index} className="opening__own">{words(run.text)}</span>;
+    return <Fragment key={index}>{words(run.text)}</Fragment>;
+  });
 }
 
 type MenuItem = (typeof siteCopy.menu)[number];
@@ -26,9 +44,7 @@ export function Opening() {
     <section className="frame opening" aria-labelledby="opening-line">
       <div className="opening__text">
         <h1 id="opening-line" className="opening__line">
-          {opening.headlineRuns.map((run, index) => (
-            <RunView key={index} run={run} />
-          ))}
+          <Line runs={opening.headlineRuns} />
         </h1>
         <p className="opening__support">{opening.support}</p>
         <div className="opening__actions">

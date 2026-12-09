@@ -11,6 +11,9 @@ import { readingIndex } from "@/components/site/use-section-in-view";
  * stages from it; `data-asm-state` reads "assembling" only mid-assembly, so clips and masks never outlive it, and
  * "whole" once it is whole, which it then stays. Focus inside something unassembled finishes it at once.
  *
+ * In the same frame each `[data-drift]` picture gets --p, 0 to 1 as it crosses the screen, which its screenshots read to
+ * travel a little against the scroll; with reduced motion it is not written, and the stylesheets read it as 0.5.
+ *
  * In the same frame it marks the section heading being read with `data-here`, which draws its cobalt line, by the rule
  * the header's links use (`readingIndex`), so the two always agree.
  *
@@ -27,6 +30,7 @@ export function ScrollAssembly() {
       ? []
       : [...document.querySelectorAll<HTMLElement>("[data-asm]")].map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
+    const drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
 
     const write = (item: (typeof pending)[number], value: number) => {
       if (value === item.written) return;
@@ -42,8 +46,13 @@ export function ScrollAssembly() {
       const screen = { height, phone: phone.matches, rest: document.documentElement.scrollHeight - height - window.scrollY };
       const boxes = pending.map(({ element }) => element.getBoundingClientRect());
       const tops = headings.map((heading) => heading.getBoundingClientRect().top);
+      const drifts = drifting.map((element) => element.getBoundingClientRect());
       const here = readingIndex(tops, screen);
       pending.forEach((item, index) => write(item, assemblyProgress(boxes[index], item.kind, screen)));
+      drifting.forEach((element, index) => {
+        const box = drifts[index];
+        element.style.setProperty("--p", Math.min(1, Math.max(0, (height - box.top) / (box.height + height))).toFixed(3));
+      });
       // A thing that has assembled stays whole.
       pending = pending.filter((item) => item.written < 1);
       headings.forEach((heading, index) => heading.toggleAttribute("data-here", index === here));

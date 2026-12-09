@@ -146,7 +146,7 @@ test.describe("The simulation's controls", () => {
     await settled(page, SIM.paths);
   });
 
-  test("Paths sets 10, 100 or 1,000 walks, updates the live tabular 10th–90th spread readout to the sampled percentile gap, and tells a screen reader paths, price and spread", async ({ page }) => {
+  test("Paths sets 10, 100 or 1,000 walks and updates the live tabular 10th–90th spread readout to the sampled percentile gap, and announces nothing (S10)", async ({ page }) => {
     await expect(page.getByRole("group", { name: simulationCopy.paths }).getByRole("button")).toHaveText(["10", "100", "1,000"]);
     await expect(step(page, "100")).toHaveAttribute("aria-pressed", "true");
     const spreadEl = page.locator(".sim__spread");
@@ -165,7 +165,7 @@ test.describe("The simulation's controls", () => {
       const dots = await page.locator(".sim__bin").evaluateAll((elements) => elements.map((element) => element.querySelectorAll("i").length));
       expect(dots).toEqual(run.bins.map((walks) => Math.ceil(walks / per)));
       await expect(spreadEl.locator(".sim__spread-value")).toHaveText(simulationCopy.formatSpread(run.spread));
-      await expect(page.locator(".sim [aria-live='polite']")).toHaveText(simulationCopy.settled(new Intl.NumberFormat("en-GB").format(count), run.change, run.spread));
+      await expect(page.locator(".sim [aria-live='polite']")).toHaveText("");
     }
   });
 
@@ -181,6 +181,8 @@ test.describe("The simulation's controls", () => {
     }, run.mean);
     expect(offset).toBeLessThan(1.5);
     await expect(page.locator(".sim__spread-value")).toHaveText(simulationCopy.formatSpread(run.spread));
+    // Run again's settled run is read out (D4).
+    await expect(page.locator(".sim [aria-live='polite']")).toHaveText(simulationCopy.settled(new Intl.NumberFormat("en-GB").format(SIM.paths), run.change, run.spread));
   });
 
   test("the controls are buttons of at least 44 px, in reading order after the plot", async ({ page }, testInfo) => {

@@ -51,6 +51,7 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
       }),
     );
     const print = paint(card, copy.dataset.state === "returned", foilImage, holo);
+    await paintPins(print.canvas, card);
     paintSlotShadow(print.canvas, card);
     if (!back) throw new Error("The pass has no back to paint");
     return { ...print, back: await paintBack(back, print.canvas.height) };
@@ -354,6 +355,29 @@ async function paintBack(card: HTMLElement, height: number) {
   }
   paintWords(context, card, box, s);
   return canvas;
+}
+
+/** The pins the pass wears once all seven are found (PassPins), each drawn where the band holds it. */
+async function paintPins(canvas: HTMLCanvasElement, card: HTMLElement) {
+  const pins = [...card.querySelectorAll<SVGSVGElement>(".pass__pins svg")];
+  if (!pins.length) return;
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const box = card.getBoundingClientRect();
+  const s = canvas.width / box.width;
+  const drawn = await Promise.all(
+    pins.map(async (svg) => {
+      const rect = svg.getBoundingClientRect();
+      const at = { x: (rect.left - box.left) * s, y: (rect.top - box.top) * s, w: rect.width * s, h: rect.height * s };
+      return { image: await svgImage(svg, at.w, at.h), at };
+    }),
+  );
+  context.save();
+  context.shadowColor = "rgb(0 0 0 / 0.5)";
+  context.shadowBlur = 1.5 * s;
+  context.shadowOffsetY = s;
+  for (const { image, at } of drawn) if (image.naturalWidth) context.drawImage(image, at.x, at.y, at.w, at.h);
+  context.restore();
 }
 
 /**

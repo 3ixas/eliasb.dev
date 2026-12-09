@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { caseStudies } from "../src/content/stretch/case-studies";
+import { receiptCopy } from "../src/content/stretch/finds";
 import { howIWork, shortPrdDate } from "../src/content/stretch/how-i-work";
 import { contrastRatio } from "../src/content/stretch/story";
 import { shownSource, work } from "../src/content/stretch/work";
@@ -277,16 +278,23 @@ test.describe("How I work", () => {
     if (width >= 1440) await expect.poll(async () => Math.abs((await middle(ship.locator(".flag-switch"))) - (await middle(chips.nth(0))))).toBeLessThan(1);
   });
 
-  test("the feature-flag switch toggles with click, Space and Enter, keeps its accessible name, updates aria-checked and moves the active route highlight", async ({ page }) => {
+  test("the feature-flag switch toggles with click, Space and Enter, keeps its accessible name, updates aria-checked, moves the active route highlight, says its state and counts on the receipt", async ({ page }) => {
     const ship = cards(page).nth(2).locator(".card__proof");
     const sw = ship.getByRole("switch", { name: "New cached path" });
     const todayChip = ship.locator(".route-chip").nth(0);
     const newChip = ship.locator(".route-chip").nth(1);
+    const status = ship.getByRole("status");
+    const flags = page.locator(".receipt__part").nth(2);
+    const flag = howIWork.beats.map((beat) => beat.drawn).find((drawn): drawn is Extract<typeof drawn, { kind: "switch" }> => drawn.kind === "switch")!;
 
     await expect(sw).toHaveAttribute("aria-checked", "false");
+    await expect(status).toHaveText("");
+    await expect(flags).toHaveText(receiptCopy.flags("0"));
 
     // Click: Off -> On
     await sw.click();
+    await expect(status).toHaveText(flag.said.on);
+    await expect(flags).toHaveText(receiptCopy.flags("1"));
     await expect(sw).toHaveAttribute("aria-checked", "true");
     await expect(sw).toHaveAccessibleName("New cached path");
     await expect(sw.locator(".flag-switch__label")).toHaveText("On");
@@ -297,6 +305,8 @@ test.describe("How I work", () => {
     await sw.focus();
     await page.keyboard.press("Space");
     await expect(sw).toHaveAttribute("aria-checked", "false");
+    await expect(status).toHaveText(flag.said.off);
+    await expect(flags).toHaveText(receiptCopy.flags("2"));
     await expect(sw).toHaveAccessibleName("New cached path");
     await expect(sw.locator(".flag-switch__label")).toHaveText("Off");
     await expect(todayChip).toHaveAttribute("data-live", "true");

@@ -23,10 +23,12 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
 | Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
 | Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
+| Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
+| Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
 
 ### Still to switch on
 
-Site-wide rows whose parts later slices build: the finds (Take D 4 · Homepage: the opening, Work pictures and the find), the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
+Site-wide rows whose parts later slices build: the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -38,8 +40,6 @@ Site-wide rows whose parts later slices build: the finds (Take D 4 · Homepage: 
 | Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
 | Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
 | A picture that opens large; its dialog | Name | {its description} (view larger) · Larger view |
-| Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
-| Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
 
 ### 404
 
@@ -60,38 +60,68 @@ Site-wide rows whose parts later slices build: the finds (Take D 4 · Homepage: 
 
 ## Opening
 
-| Where | Copy |
-| --- | --- |
-| Opening line (`h1`) | I build pricing and risk engines at BNP Paribas, and *products of my own.* |
-| Supporting line | I’m the team’s only C# engineer, and the engines run on CPU and GPU. I’ve won the bank’s digitisation competition and a Take Ownership award. |
-| Actions | Work · Say hello |
-| Staff pass | Prints who and when only ([#493](https://github.com/3ixas/eliasb.dev/issues/493)): employer, name, role, dates, and status (`Valid · present` or `Returned`). |
+From the Take D deck ("Opening"). The Staff pass prints who and when only ([#493](https://github.com/3ixas/eliasb.dev/issues/493)): employer, name, role, dates and status; its words are Site-wide's. The opening region is named by its line.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Opening line (`h1`) | Shown | I build pricing and risk engines at BNP Paribas, and *products of my own.* |
+| Supporting line | Shown | I’m the team’s only C# engineer, and the engines run on CPU and GPU. I’ve won the bank’s digitisation competition and a Take Ownership award. |
+| Actions | Shown | Work · Say hello |
 
 ## Work
 
-- Heading: Work
-- Subheading: History, then marketing, then code. Each move was towards the work I liked most.
-- BNP Paribas figure: 6 months · from never writing C# to shipping production code
-- Simulation heading: How the pricing engines work
-- Simulation: Today · Horizon · One price
-- Simulation controls: Run again · Paths · 10 · 100 · 1,000 · 10th–90th spread
-- Simulation settled, read to a screen reader when a run settles: {1,000} paths: one price, {1.2}% {above / below} today; 10th–90th spread {87.1}%. · {10} paths: one price, level with today; 10th–90th spread {87.1}%.
-- Simulation caption: Thousands of possible market paths go in; a price and its risk come out.
-- Simulation description: Illustrative simulated paths from today to the horizon, a histogram of where they end on the right edge, and a dashed line at their average, labelled one price.
+From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). The flag sits on BNP Paribas’s picture and the Measure habit on Optegra’s; both are listed under “Where I’m headed and How I work”.
 
-| Comparison | Before | After |
-|---|---|---|
-| Integrating a pricer | Usually · about two weeks | With my phased agentic workflow · a couple of days |
-| The competition dashboard’s data load | Before · 30–40 min | After · under 5 min |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Heading | Shown | Work |
+| Each picture: name, role and dates | Shown | BNP Paribas · Software Engineer · Jul 2025 – now · Joveen · Full Stack Software Engineer · Aug 2024 – Jun 2025 · Optegra · Marketing Executive · Sep 2021 – Aug 2024 |
+| Each picture: story link | Shown | The BNP Paribas story → · The Joveen story → · The Optegra story → |
+| Each picture: its object, and once turned the way back | Name | Look behind the BNP Paribas picture · Turn back the BNP Paribas picture · Look behind the Joveen picture · Turn back the Joveen picture · Look behind the Optegra picture · Turn back the Optegra picture |
 
-| Panel | Pair | Value |
-|---|---|---|
-| Joveen | Key API p95 | 520 ms → 230 ms |
-| Joveen | Time to deploy | 10 min → under 2 |
-| Joveen | Mobile retention | +30% |
-| Optegra | Core Web Vitals | 62% → 88% |
-| Optegra | p95 page load | −30% |
-| Optegra | Consultation conversion | +15% |
+### The BNP Paribas picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Figure | Shown | 6 months · from never writing C# to shipping production code |
+| Simulation, on the picture | Description | Illustrative simulated paths from today to the horizon. As the page scrolls the engine runs ten, a hundred, then a thousand paths, and the dashed line at their average, labelled one price, settles. |
+| Simulation, plot labels | Shown | Today · Horizon · One price |
+| Simulation readout: labels, then one price against today (live units, D4) | Shown | Paths · One price · 10th–90th spread · {1.2}% above today · {1.2}% below today · level with today |
+| Simulation mark (D7) | Shown | Illustrative |
+| Run again | Shown | Run again |
+| Simulation settled, read when a run Run again asked for settles (D4) | Announced | {1,000} paths: one price, {1.2}% {above / below} today; 10th–90th spread {87.1}%. · {10} paths: one price, level with today; 10th–90th spread {87.1}%. |
+| Comparison: integrating a pricer | Shown | Integrating a pricer · Usually · about two weeks · With my phased agentic workflow · a couple of days |
+| Comparison: integrating a pricer | Description | Integrating a pricer: usually about two weeks, ten working days crossed off a calendar; with my phased agentic workflow, a couple of days, two crossed off. |
+| Comparison: the data load | Shown | The competition dashboard’s data load · Before · 30–40 min · After · under 5 min |
+| Comparison: the data load | Description | The competition dashboard’s data load, on a clock a tick a minute: before, 30 to 40 minutes; after, under 5. |
+| Drawn back, heading | Shown | A pricer, a phase at a time, into the engine. |
+| Drawn back, phases | Shown | Grill the problem · Plan · Build test-first · Self-review · Health review |
+| Drawn back, labels | Shown | Each phase · its own scoped agent · The engine · around 70 projects · Integrating a pricer · a couple of days, not two weeks |
+| Drawn back | Description | A drawing of the phased agentic workflow: a pricer passes through five phases, each with its own scoped agent, grill the problem, plan, build test-first, self-review and a health review, then drops into an engine of around 70 projects. |
+
+### The Joveen picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Display figure, on a filmstrip of the page loading | Shown | −40% |
+| Filmstrip | Description | Page load fell by 40%: a filmstrip of the page loading, a frame for each tenth of the old load time. The page is now whole by the sixth frame, where it used to take all ten. |
+| Key API p95, on two stopwatches | Shown | Key API p95 · Before · 520 ms · After · 230 ms |
+| Key API p95 | Description | Key API p95, on a stopwatch ticked every 10 milliseconds: 520 ms before, 230 ms after. |
+| Drawn back, heading | Shown | Under the shop window. |
+| Drawn back, labels | Shown | React · PHP to Spring Boot · MySQL · Key API p95 · Played three times slower |
+| Drawn back | Description | A cross-section of Joveen’s site: the React front end loads what a page needs first; the Java API moves off PHP to Spring Boot a module at a time; in MySQL a request finds its row through a new index. The key API’s p95 fell from 520 to 230 milliseconds. |
+
+### The Optegra picture
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Core Web Vitals, on an iris (S4) | Shown | Core Web Vitals pass rate · Before 62% · After · 88% |
+| Core Web Vitals iris | Description | Core Web Vitals pass rate, as an iris of a hundred ticks: 62 passing before the fixes, 88 after. |
+| Drawn back, heading | Shown | Measured first, then built. |
+| Drawn back, the hundred squares | Shown | Core Web Vitals passing · 88% |
+| Drawn back, p95 page load and consultation conversion (D5) | Shown | p95 page load · −30% · Consultation conversion · +15% |
+| Drawn back, labels | Shown | Each fix · scoped with the engineers, then ticketed · What to build next · shown by split tests |
+| Drawn back | Description | A drawing of Optegra’s results. Core Web Vitals passing, drawn as a hundred squares: 62 passing before the performance fixes, 88 after. Beside it, p95 page load falls by 30% and consultation conversion rises by 15%. |
 
 ## Things I make
 
@@ -138,6 +168,7 @@ Where I’m headed and How I work share one full-bleed `--band` section (R-48, R
 - Heading: How I work
 - Note: Four habits, and the proof for each.
 - PRD link: Threshold’s PRD, 16 Apr 2026 →
+- Flag, read when it is switched (D2): New path on. Requests are served from the cache. · New path off. Live pricing on today’s path.
 
 | Habit | Proof | Highlighted | Drawn |
 | --- | --- | --- | --- |
@@ -172,6 +203,17 @@ Where I’m headed and How I work share one full-bleed `--band` section (R-48, R
 | Fri | Friday | Lower | Lower body gym |
 | Sat | Saturday | Rope | Skipping rope intervals |
 | Sun | Sunday | Bike | Assault bike intervals |
+
+## Receipt
+
+From the Take D deck ("Receipt"): a line above Say hello that keeps the visit’s count, with a drawn socket for each find.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Paths | Shown | This visit: {0} paths priced |
+| Finds | Shown | {7} to find · {3} of 7 found · All 7 found |
+| Flags | Shown | {0} flags flipped |
+| New seed, which runs the engines again | Shown | New seed |
 
 ## Say hello
 
@@ -255,6 +297,7 @@ Shared labels: ← Work · Next role · Evidence. Chapter rail landmark name (no
 | 05 What changed | I used that workflow to integrate a pricer into the calculation engine in a couple of days. For an experienced integration engineer it takes about two weeks, and I was new to it. The bank’s digitisation competition is the other half of this. I led a team of four and co-built a dashboard from our users’ requirements, which cut a 30–40 minute data load to under 5. We won, out of five groups, and presented it to the Head of Risk Systems. · Evidence: Nov 2025 won the bank’s digitisation competition · 6 months from never writing C# to shipping production code |
 | 06 What I took with me | I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award. The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo. |
 | Figures | Under 04 Decisions, the flag figure: Live pricing · today’s path / New path · no stale file · cached · off by default. Caption: Protect the blast radius. Under 05 What changed, two bars to scale: Integrating a pricer (Before · about two weeks / After · a couple of days) and The competition dashboard’s data load (Before · 30–40 min / After · under 5 min). Caption: Bars to scale. Two weeks is taken as ten working days. Under 06 What I took with me, the Take Ownership certificate, whole. Caption: Take Ownership · _nology · Q1 2026 · awarded May 2026. Alt: _nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project. |
+| Simulation | How the pricing engines work · Today · Horizon · One price · Paths · 10 · 100 · 1,000 · Run again · 10th–90th spread · Caption: Thousands of possible market paths go in; a price and its risk come out. · Description: Illustrative simulated paths from today to the horizon, a histogram of where they end on the right edge, and a dashed line at their average, labelled one price. |
 | Title | Software Engineer at BNP Paribas · Elias Bennett |
 | Meta description | I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer. |
 | Social card | BNP Paribas · Software Engineer · ELIAS BENNETT |

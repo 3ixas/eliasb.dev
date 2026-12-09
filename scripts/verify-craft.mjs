@@ -20,6 +20,7 @@ const ringExceptions = [
   { selector: '.panel :focus-visible', colour: 'var(--panel-ink)', why: 'cobalt would not hold 3:1 on every panel field' },
   { selector: '.zoom__close:focus-visible', colour: '#fff', why: 'the Close button sits on a dark scrim' },
   { selector: '.resume__sheet :focus-visible', colour: 'var(--sheet-focus)', why: 'the Résumé sheet is paper with its own ink' },
+  { selector: '.handle:focus-visible', colour: '#fff', why: "a picture's object sits on the picture's own light and dark; a near-black halo rings the white" },
 ];
 
 /**
@@ -49,6 +50,8 @@ const motionTransitions = [
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
   [':root[data-theme-changing]', 'the theme changes'],
   ['.section-heading__mark::after', "the current section's cobalt line draws under its heading (DESIGN.md \"Section headings\")"],
+  ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
+  ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

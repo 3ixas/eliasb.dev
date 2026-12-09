@@ -54,7 +54,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await page.goto("/");
     await expect(page.locator(".opening__actions")).toHaveCSS("display", "flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
-    await expect(page.locator(".work-metrics").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".project").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".cards")).toHaveCSS("display", "grid");
     await expect(page.locator(".otc__section").first()).toHaveCSS("display", "grid");
@@ -96,7 +96,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator(".opening__actions")).toHaveCSS("display", "flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
-    await expect(page.locator(".work-metrics").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".cards")).toHaveCSS("display", "grid");
     await expect(page.locator(".otc__section").first()).toHaveCSS("display", "grid");
 

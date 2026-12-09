@@ -70,6 +70,18 @@ export function simulate(seed: number = SIM.seed, paths: number = SIM.paths): Si
   return { seed, walks, ends, bins, members, meanBin: binOf(meanHeight), mean: meanHeight / SIM.height, change, spread, featured };
 }
 
+/**
+ * One price and its spread over a run's first `count` walks (at least one), as `simulate` states them for a whole run:
+ * the homepage's readout follows the walks as they arrive.
+ */
+export function statsOf(run: Pick<Simulation, "ends">, count: number) {
+  const ends = run.ends.slice(0, Math.max(1, Math.min(run.ends.length, Math.floor(count))));
+  const meanHeight = ends.reduce((sum, end) => sum + end, 0) / ends.length;
+  const order = [...ends].sort((a, b) => a - b);
+  const at = (share: number) => order[Math.min(order.length - 1, Math.floor(share * order.length))];
+  return { paths: ends.length, meanHeight, change: (SIM.height / 2 - meanHeight) / SIM_SCALE, spread: (at(0.9) - at(0.1)) / SIM_SCALE };
+}
+
 let memo: Simulation | undefined;
 
 /** The default run, worked out once per process or page: the one the server draws. */

@@ -4,13 +4,14 @@ import { opening } from "../src/content/stretch/opening";
 import { passName } from "../src/content/stretch/pass-name";
 import { passHang, passRecords, passStatus } from "../src/content/stretch/staff-pass";
 import { renderedContrast } from "./support/rendered-contrast";
+import { expectEndState } from "./support/reduced-motion";
 import { withoutScene } from "./support/scene";
 
 /*
  * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" 2 and "The staff pass", R-11, R-12 and R-44):
  * the opening line as the page's one h1, its supporting line, primary actions (`Work` and `Say hello`), and one Staff
  * pass — the current BNP Paribas pass — hanging from the header's hairline at the right on desktop and from a quiet
- * rail hairline below the actions under 960 px. No Work panel carries a pass.
+ * rail hairline below the actions under 960 px. No Work picture carries a pass.
  */
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -132,7 +133,7 @@ test.describe("The staff pass", () => {
     await page.goto("/");
   });
 
-  test("only the current BNP Paribas pass renders in the opening at every width, and no Work panel carries a pass", async ({ page }) => {
+  test("only the current BNP Paribas pass renders in the opening at every width, and no Work picture carries a pass", async ({ page }) => {
     await expect(passes(page)).toHaveCount(1);
     const bnp = passes(page).first();
     await expect(bnp).toBeVisible();
@@ -142,9 +143,9 @@ test.describe("The staff pass", () => {
     const passWidth = await bnp.evaluate((element) => (element as HTMLElement).offsetWidth);
     expect(passWidth).toBeGreaterThanOrEqual(248);
     expect(passWidth).toBeLessThanOrEqual(264);
-    // Work panels keep their visible header at every width, including phones.
+    // Work's pictures keep their visible name at every width, including phones.
     for (const slug of ["bnp-paribas", "joveen", "optegra"] as const) {
-      const head = await page.locator(`#${slug} .panel__head`).boundingBox();
+      const head = await page.locator(`#${slug} .plate__name`).boundingBox();
       expect(head!.width, slug).toBeGreaterThan(40);
       expect(head!.height, slug).toBeGreaterThan(20);
     }
@@ -208,14 +209,15 @@ test.describe("The staff pass", () => {
       await withoutScene(context);
       const page = await context.newPage();
       await page.goto("/");
-      const swings = await passes(page).evaluateAll((all) =>
-        all.map((pass) => {
-          const style = getComputedStyle(pass);
-          return [style.animationName, style.animationDelay, style.animationIterationCount];
-        }),
-      );
-      if (reducedMotion === "reduce") expect(swings.map(([name]) => name)).toEqual(["none"]);
-      else expect(swings).toEqual([["pass-swing", "0s", "1"]]);
+      // On a fresh arrival it drops from the rule first (the arrival, below); either way it swings once.
+      const swings = () =>
+        passes(page).evaluateAll((all) =>
+          all.map((pass) => {
+            const style = getComputedStyle(pass);
+            return { swings: style.animationName.split(", ").filter((name) => name === "pass-swing").length, counts: [...new Set(style.animationIterationCount.split(", "))] };
+          }),
+        );
+      await expect.poll(swings).toEqual([{ swings: reducedMotion === "reduce" ? 0 : 1, counts: ["1"] }]);
       await context.close();
     }
   });
@@ -275,4 +277,63 @@ test.describe("The staff pass", () => {
       expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
     });
   }
+});
+
+/*
+ * The arrival (DESIGN.md "Motion"; Take D 4): on a fresh visit to the homepage with motion, the boot script sets
+ * `data-arrive` before the first paint; the header's rule draws, the line reads in a word at a time and the pass drops
+ * and swings. It lifts after 3 s or at the first key press, and never plays on a return, a hash or with reduced motion.
+ */
+test.describe("The arrival", () => {
+  const arriving = (page: Page) => page.evaluate(() => document.documentElement.hasAttribute("data-arrive"));
+
+  test("plays on a fresh visit, a word at a time, and lifts within 3 s", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "no-preference" });
+    await withoutScene(context);
+    const page = await context.newPage();
+    await page.goto("/");
+    const words = page.locator(".opening h1 .opening__word");
+    expect(await words.count()).toBeGreaterThan(8);
+    await expect(words.first()).toHaveCSS("animation-name", "arrive-fade");
+    await expect(page.locator(".opening__employer")).toHaveCSS("animation-name", "arrive-pen");
+    // The words are the line, read as one sentence.
+    await expect(heading(page)).toHaveAccessibleName(opening.headline);
+    await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
+    await expect(words.first()).toHaveCSS("opacity", "1");
+    await context.close();
+  });
+
+  test("a key press lifts it at once", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "no-preference" });
+    await withoutScene(context);
+    const page = await context.newPage();
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect.poll(() => arriving(page)).toBe(false);
+    await context.close();
+  });
+
+  test("does not play with a hash, on another page, or with reduced motion, and the opening shows its end state", async ({ browser }) => {
+    const moving = await browser.newContext({ reducedMotion: "no-preference" });
+    await withoutScene(moving);
+    const page = await moving.newPage();
+    for (const path of ["/#work", "/things-i-make"]) {
+      await page.goto(path);
+      await expect.poll(() => arriving(page), { message: path }).toBe(false);
+    }
+    await moving.close();
+
+    const still = await browser.newContext({ reducedMotion: "reduce" });
+    await withoutScene(still);
+    const reduced = await still.newPage();
+    await reduced.goto("/");
+    expect(await arriving(reduced)).toBe(false);
+    const opening_ = reduced.locator(".opening");
+    await expectEndState(
+      opening_,
+      () => opening_.locator(".opening__word, .opening__support, .opening__actions").evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).opacity))]),
+      ["1"],
+    );
+    await still.close();
+  });
 });

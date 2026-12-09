@@ -82,14 +82,15 @@ const firstLoadBudgets = {
   "/": {
     maxCss: 21_400,
     maxTransfer: 43_700,
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot"],
+    // Work's pictures, their objects and the receipt are on the first load; their drawn backs load once the page is up.
+    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city", ".plate__sim", ".handle", ".receipt"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt"],
   },
   "/things-i-make": {
     maxCss: 14_300,
     maxTransfer: 25_400,
     requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
   },
   "/things-i-make/threshold": {
     requiredCss: [".story-open"],

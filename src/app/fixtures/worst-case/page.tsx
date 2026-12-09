@@ -17,7 +17,6 @@ import { ProjectRow } from "@/components/site/things-i-make";
 import { ThresholdCitySwitcher } from "@/components/site/threshold-city-switcher";
 import { ThresholdLinkView } from "@/components/site/threshold-link";
 import { WhereImHeaded } from "@/components/site/where-im-headed";
-import { RolePanelView } from "@/components/site/work";
 import { projects, type Project } from "@/content/projects";
 import { argusProvenanceCopy, type ArgusPosition } from "@/content/stretch/argus-provenance";
 import { howIWork, type Beat, type BeatProof } from "@/content/stretch/how-i-work";
@@ -26,7 +25,6 @@ import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { MAX_EVIDENCE, TEXT_LIMITS, type EvidenceItem } from "@/content/stretch/story";
 import { thresholdDisplayLink, thresholdLink, thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
 import { work, type HeadedProof } from "@/content/stretch/work";
-import { workPanels, type RolePanel } from "@/content/stretch/work-panels";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -48,17 +46,6 @@ const field = roleStories.joveen.panel;
 /* The parts the refinement added (#544). No content check limits these values, so each is well past what the site prints. */
 const sentence = "Reconciling intraday settlement exposure across counterparties, venues and currencies before the cut-off";
 const identifier = "PricingEngineConfigurationDependencyInjection";
-
-/** Joveen's and Optegra's trays, their figures still their stories' own. */
-const longMetrics = [
-  { what: "Key partner-facing API p95 latency at peak", value: "12,500 ms → 2,300 ms" },
-  { what: "Time to deploy to every production region", value: "45 min → under 12 min" },
-  { what: "Consultation conversion on mobile devices", value: "+1,300%" },
-] as const;
-const trays: readonly RolePanel[] = workPanels.roles.map((panel) => {
-  const [first, second, third] = panel.pairs;
-  return { ...panel, pairs: [{ ...first, ...longMetrics[0] }, { ...second, ...longMetrics[1] }, { ...third, ...longMetrics[2] }] };
-});
 
 const longDrawn = (drawn: HeadedProof): HeadedProof =>
   drawn.kind === "months-to-prod" ? { ...drawn, months: 12 } : drawn.kind === "count-to-live" ? { ...drawn, value: 200 } : drawn;
@@ -171,15 +158,6 @@ export default async function WorstCaseFixtures() {
             ))}
           </div>
         </section>
-
-        <div className="section work" data-case="trays">
-          <h2 className="section__title">Role trays</h2>
-          <div className="panels panels--two panels--aligned">
-            {trays.map((panel) => (
-              <RolePanelView key={panel.slug} panel={panel} />
-            ))}
-          </div>
-        </div>
 
         <div className="section" data-case="headed">
           <WhereImHeaded bars={bars} />

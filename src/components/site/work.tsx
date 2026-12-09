@@ -1,133 +1,257 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MeasureSide } from "@/components/parts/measure";
-import { OnView, Count } from "@/components/parts/on-view";
-import { Arrow, Panel, PanelHead } from "@/components/parts/panel";
+import type { CSSProperties, ReactNode } from "react";
+import { HeldScene } from "@/components/parts/held-scene";
+import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { TitleTransition, employerPanelTransition, employerTitleTransition, titleLinkTypes } from "@/components/parts/title-transition";
+import { Turnable } from "@/components/parts/turnable";
+import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
+import { Drawn } from "@/components/site/drawn";
+import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
+import { Calendar, Filmstrip } from "@/components/site/work-figures";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passRecords } from "@/content/stretch/staff-pass";
-import { comparisonRow, displayFigure, workPanels, type RolePanel } from "@/content/stretch/work-panels";
+import { workObjects } from "@/content/stretch/work-picture-facts";
+import { storyLink, workPictures } from "@/content/stretch/work-pictures";
 
-/** The panel's header: the employer's short name (as on its pass), with its role and dates directly under it. */
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+const { bnp, joveen, optegra } = workPictures;
+
+/** The screenshots a picture shows: its Role story's own, with their descriptions. */
+function screens(slug: RoleStorySlug) {
+  const figure = roleStories[slug].figures?.["the-role"];
+  return figure?.kind === "screens" ? figure.images : [];
+}
+
+/** A plate's name, role and dates (each kept whole); its name carries the title across to its Role story. */
 function Head({ slug }: { slug: RoleStorySlug }) {
   const { role, dates } = roleStories[slug];
   const { name, share } = employerPanelTransition(slug);
   return (
-    <PanelHead
-      name={passRecords[slug].short}
-      meta={[role, dates]}
-      renderName={(heading) => (
-        <TitleTransition name={name} share={share}>
-          {heading}
-        </TitleTransition>
-      )}
-    />
+    <>
+      <TitleTransition name={name} share={share}>
+        <h3 className="plate__name">{passRecords[slug].short}</h3>
+      </TitleTransition>
+      <p className="plate__meta" style={order(1)}>
+        <span>{role}</span> · <span>{dates}</span>
+      </p>
+    </>
   );
 }
 
-/** "The Optegra story →", a pill on the employer's own panel. */
-function StoryLink({ slug, outline = false }: { slug: RoleStorySlug; outline?: boolean }) {
+function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
   return (
-    <Link className={outline ? "pill pill--outline work__story" : "pill work__story"} href={`/work/${slug}`} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
-      {`The ${passRecords[slug].short} story`}
-      <Arrow />
+    <Link className="plate__link" href={`/work/${slug}`} style={at === undefined ? undefined : order(at)} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
+      {storyLink(passRecords[slug].short)}
     </Link>
   );
 }
 
-/**
- * BNP Paribas, full width and green: its name over its role and dates, its figure and the link to its story on the left,
- * two comparisons in their own units on the right (#458); the simulation is on its Role story (#457).
- */
-function BnpPanel() {
-  const { slug, figure, comparisons } = workPanels.bnp;
-  const story = roleStories[slug];
+/** A comparison's two sides in one unit, `draw` drawing each. */
+function Pair({ before, after, draw }: { before: { name: string; value: string }; after: { name: string; value: string }; draw: (side: "before" | "after") => ReactNode }) {
   return (
-    <OnView motion="rise">
-      <Panel id={slug} colours={story.panel} className="work-bnp">
-        <Head slug={slug} />
-        <p className="work-bnp__figure">
-          <span className="figure__words">{figure.value}</span>
-          <span className="figure__label">{figure.label}</span>
-        </p>
-        <OnView motion="grow" className="work-bnp__comparisons">
-          <ul>
-            {comparisons.map((comparison) => {
-              const row = comparisonRow(story, comparison)!;
-              return (
-                <li key={row.what}>
-                  <h4>{row.what}</h4>
-                  <p className="cmp">
-                    <span>{comparison.before.name}</span>
-                    <b>{comparison.before.value}</b>
-                    <MeasureSide measure={row} side="before" />
-                  </p>
-                  <p className="cmp cmp--after">
-                    <span>{comparison.after.name}</span>
-                    <b>{comparison.after.value}</b>
-                    <MeasureSide measure={row} side="after" />
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </OnView>
-        <StoryLink slug={slug} />
-      </Panel>
-    </OnView>
+    <div className="pics__pair" aria-hidden="true">
+      <div className="pics__one pics__one--soft">
+        {draw("before")}
+        <span>{before.name}</span> <b>{before.value}</b>
+      </div>
+      <div className="pics__one">
+        {draw("after")}
+        <span>{after.name}</span> <b>{after.value}</b>
+      </div>
+    </div>
   );
 }
 
-/** Joveen or Optegra: a display figure that rolls to its value once, a compact three-metric tray and the link to the story. */
-export function RolePanelView({ panel }: { panel: RolePanel }) {
-  const story = roleStories[panel.slug];
-  const { value, label } = displayFigure(story, panel.figure)!;
+/* ---- BNP Paribas ---- */
+
+function BnpPlate() {
+  const [pricer, load] = bnp.comparisons;
   return (
-    <OnView motion="rise" className="work-role__arrival">
-      <Panel id={panel.slug} colours={story.panel} className="work-role">
-        <Head slug={panel.slug} />
-        <p className="work-role__figure">
-          <span className="figure__value"><Count value={value} from={panel.figure.from} /></span>
-          <span className="figure__label">{label}</span>
-        </p>
-        <div className="work-metrics__wrap">
-          <ul className="work-metrics">
-            {panel.pairs.map((pair) => (
-              <li key={pair.what} className="work-metric">
-                <strong className="work-metric__value">{pair.value}</strong>
-                <span className="work-metric__label">{pair.what}</span>
-              </li>
-            ))}
-          </ul>
+    <BnpEngine>
+      <HeldScene>
+        <article className="plate plate--a" id={bnp.slug}>
+          <Turnable
+            className="plate__pic plate__pic--bnp"
+            under="bnp"
+            object={workObjects["bnp-paribas"].find}
+            subject={workObjects["bnp-paribas"].subject}
+            ms={1150}
+            handle={{ "--x": "calc(50% - 30px)", "--y": "calc(100% - 64px)", "--r": "-12deg" } as CSSProperties}
+            front={
+              <>
+                <AssemblyCells />
+                <BnpSimulation description={bnp.simulation.description} />
+                <p className="readout-mark">{bnp.simulation.mark}</p>
+              </>
+            }
+            between={<Drawn part="bnp-turn" />}
+            back={<Drawn part="bnp" />}
+          />
+          <div className="plate__text" data-asm="0.55">
+            <Head slug={bnp.slug} />
+            <p className="plate__line" style={order(2)}>
+              <b>{bnp.figure.value}</b> {bnp.figure.label}
+            </p>
+            <div className="pics" style={order(3)}>
+              <div className="pics__block" role="img" aria-label={pricer.description}>
+                <p className="unit-block__title" aria-hidden="true">
+                  {pricer.title}
+                </p>
+                <Pair before={pricer.before} after={pricer.after} draw={(side) => <Calendar days={side === "before" ? 10 : 2} />} />
+              </div>
+              <div className="pics__block" role="img" aria-label={load.description}>
+                <p className="unit-block__title" aria-hidden="true">
+                  {load.title}
+                </p>
+                <Pair before={load.before} after={load.after} draw={(side) => (side === "before" ? <Clock least={30} most={40} /> : <Clock least={3} most={5} />)} />
+              </div>
+            </div>
+            <div className="plate__links" style={order(4)}>
+              <StoryLink slug={bnp.slug} />
+              <RunAgain />
+            </div>
+          </div>
+        </article>
+      </HeldScene>
+    </BnpEngine>
+  );
+}
+
+/* ---- Joveen ---- */
+
+/** The page loading what it needs first: the menu, the line and its button, the picture, then each product. */
+function Skeleton() {
+  const products = [
+    [25, 8],
+    [33, 5],
+    [37.5, 14],
+    [50.5, 7],
+    [57.5, 7.5],
+  ];
+  return (
+    <div className="jl" aria-hidden="true">
+      <i className="jl__nav" />
+      <i className="jl__hero" />
+      <i className="jl__line" />
+      <i className="jl__cta" />
+      {products.map(([left, width], k) => (
+        <i key={k} className="jl__p" style={{ "--k": k, "--l": `${left}%`, "--w": `${width}%` } as CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
+function JoveenPlate() {
+  const [desktop, phone] = screens(joveen.slug);
+  const { latency, filmstrip } = joveen;
+  return (
+    <article className="plate plate--b" id={joveen.slug}>
+      <Turnable
+        className="plate__pic plate__pic--joveen"
+        under="joveen"
+        object={workObjects.joveen.find}
+        subject={workObjects.joveen.subject}
+        ms={1000}
+        handle={{ "--x": "calc(100% - 80px)", "--y": "calc(100% - 78px)", "--r": "-14deg" } as CSSProperties}
+        front={
+          <>
+            {desktop && <Image className="plate__shot" src={desktop.src} alt={desktop.alt} width={desktop.width} height={desktop.height} sizes="(max-width: 1024px) 92vw, 50vw" />}
+            <Skeleton />
+            {phone && <Image className="plate__shot plate__shot--phone" src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} sizes="(max-width: 1024px) 24vw, 14vw" />}
+            <div className="jt" role="img" aria-label={filmstrip.description}>
+              <Filmstrip frames={10} whole={6} />
+              <b className="jt__v" aria-hidden="true">
+                {filmstrip.value}
+              </b>
+            </div>
+          </>
+        }
+        back={<Drawn part="joveen" />}
+      />
+      <div className="plate__text" data-asm="0.55">
+        <Head slug={joveen.slug} />
+        <div className="plate__unit lap-fig" style={order(2)} role="img" aria-label={latency.description}>
+          <p className="unit-block__title" aria-hidden="true">
+            {latency.title}
+          </p>
+          <Pair before={latency.before} after={latency.after} draw={(side) => <Lap ms={side === "before" ? 520 : 230} />} />
         </div>
-        <StoryLink slug={panel.slug} outline />
-      </Panel>
-    </OnView>
+        <StoryLink slug={joveen.slug} at={3} />
+      </div>
+    </article>
+  );
+}
+
+/* ---- Optegra ---- */
+
+function OptegraPlate() {
+  const [home] = screens(optegra.slug);
+  const { vitals } = optegra;
+  return (
+    <article className="plate plate--c" id={optegra.slug}>
+      <Turnable
+        className="plate__pic plate__pic--optegra"
+        under="optegra"
+        object={workObjects.optegra.find}
+        subject={workObjects.optegra.subject}
+        ms={950}
+        handle={{ "--x": "calc(7% - 4px)", "--y": "calc(100% - 68px)", "--r": "-8deg" } as CSSProperties}
+        front={
+          home && (
+            <>
+              <Image className="plate__shot" src={home.src} alt={home.alt} width={home.width} height={home.height} sizes="(max-width: 1024px) 85vw, 42vw" />
+              {/* The page arrives soft: the fog is the page itself, blurred, and a trial lens wipes it away. */}
+              <span className="opt-fog" aria-hidden="true">
+                <Image src={home.src} alt="" width={home.width} height={home.height} sizes="(max-width: 1024px) 85vw, 42vw" />
+              </span>
+              <span className="opt-lens" aria-hidden="true">
+                <Lens />
+              </span>
+            </>
+          )
+        }
+        between={<Drawn part="optegra-turn" />}
+        back={<Drawn part="optegra" />}
+      />
+      <div className="plate__text" data-asm="0.55">
+        <Head slug={optegra.slug} />
+        <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
+          <Iris was={62} now={88} />
+          <div aria-hidden="true">
+            <p className="unit-block__title">{vitals.title}</p>
+            <p className="iris-fig__v">
+              <span>{vitals.before}</span>
+              <span>
+                {vitals.after.name} <b>{vitals.after.value}</b>
+              </span>
+            </p>
+          </div>
+        </div>
+        <StoryLink slug={optegra.slug} at={3} />
+      </div>
+    </article>
   );
 }
 
 /**
- * Work (DESIGN.md "The homepage, in order" 3, R-13 to R-15, R-45): the title and its subheading, BNP Paribas full width
- * with its translucent stat well and two drawn unit comparisons, then Joveen and Optegra side by side with compact
- * three-metric trays. Each panel carries its employer's slug as its id, which the opening's pass links to. Joveen's and
- * Optegra's panels share their rows, so their trays and links stay level (#458, #515).
+ * Work (DESIGN.md "The homepage, in order" 3; Take D 4): its heading, then the staggered gallery of three pictures, each
+ * lit, running the thing it is about, with a drawn back behind its object. BNP Paribas's is held while its engine runs
+ * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
+ * drawn backs load after the page is up (drawn.tsx).
  */
 export function Work() {
   return (
-    <section id="work" className="frame section work" aria-labelledby="work-heading">
-      <div className="section__head">
-        <h2 id="work-heading" className="section__title">
-          {workPanels.heading}
-        </h2>
-        <p className="section__note work__subheading">{workPanels.subheading}</p>
-      </div>
-      <div className="panels">
-        <BnpPanel />
-        <div className="panels panels--two panels--aligned">
-          {workPanels.roles.map((panel) => (
-            <RolePanelView key={panel.slug} panel={panel} />
-          ))}
-        </div>
+    <section id="work" className="section gallery" aria-labelledby="work-heading">
+      <div className="frame">
+        <SectionHeading id="work-heading" mark={sectionMarks.work}>
+          {workPictures.heading}
+        </SectionHeading>
+        <BnpPlate />
+        <JoveenPlate />
+        <OptegraPlate />
       </div>
     </section>
   );

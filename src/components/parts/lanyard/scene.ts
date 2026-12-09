@@ -14,6 +14,7 @@
  * card to turn over, cast only round the card; in the dark the wall takes a faint pool of the same light. The page
  * scrolling past and a mouse brushing by nudge the card a little; the loop then sleeps within seconds.
  */
+import { subscribeVisit } from "@/components/parts/visit";
 import {
   AmbientLight,
   BackSide,
@@ -668,6 +669,12 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   const schemeChanged = () => void rethemed();
   scheme.addEventListener("change", schemeChanged);
+  // A find fills a socket on the back (and the seventh pins the band): print again once the page has drawn it.
+  let refinding = 0;
+  const unfind = subscribeVisit(() => {
+    cancelAnimationFrame(refinding);
+    refinding = requestAnimationFrame(() => void rethemed());
+  });
 
   const dispose = () => {
     disposed = true;
@@ -685,6 +692,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     window.removeEventListener("pointermove", onPointer);
     themed.disconnect();
     scheme.removeEventListener("change", schemeChanged);
+    unfind();
+    cancelAnimationFrame(refinding);
     cleanupInit();
   };
 

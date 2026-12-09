@@ -1,0 +1,174 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { Repeat } from "@/components/site/work-figures";
+import { workPictures } from "@/content/stretch/work-pictures";
+import "@/app/work-backs.css";
+
+/*
+ * Work's drawn backs (DESIGN.md "Pictures"; Take D 4), and what happens in the picture as it turns: each picture's back
+ * as the Take D prototype draws it. This module and work-backs.css are their own chunk, loaded once the page is up
+ * (drawn.tsx), so the drawings stay off the homepage's first load.
+ */
+
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+const { bnp, joveen, optegra } = workPictures;
+
+/** The chip's turn: the engine's projects, each turning over in turn, outward from the chip. */
+function FlipCells() {
+  return (
+    <div className="flip-cells" aria-hidden="true">
+      <Repeat
+        count={70}
+        kind={(index) => {
+          const row = Math.floor(index / 14);
+          const column = index % 14;
+          const d = Math.hypot((13 - column) / 13, ((4 - row) / 4) * 0.45) / Math.hypot(1, 0.45);
+          return { style: { "--d": d.toFixed(3) } as CSSProperties };
+        }}
+      />
+    </div>
+  );
+}
+
+function BnpBack() {
+  const { back } = bnp;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-bnp" role="img" aria-label={back.description}>
+        <ol className="ud-bnp__phases" aria-hidden="true">
+          {back.phases.map((phase, index) => (
+            <li key={phase} style={order(index)}>
+              {phase}
+            </li>
+          ))}
+        </ol>
+        <span className="ud-bnp__token" aria-hidden="true" />
+        <div className="ud-bnp__engine" aria-hidden="true">
+          <Repeat count={70} kind={(index) => (index === 27 ? { className: "is-lit" } : undefined)} />
+        </div>
+      </div>
+      <Labels labels={back.labels} />
+    </>
+  );
+}
+
+function Labels({ labels }: { labels: readonly (readonly [string, string])[] }) {
+  return (
+    <dl>
+      {labels.map(([term, value]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function JoveenBack() {
+  const { back } = joveen;
+  const [react, java, mysql] = back.bands;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-jov" role="img" aria-label={back.description}>
+        <div className="ud-jov__band" aria-hidden="true">
+          <span>{react}</span>
+          <div className="ud-jov__cards">
+            <Repeat count={6} />
+          </div>
+        </div>
+        <div className="ud-jov__band" aria-hidden="true">
+          <span>{java}</span>
+          <div className="ud-jov__mods">
+            <Repeat count={8} />
+          </div>
+        </div>
+        <div className="ud-jov__band" aria-hidden="true">
+          <span>{mysql}</span>
+          <svg className="ud-jov__tree" viewBox="0 0 240 60" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <g className="ud-jov__branches">
+              <path d="M120 8 L40 30 M120 8 L200 30 M40 30 L16 54 M40 30 L40 54 M40 30 L64 54 M200 30 L176 54 M200 30 L200 54 M200 30 L224 54 M120 30 L94 54 M120 30 L146 54" />
+            </g>
+            <path className="ud-jov__path" d="M120 8 L120 30 L120 54" />
+            <g className="ud-jov__nodes">
+              {[
+                [120, 8, 4],
+                [40, 30, 3.5],
+                [120, 30, 3.5],
+                [200, 30, 3.5],
+                ...[16, 40, 64, 94, 146, 176, 200, 224].map((cx) => [cx, 54, 3]),
+              ].map(([cx, cy, r]) => (
+                <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
+              ))}
+            </g>
+            <circle className="ud-jov__leaf" cx="120" cy="54" r="4.5" />
+          </svg>
+        </div>
+        <span className="ud-jov__req" aria-hidden="true" />
+      </div>
+      <div className="ud-lat" aria-hidden="true">
+        <span>
+          {back.latency.title}
+          <em>{back.latency.note}</em>
+        </span>
+        {/* Played three times slower: 520 ms over 1.56 s, 230 ms over 0.69 s, each bar to scale. */}
+        <i style={{ "--w": "100%", "--ms": 520, "--d": "1.56s" } as CSSProperties}>
+          <b />
+        </i>
+        <i style={{ "--w": "44.2%", "--ms": 230, "--d": ".69s" } as CSSProperties}>
+          <b />
+        </i>
+      </div>
+    </>
+  );
+}
+
+function OptegraBack() {
+  const { back } = optegra;
+  const [load, conversion] = back.changes;
+  return (
+    <>
+      <p className="under__h">{back.heading}</p>
+      <div className="ud ud-opt" role="img" aria-label={back.description}>
+        <div className="ud-opt__grid" aria-hidden="true">
+          <Repeat count={100} kind={(index) => (index < 62 ? { className: "is-was" } : index < 88 ? { className: "is-gain", style: { "--g": index - 62 } as CSSProperties } : undefined)} />
+        </div>
+        <div className="ud-opt__side" aria-hidden="true">
+          <p className="ud-opt__pct">
+            <b>{back.passing.value}</b>
+            <span>{back.passing.label}</span>
+          </p>
+          <div className="ud-opt__bar ud-opt__bar--down">
+            <span>{load.what}</span>
+            <u style={{ "--was": "100%", "--w": "70%" } as CSSProperties}>
+              <i />
+              <b>{load.value}</b>
+            </u>
+          </div>
+          <div className="ud-opt__bar ud-opt__bar--up">
+            <span>{conversion.what}</span>
+            <u style={{ "--was": "86.96%", "--w": "100%" } as CSSProperties}>
+              <i />
+              <b>{conversion.value}</b>
+            </u>
+          </div>
+        </div>
+      </div>
+      <Labels labels={back.labels} />
+    </>
+  );
+}
+
+/** Each drawn part, by the name a picture asks for it (`<Drawn part="bnp" />`). */
+export const drawn = {
+  bnp: BnpBack,
+  "bnp-turn": FlipCells,
+  joveen: JoveenBack,
+  optegra: OptegraBack,
+  "optegra-turn": () => <span className="lids" aria-hidden="true" />,
+};
+
+export type DrawnPart = keyof typeof drawn;
