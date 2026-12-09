@@ -62,6 +62,8 @@ test.describe("One self-running motion on screen at a time", () => {
   test.beforeEach(({ page }) => withoutScene(page));
 
   test("a scroll pass down the homepage never has two on screen together", async ({ page }) => {
+    // The pass samples every 240 px, so it takes as long as the homepage is tall: 23 to 28 s on WebKit since Take D 6.
+    test.setTimeout(60_000);
     await page.goto("/");
     // The arrival reactions (the underline drawing, the greeting's scene) play once on every load and finish by themselves; what the pass looks for is what keeps running.
     await expect.poll(async () => (await selfRunning(page)).filter(({ glow }) => !glow)).toEqual([]);
