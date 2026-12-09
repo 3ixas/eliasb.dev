@@ -20,10 +20,13 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Greeting, a button: Hello before the browser has read the visitor’s clock, and without script; then 05:00 to 11:59, 12:00 to 16:59 on a weekday / on Saturday and Sunday, 17:00 to 21:59, 22:00 to 04:59, by the visitor’s own clock and day ([#300](https://github.com/3ixas/eliasb.dev/issues/300), [#180](https://github.com/3ixas/eliasb.dev/issues/180)) | Shown | Hello · Kettle’s on. · Nearly five? · Nowhere to be? · Home yet? · Still up? |
 | Greeting, London time: under the greeting on hover, and read when it is pressed | Shown · Announced | It’s {14:28} here in London |
 | A link that opens a new tab, read after its name | Name | opens {host label} in a new tab |
+| Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
+| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
+| Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
 
 ### Still to switch on
 
-Site-wide rows whose parts later slices build: the Staff pass (Take D 3 · Handled pass), the finds (Take D 4 · Homepage: the opening, Work pictures and the find), the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
+Site-wide rows whose parts later slices build: the finds (Take D 4 · Homepage: the opening, Work pictures and the find), the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -35,9 +38,6 @@ Site-wide rows whose parts later slices build: the Staff pass (Take D 3 · Handl
 | Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
 | Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
 | A picture that opens large; its dialog | Name | {its description} (view larger) · Larger view |
-| Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
-| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
-| Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
 | Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
 | Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
 

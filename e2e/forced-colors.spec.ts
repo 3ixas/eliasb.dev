@@ -114,6 +114,30 @@ test.describe("Forced colours", () => {
     expect(band).not.toBe(canvas);
   });
 
+  test("a staff pass's drawn back keeps its print too, with its focus ring round it in the system's highlight", async ({ page }) => {
+    await page.goto("/");
+    const pass = page.locator(".opening .pass");
+    await expect.poll(() => page.locator(".opening__rail").evaluate((element) => element.style.getPropertyValue("--home-ease"))).not.toBe("");
+    await pass.focus();
+    await page.keyboard.press("Enter");
+    const back = pass.locator(".pass__back");
+    await expect(back).toBeVisible();
+    await expect(back).toHaveCSS("forced-color-adjust", "none");
+    expect(await back.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain("gradient");
+    await expect(back.locator(".pass__span")).toHaveCSS("color", "rgb(75, 74, 70)");
+    await expect(back).toHaveCSS("outline-style", "solid");
+    await expect(back).toHaveCSS("outline-width", "2px");
+    const highlight = await page.evaluate(() => {
+      const probe = document.createElement("i");
+      probe.style.cssText = "forced-color-adjust: none; color: Highlight";
+      document.body.append(probe);
+      const colour = getComputedStyle(probe).color;
+      probe.remove();
+      return colour;
+    });
+    await expect(back).toHaveCSS("outline-color", highlight);
+  });
+
   test("the 404's visitor pass keeps its card stock and print", async ({ page }) => {
     await page.goto("/nothing-here");
     const card = page.locator(".pass--visitor .pass__card");

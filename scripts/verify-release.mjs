@@ -74,28 +74,29 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // leaves about 3,300 bytes of GitHub year out of the homepage's HTML, so its limit on `/` sits that far under the target.
 // A route's CSS is every stylesheet its HTML links or preloads. Take D 2 (#597) raised `/` and `/things-i-make` by Elias's
 // decision: the header and Say hello, which sit on every page, cost about 2.7 KB of CSS and 1.7 KB of document, which puts
-// production `/` over the 43,800 cliff until #612 brings it back.
+// production `/` over the 43,800 cliff until #612 brings it back. Take D 3 (#598) raised `/` again, by Elias's decision,
+// for the handled pass's CSS (about 390 bytes) and button markup; its drawn back renders after hydration, off the first load.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 21_300,
-    maxTransfer: 43_200,
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".project-city"],
+    maxCss: 21_400,
+    maxTransfer: 43_700,
+    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot"],
   },
   "/things-i-make": {
     maxCss: 14_300,
     maxTransfer: 25_400,
     requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".pass__back"],
   },
   "/things-i-make/threshold": {
     requiredCss: [".story-open"],
     forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".archive__grid"],
   },
   "/work/bnp-paribas": {
-    requiredCss: [".story-open", ".pass__card", ".sim__plot"],
+    requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".sim__plot"],
     forbiddenCss: [".resume__sheet", ".otc__section", ".opening__line", ".archive__grid"],
   },
   "/resume": {

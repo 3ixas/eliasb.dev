@@ -15,10 +15,21 @@
   display: block;
   flex: none;
   width: var(--card);
-  padding-top: var(--drop);
+  margin: 0;
+  border: 0;
+  padding: var(--drop) 0 0;
   border-radius: 0.8em;
   color: inherit;
+  background: none;
+  font: inherit;
   font-size: calc(var(--card) / 14.5);
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  text-indent: inherit;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
   text-decoration: none;
   transform: rotate(var(--tilt, 0deg));
   transform-origin: 50% 0;
@@ -59,7 +70,13 @@
   }
 }
 
+/* The ring is round the face that shows: the card, or turned, its back. */
 .pass:focus-visible {
+  outline: none;
+}
+
+.pass:focus-visible .pass__card,
+.pass[aria-pressed="true"]:focus-visible .pass__back {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
@@ -272,6 +289,70 @@
   }
 }
 
+/* The drawn back (PassBack): shown in the card's place while the pass is turned, without the 3D scene (the scene's card
+   prints it, lanyard/face.ts). Its art is drawn in the card's units; its dates are printed under the holes. */
+.pass__back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  height: var(--card-height);
+  overflow: hidden;
+  border-radius: 0.8em;
+  color: #141416;
+  font-family: var(--sans);
+  line-height: 1.2;
+  background: linear-gradient(180deg, var(--stock), var(--stock-end));
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.28),
+    0 1.5px 0 #c9c8c1,
+    0 3px 4px -1px rgb(0 0 0 / 0.22),
+    0 22px 30px -18px var(--shadow),
+    0 44px 60px -36px var(--shadow);
+}
+
+.pass[aria-pressed="true"] .pass__card {
+  visibility: hidden;
+}
+
+.pass[aria-pressed="true"] .pass__back {
+  display: block;
+}
+
+.pass__back-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pass__span {
+  position: absolute;
+  top: 6.45em;
+  right: 1.15em;
+  left: 1.15em;
+  display: flex;
+  justify-content: space-between;
+  color: #4b4a46;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pass__span > span {
+  font-size: max(13px, 0.76em);
+}
+
+/* Where each socket's find goes, over its drawn socket. */
+.pass__board i {
+  position: absolute;
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  translate: -50% -50%;
+}
+
 /* The 404's visitor pass (#470): small and still, with no lanyard. A band of ink on the stock under a hairline, a silhouette
    in the photo's place, and the address asked for, struck through, over at most three lines. */
 .pass--visitor {
@@ -309,10 +390,16 @@
   line-height: 1.12;
 }
 
-/* Forced colours keep the pass as drawn: it is a picture of a printed object. */
+/* Forced colours keep the pass as drawn: it is a picture of a printed object. Its ring is the system's highlight. */
 @media (forced-colors: active) {
-  .pass__card {
+  .pass__card,
+  .pass__back {
     forced-color-adjust: none;
+    --cobalt: Highlight;
+  }
+
+  .lanyard__ring path {
+    stroke: Highlight;
   }
 }
 
@@ -326,13 +413,20 @@
 /* The 3D passes (#448, parts/lanyard): the scene's canvas covers the stage from its top left, as wide as all the stage scrolls
    through and past it to the window's sides and 320 px below (the scene sets its size), and once it has drawn, the printed passes under it are kept for their names, their
    boxes and the keyboard but not seen. Their arrival swing and lean stop, so each box stays where its card was laid.
-   Touches pan and zoom as on the page; the scene takes a touch only once it has rested on a card. */
+   Handling (DESIGN.md "The staff pass"): only the card as drawn and a band along each strap take a pointer, the scene's
+   hit targets or, without the scene, the flat card (or its back); each takes every touch that starts on it
+   (`touch-action: none`), so a pull never scrolls the page, and the page scrolls everywhere else. */
 .lanyard {
   position: relative;
 }
 
+/* Held, the card is lifted over the page's next section until it is home again; below the header (50). */
+.lanyard[data-held] {
+  z-index: 40;
+}
+
 /* The canvas draws past the stage (the scene sets its offset), so a swung card is never cut at the stage's edge, and it
-   takes no pointer. The pad over the stage is what takes hold of a card. */
+   takes no pointer. */
 .lanyard__scene {
   position: absolute;
   top: 0;
@@ -340,17 +434,75 @@
   pointer-events: none;
 }
 
-.lanyard__pad {
+/* The scene lays these over the card and each strap as drawn, every frame it draws. */
+.lanyard__hit {
   position: absolute;
   top: 0;
   left: 0;
-  touch-action: manipulation;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lanyard[data-holding] .lanyard__hit {
+  cursor: grabbing;
+}
+
+/* The focus ring, traced round the card as the scene draws it. */
+.lanyard__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  overflow: visible;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lanyard__ring[data-on] {
+  visibility: visible;
+}
+
+.lanyard__ring path {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The flat pass: only its card takes a press. It follows a pull down (--pull, lanyard.ts) at once and springs home on
+   the site's spring (--home-ease, --home-time) when let go. */
+.lanyard .pass {
+  pointer-events: none;
+  translate: 0 var(--pull, 0px);
+  transition:
+    transform 0.8s var(--spring),
+    translate var(--home-time, 0s) var(--home-ease, linear);
+}
+
+.lanyard[data-pulling] .pass {
+  transition: transform 0.8s var(--spring);
+}
+
+.lanyard:not([data-lanyard="3d"]) :is(.pass__card, .pass__back) {
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
   -webkit-touch-callout: none;
   user-select: none;
 }
 
-.lanyard__pad[data-holding] {
+.lanyard[data-pulling] :is(.pass__card, .pass__back) {
   cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard .pass {
+    transition: none;
+  }
 }
 
 .lanyard[data-lanyard="3d"] .pass {
@@ -382,19 +534,4 @@
   to {
     opacity: 1;
   }
-}
-
-/* A focused pass shows its ring around the card, where the scene draws it at rest. */
-.lanyard[data-lanyard="3d"] .pass:focus-visible {
-  outline: none;
-}
-
-.lanyard[data-lanyard="3d"] .pass:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: var(--card-height);
-  border-radius: 0.8em;
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
 }

@@ -136,8 +136,8 @@ test.describe("The staff pass", () => {
     await expect(passes(page)).toHaveCount(1);
     const bnp = passes(page).first();
     await expect(bnp).toBeVisible();
-    await expect(bnp).toHaveAttribute("href", "#bnp-paribas");
-    await expect(page.locator("#bnp-paribas")).toHaveCount(1);
+    await expect(bnp).toHaveRole("button");
+    await expect(bnp).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator("#work .pass, .work__pass")).toHaveCount(0);
     const passWidth = await bnp.evaluate((element) => (element as HTMLElement).offsetWidth);
     expect(passWidth).toBeGreaterThanOrEqual(248);
@@ -179,7 +179,7 @@ test.describe("The staff pass", () => {
         // The visible clip ends where its clip-path cuts the loop: 0.94em above the box's foot.
         return { top: box.top, bottom: box.bottom - 0.94 * parseFloat(getComputedStyle(element).fontSize), left: box.left, right: box.right };
       }),
-      pass.locator(".pass__slot").boundingBox(),
+      pass.locator(".pass__card .pass__slot").boundingBox(),
     ]);
     expect(clip.top, "the clip starts below the rail hairline").toBeGreaterThan(rail!.y + 12);
     expect(clip.bottom, "the loop goes into the slot").toBeGreaterThan(slot!.y);
@@ -204,7 +204,7 @@ test.describe("The staff pass", () => {
   test("the printed pass swings to rest once on arrival and rests at once with reduced motion", async ({ browser }) => {
     for (const reducedMotion of ["no-preference", "reduce"] as const) {
       const context = await browser.newContext({ reducedMotion });
-      // Where the 3D scene can draw, it takes the printed pass's place and swings it itself (lanyard.spec).
+      // Where the 3D scene can draw, it takes the printed pass's place and swings it itself (pass.spec).
       await withoutScene(context);
       const page = await context.newPage();
       await page.goto("/");
@@ -223,7 +223,7 @@ test.describe("The staff pass", () => {
   test("on hover the pass leans the other way and catches the light where the pointer is", async ({ page }) => {
     test.skip(!(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)), "Hover needs a fine pointer");
     // The suite runs with reduced motion; the hover's lean and light are motion, so the page is loaded again without it,
-    // and without the 3D scene, which takes the printed pass's place wherever it can draw (lanyard.spec).
+    // and without the 3D scene, which takes the printed pass's place wherever it can draw (pass.spec).
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await withoutScene(page);
     await page.reload();
@@ -240,18 +240,23 @@ test.describe("The staff pass", () => {
     await expect(pass.locator(".pass__sheen")).toHaveCSS("opacity", "1");
   });
 
-  test("the pass is a keyboard stop with the one focus ring, and Enter goes to the BNP Paribas panel in Work", async ({ page, browserName }) => {
-    test.skip(browserName === "webkit", "Safari does not Tab to links by default");
+  test("the pass is a keyboard stop with the one focus ring round its card, and Enter turns it over (pass.spec)", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "Safari does not Tab to buttons by default");
     await page.emulateMedia({ reducedMotion: "reduce" });
     const pass = passes(page).first();
+    // Enter turns it once the page has hydrated: useLanyard gives the rail the spring the flat pass goes home on.
+    await expect.poll(() => page.locator(".opening__rail").evaluate((element) => element.style.getPropertyValue("--home-ease"))).toMatch(/^linear\(/);
     await pass.focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     await expect(pass).toBeFocused();
-    expect(await pass.evaluate((element) => [getComputedStyle(element).outlineStyle, getComputedStyle(element).outlineWidth, getComputedStyle(element).outlineOffset])).toEqual(["solid", "2px", "3px"]);
+    await expect(pass).toHaveCSS("outline-style", "none");
+    const card = pass.locator(".pass__card");
+    await expect(card).toHaveCSS("outline-style", "solid");
+    await expect(card).toHaveCSS("outline-width", "2px");
+    await expect(card).toHaveCSS("outline-offset", "3px");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#bnp-paribas$/);
-    await expect(page.locator("#bnp-paribas")).toBeInViewport();
+    await expect(pass).toHaveAttribute("aria-pressed", "true");
   });
 
   for (const scheme of ["light", "dark"] as const) {
