@@ -348,7 +348,7 @@ test.describe("BNP Paribas's engine with motion", () => {
     const end = await picture.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY + window.innerHeight);
     const seen: number[] = [];
     for (let top = 0; top <= end; top += 120) {
-      await page.evaluate((y) => window.scrollTo(0, y), top);
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       seen.push(Number((await paths.innerText()).replace(/,/g, "")));
     }

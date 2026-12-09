@@ -765,9 +765,13 @@
   .ud-opt__bar i {
     forced-color-adjust: none;
   }
+  /* The bars' own numbers sit on a pill of the page's colour, readable on the bar or beside it. */
   .ud-lat b,
   .ud-opt__bar b {
-    forced-color-adjust: auto;
+    padding-inline: 4px;
+    border-radius: 3px;
+    background: Canvas;
+    color: CanvasText;
   }
   .ud-bnp__phases li::before,
   .ud-jov__cards i {
