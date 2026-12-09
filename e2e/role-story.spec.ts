@@ -376,6 +376,8 @@ for (const slug of roleStorySlugs) {
     });
 
     test("a chapter's address opens on that chapter and focuses it", async ({ page }) => {
+      // A first load with the address, not a jump within the page the hook opened.
+      await page.goto("about:blank");
       await page.goto(`/work/${slug}#decisions`);
       await expect(page.locator("section#decisions")).toBeInViewport();
       await expect(page.locator("section#decisions")).toBeFocused();
