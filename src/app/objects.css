@@ -78,7 +78,7 @@
   transform: scaleY(calc(1 - var(--lid, 0) * 0.85));
 }
 
-/* As its picture comes whole, the object catches the light once and stirs. */
+/* As its picture comes whole, the object catches the light once and stirs, one object at a time (ScrollAssembly). */
 [data-obj="chip"] {
   --hint: hint-pop;
 }
@@ -86,13 +86,13 @@
   --hint: hint-blink;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-asm-state="whole"] .handle[aria-expanded="false"] .handle__obj::after {
+  [data-stir] .handle[aria-expanded="false"] .handle__obj::after {
     animation: obj-glint 1.1s ease 0.35s both;
   }
-  [data-asm-state="whole"] .handle[aria-expanded="false"] svg {
+  [data-stir] .handle[aria-expanded="false"] svg {
     animation: var(--hint, none) 0.9s var(--out) 0.75s backwards;
   }
-  [data-asm-state="whole"] [data-obj="stopwatch"][aria-expanded="false"] .object__hand {
+  [data-stir] [data-obj="stopwatch"][aria-expanded="false"] .object__hand {
     transform-box: view-box;
     transform-origin: 24px 27px;
     animation: hint-hand 1s var(--out) 0.75s backwards;
