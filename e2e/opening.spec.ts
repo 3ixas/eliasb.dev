@@ -116,7 +116,7 @@ test.describe("The first screen", () => {
     });
   }
 
-  test("from 1025 px the pass hangs from the header hairline at the right; at 1024 px and under it hangs from a quiet rail hairline below the actions, with 324 px kept for it", async ({ page }) => {
+  test("from 1025 px the pass hangs from the header hairline at the right; at 1024 px and under it hangs from a quiet rail hairline below the actions, with 324 px kept for it and about 150 px of strap above the card", async ({ page }) => {
     await page.goto("/");
     await settled(page);
     const [header, text, actions, rail, section, card] = await Promise.all([
@@ -137,6 +137,8 @@ test.describe("The first screen", () => {
       expect(card!.y, "card sits cleanly below the rail hairline").toBeGreaterThan(rail!.y);
       await expect(page.locator(".opening__rail")).toHaveCSS("border-top-width", "1px");
       expect(rail!.height).toBeGreaterThanOrEqual(324);
+      expect(card!.y - rail!.y, "about 150 px of strap above the card").toBeGreaterThan(130);
+      expect(card!.y - rail!.y).toBeLessThan(170);
     }
     await expect(page.locator(".opening__rail")).toHaveCSS("clip-path", /^inset\(0px /);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

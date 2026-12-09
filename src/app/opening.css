@@ -106,16 +106,12 @@
 }
 
 /* The shared .pass-rail in parts.css handles the hanging pass's alignment, hairline clip, its rail under 960 px and the
-   phone drop; the opening stacks from 1024 px down, so it keeps 324 px under the rule there and draws the rail itself
-   between 960 and 1024 px. */
+   phone card; the opening stacks from 1024 px down, so it draws the rail itself between 960 and 1024 px, keeps 324 px
+   under the rule, and hangs the pass on the prototype's longer strap: 150 px, 148 px on a phone. */
 @media (min-width: 960px) and (max-width: 1024px) {
   .opening__rail {
     padding-bottom: 24px;
     border-top: 1px solid var(--hair);
-  }
-
-  .opening__rail .pass {
-    --drop: 112px;
   }
 }
 
@@ -128,6 +124,10 @@
 
   .opening__rail {
     min-height: 324px;
+  }
+
+  .opening__rail .pass {
+    --drop: 150px;
   }
 
   .opening__text {
@@ -146,6 +146,10 @@
 
   .opening__actions {
     margin-top: 24px;
+  }
+
+  .opening__rail .pass {
+    --drop: 148px;
   }
 }
 
