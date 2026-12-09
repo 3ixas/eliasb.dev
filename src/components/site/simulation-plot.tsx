@@ -219,10 +219,21 @@ export function SimulationPlot() {
             </button>
           ))}
         </div>
-        <div className="sim__spread">
-          <span className="sim__spread-label">{copy.spread}</span>
-          <span className="sim__spread-value">{copy.formatSpread(run.spread)}</span>
-        </div>
+        {/* The readout in live units (D4): one price against today, and the spread. */}
+        <dl className="sim__readout">
+          <div className="sim__spread">
+            <dt className="sim__spread-label">{copy.price}</dt>
+            <dd className="sim__spread-value" data-readout="price">
+              {copy.formatPrice(run.change)}
+            </dd>
+          </div>
+          <div className="sim__spread">
+            <dt className="sim__spread-label">{copy.spread}</dt>
+            <dd className="sim__spread-value" data-readout="spread">
+              {copy.formatSpread(run.spread)}
+            </dd>
+          </div>
+        </dl>
       </div>
       <p className="sr-only" aria-live="polite">
         {said}

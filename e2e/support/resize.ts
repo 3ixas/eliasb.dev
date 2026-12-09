@@ -6,9 +6,14 @@ import { expect, type Page } from "@playwright/test";
  * height it did not start at. What `measure` reads there must be what a fresh load at that height and scroll reads, so
  * a value measured once, or at a height the page has left, is caught. `measure` reads layout that script measured and
  * wrote (positions, sizes, custom properties, what is marked), not history such as what has already assembled. Every
- * page with script-measured layout runs it, in Chromium and WebKit. The viewport is restored afterwards.
+ * page with script-measured layout runs it, in Chromium and WebKit. `afterChanges` runs on the same page once the
+ * changes are done, for what cannot be compared with a fresh load. The viewport is restored afterwards.
  */
-export async function expectStableUnderResize<T>(page: Page, measure: () => Promise<T>, { at = 0, changes = 25 }: { at?: number; changes?: number } = {}) {
+export async function expectStableUnderResize<T>(
+  page: Page,
+  measure: () => Promise<T>,
+  { at = 0, changes = 25, afterChanges }: { at?: number; changes?: number; afterChanges?: () => Promise<void> } = {},
+) {
   const viewport = page.viewportSize();
   if (!viewport) throw new Error("The resize check needs a fixed viewport");
   const settle = () => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
@@ -41,6 +46,12 @@ export async function expectStableUnderResize<T>(page: Page, measure: () => Prom
     await page.setViewportSize(final);
     await scrollTo(at);
     const live = await settled();
+    // A check of its own on the page that went through the changes, before the fresh load; it leaves the page as it was.
+    if (afterChanges) {
+      await afterChanges();
+      await page.setViewportSize(final);
+      await scrollTo(at);
+    }
 
     await page.reload();
     await scrollTo(at);

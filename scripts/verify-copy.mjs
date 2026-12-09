@@ -13,11 +13,7 @@ import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories
 import {
   roleStoryBack,
   roleStoryCopy,
-  roleStoryDescription,
-  roleStoryMetadata,
-  roleStoryName,
   roleStoryProblems,
-  roleStorySectionKeys,
   roleStorySectionLabels,
 } from "../src/content/stretch/role-story.ts";
 import { currentPassStatus, passLinkLabel, passProblems, passRecords } from "../src/content/stretch/staff-pass.ts";
@@ -32,6 +28,7 @@ import { workPictures } from "../src/content/stretch/work-pictures.ts";
 import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
 import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
 import { receiptCopy } from "../src/content/stretch/finds.ts";
+import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
@@ -249,24 +246,13 @@ for (const study of studies) {
   });
 }
 
-// Role stories.
+// Role stories: their words are held both ways by the two-way gate; here, each scene's and find's phrase is still its story's.
 const roles = Object.values(roleStories);
-
-for (const story of roles) {
-  const table = Object.fromEntries(rows(copyFor(story.employer), "### ").map(([label, text]) => [label, text]));
-  assert.equal([story.role, roleStoryMetadata(story)].join(" · "), table.Opening, `${story.slug}: opening`);
-  assert.equal(siteCopy.title(roleStoryName(story)), table.Title, `${story.slug}: title`);
-  assert.equal(roleStoryDescription(story), table["Meta description"], `${story.slug}: meta description`);
-  assert.equal([story.employer, story.role, siteCopy.socialImage.name].join(" · "), table["Social card"], `${story.slug}: social card`);
-
-  const points = (section) => section.points?.map((point) => `*${point.lead}* ${point.text}`).join(" ") ?? "";
-  const prose = (section) => [section.paragraphs?.join(" "), points(section)].filter(Boolean).join(" ");
-  const evidence = story.evidence.map((item) => `${item.value} ${item.label}`).join(" · ");
-  roleStorySectionKeys.forEach((key, index) => {
-    const label = `${String(index + 1).padStart(2, "0")} ${roleStorySectionLabels[key]}`;
-    const expected = key === "what-changed" ? `${prose(story.sections[key])} · Evidence: ${evidence}` : prose(story.sections[key]);
-    assert.equal(expected, table[label], `${story.slug}: ${label}`);
-  });
+{
+  const said = (story) => [...Object.values(story.sections).flatMap((section) => [...(section.paragraphs ?? []), ...(section.points ?? []).flatMap(({ lead, text }) => [lead, text])])].join(" ");
+  assert.deepEqual(roleStorySceneProblems(Object.fromEntries(roles.map((story) => [story.slug, said(story)]))), []);
+  const changed = { ...Object.fromEntries(roles.map((story) => [story.slug, said(story)])), joveen: "Nothing about modules." };
+  assert.match(roleStorySceneProblems(changed).join("\n"), /Role story "joveen" no longer says "module by module"/);
 }
 
 // ---- Shape and the catalogue ----------------------------------------------------------------

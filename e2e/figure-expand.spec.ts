@@ -3,13 +3,12 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { withoutScene } from "./support/scene";
 
 // A screenshot on a long-form page opens large in the same window: a case study's opening one (its section screenshots are now
-// the stills behind working figures, #462 and #463), and a Role story's (and its certificate).
+// the stills behind working figures, #462 and #463), and BNP Paribas's certificate. A Role story's screenshots are parts of
+// its drawn scenes (Take D 7), so they do not open large.
 const pages = [
   { route: "/", trigger: "#off-the-clock .otc__run .zoom" },
   { route: "/things-i-make/threshold", trigger: ".case-stage .zoom" },
   { route: "/things-i-make/argus-risk", trigger: ".case-stage .zoom" },
-  { route: "/work/joveen", trigger: ".story-fig .zoom" },
-  { route: "/work/optegra", trigger: ".story-fig .zoom" },
   { route: "/work/bnp-paribas", trigger: "#take-ownership-certificate .zoom" },
 ];
 
@@ -471,7 +470,7 @@ test.describe("Esc between decode and the view transition cancels the pending op
   test.use({ reducedMotion: "no-preference" });
 
   const cases = [
-    { route: "/work/bnp-paribas", trigger: "#take-ownership-certificate .zoom", reachable: ".chapter-rail a" },
+    { route: "/work/bnp-paribas", trigger: "#take-ownership-certificate .zoom", reachable: ".scene--cert .zoom" },
     // The header's bar goes away as the page scrolls down to Off the clock, so what must stay clickable is beside the trigger.
     { route: "/", trigger: "#off-the-clock .otc__run .zoom", reachable: "#off-the-clock .zoom" },
   ];
@@ -513,7 +512,6 @@ test.describe("Esc between decode and the view transition cancels the pending op
       await expect(page.locator("dialog.zoom__dialog[open]")).toHaveCount(0);
       await expect(button).toBeFocused();
       const link = page.locator(reachable).filter({ visible: true }).first();
-      test.skip((await link.count()) === 0, "The chapter rail collapses under 960 px");
       await link.click({ trial: true });
     });
   }

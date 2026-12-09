@@ -1,0 +1,125 @@
+/*
+ * The visit's receipt, above Say hello on the homepage (DESIGN.md "Finds, objects and the receipt"; Take D 4), from the
+ * Take D prototype (take-d/take.css). The objects it keeps are drawn by objects.css's object art.
+ */
+
+/* ---- The visit's receipt, above Say hello ---- */
+
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin-block: 0;
+  padding-block: 0 28px;
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+.receipt__part {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.receipt__part + .receipt__part::before {
+  content: "·";
+  margin: 0 8px;
+}
+.receipt__seed {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.sockets {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 8px 0 -6px;
+  padding: 3px 6px;
+}
+.sockets i {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 46%, transparent);
+  border-radius: 50%;
+}
+.sockets i[data-on] {
+  border-color: transparent;
+}
+.sockets svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+/* All seven found: they are strung on a thread in the bank's green. */
+.receipt__found[data-all] .sockets::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.13) 0 1px, transparent 1px 3px), #00764a;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sockets i[data-on] svg {
+    animation: socket-in 0.5s var(--spring) both;
+  }
+  .receipt__found[data-all] .sockets::before {
+    animation: thread 0.8s var(--out) backwards;
+  }
+}
+@keyframes thread {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 720px) {
+  .receipt {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 8px;
+    line-height: 1.5;
+  }
+  .receipt__part:nth-child(1),
+  .receipt__part:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .receipt__part:nth-child(2)::before,
+  .receipt__part:nth-child(3)::before {
+    content: none;
+  }
+  .receipt__part:nth-child(4) {
+    justify-self: start;
+  }
+  .receipt__seed {
+    margin-block: -11px;
+  }
+  .sockets {
+    gap: 3px;
+    margin-right: 8px;
+  }
+  .sockets i {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (forced-colors: active) {
+  .sockets i {
+    border-color: CanvasText;
+  }
+  .sockets svg {
+    forced-color-adjust: none;
+  }
+}

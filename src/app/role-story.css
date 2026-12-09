@@ -1,0 +1,1553 @@
+/*
+ * A Role story's essay (docs/design/DESIGN.md "Long-form pages"; Take D 7), from the prototypes (take-d/take.css,
+ * stories/final/final.css and shared-stories/stories.css): the chapters' prose set off-centre between drawn scenes, each
+ * scene's field in its employer's colours, assembling from --a (ScrollAssembly) and drifting from --p; the objects'
+ * backs, turned by --rv (Turnable); and the small finds in the words. The opening is story.css's; the object and the
+ * back's frame are objects.css's. Every rule sits under `.essay`, so none of it reaches the homepage when a visit
+ * moves between them.
+ */
+
+/* ---- The essay: full-width scenes, prose set off-centre ---- */
+
+.essay {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: clamp(48px, 7vw, 104px);
+  padding-bottom: 56px;
+  /* The headings slide in from the side as they assemble; they never widen the page. */
+  overflow-x: clip;
+}
+.essay__prose--l {
+  grid-column: 2 / 8;
+}
+.essay__prose--r {
+  grid-column: 6 / 12;
+}
+.essay__scene {
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.essay__scene--full {
+  grid-column: 1 / 13;
+}
+.essay__scene--right {
+  grid-column: 5 / 13;
+}
+.essay__scene--left {
+  grid-column: 1 / 9;
+}
+
+.essay__prose .section-heading {
+  margin: 0 0 18px;
+}
+.essay__prose :is(p, li) {
+  max-width: 34em;
+  margin: 0;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.essay__prose p + p {
+  margin-top: 1em;
+}
+.essay__prose ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.essay__prose li {
+  color: var(--muted);
+}
+.essay__prose li strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The prose reads in as its chapter assembles, a paragraph or point at a time. */
+.essay__prose[data-asm-state="assembling"] > p,
+.essay__prose[data-asm-state="assembling"] li {
+  --k: clamp(0, calc(var(--a, 1) * 2.2 - 0.5 - var(--d, 0) * 0.22), 1);
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 18px));
+}
+.essay__prose > p:nth-of-type(2),
+.essay__prose li:nth-child(2) {
+  --d: 1;
+}
+.essay__prose li:nth-child(3) {
+  --d: 2;
+}
+.essay__prose li:nth-child(4) {
+  --d: 3;
+}
+
+.essay__scene > figcaption,
+.essay .story-fig > figcaption {
+  /* Over the drifting field's shadow, on the page's own ground. */
+  position: relative;
+  margin-top: 20px;
+  background: var(--page);
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+.essay .scene__source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cobalt);
+  text-underline-offset: 4px;
+}
+
+/* ---- The chapters' drawings, in the employer's colours ---- */
+
+.essay .mark--paper {
+  fill: var(--paper);
+  stroke: color-mix(in srgb, var(--ink) 50%, transparent);
+  stroke-width: 1.5;
+}
+.essay .mark--line {
+  fill: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.essay .mark--wire {
+  fill: none;
+  stroke: light-dark(#00965e, #2fbf80);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.essay .mark--orphan {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 60%, transparent);
+  stroke-width: 1.8;
+  stroke-dasharray: 2.6 2.2;
+}
+.essay .mark--soft {
+  fill: color-mix(in srgb, #00965e 40%, transparent);
+}
+.essay rect:is(.mark--bnp, .mark--jov) {
+  stroke: var(--page);
+  stroke-width: 1.6;
+}
+.essay .mark--jov {
+  fill: light-dark(#2c2c34, #55556a);
+}
+.essay .mark--jov2 {
+  fill: light-dark(#45455a, #77778f);
+}
+.essay .mark--soft-jov {
+  fill: light-dark(color-mix(in srgb, #2c2c34 35%, transparent), color-mix(in srgb, #8a8aa4 45%, transparent));
+}
+.essay :is(.mark--crack, .mark--hand, .mark--code, .mark--code2) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.essay :is(.mark--crack, .mark--hand, .mark--code2) {
+  stroke: var(--cobalt);
+}
+.essay .mark--sweep {
+  fill: light-dark(#2c2c34, #8a8aa4);
+}
+.essay .mark--opt {
+  fill: light-dark(#07535b, #0f7f8a);
+}
+.essay .mark--opt-ring {
+  fill: none;
+  stroke: light-dark(#07535b, #4fc4cd);
+  stroke-width: 2.6;
+}
+.essay .mark--opt-arc {
+  fill: none;
+  stroke: light-dark(#07535b, #4fc4cd);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.essay .mark--tick {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- The scenes' fields ---- */
+
+.essay .field {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(20px, 3.4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  background: var(--field);
+  color: var(--fi);
+  /* The shadow stays inside the gap above the caption, so the caption reads on the page itself. */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 14px 22px -18px rgb(0 0 0 / 0.5);
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 36px));
+}
+/* The simulation's controls are used where they sit, so its field does not drift. */
+.essay .scene--sim .field {
+  transform: none;
+}
+.essay .field::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(38% 46% at calc(18% + var(--p, 0.5) * 64%) 26%, rgb(255 255 255 / 0.11), transparent 72%);
+}
+/* The field's ink, and the measures' and the flag's, in its colours: --soft before, --solid after. */
+.essay .field--bnp {
+  --field: #00965e;
+  --fi: #04140d;
+  --fi2: #04140d;
+  --hi: #04140d;
+  --deep: #052a1b;
+  --panel-ink: #04140d;
+  --soft: color-mix(in srgb, #04140d 70%, #00965e);
+  --solid: #04140d;
+}
+.essay .field--joveen {
+  --field: #1a1a1f;
+  --fi: #f4f4f2;
+  --fi2: rgb(244 244 242 / 0.8);
+  --hi: #8c9eff;
+  --deep: #0c0c10;
+  --panel-ink: #f4f4f2;
+}
+.essay .field--optegra {
+  --field: #07535b;
+  --fi: #f0fbf9;
+  --fi2: rgb(240 251 249 / 0.86);
+  --hi: #7fe3d8;
+  --deep: #03272b;
+  --panel-ink: #f0fbf9;
+}
+.essay .field :focus-visible {
+  outline-color: var(--fi);
+}
+
+/* Each field comes up from the floor of its scene as it assembles; the simulation opens from today's level, the flag runs out like a route. */
+.essay .field[data-asm-state="assembling"] {
+  --k0: clamp(0, calc(var(--a, 1) / 0.22), 1);
+  clip-path: inset(calc((1 - var(--k0)) * 40%) 0 0 0 round 28px);
+  opacity: clamp(0, calc(var(--k0) * 3), 1);
+}
+.essay .scene--sim .field[data-asm-state="assembling"] {
+  --k0: clamp(0, calc(var(--a, 1) / 0.4), 1);
+  clip-path: inset(calc((1 - var(--k0)) * 47% - var(--k0) * 80px) -80px round 28px);
+  opacity: 1;
+}
+.essay .scene--flag .field[data-asm-state="assembling"] {
+  --k0: clamp(0, calc(var(--a, 1) / 0.35), 1);
+  clip-path: inset(-80px calc((1 - var(--k0)) * (100% + 80px) - 80px) -80px -80px);
+  opacity: 1;
+}
+
+/* ---- BNP Paribas: the simulation and the loader under it ---- */
+
+.essay .scene--sim .field {
+  display: block;
+}
+/* The title keeps clear of the handle in the field's corner. */
+.essay .scene--sim .sim__title {
+  padding-right: 64px;
+}
+.essay .scene--sim .field[data-asm-state="assembling"] .sim__title {
+  opacity: clamp(0, calc((var(--a, 1) - 0.3) / 0.2), 1);
+}
+.essay .scene--sim .field[data-asm-state="assembling"] .sim__controls {
+  opacity: clamp(0, calc((var(--a, 1) - 0.82) / 0.14), 1);
+}
+
+/* A back shows as it turns (objects.css shows it once round). */
+.essay [data-open] > .under {
+  visibility: visible;
+}
+/* A back without a heading gives its drawing the first row, clear of the handle. */
+.essay .under:not(:has(.under__h)) {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.essay .under:not(:has(.under__h)) .ud {
+  padding-right: 64px;
+}
+.essay .under__h {
+  max-width: calc(20ch + 72px);
+  margin: 0;
+  padding-right: 72px;
+  font-family: var(--serif);
+  font-size: var(--type-panel);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+.essay .under dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+}
+.essay .under dt {
+  font-size: var(--type-label);
+  opacity: 0.78;
+}
+.essay .under dd {
+  margin: 2px 0 0;
+  font-size: var(--type-body);
+  font-weight: 500;
+}
+.essay .ud {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* The loader scans down over the paths, a line of light at its edge. */
+.essay [data-under="loader"] > .under {
+  clip-path: inset(0 0 calc((1 - var(--rv, 0)) * 100%) 0);
+}
+.essay [data-under="loader"] > .under::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--rv, 0) * 100% - 2px);
+  height: 2px;
+  pointer-events: none;
+  background: #86ecc0;
+  box-shadow: 0 0 16px 2px rgb(134 236 192 / 0.8);
+  opacity: clamp(0, min(calc(var(--rv, 0) * 12), calc((1 - var(--rv, 0)) * 12)), 1);
+}
+.essay .ud-load {
+  max-width: 620px;
+  justify-self: center;
+}
+.essay .ud-load__files {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  justify-items: center;
+  margin-bottom: 8px;
+}
+.essay .ud-load__files i {
+  width: 18px;
+  height: 23px;
+  border-radius: 2px;
+  background: rgb(243 245 242 / 0.85);
+  clip-path: polygon(0 0, 68% 0, 100% 28%, 100% 100%, 0 100%);
+}
+.essay .ud-load__links {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.essay .ud-load__lines {
+  fill: none;
+  stroke: rgb(243 245 242 / 0.5);
+  stroke-width: 1.5;
+}
+.essay .ud-load__recs circle {
+  fill: #f3f5f2;
+}
+.essay .ud-load__orphan {
+  fill: #ffd479;
+}
+.essay .ud-load__catch {
+  fill: none;
+  stroke: #ffd479;
+  stroke-width: 2.5;
+  transform-box: view-box;
+  transform-origin: 262px 116px;
+}
+
+/* ---- BNP Paribas: the flag, the six months and the comparisons ---- */
+
+.essay .scene--flag .field[data-asm-state="assembling"] .lane {
+  --l: clamp(0, calc((var(--a, 1) - 0.3 - var(--d, 0) * 0.22) / 0.3), 1);
+  opacity: clamp(0, calc(var(--l) * 3), 1);
+}
+.essay .scene--flag .field[data-asm-state="assembling"] .lane--new {
+  --d: 1;
+}
+
+.essay .essay__stat {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.essay .essay__stat > span:not(.sr-only) {
+  font-size: var(--type-body);
+}
+.essay .scene--six .field[data-asm-state="assembling"] .essay__stat {
+  --t: clamp(0, calc((var(--a, 1) - 0.2) / 0.25), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 18px));
+}
+
+/* Hold the six months: they fill from July 2025, a tick at six, a dot at now. */
+.essay .hold6 {
+  position: relative;
+  justify-self: start;
+  display: inline-block;
+  margin: -8px 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.essay .hold6 strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.essay .hold6[data-running] strong {
+  opacity: 0.86;
+}
+.essay .months {
+  position: absolute;
+  left: calc(100% + 14px);
+  bottom: calc(0.32em + 8px);
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.essay .months i {
+  position: relative;
+  display: block;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.2px rgb(4 20 13 / 0.72);
+}
+.essay .months i[data-six] {
+  height: 22px;
+}
+.essay .months i[data-on] {
+  background: #04140d;
+  box-shadow: none;
+}
+.essay .months i[data-on]:nth-child(n + 7) {
+  background: rgb(4 20 13 / 0.62);
+}
+.essay .months i:is([data-six], [data-now])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.25s var(--spring);
+}
+.essay .months i[data-six]::after {
+  bottom: calc(100% + 4px);
+  width: 5px;
+  height: 9px;
+  margin-left: -3px;
+  border: solid #04140d;
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg) scale(0.4);
+}
+.essay .hold6[data-six] .months i[data-six]::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+.essay .months i[data-now]::after {
+  bottom: calc(100% + 5px);
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #04140d;
+  transform: scale(0.3);
+}
+.essay .hold6[data-now] .months i[data-now]::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* Each comparison in its own unit: its title, then before over after, a name and a value over its drawing. */
+.essay .units {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+.essay .scene--six .field[data-asm-state="assembling"] .units {
+  opacity: clamp(0, calc((var(--a, 1) - 0.38) / 0.3), 1);
+}
+.essay .unit {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+.essay .unit__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--type-panel);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.essay .scene--six .unit__title {
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+.essay .unit__when {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--type-label);
+  font-weight: 500;
+  vertical-align: 1px;
+}
+.essay .unit__row {
+  display: grid;
+  gap: 6px;
+}
+.essay .unit__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: var(--type-small);
+}
+.essay .unit__top b {
+  font-weight: 600;
+}
+.essay .unit__key {
+  font-size: var(--type-small);
+  color: var(--fi2);
+}
+.essay .unit__key b {
+  display: block;
+  color: var(--fi);
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2cqw, 30px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.05;
+}
+
+/* The certificate: the mat is laid down, then the certificate stands up on it. */
+.essay .scene--cert[data-asm-state="assembling"] .story-fig__mat {
+  --m: clamp(0, calc(var(--a, 1) / 0.4), 1);
+  opacity: var(--m);
+  transform: translateY(calc((1 - var(--m)) * 24px));
+}
+
+/* ---- Joveen: the shop, built from the floor up; the bag rolls it up ---- */
+
+.essay .scene--shop .field {
+  --strh: clamp(36px, 4.2cqw, 50px);
+  display: block;
+  height: calc(var(--strh) * 3 + 38cqw);
+  padding: 0;
+}
+.essay .strata {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+}
+.essay .stratum {
+  display: flex;
+  align-items: center;
+  height: var(--strh);
+  padding: 0 clamp(16px, 3cqw, 40px);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  background: linear-gradient(rgb(255 255 255 / 0.09), transparent 40%), color-mix(in srgb, #1a1a1f, #fff calc(4% + var(--s) * 5%));
+}
+.essay .stratum span {
+  color: #f4f4f2;
+  font-size: var(--type-small);
+  font-weight: 500;
+}
+.essay .stratum span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--hi);
+  vertical-align: 1px;
+}
+.essay .stratum:nth-child(2) span::before {
+  border-radius: 50%;
+}
+.essay .stratum:nth-child(3) span::before {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.essay .scene--shop .field[data-asm-state="assembling"] .stratum {
+  --q: clamp(0, calc((var(--a, 1) - var(--s) * 0.13) / 0.3), 1);
+  transform: scaleX(var(--q));
+  transform-origin: 0 50%;
+}
+.essay .scene--shop .field[data-asm-state="assembling"] .stratum span {
+  opacity: clamp(0, calc((var(--q) - 0.65) / 0.35), 1);
+}
+.essay :is(.shop__desk, .shop__phone) {
+  position: absolute;
+  bottom: calc(var(--strh) * 3);
+  height: auto;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+}
+.essay .shop__desk {
+  --kd: 1;
+  left: 5cqw;
+  width: 62cqw;
+  border-radius: 12px 12px 0 0;
+  opacity: var(--kd);
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px - (1 - var(--kd)) * 44px - var(--sj, 0) * var(--ph, 400px) * 1.1));
+}
+.essay .shop__phone {
+  --kp: 1;
+  right: 7cqw;
+  width: 17cqw;
+  border-radius: 16px 16px 0 0;
+  opacity: var(--kp);
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 96px - (1 - var(--kp)) * 60px - var(--sp, 0) * var(--ph, 400px) * 1.25));
+}
+.essay .scene--shop .field[data-asm-state="assembling"] .shop__desk {
+  --kd: clamp(0, calc((var(--a, 1) - 0.48) / 0.3), 1);
+}
+.essay .scene--shop .field[data-asm-state="assembling"] .shop__phone {
+  --kp: clamp(0, calc((var(--a, 1) - 0.62) / 0.3), 1);
+}
+.essay [data-under="shop"] {
+  --sj: clamp(0, calc(var(--rv, 0) / 0.85), 1);
+  --sp: clamp(0, calc((var(--rv, 0) - 0.1) / 0.8), 1);
+}
+.essay [data-under="shop"] > .under {
+  clip-path: inset(calc((1 - var(--sj)) * 100%) 0 0 0);
+}
+
+/* The bag's back: the four decisions, each drawn. */
+.essay .ud-shop {
+  display: grid;
+  align-content: center;
+  gap: clamp(8px, 1.6cqw, 18px);
+}
+.essay .ud-shop__row {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 40px;
+  padding-top: clamp(6px, 1.2cqw, 14px);
+  border-top: 1px solid rgb(243 245 242 / 0.18);
+}
+.essay .ud-shop__row > span {
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.essay .ud-shop__cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  height: 34px;
+}
+.essay .ud-shop__cards i {
+  border-radius: 6px;
+  background: rgb(243 245 242 / 0.85);
+}
+.essay .ud-shop__mods {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  height: 26px;
+}
+.essay .ud-shop__mods i {
+  border: 1.5px solid #9ad06a;
+  border-radius: 5px;
+  background: #9ad06a;
+}
+.essay .ud-shop__devs {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  height: 34px;
+}
+.essay .ud-shop__devs i {
+  position: relative;
+  width: 40px;
+  height: 28px;
+  border: 2px solid rgb(243 245 242 / 0.85);
+  border-radius: 4px;
+}
+.essay .ud-shop__devs i[data-device="phone"] {
+  width: 16px;
+  height: 30px;
+}
+.essay .ud-shop__devs i[data-device="tab"] {
+  width: 26px;
+  height: 32px;
+}
+.essay .ud-shop__devs i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  margin: -4px 0 0 -5px;
+  border-bottom: 2px solid #9ad06a;
+  border-left: 2px solid #9ad06a;
+  transform: rotate(-45deg);
+}
+.essay .ud-shop__tree {
+  display: block;
+  width: 100%;
+  height: 56px;
+  overflow: visible;
+}
+.essay .ud-shop__branches {
+  fill: none;
+  stroke: rgb(243 245 242 / 0.38);
+  stroke-width: 1.5;
+}
+.essay .ud-shop__nodes circle {
+  fill: rgb(243 245 242 / 0.6);
+}
+.essay .ud-shop__path {
+  fill: none;
+  stroke: #ffd479;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.essay .ud-shop__leaf {
+  fill: #ffd479;
+}
+.essay .under__mark {
+  justify-self: start;
+  align-self: end;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid rgb(243 245 242 / 0.5);
+  border-radius: 999px;
+  color: #f3f5f2;
+  font-size: var(--type-label);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Joveen: the four results, each in its own unit, drawn in as the field assembles (--t) ---- */
+
+.essay :is(.scene--front, .scene--back-end, .scene--results) .field {
+  --t: 1;
+  gap: clamp(28px, 4cqw, 52px) clamp(28px, 5cqw, 64px);
+  padding: clamp(24px, 4.2cqw, 56px);
+}
+.essay :is(.scene--front, .scene--back-end, .scene--results) .field[data-asm-state="assembling"] {
+  --t: clamp(0, calc((var(--a, 1) - 0.3) / 0.62), 1);
+}
+.essay .scene--back-end .field {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* The filmstrip: the same page, a frame for each tenth of the old load; after, whole by the sixth, the last four saved. */
+.essay :is(.film, .keep) {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.essay .film__frames {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(4px, 0.7cqw, 10px);
+}
+.essay .film__frames i {
+  --q: clamp(0, calc(var(--t, 1) * 10 - var(--k)), 1);
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 5px;
+  background: linear-gradient(#2c2c34 0 13%, #121216 13%);
+  box-shadow: 0 0 0 1px rgb(244 244 242 / 0.32);
+  opacity: calc(0.18 + var(--q) * 0.82);
+}
+.essay .film__frames img {
+  position: absolute;
+  left: 0;
+  top: 13%;
+  width: 100%;
+  height: 87%;
+  object-fit: cover;
+  object-position: top;
+  clip-path: inset(0 0 calc((1 - min(1, (var(--k) + 1) / var(--w))) * 100%) 0);
+}
+.essay .film__frames i.is-saved {
+  background: none;
+  box-shadow: none;
+  outline: 1.5px dashed rgb(244 244 242 / 0.75);
+  outline-offset: -1.5px;
+}
+.essay .film:last-child .film__frames i:not(.is-saved) {
+  box-shadow: 0 0 0 1.5px var(--hi);
+}
+.essay :is(.film, .keep, .lane-100, .books__row):last-child .unit__key b {
+  opacity: clamp(0, calc((var(--t, 1) - 0.9) * 10), 1);
+}
+
+/* Retention: a phone for every ten; the three more in cobalt. Thirteen columns on every row, so both are to one scale. */
+.essay .keep__phones {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 22px));
+  gap: 8px;
+}
+.essay .keep__phones i {
+  --q: clamp(0, calc(var(--t, 1) * 13 - var(--i)), 1);
+  position: relative;
+  width: 22px;
+  height: 38px;
+  border: 2px solid var(--fi);
+  border-radius: 5px;
+  opacity: var(--q);
+  transform: translateY(calc((1 - var(--q)) * 8px));
+}
+.essay .keep__phones i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 6px;
+  height: 2px;
+  margin-left: -3px;
+  border-radius: 1px;
+  background: var(--fi);
+}
+.essay .keep__phones i.is-new {
+  border-color: var(--hi);
+  background: color-mix(in srgb, var(--hi) 30%, transparent);
+}
+.essay .keep__phones i.is-new::after {
+  background: var(--hi);
+}
+
+/* The key API on a line ticked every 100 ms, to 600; both leave together. */
+.essay .query {
+  display: grid;
+  gap: 22px;
+}
+.essay .query__lane {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 5.4em;
+  gap: 14px;
+  align-items: center;
+}
+.essay .query__lane > b {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2cqw, 30px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  white-space: nowrap;
+  opacity: clamp(0, calc((var(--t, 1) * 600 - var(--ms)) / 40), 1);
+}
+.essay .query__track {
+  --at: calc(min(var(--t, 1) * 600, var(--ms)) * 100% / 600);
+  position: relative;
+  height: 34px;
+  background: linear-gradient(90deg, rgb(244 244 242 / 0.55) 1.5px, transparent 1.5px) 0 100% / calc(100% / 6) 10px repeat-x, linear-gradient(rgb(244 244 242 / 0.55), rgb(244 244 242 / 0.55)) 0 calc(100% - 4px) / 100% 1px no-repeat;
+}
+.essay .query__track::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.5px;
+  height: 10px;
+  background: rgb(244 244 242 / 0.55);
+}
+.essay .query__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: var(--at);
+  height: 5px;
+  border-radius: 3px;
+  background: var(--lit, var(--fi));
+}
+.essay .query__track i {
+  position: absolute;
+  left: var(--at);
+  bottom: -4px;
+  width: 19px;
+  height: 19px;
+  margin-left: -9.5px;
+  border-radius: 50%;
+  background: var(--lit, var(--fi));
+  box-shadow: 0 0 0 4px var(--field);
+}
+.essay .query__lane[data-side="after"] {
+  --lit: var(--hi);
+}
+
+/* Deploys on a clock of ten minutes, a tick a minute; under two, the uncertain part soft. */
+.essay .dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4cqw, 48px);
+}
+.essay .dials__box {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.essay .ten {
+  --sw: calc(min(var(--t, 1) * 10, var(--max)) * 36deg);
+  position: relative;
+  width: clamp(120px, 15cqw, 170px);
+  aspect-ratio: 1;
+  border: 2.5px solid var(--fi);
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(244 244 242 / 0.6) 0 1.2deg, transparent 1.2deg 36deg), conic-gradient(var(--fi) 0 var(--sw), transparent var(--sw));
+}
+.essay .ten[data-under] {
+  --solid: calc(min(var(--t, 1) * 10, 1) * 36deg);
+  background: repeating-conic-gradient(rgb(244 244 242 / 0.6) 0 1.2deg, transparent 1.2deg 36deg),
+    conic-gradient(var(--hi) 0 var(--solid), color-mix(in srgb, var(--hi) 40%, transparent) var(--solid) var(--sw), transparent var(--sw));
+}
+.essay .ten::after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--field);
+}
+.essay .ten i {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  bottom: 50%;
+  z-index: 1;
+  width: 2.5px;
+  margin-left: -1.25px;
+  background: var(--fi);
+  transform: rotate(var(--sw));
+  transform-origin: 50% 100%;
+}
+
+/* ---- Optegra: the homepage arrives soft and a trial lens clears it; the eye chart turns it to three years ---- */
+
+.essay .scene--homepage .field {
+  --lx: 1;
+  --lr: 1;
+  display: block;
+  padding: 4cqw 6cqw 5cqw;
+}
+.essay .scene--homepage .field[data-asm-state="assembling"] {
+  --lx: clamp(0, calc((var(--a, 1) - 0.3) / 0.5), 1);
+  --lr: clamp(0, calc((var(--a, 1) - 0.84) / 0.16), 1);
+}
+.essay :is(.homepage__shot, .amd__shot) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(240 251 249 / 0.25), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+}
+.essay :is(.homepage__fog, .homepage__lens) {
+  position: absolute;
+  left: 6cqw;
+  right: 6cqw;
+  top: 4cqw;
+  aspect-ratio: 1440 / 900;
+  pointer-events: none;
+}
+.essay .homepage__fog {
+  z-index: 1;
+  display: none;
+  overflow: hidden;
+  border-radius: 10px;
+  clip-path: inset(0 0 0 calc(var(--lx) * 100%));
+}
+/* The fog lifts off the homepage as the field assembles; in forced colours there is no fog, only the homepage. */
+@media (forced-colors: none) {
+  .essay .scene--homepage .field[data-asm-state="assembling"]:not([data-open]) .homepage__fog {
+    display: block;
+  }
+}
+.essay .homepage__fog img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: blur(6px);
+  transform: scale(1.03);
+}
+.essay .homepage__lens {
+  z-index: 2;
+}
+.essay .scene--homepage .field[data-asm-state="assembling"] .homepage__lens {
+  opacity: clamp(0, calc((var(--a, 1) - 0.22) / 0.1), 1);
+}
+.essay .homepage__lens svg {
+  position: absolute;
+  left: calc((1 - var(--lr)) * (var(--lx) * 85% - 2%) + var(--lr) * 2%);
+  top: calc((1 - var(--lr)) * 30% + var(--lr) * 60%);
+  width: 15%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
+  transform: rotate(calc(-24deg + var(--lr) * 10deg));
+}
+.essay .opt-lens__glass {
+  fill: rgb(223 245 242 / 0.1);
+}
+.essay .opt-lens__rim {
+  fill: none;
+  stroke: #03272b;
+  stroke-width: 9;
+}
+.essay .opt-lens__ring {
+  fill: none;
+  stroke: #dff5f2;
+  stroke-width: 4;
+}
+.essay .opt-lens__ticks line {
+  stroke: #dff5f2;
+  stroke-width: 1.4;
+}
+.essay .opt-lens__tab {
+  fill: #dff5f2;
+  stroke: #03272b;
+  stroke-width: 2.5;
+}
+.essay .opt-lens__shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.75);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* The chart's back opens from where the chart sat, as an eye's light would. */
+.essay [data-under="months"] > .under {
+  clip-path: circle(calc(var(--rv, 0) * 150%) at var(--hx, 90%) var(--hy, 90%));
+}
+.essay .ud-months {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+.essay .ud-months__strip {
+  display: grid;
+  grid-template-columns: repeat(36, minmax(0, 1fr));
+  gap: clamp(2px, 0.5cqw, 6px);
+  height: clamp(48px, 7cqw, 88px);
+}
+.essay .ud-months__strip i {
+  --q: clamp(0, calc(var(--rv, 1) * 48 - 10 - var(--m)), 1);
+  border-radius: 3px;
+  background: #7fe3d8;
+  opacity: calc(0.15 + var(--q) * 0.85);
+  transform: scaleY(calc(0.4 + var(--q) * 0.6));
+  transform-origin: 50% 100%;
+}
+.essay .ud-months__strip i[data-optegra] {
+  background: #f0fbf9;
+}
+.essay .ud-months__strip i[data-jan] {
+  box-shadow: -3px 0 0 -1px rgb(240 251 249 / 0.6);
+}
+.essay .ud-months__strip i:last-child {
+  box-shadow: 0 0 0 2px #03272b, 0 0 0 4px #8c9eff;
+}
+.essay .ud-months__keys {
+  position: relative;
+  height: 6.2em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #f0fbf9;
+  font-size: var(--type-small);
+}
+.essay .ud-months__keys li {
+  position: absolute;
+  left: calc(var(--m) / 36 * 100%);
+  top: 0;
+  max-width: 14em;
+  padding-left: 10px;
+  border-left: 1.5px solid rgb(240 251 249 / 0.7);
+  line-height: 1.3;
+}
+.essay .ud-months__keys li:nth-child(2),
+.essay .ud-months__keys li:last-child {
+  top: 2.8em;
+}
+.essay .ud-months__keys li:last-child {
+  left: auto;
+  right: 0;
+  padding: 0 10px 0 0;
+  border-left: 0;
+  border-right: 1.5px solid rgb(240 251 249 / 0.7);
+  text-align: right;
+}
+
+.essay .scene--amd .field {
+  padding: clamp(14px, 2cqw, 24px);
+}
+.essay .amd__shot {
+  border-radius: 8px;
+}
+
+/* ---- Optegra: the three results ---- */
+
+.essay .scene--results .field {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.essay .rate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.essay .rate .iris {
+  display: block;
+  width: clamp(110px, 14cqw, 160px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.essay .rate .iris line {
+  stroke: rgb(240 251 249 / 0.3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.essay .rate .iris line[class] {
+  stroke-width: 1.8;
+  opacity: clamp(0, calc((var(--t, 1) * 125 - 12 - var(--k)) / 4), 1);
+}
+.essay .rate .iris line.is-was {
+  stroke: #f0fbf9;
+}
+.essay .rate .iris line.is-gain {
+  stroke: #7fe3d8;
+  stroke-width: 2.2;
+}
+.essay .rate .iris__pupil {
+  fill: #03272b;
+}
+.essay .rate .iris__glint {
+  fill: #f0fbf9;
+}
+.essay .rate__values {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.essay .lanes-100 {
+  display: grid;
+  gap: 16px;
+}
+.essay .lane-100 {
+  display: grid;
+  gap: 8px;
+}
+.essay .lane-100__track {
+  position: relative;
+  height: 26px;
+  background: linear-gradient(90deg, rgb(240 251 249 / 0.55) 1.5px, transparent 1.5px) 0 100% / 10% 9px repeat-x, linear-gradient(rgb(240 251 249 / 0.55), rgb(240 251 249 / 0.55)) 0 calc(100% - 4px) / 100% 1px no-repeat;
+}
+.essay .lane-100__track i {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: calc(var(--v) * var(--t, 1) * 1%);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fi);
+}
+.essay .lane-100[data-side="after"] .lane-100__track i {
+  background: var(--hi);
+}
+.essay .books {
+  display: grid;
+  gap: 14px;
+}
+.essay .books__row {
+  display: grid;
+  gap: 8px;
+}
+.essay .books__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.essay .books__cards i {
+  --q: clamp(0, calc(var(--t, 1) * 23 - var(--i)), 1);
+  width: 15px;
+  height: 19px;
+  border: 2px solid var(--fi);
+  border-radius: 3px;
+  background: linear-gradient(var(--fi) 0 0) 50% 3px / 7px 2px no-repeat;
+  opacity: var(--q);
+  transform: translateY(calc((1 - var(--q)) * 6px));
+}
+.essay .books__cards i.is-new {
+  border-color: var(--hi);
+  background: linear-gradient(var(--hi) 0 0) 50% 3px / 7px 2px no-repeat, color-mix(in srgb, var(--hi) 30%, transparent);
+}
+
+/* ---- Motion: the backs perform once shown. With reduced motion each is drawn at its end. ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .essay [data-shown] > .under .ud-load__lines {
+    stroke-dasharray: 60;
+    animation: story-trace 1.6s ease both;
+  }
+  .essay [data-shown] > .under .ud-load__catch {
+    animation: story-catch 1.6s ease-out 1.2s 2;
+  }
+  .essay [data-shown] > .under .ud-shop__cards i:nth-child(n + 3) {
+    animation: story-in 0.5s ease both;
+    animation-delay: calc(0.2s + var(--n, 0) * 0.14s);
+  }
+  .essay [data-shown] > .under .ud-shop__mods i {
+    animation: story-in 0.4s ease both;
+    animation-delay: calc(0.1s + var(--m, 0) * 0.1s);
+  }
+  .essay [data-shown] > .under .ud-shop__path {
+    stroke-dasharray: 60;
+    animation: story-trace 1.56s ease 1s both;
+  }
+}
+@keyframes story-trace {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes story-catch {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .essay .months i::after {
+    transition: none !important;
+  }
+}
+
+/* ---- Narrower: the essay is one column; on a phone the fields round less and the backs stack ---- */
+
+@media (max-width: 1024.98px) {
+  .essay > * {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 719.98px) {
+  .essay .field {
+    border-radius: 22px;
+  }
+  .essay .field[data-asm-state="assembling"] {
+    clip-path: inset(calc((1 - var(--k0)) * 40%) 0 0 0 round 22px);
+  }
+  .essay .units,
+  .essay .scene--back-end .field,
+  .essay .scene--results .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .essay :is(.film, .keep) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .essay .keep__phones {
+    gap: 4px;
+  }
+  .essay .keep__phones i {
+    width: 18px;
+    height: 32px;
+  }
+  .essay .months {
+    position: static;
+    margin-top: 8px;
+  }
+  .essay .ud-load__files i {
+    width: 12px;
+    height: 16px;
+  }
+  /* The bag's back stacks its four rows, so on a phone the shop is tall enough to hold them. */
+  .essay .scene--shop .field {
+    height: max(calc(var(--strh) * 3 + 38cqw), 340px);
+  }
+  .essay .ud-shop__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .essay .ud-shop__row > span {
+    font-size: var(--type-label);
+  }
+  .essay .ud-shop__tree {
+    height: 40px;
+  }
+  .essay .ud-shop__devs {
+    height: 30px;
+  }
+  .essay .stratum span {
+    font-size: var(--type-label);
+  }
+  .essay .ud-months__keys {
+    display: grid;
+    gap: 8px;
+    height: auto;
+  }
+  .essay .ud-months__keys li,
+  .essay .ud-months__keys li:nth-child(n),
+  .essay .ud-months__keys li:last-child {
+    position: static;
+    max-width: none;
+    padding: 0 0 0 10px;
+    border-right: 0;
+    border-left: 1.5px solid rgb(240 251 249 / 0.7);
+    text-align: left;
+  }
+  .essay .scene--homepage .field {
+    padding: 5cqw 5cqw 22cqw;
+  }
+  .essay :is(.homepage__fog, .homepage__lens) {
+    left: 5cqw;
+    right: 5cqw;
+    top: 5cqw;
+  }
+  .essay .homepage__lens svg {
+    width: 22%;
+    top: calc((1 - var(--lr)) * 30% + var(--lr) * 110%);
+  }
+  .essay .under:not(:has(.under__h)) .ud {
+    padding-right: 52px;
+  }
+}
+
+/* ---- Forced colours: each field is edged and its drawings take the system's colours (bars, ticks and marks the text
+   colour, what lies behind them grey, what changed the highlight); the finds are in story-finds.css. ---- */
+
+@media (forced-colors: active) {
+  .essay .field {
+    border: 1px solid CanvasText;
+  }
+  .essay :is(.field, .under) {
+    --fi: CanvasText;
+    --hi: Highlight;
+    --field: Canvas;
+    --ink: CanvasText;
+    --cobalt: LinkText;
+    --mk: Highlight;
+  }
+  .essay :is(
+      .ud-load__files i,
+      .ud-load__links,
+      .months i,
+      .ud-shop__cards i,
+      .ud-shop__mods i,
+      .ud-shop__devs i,
+      .ud-shop__tree,
+      .film__frames i,
+      .keep__phones i,
+      .query__track,
+      .ten,
+      .lane-100__track,
+      .books__cards i,
+      .ud-months__strip i,
+      .rate .iris,
+      .homepage__lens svg
+    ),
+  .essay .section-heading__mark svg {
+    forced-color-adjust: none;
+  }
+
+  /* The chapters' drawings */
+  .essay .mark--paper {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .essay :is(.mark--line, .mark--soft, .mark--soft-jov) {
+    fill: GrayText;
+  }
+  .essay :is(.mark--bnp, .mark--jov, .mark--jov2, .mark--sweep, .mark--opt) {
+    fill: CanvasText;
+  }
+  .essay rect:is(.mark--bnp, .mark--jov) {
+    stroke: Canvas;
+  }
+  .essay :is(.mark--wire, .mark--code, .mark--opt-ring, .mark--opt-arc) {
+    stroke: CanvasText;
+  }
+  .essay .mark--orphan {
+    stroke: GrayText;
+  }
+  .essay :is(.mark--crack, .mark--hand, .mark--code2, .mark--tick) {
+    stroke: Highlight;
+  }
+
+  /* BNP Paribas */
+  .essay .ud-load__files i,
+  .essay .ud-shop__cards i {
+    background: CanvasText;
+  }
+  .essay .ud-load__lines,
+  .essay .ud-shop__branches {
+    stroke: GrayText;
+  }
+  .essay .ud-load__recs circle {
+    fill: CanvasText;
+  }
+  .essay .ud-shop__nodes circle {
+    fill: GrayText;
+  }
+  .essay :is(.ud-load__orphan, .ud-shop__leaf) {
+    fill: Highlight;
+  }
+  .essay :is(.ud-load__catch, .ud-shop__path) {
+    stroke: Highlight;
+  }
+  .essay .months i {
+    box-shadow: none;
+    outline: 1px solid GrayText;
+    outline-offset: -1px;
+  }
+  .essay .months i[data-on] {
+    background: CanvasText;
+    outline-color: CanvasText;
+  }
+  .essay .months i[data-on]:nth-child(n + 7) {
+    background: GrayText;
+    outline-color: GrayText;
+  }
+  .essay .months i[data-six]::after {
+    border-color: CanvasText;
+  }
+  .essay .months i[data-now]::after {
+    background: CanvasText;
+  }
+
+  /* Joveen */
+  .essay .ud-shop__mods i {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .essay .ud-shop__devs i {
+    border-color: CanvasText;
+  }
+  .essay .ud-shop__devs i::after {
+    border-color: Highlight;
+  }
+  .essay .film__frames i {
+    background: Canvas;
+    box-shadow: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .essay .film__frames i.is-saved {
+    outline: 1.5px dashed GrayText;
+  }
+  .essay .film:last-child .film__frames i:not(.is-saved) {
+    box-shadow: none;
+    outline: 1.5px solid Highlight;
+  }
+  .essay .query__track {
+    background: linear-gradient(90deg, GrayText 1.5px, transparent 1.5px) 0 100% / calc(100% / 6) 10px repeat-x, linear-gradient(GrayText, GrayText) 0 calc(100% - 4px) / 100% 1px no-repeat;
+  }
+  .essay .query__track::after {
+    background: GrayText;
+  }
+  .essay .ten {
+    background: repeating-conic-gradient(GrayText 0 1.2deg, transparent 1.2deg 36deg), conic-gradient(CanvasText 0 var(--sw), transparent var(--sw));
+  }
+  .essay .ten[data-under] {
+    background: repeating-conic-gradient(GrayText 0 1.2deg, transparent 1.2deg 36deg), conic-gradient(Highlight 0 var(--solid), GrayText var(--solid) var(--sw), transparent var(--sw));
+  }
+
+  /* Optegra */
+  .essay .opt-lens__glass,
+  .essay .opt-lens__shine {
+    fill: none;
+    stroke: none;
+  }
+  .essay :is(.opt-lens__rim, .opt-lens__ring, .opt-lens__ticks line) {
+    stroke: CanvasText;
+  }
+  .essay .opt-lens__tab {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .essay .ud-months__strip i {
+    background: GrayText;
+  }
+  .essay .ud-months__strip i[data-optegra] {
+    background: CanvasText;
+  }
+  .essay .ud-months__strip i[data-jan] {
+    box-shadow: -3px 0 0 -1px GrayText;
+  }
+  .essay .ud-months__strip i:last-child {
+    box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight;
+  }
+  .essay .rate .iris line {
+    stroke: GrayText;
+  }
+  .essay .rate .iris line.is-was {
+    stroke: CanvasText;
+  }
+  .essay .rate .iris line.is-gain {
+    stroke: Highlight;
+  }
+  .essay .rate .iris__pupil {
+    fill: CanvasText;
+  }
+  .essay .rate .iris__glint {
+    fill: Canvas;
+  }
+  .essay .lane-100__track {
+    background: linear-gradient(90deg, GrayText 1.5px, transparent 1.5px) 0 100% / 10% 9px repeat-x, linear-gradient(GrayText, GrayText) 0 calc(100% - 4px) / 100% 1px no-repeat;
+  }
+}

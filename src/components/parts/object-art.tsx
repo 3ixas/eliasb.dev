@@ -5,12 +5,19 @@ import type { FindKey } from "@/content/stretch/finds";
 const brass = "url(#object-brass)";
 const edge = "#3a2a08";
 
+/** The objects a Role story holds of its own (stories/final/final.js `OWN`), which the visit never counts. */
+export type OwnObject = "bag" | "chart";
+
+/** Any object a picture can hold: one of the seven finds, or a page's own. */
+export type ObjectKind = FindKey | OwnObject;
+
 /**
- * The seven objects (DESIGN.md "Finds, objects and the receipt"), from the prototype (take-d/take.js `OBJ`), each drawn
- * on a 48 unit square in brass and paper with a crisp near-black edge. The same drawing sits in its picture, in a socket
- * on the receipt and on a pass's back, and as a pin on the pass. A drawing only: whatever holds it names it.
+ * The seven objects (DESIGN.md "Finds, objects and the receipt"), from the prototype (take-d/take.js `OBJ`), and the
+ * Role stories' own two, Joveen's shopping bag and Optegra's eye chart, each drawn on a 48 unit square in brass and paper
+ * with a crisp near-black edge. A find's drawing sits in its picture, in a socket on the receipt and on a pass's back,
+ * and as a pin on the pass. A drawing only: whatever holds it names it.
  */
-const drawings: Record<FindKey, ReactNode> = {
+const drawings: Record<ObjectKind, ReactNode> = {
   chip: (
     <>
       <g stroke={brass} strokeWidth="3" strokeLinecap="round">
@@ -75,10 +82,35 @@ const drawings: Record<FindKey, ReactNode> = {
       <path d="M29 4v9h9" fill="#f2d685" stroke={edge} strokeLinejoin="round" />
     </>
   ),
+  bag: (
+    <>
+      <path d="M10.5 17h27l2.6 25.2a2.2 2.2 0 0 1-2.2 2.4H10.1a2.2 2.2 0 0 1-2.2-2.4z" fill={brass} stroke={edge} />
+      <path d="M13.6 20.5h20.8l2 20.6H11.6z" fill="#1a1a1f" />
+      <path d="M18 17v-3.6a6 6 0 0 1 12 0V17" fill="none" stroke={edge} strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="18" cy="23.5" r="1.7" fill="#f2d685" />
+      <circle cx="30" cy="23.5" r="1.7" fill="#f2d685" />
+      <path d="M18 23.5c0 5 12 5 12 0" fill="none" stroke="#f2d685" strokeWidth="1.6" strokeLinecap="round" />
+    </>
+  ),
+  chart: (
+    <>
+      <rect x="9" y="3" width="30" height="42" rx="3" fill={brass} stroke={edge} />
+      <rect x="12.5" y="6.5" width="23" height="35" rx="1.5" fill="#f2fbfc" />
+      <g fill="#03272b">
+        <path d="M19.5 10.5h9v2.4h-6.2v1.7h5.2v2.3h-5.2v1.8h6.2v2.4h-9z" />
+        <rect x="16" y="24.5" width="6.5" height="3.6" rx=".8" />
+        <rect x="25.5" y="24.5" width="6.5" height="3.6" rx=".8" />
+        <rect x="15" y="31" width="4" height="2.4" rx=".6" />
+        <rect x="22" y="31" width="4" height="2.4" rx=".6" />
+        <rect x="29" y="31" width="4" height="2.4" rx=".6" />
+        <rect x="16" y="36.3" width="16" height="1.6" rx=".6" fill="#0f7f8a" />
+      </g>
+    </>
+  ),
 };
 
 /** One object's drawing, hidden from assistive technology. */
-export function ObjectArt({ kind }: { kind: FindKey }) {
+export function ObjectArt({ kind }: { kind: ObjectKind }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
       {drawings[kind]}

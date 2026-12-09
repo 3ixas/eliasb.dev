@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 /*
  * Forced colours (docs/design/DESIGN.md, "Accessibility", R-29): the bars, the GitHub year and the passes keep their data;
@@ -16,7 +16,7 @@ test.describe("Forced colours", () => {
   test("a comparison's before and after sides are different colours, and neither is the page's", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
     const fills = await page
-      .locator('section#what-changed :is(.measure--days i, .measure--minutes i[data-at="on"], .measure--minutes i[data-at="range"])')
+      .locator('.scene--six :is(.measure--days i, .measure--minutes i[data-at="on"], .measure--minutes i[data-at="range"])')
       .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).backgroundColor));
     const page_ = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(fills.length).toBeGreaterThanOrEqual(2);
@@ -157,25 +157,59 @@ test.describe("Forced colours", () => {
     await expect(copy).not.toHaveCSS("background-color", canvas);
   });
 
-  test("Role stories keep the hanging pass, evidence strip, active chapter pill, Problem/Decision cards, archival mat and simulation spread distinct", async ({ page }) => {
+  // A role story's scenes are edged and their drawings take the system's colours: what lies behind grey, what changed the highlight.
+  const canvasOf = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const style = (locator: Locator, property: string) => locator.evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
+
+  test("BNP Paribas keeps the hanging pass, its scenes edged, the loader's files, the six months, the archival mat, the simulation's spread and the finds' marks", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
-    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const activePill = page.locator('.chapter-rail a[aria-current="location"]');
-    await expect(activePill).toHaveCount(1);
-    await expect(activePill).toHaveCSS("forced-color-adjust", "none");
+    const canvas = await canvasOf(page);
     await expect(page.locator(".story-open__rail .pass__card")).toHaveCSS("forced-color-adjust", "none");
-    const inactivePill = page.locator('.chapter-rail a:not([aria-current])').first();
-    const [activeBg, inactiveBg, evidenceBorder, cardOutline, matOutline, spreadBorder] = await Promise.all([
-      activePill.evaluate((el) => getComputedStyle(el).backgroundColor),
-      inactivePill.evaluate((el) => getComputedStyle(el).backgroundColor),
-      page.locator(".story-open__card .story-figures li").first().evaluate((el) => getComputedStyle(el).borderTopColor),
-      page.locator(".story-card").first().evaluate((el) => getComputedStyle(el).outlineColor),
-      page.locator(".story-fig__mat").evaluate((el) => getComputedStyle(el).outlineColor),
-      page.locator(".sim__spread").evaluate((el) => getComputedStyle(el).borderTopColor),
+    const field = page.locator(".essay .field").first();
+    await expect(field).toHaveCSS("border-top-width", "1px");
+    await expect(page.locator(".essay .ud-load__files i").first()).toHaveCSS("forced-color-adjust", "none");
+    const marks = await Promise.all([
+      style(field, "border-top-color"),
+      style(page.locator(".essay .ud-load__files i").first(), "background-color"),
+      style(page.locator(".essay .months i").first(), "outline-color"),
+      style(page.locator(".story-fig__mat"), "outline-color"),
+      style(page.locator(".sim__spread").first(), "border-top-color"),
+      style(page.locator(".essay .runs"), "text-decoration-color"),
     ]);
-    expect(activeBg).not.toBe(inactiveBg);
-    expect(activeBg).not.toBe(canvas);
-    for (const edge of [evidenceBorder, cardOutline, matOutline, spreadBorder]) expect(edge).not.toBe(canvas);
+    for (const mark of marks) expect(mark).not.toBe(canvas);
+  });
+
+  test("Joveen keeps its frames, the three more phones apart from the rest, the shop's back and the modules' marks", async ({ page }) => {
+    await page.goto("/work/joveen");
+    const canvas = await canvasOf(page);
+    await expect(page.locator(".essay .field").first()).toHaveCSS("border-top-width", "1px");
+    const [frame, phone, newPhone, card, module] = await Promise.all([
+      style(page.locator(".essay .film__frames i").first(), "outline-color"),
+      style(page.locator(".essay .keep__phones i:not(.is-new)").first(), "border-top-color"),
+      style(page.locator(".essay .keep__phones i.is-new").first(), "border-top-color"),
+      style(page.locator(".essay .ud-shop__cards i").first(), "background-color"),
+      style(page.locator(".essay .mods i").first(), "outline-color"),
+    ]);
+    for (const mark of [frame, phone, newPhone, card, module]) expect(mark).not.toBe(canvas);
+    expect(newPhone).not.toBe(phone);
+  });
+
+  test("Optegra drops the homepage's fog for its words, and keeps the lens, the eye chart's months and the iris's gain apart", async ({ page }) => {
+    await page.goto("/work/optegra");
+    const canvas = await canvasOf(page);
+    await expect(page.locator(".essay .field").first()).toHaveCSS("border-top-width", "1px");
+    await expect(page.locator(".essay .homepage__fog")).toBeHidden();
+    // Nor while the field assembles: reduced motion writes nothing, so the state set here holds.
+    await page.locator(".essay .scene--homepage .field").evaluate((field) => field.setAttribute("data-asm-state", "assembling"));
+    await expect(page.locator(".essay .homepage__fog")).toBeHidden();
+    const [ring, month, was, gain] = await Promise.all([
+      style(page.locator(".essay .opt-lens__ring"), "stroke"),
+      style(page.locator(".essay .ud-months__strip i").first(), "background-color"),
+      style(page.locator(".essay .rate .iris line.is-was").first(), "stroke"),
+      style(page.locator(".essay .rate .iris line.is-gain").first(), "stroke"),
+    ]);
+    for (const mark of [ring, month, was, gain]) expect(mark).not.toBe(canvas);
+    expect(gain).not.toBe(was);
   });
 
   test("Case studies keep the evidence cards, exhibition bezel, active chapter pill, Decision cards and Open this scenario distinct", async ({ page }) => {

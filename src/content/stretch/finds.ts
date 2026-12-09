@@ -25,6 +25,9 @@ export const findKeys: readonly FindKey[] = finds.map(({ key }) => key);
 /** An object's name, as its picture's subject gives it: "Look behind the Joveen picture", and once turned, the way back. */
 export const objectName = (subject: string, open: boolean) => (open ? `Turn back the ${subject} picture` : `Look behind the ${subject} picture`);
 
+/** Both of an object's names, for the picture that holds it. */
+export const objectNames = (subject: string) => ({ look: objectName(subject, false), back: objectName(subject, true) });
+
 /** Read when an object is found for the first time this visit: "Found the chip. 1 of 7." or, the last, "All 7 found." */
 export const foundLine = (name: string, count: number) => `Found the ${name}. ${count >= finds.length ? `All ${finds.length} found.` : `${count} of ${finds.length}.`}`;
 

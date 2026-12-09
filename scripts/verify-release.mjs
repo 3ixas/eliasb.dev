@@ -103,9 +103,19 @@ const firstLoadBudgets = {
     requiredCss: [".story-open"],
     forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
   },
+  // A Role story's essay, its scenes, its object and its finds; the homepage's pictures, their backs and the receipt are
+  // the homepage's alone.
   "/work/bnp-paribas": {
-    requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".sim__plot"],
-    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid"],
+    requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".essay", ".sim__plot", ".handle", ".ud-load", ".hold6", ".runs"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim", ".ud-thr", ".story-open__card"],
+  },
+  "/work/joveen": {
+    requiredCss: [".essay", ".handle", ".ud-shop", ".film__frames", ".mods"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
+  },
+  "/work/optegra": {
+    requiredCss: [".essay", ".handle", ".homepage__lens", ".ud-months", ".rate", ".sf__ticket"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
   },
   "/resume": {
     requiredCss: [".resume__sheet"],

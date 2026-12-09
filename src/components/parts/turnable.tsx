@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ObjectArt } from "@/components/parts/object-art";
+import { ObjectArt, type ObjectKind } from "@/components/parts/object-art";
 import { find } from "@/components/parts/visit";
-import { finds, foundLine, objectName, type FindKey } from "@/content/stretch/finds";
+import { finds, foundLine } from "@/content/stretch/finds";
+import type { ObjectNames } from "@/content/stretch/role-story-scenes";
 
 /** How the turn eases: slow at both ends opening, quick away closing. */
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -17,7 +18,8 @@ const PEEK = 0.07;
  * reads its stages from it; `data-open` is on from the first moment of the turn and `data-shown` once the back is fully
  * round, when the back performs. Opening is the deliberate move and takes `ms`; turning back takes half that.
  *
- * Pressing the object the first time finds it: the visit keeps it (visit.ts), and its line is read once. The object's
+ * Pressing one of the seven objects the first time finds it: the visit keeps it (visit.ts), and its line is read once;
+ * a Role story's own object (Joveen's bag, Optegra's eye chart) only turns its picture, and the visit never counts it. The object's
  * name says which way it turns; while the back is open the front is inert, and the object, the back itself or Escape
  * turn it back, focus returning to the object. With reduced motion the turn is instant both ways and the back is still.
  * Under a mouse, resting on the object starts the turn a little and lets go, and the picture catches the pointer's
@@ -27,7 +29,7 @@ export function Turnable({
   className,
   under,
   object,
-  subject,
+  names,
   ms,
   handle,
   front,
@@ -37,9 +39,9 @@ export function Turnable({
   className: string;
   /** Which picture this is: its stylesheet's turn reads `data-under`. */
   under: string;
-  object: FindKey;
-  /** Whose picture it is, for the object's name ("Look behind the Joveen picture"). */
-  subject: string;
+  object: ObjectKind;
+  /** The object's two names: on the homepage, from whose picture it is ("Look behind the Joveen picture"). */
+  names: ObjectNames;
   ms: number;
   /** Where the object sits: --x, --y and --r. */
   handle: CSSProperties;
@@ -100,8 +102,9 @@ export function Turnable({
         box.style.setProperty("--hx", `${Math.round(at.left + at.width / 2 - frame.left)}px`);
         box.style.setProperty("--hy", `${Math.round(at.top + at.height / 2 - frame.top)}px`);
         box.style.setProperty("--ph", `${Math.round(frame.height)}px`);
-        const count = find(object);
-        if (count !== null) setSaid(foundLine(finds.find(({ key }) => key === object)!.name, count));
+        const counted = finds.find(({ key }) => key === object);
+        const count = counted ? find(counted.key) : null;
+        if (counted && count !== null) setSaid(foundLine(counted.name, count));
         go(1, ms, smooth, () => box.setAttribute("data-shown", ""));
       } else {
         go(0, ms * 0.5, easeOut);
@@ -180,7 +183,7 @@ export function Turnable({
         <span className="handle__obj">
           <ObjectArt kind={object} />
         </span>
-        <span className="sr-only">{objectName(subject, open)}</span>
+        <span className="sr-only">{open ? names.back : names.look}</span>
       </button>
       <div ref={backBox} className="under" id={backId} inert={!open}>
         {back}

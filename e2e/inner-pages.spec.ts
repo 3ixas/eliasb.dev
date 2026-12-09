@@ -71,7 +71,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".story-back")).toHaveCSS("display", "inline-flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
     await expect(page.locator(".sim")).toHaveCSS("display", "grid");
-    await expect(page.locator(".sim figcaption")).toHaveCSS("font-size", "15px");
+    await expect(page.locator(".scene--sim > figcaption")).toHaveCSS("font-size", "14.5px");
 
     await page.goto("/resume");
     await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", "rgb(255, 255, 255)");
@@ -100,11 +100,13 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".headed__parts")).toHaveCSS("display", "grid");
     await expect(page.locator(".otc")).toHaveCSS("display", "grid");
 
-    // story.css is already loaded before simulation.css here; .sim figcaption must still keep simulation.css's 15px size.
+    // The homepage's styles are already loaded here: the story's essay, its scenes and its object still take role-story.css.
     await page.locator('a[href="/work/bnp-paribas"]').first().click();
     await expect(page).toHaveURL(/\/work\/bnp-paribas$/);
     await expect(page.locator(".sim")).toHaveCSS("display", "grid");
-    await expect(page.locator(".sim figcaption")).toHaveCSS("font-size", "15px");
+    await expect(page.locator(".essay")).toHaveCSS("display", "grid");
+    await expect(page.locator(".scene--sim > figcaption")).toHaveCSS("font-size", "14.5px");
+    await expect(page.locator(".essay .field").first()).toHaveCSS("border-radius", /^2[28]px$/);
 
     await page.locator('a[href="/resume"]').first().click();
     await expect(page).toHaveURL(/\/resume$/);

@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
+import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
@@ -71,7 +72,7 @@ function ThresholdPlate() {
         className="plate__pic plate__pic--threshold"
         under="threshold"
         object="key"
-        subject={project("threshold").name}
+        names={objectNames(project("threshold").name)}
         ms={1150}
         handle={{ "--x": "calc(4% - 4px)", "--y": "calc(100% - 72px)", "--r": "-32deg" } as CSSProperties}
         front={
@@ -131,7 +132,7 @@ function ArgusPlate() {
         className="plate__pic plate__pic--argus"
         under="argus"
         object="hourglass"
-        subject={project("argus-risk").name}
+        names={objectNames(project("argus-risk").name)}
         ms={1000}
         handle={{ "--x": "calc(4% - 2px)", "--y": "calc(8% - 4px)", "--r": "14deg" } as CSSProperties}
         front={
@@ -160,7 +161,7 @@ function FlowtimePlate() {
         className="plate__pic plate__pic--flowtime"
         under="flowtime"
         object="tomato"
-        subject={project("flowtime").name}
+        names={objectNames(project("flowtime").name)}
         ms={1100}
         handle={{ "--x": "calc(5% - 4px)", "--y": "calc(100% - 74px)", "--r": "-10deg" } as CSSProperties}
         front={

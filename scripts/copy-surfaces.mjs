@@ -24,7 +24,9 @@ import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { passName } from "../src/content/stretch/pass-name.ts";
-import { roleStories } from "../src/content/stretch/role-stories.ts";
+import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories.ts";
+import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
+import { roleStoryScenes } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { sayHello, siteCopy, thingsIMake } from "../src/content/stretch/site-copy.ts";
 import { passBackNote, passRecords } from "../src/content/stretch/staff-pass.ts";
@@ -50,6 +52,25 @@ const watchedOn = filmLine({ short: "{9 Oct}", long: "{9 October}" }, 3, watched
 const lines = (text) => text.split("\n").filter(Boolean);
 const llms = llmsTxt();
 const index = homepageMarkdown();
+// The Role stories as their pages show them: each story's opening and chapters, and its figures' words (its images'
+// addresses and sizes, and its measures' amounts, are data); the scenes' words, less the phrases the finds sit on, which
+// are the story's own words (roleStorySceneProblems holds them); the simulation and the flag the story shares with Work.
+const stories = roleStorySlugs.map((slug) => roleStories[slug]);
+const figureWords = (figure) => {
+  if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state, figure.caption];
+  if (figure.kind === "certificate") return [figure.alt, figure.caption];
+  if (figure.kind === "screens") return [...figure.images.map(({ alt }) => alt), figure.source.label];
+  if (figure.kind === "scale") return [...figure.rows.flatMap(({ what, before, after, description }) => [what, before.label, after.label, description ?? ""]), figure.caption];
+  return [];
+};
+const storyWords = stories.map(({ employer, role, dates, setting, sections, figures }) => ({ employer, role, dates, setting, sections, figures: Object.values(figures ?? {}).flatMap(figureWords) }));
+const { "bnp-paribas": bnpScenes, joveen: joveenScenes, optegra: optegraScenes } = roleStoryScenes;
+const sceneWords = {
+  bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said, won: bnpScenes.won },
+  joveen: { object: joveenScenes.object, strata: joveenScenes.strata, back: joveenScenes.back },
+  optegra: { object: optegraScenes.object, back: optegraScenes.back.keys.map(({ text }) => text), description: optegraScenes.back.description },
+};
+const sixMonths = roleStories["bnp-paribas"].evidence.find(({ value }) => value === "6 months");
 const indexOffTheClock = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello"))).filter((line) => !line.startsWith("- "));
 
 export const copySurfaces = {
@@ -191,7 +212,37 @@ export const copySurfaces = {
   },
   "Work archive (`/things-i-make`)": { on: false },
   "Case studies": { on: false },
-  "Role stories": { on: false },
+  // Take D 7: the three stories' openings, chapters and drawn scenes, their objects and backs, and their finds.
+  "Role stories": {
+    on: true,
+    modules: {
+      stories: storyWords,
+      chapters: roleStorySectionLabels,
+      shared: { back: roleStoryBack.label, ...roleStoryCopy },
+      scenes: sceneWords,
+      simulation: { title: simulationCopy.title, start, end, price, again, paths, spread, caption: simulationCopy.caption, description: simulationCopy.description },
+      flag: howIWork.flag.said,
+      comparisons: workPictures.bnp.comparisons.map(({ before, after }) => [before.name, after.name]),
+    },
+    built: [
+      ...stories.flatMap((story) => [siteCopy.title(roleStoryName(story)), [story.employer, story.role, siteCopy.socialImage.name].join(" · "), passRecords[story.slug].short]),
+      `${sixMonths.value} · ${sixMonths.label}`,
+      `${sixMonths.value}${bnpScenes.six.name}`,
+      joveenScenes.modules.of("{0}"),
+      ...[0.012, -0.012, 0].map(simulationCopy.formatPrice),
+      simulationCopy.settled("{1,000}", 0.012, 0.871),
+      simulationCopy.settled("{10}", 0, 0.871),
+      siteCopy.newTab("{host label}"),
+    ],
+    files: [
+      "src/components/site/role-story.tsx",
+      "src/components/site/role-story-scenes.tsx",
+      "src/components/site/role-story-marks.tsx",
+      "src/components/site/story-finds.tsx",
+      "src/components/site/flag-lanes.tsx",
+      "src/components/site/simulation-plot.tsx",
+    ],
+  },
   Résumé: { on: false },
   // Take D 6: llms.txt, unchanged, and what /index.md says that the page does not (S2); the host labels.
   "Machine surfaces": {
