@@ -3,8 +3,8 @@
 import { useSyncExternalStore, type CSSProperties } from "react";
 
 /*
- * The dials beside Work's pictures (DESIGN.md "Figures"; Take D 4): a clock a tick a minute, a stopwatch a tick every
- * 10 ms, an iris of a hundred ticks and the trial lens. Their ticks are drawn once the page is up: a few hundred lines,
+ * The dials beside the homepage's pictures (DESIGN.md "Figures"; Take D 4 and 5): a clock a tick a minute, a stopwatch
+ * a tick every 10 ms, an iris of a hundred ticks, the trial lens, and Flowtime's dial a tick a minute. Their ticks are drawn once the page is up: a few hundred lines,
  * each with its own coordinates, would otherwise travel twice on the first load (in the HTML and in the page's data)
  * for drawings that are hidden from assistive technology and named by their blocks' descriptions. The dial's face and
  * box are there from the first frame, so nothing moves when the ticks arrive.
@@ -109,6 +109,29 @@ export function Lens() {
         {drawn && <Ticks cx={50} cy={50} ticks={ticks} />}
       </g>
       <path className="opt-lens__shine" d="M28 38a25 25 0 0 1 16-14" />
+    </svg>
+  );
+}
+
+/**
+ * Flowtime's dial, a tick a minute round to the slider's top (`most`): the focus counted up from twelve, then the break
+ * it earns, with the hand at the focus. Its ticks follow the slider, so they are drawn as it moves; the face, hand and
+ * hub are there from the first frame.
+ */
+export function FocusDial({ focus, rest, most }: { focus: number; rest: number; most: number }) {
+  const drawn = useDrawn();
+  const ticks = Array.from({ length: most }, (_, minute): Tick => ({
+    angle: ((minute + 0.5) * 2 * Math.PI) / most,
+    from: minute % 5 === 4 ? 52 : 57,
+    to: 66,
+    className: minute < focus ? "is-f" : minute < focus + rest ? "is-b" : undefined,
+  }));
+  return (
+    <svg className="dial" viewBox="0 0 160 160" style={{ "--turn": `${((focus / most) * 360).toFixed(1)}deg` } as CSSProperties} aria-hidden="true" focusable="false">
+      <circle className="dial__face" cx="80" cy="80" r="76" />
+      {drawn && <Ticks cx={80} cy={80} ticks={ticks} />}
+      <line className="dial__hand" x1="80" y1="80" x2="80" y2="30" />
+      <circle className="dial__hub" cx="80" cy="80" r="5" />
     </svg>
   );
 }

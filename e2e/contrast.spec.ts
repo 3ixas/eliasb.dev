@@ -43,8 +43,6 @@ test.describe("Contrast, measured from the rendered page", () => {
       work.headed.line.slice(0, 30),
       ...work.headed.bars.map((bar) => bar.title.slice(0, 30)),
       "London",
-      "Basel",
-      "Zurich",
       "threshold-beta.vercel.app",
       "Home Secretary",
       "Today’s path",

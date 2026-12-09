@@ -55,7 +55,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".opening__actions")).toHaveCSS("display", "flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
     await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
-    await expect(page.locator(".project").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".things__rows").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".cards")).toHaveCSS("display", "grid");
     await expect(page.locator(".otc__section").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".zoom").first()).toHaveCSS("cursor", "zoom-in");

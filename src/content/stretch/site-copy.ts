@@ -74,7 +74,6 @@ export const notFound = {
 /** The homepage section for Elias's own projects, at #things-i-make. */
 export const thingsIMake = {
   heading: "Things I make",
-  note: "Products of my own, from a rental calculator to a risk simulator.",
   /** Rows whose line is shorter than the project's own outcome, which the inner pages keep. */
   rowOutcomes: {
     "argus-risk": "A risk simulator where every number shows its source and age.",

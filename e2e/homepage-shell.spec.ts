@@ -9,7 +9,7 @@ import { renderedContrast } from "./support/rendered-contrast";
 
 const sections = [
   { id: "work", heading: work.heading, note: null },
-  { id: "things-i-make", heading: thingsIMake.heading, note: thingsIMake.note },
+  { id: "things-i-make", heading: thingsIMake.heading, note: null },
   { id: "how-i-work", heading: howIWork.heading, note: howIWork.note },
   { id: "off-the-clock", heading: offTheClock.heading, note: offTheClock.note },
   { id: "say-hello", heading: "Say hello", note: null },

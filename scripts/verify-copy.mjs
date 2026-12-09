@@ -29,11 +29,13 @@ import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/c
 import { headedProblems, PAPER_SURFACE, shownSource, work } from "../src/content/stretch/work.ts";
 import { workPairs, workPictureProblems } from "../src/content/stretch/work-picture-facts.ts";
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
+import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
+import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
 import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
-import { flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
+import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { hostLabel, KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { deckLines, deckSection, deckSurfaces, twoWayProblems } from "./copy-gate.mjs";
@@ -73,6 +75,7 @@ const modules = {
   howIWork,
   work,
   workPictures,
+  thingsPictures,
   receiptSeed: receiptCopy.seed,
   offTheClock,
   caseStudyCopy,
@@ -101,7 +104,6 @@ const built = [
   flowtimeBreakCopy.valueText("focus", "break"),
 ];
 for (const text of built) assert.ok(plain.includes(text), `Built string is not in the approved copy: "${text}"`);
-assert.equal(thingsIMake.note, "Products of my own, from a rental calculator to a risk simulator.");
 assert.equal(`${thingsIMake.allThings(projects.length)} →`, "Everything I’ve built (6) →");
 
 // The 404's visitor pass, section title and note are listed field by field, and each section's line is in the deck's table.
@@ -433,6 +435,23 @@ for (const [what, ids] of [["menu", siteCopy.menu.map(({ id }) => id)], ["Say he
   assert.match(comparison({ row: 4 })[0], /scale row 4/);
   assert.match(comparison({ title: "Integrating a model" })[0], /titled "Integrating a model"/, "A comparison is titled as its scale row");
   assert.match(workPictureProblems({ ...workPictures, bnp: { ...bnp, figure: { value: "6 months", label: "from never writing Rust to shipping production code" } } })[0], /figure .* is not one of its Role story's evidence items/);
+}
+
+// Things I make's pictures (Take D 5): the copy gate holds their words both ways; here every amount drawn is its words'
+// and its project's, and the marks sit only on the illustrative parts (D7).
+{
+  assert.deepEqual(thingsPictureProblems(), []);
+  const { threshold, flowtime } = thingsPictures;
+  const changed = (replacement) => thingsPictureProblems({ ...thingsPictures, ...replacement });
+  assert.match(changed({ threshold: { ...threshold, jar: { ...threshold.jar, months: 3 } } })[0], /fills 3 months of surplus/, "The jar stops once the upfront cost is covered");
+  assert.match(changed({ threshold: { ...threshold, jar: { ...threshold.jar, saved: { label: "£2,500", amount: 2000 } } } })[0], /writes amounts it does not draw/);
+  assert.match(changed({ threshold: { ...threshold, back: { ...threshold.back, rows: [{ label: "58 user stories", count: 58 }, ...threshold.back.rows.slice(1)] } } })[0], /evidence does not/);
+  assert.match(changed({ threshold: { ...threshold, screens: [{ ...threshold.screens[0], alt: "A calculator" }, threshold.screens[1]] } })[0], /not its case study's figure/);
+  assert.match(changed({ flowtime: { ...flowtime, back: { ...flowtime.back, flowtime: { ...flowtime.back.flowtime, rest: 9 } } } })[0], /not Flowtime's 8/);
+  assert.equal(flowtimeBreakCopy.valueText(flowtime.session, breakMinutes(flowtime.session)), "38 minutes of focus, an 8-minute break", "Flowtime's slider starts on an 8-minute break");
+  assert.equal(thingsPictures.argus.mark, "Illustrative");
+  assert.match(flowtime.back.mark, /^Illustrative: one 38-minute session$/);
+  assert.match(flowtime.back.description, /^Illustrative:/);
 }
 
 // External host labels read as human names for known sites, and strip www. otherwise (#528).

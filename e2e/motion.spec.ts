@@ -7,9 +7,9 @@ test.describe("Hover that needs a hover", () => {
 
   test("a project's screenshot does not lift on a device with no hover", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Touch emulation, Chromium");
-    await page.goto("/");
+    await page.goto("/things-i-make");
     expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
-    const row = page.locator("#things-i-make .project").nth(1);
+    const row = page.locator(".archive__grid .project").nth(1);
     const shot = row.locator(".project__shot");
     await row.scrollIntoViewIfNeeded();
     const resting = await shot.evaluate((element) => getComputedStyle(element).transform);
@@ -334,17 +334,19 @@ test.describe("Panel to page title transitions", () => {
     expect(distStartMid).toBeLessThan(distStartEnd);
   }
 
-  test("project panel on the homepage and next-project panel morph only the clicked title", async ({ page }) => {
+  test("a Things I make picture and next-project panel morph only the clicked title", async ({ page }) => {
     await withoutScene(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
-    const thresholdPanel = page.locator('#things-i-make .project a[href="/things-i-make/threshold"]');
-    await thresholdPanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, '#things-i-make .project a[href="/things-i-make/threshold"]');
-    await waitForArrival(thresholdPanel);
+    await page.evaluate(() => document.fonts.ready);
+    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    await page.locator("#threshold .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    const thresholdLink = page.locator("#threshold .plate__link");
+    await waitForHydration(page, "#threshold .plate__link");
+    await waitForArrival(thresholdLink);
 
-    const forward = await sampleRouteTransition(page, () => thresholdPanel.click(), /\/things-i-make\/threshold$/);
+    const forward = await sampleRouteTransition(page, () => thresholdLink.click(), /\/things-i-make\/threshold$/);
     expectSingleTitleMorph(forward, "route-title-project-threshold");
 
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
@@ -409,9 +411,9 @@ test.describe("Panel to page title transitions", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
 
-    const thresholdPanel = page.locator('#things-i-make .project a[href="/things-i-make/threshold"]');
+    const thresholdPanel = page.locator("#threshold .plate__link");
     await thresholdPanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, '#things-i-make .project a[href="/things-i-make/threshold"]');
+    await waitForHydration(page, "#threshold .plate__link");
     const scrollBefore = await page.evaluate(() => window.scrollY);
     expect(scrollBefore).toBeGreaterThan(200);
 

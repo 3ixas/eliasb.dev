@@ -79,16 +79,19 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // Take D 4 (#599) raised `/` again, by Elias's decision, for the opening's assembly, Work's three pictures, their objects
 // and the receipt (about 5.4 KB of CSS, its review's forced colours and the opening's pen line included, and 3.5 KB of
 // document, with about 100 bytes kept for the preview round); their drawn backs, the dial ticks and the engine's cells load
-// after hydration. #612 now covers bringing `/` back under the target with this slice's bytes too.
+// after hydration. #612 now covers bringing `/` back under the target with this slice's bytes too. Take D 5 (#600), with
+// Elias's yes, raised `/` again for Things I make's pictures (Threshold's link and jar, Argus Risk's ticks, Flowtime's dial
+// and slider): measured CSS 29,491 and transfer 57,205, limits 30,000 and 58,000. Their drawn backs load after hydration.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 27_000,
-    maxTransfer: 53_000,
-    // Work's pictures, their objects and the receipt are on the first load; their drawn backs load once the page is up.
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".project-city", ".plate__sim", ".handle", ".receipt"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt"],
+    maxCss: 30_000,
+    maxTransfer: 58_000,
+    // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
+    // once the page is up. The project panels are the archive's alone.
+    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city", ".project__shot"],
   },
   "/things-i-make": {
     maxCss: 14_300,

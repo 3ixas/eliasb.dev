@@ -41,7 +41,6 @@ async function overflows(page: Page) {
 const refinementCases = {
   headed: ".headed__parts li",
   how: ".card__proof",
-  switcher: ".project-city__btn",
   working: ".argus__source:visible",
   cards: ".story-card",
   rows: ".row",

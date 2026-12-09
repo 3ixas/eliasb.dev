@@ -1,11 +1,11 @@
 /*
- * Everything the homepage adds to the shared sheets, in one request (#572). pass.css and projects.css also stay their
- * own sheets for the other routes that import them: Tailwind inlines each @import here, so this file carries a copy.
+ * Everything the homepage adds to the shared sheets, in one request (#572). pass.css also stays its own sheet for the
+ * other routes that import it: Tailwind inlines each @import here, so this file carries a copy.
  */
 @import "./pass.css";
-@import "./projects.css";
 @import "./opening.css";
 @import "./work.css";
+@import "./things.css";
 @import "./objects.css";
 @import "./headed-how.css";
 @import "./off-the-clock.css";
