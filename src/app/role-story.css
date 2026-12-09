@@ -1318,7 +1318,7 @@
   }
   /* The bag's back stacks its four rows, so on a phone the shop is tall enough to hold them. */
   .essay .scene--shop .field {
-    height: max(calc(var(--strh) * 3 + 38cqw), 340px);
+    height: max(calc(var(--strh) * 3 + 38cqw), 360px);
   }
   .essay .ud-shop__row {
     grid-template-columns: minmax(0, 1fr);
