@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { TitleTransition, employerPanelTransition, employerTitleTransition, titleLinkTypes } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
+import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
@@ -78,7 +79,7 @@ function BnpPlate() {
             className="plate__pic plate__pic--bnp"
             under="bnp"
             object={workObjects["bnp-paribas"].find}
-            subject={workObjects["bnp-paribas"].subject}
+            names={objectNames(workObjects["bnp-paribas"].subject)}
             ms={1150}
             handle={{ "--x": "calc(50% - 30px)", "--y": "calc(100% - 64px)", "--r": "-12deg" } as CSSProperties}
             front={
@@ -155,7 +156,7 @@ function JoveenPlate() {
         className="plate__pic plate__pic--joveen"
         under="joveen"
         object={workObjects.joveen.find}
-        subject={workObjects.joveen.subject}
+        names={objectNames(workObjects.joveen.subject)}
         ms={1000}
         handle={{ "--x": "calc(100% - 80px)", "--y": "calc(100% - 78px)", "--r": "-14deg" } as CSSProperties}
         front={
@@ -198,7 +199,7 @@ function OptegraPlate() {
         className="plate__pic plate__pic--optegra"
         under="optegra"
         object={workObjects.optegra.find}
-        subject={workObjects.optegra.subject}
+        names={objectNames(workObjects.optegra.subject)}
         ms={950}
         handle={{ "--x": "calc(7% - 4px)", "--y": "calc(100% - 68px)", "--r": "-8deg" } as CSSProperties}
         front={

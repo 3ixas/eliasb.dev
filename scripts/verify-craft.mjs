@@ -21,6 +21,7 @@ const ringExceptions = [
   { selector: '.zoom__close:focus-visible', colour: '#fff', why: 'the Close button sits on a dark scrim' },
   { selector: '.resume__sheet :focus-visible', colour: 'var(--sheet-focus)', why: 'the Résumé sheet is paper with its own ink' },
   { selector: '.handle:focus-visible', colour: '#fff', why: "a picture's object sits on the picture's own light and dark; a near-black halo rings the white" },
+  { selector: '.essay .field :focus-visible', colour: 'var(--fi)', why: "a Role story's scene sits on its employer's colour, where cobalt would not hold 3:1" },
   { selector: '.key--field:focus-visible', colour: '#060a14', why: "Argus Risk's New event sits on its picture's blue, where cobalt would not hold 3:1" },
 ];
 
@@ -45,6 +46,7 @@ const motionTransitions = [
   ['.project__shot', "a project's screenshot lifts on hover (DESIGN.md \"Motion\")"],
   ['.sim__plot[data-armed] .sim__bin i[data-landed]', "the simulation's endpoints land as dots"],
   ['.sim__plot[data-armed] .sim__price[data-pricing]', "the simulation's price follows the mean so far and settles"],
+  ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
   ['.ftbreak .measure--minutes i', "Flowtime's minutes follow its slider"],
   ['::view-transition-group(zoom-shot)', 'a screenshot grows from where it sits and returns there (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],

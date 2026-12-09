@@ -60,9 +60,9 @@ test.describe("Nothing is blank", () => {
     expect(calls.indexOf("decode")).toBeLessThan(calls.indexOf("showModal"));
   });
 
-  test("a full-column screenshot asks for a full-column file", async ({ page }) => {
+  test("a full-width scene's screenshot asks for a full-width file", async ({ page }) => {
     await page.goto("/work/optegra");
-    await expect(page.locator(".story-fig .zoom img").first()).toHaveAttribute("sizes", "(min-width: 1260px) 840px, (min-width: 720px) 64vw, 100vw");
+    await expect(page.locator(".essay .homepage__shot")).toHaveAttribute("sizes", "(max-width: 1024px) 90vw, 1100px");
   });
 
   test("the site declares a touch icon", async ({ page }) => {
@@ -114,7 +114,7 @@ test.describe("Reading on a phone", () => {
 
   test("prose and row lines avoid a lone last word", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
-    await expect(page.locator(".story .prose p").first()).toHaveCSS("text-wrap-style", "pretty");
+    await expect(page.locator(".essay__prose p").first()).toHaveCSS("text-wrap-style", "pretty");
     // The 404's suggestions are rows of the shared part since #419.
     await page.goto("/nothing-here");
     await expect(page.locator("main .row__line").first()).toHaveCSS("text-wrap-style", "pretty");
@@ -156,13 +156,13 @@ test.describe("Colour", () => {
     return 0.2126 * x + 0.7152 * y + 0.0722 * z;
   };
 
-  test("a to-scale figure's before side holds 3:1 on its panel", async ({ page }) => {
+  test("a to-scale figure's before side holds 3:1 on its field", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
-    const bar = page.locator('section#what-changed .measure--days[data-side="before"] i').first();
+    const bar = page.locator('.scene--six .measure--days[data-side="before"] i').first();
     await bar.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     const colours = await bar.evaluate((element) => {
       const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-      const field = getComputedStyle(element.closest(".panel")!).backgroundColor;
+      const field = getComputedStyle(element.closest(".field")!).backgroundColor;
       // The bar is painted over the panel, so a translucent bar is read as the colour it composites to there.
       const pixel = (...layers: string[]) => {
         for (const colour of layers) {

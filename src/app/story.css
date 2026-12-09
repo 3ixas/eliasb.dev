@@ -1,7 +1,7 @@
 /*
  * Long-form pages on the passes and panels design (docs/design/DESIGN.md "Long-form pages", R-21, R-22, R-52, R-54;
- * components/site/role-story.tsx, case-study.tsx and story-parts.tsx): a Role story's coloured hero banner beside its
- * hanging Staff pass, a case study's lifted open-ground header and project-colour exhibition stage, the shared sticky
+ * components/site/role-story.tsx, case-study.tsx and story-parts.tsx): a Role story's opening beside its hanging Staff
+ * pass (its essay and scenes are role-story.css), a case study's lifted open-ground header and project-colour exhibition stage, the shared sticky
  * chapter rail beside the reading stream of sections and bordered Problem/Decision cards, working figures and the PRD
  * card, and the next page (or archive) as a panel. The panel, bezels, bars and arrivals are parts.css's.
  */
@@ -32,21 +32,15 @@
   outline-offset: 3px;
 }
 
-/* ---- A Role story's opening: coloured employer hero banner beside its hanging Staff pass (R-52) ---- */
+/* ---- A Role story's opening (Take D 7): back, title, meta and lede on the open ground, the pass hanging beside ---- */
 
-/* Coloured hero panel at the left, hanging Staff pass from the header's hairline at the right; stacks under 960 px. */
 .story-open {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(264px, 320px);
-  gap: clamp(24px, 3.5vw, 48px);
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(24px, 4vw, 64px);
   align-items: start;
-}
-
-.story-open__card {
-  display: grid;
-  gap: 28px;
-  min-width: 0;
-  margin-top: 24px;
+  padding-top: clamp(28px, 5vw, 64px);
+  margin-bottom: clamp(40px, 6vw, 88px);
 }
 
 .story-open__text {
@@ -55,12 +49,12 @@
 
 .story-open__title {
   width: fit-content;
-  margin: 14px 0 0;
+  margin: 8px 0 20px;
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-title);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 0.94;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -79,9 +73,9 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 1em;
-  margin: 16px 0 0;
+  margin: 0 0 22px;
   overflow: clip;
-  color: var(--panel-ink);
+  color: var(--muted);
   font-size: var(--type-ui);
   line-height: 1.5;
 }
@@ -100,14 +94,23 @@
 }
 
 .story-open__lede {
-  max-width: 28em;
-  margin: 22px 0 0;
-  color: var(--panel-ink);
+  max-width: 30em;
+  margin: 0 0 0 clamp(0px, 8vw, 104px);
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-lede);
   line-height: 1.4;
   text-wrap: pretty;
+}
+
+/* The pass hangs from the header's hairline, its lanyard a little shorter beside the title. */
+.story-open__rail {
+  margin-top: calc(-1 * clamp(28px, 5vw, 64px) - 1px);
+}
+@media (min-width: 1025px) {
+  .story-open__rail .pass {
+    --drop: clamp(80px, 11svh, 110px);
+  }
 }
 
 /* The evidence figures: bordered 4-up cards shared by Role story hero banners (R-52) and Case study open headers (R-54). */
@@ -142,36 +145,6 @@
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-/* Inside a Role story's coloured hero banner, the evidence strip takes the panel's translucent well and full-strength ink. */
-.story-open__card .story-figures {
-  margin: 0;
-  color: var(--panel-ink);
-}
-
-.story-open__card .story-figures li {
-  border-color: var(--well-border);
-  background: var(--well);
-}
-
-.story-open__card .story-figures b {
-  color: inherit;
-}
-
-/* Beside the pass the cards are narrow, so from 720 px each value is a step smaller and stays on one line (#540). */
-@media (min-width: 720px) {
-  .story-open__card .story-figures b {
-    font-size: clamp(28px, 2.4vw, 34px);
-    white-space: nowrap;
-  }
-}
-
-/* On desktop, shorten the lanyard drop slightly so the card centres beside the coloured hero panel (.pass-rail in parts.css owns the rail geometry and phone steps). */
-@media (min-width: 960px) {
-  .story-open__rail .pass {
-    --drop: clamp(96px, 12svh, 136px);
-  }
 }
 
 /* ---- A case study's lifted open-ground header and project-colour exhibition stage (R-54) ---- */
@@ -815,25 +788,25 @@
   line-height: 1.35;
 }
 
-/* Under 960 px the Role story's hanging Staff pass stacks beneath the coloured hero banner (.pass-rail in parts.css adds the hairline and phone drop). */
-@media (max-width: 959.98px) {
+/* Under 1025 px the Role story's pass hangs beneath its words (.pass-rail in parts.css adds the hairline and phone drop). */
+@media (max-width: 1024.98px) {
   .story-open {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
-  .story-open__card {
-    gap: 24px;
+  .story-open__rail {
+    margin-top: 0;
+  }
+
+  .story-open__lede {
+    margin-left: 0;
   }
 }
 
 /* ---- Phone ---- */
 
 @media (max-width: 719.98px) {
-  .story-open__card {
-    margin-top: 16px;
-  }
-
   .story-figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;

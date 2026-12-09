@@ -182,7 +182,7 @@ test.describe("axe on every page and open state", () => {
 
     await test.step("/work/bnp-paribas: flag switch", async () => {
       await open(page, "/work/bnp-paribas");
-      const flagSwitch = page.locator("section#decisions [role='switch']");
+      const flagSwitch = page.locator(".scene--flag [role='switch']");
       await expect(flagSwitch).toHaveCount(1);
       await flagSwitch.click();
       await expect(flagSwitch).toHaveAttribute("aria-checked", "true");

@@ -333,56 +333,123 @@ Shared labels: ← Things I make · Live site ↗ · Code ↗ · Next project ·
 
 ## Role stories
 
-Shared labels: ← Work · Next role · Evidence. Chapter rail landmark name (not on screen): Story sections. The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends on ← Work.
+The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends on ← Work. Each opens with its employer, its meta line in printed order and its lede beside its hanging Staff pass (the pass's words are Site-wide's); then its chapters' prose, set off-centre between drawn scenes, with small finds in the words. The phrases a find sits on are the story's own words. The evidence strip and the chapter rail are gone (D3).
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Back link, above the title; the last story’s end | Shown | ← Work |
+| The last story’s end | Name | Back to Work |
+| Next role panel: its label, then the next employer’s short name | Shown | Next role · Joveen · Optegra |
+| Chapter headings | Shown | The role · The problems · Decisions · What changed · What I took with me |
+| A measure’s two sides | Shown | Before · After |
+| A screenshot’s link, after its name and ↗ | Name | opens {host label} in a new tab |
 
 ### BNP Paribas
 
-| Part | Copy |
-| --- | --- |
-| Opening | Software Engineer · Risk division · London · Jul 2025 – now |
-| 01 Summary | I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer. |
-| 02 The role | The engines run large simulation-based calculations across several asset classes. It’s a big codebase, around 70 projects, and some of the C# is translated to run on the GPU. I joined in July 2025 having never written C#. Today I own implementation and delivery on the C# side, from planning through review. |
-| 03 The problems | *Market data.* Loaders written in Java had to be ported to C#, pulling data from several sources into one place and checking it on the way. *A stale dependency.* The live pricing pipeline relied on a data file that was no longer reliably available in production. *Quant code.* Pricing code written by quantitative developers had to be integrated into the engine. *Two execution paths.* The same tests had to run on both CPU and GPU. |
-| 04 Decisions | *Ship the risky change behind a flag, switched off.* Removing the dependency touched live pricing, so I put the new path behind a feature flag that defaults to off, added caching and wrote an end-to-end test nobody had asked for. The architect’s view was that the thing to protect was the blast radius, not only correctness. I’d have called that a nice-to-have before; now it’s how I start. *Validate the data before trusting it.* The commodity loader was the harder one: ten file types, correlation groups, unit conversions and records linked to each other. I checked the links, so an orphaned record gets caught on load rather than showing up as a strange number in a simulation. *Give AI work phases.* I built a phased agentic workflow where each stage has its own scoped agent: grill the problem, plan, build test-first, self-review, then a health review. Each agent only sees what that stage needs, which keeps it from skipping ahead. |
-| 05 What changed | I used that workflow to integrate a pricer into the calculation engine in a couple of days. For an experienced integration engineer it takes about two weeks, and I was new to it. The bank’s digitisation competition is the other half of this. I led a team of four and co-built a dashboard from our users’ requirements, which cut a 30–40 minute data load to under 5. We won, out of five groups, and presented it to the Head of Risk Systems. · Evidence: Nov 2025 won the bank’s digitisation competition · 6 months from never writing C# to shipping production code |
-| 06 What I took with me | I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award. The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo. |
-| Figures | Under 04 Decisions, the flag figure: Live pricing · today’s path / New path · no stale file · cached · off by default. Caption: Protect the blast radius. Under 05 What changed, two bars to scale: Integrating a pricer (Before · about two weeks / After · a couple of days) and The competition dashboard’s data load (Before · 30–40 min / After · under 5 min). Caption: Bars to scale. Two weeks is taken as ten working days. Under 06 What I took with me, the Take Ownership certificate, whole. Caption: Take Ownership · _nology · Q1 2026 · awarded May 2026. Alt: _nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project. |
-| Simulation | How the pricing engines work · Today · Horizon · One price · Paths · 10 · 100 · 1,000 · Run again · 10th–90th spread · Caption: Thousands of possible market paths go in; a price and its risk come out. · Description: Illustrative simulated paths from today to the horizon, a histogram of where they end on the right edge, and a dashed line at their average, labelled one price. |
-| Title | Software Engineer at BNP Paribas · Elias Bennett |
-| Meta description | I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer. |
-| Social card | BNP Paribas · Software Engineer · ELIAS BENNETT |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Title (h1) | Shown | BNP Paribas |
+| Meta line, in printed order (S10) | Shown | Software Engineer · Jul 2025 – now · Risk division · London |
+| Lede (and meta description) | Shown | I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer. |
+| The role, paragraph 1 | Shown | The engines run large simulation-based calculations across several asset classes. It’s a big codebase, around 70 projects, and some of the C# is translated to run on the GPU. |
+| The role, paragraph 2 | Shown | I joined in July 2025 having never written C#. Today I own implementation and delivery on the C# side, from planning through review. |
+| The problems, point | Shown | *Market data.* · Loaders written in Java had to be ported to C#, pulling data from several sources into one place and checking it on the way. |
+| The problems, point | Shown | *A stale dependency.* · The live pricing pipeline relied on a data file that was no longer reliably available in production. |
+| The problems, point | Shown | *Quant code.* · Pricing code written by quantitative developers had to be integrated into the engine. |
+| The problems, point | Shown | *Two execution paths.* · The same tests had to run on both CPU and GPU. |
+| Decisions, point | Shown | *Ship the risky change behind a flag, switched off.* · Removing the dependency touched live pricing, so I put the new path behind a feature flag that defaults to off, added caching and wrote an end-to-end test nobody had asked for. The architect’s view was that the thing to protect was the blast radius, not only correctness. I’d have called that a nice-to-have before; now it’s how I start. |
+| Decisions, point | Shown | *Validate the data before trusting it.* · The commodity loader was the harder one: ten file types, correlation groups, unit conversions and records linked to each other. I checked the links, so an orphaned record gets caught on load rather than showing up as a strange number in a simulation. |
+| Decisions, point | Shown | *Give AI work phases.* · I built a phased agentic workflow where each stage has its own scoped agent: grill the problem, plan, build test-first, self-review, then a health review. Each agent only sees what that stage needs, which keeps it from skipping ahead. |
+| What changed, paragraph 1 | Shown | I used that workflow to integrate a pricer into the calculation engine in a couple of days. For an experienced integration engineer it takes about two weeks, and I was new to it. |
+| What changed, paragraph 2 | Shown | The bank’s digitisation competition is the other half of this. I led a team of four and co-built a dashboard from our users’ requirements, which cut a 30–40 minute data load to under 5. We won, out of five groups, and presented it to the Head of Risk Systems. |
+| What I took with me, paragraph 1 | Shown | I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award. |
+| What I took with me, paragraph 2 | Shown | The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo. |
+| Simulation, under The role: heading and plot labels | Shown | How the pricing engines work · Today · Horizon · One price |
+| Simulation readout: labels, then one price against today (D4) | Shown | Paths · One price · 10th–90th spread · {1.2}% above today · {1.2}% below today · level with today |
+| Simulation controls (the path counts are figures) | Shown | Run again |
+| Simulation settled (D4) | Announced | {1,000} paths: one price, {1.2}% {above / below} today; 10th–90th spread {87.1}%. · {10} paths: one price, level with today; 10th–90th spread {87.1}%. |
+| Simulation caption (S3) | Shown | Illustrative. Thousands of possible market paths go in; a price and its risk come out. |
+| Simulation | Description | Illustrative simulated paths from today to the horizon. Each endpoint is a dot stacked at the right edge, and a dashed line at their average is labelled one price. |
+| Find (data file), on the simulation | Name | Look behind the simulation · Turn back the simulation |
+| Simulation’s back, heading | Shown | Under the paths, the market data, checked on load. |
+| Simulation’s back, labels | Shown | The commodity loader · ten file types, records linked to each other · An orphaned record · caught on load |
+| Simulation’s back | Description | A drawing of the commodity loader: ten file types, records linked to each other, and one orphaned record caught on load rather than showing up as a strange number in a simulation. |
+| “both CPU and GPU”, pressed | Announced | The same tests, on CPU and on GPU. |
+| “skipping ahead”, pressed | Announced | In order: grill the problem, plan, build test-first, self-review, then a health review. |
+| Flag figure, beside Decisions | Shown | Live pricing · today’s path · New path · no stale file · cached · off by default |
+| Flag figure, switched on, in place of “off by default” | Shown | on |
+| Flag figure, caption | Shown | Protect the blast radius. |
+| Flag, switched on (D2) and off (S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
+| 6 months, beside What changed | Shown | 6 months · from never writing C# to shipping production code |
+| 6 months, a hold | Name | 6 months, from July 2025 |
+| 6 months, held to six, then on to now | Announced | Six months: production code. · July 2025 to now. |
+| Pricer comparison (the homepage’s) | Shown | Integrating a pricer · Usually · about two weeks · With my phased agentic workflow · a couple of days |
+| Data-load comparison | Shown | The competition dashboard’s data load · Before · 30–40 min · After · under 5 min |
+| Data-load comparison, a small label on its title (D3) | Shown | Nov 2025 |
+| Comparisons, caption | Shown | Bars to scale. Two weeks is taken as ten working days. |
+| Certificate, beside What I took with me: caption | Shown | Take Ownership · _nology · Q1 2026 · awarded May 2026 |
+| Certificate | Alt | _nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project. |
+| Title | Title | Software Engineer at BNP Paribas · Elias Bennett |
+| Social card | Shown | BNP Paribas · Software Engineer · ELIAS BENNETT |
 
 ### Joveen
 
-| Part | Copy |
-| --- | --- |
-| Opening | Full Stack Software Engineer · Aug 2024 – Jun 2025 |
-| 01 Summary | I was a full stack software engineer at Joveen, working on its e-commerce site in React, Java with Spring Boot and MySQL. |
-| 02 The role | I worked across the React front end, the Java API behind it and the MySQL database underneath. I was also on a coding bootcamp alongside the job. |
-| 03 The problems | Pages took too long to load. Some modules were still in PHP and had to move to Spring Boot. Layouts and features broke on some phones and browsers, and a key API was slower than it needed to be. |
-| 04 Decisions | *Make the front end do less up front.* We refactored React components and lazy-loaded assets, so a page loads what it needs first. *Move PHP to Spring Boot in pieces.* Migrating module by module let us release in smaller steps. I wrote endpoints, validation and tests, and fixed defects along the way. *Test across browsers, then fix.* A cross-browser testing pipeline caught the mobile layout and functionality bugs, and I fixed them. *Measure the database.* We added indexes and rewrote slow queries, starting with the API that mattered most. |
-| 05 What changed | Page load fell by 40% once the front end did less up front, and mobile retention rose by 30% after the cross-browser fixes. Indexes and rewritten queries took the key API’s p95 from 520 ms to 230 ms, and deploys went from 10 minutes to under 2. Cloud costs fell by 18%. · Evidence: −40% page load · Under 2 minutes to deploy, down from 10 · +30% mobile retention · 230 ms key API p95, down from 520 ms |
-| 06 What I took with me | Alongside the job I did freelance AI training, reviewing 1,000 code items across TypeScript, Python, Java, C# and SQL at 97% QA precision. It was my first sustained work with AI on code, and the start of the thread that leads to the workflow I built at BNP Paribas. |
-| Figures | Under 02 The role, the joveen.com homepage hero, desktop beside phone. Link: joveen.com. Alt (desktop): The joveen.com homepage on a desktop: the Joveen wordmark and menu above a hero for CliniCare skincare, with a Shop the Range button and a row of the range’s products. Alt (phone): The same joveen.com hero on a phone, stacked: the CliniCare line, the Shop the Range button and the products. Under 05 What changed, four bars to scale: Page load (After · −40%), Time to deploy (Before · 10 min / After · under 2 min), Mobile retention (After · +30%) and Key API p95 (Before · 520 ms / After · 230 ms). Caption: Bars to scale. A change in per cent is drawn from 100. |
-| Title | Full Stack Software Engineer at Joveen · Elias Bennett |
-| Meta description | I was a full stack software engineer at Joveen, working on its e-commerce site in React, Java with Spring Boot and MySQL. |
-| Social card | Joveen · Full Stack Software Engineer · ELIAS BENNETT |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Title (h1) | Shown | Joveen |
+| Meta line | Shown | Full Stack Software Engineer · Aug 2024 – Jun 2025 |
+| Lede (and meta description) | Shown | I was a full stack software engineer at Joveen, working on its e-commerce site in React, Java with Spring Boot and MySQL. |
+| The role | Shown | I worked across the React front end, the Java API behind it and the MySQL database underneath. I was also on a coding bootcamp alongside the job. |
+| The problems | Shown | Pages took too long to load. Some modules were still in PHP and had to move to Spring Boot. Layouts and features broke on some phones and browsers, and a key API was slower than it needed to be. |
+| Decisions, point | Shown | *Make the front end do less up front.* · We refactored React components and lazy-loaded assets, so a page loads what it needs first. |
+| Decisions, point | Shown | *Move PHP to Spring Boot in pieces.* · Migrating module by module let us release in smaller steps. I wrote endpoints, validation and tests, and fixed defects along the way. |
+| Decisions, point | Shown | *Test across browsers, then fix.* · A cross-browser testing pipeline caught the mobile layout and functionality bugs, and I fixed them. |
+| Decisions, point | Shown | *Measure the database.* · We added indexes and rewrote slow queries, starting with the API that mattered most. |
+| What changed | Shown | Page load fell by 40% once the front end did less up front, and mobile retention rose by 30% after the cross-browser fixes. Indexes and rewritten queries took the key API’s p95 from 520 ms to 230 ms, and deploys went from 10 minutes to under 2. Cloud costs fell by 18%. |
+| What I took with me | Shown | Alongside the job I did freelance AI training, reviewing 1,000 code items across TypeScript, Python, Java, C# and SQL at 97% QA precision. It was my first sustained work with AI on code, and the start of the thread that leads to the workflow I built at BNP Paribas. |
+| The shop, under The role: the role’s strata, from the floor up | Shown | the React front end · the Java API behind it · the MySQL database underneath |
+| The shop’s desktop | Alt | The joveen.com homepage on a desktop: the Joveen wordmark and menu above a hero for CliniCare skincare, with a Shop the Range button and a row of the range’s products. |
+| The shop’s phone | Alt | The same joveen.com hero on a phone, stacked: the CliniCare line, the Shop the Range button and the products. |
+| The shop’s link | Shown | joveen.com |
+| Shopping bag | Name | Look behind the Joveen shop · Turn back the Joveen shop |
+| The bag’s back: the four decisions by their leads, and its mark (S9) | Shown | Illustrative |
+| The bag’s back | Description | Make the front end do less up front. Move PHP to Spring Boot in pieces. Test across browsers, then fix. Measure the database. Illustrative. |
+| “module by module”, its eight modules | Name | {0} of 8 modules, illustrative |
+| Front end’s results, after Decisions | Shown | Page load · −40% · Mobile retention · +30% |
+| Front end’s results | Description | Page load: −40%. A change in per cent is drawn from 100. · Mobile retention: +30%. A change in per cent is drawn from 100. |
+| Front end’s results, caption | Shown | Bars to scale. A change in per cent is drawn from 100. |
+| Back end’s results, after What changed | Shown | Key API p95 · 520 ms · 230 ms · Time to deploy · 10 min · under 2 min |
+| Back end’s results | Description | Key API p95: from 520 ms to 230 ms. · Time to deploy: from 10 minutes to under 2. |
+| Back end’s results, caption | Shown | Bars to scale. |
+| Title | Title | Full Stack Software Engineer at Joveen · Elias Bennett |
+| Social card | Shown | Joveen · Full Stack Software Engineer · ELIAS BENNETT |
 
 ### Optegra Eye Healthcare & Kensington Medical
 
-| Part | Copy |
-| --- | --- |
-| Opening | Marketing Executive · Sep 2021 – Aug 2024 |
-| 01 Summary | I was a marketing executive at Kensington Medical and Optegra Eye Healthcare, and the best part was working with the engineers who built our website. |
-| 02 The role | From September 2021 at Kensington Medical, and from October 2022 at Optegra, I did digital marketing: campaign analysis, split tests and analytics dashboards. I also worked with the engineers on the company website, scoping and ticketing fixes. |
-| 03 The problems | *Slow, uneven pages.* The Core Web Vitals pass rate was 62%, and page loads were slower than they needed to be. *No clear view of what worked.* We couldn’t easily tell which changes brought in consultations. |
-| 04 Decisions | *Scope the fix so it can be built.* I scoped performance fixes with the engineers and ticketed them, so each one was something they could build and I could measure. *Test, then build.* Split tests and analytics dashboards showed which changes helped, and that guided what the engineers worked on next. |
-| 05 What changed | The Core Web Vitals pass rate went from 62% to 88%. The p95 page-load time fell by 30%. Consultation conversion rose by 15%. · Evidence: 88% Core Web Vitals pass rate, up from 62% · −30% p95 page load · +15% consultation conversion |
-| 06 What I took with me | The click came in early 2024. A friend loved his work so much that even a hectic week sounded exciting, and I wanted that from mine. I started coding in my spare time, just to see, and by August 2024 I was doing it for a living. |
-| Figures | Under 02 The role, the Optegra homepage as it was on 5 June 2024. Link: Optegra’s homepage in June 2024, on the Wayback Machine. Alt: The Optegra homepage in June 2024: a sunset beach behind the headline Choose Our Top Rated Eye Hospitals, a booking panel for a free video or telephone consultation, and the Trustpilot and NHS marks. Under 04 Decisions, the dry AMD treatment launch page as it was on 13 June 2024. Link: Optegra’s dry AMD page in June 2024, on the Wayback Machine. Alt: Optegra’s dry AMD treatment page in June 2024: the headline Dry AMD Treatment, Available at our Central London and Manchester Eye Hospitals, Valeda Light Therapy, and a Request a Callback form. Under 05 What changed, three bars to scale: Core Web Vitals pass rate (Before · 62% / After · 88%), p95 page load (After · −30%) and Consultation conversion (After · +15%). Caption: Bars to scale. A change in per cent is drawn from 100. |
-| Title | Marketing Executive at Optegra Eye Healthcare & Kensington Medical · Elias Bennett |
-| Meta description | I was a marketing executive at Kensington Medical and Optegra Eye Healthcare, and the best part was working with the engineers who built our website. |
-| Social card | Optegra Eye Healthcare & Kensington Medical · Marketing Executive · ELIAS BENNETT |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Title (h1) | Shown | Optegra Eye Healthcare & Kensington Medical |
+| Meta line | Shown | Marketing Executive · Sep 2021 – Aug 2024 |
+| Lede (and meta description) | Shown | I was a marketing executive at Kensington Medical and Optegra Eye Healthcare, and the best part was working with the engineers who built our website. |
+| The role | Shown | From September 2021 at Kensington Medical, and from October 2022 at Optegra, I did digital marketing: campaign analysis, split tests and analytics dashboards. I also worked with the engineers on the company website, scoping and ticketing fixes. |
+| The problems, point | Shown | *Slow, uneven pages.* · The Core Web Vitals pass rate was 62%, and page loads were slower than they needed to be. |
+| The problems, point | Shown | *No clear view of what worked.* · We couldn’t easily tell which changes brought in consultations. |
+| Decisions, point | Shown | *Scope the fix so it can be built.* · I scoped performance fixes with the engineers and ticketed them, so each one was something they could build and I could measure. |
+| Decisions, point | Shown | *Test, then build.* · Split tests and analytics dashboards showed which changes helped, and that guided what the engineers worked on next. |
+| What changed | Shown | The Core Web Vitals pass rate went from 62% to 88%. The p95 page-load time fell by 30%. Consultation conversion rose by 15%. |
+| What I took with me | Shown | The click came in early 2024. A friend loved his work so much that even a hectic week sounded exciting, and I wanted that from mine. I started coding in my spare time, just to see, and by August 2024 I was doing it for a living. |
+| Homepage, under The role | Alt | The Optegra homepage in June 2024: a sunset beach behind the headline Choose Our Top Rated Eye Hospitals, a booking panel for a free video or telephone consultation, and the Trustpilot and NHS marks. |
+| Homepage’s link | Shown | Optegra’s homepage in June 2024, on the Wayback Machine |
+| Eye chart | Name | Look behind the Optegra homepage · Turn back the Optegra homepage |
+| The chart’s back, its months keyed | Shown | From September 2021 at Kensington Medical · from October 2022 at Optegra · The click came in early 2024. · by August 2024 I was doing it for a living |
+| The chart’s back | Description | From September 2021 at Kensington Medical, from October 2022 at Optegra. The click came in early 2024. By August 2024 I was doing it for a living. |
+| Dry AMD page, beside Decisions | Alt | Optegra’s dry AMD treatment page in June 2024: the headline Dry AMD Treatment, Available at our Central London and Manchester Eye Hospitals, Valeda Light Therapy, and a Request a Callback form. |
+| Dry AMD page’s link | Shown | Optegra’s dry AMD page in June 2024, on the Wayback Machine |
+| Results, after What changed | Shown | Core Web Vitals pass rate · 62% · 88% · p95 page load · −30% · Consultation conversion · +15% |
+| Results | Description | Core Web Vitals pass rate: from 62% to 88%. · p95 page load: −30%. A change in per cent is drawn from 100. · Consultation conversion: +15%. A change in per cent is drawn from 100. |
+| Results, caption | Shown | Bars to scale. A change in per cent is drawn from 100. |
+| Title | Title | Marketing Executive at Optegra Eye Healthcare & Kensington Medical · Elias Bennett |
+| Social card | Shown | Optegra Eye Healthcare & Kensington Medical · Marketing Executive · ELIAS BENNETT |
 
 ## Machine surfaces
 

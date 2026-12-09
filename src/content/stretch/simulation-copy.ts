@@ -1,6 +1,6 @@
 /*
  * The BNP Paribas simulation's words (DESIGN.md "Figures", #457), on their own so the plot's client code can carry them
- * without the Role stories. They are approved copy: docs/content/redesign-copy.md ("Passes and panels · Work") lists
+ * without the Role stories. They are approved copy: docs/content/redesign-copy.md ("Work" and "Role stories") lists
  * them and verify:copy checks them; the homepage's BNP Paribas picture reads its labels, readout and settled line here.
  */
 const formatSpread = (spread: number) => `${(spread * 100).toFixed(1)}%`;
@@ -16,10 +16,10 @@ export const simulationCopy = {
   start: "Today",
   end: "Horizon",
   price: "One price",
-  caption:
-    "Thousands of possible market paths go in; a price and its risk come out.",
+  // The Role story's caption is the live sentence marked "Illustrative." (S3).
+  caption: "Illustrative. Thousands of possible market paths go in; a price and its risk come out.",
   description:
-    "Illustrative simulated paths from today to the horizon, a histogram of where they end on the right edge, and a dashed line at their average, labelled one price.",
+    "Illustrative simulated paths from today to the horizon. Each endpoint is a dot stacked at the right edge, and a dashed line at their average is labelled one price.",
   again: "Run again",
   paths: "Paths",
   spread: "10th–90th spread",
