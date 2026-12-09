@@ -101,8 +101,10 @@
   text-underline-offset: 6px;
   transition: text-decoration-color 0.2s ease;
 }
-.opening__hello:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .opening__hello:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 /* The shared .pass-rail in parts.css handles the hanging pass's alignment, hairline clip, its rail under 960 px and the
