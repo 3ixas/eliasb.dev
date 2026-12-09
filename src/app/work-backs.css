@@ -765,9 +765,11 @@
   .ud-opt__bar i {
     forced-color-adjust: none;
   }
-  /* The bars' own numbers sit on a pill of the page's colour, readable on the bar or beside it. */
-  .ud-lat b,
+  /* The bars' own numbers sit on a pill of the page's colour, readable on the bar or beside it. Joveen's sit inside
+     their bars, so they take the system colours back and outrank the bars' light-on-dark label rules. */
+  .ud-lat :is(i:first-of-type, i + i) b,
   .ud-opt__bar b {
+    forced-color-adjust: auto;
     padding-inline: 4px;
     border-radius: 3px;
     background: Canvas;
