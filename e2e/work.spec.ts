@@ -306,6 +306,12 @@ test.describe("Work's pictures in forced colours", () => {
     });
     // Before and after stay apart.
     expect(colours.was[0]).not.toBe(colours.gain[0]);
+    // The bars' own numbers read in the text colour on a pill of the page's.
+    for (const label of await page.locator("#work :is(.ud-lat, .ud-opt__bar) b").all()) {
+      const [color, background] = await label.evaluate((element) => [getComputedStyle(element).color, getComputedStyle(element).backgroundColor]);
+      expect(color).toBe(colours.back[0]);
+      expect(background).not.toBe(color);
+    }
     for (const object of await page.locator("#work .handle__obj").all()) await expect(object).toHaveCSS("forced-color-adjust", "none");
   });
 });
