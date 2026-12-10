@@ -15,8 +15,18 @@ const pages = [
 type GroupFrame = { x: number; y: number; w: number; h: number };
 type TransitionSample = { duration: number; start: GroupFrame; mid: GroupFrame; end: GroupFrame };
 
+/** The screenshot is working, and the page has come to rest: the site scrolls smoothly, so a scroll to a screenshot far down takes a moment. */
 async function waitForHydration(locator: Locator) {
   await expect.poll(() => locator.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+  await expect
+    .poll(() =>
+      locator.page().evaluate(async () => {
+        const before = window.scrollY;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        return window.scrollY === before;
+      }),
+    )
+    .toBe(true);
 }
 
 /**

@@ -234,7 +234,7 @@ for (const slug of slugs) {
 
       test("New event brings a new price for the oldest, says it with its currency, and the sentence does too", async ({ page }) => {
         await hydrated(page, slug);
-        const status = picture(page).getByRole("status");
+        const status = picture(page).locator(".arg-stream").getByRole("status");
         await picture(page).getByRole("button", { name: argusProvenanceCopy.newEvent }).click();
         await expect(status).toHaveText(/^[A-Z.]+: a new price of [\d.]+ (USD|GBP|EUR), unrealised P&L [−+]\$[\d,]+$/);
         const sentence = refer(page, "decisions", sets.event);

@@ -113,7 +113,7 @@ export default async function WorstCaseFixtures() {
         </div>
 
         <section className="section essay" aria-labelledby="figures-working" data-case="working">
-          <h2 id="figures-working" className="section__title">
+          <h2 id="figures-working" className="section__title" style={{ gridColumn: "1 / -1" }}>
             Threshold&apos;s link
           </h2>
           <figure className="essay__scene essay__scene--full scene--link">
@@ -125,7 +125,7 @@ export default async function WorstCaseFixtures() {
         </section>
 
         <section className="section essay" aria-labelledby="cards" data-case="cards">
-          <h2 id="cards" className="section__title">
+          <h2 id="cards" className="section__title" style={{ gridColumn: "1 / -1" }}>
             Chapter points
           </h2>
           <div className="essay__prose essay__prose--l">

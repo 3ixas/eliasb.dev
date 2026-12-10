@@ -175,10 +175,18 @@
   border-radius: 28px;
   background: var(--field);
   color: var(--fi);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 30px 50px -34px rgb(0 0 0 / 0.5);
+  /* As a scene's: the shadow stays inside the gap above the caption, so the caption reads on the page itself. */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 14px 22px -18px rgb(0 0 0 / 0.5);
 }
 .case-field :focus-visible {
   outline-color: var(--fi);
+}
+/* A screenshot opens large from where it sits, so its scene does not drift, and the open view's Close keeps its white ring. */
+.essay .scene--shot .field {
+  transform: none;
+}
+.essay .field .zoom__dialog .zoom__close:focus-visible {
+  outline-color: #fff;
 }
 .case-field .under {
   border-radius: inherit;
@@ -1818,6 +1826,10 @@
 @media (max-width: 719.98px) {
   .case-field {
     border-radius: 22px;
+  }
+  /* The stream sits at the foot of the picture here, so the foot keeps the field's own blue for its words. */
+  .case-field--argus {
+    background: radial-gradient(110% 120% at 0% 0%, #8fb2fb 0%, rgb(79 134 247 / 0) 58%), #4f86f7;
   }
   .case-field[data-under="box"] > .under {
     clip-path: inset(calc((1 - var(--rv, 0)) * 50%) 0 calc((1 - var(--rv, 0)) * 50%) 0 round 22px);
