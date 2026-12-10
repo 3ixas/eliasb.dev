@@ -72,7 +72,8 @@ export function FlowtimePicture() {
   // timer covered once the page's script is running (`data-script`), so the count starts from 5 out of sight.
   useEffect(() => {
     const element = field.current?.closest<HTMLElement>("[data-asm]");
-    if (!element || reduced()) return;
+    // Without the entrance the timer is simply there, and stays uncovered if motion is turned back on later.
+    if (!element || reduced()) return setArrival("swept");
     setFocus(focusRange.min);
     const timers: number[] = [];
     const watcher = new IntersectionObserver(
