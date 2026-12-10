@@ -31,10 +31,13 @@ import type { ProjectImage } from "@/content/projects";
  */
 
 const { object, number, back } = caseStudyPictures["argus-risk"];
-/** A price as it arrived: `at` is the picture's clock when it came in, so the oldest is the earliest, whatever age shows. */
+/**
+ * A price as it arrived: `at` is the picture's clock when it came in and `round` the event that brought it, so the
+ * oldest is the earliest whatever age shows, and the earlier event when the clock stood still (reduced motion).
+ */
 type Held = Omit<ArgusPosition, "age"> & { at: number; round: number };
 type Tick = ArgusPosition & { round: number };
-const oldest = (held: readonly Held[]) => held.reduce((a, b) => (b.at < a.at ? b : a));
+const oldest = (held: readonly Held[]) => held.reduce((a, b) => (b.at < a.at || (b.at === a.at && b.round < a.round) ? b : a));
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ArgusPicture({ shot }: { shot: ProjectImage }) {
