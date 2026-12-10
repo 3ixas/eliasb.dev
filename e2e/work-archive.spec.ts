@@ -187,7 +187,8 @@ test.describe("Work archive: the page", () => {
       workArchive.codeLink,
     ];
     for (const words of expected) expect(shown, words).toContain(words);
-    for (const words of [...workArchive.filters.map(({ label }) => label), ...Object.values(workArchive.replay)]) expect(shown).not.toContain(words);
+    // The objects' names are said, not shown; with six projects there are no filters (their own test).
+    for (const words of Object.values(workArchive.replay)) expect(shown).not.toContain(words);
     // The year left the meta line for its tag.
     for (const meta of await page.locator(".plate__meta").allTextContents()) expect(meta).not.toMatch(/\d{4}/);
   });
