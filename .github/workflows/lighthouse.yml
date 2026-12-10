@@ -69,10 +69,12 @@ jobs:
           RUNS: ${{ inputs.runs }}
           COMPARE: ${{ inputs.compare }}
         run: |
-          (pnpm start --port 3100 > start.log 2>&1 &)
+          # Both servers' logs go up with the reports, so a build that never starts says why.
+          mkdir -p lighthouse
+          (pnpm start --port 3100 > lighthouse/start.log 2>&1 &)
           compare=()
           if [ -n "$COMPARE" ]; then
-            (cd "$RUNNER_TEMP/compare" && pnpm start --port 3200 > "$RUNNER_TEMP/compare-start.log" 2>&1 &)
+            (cd "$RUNNER_TEMP/compare" && pnpm start --port 3200 > "$GITHUB_WORKSPACE/lighthouse/compare-start.log" 2>&1 &)
             compare=(--compare-url http://127.0.0.1:3200)
           fi
           for _ in $(seq 1 60); do
