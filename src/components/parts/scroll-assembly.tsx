@@ -54,7 +54,9 @@ export function ScrollAssembly() {
       if (value === item.written) return;
       item.written = value;
       item.element.style.setProperty("--a", smooth(value).toFixed(3));
-      item.element.dataset.asmState = value < 1 ? "assembling" : "whole";
+      // Only a change is written: every write restyles the thing and everything in it.
+      const state = value < 1 ? "assembling" : "whole";
+      if (item.element.dataset.asmState !== state) item.element.dataset.asmState = state;
       if (value === 1 && item.kind.picture) stir(item.element);
     };
 
@@ -70,7 +72,8 @@ export function ScrollAssembly() {
       pending.forEach((item, index) => write(item, assemblyProgress(boxes[index], item.kind, screen)));
       drifting.forEach((element, index) => {
         const box = drifts[index];
-        element.style.setProperty("--p", Math.min(1, Math.max(0, (height - box.top) / (box.height + height))).toFixed(3));
+        const p = Math.min(1, Math.max(0, (height - box.top) / (box.height + height))).toFixed(3);
+        if (element.style.getPropertyValue("--p") !== p) element.style.setProperty("--p", p);
       });
       // A thing that has assembled stays whole.
       pending = pending.filter((item) => item.written < 1);
