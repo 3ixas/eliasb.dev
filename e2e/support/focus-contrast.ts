@@ -53,7 +53,8 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
       const element = document.activeElement as HTMLElement;
       for (const stale of document.querySelectorAll("[data-focus-ring]")) stale.removeAttribute("data-focus-ring");
       const ringed =
-        [element, ...element.querySelectorAll<HTMLElement>(".pass__card, .pass__back")].find((part) => {
+        // A pass rings its card or back; Threshold's amount rings the box it is typed in.
+        [element, ...element.querySelectorAll<HTMLElement>(".pass__card, .pass__back"), element.closest<HTMLElement>(".thr-calc__box")].filter((part) => part !== null).find((part) => {
           const style = getComputedStyle(part);
           return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
         }) ?? element;

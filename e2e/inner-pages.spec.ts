@@ -64,8 +64,9 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".archive__grid .project").first()).toHaveCSS("display", "grid");
 
     await page.goto("/things-i-make/threshold");
-    await expect(page.locator(".story-back")).toHaveCSS("display", "inline-flex");
-    await expect(page.locator(".zoom").first()).toHaveCSS("cursor", "zoom-in");
+    await expect(page.locator(".story-back")).toHaveCSS("min-height", "44px");
+    await expect(page.locator(".case-open")).toHaveCSS("display", "grid");
+    await expect(page.locator(".essay .pile").first()).toHaveCSS("display", "grid");
 
     await page.goto("/work/bnp-paribas");
     await expect(page.locator(".story-back")).toHaveCSS("display", "inline-flex");
@@ -89,8 +90,8 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
 
     await page.locator('.archive__grid a[href="/things-i-make/threshold"]').click();
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
-    await expect(page.locator(".story-back")).toHaveCSS("display", "inline-flex");
-    await expect(page.locator(".zoom").first()).toHaveCSS("cursor", "zoom-in");
+    await expect(page.locator(".story-back")).toHaveCSS("min-height", "44px");
+    await expect(page.locator(".case-open")).toHaveCSS("display", "grid");
 
     await page.locator(".site-header__name").click();
     await expect(page).toHaveURL(/\/$/);

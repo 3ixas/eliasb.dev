@@ -62,8 +62,8 @@ test.describe("the focus ring", () => {
 });
 
 test.describe("a screenshot arriving", () => {
-  const route = "/things-i-make/threshold";
-  const shot = ".case-stage .zoom img";
+  const route = "/things-i-make/argus-risk";
+  const shot = ".scene--shot .zoom img";
   // The suite runs with reduced motion, which takes the fade away; the fade is what is measured here.
   test.use({ reducedMotion: "no-preference" });
 
@@ -76,6 +76,8 @@ test.describe("a screenshot arriving", () => {
     });
     await page.goto(route, { waitUntil: "domcontentloaded" });
     const image = page.locator(shot).first();
+    // The screen sits between the chapters: brought into view, it asks for its image.
+    await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveAttribute("data-arriving", "");
     await expect(image).toHaveCSS("opacity", "0");
     release();

@@ -1,42 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Count } from "@/components/parts/on-view";
 import { Arrow, panelSurface } from "@/components/parts/panel";
 import { titleLinkTypes, TitleTransition, type PanelTitleTransition } from "@/components/parts/title-transition";
-import { ChapterRail, type StoryChapter } from "@/components/site/chapter-rail";
 import { Arrowed } from "@/components/site/long-form";
 import { ZoomableImage } from "@/components/site/zoomable-image";
-import type { EvidenceItem, PanelColours, StorySectionBody } from "@/content/stretch/story";
+import type { PanelColours } from "@/content/stretch/story";
 
 /*
- * The passes and panels long-form parts (docs/design/DESIGN.md "Long-form pages", R-21, R-22, R-52, R-54): what a Role
- * story and a case study share. The back link, the sticky chapter rail and reading stream, a section with its heading
- * and body, structured Problem/Decision cards, the evidence figures, a screenshot or archival-matted artefact with its
- * caption, and the panel that leads to the next page. Styles are in story.css.
+ * The long-form parts a Role story and a case study share (docs/design/DESIGN.md "Long-form pages"): the back link, a
+ * screenshot or archival-matted artefact with its caption, and the panel that leads to the next page. Styles are in
+ * story.css.
  */
-
-/** Shared two-column long-form container: sticky left chapter rail from 960 px beside the right reading column. */
-export function StoryChapters({ items, label, children }: { items: readonly StoryChapter[]; label: string; children: ReactNode }) {
-  return (
-    <div className="story-layout">
-      <ChapterRail items={items} label={label} />
-      <div className="story-stream">{children}</div>
-    </div>
-  );
-}
-
-function StoryPoints({ points }: { points: NonNullable<StorySectionBody["points"]> }) {
-  if (points.length === 0) return null;
-  return (
-    <ul className="story-cards">
-      {points.map(({ lead, text }) => (
-        <li key={lead} className="story-card surface surface--paper">
-          <b>{lead}</b> <span>{text}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /** "← Work" or "← Things I make": the first thing on the page. */
 export function StoryBack({ href, label, transitionTypes }: { href: string; label: string; transitionTypes?: string[] }) {
@@ -44,53 +18,6 @@ export function StoryBack({ href, label, transitionTypes }: { href: string; labe
     <Link className="story-back" href={href} transitionTypes={transitionTypes}>
       <Arrowed label={label} />
     </Link>
-  );
-}
-
-/** A section: its id is a focus target for an address that names it. */
-export function StorySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  const titleId = `${id}-title`;
-  return (
-    <section id={id} className="story-section" aria-labelledby={titleId} tabIndex={-1}>
-      <h2 id={titleId} className="story-section__title">
-        {title}
-      </h2>
-      <div className="story-section__body">{children}</div>
-    </section>
-  );
-}
-
-/** A section's words: its paragraphs in Newsreader, then its structured points as bordered paper cards. */
-export function StoryText({ body }: { body: StorySectionBody }) {
-  const { paragraphs, points } = body;
-  return (
-    <>
-      {paragraphs && paragraphs.length > 0 && (
-        <div className="prose">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      )}
-      {points && points.length > 0 && <StoryPoints points={points} />}
-    </>
-  );
-}
-
-/** The evidence figures: each value large in Newsreader over its words, wrapping cleanly at every width; a number rolls to its value once. */
-export function EvidenceFigures({ evidence }: { evidence: readonly EvidenceItem[] }) {
-  if (evidence.length === 0) return null;
-  return (
-    <ul className="story-figures" aria-label="Evidence">
-      {evidence.map(({ value, label }) => (
-        <li key={label}>
-          <b>
-            <Count value={value} />
-          </b>{" "}
-          {label}
-        </li>
-      ))}
-    </ul>
   );
 }
 

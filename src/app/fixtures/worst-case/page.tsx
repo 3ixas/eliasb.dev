@@ -5,20 +5,19 @@ import "@/app/pass.css";
 import "@/app/projects.css";
 import "@/app/home.css";
 import "@/app/story.css";
+import "@/app/role-story.css";
+import "@/app/case-study.css";
 import { Panel, PanelHead } from "@/components/parts/panel";
 import { PassCard } from "@/components/parts/staff-pass";
 import { ProjectPanel } from "@/components/parts/project-panel";
-import { WorkingFigure } from "@/components/parts/working-figure";
-import { ArgusProvenanceView } from "@/components/site/argus-provenance";
-import { EvidenceFigures, NextPanel, StoryText } from "@/components/site/story-parts";
+import { NextPanel } from "@/components/site/story-parts";
 import { ProjectRow } from "@/components/site/things-i-make";
 import { ThresholdLinkView } from "@/components/site/threshold-link";
 import { WhereImHeaded } from "@/components/site/where-im-headed";
 import { projects, type Project } from "@/content/projects";
-import { argusProvenanceCopy, type ArgusPosition } from "@/content/stretch/argus-provenance";
 import { roleStories } from "@/content/stretch/role-stories";
 import { passHang, passRecords } from "@/content/stretch/staff-pass";
-import { MAX_EVIDENCE, TEXT_LIMITS, type EvidenceItem } from "@/content/stretch/story";
+import { TEXT_LIMITS } from "@/content/stretch/story";
 import { thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
 import { work } from "@/content/stretch/work";
 
@@ -31,8 +30,6 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
  */
 const spaced = (length: number) => "Meridian Atlantic Continental Banking and Settlement Group of Companies International".slice(0, length).trimEnd();
 const unbroken = (length: number) => "Pneumonoultramicroscopicsilicovolcanoconiosis-Supercalifragilistic".slice(0, length);
-const figure = "−40,000%";
-const evidence = (count: number, value = figure): EvidenceItem[] => Array.from({ length: count }, (_, index) => ({ value, label: `measured thing number ${index + 1} with a label of some length` }));
 
 const template = projects[0];
 const project = (overrides: Partial<Project>): Project => ({ ...template, ...overrides });
@@ -47,15 +44,6 @@ const bars = work.headed.bars.map((bar) => ({ ...bar, title: `${sentence}.`, soF
 
 /** Threshold's longest real link: the choices come from Threshold's own lists. */
 const longChoice: ThresholdChoice = { city: "london", district: "hammersmith-fulham", place: "studio" };
-const threshold = projects.find(({ slug }) => slug === "threshold")!;
-
-/** Long symbols, seven-figure values either way and an old price; every row opens, so its source shows. */
-const positions: readonly ArgusPosition[] = [
-  { symbol: "NOVO-B.CO", currency: "USD", quantity: 1_000, cost: 112.5, price: 1234.56, age: 3600 },
-  { symbol: "ASML.AS", currency: "EUR", quantity: 12_000, cost: 987.65, price: 876.54, age: 7 },
-  { symbol: "ULVR.L", currency: "GBP", quantity: 250_000, cost: 41.2, price: 49.87, age: 1 },
-];
-const argus = projects.find(({ slug }) => slug === "argus-risk")!;
 
 const row = (key: string, overrides: Partial<Project>) => <ProjectRow key={key} project={project({ slug: key, ...overrides })} />;
 
@@ -120,45 +108,36 @@ export default async function WorstCaseFixtures() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="figures" data-case="figures">
-          <h2 id="figures" className="section__title">
-            Evidence figures
-          </h2>
-          <div style={{ display: "grid", gap: 32 }}>
-            {[0, 1, MAX_EVIDENCE, 6].map((count) => (
-              <EvidenceFigures key={count} evidence={evidence(count)} />
-            ))}
-          </div>
-        </section>
-
         <div data-case="headed">
           <WhereImHeaded bars={bars} />
         </div>
 
-        <section className="section" aria-labelledby="figures-working" data-case="working">
-          <h2 id="figures-working" className="section__title">
-            Working figures
+        <section className="section essay" aria-labelledby="figures-working" data-case="working">
+          <h2 id="figures-working" className="section__title" style={{ gridColumn: "1 / -1" }}>
+            Threshold&apos;s link
           </h2>
-          <WorkingFigure caption={thresholdLinkCopy.caption} colours={threshold.panel!}>
-            <ThresholdLinkView choice={longChoice} />
-          </WorkingFigure>
-          <WorkingFigure caption={argusProvenanceCopy.caption} colours={argus.panel!}>
-            <ArgusProvenanceView positions={positions} open={positions.map(({ symbol }) => symbol)} />
-          </WorkingFigure>
+          <figure className="essay__scene essay__scene--full scene--link">
+            <div className="field field--threshold">
+              <ThresholdLinkView choice={longChoice} />
+            </div>
+            <figcaption>{thresholdLinkCopy.caption}</figcaption>
+          </figure>
         </section>
 
-        <section className="section" aria-labelledby="cards" data-case="cards">
-          <h2 id="cards" className="section__title">
-            Problem and Decision cards
+        <section className="section essay" aria-labelledby="cards" data-case="cards">
+          <h2 id="cards" className="section__title" style={{ gridColumn: "1 / -1" }}>
+            Chapter points
           </h2>
-          <StoryText
-            body={{
-              points: [
-                { lead: `${sentence}.`, text: `${sentence}, ${sentence.toLowerCase()}.` },
-                { lead: `Replace ${identifier}.`, text: `${identifier} resolved every dependency at start-up.` },
-              ],
-            }}
-          />
+          <div className="essay__prose essay__prose--l">
+            <ul>
+              <li>
+                <strong>{sentence}.</strong> {sentence}, {sentence.toLowerCase()}.
+              </li>
+              <li>
+                <strong>Replace {identifier}.</strong> {identifier} resolved every dependency at start-up.
+              </li>
+            </ul>
+          </div>
         </section>
 
         <section className="section" aria-labelledby="rows" data-case="rows">

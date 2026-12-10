@@ -2,7 +2,9 @@
   "routes": {
     "/": 204470,
     "/work/bnp-paribas": 202158,
-    "/things-i-make/threshold": 194917
+    "/things-i-make/threshold": 218173,
+    "/things-i-make/argus-risk": 218173,
+    "/things-i-make/flowtime": 218173
   },
   "sceneChunk": 144702
 }

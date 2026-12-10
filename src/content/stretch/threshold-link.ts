@@ -19,6 +19,9 @@ export const thresholdLinkCopy = {
 
 export const THRESHOLD_ORIGIN = "https://threshold-beta.vercel.app";
 
+/** What comes before the district and the place in the link as it is shown: an address, not words. */
+export const thresholdQuery = { district: "?district=", place: "&type=" } as const;
+
 /** Each city's districts as `[id, name]`, in Threshold's order (London by zone). */
 const districts = {
   london: [

@@ -29,16 +29,19 @@ export type ContrastReading = {
  *
  * It samples the middle of each line of a run, so a rotated stamp's own border
  * stays out of the background. Text hidden from assistive technology, or
- * visually hidden for it, is skipped.
+ * visually hidden for it, is skipped; `{ seen: true }` measures text hidden from
+ * assistive technology too, for a page whose aria-hidden words are on show (a
+ * case study's price tags, whose names carry the same words), and `within`
+ * measures only the text inside that selector (a turned object's back).
  */
-export async function renderedContrast(page: Page): Promise<ContrastReading[]> {
+export async function renderedContrast(page: Page, { seen = false, within }: { seen?: boolean; within?: string } = {}): Promise<ContrastReading[]> {
   // A full-page capture is now and then not a faithful picture of the layout it
   // was measured against (a few runs in a hundred, always the content far below
   // the top), which reads as a contrast failure. A real failure shows on every
   // attempt, so a failing reading is measured again before it is believed.
-  let readings = await measureOnce(page);
+  let readings = await measureOnce(page, seen, within);
   for (let retry = 0; retry < 3 && readings.some((reading) => reading.median < reading.needs || reading.worst < reading.needs); retry++) {
-    readings = await measureOnce(page);
+    readings = await measureOnce(page, seen, within);
   }
   return readings;
 }
@@ -89,11 +92,6 @@ async function settlePage(page: Page) {
     await center(plot);
     await expect(plot).toHaveAttribute("data-drawn", /.+/);
   }
-  for (const island of await page.locator(".working-fig__island:visible").all()) {
-    if ((await island.locator("[data-live]").count()) > 0) continue;
-    await center(island);
-    await expect(island.locator("[data-live]")).toHaveCount(1);
-  }
   const armed = page.locator("[data-armed]:visible");
   while ((await armed.count()) > 0) {
     const before = await armed.count();
@@ -111,10 +109,10 @@ async function settlePage(page: Page) {
   }, scrolled);
 }
 
-async function measureOnce(page: Page): Promise<ContrastReading[]> {
+async function measureOnce(page: Page, seen: boolean, within: string | undefined): Promise<ContrastReading[]> {
   await settlePage(page);
 
-  const runs = await page.evaluate(() => {
+  const runs = await page.evaluate(({ onShow, scope }) => {
     // Any CSS colour (rgb(), color(srgb …), color-mix() results) to 0–255 RGBA,
     // through the ancestors' filters, innermost first, as the browser draws it.
     const swatch = () => {
@@ -142,10 +140,11 @@ async function measureOnce(page: Page): Promise<ContrastReading[]> {
       const node = walker.currentNode;
       const element = node.parentElement;
       if (!node.textContent?.trim() || !element) continue;
+      if (scope && !element.closest(scope)) continue;
       // A rolling figure (#456) is seen on its face, which assistive technology skips for its value: measure the digit
       // each window shows, not the digits rolled out of it.
       const face = element.closest(".roll__face");
-      if (element.closest(face ? ".sr-only, [hidden]" : "[aria-hidden='true'], .sr-only, script, style, noscript, [hidden]")) continue;
+      if (element.closest(face ? ".sr-only, [hidden]" : onShow ? ".sr-only, script, style, noscript, [hidden]" : "[aria-hidden='true'], .sr-only, script, style, noscript, [hidden]")) continue;
       if (face && element.parentElement?.matches(".roll__strip")) {
         const window = element.closest(".roll__digit")!.getBoundingClientRect();
         const own = element.getBoundingClientRect();
@@ -196,7 +195,7 @@ async function measureOnce(page: Page): Promise<ContrastReading[]> {
       }
     }
     return found;
-  });
+  }, { onShow: seen, scope: within });
 
   const hidden = await page.addStyleTag({
     content: "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; }",

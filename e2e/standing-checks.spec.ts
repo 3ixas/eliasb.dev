@@ -191,10 +191,9 @@ test.describe("axe on every page and open state", () => {
 
     await test.step("/things-i-make/argus-risk: Argus disclosures", async () => {
       await open(page, "/things-i-make/argus-risk");
-      const figure = page.locator("section#decisions figure.working-fig");
-      await figure.scrollIntoViewIfNeeded();
-      await expect(figure.locator(".argus[data-live]")).toHaveCount(1);
-      const disclosures = figure.locator("button[aria-expanded]");
+      const figure = page.locator(".case-pic");
+      await expect.poll(() => figure.locator(".arg-tag__v").first().evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+      const disclosures = figure.locator(".arg-tag__v");
       const count = await disclosures.count();
       expect(count, "Argus disclosures").toBeGreaterThan(0);
       for (let index = 0; index < count; index++) {
@@ -239,12 +238,13 @@ test.describe("contrast and focus rings on every page", () => {
           const focused = await page.evaluate(() => {
             const element = document.activeElement as HTMLElement | null;
             if (!element || element === document.body) return null;
-            // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned).
+            // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned),
+            // and Threshold's amount rings the box it is typed in.
             const ringed = (part: Element) => {
               const style = getComputedStyle(part);
               return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
             };
-            const ring = [element, ...element.querySelectorAll(".pass__card, .pass__back")].some(ringed);
+            const ring = [element, ...element.querySelectorAll(".pass__card, .pass__back"), element.closest(".thr-calc__box")].some((part) => part !== null && ringed(part));
             return { name: (element.getAttribute("aria-label") ?? element.textContent ?? element.tagName).trim().slice(0, 40), ring };
           });
           if (!focused) break;

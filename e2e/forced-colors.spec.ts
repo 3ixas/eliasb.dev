@@ -24,18 +24,16 @@ test.describe("Forced colours", () => {
     for (const fill of fills) expect(fill).not.toBe(page_);
   });
 
-  test("Flowtime's break keeps its minutes apart from a Pomodoro's, and its slider keeps its track and thumb", async ({ page }) => {
+  test("Flowtime's picture keeps its drawing: focus apart from break, lit minutes apart from unlit, and its slider", async ({ page }) => {
     await page.goto("/things-i-make/flowtime");
-    const figure = page.locator("section#decisions .ftbreak");
-    const fill = (side: string) =>
-      figure.locator(`.measure--minutes[data-side="${side}"] i[data-at="on"]`).evaluateAll((elements) => [...new Set(elements.map((element) => getComputedStyle(element).backgroundColor))]);
-    const page_ = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const [flowtime, pomodoro] = [await fill("after"), await fill("before")];
-    expect(flowtime).toHaveLength(1);
-    expect(pomodoro).toHaveLength(1);
-    expect(flowtime[0]).not.toBe(pomodoro[0]);
-    for (const colour of [...flowtime, ...pomodoro]) expect(colour).not.toBe(page_);
-    await expect(figure.locator(".ftbreak__range")).toHaveCSS("forced-color-adjust", "none");
+    const front = page.locator(".case-pic .flo-front");
+    const colour = (selector: string) => front.locator(selector).first().evaluate((element) => getComputedStyle(element).backgroundColor);
+    const [focus, rest, unlit] = [await colour(".flo-flow__row:not([data-break]) .flo-ticks i[data-on]"), await colour(".flo-flow__row[data-break] .flo-ticks i[data-on]"), await colour(".flo-ticks i:not([data-on])")];
+    expect(focus).not.toBe(rest);
+    expect(focus).not.toBe(unlit);
+    expect(rest).not.toBe(unlit);
+    await expect(front.getByRole("slider")).toHaveCSS("forced-color-adjust", "auto");
+    await expect(page.locator(".case-pic .case-field")).toHaveCSS("forced-color-adjust", "none");
   });
 
   test("the GitHub year's levels are not all one colour", async ({ page }) => {
@@ -212,23 +210,25 @@ test.describe("Forced colours", () => {
     expect(gain).not.toBe(was);
   });
 
-  test("Case studies keep the evidence cards, exhibition bezel, active chapter pill, Decision cards and Open this scenario distinct", async ({ page }) => {
+  test("A case study edges its picture and keeps its piles, the link's map and its finds apart", async ({ page }) => {
     await page.goto("/things-i-make/threshold");
-    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const activePill = page.locator('.chapter-rail a[aria-current="location"]');
-    await expect(activePill).toHaveCount(1);
-    await expect(activePill).toHaveCSS("forced-color-adjust", "none");
-    const inactivePill = page.locator('.chapter-rail a:not([aria-current])').first();
-    const [activeBg, inactiveBg, evidenceBorder, bezelBorder, cardOutline, openBorder] = await Promise.all([
-      activePill.evaluate((el) => getComputedStyle(el).backgroundColor),
-      inactivePill.evaluate((el) => getComputedStyle(el).backgroundColor),
-      page.locator(".case-header .story-figures li").first().evaluate((el) => getComputedStyle(el).borderTopColor),
-      page.locator(".case-stage__bezel").evaluate((el) => getComputedStyle(el).borderTopColor),
-      page.locator(".story-card").first().evaluate((el) => getComputedStyle(el).outlineColor),
-      page.locator(".tlink__open").evaluate((el) => getComputedStyle(el).borderTopColor),
+    const canvas = await canvasOf(page);
+    const field = page.locator(".case-field");
+    await expect(field).toHaveCSS("border-top-width", "1px");
+    await expect(field).toHaveCSS("forced-color-adjust", "none");
+    const [edge, select, upfront, monthly, cellOn, cellOff, open] = await Promise.all([
+      style(field, "border-top-color"),
+      style(page.locator(".thr-calc__pick select").first(), "border-top-color"),
+      style(page.locator('.essay [data-pile="upfront"] .pile__stack i').first(), "background-color"),
+      style(page.locator('.essay [data-pile="monthly"] .pile__stack i').first(), "background-color"),
+      style(page.locator(".essay .tlink__cells i[data-on]"), "background-color"),
+      style(page.locator(".essay .tlink__cells i:not([data-on])").first(), "background-color"),
+      style(page.locator(".essay .tlink__open"), "border-top-color"),
     ]);
-    expect(activeBg).not.toBe(inactiveBg);
-    expect(activeBg).not.toBe(canvas);
-    for (const edge of [evidenceBorder, bezelBorder, cardOutline, openBorder]) expect(edge).not.toBe(canvas);
+    for (const mark of [edge, select, open]) expect(mark).not.toBe(canvas);
+    expect(upfront).not.toBe(monthly);
+    expect(cellOn).not.toBe(cellOff);
+    const weeks = page.locator(".essay .sf__weeks i");
+    expect(await style(weeks.first(), "background-color")).not.toBe(await style(weeks.last(), "background-color"));
   });
 });

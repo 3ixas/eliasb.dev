@@ -6,7 +6,6 @@ import {
   caseStudyCopy,
   caseStudyOpening,
   caseStudyProblems,
-  caseStudySectionKeys,
   caseStudySectionLabels,
 } from "../src/content/stretch/case-study.ts";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories.ts";
@@ -29,6 +28,7 @@ import { thingsPictureProblems } from "../src/content/stretch/things-picture-fac
 import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
 import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes.ts";
+import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
@@ -95,9 +95,6 @@ const built = [
   offTheClock.github.contributions("1,221"),
   ...["GitHub", "Wikipedia"].map(offTheClock.live),
   offTheClock.fromAsOf("Goodreads", "2 Nov"),
-  argusProvenanceCopy.announce("symbol", "price currency", "value"),
-  flowtimeBreakCopy.minutes("n"),
-  flowtimeBreakCopy.valueText("focus", "break"),
 ];
 for (const text of built) assert.ok(plain.includes(text), `Built string is not in the approved copy: "${text}"`);
 assert.equal(`${thingsIMake.allThings(projects.length)} →`, "Everything I’ve built (6) →");
@@ -177,13 +174,6 @@ assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headl
   }
 }
 
-// The approved copy under a `### name` heading, for the sections that follow.
-function copyFor(name) {
-  const start = raw.indexOf(`### ${name}`);
-  const end = raw.slice(start + 1).search(/\n##+ /);
-  return raw.slice(start, end === -1 ? undefined : start + 1 + end);
-}
-
 // Where I'm headed: its words are held by the two-way gate; here, its links and what each strand restates.
 const { headed } = work;
 
@@ -210,41 +200,9 @@ assert.deepEqual([...work.employers.map((employer) => employer.slug)].sort(), [.
 assert.equal(work.employers[0].slug, roleStorySlugs[0], "Work starts with the newest Role story");
 assert.deepEqual(siteCopy.menu.map(({ id }) => id), ["work", "things-i-make", "how-i-work", "off-the-clock", "say-hello"], "The menu follows the page");
 
-// Case studies.
-const names = { threshold: "Threshold", "argus-risk": "Argus Risk", flowtime: "Flowtime" };
+// Case studies: their words are held both ways by the two-way gate; here, each find's and each sentence's phrase is still its study's.
 const studies = Object.values(caseStudies);
-
-for (const study of studies) {
-  const table = Object.fromEntries(rows(copyFor(names[study.slug]), "### ").map(([label, text]) => [label, text]));
-  const opening = caseStudyOpening(study, projects);
-  assert.equal(
-    [opening.outcome, ...opening.meta, opening.note].filter(Boolean).join(" · "),
-    table.Opening,
-    `${study.slug}: opening`,
-  );
-  assert.equal(study.description, table["Meta description (and header lede)"], `${study.slug}: meta description`);
-
-  const lead = (section) => (section.heading ? `**${section.heading}** ` : "");
-  const points = (section) => section.points?.map((point) => `*${point.lead}* ${point.text}`).join(" ") ?? "";
-  const prose = (section) => lead(section) + (section.paragraphs?.join(" ") ?? "") + points(section);
-  const prd = study.prd;
-  const prdText = [prd.lead, `“${prd.quote}”`, prd.after].filter(Boolean).join(" ");
-  const evidence = study.evidence.map((item) => `${item.value} ${item.label}`).join(" · ");
-  const expected = {
-    "where-it-started": prose(study.sections["where-it-started"]),
-    "written-down-first": `${lead(study.sections["written-down-first"])}${prdText} · Evidence: ${evidence}`,
-    decisions: prose(study.sections.decisions),
-    "how-its-built": prose(study.sections["how-its-built"]),
-    "where-it-stands": prose(study.sections["where-it-stands"]),
-    "whats-next": prose(study.sections["whats-next"]),
-  };
-  caseStudySectionKeys.forEach((key, index) => {
-    const label = `${String(index + 1).padStart(2, "0")} ${caseStudySectionLabels[key]}`;
-    // The copy ends Argus's quoted line with a full stop after the closing quote.
-    const approved = (table[label] ?? "").replace("”. · Evidence", "” · Evidence");
-    assert.equal(expected[key], approved, `${study.slug}: ${label}`);
-  });
-}
+assert.deepEqual(caseStudyPictureProblems(), []);
 
 // Role stories: their words are held both ways by the two-way gate; here, each scene's and find's phrase is still its story's.
 const roles = Object.values(roleStories);
