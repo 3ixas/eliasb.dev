@@ -25,6 +25,7 @@ import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { shownSource, work } from "../src/content/stretch/work.ts";
 import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
+import { resumeCopy, resumeSheet, resumeText } from "../src/content/resume.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { passName } from "../src/content/stretch/pass-name.ts";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories.ts";
@@ -338,7 +339,18 @@ export const copySurfaces = {
       "src/components/site/simulation-plot.tsx",
     ],
   },
-  Résumé: { on: false },
+  // Take D 11: the sheet, word for word as its PDF holds it (resumeText), the desk's one button, and each subject's
+  // object's name and Argus Risk's Illustrative, on screen only.
+  Résumé: {
+    on: true,
+    modules: { resumeCopy },
+    built: [
+      ...resumeText(resumeSheet()),
+      ...resumeSheet().experience.map(({ object }) => object),
+      ...resumeSheet().projects.map(({ object }) => object),
+    ],
+    files: ["src/components/site/resume.tsx", "src/components/site/price-tick.tsx", "src/components/site/savings-jar.tsx"],
+  },
   // Take D 6: llms.txt, unchanged, and what /index.md says that the page does not (S2); the host labels.
   "Machine surfaces": {
     on: true,

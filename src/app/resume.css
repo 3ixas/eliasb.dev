@@ -1,32 +1,219 @@
 /*
- * The Résumé (GLOSSARY.md, src/components/site/resume.tsx): an A4 sheet lying on the desk, and the
- * same sheet when printed. Set in the site's own faces — Newsreader for the name, the summary line
- * and the quiet section titles; Instrument Sans with tabular figures for everything else. The sheet
- * stays light paper in either theme, so it sets its own light ink, muted, hairline and focus tokens
- * rather than reading the page's. Its padding on screen matches the print page margin so lines break
- * in the same places in both.
+ * The Résumé (GLOSSARY.md; DESIGN.md "The Résumé"; src/components/site/resume.tsx), from its final prototype
+ * (docs/review/2026-12-07-resume/final): the sheet redrawn and set down on the desk, each subject's object in its rail,
+ * and the same sheet printed on one A4 page. The sheet is white paper in either theme, so it sets its own light ink,
+ * muted, rule and focus tokens rather than reading the page's. Its padding on screen matches the print page's margin.
+ *
+ * Arrival: the desk, the sheet, the name's pen line and the strand play in once, on their own clocks, as the page opens.
+ * Each animates --ra, a registered number, from 0 to 1 and reads it as --a; with reduced motion, in print and wherever
+ * nothing animates, --ra is 1, the sheet at rest. The projects and the awards read ScrollAssembly's --a as they are
+ * scrolled to. Only transforms, opacity and the pen line's width move, so no layout waits on them.
  */
 
-/* The desk: the sheet centred on the page, with Download PDF on its top edge at the right (R-24). */
-.resume__desk {
-  display: grid;
-  /* One column the desk's width, so the sheet's 210 mm gives way to a phone (it has max-width: 100%). */
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: end;
-  gap: 16px;
-  width: min(210mm, 100%);
-  margin-inline: auto;
-  padding: 48px 0 64px;
+@import "./pass.css";
+@import "./things-objects.css";
+
+@property --ra {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
 }
+
+@keyframes resume-arrive {
+  from {
+    --ra: 0;
+  }
+  to {
+    --ra: 1;
+  }
+}
+
+/* ======== The desk ======== */
+
+.resume__desk {
+  --sheet-edge: light-dark(#84837e, #ffffff);
+  --desk-glow-a: light-dark(rgb(36 67 214 / 0.17), rgb(112 136 255 / 0.34));
+  --desk-glow-b: light-dark(rgb(197 143 94 / 0.34), rgb(228 168 92 / 0.27));
+  --desk-glow-c: light-dark(rgb(255 255 255 / 0.6), rgb(176 192 255 / 0.14));
+  position: relative;
+  overflow-x: clip;
+  scroll-margin-top: 80px;
+}
+
+.resume__frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 210mm);
+  justify-content: center;
+  row-gap: 16px;
+  width: min(100%, var(--frame));
+  margin-inline: auto;
+  padding: 56px var(--gutter) 112px;
+}
+
+/* Above the sheet, so the sheet's arrival passes under Download PDF rather than over it. */
+.resume__side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  opacity: clamp(0, calc(var(--a, 1) * 2), 1);
+  transform: translateY(calc((1 - var(--a, 1)) * 10px));
+}
+
+/* Soft light behind the sheet, never on it: it drifts slowly (Say hello's drift) and holds still with reduced motion. */
+.resume__air {
+  position: absolute;
+  inset: 0 0 -80px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--a, 1) * 1.4), 1);
+}
+
+.resume__air i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.resume__air i:nth-child(1) {
+  left: -12%;
+  top: 38%;
+  width: 58%;
+  height: 70%;
+  background: radial-gradient(closest-side, var(--desk-glow-a), transparent);
+}
+
+.resume__air i:nth-child(2) {
+  right: -8%;
+  top: -4%;
+  width: 52%;
+  height: 64%;
+  background: radial-gradient(closest-side, var(--desk-glow-b), transparent);
+}
+
+.resume__air i:nth-child(3) {
+  left: 34%;
+  top: 8%;
+  width: 38%;
+  height: 40%;
+  background: radial-gradient(closest-side, var(--desk-glow-c), transparent);
+}
+
+/* Put down: it comes in a little high, larger and turned, and lands square as its lift shadow closes in. */
+.resume__set {
+  --d: calc(1 - var(--a, 1));
+  position: relative;
+  transform-origin: 30% 20%;
+  transform: translate3d(calc(var(--d) * 22px), calc(var(--d) * -38px), 0) rotate(calc(var(--d) * -2.4deg)) scale(calc(1 + var(--d) * 0.04));
+  opacity: clamp(0, calc(var(--a, 1) * 5), 1);
+}
+
+.resume__lift {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 4px;
+  box-shadow: 0 60px 90px -20px light-dark(rgb(20 20 18 / 0.34), rgb(0 0 0 / 0.7));
+  opacity: var(--d);
+  pointer-events: none;
+  transform: translate3d(calc(var(--d) * 30px), calc(var(--d) * 46px), 0) scale(calc(1 + var(--d) * 0.05));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media screen {
+    .resume__air,
+    .resume__set,
+    .resume__side,
+    .resume__name,
+    .resume__strand {
+      --a: var(--ra);
+      animation: resume-arrive var(--arrive-ms) cubic-bezier(0.45, 0, 0.55, 1) var(--arrive-delay, 0ms) both;
+    }
+  }
+
+  .resume__air {
+    --arrive-ms: 2400ms;
+  }
+
+  .resume__set {
+    --arrive-ms: 1250ms;
+  }
+
+  .resume__side {
+    --arrive-ms: 700ms;
+    --arrive-delay: 650ms;
+  }
+
+  .resume__name {
+    --arrive-ms: 900ms;
+    --arrive-delay: 700ms;
+  }
+
+  .resume__strand {
+    --arrive-ms: 2600ms;
+    --arrive-delay: 650ms;
+  }
+
+  .resume__air i:nth-child(1) {
+    animation: hello-drift 21s ease-in-out infinite alternate;
+  }
+
+  .resume__air i:nth-child(2) {
+    animation: hello-drift 25s ease-in-out -9s infinite alternate-reverse;
+  }
+
+  .resume__air i:nth-child(3) {
+    animation: hello-drift 29s ease-in-out -14s infinite alternate;
+  }
+}
+
+/* From 1100 px the sheet sits left of centre, with Download PDF beside it. */
+@media (min-width: 1100px) {
+  .resume__frame {
+    grid-template-columns: 210mm minmax(0, 1fr);
+    justify-content: start;
+    column-gap: clamp(48px, 5vw, 88px);
+    padding-top: 72px;
+  }
+
+  .resume__set {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .resume__side {
+    position: sticky;
+    top: 104px;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+}
+
+/* ======== The sheet ======== */
 
 .resume__sheet {
   --sheet-paper: #ffffff;
   --sheet-ink: #141416;
-  --sheet-muted: #5f5e5a;
-  /* Light ink at 14% over white, written solid so PDF hairlines print crisply without alpha quirks. */
-  --sheet-rule: #dfdeda;
+  --sheet-muted: #57564f;
+  --sheet-rule: #dcd9d1;
+  --sheet-string: #8a877f;
+  --sheet-brass: #9b7432;
   /* The light theme's cobalt: the sheet is paper in both themes, so the dark theme's lighter cobalt would not hold on it. */
   --sheet-focus: #2443d6;
+  /* The rail under the knots, where each subject's object sits. */
+  --rail: 110px;
+  /* The pass prints on light stock here, and its slot shows the sheet. */
+  --stock: #ffffff;
+  --stock-end: #f5f4f0;
+  --shadow: rgb(30 28 22 / 0.3);
+  --page: var(--sheet-paper);
+  position: relative;
+  z-index: 1;
   box-sizing: border-box;
   width: 210mm;
   max-width: 100%;
@@ -52,133 +239,236 @@
 :where(.resume__sheet) a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--sheet-rule);
+  text-decoration-color: #c9c5bb;
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
   transition: text-decoration-color 150ms var(--out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :where(.resume__sheet) a:hover {
-    text-decoration-color: var(--sheet-ink);
+    text-decoration-color: currentColor;
   }
 }
 
-:where(.resume__sheet) :is(ul, dl, p, h1, h2, h3) {
+:where(.resume__sheet) :is(ul, dl, dd, p, h1, h2, h3) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* ---- Header ---- */
+/* ---- The head: the name and its pen line, the role and place opposite, the contacts, the summary ---- */
 
 .resume__head {
   display: grid;
-  gap: 5px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 16px;
 }
 
-.resume__identity {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 16px;
-}
-
-/* Display type: Newsreader 400 in mixed case, matching the site's headings. */
 .resume__name {
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.032em;
+}
+
+/* The pen line runs a little past the name, as a hand would, and is drawn once the sheet is down. */
+.resume__pen {
+  display: inline-block;
+  margin-left: -2px;
+  padding: 0 10px 10px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C40 5.6 86 4.2 128 4.6c26 .3 48 1.4 69 2.4' fill='none' stroke='%232443d6' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / calc(var(--a, 1) * 100%) 11px no-repeat;
 }
 
 .resume__role {
-  display: flex;
-  gap: 10px;
-  font-size: var(--type-small);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.resume__role span + span {
-  color: var(--sheet-muted);
-  font-weight: 400;
-}
-
-.resume__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-  color: var(--sheet-muted);
-  font-size: var(--type-label);
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1.4;
-}
-
-.resume__summary {
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid var(--sheet-rule);
+  padding-bottom: 13px;
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-body);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: right;
 }
 
-/* ---- Sections: quiet Newsreader title in the left margin, content at a comfortable measure on the right ---- */
+.resume__place {
+  margin-left: 0.3em;
+  color: var(--sheet-muted);
+}
+
+.resume__contacts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  color: var(--sheet-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.resume__summary {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: var(--type-row);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+/* ---- Section titles, each led by a small drawn mark ---- */
+
+.resume__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr) minmax(0, 206px);
+  column-gap: 28px;
+}
 
 .resume__section {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 8px 14px;
-  align-items: start;
-  margin-top: 10px;
-  padding-top: 9px;
+  margin-top: 20px;
+}
+
+.resume__section--exp,
+.resume__section--proj {
+  grid-column: 1 / -1;
+}
+
+.resume__section--awards,
+.resume__section--skills,
+.resume__section--edu {
+  margin-top: 22px;
+  padding-top: 14px;
   border-top: 1px solid var(--sheet-rule);
 }
 
 .resume__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-size: var(--type-small);
-  font-weight: 400;
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  color: var(--sheet-muted);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
 }
 
-.resume__body {
-  min-width: 0;
+.resume__section--awards .resume__heading,
+.resume__section--skills .resume__heading,
+.resume__section--edu .resume__heading {
+  margin-bottom: 10px;
 }
 
-/* ---- Experience ---- */
-
-.resume__entry + .resume__entry {
-  margin-top: 8px;
+.resume__mark {
+  flex: none;
+  width: 21px;
+  height: 16px;
+  background: center / contain no-repeat;
 }
 
-/* Role and employer on the left, dates on the right. */
+.resume__mark--exp {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cg stroke='%23141416' stroke-opacity='.3'%3E%3Crect x='1' y='2' width='26' height='15' rx='4' fill='%2300965e'/%3E%3Crect x='21' y='11' width='26' height='15' rx='4' fill='%232c2c34'/%3E%3Crect x='7' y='20' width='26' height='15' rx='4' fill='%2307535b'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.resume__mark--proj {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cg stroke='%23141416' stroke-opacity='.3'%3E%3Crect x='1' y='2' width='26' height='15' rx='4' fill='%23c58f5e'/%3E%3Crect x='21' y='11' width='26' height='15' rx='4' fill='%234f86f7'/%3E%3Crect x='7' y='20' width='26' height='15' rx='4' fill='%235a4334'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.resume__mark--awards {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Ccircle cx='24' cy='18' r='13' fill='%23ffffff' stroke='%239b7432' stroke-width='3'/%3E%3Ccircle cx='24' cy='18' r='6' fill='%232443d6'/%3E%3C/svg%3E");
+}
+
+.resume__mark--skills {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36' fill='none' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M4 8h38' stroke='%23007680'/%3E%3Cpath d='M4 18h28' stroke='%2300965e'/%3E%3Cpath d='M4 28h34' stroke='%23c58f5e'/%3E%3C/svg%3E");
+}
+
+.resume__mark--edu {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath d='M24 0v6' stroke='%238a877f' stroke-width='1.6'/%3E%3Crect x='9' y='5' width='30' height='29' rx='4' fill='%23ffffff' stroke='%235f5d58' stroke-width='2'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='none' stroke='%239b7432' stroke-width='2'/%3E%3Cpath d='M15 20h18M15 26h12' stroke='%238a877f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ---- Experience: the strand. It inks down from the first knot and trails off below the last role, the knots fill and the
+   date tags swing in over its first 55 %, then each employer's pass drops onto it in order. ---- */
+
+/* Each subject's knot colour, and how its object rests: a degree or two off square, as a real thing would. */
+[data-subject="bnp-paribas"] {
+  --c: #00965e;
+  --tilt: -3deg;
+}
+
+[data-subject="joveen"] {
+  --c: #2c2c34;
+  --tilt: 2.5deg;
+}
+
+[data-subject="optegra"] {
+  --c: #07535b;
+  --tilt: -1.5deg;
+}
+
+[data-subject="threshold"] {
+  --c: #c58f5e;
+  --tilt: -3deg;
+}
+
+[data-subject="argus-risk"] {
+  --c: #4f86f7;
+  --tilt: 2deg;
+}
+
+[data-subject="flowtime"] {
+  --c: #5a4334;
+  --tilt: 0deg;
+}
+
+.resume__strand {
+  --s: min(1, calc(var(--a, 1) / 0.55));
+  display: grid;
+  row-gap: 16px;
+  background: linear-gradient(var(--sheet-string) calc(100% - 44px), rgb(138 135 127 / 0)) 9px 9px / 1.5px calc((100% - 9px) * var(--s)) no-repeat;
+}
+
+/* Nothing that holds words is positioned or turned at rest: Chromium writes such boxes to the PDF after the text around
+   them. The knot, the date tag and the rail share the first column; a last, flexible row takes whatever the rail needs
+   beyond the words, so the words never move for it. */
+.resume__entry {
+  --l: clamp(0, calc((var(--s) * 3.4 - var(--i)) / 1.2), 1);
+  --p: clamp(0, calc((var(--a, 1) - 0.45 - var(--i) * 0.17) / 0.2), 1);
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 12px;
+  background: linear-gradient(var(--sheet-string), var(--sheet-string)) 14px 9px / 8px 1.5px no-repeat;
+}
+
+.resume__knot {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  width: 12px;
+  height: 12px;
+  margin: 3px 0 0 4px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--sheet-paper), 0 0 0 3.2px var(--sheet-ink);
+  transform: scale(var(--l));
+}
+
 .resume__line {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-size: var(--type-small);
-  font-weight: 400;
-  line-height: 1.32;
+  display: contents;
 }
 
 .resume__who {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--type-small);
+  line-height: 1.32;
   text-wrap: balance;
 }
 
 .resume__who strong,
-.resume__who [data-resume="employer"] {
+.resume__employer {
   font-weight: 600;
 }
 
@@ -187,31 +477,44 @@
   font-weight: 400;
 }
 
+/* The dates on a paper tag beside the knot, every tag the same width. A range breaks after its dash or not at all. */
 .resume__dates {
-  flex: none;
-  color: var(--sheet-muted);
+  box-sizing: border-box;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  justify-self: start;
+  width: calc(var(--rail) - 22px);
+  margin: -1px 0 0 22px;
+  padding: 3px 8px 4px;
+  border: 1px solid #8f8b82;
+  border-radius: 5px;
+  background: var(--sheet-paper);
+  box-shadow: 0 1px 0 rgb(20 20 18 / 0.08);
+  color: var(--sheet-ink);
   font-size: var(--type-label);
+  line-height: 1.25;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+.resume__nw {
   white-space: nowrap;
 }
 
-.resume__link {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  margin-top: 2px;
-  color: var(--sheet-muted);
-  font-size: var(--type-label);
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1.38;
+@media screen and (prefers-reduced-motion: no-preference) {
+  .resume__dates {
+    transform-origin: 0 50%;
+    transform: rotate(calc((1 - var(--l)) * -18deg));
+    opacity: clamp(0, calc(var(--l) * 2), 1);
+  }
 }
 
-/*
- * A native marker, not a positioned ::before: Chromium paints positioned boxes after the rest of the
- * page, so the PDF's text would list every result last, out of order.
- */
+/* A native marker, not a positioned ::before: Chromium paints positioned boxes after the rest of the page, so the PDF's
+   text would list every result last, out of order. */
 .resume__results {
-  margin-top: 4px;
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 3px;
   padding-left: 14px;
   list-style: "– ";
 }
@@ -220,13 +523,44 @@
   margin-top: 2px;
 }
 
-/* ---- Selected projects ---- */
+.resume__link {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 3px;
+  color: var(--sheet-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
 
-.resume__projects li + li {
-  margin-top: 6px;
+.resume__entry > .resume__link {
+  grid-row: 3;
+}
+
+/* ---- Selected projects: each beside its object on screen, its knot on paper ---- */
+
+.resume__projects {
+  display: grid;
+  row-gap: 14px;
+}
+
+.resume__project {
+  --l: clamp(0, calc((var(--a, 1) * 3.3 - var(--i)) / 1.1), 1);
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 12px;
+}
+
+@media screen {
+  .resume__project > .resume__knot {
+    display: none;
+  }
 }
 
 .resume__project-head {
+  grid-column: 2;
+  grid-row: 1;
   font-size: var(--type-small);
   line-height: 1.32;
 }
@@ -235,21 +569,242 @@
   font-weight: 600;
 }
 
-.resume__project-outcome {
+.resume__outcome {
   font-size: var(--type-label);
-  font-weight: 400;
+}
+
+.resume__project > .resume__link {
+  grid-row: 2;
 }
 
 .resume__meta {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ---- Awards ---- */
+/* ======== The subjects' objects: one per subject, in the rail, each a link to its story ========
+   The live components, drawn at their own size and zoomed to the rail (their print is a picture's, hidden from
+   assistive technology). The passes hang from the strand on a short cord under their date tags; each project's object
+   stands in its row. All share one axis, the date tags' centre. Calm at rest; touched, they answer in Take D's manner (a
+   pass or the tag swings on its string, the jar lifts and tips, the dial turns), and the story's text link answers the
+   same way, since it is the keyboard's stop for the same address. */
+
+.resume__sheet {
+  --pass-zoom: 0.266;
+  --jar-zoom: 0.25;
+  --tag-zoom: 0.547;
+  --dial: 56px;
+}
+
+.resume__rail {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--rail) - 22px);
+  margin-left: 22px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.resume__obj {
+  display: flex;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.resume__obj-in {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+}
+
+.resume__art {
+  display: block;
+  rotate: var(--tilt, 0deg);
+  transition: translate 0.45s var(--spring), rotate 0.6s var(--spring), filter 0.3s ease;
+}
+
+/* The passes: a short run of lanyard, the clip and the card, the same print as the homepage's. */
+.resume__rail--pass {
+  margin-top: 49px;
+}
+
+.resume__rail--pass .resume__obj {
+  width: 100%;
+}
+
+.resume__rail--pass .resume__art {
+  zoom: var(--pass-zoom);
+  transform-origin: 50% 0;
+}
+
+.resume__rail--pass .pass {
+  --card: 248px;
+  --drop: 40px;
+}
+
+.resume__rail--pass .pass__lanyard i {
+  height: 100%;
+}
+
+/* The cord: a pass hangs from the strand by it, across to its lanyard. */
+.resume__rail--pass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -12px;
+  right: 50%;
+  height: 1.5px;
+  background: var(--sheet-string);
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(min(1, calc(var(--p) * 2.5)));
+}
+
+/* Threshold's jar, with its answer: what is saved, then the surplus twice. */
+.resume__rail--jar .resume__obj {
+  padding-top: 1px;
+}
+
+.resume__rail--jar .resume__art {
+  zoom: var(--jar-zoom);
+  transform-origin: 50% 100%;
+}
+
+.resume__rail--jar .jar {
+  --deep: #33210f;
+  width: 104px;
+  height: 320px;
+}
+
+/* Argus Risk's first price tick, on its string, with "Illustrative" under it: its figures are the stream's. */
+.resume__rail--tag .resume__art {
+  zoom: var(--tag-zoom);
+  padding-top: 16px;
+  transform-origin: 50% 0;
+}
+
+.resume__ill {
+  display: block;
+  margin-top: 3px;
+  color: var(--sheet-muted);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Flowtime's dial at its session, an SVG drawn to the rail's size. */
+.resume__rail--dial .resume__obj {
+  padding-top: 1px;
+}
+
+.resume__rail--dial .dial {
+  display: block;
+  width: var(--dial);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
+}
+
+/* Arrival: the cord reaches out first, then the pass drops a short way onto it (never over its date tag) and swings to
+   rest; a project's object drops into its row. */
+.resume__rail--pass .resume__obj-in {
+  transform-origin: 50% 0;
+  transform: translateY(calc((1 - var(--p)) * -8px)) rotate(calc((1 - var(--p)) * 15deg * sin(calc(var(--p) * 1.25turn))));
+  opacity: clamp(0, calc((var(--p) - 0.18) * 5), 1);
+}
+
+.resume__project .resume__obj-in {
+  transform-origin: 50% 0;
+  transform: translateY(calc((1 - var(--l)) * -20px)) rotate(calc((1 - var(--l)) * 12deg * sin(calc(var(--l) * 1.25turn))));
+  opacity: clamp(0, calc(var(--l) * 3), 1);
+}
+
+.resume__project .resume__ill {
+  opacity: clamp(0, calc(var(--l) * 3 - 2), 1);
+}
+
+/* Touched: the object itself, or its story's text link (hover or keyboard focus). */
+:is(.resume__entry, .resume__project):has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__art {
+  translate: 0 -3px;
+  filter: drop-shadow(0 6px 5px rgb(20 20 18 / 0.16));
+}
+
+.resume__project:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__rail--jar .resume__art {
+  rotate: calc(var(--tilt) - 5deg);
+  translate: 0 -5px;
+}
+
+.resume__project:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__rail--dial .resume__art {
+  rotate: 28deg;
+  translate: 0 -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume__entry:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__art,
+  .resume__project:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__rail--tag .resume__art {
+    animation: resume-swing 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume__art {
+    transition: none;
+  }
+}
+
+@keyframes resume-swing {
+  0% {
+    rotate: var(--tilt, 0deg);
+  }
+  22% {
+    rotate: calc(var(--tilt, 0deg) + 7deg);
+  }
+  48% {
+    rotate: calc(var(--tilt, 0deg) - 4.5deg);
+  }
+  72% {
+    rotate: calc(var(--tilt, 0deg) + 2deg);
+  }
+  100% {
+    rotate: var(--tilt, 0deg);
+  }
+}
+
+/* And the object, pointed at, answers on its text link. */
+:is(.resume__entry, .resume__project):has(.resume__obj:hover) .resume__link a {
+  text-decoration-color: currentColor;
+}
+
+.resume__obj:hover {
+  cursor: pointer;
+}
+
+/* Focus on the object itself (a screen reader moving to it): a ring round the thing, not its touch box. */
+.resume__obj:focus-visible .resume__obj-in {
+  outline: 2px solid var(--sheet-focus);
+  outline-offset: 3px;
+}
+
+/* ---- Awards, Skills and Education side by side: each column as wide as its longest line needs ---- */
 
 .resume__awards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  display: grid;
+  row-gap: 6px;
+}
+
+.resume__awards li {
+  --l: clamp(0, calc((var(--a, 1) * 3.3 - var(--i)) / 1.1), 1);
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 7px;
 }
 
 .resume__awards strong {
@@ -257,100 +812,204 @@
 }
 
 .resume__award-detail {
+  display: block;
   color: var(--sheet-muted);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ---- Skills ---- */
+.resume__pin {
+  grid-row: 1 / span 2;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sheet-focus) 0 3.2px, var(--sheet-paper) 3.6px);
+  box-shadow: 0 0 0 2px var(--sheet-brass), 0 1.5px 2px 1px rgb(20 20 18 / 0.25);
+  transform: scale(var(--l));
+}
 
-.resume__skills {
+.resume__awards li:nth-child(2) .resume__pin {
+  background: radial-gradient(circle, #00965e 0 3.2px, var(--sheet-paper) 3.6px);
+}
+
+.resume__awards li:nth-child(3) .resume__pin {
+  background: radial-gradient(circle, #c58f5e 0 3.2px, var(--sheet-paper) 3.6px);
+}
+
+.resume__skills,
+.resume__education {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 20px;
+  row-gap: 6px;
+}
+
+.resume__education {
+  row-gap: 7px;
+}
+
+.resume__skills > div,
+.resume__education li {
+  text-wrap: pretty;
 }
 
 .resume__skills dt {
+  display: inline;
+  margin-right: 0.35em;
   font-weight: 600;
-  line-height: 1.3;
 }
 
 .resume__skills dd {
-  margin: 0;
-  color: var(--sheet-ink);
-  line-height: 1.36;
-}
-
-/* ---- Education ---- */
-
-.resume__education {
-  display: grid;
-  gap: 5px;
-}
-
-.resume__education .resume__line {
-  gap: 8px;
+  display: inline;
 }
 
 .resume__education strong {
   font-weight: 600;
 }
 
-.resume__course {
-  font-size: var(--type-label);
+.resume__when {
+  display: block;
+  color: var(--sheet-muted);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ---- Phone ---- */
+/* ======== Phone: a paper edge and margin, a narrower rail, the foot's three sections stacked ======== */
 
-/* A phone shows the sheet full width, with no paper edge. */
 @media (max-width: 760px) {
-  .resume__desk {
-    padding-top: 24px;
+  .resume__frame {
+    row-gap: 14px;
+    padding: 24px 16px 72px;
   }
 
-  .resume__download {
-    margin-right: 16px;
+  .resume__set {
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 1px var(--sheet-edge),
+      0 1px 2px rgb(20 20 18 / 0.1),
+      0 14px 26px -14px rgb(20 20 18 / 0.32);
   }
 
   .resume__sheet {
+    --rail: 94px;
+    --pass-zoom: 0.282;
+    --jar-zoom: 0.244;
+    --tag-zoom: 0.507;
+    --dial: 58px;
     min-height: 0;
     padding: 24px 16px;
+    border-radius: 3px;
     box-shadow: none;
   }
 
-  .resume__section {
+  .resume__air i:nth-child(1) {
+    left: -40%;
+    top: 50%;
+    width: 120%;
+    height: 40%;
+  }
+
+  .resume__air i:nth-child(2) {
+    right: -50%;
+    top: 0;
+    width: 110%;
+    height: 34%;
+  }
+
+  .resume__head {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+  }
+
+  .resume__name {
+    font-size: 38px;
+  }
+
+  .resume__role {
+    padding: 8px 0 0;
+    text-align: left;
+  }
+
+  .resume__place {
+    margin-left: 0;
+  }
+
+  /* The contacts wrap here: rows far enough apart that each small link keeps its 24 px of room (WCAG 2.2, 2.5.8). */
+  .resume__contacts {
+    row-gap: 8px;
+  }
+
+  .resume__dates {
+    width: calc(var(--rail) - 16px);
+    margin-left: 16px;
+    padding: 3px 6px 4px;
+  }
+
+  .resume__rail {
+    width: calc(var(--rail) - 16px);
+    margin-left: 16px;
+  }
+
+  .resume__rail--pass::before {
+    left: -6px;
+  }
+
+  .resume__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resume__section--awards,
+  .resume__section--skills,
+  .resume__section--edu {
+    margin-top: 20px;
+    padding-top: 14px;
   }
 }
 
-@media (max-width: 560px) {
-  .resume__identity {
-    flex-direction: column;
-    gap: 4px;
-  }
+/* ======== Forced colours ======== */
 
-  .resume__line {
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .resume__skills {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Shadows are dropped in forced colours, so the sheet keeps its edge as a 1 px outline. */
 @media (forced-colors: active) {
+  .resume__air,
+  .resume__lift {
+    display: none;
+  }
+
+  /* Shadows are dropped, so the sheet keeps its edge as a 1 px outline. */
   .resume__sheet {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
+
+  .resume__knot,
+  .resume__pin,
+  .resume__mark,
+  .resume__pen,
+  .resume__art {
+    forced-color-adjust: none;
+  }
+
+  .resume__dates {
+    border-color: CanvasText;
+  }
+
+  /* The strand and the knots' strings are backgrounds, which forced colours drop: keep them on the strand and its
+     entries, and give every word inside back to the system colours. */
+  .resume__strand,
+  .resume__strand .resume__entry {
+    forced-color-adjust: none;
+  }
+
+  .resume__entry > :not(.resume__knot, .resume__rail, .resume__line),
+  .resume__line > * {
+    forced-color-adjust: auto;
+  }
+
+  .resume__rail--pass::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }
 
-/*
- * Cmd-P gives the sheet: the desk, the header and the button stay behind. The A4 page is a
- * named page that only the sheet uses (`page: resume` below), so no other route's print is touched.
- */
+/* ======== Print: the sheet's own text, strand, knots and tags on one A4 page; no object, no Illustrative ========
+   Cmd-P gives the sheet: the desk, the header and the button stay behind. The A4 page is a named page that only the sheet
+   uses (`page: resume`), so no other route's print is touched. */
+
 @page resume {
   size: A4;
   margin: 12mm 13mm;
@@ -360,24 +1019,32 @@
   html:has([data-resume]),
   html:has([data-resume]) body,
   [data-resume] {
-    background: #ffffff;
+    background: #ffffff !important;
   }
 
-  [data-resume] .resume__download {
-    display: none;
-  }
-
-  /* ↗ marks a link that leaves the site on screen; on paper there is nowhere to leave to, and the PDF holds only the sheet's text. */
+  .resume__air,
+  .resume__lift,
+  .resume__side,
+  .resume__rail,
+  .resume__ill,
+  /* ↗ marks a link that leaves the site on screen; on paper there is nowhere to leave to. */
   .resume__away {
-    display: none;
+    display: none !important;
   }
 
-  .resume__desk {
+  .resume__frame {
     display: block;
+    width: auto;
     padding: 0;
   }
 
+  .resume__set {
+    transform: none;
+    opacity: 1;
+  }
+
   .resume__sheet {
+    --ra: 1 !important;
     width: auto;
     min-height: 0;
     padding: 0;
@@ -387,32 +1054,84 @@
     -webkit-print-color-adjust: exact;
   }
 
-  /* The print window can be narrower than the sheet's own layout would suggest; keep the wide arrangement. */
-  .resume__identity {
-    flex-direction: row;
-    gap: 4px 16px;
+  .resume__sheet,
+  .resume__sheet [data-asm] {
+    --a: 1 !important;
+  }
+
+  .resume__sheet * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .resume__dates {
+    transform: none;
+  }
+
+  /* A little tighter than the screen's rhythm, so the page holds with room at its foot. */
+  .resume__strand {
+    row-gap: 8px;
+  }
+
+  .resume__projects {
+    row-gap: 6px;
   }
 
   .resume__section {
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 8px 14px;
-  }
-
-  .resume__line {
-    flex-direction: row;
-    gap: 12px;
-  }
-
-  .resume__skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .resume__entry,
-  .resume__projects li {
-    break-inside: avoid;
+    margin-top: 15px;
   }
 
   .resume__heading {
+    margin-bottom: 7px;
     break-after: avoid;
+  }
+
+  .resume__summary {
+    margin-top: 12px;
+  }
+
+  .resume__contacts {
+    margin-top: 8px;
+  }
+
+  .resume__section--awards,
+  .resume__section--skills,
+  .resume__section--edu {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .resume__section--awards .resume__heading,
+  .resume__section--skills .resume__heading,
+  .resume__section--edu .resume__heading {
+    margin-bottom: 8px;
+  }
+
+  .resume__awards,
+  .resume__skills {
+    row-gap: 5px;
+  }
+
+  .resume__education {
+    row-gap: 6px;
+  }
+
+  /* The print window can be narrower than the sheet's own layout would suggest; keep the wide arrangement. */
+  .resume__cols {
+    grid-template-columns: minmax(0, 132px) minmax(0, 1fr) minmax(0, 206px);
+  }
+
+  .resume__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .resume__role {
+    padding: 0 0 13px;
+    text-align: right;
+  }
+
+  .resume__entry,
+  .resume__project {
+    break-inside: avoid;
   }
 }

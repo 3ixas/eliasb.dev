@@ -20,9 +20,10 @@ for (const route of routes) {
     test("has nothing wider than the frame, and no sideways scroll", async ({ page }) => {
       await page.goto(route);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-      // The page's own wrapper spans the window, and Say hello is the page's width; what sits inside the column is measured.
-      // The frame's gutters sit outside its content, so each element is measured inside its padding.
-      const widest = await page.locator("main :not(.stretch-wrap, .say-hello, .say-hello *)").evaluateAll((elements) =>
+      // The page's own wrapper spans the window, Say hello is the page's width and the Résumé's desk light lies behind the
+      // whole desk; what sits inside the column is measured. The frame's gutters sit outside its content, so each element
+      // is measured inside its padding.
+      const widest = await page.locator("main :not(.stretch-wrap, .say-hello, .say-hello *, .resume__air, .resume__air *)").evaluateAll((elements) =>
         Math.max(
           ...elements.map((element) => {
             const style = getComputedStyle(element);
@@ -31,9 +32,9 @@ for (const route of routes) {
           }),
         ),
       );
-      // Every inner page is on the frame since #419; the Résumé is its A4 sheet.
-      const limit = route === "/resume" ? 900 : FRAME;
-      expect(widest).toBeLessThanOrEqual(limit);
+      // Every inner page is on the frame since #419, and the Résumé's sheet is A4 on it.
+      expect(widest).toBeLessThanOrEqual(FRAME);
+      if (route === "/resume") expect((await page.locator(".resume__sheet").boundingBox())!.width).toBeLessThanOrEqual(900);
     });
   });
 }

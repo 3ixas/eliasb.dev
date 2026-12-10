@@ -428,6 +428,14 @@
   }
 }
 
+/* A pass as a picture (PassPicture, the Résumé's objects): still, never turned; whatever holds it moves it. */
+.pass.pass--still {
+  transform: none;
+  animation: none;
+  transition: none;
+  will-change: auto;
+}
+
 /* The 404's visitor pass (#470): small and still, with no lanyard. A band of ink on the stock under a hairline, a silhouette
    in the photo's place, and the address asked for, struck through, over at most three lines. */
 .pass--visitor {

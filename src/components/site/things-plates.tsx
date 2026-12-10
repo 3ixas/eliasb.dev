@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { PriceTick } from "@/components/site/price-tick";
 import { FocusDial } from "@/components/site/work-dials";
-import { ageText, argusPositions, argusProvenanceCopy as argusCopy, formatUsd, isStale, priceSteps, priceText, STALE_AFTER_S, unrealisedUsd } from "@/content/stretch/argus-provenance";
+import { argusPositions, argusProvenanceCopy as argusCopy, formatUsd, isStale, priceSteps, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
@@ -174,23 +175,10 @@ export function ArgusStream() {
           return (
             <li
               key={`${tick.symbol}-${tick.fresh ?? 0}`}
-              className={tick.fresh ? "is-new" : undefined}
+              className={tick.fresh ? "tick is-new" : "tick"}
               data-stale={stale ? "" : undefined}
-              style={{ "--left": clamp01(1 - tick.age / STALE_AFTER_S).toFixed(2) } as CSSProperties}
             >
-              <span className="tag__sym">{tick.symbol}</span>
-              <b>{formatUsd(unrealisedUsd(tick))}</b>
-              <span className="tag__src">
-                <span>{priceText(tick)}</span>
-                <span className="tag__dot" aria-hidden="true">
-                  ·
-                </span>
-                <i className="tag__age">{stale ? argusCopy.stale : ageText(tick.age)}</i>
-              </span>
-              <svg className="tag__ring" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                <circle cx="10" cy="10" r="7" />
-                <circle className="tag__left" cx="10" cy="10" r="7" />
-              </svg>
+              <PriceTick tick={tick} />
             </li>
           );
         })}

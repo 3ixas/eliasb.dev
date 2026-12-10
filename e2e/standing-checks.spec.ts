@@ -56,6 +56,10 @@ test("every page fits its width with no sideways scroll and no visible text unde
                 const text = node.textContent?.trim();
                 const element = node.parentElement;
                 if (!text || !element || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
+                // A Résumé object is a live component drawn at the rail's size, inside a link that names it: its print is part
+                // of the picture, hidden from assistive technology, as the approved stills were (DESIGN.md "Type"), and
+                // as the Role stories' and Case studies' floors pass over aria-hidden drawings.
+                if (element.closest(".resume__art[aria-hidden='true']")) continue;
                 const style = getComputedStyle(element);
                 const box = element.getBoundingClientRect();
                 if (style.visibility === "hidden" || style.display === "none" || box.width === 0 || box.height === 0) continue;
