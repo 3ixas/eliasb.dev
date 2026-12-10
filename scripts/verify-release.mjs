@@ -77,13 +77,14 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // that paint, not by document + CSS bytes (the earlier 42,500-byte target), and Elias retired that target for LCP
 // parity with production, measured by `.github/workflows/lighthouse.yml`. The Take D slices raised `/` and
 // `/things-i-make` with Elias's yes (#597 to #601, #604); #612 lowered `/` to its measurement (CSS 29,565, transfer
-// 56,088) with a little room.
+// 56,088) with a little room, and #623 again (CSS 29,482, transfer 56,028), leaving room for the document's live
+// signals.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 29_800,
-    maxTransfer: 56_600,
+    maxCss: 29_600,
+    maxTransfer: 56_300,
     // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
     // once the page is up. The project panels are the archive's alone.
     requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],

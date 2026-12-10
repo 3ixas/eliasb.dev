@@ -1,8 +1,10 @@
 name: Lighthouse
 
-# Lighthouse's mobile simulation against a production build of the chosen branch, on demand (#612). It is a measurement,
-# not a gate: the runner's speed varies, so compare branches by running both here. Production `/` measured median LCP
-# 2.79 s on main by this method (10 Dec 2026).
+# Lighthouse's mobile simulation against a production build of the chosen branch, on demand (#612, #623). It is a
+# measurement, not a gate. The runner's speed varies from job to job, so the `compare` ref (production by default) is
+# built in the same job and the two are measured in turn; read the two medians side by side, never against a figure
+# from another day. On 10 December 2026, across four such jobs, `/` measured a median LCP of 3.17 s on the build branch
+# and 3.24 s on main; each reads at two levels, so run more than one job for a decision (docs/runbooks/local-testing.md).
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +13,10 @@ on:
         default: "/"
       runs:
         description: Runs per route (the median is reported)
-        default: "7"
+        default: "9"
+      compare:
+        description: Ref to build and measure alongside, in turn (empty for none)
+        default: main
 
 permissions:
   contents: read
@@ -19,10 +24,22 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      # Outside the workspace, so the branch's own type check and lint never see the other checkout.
+      - name: Check out the ref to compare
+        if: inputs.compare != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.compare }}
+          path: compare
+
+      - name: Move the comparison checkout aside
+        if: inputs.compare != ''
+        run: mv compare "$RUNNER_TEMP/compare"
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -41,15 +58,29 @@ jobs:
       - name: Build
         run: SITE_INDEXABLE=true pnpm build
 
+      - name: Build the ref to compare
+        if: inputs.compare != ''
+        working-directory: ${{ runner.temp }}/compare
+        run: pnpm install --frozen-lockfile && SITE_INDEXABLE=true pnpm build
+
       - name: Measure
         env:
           ROUTES: ${{ inputs.routes }}
           RUNS: ${{ inputs.runs }}
+          COMPARE: ${{ inputs.compare }}
         run: |
           (pnpm start --port 3100 > start.log 2>&1 &)
-          for _ in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3100/ && break; sleep 1; done
+          compare=()
+          if [ -n "$COMPARE" ]; then
+            (cd "$RUNNER_TEMP/compare" && pnpm start --port 3200 > "$RUNNER_TEMP/compare-start.log" 2>&1 &)
+            compare=(--compare-url http://127.0.0.1:3200)
+          fi
+          for _ in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:3100/ && { [ -z "$COMPARE" ] || curl -sf -o /dev/null http://127.0.0.1:3200/; } && break
+            sleep 1
+          done
           read -ra routes <<< "$ROUTES"
-          node scripts/lighthouse.mjs --base-url http://127.0.0.1:3100 --runs "$RUNS" --out lighthouse "${routes[@]}"
+          node scripts/lighthouse.mjs --base-url http://127.0.0.1:3100 "${compare[@]}" --runs "$RUNS" --out lighthouse "${routes[@]}"
 
       - name: Keep the reports
         if: always()
