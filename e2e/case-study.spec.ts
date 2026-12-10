@@ -355,10 +355,19 @@ for (const slug of slugs) {
         await expect(tick).not.toHaveCSS("background-color", idle);
         const latency = page.locator("section#where-it-stands").getByRole("button", { name: caseStudyPictures["argus-risk"].finds.latency });
         await latency.click();
-        // The change lands at once: no run, the dot already on the line near the end.
+        await expect(latency).toHaveAttribute("data-run", "");
+        // The change lands at once: no run, the dot's centre already on the line near its end.
         const dot = latency.locator(".sf__lat i");
         await expect(dot).toHaveCSS("animation-name", "none");
-        await expect.poll(() => dot.evaluate((element: HTMLElement) => element.offsetLeft / (element.parentElement as HTMLElement).clientWidth)).toBeGreaterThan(0.8);
+        await expect
+          .poll(() =>
+            dot.evaluate((element) => {
+              const own = element.getBoundingClientRect();
+              const track = element.parentElement!.getBoundingClientRect();
+              return (own.left + own.width / 2 - track.left) / track.width;
+            }),
+          )
+          .toBeGreaterThan(0.85);
       }
       if (slug === "flowtime") {
         await refer(page, "decisions", caseStudyPictures.flowtime.sets.follows).click();
@@ -484,6 +493,7 @@ for (const slug of slugs) {
         test.skip(browserName !== "chromium", "Measured in Chromium");
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await page.reload();
+        await hydrated(page, slug);
         await page.evaluate(() => document.fonts.ready);
         const texts = await page.evaluate(() => [...document.querySelectorAll("[data-case-study] article, nav.story-next")].map((part) => (part as HTMLElement).innerText).join("\n"));
         // The picture's words are on show though some are hidden from assistive technology (a number's price and age),
@@ -495,9 +505,10 @@ for (const slug of slugs) {
         expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
         await objectOf(page, slug).click();
         await expect(picture(page)).toHaveAttribute("data-shown", "");
-        const back = await picture(page).locator(".under").innerText();
-        const turned = (await renderedContrast(page, { seen: true })).filter((reading) => back.includes(reading.text));
-        expect(turned.length, "the back's words").toBeGreaterThan(0);
+        const turned = await renderedContrast(page, { seen: true, within: ".case-pic .under" });
+        const heading = await picture(page).locator(".under .under__h").innerText();
+        expect(turned.some((reading) => reading.text === heading), "the back's heading").toBe(true);
+        expect(turned.length, "the back's words beside its heading").toBeGreaterThan(1);
         expect(turned.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
         const small = await page.evaluate(() =>
           [...document.querySelectorAll("[data-case-study] article *, nav.story-next *")]
