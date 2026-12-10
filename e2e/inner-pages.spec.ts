@@ -61,7 +61,8 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".zoom").first()).toHaveCSS("cursor", "zoom-in");
 
     await page.goto("/things-i-make");
-    await expect(page.locator(".archive__grid .project").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".yr__card").first()).toHaveCSS("display", "flex");
+    await expect(page.locator(".hs-board")).toHaveCSS("position", "absolute");
 
     await page.goto("/things-i-make/threshold");
     await expect(page.locator(".story-back")).toHaveCSS("min-height", "44px");
@@ -84,11 +85,11 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
 
   test("client navigation loads target route styles and keeps cascade intact", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    // Start on the leanest route (projects.css only), then traverse into story, home, simulation, and resume.
+    // Start on the archive, then traverse into story, home, simulation, and resume.
     await page.goto("/things-i-make");
-    await expect(page.locator(".archive__grid .project").first()).toHaveCSS("display", "grid");
+    await expect(page.locator(".yr__card").first()).toHaveCSS("display", "flex");
 
-    await page.locator('.archive__grid a[href="/things-i-make/threshold"]').click();
+    await page.locator('#threshold a[href="/things-i-make/threshold"]').click();
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
     await expect(page.locator(".story-back")).toHaveCSS("min-height", "44px");
     await expect(page.locator(".case-open")).toHaveCSS("display", "grid");

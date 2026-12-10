@@ -102,6 +102,8 @@ export const workArchive = {
   note: "Everything I’ve built that I’d happily talk through.",
   /** Filters appear only once the archive has more than this many projects. */
   filtersAfter: 10,
+  /** The filters' group, named for assistive technology. */
+  filtersLabel: "Filter projects",
   /** In the order shown; `category: null` is All. */
   filters: [
     { label: "All", category: null },
@@ -112,4 +114,12 @@ export const workArchive = {
   /** Read out to assistive technology when a filter changes the list; not shown. */
   count: (shown: number) => `Showing ${shown} ${shown === 1 ? "project" : "projects"}`,
   description: "Products of my own, from a rental calculator to a risk simulator, with the thinking behind the main ones.",
+  /** The link under a picture whose project has no case study, to its code (its ↗ drawn, its new tab named). */
+  codeLink: "View on GitHub",
+  /** Each new scene's own object, which plays the scene again: its name (#589). */
+  replay: {
+    "home-secretary": "Add event",
+    "risk-event-tracker": "Send the request again",
+    "ask-professor-past": "Ask again",
+  },
 } as const;

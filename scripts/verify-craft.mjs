@@ -21,6 +21,7 @@ const ringExceptions = [
   { selector: '.zoom__close:focus-visible', colour: '#fff', why: 'the Close button sits on a dark scrim' },
   { selector: '.resume__sheet :focus-visible', colour: 'var(--sheet-focus)', why: 'the Résumé sheet is paper with its own ink' },
   { selector: '.handle:focus-visible', colour: '#fff', why: "a picture's object sits on the picture's own light and dark; a near-black halo rings the white" },
+  { selector: '.sc-obj:focus-visible', colour: '#fff', why: "an archive scene's object sits on the scene's own light and dark, as a picture's object does; a near-black halo rings the white" },
   { selector: '.essay .field :focus-visible', colour: 'var(--fi)', why: "a Role story's scene sits on its employer's colour, where cobalt would not hold 3:1" },
   { selector: '.key--field:focus-visible', colour: '#060a14', why: "Argus Risk's New event sits on its picture's blue, where cobalt would not hold 3:1" },
   { selector: '.case-field :focus-visible', colour: 'var(--fi)', why: "a case study's opening sits on its project's colour, where cobalt would not hold 3:1" },
@@ -66,6 +67,9 @@ const motionTransitions = [
   ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
+  ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
+  ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
+  ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

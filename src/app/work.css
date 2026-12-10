@@ -1,132 +1,14 @@
 /*
  * Work's gallery (DESIGN.md "The homepage, in order" 3, "Pictures", "Finds"; Take D 4), from the Take D prototype
- * (take-d/take.css): three plates on a twelve-column grid, staggered, each a picture beside its words. A picture reads
- * its assembly from --a (ScrollAssembly, `data-asm-state`), its drift from --p, its turn from --rv (Turnable:
- * `data-open`, then `data-shown`), and the pointer's light from --lx and --ly (`data-lit`). Without script, before it
+ * (take-d/take.css): three plates (plates.css), staggered, each a picture beside its words. Without script, before it
  * runs and with reduced motion, each reads its end state. The BNP Paribas plate holds (HeldScene, ground.css).
  */
 
-.gallery {
-  --hair-strong: color-mix(in srgb, var(--ink) 28%, transparent);
-  overflow-x: clip;
-}
-.gallery .section-heading {
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-
-/* ---- The plates ---- */
-
-.plate {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 28px;
-  align-items: end;
-  margin-bottom: clamp(56px, 7vw, 100px);
-  scroll-margin-top: 24px;
-}
 .gallery .hold {
   margin-bottom: clamp(56px, 7vw, 100px);
 }
 .gallery .hold .plate {
   margin-bottom: 0;
-}
-.plate__pic {
-  position: relative;
-  grid-row: 1;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 28px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.12), 0 34px 54px -30px var(--cast);
-}
-.plate__pic::before,
-.plate__pic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.plate__pic::before {
-  z-index: -1;
-  background: var(--air);
-  opacity: var(--a, 1);
-}
-.plate__pic::after {
-  z-index: 1;
-  background: radial-gradient(520px circle at calc(var(--lx, 0.5) * 100%) calc(var(--ly, 0.3) * 100%), var(--glow), transparent 60%);
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  transition: opacity 0.5s var(--out);
-}
-.plate__pic[data-lit]::after {
-  opacity: 1;
-}
-.turn__front {
-  display: contents;
-}
-.plate__text {
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: flex-start;
-  padding-bottom: 8px;
-}
-.plate__text > * {
-  --t: clamp(0, calc(var(--a, 1) * 2.2 - var(--i, 0) * 0.28), 1);
-  opacity: var(--t);
-  transform: translateY(calc((1 - var(--t)) * 16px));
-}
-.plate__text > .plate__name {
-  transform: translateY(calc((1 - var(--t)) * 26px));
-}
-.plate__name {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(44px, 5.4vw, 80px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-.plate__meta {
-  margin: 0;
-  font-size: var(--type-body);
-  color: var(--muted);
-}
-.plate__meta span {
-  white-space: nowrap;
-}
-.plate__line {
-  margin: 0;
-  max-width: 24ch;
-  font-family: var(--serif);
-  font-size: var(--type-quote);
-  line-height: 1.32;
-  text-wrap: pretty;
-}
-.plate__line b {
-  font-weight: 500;
-}
-.plate__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  align-items: center;
-}
-.plate__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--type-body);
-  font-weight: 500;
-  color: var(--cobalt);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s ease;
-}
-.plate__link:hover {
-  text-decoration-color: currentColor;
 }
 .plate__again {
   min-height: 44px;
@@ -148,32 +30,41 @@
   max-width: 340px;
 }
 
-/* The stagger: A wide and high, B right, C left with its words beside. */
+/* The stagger: A wide and high, B right, C left with its words beside. Narrower, plates.css stacks each picture over
+   its words. */
 .plate--a .plate__pic {
-  grid-column: 1 / 9;
-  align-self: start;
   aspect-ratio: 16 / 10.5;
 }
-.plate--a .plate__text {
-  grid-column: 9 / 13;
-  align-self: start;
-  padding-top: 8px;
-}
 .plate--b .plate__pic {
-  grid-column: 6 / 13;
   aspect-ratio: 16 / 10;
 }
-.plate--b .plate__text {
-  grid-column: 2 / 6;
-}
 .plate--c .plate__pic {
-  grid-column: 1 / 7;
   aspect-ratio: 5 / 4;
 }
-.plate--c .plate__text {
-  grid-column: 7 / 12;
-  align-self: start;
-  padding-top: 12%;
+@media (min-width: 1025px) {
+  .plate--a .plate__pic {
+    grid-column: 1 / 9;
+    align-self: start;
+  }
+  .plate--a .plate__text {
+    grid-column: 9 / 13;
+    align-self: start;
+    padding-top: 8px;
+  }
+  .plate--b .plate__pic {
+    grid-column: 6 / 13;
+  }
+  .plate--b .plate__text {
+    grid-column: 2 / 6;
+  }
+  .plate--c .plate__pic {
+    grid-column: 1 / 7;
+  }
+  .plate--c .plate__text {
+    grid-column: 7 / 12;
+    align-self: start;
+    padding-top: 12%;
+  }
 }
 
 /* Each picture's field, the same in both themes. */
@@ -203,17 +94,6 @@
   background: #07535b;
 }
 
-/* Screenshots travel a little against the scroll. */
-.plate__shot {
-  position: absolute;
-  left: 9%;
-  top: 10%;
-  width: 82%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 30px 60px -20px rgb(0 0 0 / 0.6);
-  transform: translateY(calc((0.5 - var(--p, 0.5)) * 44px));
-}
 .plate__shot--phone {
   left: 5%;
   top: auto;
@@ -721,17 +601,6 @@
 /* ---- Narrower: each plate a column, still staggered ---- */
 
 @media (max-width: 1024px) {
-  .plate {
-    row-gap: 22px;
-    margin-bottom: 88px;
-  }
-  .plate .plate__pic,
-  .plate .plate__text {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    align-self: auto;
-    padding-top: 0;
-  }
   .plate--b .plate__pic {
     margin-left: 8%;
   }
@@ -742,12 +611,8 @@
 }
 
 @media (max-width: 720px) {
-  .plate {
-    row-gap: 14px;
-  }
   .plate .plate__pic {
     margin-inline: 0;
-    border-radius: 22px;
   }
   .plate--a .plate__pic {
     aspect-ratio: 4 / 3.4;
@@ -762,25 +627,11 @@
   .plate--c .plate__pic {
     margin-right: 15%;
   }
-  /* The name tucks into the picture's corner, and steps aside while the picture is turned. */
-  .plate:not(.plate--a) .plate__name {
-    position: relative;
-    z-index: 8;
-    margin-top: -48px;
-    padding: 10px 16px 0 0;
-    border-top-right-radius: 20px;
-    background: var(--page);
-    transition: opacity 0.2s ease, translate 0.2s ease;
-  }
+  /* C's name tucks into the other corner. */
   .plate--c .plate__name {
     align-self: flex-end;
     padding: 10px 0 0 16px;
     border-radius: 20px 0 0;
-  }
-  .plate:has([data-open]):not(.plate--a) .plate__name {
-    opacity: 0;
-    translate: 0 10px;
-    pointer-events: none;
   }
   .plate--b .plate__text > :not(.plate__name) {
     width: 87%;
@@ -826,13 +677,10 @@
   }
 }
 
-/* Reduced motion: Run again keeps its place when pressed, and a picture's name steps aside at once. */
+/* Reduced motion: Run again keeps its place when pressed. */
 @media (prefers-reduced-motion: reduce) {
   .plate__again:active {
     transform: none;
-  }
-  .plate:not(.plate--a) .plate__name {
-    transition: none;
   }
 }
 

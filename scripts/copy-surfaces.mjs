@@ -31,7 +31,7 @@ import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories
 import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
 import { roleStoryScenes } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
-import { sayHello, siteCopy, thingsIMake } from "../src/content/stretch/site-copy.ts";
+import { sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
 import { passBackNote, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { workObjects } from "../src/content/stretch/work-picture-facts.ts";
 import { caseStudyLink, thingsPictures } from "../src/content/stretch/things-pictures.ts";
@@ -248,7 +248,19 @@ export const copySurfaces = {
     built: [menu.find(({ id }) => id === "say-hello").label],
     files: ["src/components/site/say-hello.tsx", "src/components/site/copy-button.tsx"],
   },
-  "Work archive (`/things-i-make`)": { on: false },
+  // Take D 9: the archive's timeline, its three new scenes and their objects; the three homepage pictures' words are
+  // Things I make's.
+  "Work archive (`/things-i-make`)": {
+    on: true,
+    modules: { workArchive },
+    built: [
+      ...projects.flatMap(({ name, outcome, type }) => [name, outcome, type]),
+      ...projects.filter(({ slug }) => slug in workArchive.replay).map(({ screenshot }) => screenshot.alt),
+      workArchive.count("{n}"),
+      siteCopy.newTab("{host label}"),
+    ],
+    files: ["src/components/site/work-archive-page.tsx", "src/components/site/work-archive.tsx", "src/components/site/archive-scenes.tsx", "src/components/site/scene-replay.tsx"],
+  },
   // Take D 8: the three studies' openings and chapters, their pictures, objects and backs, the drawn scenes, the
   // sentences that set the picture and the finds.
   "Case studies": {

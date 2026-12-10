@@ -1,7 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import "../projects.css";
+import "../archive.css";
 import { WorkArchivePage } from "@/components/site/work-archive-page";
-import { projects } from "@/content/projects";
+import { catalogue, projectIndex } from "@/content/projects";
 import { pageTitle, siteName } from "@/content/site";
 import { workArchive } from "@/content/stretch/site-copy";
 
@@ -21,5 +21,5 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 }
 
 export default function ThingsIMakePage() {
-  return <WorkArchivePage catalogue={projects} />;
+  return <WorkArchivePage entries={projectIndex(catalogue, []).map((project) => ({ project, scene: project.slug }))} />;
 }

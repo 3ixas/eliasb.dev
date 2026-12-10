@@ -44,7 +44,7 @@ test.describe("Homepage shell", () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     const page = await context.newPage();
     const checks = [
-      { path: "/things-i-make", pairs: [["h1.archive__title", ".archive__note"] as const] },
+      { path: "/things-i-make", pairs: [["h1.arc-h", ".arc-note"] as const] },
     ];
     for (const { path, pairs } of checks) {
       await page.goto(path);

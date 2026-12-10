@@ -278,10 +278,19 @@ From the Take D deck, "Say hello". The arrows beside the links (→ on Résumé,
 
 ## Work archive (`/things-i-make`)
 
-- Heading: Things I make
-- Note: Everything I’ve built that I’d happily talk through.
-- Filters (shown after 10 projects): All · Products · Systems · Experiments
-- Meta description: Products of my own, from a rental calculator to a risk simulator, with the thinking behind the main ones.
+From the Take D deck ("Work archive"): every project on a timeline, newest year first, each year a tag on one strand. Each project is its picture with its name, its own full line and its type; the year moves to its tag. Threshold, Argus Risk and Flowtime keep their homepage pictures, backs and finds, with the words listed under "Things I make". The year tags are the years alone.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Heading | Shown | Things I make |
+| Note | Shown | Everything I’ve built that I’d happily talk through. |
+| Meta description | Description | Products of my own, from a rental calculator to a risk simulator, with the thinking behind the main ones. |
+| Filters, shown after 10 projects, and their group’s name | Shown · Name | All · Products · Systems · Experiments · Filter projects |
+| What a filter leaves, read out | Announced | Showing {n} projects |
+| Each project: name, line and type | Shown | Threshold · A clearer view of what moving could cost. · Product · Data visualisation · Argus Risk · Every number shows where it came from and how old it is. · Event-driven systems · Flowtime · Breaks that match how long you actually focused. · Offline-first interaction · Home Secretary · A household coordination prototype, built for my software engineering coursework. · Prototype · Risk Event Tracker · A tested C# Web API for managing risk events. · Systems · API · Ask Professor Past · History you can talk to. Version 1; I’m rebuilding it. · AI product |
+| Home Secretary, Risk Event Tracker and Ask Professor Past: each scene’s object, which plays it again | Name | Add event · Send the request again · Ask again |
+| The same three: code link (its ↗ drawn), and its new tab | Shown · Name | View on GitHub · opens {host label} in a new tab |
+| The same three: screenshot | Description | Home Secretary noticeboard for a household, with a form to add an event and one upcoming birthday dinner · A request to the Risk Event Tracker API logging a high-severity credit event, and its 201 response with the new event’s ID and the time it was logged · Ask Professor Past chat, with the professor answering a question about ancient Egypt |
 
 ## Case studies
 

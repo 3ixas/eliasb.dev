@@ -12,9 +12,9 @@ const width = (page: Page) => page.viewportSize()?.width ?? 0;
 test.describe("Nothing is blank", () => {
   test("the first screen of the Work archive has its screenshots", async ({ page }) => {
     await page.goto("/things-i-make");
-    const shots = page.locator(".archive__grid .project__shot img");
-    expect(await shots.count()).toBeGreaterThan(2);
-    for (const shot of (await shots.all()).slice(0, 3)) await expect(shot).toHaveAttribute("loading", "eager");
+    const shots = page.locator("#threshold .plate__shot");
+    await expect(shots).toHaveCount(3);
+    for (const shot of await shots.all()) await expect(shot).toHaveAttribute("loading", "eager");
   });
 
   test("an expanded screenshot has started loading before it opens, and opens on the picture", async ({ page }) => {
