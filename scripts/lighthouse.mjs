@@ -5,7 +5,8 @@
 //   node scripts/lighthouse.mjs --base-url http://127.0.0.1:3100 --runs 7 / /things-i-make
 //
 // LCP is held by what loads before the largest text first paints: Lighthouse counts every request that finishes before
-// it, so a fade-in on that text makes the whole page's scripts and images count (DESIGN.md "Motion").
+// it, so a fade-in on that text makes the whole page's scripts and images count (DESIGN.md "Arrival on load" and
+// the Craft bar's "Largest paint").
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 
@@ -23,7 +24,8 @@ mkdirSync(outDir, { recursive: true });
 
 const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
+  const middle = sorted.length / 2;
+  return Number.isInteger(middle) ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[Math.floor(middle)];
 };
 
 for (const route of routes) {
