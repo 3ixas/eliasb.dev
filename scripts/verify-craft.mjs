@@ -23,6 +23,8 @@ const ringExceptions = [
   { selector: '.handle:focus-visible', colour: '#fff', why: "a picture's object sits on the picture's own light and dark; a near-black halo rings the white" },
   { selector: '.essay .field :focus-visible', colour: 'var(--fi)', why: "a Role story's scene sits on its employer's colour, where cobalt would not hold 3:1" },
   { selector: '.key--field:focus-visible', colour: '#060a14', why: "Argus Risk's New event sits on its picture's blue, where cobalt would not hold 3:1" },
+  { selector: '.case-field :focus-visible', colour: 'var(--fi)', why: "a case study's opening sits on its project's colour, where cobalt would not hold 3:1" },
+  { selector: '.thr-calc :focus-visible', colour: '#2443d6', why: "Threshold's calculator is light paper in both themes, so it keeps the light theme's cobalt" },
 ];
 
 /**
@@ -47,7 +49,6 @@ const motionTransitions = [
   ['.sim__plot[data-armed] .sim__bin i[data-landed]', "the simulation's endpoints land as dots"],
   ['.sim__plot[data-armed] .sim__price[data-pricing]', "the simulation's price follows the mean so far and settles"],
   ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
-  ['.ftbreak .measure--minutes i', "Flowtime's minutes follow its slider"],
   ['::view-transition-group(zoom-shot)', 'a screenshot grows from where it sits and returns there (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
@@ -59,6 +60,9 @@ const motionTransitions = [
   ['.jar__fill', "Threshold's jar fills a month at a time, on a spring"],
   ['.stream__tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
   ['.tag__ring .tag__left', "a tick's ring empties a second at a time"],
+  ['.thr-jar__', "a case study's jar fills a month at a time and its line moves to the upfront cost"],
+  ['.arg-tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
+  ['.arg-tag__ring .arg-tag__left', "a tick's ring empties a second at a time"],
   ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],

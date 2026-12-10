@@ -40,8 +40,8 @@ async function overflows(page: Page) {
 /** The cases for the parts the refinement added (#544), each with something only it draws. */
 const refinementCases = {
   headed: ".headed__parts li",
-  working: ".argus__source:visible",
-  cards: ".story-card",
+  working: ".tlink__address",
+  cards: ".essay__prose li",
   rows: ".row",
 };
 
@@ -128,13 +128,6 @@ test.describe("Worst-case data", () => {
     expect((await read(1)).cut, "a longer name is cut to two lines").toBe(true);
   });
 
-  test("a figure at its limit stays on one line", async ({ page }) => {
-    await open(page);
-    for (const value of await page.locator("[data-case=figures] b").all()) {
-      expect((await value.boundingBox())!.height, (await value.textContent()) ?? "").toBeLessThan(46 * 1.3);
-    }
-  });
-
   test("a name at its limit still fits, and an unbroken one breaks inside its panel", async ({ page }) => {
     await open(page);
     expect(TEXT_LIMITS.name).toBe(60);
@@ -148,12 +141,11 @@ test.describe("Worst-case data", () => {
     }
   });
 
-  test("an empty value leaves the part its padding and the figures list its place", async ({ page }) => {
+  test("an empty value leaves the part its padding", async ({ page }) => {
     await open(page);
     for (const panel of await page.locator("[data-case=heads] .panel").all()) {
       expect((await panel.boundingBox())!.height).toBeGreaterThan(40);
     }
-    expect(await page.locator("[data-case=figures] .story-figures").count()).toBe(3);
   });
   test("the 404's pass shortens a 200-character address in the middle to its limit, names it whole, and keeps it on the card", async ({ page }) => {
     const long = `/${"a-very-long-lost-address-".repeat(9)}end`.slice(0, 200);

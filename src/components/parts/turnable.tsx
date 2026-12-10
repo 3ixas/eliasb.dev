@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ObjectArt, type ObjectKind } from "@/components/parts/object-art";
 import { find } from "@/components/parts/visit";
 import { finds, foundLine } from "@/content/stretch/finds";
@@ -11,6 +11,12 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 /** How far a closed picture turns under a resting mouse: a hint of its back, never a turn. */
 const PEEK = 0.07;
+
+/**
+ * A way to turn a picture back from outside it: a case study's sentence that sets its opening picture turns the picture
+ * back first, so what the sentence sets is what shows. The Turnable inside hands its turn back to the holder.
+ */
+export const TurnBack = createContext<((turnBack: (() => void) | null) => void) | null>(null);
 
 /**
  * A picture with a drawn back (DESIGN.md "Pictures", "Finds"): a small object of its own sits in the picture, and
@@ -112,6 +118,16 @@ export function Turnable({
     },
     [go, ms, object],
   );
+
+  // A holder outside can turn this picture back.
+  const holdTurnBack = useContext(TurnBack);
+  useEffect(() => {
+    if (!holdTurnBack) return;
+    holdTurnBack(() => {
+      if (button.current?.getAttribute("aria-expanded") === "true") turnTo(false);
+    });
+    return () => holdTurnBack(null);
+  }, [holdTurnBack, turnTo]);
 
   // While open: Escape, or a press on the back, turns it back; focus returns to the object when it was inside.
   useEffect(() => {

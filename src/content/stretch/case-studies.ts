@@ -59,7 +59,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
           height: 1748,
           caption: "The district map and the choices that drive the estimate.",
         },
-        working: "threshold-link",
       },
       "where-it-stands": {
         heading: "Used for real.",
@@ -131,7 +130,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
           height: 1716,
           caption: "Open positions, each with its live price and how fresh it is.",
         },
-        working: "argus-provenance",
       },
       "how-its-built": {
         heading: "Four services and a stream.",
@@ -198,7 +196,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
             text: "Come back to an unfinished session and Flowtime asks what to do.",
           },
         ],
-        working: "flowtime-break",
       },
       "how-its-built": {
         heading: "Everything stays in your browser.",

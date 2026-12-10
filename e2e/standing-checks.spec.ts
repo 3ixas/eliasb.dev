@@ -191,10 +191,9 @@ test.describe("axe on every page and open state", () => {
 
     await test.step("/things-i-make/argus-risk: Argus disclosures", async () => {
       await open(page, "/things-i-make/argus-risk");
-      const figure = page.locator("section#decisions figure.working-fig");
-      await figure.scrollIntoViewIfNeeded();
-      await expect(figure.locator(".argus[data-live]")).toHaveCount(1);
-      const disclosures = figure.locator("button[aria-expanded]");
+      const figure = page.locator(".case-pic");
+      await expect.poll(() => figure.locator(".arg-tag__v").first().evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+      const disclosures = figure.locator(".arg-tag__v");
       const count = await disclosures.count();
       expect(count, "Argus disclosures").toBeGreaterThan(0);
       for (let index = 0; index < count; index++) {

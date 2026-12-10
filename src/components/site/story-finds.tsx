@@ -14,7 +14,7 @@ import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */
 const never = () => () => {};
-const useReady = () => useSyncExternalStore(never, () => true, () => false);
+export const useReady = () => useSyncExternalStore(never, () => true, () => false);
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Enter and Space press a span with the button's role, as they would a button. */
@@ -25,7 +25,7 @@ const pressKeys = (press: () => void) => (event: KeyboardEvent) => {
 };
 
 /** A status line: set to "" then the words on the next frame, so the same words are read again. */
-function useSaid(): [string, (words: string) => void] {
+export function useSaid(): [string, (words: string) => void] {
   const [said, setSaid] = useState("");
   const say = (words: string) => {
     setSaid("");
@@ -34,7 +34,7 @@ function useSaid(): [string, (words: string) => void] {
   return [said, say];
 }
 
-function Status({ children }: { children: string }) {
+export function Status({ children }: { children: string }) {
   return (
     <span className="sr-only" role="status">
       {children}
@@ -43,7 +43,7 @@ function Status({ children }: { children: string }) {
 }
 
 /** A phrase that is a button once the page is up. */
-function PhraseButton({
+export function PhraseButton({
   className,
   pressed,
   onPress,
@@ -362,7 +362,7 @@ function useHold(ms: number) {
   };
 }
 
-function HoldPhrase({ kind, ms, phrase, glyph, style }: { kind: string; ms: number; phrase: string; glyph: ReactNode; style?: CSSProperties }) {
+export function HoldPhrase({ kind, ms, phrase, glyph, style }: { kind: string; ms: number; phrase: string; glyph: ReactNode; style?: CSSProperties }) {
   const ready = useReady();
   const hold = useHold(ms);
   return (
@@ -404,7 +404,7 @@ export function Cloud() {
 }
 
 /** A phrase that stays pressed or not, its drawing after the words. */
-function PressPhrase({ kind, phrase, glyph }: { kind: string; phrase: string; glyph: ReactNode }) {
+export function PressPhrase({ kind, phrase, glyph }: { kind: string; phrase: string; glyph: ReactNode }) {
   const [on, setOn] = useState(false);
   return (
     <PhraseButton className={`sf sf--${kind}`} pressed={on} onPress={() => setOn((value) => !value)}>

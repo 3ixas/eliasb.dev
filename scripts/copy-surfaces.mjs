@@ -12,10 +12,13 @@
 //
 // Close-out requires every surface on, with nothing left `without`.
 import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../src/content/projects.ts";
-import { ageText, argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
+import { ageText, argusPositions, argusProvenanceCopy, convertedAt, pricedAt } from "../src/content/stretch/argus-provenance.ts";
 import { foundLine, objectName, receiptCopy } from "../src/content/stretch/finds.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { caseStudies } from "../src/content/stretch/case-studies.ts";
+import { caseStudyCopy, caseStudySectionLabels } from "../src/content/stretch/case-study.ts";
+import { answerSaid, caseStudyPictures, caseStudyStory } from "../src/content/stretch/case-study-pictures.ts";
+import { calculateUpfront } from "../src/content/stretch/threshold-calculator.ts";
 import { filmLine } from "../src/content/stretch/film-line.ts";
 import { habits, howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
@@ -69,6 +72,41 @@ const sceneWords = {
   bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said, won: bnpScenes.won },
   joveen: { object: joveenScenes.object, strata: joveenScenes.strata, back: joveenScenes.back },
   optegra: { object: optegraScenes.object, back: optegraScenes.back.keys.map(({ text }) => text), description: optegraScenes.back.description },
+};
+// The case studies as their pages show them: each study's lede, stack, note, chapters and its PRD line; the type and
+// year are the catalogue's, shown here as its meta line. Their pictures' words, less the phrases the finds and the
+// sentences that set the picture sit on, which are the study's own words (caseStudyPictureProblems holds them).
+const studyWords = Object.values(caseStudies).map(({ description, stack, note, sections, prd }) => ({
+  description,
+  stack: stack.join(" · "),
+  note,
+  sections: Object.values(sections).map(({ heading, paragraphs, points }) => ({ heading, paragraphs, points })),
+  prd,
+}));
+const studyMeta = Object.keys(caseStudies).map((slug) => projects.find((project) => project.slug === slug)).map(({ type, year }) => `${type} · ${year}`);
+const { threshold: thresholdPicture, "argus-risk": argusPicture, flowtime: flowtimePicture } = caseStudyPictures;
+// The calculator's words; its months are said through `months`, built below.
+const calculatorWords = Object.fromEntries(Object.entries(thresholdPicture.calculator).filter(([, value]) => typeof value !== "function"));
+const pictureWords = {
+  threshold: {
+    calculator: calculatorWords,
+    box: { look: thresholdPicture.box.look, back: thresholdPicture.box.back, heading: thresholdPicture.box.heading, keys: thresholdPicture.box.keys },
+    totals: { caption: thresholdPicture.totals.caption, piles: thresholdPicture.totals.piles.map(({ label, rows }) => [label, rows.map((row) => row.label)]), description: thresholdPicture.totals.description },
+    deposit: thresholdPicture.finds.deposit.said,
+    link: thresholdLinkCopy,
+  },
+  argus: {
+    object: argusPicture.object,
+    heading: argusPicture.back.heading,
+    figure: [argusProvenanceCopy.label, argusProvenanceCopy.from, argusProvenanceCopy.topic, argusProvenanceCopy.age, argusProvenanceCopy.stale, argusProvenanceCopy.newEvent, argusProvenanceCopy.caption],
+    shot: { alt: caseStudies["argus-risk"].sections.decisions.figure.alt, caption: caseStudies["argus-risk"].sections.decisions.figure.caption },
+  },
+  flowtime: {
+    object: flowtimePicture.object,
+    heading: flowtimePicture.back.heading,
+    ratios: flowtimePicture.back.ratios.map(([, name]) => name),
+    figure: [flowtimeBreakCopy.slider, flowtimeBreakCopy.flowtime, flowtimeBreakCopy.pomodoro, flowtimeBreakCopy.focus, flowtimeBreakCopy.break, flowtimeBreakCopy.caption],
+  },
 };
 const sixMonths = roleStories["bnp-paribas"].evidence.find(({ value }) => value === "6 months");
 const indexOffTheClock = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello"))).filter((line) => !line.startsWith("- "));
@@ -211,7 +249,47 @@ export const copySurfaces = {
     files: ["src/components/site/say-hello.tsx", "src/components/site/copy-button.tsx"],
   },
   "Work archive (`/things-i-make`)": { on: false },
-  "Case studies": { on: false },
+  // Take D 8: the three studies' openings and chapters, their pictures, objects and backs, the drawn scenes, the
+  // sentences that set the picture and the finds.
+  "Case studies": {
+    on: true,
+    modules: {
+      shared: { ...caseStudyCopy, setsPicture: caseStudyStory.setsPicture, illustrative: caseStudyStory.illustrative },
+      chapters: caseStudySectionLabels,
+      studies: studyWords,
+      pictures: pictureWords,
+    },
+    built: [
+      ...studyMeta,
+      caseStudyStory.backTo("{chapter title}"),
+      ...[3, 1].map(thresholdPicture.calculator.months),
+      answerSaid({ status: "saving", months: 3, shortfall: 2992, surplus: 1496 }),
+      answerSaid({ status: "now", surplus: 1496 }),
+      answerSaid({ status: "short", surplus: -104 }),
+      thresholdPicture.box.description("Room", "Hackney", calculateUpfront("hackney", "room")),
+      argusPicture.back.description(argusPositions[0]),
+      argusProvenanceCopy.announce("{symbol}", "{price} {currency}", "{value}"),
+      pricedAt(argusPositions[0]),
+      convertedAt("GBP"),
+      ageText(3),
+      flowtimeBreakCopy.minutes(45),
+      flowtimeBreakCopy.valueText(45, breakMinutes(45)),
+      flowtimeBreakCopy.valueText(40, breakMinutes(40)),
+      flowtimePicture.back.description(45),
+      siteCopy.newTab("{host label}"),
+    ],
+    files: [
+      "src/components/site/case-study.tsx",
+      "src/components/site/case-study-picture.tsx",
+      "src/components/site/case-study-threshold.tsx",
+      "src/components/site/case-study-argus.tsx",
+      "src/components/site/case-study-flowtime.tsx",
+      "src/components/site/case-study-scenes.tsx",
+      "src/components/site/case-study-finds.tsx",
+      "src/components/site/case-study-marks.tsx",
+      "src/components/site/threshold-link.tsx",
+    ],
+  },
   // Take D 7: the three stories' openings, chapters and drawn scenes, their objects and backs, and their finds.
   "Role stories": {
     on: true,

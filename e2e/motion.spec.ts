@@ -98,10 +98,10 @@ test.describe("One self-running motion on screen at a time", () => {
   });
 });
 
-// Threshold's working link (#462): a choice rewrites the link at once, the changed part arriving in 200 ms on a wash of
-// Threshold's colour; with reduced motion it simply changes.
+// Threshold's working link (Take D 8): a choice rewrites the link at once, the changed part on a wash of Threshold's
+// colour; with reduced motion it simply changes.
 test.describe("Threshold's link rewrites itself", () => {
-  const changedPart = (page: Page) => page.locator("section#how-its-built .tlink__part[data-new]");
+  const changedPart = (page: Page) => page.locator("#threshold-link .tlink__part[data-new]");
   const animations = (page: Page) =>
     changedPart(page).evaluate((part) =>
       part
@@ -111,17 +111,17 @@ test.describe("Threshold's link rewrites itself", () => {
     );
   const choosePlace = async (page: Page) => {
     await page.goto("/things-i-make/threshold");
-    const figure = page.locator("section#how-its-built .working-fig");
-    await figure.scrollIntoViewIfNeeded();
-    await expect(figure.locator(".tlink[data-live]")).toHaveCount(1);
-    await figure.getByLabel("Place", { exact: true }).selectOption("studio");
+    const link = page.locator("#threshold-link");
+    await link.scrollIntoViewIfNeeded();
+    await expect(link.locator(".tlink[data-live]")).toHaveCount(1);
+    await link.getByLabel("Place", { exact: true }).selectOption("studio");
     await expect(changedPart(page)).toHaveText("studio");
   };
 
-  test("with motion, the changed part arrives in 200 ms and its wash fades over 1.2 s", async ({ page }) => {
+  test("with motion, the changed part arrives on a wash that fades over 1.2 s", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await choosePlace(page);
-    await expect.poll(() => animations(page)).toEqual(["working-arrive 200", "working-wash 1200"]);
+    await expect.poll(() => animations(page)).toEqual(["case-wash 1200"]);
   });
 
   test("with reduced motion, the link changes and nothing moves", async ({ page }) => {
@@ -131,22 +131,22 @@ test.describe("Threshold's link rewrites itself", () => {
   });
 });
 
-// Flowtime's slider (#542): the one continuous control in a working figure, so its numbers hold still through a run of
-// steps and only their wash replays behind them.
+// Flowtime's slider (Take D 8): the one continuous control on its picture, so its rounds' numbers hold still through a
+// run of steps.
 test.describe("Flowtime's numbers under a moving slider", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("12 steps at 50 ms never fade a number, and each change replays its wash", async ({ page }) => {
+  test("12 steps at 50 ms never fade or replace a number", async ({ page }) => {
     await page.goto("/things-i-make/flowtime");
-    const figure = page.locator("section#decisions .working-fig");
-    await figure.scrollIntoViewIfNeeded();
-    await expect(figure.locator(".ftbreak[data-live]")).toHaveCount(1);
-    const slider = figure.getByRole("slider");
+    const front = page.locator(".case-pic .flo-front");
+    await expect(front).toHaveAttribute("data-arrival", "swept");
+    const slider = front.getByRole("slider");
+    await expect.poll(() => slider.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     const start = Number(await slider.inputValue());
     await slider.focus();
-    // Every frame: the faintest either of Flowtime's numbers is drawn, and whether either node has been swapped out.
-    const record = await figure.locator(".ftbreak").evaluateHandle((box) => {
-      const numbers = () => [...box.querySelectorAll(".ftbreak__round:first-child .cmp b")];
+    // Every frame: the faintest of the rounds' numbers is drawn, and whether any of them has been swapped out.
+    const record = await front.evaluateHandle((box) => {
+      const numbers = () => [...box.querySelectorAll(".flo-flow__row b")];
       const first = numbers();
       const seen = { frames: 0, lowest: 1, swapped: false };
       const sample = () => {
@@ -165,24 +165,14 @@ test.describe("Flowtime's numbers under a moving slider", () => {
       return seen;
     });
     for (let step = 0; step < 12; step += 1) {
-      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press(start + step < 90 ? "ArrowRight" : "ArrowLeft");
       await page.waitForTimeout(50);
     }
-    await expect(slider).toHaveValue(String(start + 12));
-    // Keep sampling past the 200 ms an arrival would take after the last step.
     const atLastStep = await record.evaluate(({ frames }) => frames);
     await expect.poll(() => record.evaluate(({ frames }) => frames)).toBeGreaterThan(atLastStep + 15);
     const { lowest, swapped } = await record.jsonValue();
     expect(swapped).toBe(false);
     expect(lowest).toBeGreaterThanOrEqual(0.9);
-
-    const wash = figure.locator(".ftbreak__round").first().locator("[data-wash]").first();
-    await expect(wash).toHaveCSS("animation-name", "working-wash");
-    await expect(wash).toHaveCSS("animation-duration", "1.2s");
-    const last = await wash.elementHandle();
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(() => last!.evaluate((element) => element.isConnected)).toBe(false);
-    await expect(wash).toHaveCSS("animation-name", "working-wash");
   });
 });
 

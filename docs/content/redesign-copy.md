@@ -287,49 +287,119 @@ From the Take D deck, "Say hello". The arrows beside the links (→ on Résumé,
 
 Voice rule: frame everything positively. Say what exists, what I did, and what’s next; never write what’s missing, unfinished or unmeasured.
 
-Shared labels: ← Things I make · Live site ↗ · Code ↗ · Next project · All projects · From the PRD. Chapter rail landmark name (not on screen): Case study sections. The header lede uses the case study’s `Meta description` (`study.description`) so visitors get concrete product context rather than repeating the homepage panel’s short outcome.
+The name in each title is the catalogue’s. Each opens on its homepage picture, large and playable, under its name, meta line, lede, stack and links, with the chapters below set off-centre between drawn scenes. Some of the study’s sentences set the picture at the top; small finds sit in its words. The phrases a find or a sentence sits on are the study’s own words. The evidence strip and the chapter rail are gone.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Back link, above the title | Shown | ← Things I make |
+| Links, after the stack (each opens a new tab) | Shown | Live site ↗ · Code ↗ |
+| A link’s new tab, after its name and ↗ | Name | opens {host label} in a new tab |
+| Next project panel, or All projects on the last | Shown | Next project · All projects |
+| Chapter headings | Shown | Where it started · On paper · Decisions · How it’s built · Where it stands · What’s next |
+| A sentence that sets the picture | Description | Shows it in the picture at the top |
+| The pill under the picture, once a sentence has set it | Shown | Back to {chapter title} |
 
 ### Threshold
 
-| Section | Copy |
-| --- | --- |
-| Opening | A clearer view of what moving could cost. · Product · Data visualisation · 2026 · React 19, TypeScript, MapLibre |
-| 01 Where it started | **The rent is the easy part.** My friends had no clear idea what renting would cost by area, and one of them was about to move to Switzerland. Most rent calculators stop at the monthly figure. Before you get the keys you might need five weeks’ deposit in London, or three months’ in Switzerland, plus the first month’s rent, moving costs and furniture. Can I afford to move, and if not, how long until I can? |
-| 02 On paper | **The problem, on paper.** “People in their 20s and 30s make the decision to move out … without a clear, honest view of what it will actually cost.” · Evidence: 57 user stories · 13 slices, built in a day · 182 tests · 3 cities |
-| 03 Decisions | **Two totals and a straight answer.** *Upfront and monthly stay separate.* You can often afford the monthly costs long before you’ve saved the upfront ones. *The answer is one of three.* Move now; not yet, and how many months of saving; or your income doesn’t cover the monthly costs. *Each city keeps its own rules.* Different deposits, local charges and transport passes, and every default can be changed. *Suggestions show what would help.* A cheaper district, a smaller place, or a flatmate, and how much each would save. |
-| 04 How it’s built | **The link is the save file.** Everything you choose lives in the URL: no account, no backend. The calculations are plain functions with no state of their own. The maps use real boundaries: 33 London boroughs, Zurich’s 12 Kreise and Basel in seven areas. |
-| 04 · The working link | Controls: City · District · Place (London · Basel · Zurich; each city’s districts; Room · Studio · 1-bed · 2-bed · 3-bed). Button: Copy link, then Copied. Action: Open this scenario ↗. Caption: Change a choice and the link changes with it. Copy it, or open the scenario straight in Threshold. Without script the screenshot keeps its caption. |
-| 05 Where it stands | **Used for real.** I used it during my own flat hunt, and friends have used it too. |
-| 06 What’s next | *Keep the data fresh.* Move the April 2026 snapshot to a scheduled refresh where the sources allow it. *Show the sources in the app.* Link every default to its source. *Finer areas in Basel.* Use its 19 Wohnviertel rather than seven areas. |
-| Meta description (and header lede) | A rental calculator for London, Basel and Zurich that shows what a move costs: upfront, monthly and how long until you can afford it. |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Meta line: the catalogue’s type and year | Shown | Product · Data visualisation · 2026 |
+| Lede (and meta description) | Shown | A rental calculator for London, Basel and Zurich that shows what a move costs: upfront, monthly and how long until you can afford it. |
+| Stack | Shown | React 19 · TypeScript · MapLibre |
+| Calculator, the picture at the top | Name | Threshold’s calculator |
+| Calculator, its controls | Shown | Monthly take-home pay · Current savings · District · Property type · Living arrangement |
+| Calculator, property types and arrangements | Shown | Room · Studio · 1-bed · 2-bed · 3-bed · Just me · With 1 other · With 2 others · With 3 others |
+| Calculator, its totals | Shown | Total upfront · Total monthly |
+| Calculator, the answer | Shown | {three} months · {one} month · until you can move in · Move now · Your income doesn’t cover the monthly costs · still needed upfront · monthly surplus · monthly shortfall |
+| Calculator, the answer once it settles | Announced | {Three} months until you can move in. {£2,992} still needed upfront, {£1,496} monthly surplus. · Move now. {£1,496} monthly surplus. · Your income doesn’t cover the monthly costs. {£104} monthly shortfall. |
+| Moving box | Name | Look inside the moving box · Close the moving box |
+| Moving box, inside | Shown | The rent is the easy part. · Security deposit · First month’s rent · Moving costs · Furniture & setup |
+| Moving box, inside | Description | Before you get the keys, for a {room} in {Hackney}: security deposit {£1,067}, five weeks’ deposit; first month’s rent {£925}; moving costs {£1,000}; furniture and setup {£2,500}. Total upfront {£5,492}. |
+| “five weeks’ deposit in London, or three months’ in Switzerland”, pressed | Announced | Five weeks’ deposit in London, three months’ in Switzerland. |
+| 01 Where it started, lead line | Shown | **The rent is the easy part.** |
+| 01 Where it started, paragraph | Shown | My friends had no clear idea what renting would cost by area, and one of them was about to move to Switzerland. Most rent calculators stop at the monthly figure. Before you get the keys you might need five weeks’ deposit in London, or three months’ in Switzerland, plus the first month’s rent, moving costs and furniture. Can I afford to move, and if not, how long until I can? |
+| 02 On paper, lead line | Shown | **The problem, on paper.** |
+| 02 On paper, the sheet: around the quote, the quote, its source | Shown | People in their 20s and 30s make the decision to move out … without a clear, honest view of what it will actually cost. · From the PRD · 16 April 2026 |
+| 03 Decisions, lead line | Shown | **Two totals and a straight answer.** |
+| 03 Decisions, point | Shown | *Upfront and monthly stay separate.* · You can often afford the monthly costs long before you’ve saved the upfront ones. |
+| 03 Decisions, point | Shown | *The answer is one of three.* · Move now; not yet, and how many months of saving; or your income doesn’t cover the monthly costs. |
+| 03 Decisions, point | Shown | *Each city keeps its own rules.* · Different deposits, local charges and transport passes, and every default can be changed. |
+| 03 Decisions, point | Shown | *Suggestions show what would help.* · A cheaper district, a smaller place, or a flatmate, and how much each would save. |
+| Totals scene, after Decisions: its piles and their rows | Shown | Total upfront · Security deposit · First month’s rent · Moving costs · Furniture & setup · Total monthly · Rent · Council tax · Utilities · Broadband · TV licence · Contents insurance · Transport · Food |
+| Totals scene, caption | Shown | Upfront and monthly totals, kept apart. |
+| Totals scene | Description | Upfront and monthly totals, kept apart: 1-bed, City of London, Just me. Total upfront £8,562: security deposit £2,712, first month’s rent £2,350, moving costs £1,000, furniture and setup £2,500. Total monthly £3,104: rent £2,350, council tax £89, utilities £154, broadband £32, TV licence £15, contents insurance £15, transport £149, food £300. |
+| 04 How it’s built, lead line | Shown | **The link is the save file.** |
+| 04 How it’s built, paragraph | Shown | Everything you choose lives in the URL: no account, no backend. The calculations are plain functions with no state of their own. The maps use real boundaries: 33 London boroughs, Zurich’s 12 Kreise and Basel in seven areas. |
+| The working link, after How it’s built: its choices (each city’s districts and places are Threshold’s data) | Shown | City · District · Place |
+| The working link, its actions | Shown | Copy link · Copied · Open this scenario ↗ |
+| The working link, caption | Shown | Change a choice and the link changes with it. Copy it, or open the scenario straight in Threshold. |
+| 05 Where it stands, lead line | Shown | **Used for real.** |
+| 05 Where it stands, paragraph | Shown | I used it during my own flat hunt, and friends have used it too. |
+| 06 What’s next, point | Shown | *Keep the data fresh.* · Move the April 2026 snapshot to a scheduled refresh where the sources allow it. |
+| 06 What’s next, point | Shown | *Show the sources in the app.* · Link every default to its source. |
+| 06 What’s next, point | Shown | *Finer areas in Basel.* · Use its 19 Wohnviertel rather than seven areas. |
 
 ### Argus Risk
 
-| Section | Copy |
-| --- | --- |
-| Opening | Every number shows where it came from and how old it is. · Event-driven systems · 2026 · .NET 8, Kafka, PostgreSQL, SignalR |
-| 01 Where it started | **A total doesn’t say how old it is.** I work on pricing and risk systems, and I wanted to build a small version of that world end to end, with a front end that makes it easy to see. Most risk dashboards show a portfolio’s value, but not how old it is, which feed it came from, or whether the system is keeping up. Argus is a simulator: its prices, FX rates and trades are generated, and it runs on your machine. |
-| 02 On paper | **Two users, on paper.** The spec names the simulated user, a risk or portfolio manager, and the real audience: “hiring managers and engineers at banks, hedge funds, and trading firms”. · Evidence: 5 currencies · 4 services · 126 .NET tests · 1 command to run it |
-| 03 Decisions | **Show the number with its history.** *Every change is an event.* Replay them and you can see any position at any point in time. *Freshness sits next to the value.* If a feed stalls, you see what failed and how old the number is. *The maths is plain functions.* FIFO cost basis, P&L and Value at Risk: same inputs, same answer. *Check the answer.* A reconciliation run replays history and compares it with the live state. |
-| 03 · The numbers with their history | Label: Unrealised P&L (USD). Each number opens on From: A price tick on market-data.prices, then {symbol} at {price} {currency} and, for GBP and EUR, Converted at {pair} {rate}; and Age: {n} s, with Stale past 5 seconds. Button: New event. Announced: {symbol}: a new price of {price} {currency}, unrealised P&L {value}. Description (read with the list): Illustrative positions in Argus’s own shapes. Argus counts a price older than 5 seconds as stale. Caption: Press a number to see the price it came from and how old it is. New event brings a new price for the oldest one. Without script the screenshot keeps its caption. |
-| 04 How it’s built | **Four services and a stream.** Two simulators publish prices, FX rates and trades to Kafka (Redpanda locally). The risk engine publishes a snapshot every second, and SignalR pushes it to a Next.js dashboard. Marten keeps position events in PostgreSQL, so history replays at up to 60 times speed. |
-| 05 Where it stands | **Runs locally with one command.** One Docker command runs the whole stack on your machine. I designed it for under 500 ms from a price change to the dashboard. |
-| 06 What’s next | *Measure the latency.* Add a benchmark and publish the result. *Make it easier to see.* Add a recorded replay or a hosted read-only demo. *Stress testing.* Shock a currency or a sector and watch the portfolio react. |
-| Meta description (and header lede) | A local simulator for a multi-currency risk platform, where every number on the dashboard shows where it came from and how old it is. |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Meta line: the catalogue’s type and year | Shown | Event-driven systems · 2026 |
+| Lede (and meta description) | Shown | A local simulator for a multi-currency risk platform, where every number on the dashboard shows where it came from and how old it is. |
+| Stack | Shown | .NET 8 · Kafka · PostgreSQL · SignalR |
+| The stream, the picture at the top: its label and each number’s source | Shown | Unrealised P&L (USD) · From · A price tick on market-data.prices · {symbol} at {price} {currency} · Converted at {GBP/USD} {1.27} · Age · {3} s · Stale |
+| The stream, its key and mark | Shown | New event · Illustrative |
+| A new event | Announced | {symbol}: a new price of {price} {currency}, unrealised P&L {value} |
+| The stream, caption | Shown | Press a number to see the price it came from and how old it is. New event brings a new price for the oldest one. |
+| Price tag object | Name | Look behind the Argus Risk picture · Turn back the Argus Risk picture |
+| The tag’s back, its heading | Shown | The maths is plain functions. |
+| The tag’s back | Description | {AAPL}: {120} × ({182.40} − {171.20}) × {1.00} = {+$1,344}. Illustrative. |
+| 01 Where it started, lead line | Shown | **A total doesn’t say how old it is.** |
+| 01 Where it started, paragraph | Shown | I work on pricing and risk systems, and I wanted to build a small version of that world end to end, with a front end that makes it easy to see. Most risk dashboards show a portfolio’s value, but not how old it is, which feed it came from, or whether the system is keeping up. Argus is a simulator: its prices, FX rates and trades are generated, and it runs on your machine. |
+| 02 On paper, lead line | Shown | **Two users, on paper.** |
+| 02 On paper, the sheet: around the quote, the quote, its source | Shown | The spec names the simulated user, a risk or portfolio manager, and the real audience: · hiring managers and engineers at banks, hedge funds, and trading firms · From the PRD |
+| 03 Decisions, lead line | Shown | **Show the number with its history.** |
+| 03 Decisions, point | Shown | *Every change is an event.* · Replay them and you can see any position at any point in time. |
+| 03 Decisions, point | Shown | *Freshness sits next to the value.* · If a feed stalls, you see what failed and how old the number is. |
+| 03 Decisions, point | Shown | *The maths is plain functions.* · FIFO cost basis, P&L and Value at Risk: same inputs, same answer. |
+| 03 Decisions, point | Shown | *Check the answer.* · A reconciliation run replays history and compares it with the live state. |
+| Positions screenshot, after Decisions | Alt | Argus Risk positions table with live price and freshness data |
+| Positions screenshot, caption | Shown | Open positions, each with its live price and how fresh it is. |
+| 04 How it’s built, lead line | Shown | **Four services and a stream.** |
+| 04 How it’s built, paragraph | Shown | Two simulators publish prices, FX rates and trades to Kafka (Redpanda locally). The risk engine publishes a snapshot every second, and SignalR pushes it to a Next.js dashboard. Marten keeps position events in PostgreSQL, so history replays at up to 60 times speed. |
+| 05 Where it stands, lead line | Shown | **Runs locally with one command.** |
+| 05 Where it stands, paragraph | Shown | One Docker command runs the whole stack on your machine. I designed it for under 500 ms from a price change to the dashboard. |
+| 06 What’s next, point | Shown | *Measure the latency.* · Add a benchmark and publish the result. |
+| 06 What’s next, point | Shown | *Make it easier to see.* · Add a recorded replay or a hosted read-only demo. |
+| 06 What’s next, point | Shown | *Stress testing.* · Shock a currency or a sector and watch the portfolio react. |
 
 ### Flowtime
 
-| Section | Copy |
-| --- | --- |
-| Opening | Breaks that match how long you actually focused. · Offline-first interaction · 2026 · Next.js, TypeScript, Service Worker |
-| 01 Where it started | **Pomodoro kept cutting me off.** Twenty-five minutes in, the timer would cut me off mid-flow. Flowtime counts up while you focus, then sets a break in proportion. In a browser that has two catches: background tabs slow timers down, and closing the tab loses the session. |
-| 02 On paper | **The problem, on paper.** “Practitioners manually time sessions with phone stopwatches, calculate break durations mentally.” The spec’s test: finish a first full cycle within two minutes of landing. · Evidence: 6 timer states · 189 unit tests · ⅕ default break · 2-minute first cycle (the target) |
-| 03 Decisions | **Count from a fixed point, and ask instead of guessing.** *Time comes from a timestamp.* A sleeping tab never loses minutes. *The break follows the focus.* It is a fifth by default, adjustable from a third to an eighth. *Every state has a name.* There are six, so the interface always knows what to show. *Ask, don’t assume.* Come back to an unfinished session and Flowtime asks what to do. |
-| 03 · The break that follows the focus | Slider: How long you focused. Two rounds, each a Focus and a Break in {n} min: Flowtime (its Focus is the slider’s value) and A Pomodoro (25 min and 5 min). The slider is announced as {focus} minutes of focus, a {break}-minute break (an for a break of 8, 11 or 18). Caption: Flowtime’s break is a fifth of your focus, rounded up to the minute. A Pomodoro is 25 and 5, however the work is going. Without script the figure stays, held at 45 minutes. |
-| 04 How it’s built | **Everything stays in your browser.** Sessions, tags, notes and settings live on your device, with a CSV export. A service worker keeps it working offline. It works from the keyboard and announces changes to screen readers. |
-| 05 Where it stands | **Used for real.** I use it for my own focused work. |
-| 06 What’s next | *Move between devices.* Sync or transfer sessions between devices while keeping local storage as the default. *See when you focus best.* Show the time of day you tend to focus longest. |
-| Meta description (and header lede) | A focus timer that counts up, sets breaks in proportion to your focus and keeps your history on your device. |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Meta line: the catalogue’s type and year | Shown | Offline-first interaction · 2026 |
+| Lede (and meta description) | Shown | A focus timer that counts up, sets breaks in proportion to your focus and keeps your history on your device. |
+| Stack | Shown | Next.js · TypeScript · Service Worker |
+| The dial and slider, the picture at the top | Shown | How long you focused · Flowtime · A Pomodoro · Focus · Break · {45} min |
+| The slider’s value (an for a break of 8, 11 or 18) | Announced | {45} minutes of focus, a {9}-minute break · {40} minutes of focus, an {8}-minute break |
+| The dial and slider, caption | Shown | Flowtime’s break is a fifth of your focus, rounded up to the minute. A Pomodoro is 25 and 5, however the work is going. |
+| Cup object | Name | Look behind the Flowtime picture · Turn back the Flowtime picture |
+| The cup’s back: its heading and the settings | Shown | The break follows the focus. · a third · a quarter · a fifth · a sixth · a seventh · an eighth |
+| The cup’s back | Description | {45} minutes of focus. The break at each setting, rounded up to the minute: a third, {15} min; a quarter, {12} min; a fifth, {9} min; a sixth, {8} min; a seventh, {7} min; an eighth, {6} min. A fifth is the default. |
+| 01 Where it started, lead line | Shown | **Pomodoro kept cutting me off.** |
+| 01 Where it started, paragraph | Shown | Twenty-five minutes in, the timer would cut me off mid-flow. Flowtime counts up while you focus, then sets a break in proportion. In a browser that has two catches: background tabs slow timers down, and closing the tab loses the session. |
+| 02 On paper, lead line | Shown | **The problem, on paper.** |
+| 02 On paper, the sheet: around the quote, the quote, its source | Shown | Practitioners manually time sessions with phone stopwatches, calculate break durations mentally. · The spec’s test: finish a first full cycle within two minutes of landing. · From the PRD · 3 January 2026 |
+| 03 Decisions, lead line | Shown | **Count from a fixed point, and ask instead of guessing.** |
+| 03 Decisions, point | Shown | *Time comes from a timestamp.* · A sleeping tab never loses minutes. |
+| 03 Decisions, point | Shown | *The break follows the focus.* · It is a fifth by default, adjustable from a third to an eighth. |
+| 03 Decisions, point | Shown | *Every state has a name.* · There are six, so the interface always knows what to show. |
+| 03 Decisions, point | Shown | *Ask, don’t assume.* · Come back to an unfinished session and Flowtime asks what to do. |
+| 04 How it’s built, lead line | Shown | **Everything stays in your browser.** |
+| 04 How it’s built, paragraph | Shown | Sessions, tags, notes and settings live on your device, with a CSV export. A service worker keeps it working offline. It works from the keyboard and announces changes to screen readers. |
+| 05 Where it stands, lead line | Shown | **Used for real.** |
+| 05 Where it stands, paragraph | Shown | I use it for my own focused work. |
+| 06 What’s next, point | Shown | *Move between devices.* · Sync or transfer sessions between devices while keeping local storage as the default. |
+| 06 What’s next, point | Shown | *See when you focus best.* · Show the time of day you tend to focus longest. |
 
 ## Role stories
 

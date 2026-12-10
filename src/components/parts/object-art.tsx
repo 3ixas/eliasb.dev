@@ -5,15 +5,16 @@ import type { FindKey } from "@/content/stretch/finds";
 const brass = "url(#object-brass)";
 const edge = "#3a2a08";
 
-/** The objects a Role story holds of its own (stories/final/final.js `OWN`), which the visit never counts. */
-export type OwnObject = "bag" | "chart";
+/** The objects a Role story or a case study holds of its own (stories/final/final.js `OWN`), which the visit never counts. */
+export type OwnObject = "bag" | "chart" | "box" | "tag" | "cup";
 
 /** Any object a picture can hold: one of the seven finds, or a page's own. */
 export type ObjectKind = FindKey | OwnObject;
 
 /**
  * The seven objects (DESIGN.md "Finds, objects and the receipt"), from the prototype (take-d/take.js `OBJ`), and the
- * Role stories' own two, Joveen's shopping bag and Optegra's eye chart, each drawn on a 48 unit square in brass and paper
+ * pages' own: the Role stories' Joveen shopping bag and Optegra eye chart, and the case studies' Threshold moving box,
+ * Argus Risk price tag and Flowtime cup, each drawn on a 48 unit square in brass and paper
  * with a crisp near-black edge. A find's drawing sits in its picture, in a socket on the receipt and on a pass's back,
  * and as a pin on the pass. A drawing only: whatever holds it names it.
  */
@@ -105,6 +106,33 @@ const drawings: Record<ObjectKind, ReactNode> = {
         <rect x="29" y="31" width="4" height="2.4" rx=".6" />
         <rect x="16" y="36.3" width="16" height="1.6" rx=".6" fill="#0f7f8a" />
       </g>
+    </>
+  ),
+  box: (
+    <>
+      <path className="object__lid" d="M7 17l17-8 17 8-17 8z" fill="#f2d685" stroke={edge} strokeLinejoin="round" />
+      <path d="M7 17v19l17 8V25z" fill={brass} stroke={edge} strokeLinejoin="round" />
+      <path d="M41 17v19l-17 8V25z" fill="#c9a24b" stroke={edge} strokeLinejoin="round" />
+      <path d="M15.5 21v6l3 1.4v-6z" fill="#c58f5e" stroke={edge} strokeWidth=".8" strokeLinejoin="round" />
+      <path d="M29 35.5l7-3.3" stroke={edge} strokeWidth="1.4" strokeLinecap="round" />
+    </>
+  ),
+  tag: (
+    <>
+      <path d="M8 10.5a2.5 2.5 0 0 1 2.5-2.5h16.2l13.8 13.8a2.5 2.5 0 0 1 0 3.5L26.3 39.5a2.5 2.5 0 0 1-3.5 0L8 24.7z" fill={brass} stroke={edge} strokeLinejoin="round" />
+      <path d="M12 12h13.4l11.6 11.6L25 35.6 12 22.7z" fill="#eaf1ff" />
+      <circle cx="17" cy="17" r="3" fill="#4f86f7" stroke={edge} />
+      <path d="M20 26l5-5M23 29l5-5" stroke="#0b1b46" strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+  cup: (
+    <>
+      <path className="object__steam" d="M18 4.5c-2 2.2 2 3.6 0 6M25 3c-2 2.4 2 4 0 6.8" fill="none" stroke="#ece4d8" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8.5 15h27l-2.6 23.5a4 4 0 0 1-4 3.5H15.1a4 4 0 0 1-4-3.5z" fill={brass} stroke={edge} strokeLinejoin="round" />
+      <path d="M35 19.5h3a5.5 5.5 0 0 1 0 11h-4.1" fill="none" stroke={edge} strokeWidth="5.2" />
+      <path d="M35 19.5h3a5.5 5.5 0 0 1 0 11h-4.1" fill="none" stroke={brass} strokeWidth="2.8" />
+      <ellipse cx="22" cy="15.5" rx="12.5" ry="2.6" fill="#4a382c" stroke={edge} />
+      <path d="M14.5 21.5l1.6 15" stroke="#fff" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />
     </>
   ),
 };

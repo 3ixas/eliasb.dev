@@ -89,11 +89,6 @@ async function settlePage(page: Page) {
     await center(plot);
     await expect(plot).toHaveAttribute("data-drawn", /.+/);
   }
-  for (const island of await page.locator(".working-fig__island:visible").all()) {
-    if ((await island.locator("[data-live]").count()) > 0) continue;
-    await center(island);
-    await expect(island.locator("[data-live]")).toHaveCount(1);
-  }
   const armed = page.locator("[data-armed]:visible");
   while ((await armed.count()) > 0) {
     const before = await armed.count();

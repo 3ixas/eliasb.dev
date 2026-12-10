@@ -99,9 +99,19 @@ const firstLoadBudgets = {
     requiredCss: [".archive__grid"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
   },
+  // A case study's opening and its picture, its own object and back, its essay's scenes and its finds; the homepage's
+  // pictures, their objects and backs, and the receipt are the homepage's alone, and the Role stories' scenes are theirs.
   "/things-i-make/threshold": {
-    requiredCss: [".story-open"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
+    requiredCss: [".case-open", ".case-field", ".handle", ".thr-jar__fill", ".thr-calc", ".thr-keys", ".essay", ".pile__keys", ".tlink__cells", ".sf__weeks", ".sf__wv"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".jar__fill", ".stream__tags", ".ud-thr", ".case-header", ".working-fig", ".chapter-rail"],
+  },
+  "/things-i-make/argus-risk": {
+    requiredCss: [".case-open", ".case-field", ".handle", ".arg-tags", ".arg-from", ".arg-sum", ".essay", ".sf__min", ".sf__lat"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".stream__tags", ".ud-arg", ".argus__row", ".working-fig"],
+  },
+  "/things-i-make/flowtime": {
+    requiredCss: [".case-open", ".case-field", ".handle", ".flo-dial", ".flo-flow__range", ".flo-ratios", ".flo-sweep", ".essay", ".sf__cut", ".sf__tab"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".dial__hand", ".ud-flo", ".ftbreak", ".working-fig"],
   },
   // A Role story's essay, its scenes, its object and its finds; the homepage's pictures, their backs and the receipt are
   // the homepage's alone.
