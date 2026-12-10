@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { FocusDial } from "@/components/site/work-dials";
 import { ageText, argusPositions, argusProvenanceCopy as argusCopy, formatUsd, isStale, priceSteps, priceText, STALE_AFTER_S, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
@@ -91,11 +91,25 @@ export function ThresholdFrame({ className, id, children }: { className: string;
 
 type Shot = { src: string; alt: string; width: number; height: number };
 
-/** The screenshot for each step, one shown at a time; the others are out of sight and out of the accessibility tree. */
-export function ThresholdShots({ shots, sizes }: { shots: readonly Shot[]; sizes: string }) {
+/**
+ * The screenshot for each step, one shown at a time; the others are out of sight and out of the accessibility tree. On
+ * the first screen (`eager`) all three load at once, the answer first: it is what shows before script and without motion.
+ */
+export function ThresholdShots({ shots, sizes, eager = false }: { shots: readonly Shot[]; sizes: string; eager?: boolean }) {
   const step = useContext(StepContext)?.step ?? LAST_STEP;
   return shots.map((shot, index) => (
-    <Image key={shot.src} className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} aria-hidden={index === step ? undefined : true} />
+    <Image
+      key={shot.src}
+      className="plate__shot"
+      src={shot.src}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      sizes={sizes}
+      loading={eager ? "eager" : undefined}
+      fetchPriority={eager ? (index === LAST_STEP ? "high" : "low") : undefined}
+      aria-hidden={index === step ? undefined : true}
+    />
   ));
 }
 
@@ -236,16 +250,17 @@ export function FlowtimeDial() {
 /** How long you focused: a native range for the minutes, with the focus and the break it earns written beside it. */
 export function FocusSlider({ style }: { style: CSSProperties }) {
   const state = useContext(FocusContext);
+  const id = useId();
   const focus = state?.focus ?? session;
   const rest = breakMinutes(focus);
   const fill = ((focus - focusRange.min) / (focusRange.max - focusRange.min)) * 100;
   return (
     <div className="flow" style={style}>
-      <label className="flow__label" htmlFor="flow-focus">
+      <label className="flow__label" htmlFor={id}>
         {flowCopy.slider}
       </label>
       <input
-        id="flow-focus"
+        id={id}
         className="flow__range"
         type="range"
         min={focusRange.min}

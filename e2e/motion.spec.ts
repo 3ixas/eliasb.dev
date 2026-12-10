@@ -5,17 +5,17 @@ import { withoutScene } from "./support/scene";
 test.describe("Hover that needs a hover", () => {
   test.use({ reducedMotion: "no-preference", hasTouch: true, isMobile: true, viewport: { width: 1200, height: 900 } });
 
-  test("a project's screenshot does not lift on a device with no hover", async ({ page, browserName }) => {
+  test("an archive scene's object does not lift on a device with no hover", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Touch emulation, Chromium");
     await page.goto("/things-i-make");
     expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
-    const row = page.locator(".archive__grid .project").nth(1);
-    const shot = row.locator(".project__shot");
-    await row.scrollIntoViewIfNeeded();
-    const resting = await shot.evaluate((element) => getComputedStyle(element).transform);
-    await row.hover();
+    const object = page.locator("#home-secretary .sc-obj");
+    const drawing = object.locator("svg");
+    await object.scrollIntoViewIfNeeded();
+    const resting = await drawing.evaluate((element) => getComputedStyle(element).transform);
+    await object.hover();
     await page.waitForTimeout(700);
-    expect(await shot.evaluate((element) => getComputedStyle(element).transform)).toBe(resting);
+    expect(await drawing.evaluate((element) => getComputedStyle(element).transform)).toBe(resting);
   });
 });
 
@@ -349,12 +349,12 @@ test.describe("Panel to page title transitions", () => {
     expectSingleTitleMorph(toNext, "route-title-project-argus-risk");
   });
 
-  test("archive project panel to case study and back link carry only the project title with no next-panel ghost", async ({ page }) => {
+  test("archive picture to case study and back link carry only the project title with no next-panel ghost", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/things-i-make");
-    const flowtimePanel = page.locator('a.project[href="/things-i-make/flowtime"]');
-    await flowtimePanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, 'a.project[href="/things-i-make/flowtime"]');
+    const flowtimePanel = page.locator("#flowtime .plate__link");
+    await flowtimePanel.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await waitForHydration(page, "#flowtime .plate__link");
     await waitForArrival(flowtimePanel);
 
     const forward = await sampleRouteTransition(page, () => flowtimePanel.click(), /\/things-i-make\/flowtime$/);
@@ -445,9 +445,9 @@ test.describe("Panel to page title transitions", () => {
   test("with reduced motion, no view-transition animation plays", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/things-i-make");
-    const flowtimePanel = page.locator('a.project[href="/things-i-make/flowtime"]');
+    const flowtimePanel = page.locator("#flowtime .plate__link");
     await flowtimePanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, 'a.project[href="/things-i-make/flowtime"]');
+    await waitForHydration(page, "#flowtime .plate__link");
 
     const sample = await sampleRouteTransition(page, () => flowtimePanel.click(), /\/things-i-make\/flowtime$/);
     expect(sample.animatedPseudos).toEqual([]);
@@ -462,7 +462,7 @@ test.describe("Panel to page title transitions", () => {
     });
 
     await page.goto("/things-i-make");
-    await page.locator('a.project[href="/things-i-make/threshold"]').click();
+    await page.locator("#threshold .plate__link").click();
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
     await expect(page.getByRole("heading", { level: 1, name: "Threshold" })).toBeVisible();
 

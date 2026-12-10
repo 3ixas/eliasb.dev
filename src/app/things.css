@@ -1,6 +1,6 @@
 /*
  * Things I make (DESIGN.md "The homepage, in order" 4, "Pictures", "Finds"; Take D 5), from the Take D prototype
- * (take-d/take.css): Threshold, Argus Risk and Flowtime as plates D to F in the gallery's run (work.css), then the other
+ * (take-d/take.css): Threshold, Argus Risk and Flowtime as plates D to F in the gallery's run (plates.css), then the other
  * projects as rows and the archive link. Each picture reads --a, --p and --rv as Work's do; Threshold's plate also reads
  * its link's step (`data-step`, things-plates.tsx). Without script, before it runs and with reduced motion, each picture
  * shows its end: the whole link and the answer in the jar, the ticks as first priced, the dial at 38 minutes.
@@ -10,7 +10,7 @@
   margin: clamp(24px, 4vw, 56px) 0 clamp(28px, 4vw, 48px) 33.33%;
 }
 
-/* The stagger: D right with its words beside, E left, F right with its words in the middle. Narrower, work.css stacks
+/* The stagger: D right with its words beside, E left, F right with its words in the middle. Narrower, plates.css stacks
    each picture over its words. */
 .plate--d .plate__pic {
   aspect-ratio: 16 / 11;

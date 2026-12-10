@@ -115,16 +115,21 @@ test.describe("Forced colours", () => {
     await expect(card.locator(".pass__silhouette")).toHaveCSS("fill", "rgb(185, 184, 177)");
   });
 
-  // Things I make's pictures on the homepage are things-i-make.spec.ts's; the archive keeps its panels.
-  test("the archive's project bezels keep their borders and image outlines", async ({ page }) => {
+  // Things I make's pictures on the homepage are things-i-make.spec.ts's. The archive's strand, knots, tags and tiles,
+  // and its scenes' crops and wires, are drawn in the system's text colour.
+  test("the archive's timeline and scenes keep their lines in the system's text colour", async ({ page }) => {
     await page.goto("/things-i-make");
+    const text = await page.evaluate(() => getComputedStyle(document.body).color);
     const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const [archiveBezel, archiveImg] = await Promise.all([
-      page.locator(".archive__grid .project__shot").first().evaluate((el) => getComputedStyle(el).borderTopColor),
-      page.locator(".archive__grid .project__shot > img").first().evaluate((el) => getComputedStyle(el).outlineColor),
-    ]);
-    expect(archiveBezel).not.toBe(canvas);
-    expect(archiveImg).not.toBe(canvas);
+    await expect(page.locator(".tl__ink")).toHaveCSS("stroke", text);
+    await expect(page.locator(".tl__bed")).toHaveCSS("stroke", text);
+    await expect(page.locator(".tl__ties circle").first()).toHaveCSS("fill", text);
+    await expect(page.locator(".yr__card").first()).toHaveCSS("border-top-color", text);
+    await expect(page.locator(".yr__tiles i").first()).toHaveCSS("box-shadow", new RegExp(text.replace(/[()]/g, "\\$&")));
+    await expect(page.locator(".hs-board")).toHaveCSS("outline-color", text);
+    await expect(page.locator("#risk-event-tracker .crop").first()).toHaveCSS("outline-color", text);
+    await expect(page.locator(".ret-w1")).toHaveCSS("background-color", text);
+    expect(text).not.toBe(canvas);
   });
 
   test("the header and Say hello keep visible rules, and Say hello's copied state stays distinct", async ({ page }) => {

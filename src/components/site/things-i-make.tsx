@@ -1,6 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { projectHref } from "@/components/parts/project-panel";
 import { SectionHeading } from "@/components/parts/section-heading";
@@ -13,7 +13,7 @@ import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusSlider, LinkKeys, ThresholdFrame, ThresholdShots } from "@/components/site/things-plates";
-import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectIndex, projects, type CaseStudySlug, type Project } from "@/content/projects";
+import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink, thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
@@ -24,27 +24,40 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const rowOutcomes: Readonly<Partial<Record<string, string>>> = thingsIMake.rowOutcomes;
 const rowLine = (project: Project) => rowOutcomes[project.slug] ?? project.outcome;
 
-const project = (slug: CaseStudySlug) => projects.find((entry) => entry.slug === slug)!;
+const project = (slug: string) => projects.find((entry) => entry.slug === slug)!;
 
-/** A plate's name, its title carried across to its case study, and its line. */
-function Head({ slug }: { slug: CaseStudySlug }) {
-  const entry = project(slug);
-  const transition = projectPanelTransition(slug);
+/**
+ * How a plate is shown: its project, the line under its name (the homepage gives some a shorter one; the archive shows
+ * each its own outcome), its type on the archive, where the year is on its tag rather than here, and whether it is on the
+ * first screen, so its screenshots load at once. Its id is its slug.
+ */
+export type PlateShow = { project: Project; line: string; meta?: string; eager?: boolean };
+
+/** A plate's name, its title carried across to its case study, its line and, on the archive, its type. */
+export function PlateHead({ project: entry, line, meta }: PlateShow) {
+  const transition = projectPanelTransition(entry.slug);
   return (
     <>
       <TitleTransition name={transition?.name} share={transition?.share}>
         <h3 className="plate__name">{entry.name}</h3>
       </TitleTransition>
       <p className="plate__line" style={order(1)}>
-        {rowLine(entry)}
+        {line}
       </p>
+      {meta && (
+        <p className="plate__meta" style={order(2)}>
+          {meta}
+        </p>
+      )}
     </>
   );
 }
 
-function CaseStudyLink({ slug, at }: { slug: CaseStudySlug; at: number }) {
-  const entry = project(slug);
-  const transition = projectPanelTransition(slug);
+/** Where a plate's next part comes in its words' order: after the line, and the type when it shows. */
+export const after = ({ meta }: PlateShow, at: number) => (meta ? at + 1 : at);
+
+function CaseStudyLink({ project: entry, at }: { project: Project; at: number }) {
+  const transition = projectPanelTransition(entry.slug);
   return (
     <Link className="plate__link" href={entry.links.caseStudy!} style={order(at)} transitionTypes={transition && titleLinkTypes(transition.name)}>
       {caseStudyLink(entry.name)}
@@ -54,9 +67,11 @@ function CaseStudyLink({ slug, at }: { slug: CaseStudySlug; at: number }) {
 
 /* ---- Threshold ---- */
 
-function ThresholdPlate() {
+/** Threshold's plate; on the homepage its habit notes sit beside it (`notes`). */
+export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNode }) {
   const { screens, jar } = thingsPictures.threshold;
-  const answer = project("threshold").screenshot!;
+  const entry = show.project;
+  const answer = entry.screenshot!;
   const [calculator] = screens;
   // Thirteen slices of the first screenshot, each set down in turn under the sun as the picture assembles.
   const slice = getImageProps({ src: calculator.src, alt: "", width: 640, height: Math.round((640 * calculator.height) / calculator.width) }).props.src;
@@ -67,12 +82,12 @@ function ThresholdPlate() {
   const below = (k: number) => fills.slice(0, k).reduce((sum, { amount }) => sum + amount, 0);
   const share = (amount: number) => `${((amount / whole) * 100).toFixed(2)}%`;
   return (
-    <ThresholdFrame className="plate plate--d" id="threshold">
+    <ThresholdFrame className="plate plate--d" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--threshold"
         under="threshold"
         object="key"
-        names={objectNames(project("threshold").name)}
+        names={objectNames(entry.name)}
         ms={1150}
         handle={{ "--x": "calc(4% - 4px)", "--y": "calc(100% - 72px)", "--r": "-32deg" } as CSSProperties}
         front={
@@ -85,7 +100,7 @@ function ThresholdPlate() {
                 <i key={k} style={{ "--k": k } as CSSProperties} />
               ))}
             </span>
-            <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" />
+            <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" eager={show.eager} />
             <div className="jar" role="img" aria-label={jar.description}>
               <span className="jar__lid" aria-hidden="true" />
               <span className="jar__glass" aria-hidden="true">
@@ -102,8 +117,8 @@ function ThresholdPlate() {
         back={<Drawn part="threshold" />}
       />
       <div className="plate__text" data-asm="0.55">
-        <Head slug="threshold" />
-        <div className="link__bar" style={order(2)}>
+        <PlateHead {...show} />
+        <div className="link__bar" style={order(after(show, 2))}>
           <LinkKeys style={order(0)} />
           <code className="link__url">
             <span>{host}</span>
@@ -115,37 +130,38 @@ function ThresholdPlate() {
             ))}
           </code>
         </div>
-        <CaseStudyLink slug="threshold" at={3} />
+        <CaseStudyLink project={entry} at={after(show, 3)} />
       </div>
-      <ThresholdNotes />
+      {notes}
     </ThresholdFrame>
   );
 }
 
 /* ---- Argus Risk ---- */
 
-function ArgusPlate() {
-  const shot = project("argus-risk").screenshot!;
+export function ArgusPlate(show: PlateShow) {
+  const entry = show.project;
+  const shot = entry.screenshot!;
   return (
-    <article className="plate plate--e" id="argus-risk">
+    <article className="plate plate--e" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--argus"
         under="argus"
         object="hourglass"
-        names={objectNames(project("argus-risk").name)}
+        names={objectNames(entry.name)}
         ms={1000}
         handle={{ "--x": "calc(4% - 2px)", "--y": "calc(8% - 4px)", "--r": "14deg" } as CSSProperties}
         front={
           <>
-            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 80vw, (max-width: 1024px) 84vw, 400px" />
+            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 80vw, (max-width: 1024px) 84vw, 400px" loading={show.eager ? "eager" : undefined} />
             <ArgusStream />
           </>
         }
         back={<Drawn part="argus" />}
       />
       <div className="plate__text" data-asm="0.55">
-        <Head slug="argus-risk" />
-        <CaseStudyLink slug="argus-risk" at={2} />
+        <PlateHead {...show} />
+        <CaseStudyLink project={entry} at={after(show, 2)} />
       </div>
     </article>
   );
@@ -153,20 +169,21 @@ function ArgusPlate() {
 
 /* ---- Flowtime ---- */
 
-function FlowtimePlate() {
-  const shot = project("flowtime").screenshot!;
+export function FlowtimePlate(show: PlateShow) {
+  const entry = show.project;
+  const shot = entry.screenshot!;
   return (
-    <FlowtimeFrame className="plate plate--f" id="flowtime">
+    <FlowtimeFrame className="plate plate--f" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--flowtime"
         under="flowtime"
         object="tomato"
-        names={objectNames(project("flowtime").name)}
+        names={objectNames(entry.name)}
         ms={1100}
         handle={{ "--x": "calc(5% - 4px)", "--y": "calc(100% - 74px)", "--r": "-10deg" } as CSSProperties}
         front={
           <>
-            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 52vw, (max-width: 1024px) 56vw, 320px" />
+            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 52vw, (max-width: 1024px) 56vw, 320px" loading={show.eager ? "eager" : undefined} />
             <FlowtimeDial />
             <span className="asm-sweep" aria-hidden="true" />
           </>
@@ -174,9 +191,9 @@ function FlowtimePlate() {
         back={<Drawn part="flowtime" />}
       />
       <div className="plate__text" data-asm="0.55">
-        <Head slug="flowtime" />
-        <FocusSlider style={order(2)} />
-        <CaseStudyLink slug="flowtime" at={3} />
+        <PlateHead {...show} />
+        <FocusSlider style={order(after(show, 2))} />
+        <CaseStudyLink project={entry} at={after(show, 3)} />
       </div>
     </FlowtimeFrame>
   );
@@ -227,9 +244,9 @@ export function ThingsIMake() {
         <SectionHeading id="things-i-make-heading" mark={sectionMarks["things-i-make"]}>
           {thingsIMake.heading}
         </SectionHeading>
-        <ThresholdPlate />
-        <ArgusPlate />
-        <FlowtimePlate />
+        <ThresholdPlate project={project("threshold")} line={rowLine(project("threshold"))} notes={<ThresholdNotes />} />
+        <ArgusPlate project={project("argus-risk")} line={rowLine(project("argus-risk"))} />
+        <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />
         {others.length > 0 && (
           <ul className="rows things__rows" data-asm="0.55">
             {others.map((entry, index) => (

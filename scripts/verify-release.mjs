@@ -93,11 +93,13 @@ const firstLoadBudgets = {
     requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city", ".project__shot"],
   },
+  // The timeline, its six pictures and their objects; Work's pictures, the receipt and the old project panels are not
+  // on it. The drawn backs load after hydration, as the homepage's do.
   "/things-i-make": {
     maxCss: 14_300,
     maxTransfer: 25_400,
-    requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim"],
+    requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".project__shot", ".ud-thr"],
   },
   // A case study's opening and its picture, its own object and back, its essay's scenes and its finds; the homepage's
   // pictures, their objects and backs, and the receipt are the homepage's alone, and the Role stories' scenes are theirs.
@@ -488,15 +490,17 @@ async function verifyFirstLoadBudget(baseUrl) {
   check(Boolean(firstArchivePreload), "Archive should preload its first screenshot (Threshold) in <head>");
   equal(attribute(firstArchivePreload ?? "", "fetchpriority"), "high", "Archive first screenshot preload fetchpriority");
 
-  const archiveImages = tags(archive.markup, "img");
-  check(archiveImages.length >= 3, "Archive should render its first-screen project screenshots");
-  check(hasImageTarget(archiveImages[0] ?? "", "threshold/answer.webp"), "Archive first image should be Threshold's screenshot");
-  equal(attribute(archiveImages[0] ?? "", "loading"), "eager", "Archive first screenshot loading");
-  equal(attribute(archiveImages[0] ?? "", "fetchpriority"), "high", "Archive first screenshot fetchpriority");
-  for (const index of [1, 2]) {
-    equal(attribute(archiveImages[index] ?? "", "loading"), "eager", `Archive screenshot #${index + 1} loading`);
-    equal(attribute(archiveImages[index] ?? "", "fetchpriority"), "low", `Archive screenshot #${index + 1} fetchpriority`);
-  }
+  // Threshold's three screenshots open the archive, eagerly: the answer it shows first at high priority, the two its link
+  // keys bring in at low.
+  const archiveImages = tags(archive.markup, "img").slice(0, 3);
+  check(archiveImages.length === 3, "Archive should render Threshold's three screenshots first");
+  archiveImages.forEach((tag, index) => {
+    const answer = hasImageTarget(tag, "threshold/answer.webp");
+    check(hasImageTarget(tag, "threshold/"), `Archive image #${index + 1} should be one of Threshold's screenshots`);
+    equal(attribute(tag, "loading"), "eager", `Archive screenshot #${index + 1} loading`);
+    equal(attribute(tag, "fetchpriority"), answer ? "high" : "low", `Archive screenshot #${index + 1} fetchpriority`);
+  });
+  check(archiveImages.some((tag) => hasImageTarget(tag, "threshold/answer.webp")), "Archive should show Threshold's answer first");
 }
 
 /** Every card address carries Next's cache hash, so a changed card is fetched again; a page without its own card takes the homepage's. */
