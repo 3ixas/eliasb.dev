@@ -82,6 +82,9 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // after hydration. #612 now covers bringing `/` back under the target with this slice's bytes too. Take D 5 (#600), with
 // Elias's yes, raised `/` again for Things I make's pictures (Threshold's link and jar, Argus Risk's ticks, Flowtime's dial
 // and slider): measured CSS 29,491 and transfer 57,205, limits 30,000 and 58,000. Their drawn backs load after hydration.
+// Take D 9 (#604), with Elias's yes, raised `/things-i-make` for the archive becoming the homepage's pictures on a
+// timeline (the plates, Things I make's pictures and objects, the three new scenes and the strand): measured CSS 23,041
+// and transfer 40,448, limits 23,500 and 41,500, still under the 43,800 cliff.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
@@ -96,8 +99,8 @@ const firstLoadBudgets = {
   // The timeline, its six pictures and their objects; Work's pictures, the receipt and the old project panels are not
   // on it. The drawn backs load after hydration, as the homepage's do.
   "/things-i-make": {
-    maxCss: 14_300,
-    maxTransfer: 25_400,
+    maxCss: 23_500,
+    maxTransfer: 41_500,
     requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".project__shot", ".ud-thr"],
   },
