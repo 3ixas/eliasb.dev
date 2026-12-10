@@ -13,7 +13,7 @@
  * - The click a browser sends after a press it handled is swallowed, so the press decides alone; a click from the
  *   keyboard or assistive technology (detail 0) always goes through, however soon after a press it comes.
  * - With `skip`, a press that starts on a matching element (the Visitor pass's back's links) is not the pass's at all:
- *   the browser has it, so a link is followed as any link is.
+ *   the browser has it, so a link is followed, and opens its menu or drags, as any link does.
  */
 
 /** How far a press may wander and still be a tap (px). */
@@ -194,7 +194,7 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
     event.preventDefault();
     event.stopPropagation();
   };
-  const noMenu = (event: Event) => event.preventDefault();
+  const noMenu = (event: Event) => skipped(event) || event.preventDefault();
   // A press cannot scroll the page (its touch is the pass's), so a page that scrolls under one (a script, a key) ends it.
   const scrolled = () => press && Math.abs(window.scrollY - press.scroll) > 2 && letGo();
   const hidden = () => document.hidden && letGo();

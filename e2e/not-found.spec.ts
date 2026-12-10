@@ -204,6 +204,12 @@ test.describe("The 404", () => {
     await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
     await expect(turn(page)).toBeFocused();
     await turn(page).click();
+    // A link keeps its own menu: the pass leaves its contextmenu to the browser.
+    const menu = await back(page)
+      .getByRole("link")
+      .first()
+      .evaluate((link) => !link.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true })));
+    expect(menu).toBe(false);
     await back(page).getByRole("link", { name: siteCopy.menu[1].label }).click();
     await expect(page).toHaveURL(/\/#things-i-make$/);
   });
