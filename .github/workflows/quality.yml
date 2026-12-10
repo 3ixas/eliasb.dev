@@ -80,7 +80,9 @@ jobs:
     # slow runner is a third slower throughout and was cancelled at 25 (main and #497, 19 Nov 2026), so 30.
     # On 25 Nov 2026 shard 8 hit 30 minutes on main and on several pull requests (about test 1353 of
     # 1440) with no failing test, and each ticket in the final pass adds more tests, so 40.
-    timeout-minutes: 40
+    # On 10 Dec 2026 it ran 33 minutes on the build branch (1440 tests); the 404's Visitor pass (#605) took it to 1462,
+    # and on a slow runner with a timing-sensitive WebKit test's three tries it was cancelled at 40 near test 1421, so 50.
+    timeout-minutes: 50
     # The image carries Chromium, WebKit and their system packages, so nothing is
     # downloaded or apt-installed per run. That install used to stall shards for the whole
     # 30 minutes (#271): WebKit needs about 300 apt packages, and the runner's Ubuntu mirror
