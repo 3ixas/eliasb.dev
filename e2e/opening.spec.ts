@@ -317,8 +317,13 @@ test.describe("The arrival", () => {
     // The supporting line, the page's largest text, rises without fading, so it paints with the first frame (#612).
     const support = page.locator(".opening__support");
     await expect(support).toHaveCSS("animation-name", "arrive-lift");
-    const fades = (element: Element) => element.getAnimations().some((animation) => (animation.effect as KeyframeEffect).getKeyframes().some((frame) => "opacity" in frame));
-    expect(await support.evaluate(fades)).toBe(false);
+    // Read from the keyframes themselves, which stay put once the animation has run.
+    const lift = await page.evaluate(() => {
+      const rule = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).find((each) => each instanceof CSSKeyframesRule && each.name === "arrive-lift") as CSSKeyframesRule | undefined;
+      return rule && [...rule.cssRules].map((frame) => (frame as CSSKeyframeRule).style.opacity);
+    });
+    expect(lift, "the arrive-lift keyframes are in the page's styles").toBeDefined();
+    expect(lift!.filter(Boolean), "arrive-lift moves the line without fading it").toEqual([]);
     // The words are the line, read as one sentence.
     await expect(heading(page)).toHaveAccessibleName(opening.headline);
     await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
