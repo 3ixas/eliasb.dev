@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
  * report.json): Chromium, the CPU slowed 4x, motion on, scrolled 24 px a frame from top to foot, timing each frame. The
  * prototype's 14-entry layout test ran at a 95th percentile of 33 ms on a laptop, against 16.8 ms for its final page.
  * A runner's speed moves every figure, so the layout test is held against the homepage measured on the same runner in
- * the same test: no more than twice its 95th percentile, the prototype's own ratio. The figures go to the run's output
+ * the same test: no more than twice its 95th percentile, the prototype's own ratio, and the real archive likewise. The figures go to the run's output
  * and its annotations for the pull request.
  */
 const RATIO = 2;
@@ -59,5 +59,6 @@ test.describe("Work archive frame time", () => {
     }
     expect(figures["layout test"].frames).toBeGreaterThan(50);
     expect(figures["layout test"].p95).toBeLessThanOrEqual(figures.homepage.p95 * RATIO);
+    expect(figures.archive.p95).toBeLessThanOrEqual(figures.homepage.p95 * RATIO);
   });
 });

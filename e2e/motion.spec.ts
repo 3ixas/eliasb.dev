@@ -360,15 +360,16 @@ test.describe("Panel to page title transitions", () => {
     const forward = await sampleRouteTransition(page, () => flowtimePanel.click(), /\/things-i-make\/flowtime$/);
     expectSingleTitleMorph(forward, "route-title-project-flowtime");
 
-    // Threshold sits first on /things-i-make. Its title morphs home where it lands in view; where its picture stands
-    // over it and puts it under the fold (a tablet's width), nothing moves at all, and no ghost either way.
+    // Threshold sits first on /things-i-make. Its title morphs home where it lands in view; at a tablet's width (721 to
+    // 1024 px) its picture stands over it and puts it under the fold, so nothing moves at all. No ghost either way.
     await page.goto("/things-i-make/threshold");
     const backLink = page.locator(".story-back").first();
     await expect(backLink).toBeVisible();
     await waitForHydration(page, ".story-back");
     const back = await sampleRouteTransition(page, () => backLink.click(), /\/things-i-make$/);
-    const landsInView = await page.locator("#threshold .plate__name").evaluate((title) => title.getBoundingClientRect().top < innerHeight);
-    if (landsInView) expectSingleTitleMorph(back, "route-title-project-threshold");
+    const width = page.viewportSize()!.width;
+    const tablet = width > 720 && width <= 1024;
+    if (!tablet) expectSingleTitleMorph(back, "route-title-project-threshold");
     else expect(back).toMatchObject({ groups: [], rootAnimated: false });
   });
 
