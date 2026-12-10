@@ -1,5 +1,14 @@
-import { siteName } from "@/content/site";
-import { siteCopy } from "@/content/stretch/site-copy";
+// Relative, with the extension, so Node can load this file directly (scripts/verify-share-assets.mjs) as well as Next.
+import { siteName } from "./site.ts";
+import { siteCopy } from "./stretch/site-copy.ts";
+
+/**
+ * The share cards' light page, ink and cobalt, from tokens.css as plain values (Satori can't read custom properties or
+ * light-dark()), and `quiet`, the cards prototype's second-line ink, which is not a token. The homepage's and Things I
+ * make's cards are drawn on it
+ * (src/app/share-card.tsx), and verify:share-assets and the share-card spec hold these same values to 4.5:1.
+ */
+export const sharePage = { field: "#eeede9", ink: "#141416", cobalt: "#2443d6", quiet: "#504f4a" } as const;
 
 const { lead, emphasis } = siteCopy.socialImage;
 

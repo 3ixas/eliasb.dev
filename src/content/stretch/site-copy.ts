@@ -15,10 +15,14 @@ export const siteCopy = {
   title: (page: string) => `${page} · Elias Bennett`,
   description:
     "I’m Elias, a software engineer in London. I build pricing and risk engines at BNP Paribas in C# and Java, and products of my own.",
+  /** The share cards (src/app/share-card.tsx): their words, and their names for whoever cannot see them. */
   socialImage: {
     name: "ELIAS BENNETT",
     lead: "I build pricing and risk engines at BNP Paribas, and",
     emphasis: "products of my own.",
+    roleStoryAlt: "Role story · Elias Bennett",
+    caseStudyAlt: "Case study · Elias Bennett",
+    archiveAlt: "Things I make · Elias Bennett",
   },
   /** The homepage's anchored sections after the hero, in order: each section's anchor with its label. */
   menu: [

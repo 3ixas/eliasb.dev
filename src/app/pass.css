@@ -436,10 +436,10 @@
   will-change: auto;
 }
 
-/* The 404's visitor pass (#470): small and still, with no lanyard. A band of ink on the stock under a hairline, a silhouette
-   in the photo's place, and the address asked for, struck through, over at most three lines. */
+/* The 404's Visitor pass (#470): the print only, which the 404 hangs, swings and turns at its own size (not-found.css). A
+   band of ink on the stock under a hairline, a silhouette in the photo's place, and the address asked for, struck
+   through, over at most three lines. */
 .pass--visitor {
-  --card: 184px;
   padding-top: 0;
   transform: none;
   animation: none;

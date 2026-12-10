@@ -1,8 +1,7 @@
 /**
  * A pass's clip (DESIGN.md "The staff pass"): a crimp, a swivel and a loop that threads the card's slot, in brushed metal,
- * as the Staff pass draws it (staff-pass.tsx), for the 404's Visitor pass. `id` names its gradient, so two clips on a page
- * do not share one. The Staff pass keeps its own copy for now: its share stills are fingerprinted from staff-pass.tsx
- * (scripts/share-assets-fingerprint.mjs), so moving it onto this waits for Take D 12, which renders those stills again.
+ * shared by the Staff pass (staff-pass.tsx) and the 404's Visitor pass. `id` names its gradient, so two clips on a page
+ * do not share one.
  */
 export function PassClip({ id, className }: { id: string; className: string }) {
   const metal = `url(#pass-metal-${id})`;

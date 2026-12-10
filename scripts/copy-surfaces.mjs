@@ -27,6 +27,7 @@ import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { resumeCopy, resumeSheet, resumeText } from "../src/content/resume.ts";
 import { opening } from "../src/content/stretch/opening.ts";
+import { siteName } from "../src/content/site.ts";
 import { passName } from "../src/content/stretch/pass-name.ts";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories.ts";
 import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
@@ -126,6 +127,14 @@ export const copySurfaces = {
       foundLine("{data file}", 7),
       notFound.passName("{address}"),
       notFound.passName(null),
+      // Take D 12: the share cards' words and their names (src/app/share-card.tsx and each route's opengraph-image.tsx).
+      `${siteCopy.socialImage.name} · ${siteCopy.socialImage.lead} ${siteCopy.socialImage.emphasis}`,
+      `${siteName}: ${siteCopy.socialImage.lead} ${siteCopy.socialImage.emphasis}`,
+      siteCopy.socialImage.roleStoryAlt,
+      siteCopy.socialImage.caseStudyAlt,
+      siteCopy.socialImage.archiveAlt,
+      [workArchive.heading, workArchive.note, siteCopy.socialImage.name].join(" · "),
+      thingsPictures.argus.mark,
     ],
     files: [
       "src/components/site/site-header.tsx",
@@ -139,6 +148,11 @@ export const copySurfaces = {
       "src/components/parts/turnable.tsx",
       "src/components/site/not-found-view.tsx",
       "src/components/site/visitor-pass.tsx",
+      "src/app/share-card.tsx",
+      "src/app/opengraph-image.tsx",
+      "src/app/work/[slug]/opengraph-image.tsx",
+      "src/app/things-i-make/opengraph-image.tsx",
+      "src/app/things-i-make/[slug]/opengraph-image.tsx",
     ],
     without: ["Still to switch on"],
   },
