@@ -12,7 +12,8 @@ import { siteCopy } from "@/content/stretch/site-copy";
  * button that says London's time; the homepage's five sections; and the Eclipse. It keeps its 68 px and hairline in the
  * page, and once script runs its bar is fixed over them (HeaderBar), so fixing it moves nothing. On the homepage the
  * links are the page's own anchors and mark the section in view; on any other page they lead to the homepage's
- * sections. Under 900 px they sit behind the page's miniature (section-links.tsx); without script they show.
+ * sections. Under 900 px they sit behind the page's miniature (section-links.tsx); without script they show. On the
+ * homepage the name does not prefetch the page it is already on (#612).
  */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
@@ -21,7 +22,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         {siteCopy.header.skip}
       </a>
       <HeaderBar>
-        <Link className="site-header__name" href="/">
+        <Link className="site-header__name" href="/" prefetch={home ? false : undefined}>
           {profile.name}
         </Link>
         <SiteGreeting />

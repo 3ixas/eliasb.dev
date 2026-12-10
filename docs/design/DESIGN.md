@@ -126,7 +126,7 @@ Fixed at the top. The name in Newsreader 500 at 20 px, a link to the homepage; t
 - **Under 900 px** the links are behind the menu: a drawn miniature of the page, with no word on screen (its name is "Menu"), that opens the five sections as rows, each with its section's small drawing. Escape or choosing one closes it and returns focus. Without script the links show.
 - **The greeting** is the existing one, whole: its lines by the visitor's time, its icon-sized scene in one line weight (the clock's pivot, the bulb and its light are the site's only amber, `--sun`). It shows at every width, tightened under 420 px.
 - **Eclipse**: a sun while light and a crescent moon while dark, redrawn, with no ground at rest; it keeps its focus ring. Pulling the pass down is a second way to switch.
-- **Arrival on load**: the hairline and name, the greeting draws, the opening line reads in word by word, the pass drops onto its lanyard and settles, then the line and actions rise; the page is readable by 1.3 s, with no layout shift. The content is in the HTML throughout.
+- **Arrival on load**: the hairline and name, the greeting draws, the opening line reads in word by word, the pass drops onto its lanyard and settles, then the line and actions rise; the line, the page's largest text, rises without fading, so it paints with the first frame. The page is readable by 1.3 s, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
 
@@ -240,6 +240,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 What holds the finish in place. Each rule is checked by a gate, or by hand where feel is the point.
 
+- **Largest paint**: the homepage's largest text, the supporting line, paints with the first frame, and its Lighthouse LCP is no slower than production's (`.github/workflows/lighthouse.yml`, by hand).
 - **Layout shift**: at most 0.01 over a first visit, scrolled to the bottom and back, at 390 and 1440 px, on every route the build reaches; the load assembly and the fixed header included.
 - **Resize**: any layout measured in script gives the same answer on a second call. Every page with script-measured layout is checked by changing the viewport height 25 times while scrolling, in Chromium and WebKit, as a phone's toolbar does.
 - **Reduced motion**: every scene, object and find has an end-state check.

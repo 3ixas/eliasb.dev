@@ -74,8 +74,9 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
   const entry = show.project;
   const answer = entry.screenshot!;
   const [calculator] = screens;
-  // Thirteen slices of the first screenshot, each set down in turn under the sun as the picture assembles.
-  const slice = getImageProps({ src: calculator.src, alt: "", width: 640, height: Math.round((640 * calculator.height) / calculator.width) }).props.src;
+  // Thirteen slices of the first screenshot, each set down in turn under the sun as the picture assembles. They span 64% of
+  // the picture, at most about 270 px, so the source is sized for 320 px; its src is the 2x width (#612).
+  const slice = getImageProps({ src: calculator.src, alt: "", width: 320, height: Math.round((320 * calculator.height) / calculator.width) }).props.src;
   const { host, parts } = thresholdLinkParts(thresholdStart);
   return (
     <ThresholdFrame className="plate plate--d" id={entry.slug}>

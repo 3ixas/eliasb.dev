@@ -314,6 +314,10 @@ test.describe("The arrival", () => {
     expect(await words.count()).toBeGreaterThan(8);
     await expect(words.first()).toHaveCSS("animation-name", "arrive-fade");
     await expect(page.locator(".opening__pen")).toHaveCSS("animation-name", "arrive-line");
+    // The supporting line, the page's largest text, rises without fading, so it paints with the first frame (#612).
+    const support = page.locator(".opening__support");
+    await expect(support).toHaveCSS("animation-name", "arrive-lift");
+    await expect(support).toHaveCSS("opacity", "1");
     // The words are the line, read as one sentence.
     await expect(heading(page)).toHaveAccessibleName(opening.headline);
     await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
