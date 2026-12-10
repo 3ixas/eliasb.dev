@@ -1,38 +1,71 @@
 {
-  "version": 1,
+  "version": 2,
   "assets": {
     "pass-bnp-paribas.png": {
       "width": 650,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "f7a60ff14ceb39edb858d5b6285d0ce213aa14da049bccd3f3ca166c657c54cb"
+      "fingerprint": "22c1b2a70916f51479d67e9dfbe2886605c60df30cfdc40335de9bbe618886ad"
     },
     "pass-joveen.png": {
       "width": 654,
       "height": 1180,
       "shadowPadX": 56,
-      "fingerprint": "cea9823c646d1c16f7f766e0fb877ae5e059ec3ac0769c854656585f6bbc6e13"
+      "fingerprint": "f05d00e306962198da4be992e876f21c084c768c40c91274833c9a46ada74ebb"
     },
     "pass-optegra.png": {
       "width": 652,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "f88f6f02d7797cf2d23ca04c2cd4676a92fcb57e3ac521da9cc1771abf8ccdc6"
+      "fingerprint": "27498f7cf3970c637e18a3e5eaa4d474262f157b91d1eae46272580233167140"
     },
-    "shot-threshold.png": {
-      "width": 1080,
-      "height": 775,
-      "fingerprint": "a958687ff7db5ff9b5ff5235612f760290dbda507cf6d1190005d28c6f57eed6"
+    "jar-home.png": {
+      "width": 336,
+      "height": 1044,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 337,
+        "height": 1043
+      },
+      "fingerprint": "7002cfb26f4d59292e6984f5419b6b1944360877152fea2816df3b9908b1bb04"
     },
-    "shot-argus-risk.png": {
-      "width": 1080,
-      "height": 608,
-      "fingerprint": "c0438b7d4cc195d5b3550bae645fe4d5bd43cd3abc5362a888a93ba5ba47af3e"
+    "argus-stream.png": {
+      "width": 994,
+      "height": 365,
+      "box": {
+        "x": 29,
+        "y": 49,
+        "width": 936,
+        "height": 257
+      },
+      "fingerprint": "ac1c20b73fd2ed75b5cb160fc48690516667b64b9051a715fa76a0d53a34e571"
     },
-    "shot-flowtime.png": {
-      "width": 1080,
-      "height": 727,
-      "fingerprint": "dccd226f1cb4fcda4c5010e1a446af39a503311edc4530c27572c6e5354282f1"
+    "dial-flowtime.png": {
+      "width": 758,
+      "height": 702,
+      "box": {
+        "x": 84,
+        "y": 42,
+        "width": 590,
+        "height": 590
+      },
+      "fingerprint": "6d9a9b821785a29d7df2200cc0da3032ac29ee200de3f6e09f6652ec6a14032c"
+    },
+    "tag-2026.png": {
+      "width": 701,
+      "height": 486,
+      "box": {
+        "x": 26,
+        "y": 109,
+        "width": 645,
+        "height": 282
+      },
+      "anchor": {
+        "x": 339,
+        "y": 20
+      },
+      "fingerprint": "6e6b6e9140dace0a01e6fb31fb6edee0818a88da96bf740643f4ae4e4b65f705"
     }
   }
 }

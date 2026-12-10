@@ -24,12 +24,13 @@ const canonicalPages = [
   "/resume",
 ];
 const expectedSitemapUrls = new Set(canonicalPages.map((route) => route === "/" ? "https://www.eliasb.dev" : `https://www.eliasb.dev${route}`));
-// Every page shares with the one card template (docs/design/DESIGN.md, "Share cards"): the archive and the Résumé take the
-// homepage's card, and each case study has its own, so each address carries Next's cache hash.
+// Every page shares a card (docs/design/DESIGN.md, "Share cards and favicon"): the Résumé takes the homepage's, and the
+// archive and each case study have their own, so each address carries Next's cache hash.
 const headlineAlt = "Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own.";
 const caseStudyAlt = "Case study · Elias Bennett";
+const archiveAlt = "Things I make · Elias Bennett";
 const expectedWorkSocialCards = new Map([
-  ["/things-i-make", { title: "Things I make · Elias Bennett", image: "/opengraph-image", alt: headlineAlt }],
+  ["/things-i-make", { title: "Things I make · Elias Bennett", image: "/things-i-make/opengraph-image", alt: archiveAlt }],
   ["/things-i-make/threshold", { title: "Threshold · Elias Bennett", image: "/things-i-make/threshold/opengraph-image", alt: caseStudyAlt }],
   ["/things-i-make/argus-risk", { title: "Argus Risk · Elias Bennett", image: "/things-i-make/argus-risk/opengraph-image", alt: caseStudyAlt }],
   ["/things-i-make/flowtime", { title: "Flowtime · Elias Bennett", image: "/things-i-make/flowtime/opengraph-image", alt: caseStudyAlt }],
@@ -62,7 +63,7 @@ const openerPolicyRoutes = ["/", "/resume"];
 const lanyardTextures = ["/lanyard/webbing.webp", "/lanyard/foil.webp"];
 const lanyardCacheControl = "public, max-age=86400, stale-while-revalidate=604800";
 // The pages with no card of their own, which take the homepage's.
-const headlineCardRoutes = ["/things-i-make", "/resume"];
+const headlineCardRoutes = ["/resume"];
 
 const requiredHomepageSections = ["work", "things-i-make", "how-i-work", "off-the-clock", "say-hello"];
 // A route's JavaScript may grow by this much over its measured baseline in scripts/js-budget.json (gzipped bytes of the scripts its HTML loads).

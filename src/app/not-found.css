@@ -264,8 +264,7 @@
   backface-visibility: hidden;
 }
 
-/* The print at the pass's size. pass.css still describes the old small, still pass (and sets 184 px): it is fingerprinted
-   for the share stills, so its words wait for Take D 12, which renders them again. */
+/* The print at the pass's size. */
 .visitor .pass--visitor {
   --card: var(--pc);
 }

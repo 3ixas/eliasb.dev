@@ -25,13 +25,6 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
 | Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
 | Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
-
-### Still to switch on
-
-Site-wide rows whose parts later slices build: the share cards (Take D 12 · Share cards), and a picture that opens large (with the first slice that rebuilds one). Each slice moves its rows into the table above.
-
-| Where | Kind | Copy |
-| --- | --- | --- |
 | Social image (home) | Shown | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
 | Social image alt (home, résumé) | Name | Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own. |
 | Social image alt (archive), #590 | Name | Things I make · Elias Bennett |
@@ -39,6 +32,13 @@ Site-wide rows whose parts later slices build: the share cards (Take D 12 · Sha
 | Social image alt (Role stories, case studies) | Name | Role story · Elias Bennett · Case study · Elias Bennett |
 | Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
 | Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
+
+### Still to switch on
+
+Site-wide rows whose parts a later slice builds: a picture that opens large (with the first slice that rebuilds one), which moves its row into the table above.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
 | A picture that opens large; its dialog | Name | {its description} (view larger) · Larger view |
 
 ### 404

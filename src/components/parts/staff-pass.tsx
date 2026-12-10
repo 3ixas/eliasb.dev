@@ -6,6 +6,7 @@ import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passName } from "@/content/stretch/pass-name";
 import { dateEnds, passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
 import { PassBack, PassBackNote, PassPins } from "./pass-back";
+import { PassClip } from "./pass-clip";
 import type { PanelColours } from "@/content/stretch/story";
 
 /**
@@ -75,23 +76,7 @@ function PassPrint({ id, record, state, role, dates, priority = false }: PassPri
         <i />
         <i />
       </span>
-      <svg className="pass__clip" viewBox="0 0 40 70" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={`pass-metal-${id}`} x1="0" x2="1">
-            <stop offset="0" stopColor="#8d8e94" />
-            <stop offset=".28" stopColor="#f6f6f7" />
-            <stop offset=".55" stopColor="#b4b5ba" />
-            <stop offset=".8" stopColor="#e9e9eb" />
-            <stop offset="1" stopColor="#7f8086" />
-          </linearGradient>
-        </defs>
-        <rect x="9" y=".5" width="22" height="15" rx="2.5" fill={`url(#pass-metal-${id})`} stroke="#4e4f55" strokeWidth=".8" />
-        <circle cx="20" cy="8" r="2.1" fill="#5d5e64" />
-        <circle cx="19.5" cy="7.5" r=".8" fill="#e9e9eb" />
-        <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill={`url(#pass-metal-${id})`} stroke="#4e4f55" strokeWidth=".6" />
-        <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="#4e4f55" strokeWidth="4.6" />
-        <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke={`url(#pass-metal-${id})`} strokeWidth="3.2" />
-      </svg>
+      <PassClip id={id} className="pass__clip" />
       <span className="pass__card" aria-hidden="true">
         <span className="pass__band">
           <span>{record.short}</span>

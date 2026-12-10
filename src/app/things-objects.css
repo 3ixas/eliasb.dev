@@ -43,6 +43,7 @@
   border-radius: 8px;
   background: #5a3d22;
   color: #f6e7d4;
+  font-style: normal;
   box-shadow: inset 0 0 0 1.5px rgb(246 231 212 / 0.3);
 }
 .jar__fill--saved {
