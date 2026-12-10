@@ -79,7 +79,8 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 
     await page.goto("/nothing-here");
-    await expect(page.locator(".not-found__pass")).toHaveCSS("display", "flex");
+    await expect(page.locator(".not-found")).toHaveCSS("display", "grid");
+    await expect(page.locator(".visitor")).toHaveCSS("display", "flex");
     await expect(page.locator(".pass__card").first()).toHaveCSS("display", "block");
   });
 

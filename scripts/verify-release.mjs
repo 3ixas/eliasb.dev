@@ -136,10 +136,12 @@ const firstLoadBudgets = {
     requiredCss: [".resume__sheet"],
     forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
   },
+  // The 404's words, its list and its Visitor pass, hung and turned (not-found.css) over its print (pass.css). The Role
+  // stories' sheet and the old page head are not on it.
   "/nothing-here-at-all": {
     status: 404,
-    requiredCss: [".not-found", ".pass--visitor"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid"],
+    requiredCss: [".not-found__list", ".visitor__turn", ".visitor__back", ".pass--visitor", ".pass__address"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".story-open", ".essay", ".page-head__title", ".not-found__pass"],
   },
 };
 const failures = [];
@@ -659,6 +661,10 @@ async function verifyNotFound(baseUrl) {
   equal(plainText(heading), "This page doesn’t exist.", "404 heading");
   check(plainText(markup).includes("It’s moved, or it never did. Everything else is where you left it."), "404 line");
   check(hrefs(markup).some(({ href }) => href === "/#work"), "The 404 should link to the homepage's sections");
+  // Prerendered once for every address: the pass is a picture with no address, and its button waits hidden for script.
+  check(markup.includes('aria-label="Visitor. Not on file."'), "The 404's Visitor pass should be named Visitor. Not on file. before script");
+  check(/<button\b[^>]*class="visitor__turn"[^>]*\bhidden=""/.test(markup), "The 404's Visitor pass button should be hidden until script shows it");
+  check(/<div\b[^>]*class="visitor__face visitor__back"[^>]*\binert=""/.test(markup), "The 404's Visitor pass's back should be inert until it is turned");
 }
 
 async function verifyWorkSocialMetadata(baseUrl, document, route) {

@@ -73,8 +73,8 @@ test.describe("Shell details: separators", () => {
   test("a row's line stays inside its row, even at the narrowest width", async ({ page }) => {
     await page.goto("/nothing-here");
     await page.evaluate(() => document.fonts.ready);
-    // The quiet index's metadata lines and rows retired with the 404's in #419; its rows are the shared part now.
-    const rows = page.locator("main .row");
+    // The 404's list: each section's drawing, name and line.
+    const rows = page.locator(".not-found__list a");
     await expect(rows.first()).toBeVisible();
     await expect.poll(() => rows.evaluateAll((all) => all.filter((row) => row.scrollWidth > row.clientWidth).length)).toBe(0);
   });

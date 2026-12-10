@@ -99,21 +99,12 @@ const built = [
 for (const text of built) assert.ok(plain.includes(text), `Built string is not in the approved copy: "${text}"`);
 assert.equal(`${thingsIMake.allThings(projects.length)} →`, "Everything I’ve built (6) →");
 
-// The 404's visitor pass, section title and note are listed field by field, and each section's line is in the deck's table.
-for (const line of [
-  `- Section title: ${notFound.tryTitle}`,
-  `- Section note: ${notFound.tryNote}`,
-  `its band says ${notFound.pass.band};`,
-  `Its line is ${notFound.missing.line} and its metadata is ${notFound.missing.meta}.`,
-]) assert.ok(raw.includes(line), `The 404 copy lacks the line "${line}"`);
+// The 404's words are held by the two-way gate (its "404" rows under Site-wide); its list follows the homepage's order.
 assert.deepEqual(
   siteCopy.menu.map(({ id }) => id),
   Object.keys(notFound.tryLines),
   "The 404 has a line for each homepage section, in the homepage's order",
 );
-for (const { id, label } of siteCopy.menu) {
-  assert.ok(raw.includes(`| ${label} | ${notFound.tryLines[id]} |`), `The 404 copy lacks the row "${label}": ${notFound.tryLines[id]}`);
-}
 
 // The header greeting follows the visitor's own hour, with the approved edges.
 const greetingAt = (hour, weekend = false) => greetingLine(greetingKey(hour), weekend);
