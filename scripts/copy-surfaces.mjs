@@ -31,7 +31,7 @@ import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories
 import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
 import { roleStoryScenes } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
-import { sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
+import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
 import { passBackNote, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { workObjects } from "../src/content/stretch/work-picture-facts.ts";
 import { caseStudyLink, thingsPictures } from "../src/content/stretch/things-pictures.ts";
@@ -113,16 +113,18 @@ const indexOffTheClock = lines(index.slice(index.indexOf(`## ${offTheClock.headi
 
 export const copySurfaces = {
   // The shell (Take D 2): the header, the titles and the new-tab name; the Staff pass (Take D 3), its name and its back;
-  // the finds (Take D 4), each object's name and the line read on finding it. The 404's rows are Take D 10's; "Still to
-  // switch on" holds the share cards' and the larger view's, for the slices that build them.
+  // the finds (Take D 4), each object's name and the line read on finding it; the 404 and its Visitor pass (Take D 10).
+  // "Still to switch on" holds the share cards' and the larger view's, for the slices that build them.
   "Site-wide": {
     on: true,
-    modules: { titleHome, description, menu, header, greeting },
+    modules: { titleHome, description, menu, header, greeting, notFound },
     built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
       objectName("{subject}", false),
       objectName("{subject}", true),
       foundLine("{chip}", 1),
       foundLine("{data file}", 7),
+      notFound.passName("{address}"),
+      notFound.passName(null),
     ],
     files: [
       "src/components/site/site-header.tsx",
@@ -134,8 +136,10 @@ export const copySurfaces = {
       "src/components/parts/staff-pass.tsx",
       "src/components/parts/pass-back.tsx",
       "src/components/parts/turnable.tsx",
+      "src/components/site/not-found-view.tsx",
+      "src/components/site/visitor-pass.tsx",
     ],
-    without: ["404", "Still to switch on"],
+    without: ["Still to switch on"],
   },
   // Take D 4: the opening, Work's three pictures and their drawn backs, and the receipt.
   Opening: {

@@ -373,61 +373,6 @@
   }
 }
 
-/* ---- The 404 (R-25): the title and its line, the visitor pass, then the five sections as rows ---- */
-
-.not-found {
-  padding-top: 64px;
-}
-
-.page-head__title {
-  margin: 0;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-title);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.page-head__note {
-  max-width: 28em;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.35;
-}
-
-/* The visitor pass where the missing line was, with "404" in cobalt at its foot (#470). */
-.not-found__pass {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  margin: 48px 0 0;
-}
-
-.not-found__pass b {
-  color: var(--cobalt);
-  font-size: var(--type-ui);
-  font-weight: 600;
-}
-
-.not-found__try {
-  padding-top: 96px;
-}
-
-.not-found__note {
-  max-width: 28em;
-  margin: -26px 0 32px;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.35;
-}
-
 /* Under 1025 px the Role story's pass hangs beneath its words (.pass-rail in parts.css adds the hairline and phone drop). */
 @media (max-width: 1024.98px) {
   .story-open {
@@ -449,10 +394,6 @@
 @media (max-width: 719.98px) {
   .story-fig__panel {
     padding: 24px 22px 26px;
-  }
-
-  .not-found__try {
-    padding-top: 72px;
   }
 
   .cmps {

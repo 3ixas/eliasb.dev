@@ -115,9 +115,9 @@ test.describe("Reading on a phone", () => {
   test("prose and row lines avoid a lone last word", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
     await expect(page.locator(".essay__prose p").first()).toHaveCSS("text-wrap-style", "pretty");
-    // The 404's suggestions are rows of the shared part since #419.
+    // The 404's list gives each section a line.
     await page.goto("/nothing-here");
-    await expect(page.locator("main .row__line").first()).toHaveCSS("text-wrap-style", "pretty");
+    await expect(page.locator(".not-found__row-line").first()).toHaveCSS("text-wrap-style", "pretty");
   });
 });
 

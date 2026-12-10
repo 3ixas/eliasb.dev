@@ -11,7 +11,9 @@
  * - Nothing keeps it without a hand: a lift, a cancel, a second finger, the page scrolling under it, the tab hidden, the
  *   window losing focus, the page put away, lost capture and a held touch left still for IDLE ms all end it.
  * - The click a browser sends after a press it handled is swallowed, so the press decides alone; a click from the
- *   keyboard or assistive technology comes with no press and goes through.
+ *   keyboard or assistive technology (detail 0) always goes through, however soon after a press it comes.
+ * - With `skip`, a press that starts on a matching element (the Visitor pass's back's links) is not the pass's at all:
+ *   the browser has it, so a link is followed as any link is.
  */
 
 /** How far a press may wander and still be a tap (px). */
@@ -61,10 +63,12 @@ export type Presses = {
 export type PressOptions = {
   /** "y": a vertical swipe on a target scrolls the page. By default a target takes every touch that starts on it. */
   scroll?: "y";
+  /** A selector for elements inside a target whose presses are left to the browser. */
+  skip?: string;
 };
 
 /** Reads presses on `targets` until disposed. `width` is the card's width in px, for the pull. */
-export function handlePresses(targets: readonly HTMLElement[], width: () => number, handlers: PressHandlers, { scroll }: PressOptions = {}): Presses {
+export function handlePresses(targets: readonly HTMLElement[], width: () => number, handlers: PressHandlers, { scroll, skip }: PressOptions = {}): Presses {
   type Current = Press & { id: number; last: number; scroll: number; pulled: boolean };
   let press: Current | null = null;
   let watchdog = 0;
@@ -132,12 +136,13 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
     if (!captured) letGo();
   }
 
+  const skipped = (event: Event) => Boolean(skip && event.target instanceof Element && event.target.closest(skip));
   const ours = (event: TouchEvent) => (press?.kind === "touch" ? [...event.changedTouches].find((touch) => touch.identifier === press!.id) : undefined);
   const touchStart = (event: TouchEvent) => {
     // A second finger is a pinch: the pass lets go, and leaves it be.
     if (event.touches.length > 1) return letGo();
-    // A touch the browser has already taken (a scroll under way) is left to it.
-    if (!event.cancelable) return;
+    // A touch the browser has already taken (a scroll under way), or one on a skipped element, is left to it.
+    if (!event.cancelable || skipped(event)) return;
     if (!scroll) event.preventDefault();
     const touch = event.changedTouches[0];
     if (touch) begin("touch", touch.identifier, touch.clientX, touch.clientY, event.currentTarget as HTMLElement);
@@ -161,7 +166,7 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
 
   // A mouse or pen is kept (captured) by the target it pressed until let go, wherever it goes.
   const pointerDown = (event: PointerEvent) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (event.pointerType === "touch" || event.button !== 0 || skipped(event)) return;
     event.preventDefault();
     const target = event.currentTarget as HTMLElement;
     begin("mouse", event.pointerId, event.clientX, event.clientY, target);
@@ -184,7 +189,8 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
     if (press?.kind === "mouse" && press.id === event.pointerId) letGo();
   };
   const swallow = (event: MouseEvent) => {
-    if (!press && performance.now() > quiet) return;
+    // A click from a key or assistive technology (detail 0) is never a press's own, however soon after one it comes.
+    if (event.detail === 0 || (!press && performance.now() > quiet) || skipped(event)) return;
     event.preventDefault();
     event.stopPropagation();
   };

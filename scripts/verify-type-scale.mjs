@@ -35,7 +35,7 @@ if (extra.length) problems.push(`tokens.css defines ${extra.join(", ")}, which t
 
 /**
  * A staff pass is drawn in em of its card's width ÷ 14.5 (pass.css), so it prints the same at any card width. Its em is
- * the card's width ÷ 14.5, its sizes are 1 em or more (the 404's 184 px visitor pass, #470, has the smallest em, 12.7 px),
+ * the card's width ÷ 14.5, its sizes are 1 em or more,
  * its small print is floored at the 13 px floor, and the band's name at 24 px, so it stays large text. Only pass.css may
  * size text this way.
  */

@@ -59,6 +59,8 @@ export const notFound = {
   /** The visitor pass (#470): its band, then the address asked for, struck through, and its status; "404" is printed beside it. */
   pass: { band: "Visitor" },
   missing: { line: "Not on file", meta: "404" },
+  /** The pass's name, its print in full: with the whole address once the browser has read it, without it before (or without script). */
+  passName: (address: string | null) => (address === null ? "Visitor. Not on file." : `Visitor. ${address}, struck through. Not on file.`),
   /** The section title and note above the five homepage sections, and each section's line, by its anchor. */
   tryTitle: "Try one of these",
   tryNote: "The homepage, a section at a time.",

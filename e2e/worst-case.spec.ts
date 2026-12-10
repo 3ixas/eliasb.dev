@@ -154,7 +154,7 @@ test.describe("Worst-case data", () => {
     const address = page.locator(".pass__address");
     const half = Math.floor((TEXT_LIMITS.passName - 1) / 2);
     await expect(address).toHaveText(`${long.slice(0, half)}…${long.slice(-half)}`);
-    await expect(page.locator(".pass--visitor")).toHaveAttribute("aria-label", new RegExp(`${long}, struck through`));
+    await expect(page.locator(".visitor__turn")).toHaveAttribute("aria-label", new RegExp(`${long}, struck through`));
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     // At most three lines, none of them cut, inside the card.
     const fit = await address.evaluate((element) => {

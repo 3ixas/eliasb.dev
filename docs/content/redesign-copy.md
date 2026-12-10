@@ -43,20 +43,16 @@ Site-wide rows whose parts later slices build: the share cards (Take D 12 · Sha
 
 ### 404
 
-- Title: Nothing here
-- Heading: This page doesn’t exist.
-- Line: It’s moved, or it never did. Everything else is where you left it.
-- Visitor pass ([#470](https://github.com/3ixas/eliasb.dev/issues/470)): its band says Visitor; it prints the address asked for (shortened in the middle at 32 characters), struck through. Its line is Not on file and its metadata is 404.
-- Section title: Try one of these
-- Section note: The homepage, a section at a time.
+From the Take D deck, "404". The Visitor pass hangs beside the words and turns over to show the five sections as links; the same five follow as a list, each with the menu's drawing of its section. The address is shortened in the middle to the pass's text limit.
 
-| Section | Line |
-| --- | --- |
-| Work | BNP Paribas, Joveen and Optegra |
-| Things I make | Threshold, Argus Risk, Flowtime and more |
-| Where I’m headed | Judgement, depth and range |
-| Off the clock | Training, a book, a film, this week in history |
-| Say hello | The email, the résumé, GitHub and LinkedIn |
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Title, heading, line | Shown | Nothing here · This page doesn’t exist. · It’s moved, or it never did. Everything else is where you left it. |
+| Visitor pass print: its band, the address asked for (struck through), its line, and its metadata beside it | Shown | Visitor · {address} · Not on file · 404 |
+| Visitor pass, a button that turns over; without script a picture with no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
+| Visitor pass, its back: the section names, as links | Shown | Work · Things I make · Where I’m headed · Off the clock · Say hello |
+| Section title, note | Shown | Try one of these · The homepage, a section at a time. |
+| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · Judgement, depth and range · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
 
 ## Opening
 
