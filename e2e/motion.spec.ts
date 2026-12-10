@@ -9,7 +9,7 @@ test.describe("Hover that needs a hover", () => {
     test.skip(browserName !== "chromium", "Touch emulation, Chromium");
     await page.goto("/things-i-make");
     expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
-    const object = page.locator("#home-secretary .sc-obj");
+    const object = page.locator("#risk-event-tracker .sc-obj");
     const drawing = object.locator("svg");
     await object.scrollIntoViewIfNeeded();
     const resting = await drawing.evaluate((element) => getComputedStyle(element).transform);
