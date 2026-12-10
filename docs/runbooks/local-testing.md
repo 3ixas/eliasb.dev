@@ -19,6 +19,14 @@ The config starts `pnpm start` (a production build) on port 3100 if nothing is l
 - `pnpm verify:routes` can run against it with `CANONICAL_ROUTE_BASE_URL=http://127.0.0.1:3100`.
 - `pnpm verify:release` needs a production build, so CI is where it first runs. It has caught real issues that no other check did (attribute entities, the sitemap list), so read its failures rather than re-running.
 
+## Lighthouse
+
+Lighthouse runs in CI only, never on the laptop. `.github/workflows/lighthouse.yml` is started by hand (Actions, Lighthouse, Run workflow, on the branch to measure). It builds the branch and runs Lighthouse 12.8.2's mobile simulation seven times per route (`scripts/lighthouse.mjs`), then prints each run and the medians. A run sometimes fails to record its trace and is skipped.
+
+- The runner's speed varies, so compare two branches by running both, not against a figure from another day. On 10 December 2026 production's `/` measured a median LCP of 2.79 s this way.
+- Runs swing between two levels (`main` read 2.78 s and 3.23 s), so read the median of seven, never one run.
+- LCP counts every request that finishes before the largest text first paints, and every task before that paint, slowed fourfold. Anything that holds back the homepage's supporting line, its largest text, makes the whole page's scripts count. So does work before the first paint: style, layout and parsing (#612).
+
 ## The résumé PDF
 
 `public/Elias-Bennett-Resume.pdf` is committed, and `pnpm verify:resume` (part of `pnpm check`) fails when its text no longer matches the sheet or it runs past two pages. After changing anything `/resume` shows (a Role story's résumé lines, `src/content/resume.ts`, the sheet's CSS), start the dev server on 3100 as above, run `pnpm resume:pdf` and commit the result. Playwright's Chromium renders it, so the Vercel build never needs a browser.

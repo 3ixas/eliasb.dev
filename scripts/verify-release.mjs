@@ -70,28 +70,20 @@ const requiredHomepageSections = ["work", "things-i-make", "how-i-work", "off-th
 const jsBudgetGrowth = 0.1;
 const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(new URL("./js-budget.json", import.meta.url), "utf8"));
 // First-load budgets (#572), held on a Turbopack build, which is what production serves (`--first-load`). Vercel sends
-// brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request; its mobile simulation hits a
-// TCP-window cliff at 43,800 bytes on `/`, and the target there is 42,500. CI builds without GITHUB_SIGNAL_TOKEN, which
-// leaves about 3,300 bytes of GitHub year out of the homepage's HTML, so its limit on `/` sits that far under the target.
-// A route's CSS is every stylesheet its HTML links or preloads. Take D 2 (#597) raised `/` and `/things-i-make` by Elias's
-// decision: the header and Say hello, which sit on every page, cost about 2.7 KB of CSS and 1.7 KB of document, which puts
-// production `/` over the 43,800 cliff until #612 brings it back. Take D 3 (#598) raised `/` again, by Elias's decision,
-// for the handled pass's CSS (about 390 bytes) and button markup; its drawn back renders after hydration, off the first load.
-// Take D 4 (#599) raised `/` again, by Elias's decision, for the opening's assembly, Work's three pictures, their objects
-// and the receipt (about 5.4 KB of CSS, its review's forced colours and the opening's pen line included, and 3.5 KB of
-// document, with about 100 bytes kept for the preview round); their drawn backs, the dial ticks and the engine's cells load
-// after hydration. #612 now covers bringing `/` back under the target with this slice's bytes too. Take D 5 (#600), with
-// Elias's yes, raised `/` again for Things I make's pictures (Threshold's link and jar, Argus Risk's ticks, Flowtime's dial
-// and slider): measured CSS 29,491 and transfer 57,205, limits 30,000 and 58,000. Their drawn backs load after hydration.
-// Take D 9 (#604), with Elias's yes, raised `/things-i-make` for the archive becoming the homepage's pictures on a
-// timeline (the plates, Things I make's pictures and objects, the three new scenes and the strand): measured CSS 23,041
-// and transfer 40,448, limits 23,500 and 41,500, still under the 43,800 cliff.
+// brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request. CI builds without
+// GITHUB_SIGNAL_TOKEN, which leaves about 3,300 bytes of GitHub year out of the homepage's HTML. A route's CSS is every
+// stylesheet its HTML links or preloads. These limits hold the bytes where they are; they are not the speed target.
+// #612 measured that the homepage's Lighthouse LCP is set by when its largest text first paints and by the work before
+// that paint, not by document + CSS bytes (the earlier 42,500-byte target), and Elias retired that target for LCP
+// parity with production, measured by `.github/workflows/lighthouse.yml`. The Take D slices raised `/` and
+// `/things-i-make` with Elias's yes (#597 to #601, #604); #612 lowered `/` to its measurement (CSS 29,565, transfer
+// 56,088) with a little room.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 30_000,
-    maxTransfer: 58_000,
+    maxCss: 29_800,
+    maxTransfer: 56_600,
     // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
     // once the page is up. The project panels are the archive's alone.
     requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],

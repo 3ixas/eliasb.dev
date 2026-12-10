@@ -158,7 +158,9 @@
  * `data-arrive` before the first paint when there is motion, no hash, no return through history and no scroll, and lifts
  * it once played or at the first key press. The header's rule draws and the name is set along it; the line reads in a
  * word at a time and BNP Paribas takes its underline; the pass drops from the rule and swings; the supporting line and
- * the actions rise last. Only transforms, opacity, clips and the underline's size move, so nothing shifts.
+ * the actions rise last. The supporting line is the page's largest text, so it rises without fading: it paints with the
+ * first frame, which is when Lighthouse takes the homepage's largest paint (#612). Only transforms, opacity, clips and
+ * the underline's size move, so nothing shifts.
  */
 @media (prefers-reduced-motion: no-preference) {
   :root[data-arrive] .site-header::after {
@@ -179,7 +181,7 @@
     animation: arrive-line 0.5s var(--out) 0.62s backwards;
   }
   :root[data-arrive] .opening__support {
-    animation: arrive-rise 0.5s var(--out) 0.7s backwards;
+    animation: arrive-lift 0.5s var(--out) 0.7s backwards;
   }
   :root[data-arrive] .opening__actions {
     animation: arrive-rise 0.5s var(--out) 0.8s backwards;
@@ -220,6 +222,11 @@
 @keyframes arrive-rise {
   from {
     opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes arrive-lift {
+  from {
     transform: translateY(14px);
   }
 }
