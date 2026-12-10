@@ -274,10 +274,13 @@ test.describe("Work archive with motion", () => {
     test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
     await page.goto("/things-i-make");
     await expect(timeline(page)).toHaveAttribute("data-reading", "");
-    await expect.poll(async () => (await strand(page)).drawn).toBe(true);
-    const top = await strand(page);
-    expect(top.unInked).toBeGreaterThan(0.2);
-    expect(top.lit).toBeLessThan(ordered.length);
+    // At the top of the page the ink stops well short of the foot, and some knots wait for it.
+    await expect
+      .poll(async () => {
+        const { drawn, unInked, lit } = await strand(page);
+        return drawn && unInked > 0.2 && lit < ordered.length;
+      })
+      .toBe(true);
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     await expect.poll(async () => (await strand(page)).unInked).toBe(0);
     await expect.poll(async () => (await strand(page)).lit).toBe(ordered.length);
@@ -291,10 +294,9 @@ test.describe("Work archive with motion", () => {
     const object = picture.locator(".sc-obj");
     await object.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     await hydrated(object);
-    // Focus inside a picture finishes its assembly, so the press plays from a whole scene.
-    await object.focus();
-    await expect(picture).toHaveAttribute("data-asm-state", "whole");
+    // A press finishes the scene's assembly before it plays it again, wherever the scroll had it.
     await object.click();
+    await expect(picture).toHaveAttribute("data-asm-state", "whole");
     await expect(picture).toHaveAttribute("data-sent", "");
     await expect(picture).not.toHaveAttribute("data-sent", "", { timeout: 5_000 });
     expect(await picture.evaluate((element) => parseFloat(getComputedStyle(element).getPropertyValue("--a")))).toBe(1);

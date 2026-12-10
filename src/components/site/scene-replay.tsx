@@ -17,6 +17,9 @@ export function SceneReplay({ className, name, from, ms, children }: { className
   const play = () => {
     const picture = button.current?.closest<HTMLElement>("[data-scene]");
     if (!picture || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Focus inside a picture finishes its assembly (ScrollAssembly), so the scroll stops writing --a over the replay.
+    // A click does not focus a button in Safari, so it is focused here.
+    button.current?.focus({ preventScroll: true });
     stop.current();
     const span = Math.max(1, ms * (1 - from));
     let frame = 0;

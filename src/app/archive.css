@@ -951,6 +951,7 @@
     stroke-dasharray: 2 6;
   }
   .tl__ties circle,
+  .tl__ties [data-lit] circle,
   .tl__end {
     fill: CanvasText;
     stroke: Canvas;

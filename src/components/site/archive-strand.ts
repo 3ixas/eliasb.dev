@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { smooth } from "@/components/parts/assembly";
 
 /*
@@ -30,6 +30,8 @@ type Node =
 
 /** Draws and reads the strand on the timeline `timeline`; `layout` names what is shown, so a filter redraws it. */
 export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: string) {
+  // The ink runs down from the pin once, on arrival; a filter redraws the strand already read.
+  const arrived = useRef(false);
   useEffect(() => {
     const tl = timeline.current;
     const svg = tl?.querySelector(".tl__line");
@@ -271,7 +273,7 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
       const [y1, l1] = table[hi];
       return l0 + (l1 - l0) * (y1 > y0 ? (y - y0) / (y1 - y0) : 1);
     };
-    let intro = reduced.matches ? 1 : 0;
+    let intro = reduced.matches || arrived.current ? 1 : 0;
     const draw = () => {
       let front = Infinity;
       if (!reduced.matches) {
@@ -320,7 +322,7 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
 
     // On arrival the ink runs down from the pin to where the reading is.
     let frame = 0;
-    if (!reduced.matches) {
+    if (!reduced.matches && !arrived.current) {
       let start = -1;
       const run = (now: number) => {
         if (start < 0) start = now;
@@ -328,6 +330,7 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
         intro = smooth(t);
         draw();
         if (t < 1) frame = requestAnimationFrame(run);
+        else arrived.current = true;
       };
       frame = requestAnimationFrame(run);
     }
