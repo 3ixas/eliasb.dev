@@ -347,6 +347,8 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | Lede (and meta description) | Shown | A local simulator for a multi-currency risk platform, where every number on the dashboard shows where it came from and how old it is. |
 | Stack | Shown | .NET 8 · Kafka · PostgreSQL · SignalR |
 | The stream, the picture at the top: its label and each number’s source | Shown | Unrealised P&L (USD) · From · A price tick on market-data.prices · {symbol} at {price} {currency} · Converted at {GBP/USD} {1.27} · Age · {3} s · Stale |
+| The stream | Description | Illustrative positions in Argus’s own shapes. Argus counts a price older than 5 seconds as stale. |
+| Each number | Name | {AAPL}, {+$1,344} |
 | The stream, its key and mark | Shown | New event · Illustrative |
 | A new event | Announced | {symbol}: a new price of {price} {currency}, unrealised P&L {value} |
 | The stream, caption | Shown | Press a number to see the price it came from and how old it is. New event brings a new price for the oldest one. |

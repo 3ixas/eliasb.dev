@@ -98,7 +98,7 @@ const pictureWords = {
   argus: {
     object: argusPicture.object,
     heading: argusPicture.back.heading,
-    figure: [argusProvenanceCopy.label, argusProvenanceCopy.from, argusProvenanceCopy.topic, argusProvenanceCopy.age, argusProvenanceCopy.stale, argusProvenanceCopy.newEvent, argusProvenanceCopy.caption],
+    figure: [argusProvenanceCopy.label, argusProvenanceCopy.from, argusProvenanceCopy.topic, argusProvenanceCopy.age, argusProvenanceCopy.stale, argusProvenanceCopy.newEvent, argusProvenanceCopy.caption, argusProvenanceCopy.description],
     shot: { alt: caseStudies["argus-risk"].sections.decisions.figure.alt, caption: caseStudies["argus-risk"].sections.decisions.figure.caption },
   },
   flowtime: {
@@ -268,6 +268,7 @@ export const copySurfaces = {
       answerSaid({ status: "short", surplus: -104 }),
       thresholdPicture.box.description("Room", "Hackney", calculateUpfront("hackney", "room")),
       argusPicture.back.description(argusPositions[0]),
+      argusPicture.number("{symbol}", "{value}"),
       argusProvenanceCopy.announce("{symbol}", "{price} {currency}", "{value}"),
       pricedAt(argusPositions[0]),
       convertedAt("GBP"),

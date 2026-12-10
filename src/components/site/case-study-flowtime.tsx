@@ -51,6 +51,7 @@ export function FlowtimePicture() {
 
   /** Moves the focus to `to` over `ms`, unless the slider has been moved by hand since (`byHand` moves it regardless). */
   const run = (to: number, ms: number, byHand = false) => {
+    if (!byHand && moved.current) return;
     cancelAnimationFrame(tween.current);
     if (reduced()) return setFocus(to);
     let from = -1;

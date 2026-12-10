@@ -31,12 +31,15 @@ import type { ProjectImage } from "@/content/projects";
  */
 
 const { object, number, back } = caseStudyPictures["argus-risk"];
+/** A price as it arrived: `at` is the picture's clock when it came in, so the oldest is the earliest, whatever age shows. */
+type Held = Omit<ArgusPosition, "age"> & { at: number; round: number };
 type Tick = ArgusPosition & { round: number };
-const oldest = (ticks: readonly Tick[]) => ticks.reduce((a, b) => (b.age > a.age ? b : a));
+const oldest = (held: readonly Held[]) => held.reduce((a, b) => (b.at < a.at ? b : a));
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ArgusPicture({ shot }: { shot: ProjectImage }) {
-  const [ticks, setTicks] = useState<readonly Tick[]>(() => argusPositions.map((position) => ({ ...position, round: 0 })));
+  const [held, setHeld] = useState<readonly Held[]>(() => argusPositions.map(({ age, ...position }) => ({ ...position, at: -age, round: 0 })));
+  const [clock, setClock] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const [seen, setSeen] = useState(false);
   const [said, say] = useSaid();
@@ -45,6 +48,7 @@ export function ArgusPicture({ shot }: { shot: ProjectImage }) {
   const stream = useRef<HTMLDivElement>(null);
   const nameId = useId();
   const fromId = useId();
+  const aboutId = useId();
 
   useEffect(() => {
     const element = stream.current;
@@ -54,19 +58,21 @@ export function ArgusPicture({ shot }: { shot: ProjectImage }) {
     return () => watcher.disconnect();
   }, []);
 
-  // The open number's age carries on past stale; the rest stop there.
+  const ticks: readonly Tick[] = held.map(({ at, ...tick }) => ({ ...tick, age: clock - at }));
+
+  // The clock runs while an age on show still counts: a fresh price's, or the open one's past stale.
   const ageing = seen && ticks.some((tick) => !isStale(tick.age) || tick.symbol === open);
   useEffect(() => {
     if (!ageing) return;
-    const timer = window.setInterval(() => setTicks((all) => all.map((tick) => (isStale(tick.age) && tick.symbol !== open ? tick : { ...tick, age: tick.age + 1 }))), 1000);
+    const timer = window.setInterval(() => setClock((now) => now + 1), 1000);
     return () => window.clearInterval(timer);
-  }, [ageing, open]);
+  }, [ageing]);
 
   const newEvent = () => {
-    const last = oldest(ticks);
+    const last = oldest(held);
     const price = Math.round(last.price * (1 + priceSteps[step.current++ % priceSteps.length]) * 100) / 100;
-    const next = { ...last, price, age: 0, round: step.current };
-    setTicks(ticks.map((tick) => (tick.symbol === last.symbol ? next : tick)));
+    const next = { ...last, price, at: clock, round: step.current };
+    setHeld(held.map((tick) => (tick.symbol === last.symbol ? next : tick)));
     say(copy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
     return next;
   };
@@ -74,7 +80,7 @@ export function ArgusPicture({ shot }: { shot: ProjectImage }) {
   usePictureCommands((command) => {
     if (command === "event") ring(newEvent().symbol);
     if (command === "fresh") {
-      setOpen(oldest(ticks).symbol);
+      setOpen(oldest(held).symbol);
       ring("from");
     }
   });
@@ -98,7 +104,10 @@ export function ArgusPicture({ shot }: { shot: ProjectImage }) {
             <p className="arg-stream__k" id={nameId}>
               {copy.label}
             </p>
-            <ul className="arg-tags" aria-labelledby={nameId}>
+            <p id={aboutId} hidden>
+              {copy.description}
+            </p>
+            <ul className="arg-tags" aria-labelledby={nameId} aria-describedby={aboutId}>
               {ticks.map((tick) => {
                 const stale = isStale(tick.age);
                 const value = formatUsd(unrealisedUsd(tick));

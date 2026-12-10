@@ -328,6 +328,17 @@ for (const slug of slugs) {
         await deposit.click();
         await expect(deposit).toHaveAttribute("aria-pressed", "true");
         await still(deposit.locator(".sf__weeks i"));
+        const wv = page.locator("section#whats-next").getByRole("button", { name: caseStudyPictures.threshold.finds.wohnviertel });
+        await wv.focus();
+        await page.keyboard.press("Enter");
+        await expect(wv).toHaveAttribute("aria-pressed", "true");
+        await expect(wv.locator(".sf__wv i:visible")).toHaveCount(19);
+        await still(wv.locator(".sf__wv i"));
+        const zurich = page.locator("section#how-its-built").getByRole("button", { name: caseStudyPictures.threshold.finds.cities.zurich });
+        await zurich.click();
+        await expect(zurich).toHaveAttribute("aria-pressed", "true");
+        await expect(essay(page).locator("#threshold-link .tlink__cells i[data-on]")).toHaveCount(1);
+        await still(essay(page).locator("#threshold-link .tlink__cells i"));
       }
       if (slug === "argus-risk") {
         await refer(page, "decisions", caseStudyPictures["argus-risk"].sets.fresh).click();
@@ -335,6 +346,19 @@ for (const slug of slugs) {
         await still(picture(page).locator(".arg-tags li"));
         // Nothing ages on its own: the ages are where the page drew them.
         await expect(picture(page).locator(".arg-tag__age").first()).toHaveText(`${argusPositions[0].age} s`);
+        const speed = page.locator("section#how-its-built").getByRole("button", { name: caseStudyPictures["argus-risk"].finds.speed });
+        const tick = speed.locator(".sf__min i").first();
+        const idle = await tick.evaluate((element) => getComputedStyle(element).backgroundColor);
+        await speed.focus();
+        await page.keyboard.press("Enter");
+        await expect(speed).toHaveAttribute("aria-pressed", "true");
+        await expect(tick).not.toHaveCSS("background-color", idle);
+        const latency = page.locator("section#where-it-stands").getByRole("button", { name: caseStudyPictures["argus-risk"].finds.latency });
+        await latency.click();
+        // The change lands at once: no run, the dot already on the line near the end.
+        const dot = latency.locator(".sf__lat i");
+        await expect(dot).toHaveCSS("animation-name", "none");
+        await expect.poll(() => dot.evaluate((element: HTMLElement) => element.offsetLeft / (element.parentElement as HTMLElement).clientWidth)).toBeGreaterThan(0.8);
       }
       if (slug === "flowtime") {
         await refer(page, "decisions", caseStudyPictures.flowtime.sets.follows).click();
@@ -344,6 +368,11 @@ for (const slug of slugs) {
         await page.keyboard.press("Enter");
         await expect(sleep).toHaveAttribute("aria-pressed", "true");
         await still(sleep.locator(".sf__tab i, .sf__tab b"));
+        const cut = page.locator("section#where-it-started").getByRole("button", { name: caseStudyPictures.flowtime.finds.cut });
+        await cut.click();
+        await expect(cut).toHaveAttribute("aria-pressed", "true");
+        await expect(cut.locator(".sf__cut b")).toHaveCSS("opacity", "1");
+        for (const tick of await cut.locator(".sf__cut i").all()) await expect(tick).toHaveCSS("opacity", "1");
       }
     });
 
@@ -457,11 +486,19 @@ for (const slug of slugs) {
         await page.reload();
         await page.evaluate(() => document.fonts.ready);
         const texts = await page.evaluate(() => [...document.querySelectorAll("[data-case-study] article, nav.story-next")].map((part) => (part as HTMLElement).innerText).join("\n"));
-        const readings = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text));
+        // The picture's words are on show though some are hidden from assistive technology (a number's price and age),
+        // so they are measured too; then the object turns and its back is measured.
+        const readings = (await renderedContrast(page, { seen: true })).filter((reading) => texts.includes(reading.text));
         for (const expected of [project.name, caseStudySectionLabels.decisions]) {
           expect(readings.some((reading) => reading.text.includes(expected)), expected).toBe(true);
         }
         expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
+        await objectOf(page, slug).click();
+        await expect(picture(page)).toHaveAttribute("data-shown", "");
+        const back = await picture(page).locator(".under").innerText();
+        const turned = (await renderedContrast(page, { seen: true })).filter((reading) => back.includes(reading.text));
+        expect(turned.length, "the back's words").toBeGreaterThan(0);
+        expect(turned.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
         const small = await page.evaluate(() =>
           [...document.querySelectorAll("[data-case-study] article *, nav.story-next *")]
             .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
