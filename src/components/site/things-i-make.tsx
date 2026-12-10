@@ -9,6 +9,7 @@ import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/compo
 import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
+import { SavingsJar } from "@/components/site/savings-jar";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -69,18 +70,13 @@ function CaseStudyLink({ project: entry, at }: { project: Project; at: number })
 
 /** Threshold's plate; on the homepage its habit notes sit beside it (`notes`). */
 export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNode }) {
-  const { screens, jar } = thingsPictures.threshold;
+  const { screens } = thingsPictures.threshold;
   const entry = show.project;
   const answer = entry.screenshot!;
   const [calculator] = screens;
   // Thirteen slices of the first screenshot, each set down in turn under the sun as the picture assembles.
   const slice = getImageProps({ src: calculator.src, alt: "", width: 640, height: Math.round((640 * calculator.height) / calculator.width) }).props.src;
   const { host, parts } = thresholdLinkParts(thresholdStart);
-  // What is saved, then a month's surplus at a time, each stacked on what came before, to scale against the whole.
-  const fills = [jar.saved, ...Array.from({ length: jar.months }, () => jar.surplus)];
-  const whole = fills.reduce((sum, { amount }) => sum + amount, 0);
-  const below = (k: number) => fills.slice(0, k).reduce((sum, { amount }) => sum + amount, 0);
-  const share = (amount: number) => `${((amount / whole) * 100).toFixed(2)}%`;
   return (
     <ThresholdFrame className="plate plate--d" id={entry.slug}>
       <Turnable
@@ -101,17 +97,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
               ))}
             </span>
             <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" eager={show.eager} />
-            <div className="jar" role="img" aria-label={jar.description}>
-              <span className="jar__lid" aria-hidden="true" />
-              <span className="jar__glass" aria-hidden="true">
-                <i className="jar__line" />
-                {fills.map((fill, k) => (
-                  <i key={k} className={k === 0 ? "jar__fill jar__fill--saved" : "jar__fill"} style={{ "--h": share(fill.amount), "--o": share(below(k)), "--k": k } as CSSProperties}>
-                    <s>{fill.label}</s>
-                  </i>
-                ))}
-              </span>
-            </div>
+            <SavingsJar named />
           </>
         }
         back={<Drawn part="threshold" />}

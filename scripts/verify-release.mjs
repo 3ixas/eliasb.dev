@@ -132,9 +132,11 @@ const firstLoadBudgets = {
     requiredCss: [".essay", ".handle", ".homepage__lens", ".ud-months", ".rate", ".sf__ticket"],
     forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
   },
+  // The redrawn sheet and its subjects' objects, drawn by the live components (pass.css, things-objects.css); the plates
+  // that place those objects on the homepage and the archive are not on it.
   "/resume": {
-    requiredCss: [".resume__sheet"],
-    forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid"],
+    requiredCss: [".resume__strand", ".resume__obj", ".pass--still", ".pass__card", ".jar__glass", ".tag__src", ".dial__face"],
+    forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".plate__pic", ".stream__tags"],
   },
   // The 404's words, its list and its Visitor pass, hung and turned (not-found.css) over its print (pass.css). The Role
   // stories' sheet and the old page head are not on it.

@@ -20,6 +20,7 @@ const ringExceptions = [
   { selector: '.panel :focus-visible', colour: 'var(--panel-ink)', why: 'cobalt would not hold 3:1 on every panel field' },
   { selector: '.zoom__close:focus-visible', colour: '#fff', why: 'the Close button sits on a dark scrim' },
   { selector: '.resume__sheet :focus-visible', colour: 'var(--sheet-focus)', why: 'the Résumé sheet is paper with its own ink' },
+  { selector: '.resume__obj:focus-visible .resume__obj-in', colour: 'var(--sheet-focus)', why: "a Résumé object's ring goes round the drawing, not its touch box, on the sheet's paper" },
   { selector: '.handle:focus-visible', colour: '#fff', why: "a picture's object sits on the picture's own light and dark; a near-black halo rings the white" },
   { selector: '.sc-obj:focus-visible', colour: '#fff', why: "an archive scene's object sits on the scene's own light and dark, as a picture's object does; a near-black halo rings the white" },
   { selector: '.essay .field :focus-visible', colour: 'var(--fi)', why: "a Role story's scene sits on its employer's colour, where cobalt would not hold 3:1" },
@@ -70,6 +71,7 @@ const motionTransitions = [
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
   ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],
+  ['.resume__art', "a Résumé object lifts, tips or turns on a spring under a hover or its text link's focus"],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

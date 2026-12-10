@@ -37,20 +37,47 @@ type PassCardProps = {
 
 /** The pass from the values it prints, so a fixture can print any values through the same markup. */
 export function PassCard({ id, name, record, hang, role, dates, panel, lead = false, priority = false }: PassCardProps) {
-  const { short, lanyard } = record;
-  const { state, tilt } = hang;
-  const slug = id;
-  const style = { "--field": panel.field, "--band-ink": panel.ink, "--lanyard": lanyard, "--tilt": `${tilt}deg` } as CSSProperties;
   const [from, to] = dateEnds(dates);
   return (
-    <button type="button" className={lead ? "pass pass--lead" : "pass"} style={style} data-state={state} aria-label={name} aria-pressed="false" aria-describedby={`${id}-back`}>
+    <button type="button" className={lead ? "pass pass--lead" : "pass"} style={passStyle(record, hang, panel)} data-state={hang.state} aria-label={name} aria-pressed="false" aria-describedby={`${id}-back`}>
+      <PassPrint id={id} record={record} state={hang.state} role={role} dates={dates} priority={priority} />
+      <PassBack id={id} from={from} to={to} field={panel.field} current={hang.state === "current"} />
+      <PassBackNote id={`${id}-back`} from={from} to={to} />
+    </button>
+  );
+}
+
+/**
+ * The pass as a picture only: the same print, lanyard and clip, still and never turned, for a page that shows the pass
+ * as a subject's object inside a link that names it (the Résumé). Hidden from assistive technology; whatever holds it
+ * names it.
+ */
+export function PassPicture({ slug }: { slug: RoleStorySlug }) {
+  const { role, dates, panel } = roleStories[slug];
+  const hang = passHang[slug];
+  return (
+    <span className="pass pass--still" style={passStyle(passRecords[slug], hang, panel)} data-state={hang.state} aria-hidden="true">
+      <PassPrint id={`still-${slug}`} record={passRecords[slug]} state={hang.state} role={role} dates={dates} />
+    </span>
+  );
+}
+
+const passStyle = (record: PassRecord, hang: PassCardProps["hang"], panel: PanelColours) =>
+  ({ "--field": panel.field, "--band-ink": panel.ink, "--lanyard": record.lanyard, "--tilt": `${hang.tilt}deg` }) as CSSProperties;
+
+type PassPrintProps = Pick<PassCardProps, "id" | "record" | "role" | "dates" | "priority"> & { state: PassCardProps["hang"]["state"] };
+
+/** What every pass prints and hangs by: the lanyard, the clip and the card. */
+function PassPrint({ id, record, state, role, dates, priority = false }: PassPrintProps) {
+  return (
+    <>
       <span className="pass__lanyard" aria-hidden="true">
         <i />
         <i />
       </span>
       <svg className="pass__clip" viewBox="0 0 40 70" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id={`pass-metal-${slug}`} x1="0" x2="1">
+          <linearGradient id={`pass-metal-${id}`} x1="0" x2="1">
             <stop offset="0" stopColor="#8d8e94" />
             <stop offset=".28" stopColor="#f6f6f7" />
             <stop offset=".55" stopColor="#b4b5ba" />
@@ -58,16 +85,16 @@ export function PassCard({ id, name, record, hang, role, dates, panel, lead = fa
             <stop offset="1" stopColor="#7f8086" />
           </linearGradient>
         </defs>
-        <rect x="9" y=".5" width="22" height="15" rx="2.5" fill={`url(#pass-metal-${slug})`} stroke="#4e4f55" strokeWidth=".8" />
+        <rect x="9" y=".5" width="22" height="15" rx="2.5" fill={`url(#pass-metal-${id})`} stroke="#4e4f55" strokeWidth=".8" />
         <circle cx="20" cy="8" r="2.1" fill="#5d5e64" />
         <circle cx="19.5" cy="7.5" r=".8" fill="#e9e9eb" />
-        <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill={`url(#pass-metal-${slug})`} stroke="#4e4f55" strokeWidth=".6" />
+        <rect x="17.3" y="15" width="5.4" height="8" rx="2" fill={`url(#pass-metal-${id})`} stroke="#4e4f55" strokeWidth=".6" />
         <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke="#4e4f55" strokeWidth="4.6" />
-        <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke={`url(#pass-metal-${slug})`} strokeWidth="3.2" />
+        <rect x="9.5" y="22.5" width="21" height="43" rx="10.5" fill="none" stroke={`url(#pass-metal-${id})`} strokeWidth="3.2" />
       </svg>
       <span className="pass__card" aria-hidden="true">
         <span className="pass__band">
-          <span>{short}</span>
+          <span>{record.short}</span>
           <PassPins />
         </span>
         <i className="pass__slot" />
@@ -86,8 +113,6 @@ export function PassCard({ id, name, record, hang, role, dates, panel, lead = fa
         </span>
         <i className="pass__sheen" />
       </span>
-      <PassBack id={slug} from={from} to={to} field={panel.field} current={state === "current"} />
-      <PassBackNote id={`${id}-back`} from={from} to={to} />
-    </button>
+    </>
   );
 }

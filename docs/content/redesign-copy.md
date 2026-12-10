@@ -528,6 +528,36 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | Title | Title | Marketing Executive at Optegra Eye Healthcare & Kensington Medical · Elias Bennett |
 | Social card | Shown | Optegra Eye Healthcare & Kensington Medical · Marketing Executive · ELIAS BENNETT |
 
+## Résumé
+
+From the Take D deck, "Résumé". The sheet and its PDF keep every word, date, figure and link (`src/content/resume.ts`); the employers' results are each Role story's own Résumé lines, the projects the catalogue's, the awards the Staff pass's pins. The objects are the live components, drawn: their print is the pass's, Threshold's and Argus Risk's and Flowtime's, and is not read. The ↗ after GitHub and LinkedIn is drawn, not read, and does not print.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Title, description | Title · Description | Résumé · My résumé on one page: my roles at BNP Paribas, Joveen and Optegra, three projects, awards, skills and education. |
+| The desk | Shown | Download PDF |
+| Name, role, place | Shown | Elias Bennett · Software Engineer · London |
+| Contacts | Shown | eliasthebennett@gmail.com · eliasb.dev · github.com/3ixas · linkedin.com/in/elias-t-bennett |
+| Summary | Shown | I build pricing and risk engines at BNP Paribas, and products of my own. |
+| Section titles | Shown | Experience · Selected projects · Awards · Skills · Education |
+| BNP Paribas: role, employer, dates | Shown | Software Engineer · BNP Paribas · Jul 2025 – now |
+| BNP Paribas, results | Shown | Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer. · Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test. · Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it. · Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5. |
+| BNP Paribas, story | Shown | eliasb.dev/work/bnp-paribas |
+| Joveen: role, employer, dates | Shown | Full Stack Software Engineer · Joveen · Aug 2024 – Jun 2025 |
+| Joveen, results | Shown | Cut page load by 40% by refactoring React components and lazy-loading assets. · Moved PHP modules to Spring Boot module by module, with endpoints, validation and tests. · Fixed mobile layout and browser bugs found by a cross-browser testing pipeline; mobile retention rose by 30%. · Added indexes and rewrote slow queries, taking the key API’s p95 from 520 ms to 230 ms. |
+| Joveen, story | Shown | eliasb.dev/work/joveen |
+| Optegra: role, employer, dates | Shown | Marketing Executive · Optegra Eye Healthcare & Kensington Medical · Sep 2021 – Aug 2024 |
+| Optegra, results | Shown | Scoped performance fixes with the engineers and ticketed them, taking the Core Web Vitals pass rate from 62% to 88% and cutting p95 page load by 30%. · Ran split tests and built analytics dashboards that showed which changes brought in consultations and guided what the engineers built next; consultation conversion rose by 15%. |
+| Optegra, story | Shown | eliasb.dev/work/optegra |
+| Threshold: name, line, meta, case study | Shown | Threshold · A clearer view of what moving could cost. · Product · Data visualisation · 2026 · eliasb.dev/things-i-make/threshold |
+| Argus Risk: name, line, meta, case study | Shown | Argus Risk · Every number shows where it came from and how old it is. · Event-driven systems · 2026 · eliasb.dev/things-i-make/argus-risk |
+| Flowtime: name, line, meta, case study | Shown | Flowtime · Breaks that match how long you actually focused. · Offline-first interaction · 2026 · eliasb.dev/things-i-make/flowtime |
+| Awards | Shown | Winner · Digitisation · 2025 · Take Ownership · Q1 2026 · AI Champion · 2026 |
+| Skills | Shown | Languages · C#, Java, TypeScript, Python, SQL · Frameworks · .NET, Spring Boot, React, Next.js · Data and messaging · PostgreSQL, MySQL, Kafka · Practice · Docker, feature flags, CPU and GPU testing |
+| Education | Shown | University of Derby · Computing and Information Technologies BSc (Hons) · Expected Jun 2027 · University of Essex · Diploma of Higher Education, History · Jul 2021 |
+| Each subject’s object, a link to its story (screen only, out of the Tab order) | Name | BNP Paribas · Joveen · Optegra · Threshold · Argus Risk · Flowtime |
+| Under Argus Risk’s tag (screen only, hidden from screen readers, not printed; D7) | Shown | Illustrative |
+
 ## Machine surfaces
 
 What only a machine or a screen reader is given (`src/content/markdown.ts`, `src/components/site/host-label.ts`). `verify:copy` holds these line for line and in order. The Work and Case studies links of `llms.txt`, and the lead, strands, habits and training week of `/index.md`, are built from copy listed above; `/index.md` keeps the strands’ labels and, under “How I work”, each habit with its live proof (S2). A host label is the name in a link’s screen-reader suffix, “opens {name} in a new tab”; any other host is read without its “www.”.
