@@ -1889,6 +1889,10 @@
     gap: 16px;
     padding: 14px 12px 16px;
   }
+  /* Stacked, the stream's label sits just under the dashboard, so the dashboard's shadow stays short of it. */
+  .arg-shot {
+    box-shadow: 0 0 0 1px rgb(6 10 20 / 0.3), 0 10px 14px -12px rgb(6 10 40 / 0.7);
+  }
   .arg-stream {
     padding-right: 0;
   }

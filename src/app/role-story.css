@@ -45,7 +45,7 @@
 .essay__prose :is(p, li) {
   max-width: 34em;
   margin: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-lead);
