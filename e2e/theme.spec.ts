@@ -163,21 +163,18 @@ test.describe("Lights and theme", () => {
     expect(await page.evaluate(() => (window as unknown as { fading: Promise<number> }).fading)).toBeGreaterThan(0);
   });
 
-  test("the Eclipse is a quiet 36 px round button reaching 44 px: no outline at rest, a hover tint, a solid focus ring", async ({ page }) => {
+  test("the Eclipse is a quiet 44 px round button: no ground or outline at rest, cobalt on hover, a solid focus ring", async ({ page }) => {
     await page.goto("/");
     const box = (await eclipse(page).boundingBox())!;
-    expect([box.width, box.height]).toEqual([36, 36]);
-    await expect(eclipse(page)).toHaveCSS("border-top-left-radius", "999px");
-    // It answers 4 px beyond its edge all round.
-    expect(await eclipse(page).evaluate((element) => {
-      const r = element.getBoundingClientRect();
-      return [[r.left - 3.5, r.top + r.height / 2], [r.right + 3.5, r.top + r.height / 2], [r.left + r.width / 2, r.top - 3.5], [r.left + r.width / 2, r.bottom + 3.5]].every(([x, y]) => element.contains(document.elementFromPoint(x, y)));
-    })).toBe(true);
+    expect([box.width, box.height]).toEqual([44, 44]);
+    await expect(eclipse(page)).toHaveCSS("border-top-left-radius", "50%");
     await expect(eclipse(page)).toHaveCSS("border-top-width", "0px");
     await expect(eclipse(page)).toHaveCSS("box-shadow", "none");
     await expect(eclipse(page)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const ink = await eclipse(page).evaluate((element) => getComputedStyle(element).color);
     await eclipse(page).hover();
-    await expect(eclipse(page)).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect.poll(() => eclipse(page).evaluate((element) => getComputedStyle(element).color)).not.toBe(ink);
+    await expect(eclipse(page)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await page.keyboard.press("Tab");
     await eclipse(page).focus();
     const cobalt = await page.evaluate(() => {
@@ -322,7 +319,7 @@ test.describe("Lights and theme", () => {
           for (const animation of animations) animation.currentTime = time;
           frames.push({
             ink: getComputedStyle(document.documentElement).getPropertyValue("--ink").trim(),
-            colours: ["[data-site]", "#things-i-make h2", "#how-i-work .card h3"].map(
+            colours: ["[data-site]", "#things-i-make h2", "#how-i-work .headed__parts h3"].map(
               (selector) => getComputedStyle(document.querySelector(selector)!).color,
             ),
           });
@@ -332,7 +329,7 @@ test.describe("Lights and theme", () => {
       });
       expect(new Set(samples.map((sample) => sample.ink)).size).toBeGreaterThan(1);
       for (const sample of samples) for (const colour of sample.colours) expect(colour).toBe(sample.ink);
-      await expect(page.locator("#how-i-work .card h3").first()).toHaveCSS("color", target);
+      await expect(page.locator("#how-i-work .headed__parts h3").first()).toHaveCSS("color", target);
       await expect(page.locator("html")).not.toHaveAttribute("data-theme-changing", "");
     }
   });

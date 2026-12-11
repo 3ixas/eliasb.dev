@@ -39,12 +39,9 @@ async function overflows(page: Page) {
 
 /** The cases for the parts the refinement added (#544), each with something only it draws. */
 const refinementCases = {
-  trays: ".work-metric",
   headed: ".headed__parts li",
-  how: ".card__proof",
-  switcher: ".project-city__btn",
-  working: ".argus__source:visible",
-  cards: ".story-card",
+  working: ".tlink__address",
+  cards: ".essay__prose li",
   rows: ".row",
 };
 
@@ -131,17 +128,12 @@ test.describe("Worst-case data", () => {
     expect((await read(1)).cut, "a longer name is cut to two lines").toBe(true);
   });
 
-  test("a figure at its limit stays on one line", async ({ page }) => {
-    await open(page);
-    for (const value of await page.locator("[data-case=figures] b").all()) {
-      expect((await value.boundingBox())!.height, (await value.textContent()) ?? "").toBeLessThan(46 * 1.3);
-    }
-  });
-
   test("a name at its limit still fits, and an unbroken one breaks inside its panel", async ({ page }) => {
     await open(page);
     expect(TEXT_LIMITS.name).toBe(60);
-    for (const heading of await page.locator("[data-case=heads] .panel__name, [data-case=projects] .project__name, [data-case=next] .next-panel__name").all()) {
+    const headings = await page.locator("[data-case=next] .next-panel__name").all();
+    expect(headings).toHaveLength(2);
+    for (const heading of headings) {
       const fits = await heading.evaluate((element) => {
         const panel = element.closest<HTMLElement>(".panel")!.getBoundingClientRect();
         const box = element.getBoundingClientRect();
@@ -151,12 +143,11 @@ test.describe("Worst-case data", () => {
     }
   });
 
-  test("an empty value leaves the part its padding and the figures list its place", async ({ page }) => {
+  test("an empty value leaves the part its padding", async ({ page }) => {
     await open(page);
-    for (const panel of await page.locator("[data-case=heads] .panel").all()) {
-      expect((await panel.boundingBox())!.height).toBeGreaterThan(40);
-    }
-    expect(await page.locator("[data-case=figures] .story-figures").count()).toBe(3);
+    const empty = page.locator("[data-case=next] .panel").nth(1);
+    await expect(empty.locator(".next-panel__line span").nth(1)).toHaveText("");
+    expect((await empty.boundingBox())!.height).toBeGreaterThan(40);
   });
   test("the 404's pass shortens a 200-character address in the middle to its limit, names it whole, and keeps it on the card", async ({ page }) => {
     const long = `/${"a-very-long-lost-address-".repeat(9)}end`.slice(0, 200);
@@ -165,7 +156,7 @@ test.describe("Worst-case data", () => {
     const address = page.locator(".pass__address");
     const half = Math.floor((TEXT_LIMITS.passName - 1) / 2);
     await expect(address).toHaveText(`${long.slice(0, half)}…${long.slice(-half)}`);
-    await expect(page.locator(".pass--visitor")).toHaveAttribute("aria-label", new RegExp(`${long}, struck through`));
+    await expect(page.locator(".visitor__turn")).toHaveAttribute("aria-label", new RegExp(`${long}, struck through`));
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     // At most three lines, none of them cut, inside the card.
     const fit = await address.evaluate((element) => {

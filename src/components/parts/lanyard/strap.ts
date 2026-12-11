@@ -99,8 +99,21 @@ export class Strap {
     this.mesh.frustumCulled = false;
   }
 
-  /** Lays the ply through `points`, from the crimp up to its anchor; `across` is the clip's sideways direction. */
-  update(points: Vec3[], across: Vec3) {
+  /** The half turns the ply has let go of so far (see update's `relax`). */
+  private unwound = 0;
+  private wound = 0;
+  /** Whether the ply hangs as it rests, with no turn wound into it. */
+  get settled() {
+    return this.wound === 0;
+  }
+
+  /**
+   * Lays the ply through `points`, from the crimp up to its anchor; `across` is the clip's sideways direction.
+   * Webbing is the same either side up, so a twist is kept to the nearest half turn. While nothing holds the card
+   * (`relax`), the half turns wound in by handling and turning it unwind at the ply's top, a few frames at a time, so a
+   * resting strap is a clean V.
+   */
+  update(points: Vec3[], across: Vec3, relax = false) {
     this.curve.points = points.map(({ x, y, z }) => new Vector3(x, y, z));
     const samples = this.curve.getSpacedPoints(SAMPLES - 1).map(({ x, y, z }) => ({ x, y, z }));
     const tangents = samples.map((_, i) => normalise(sub(samples[Math.min(i + 1, SAMPLES - 1)], samples[Math.max(i - 1, 0)])));
@@ -117,12 +130,24 @@ export class Strap {
     const level = normalise(sub(LEVEL, scale(top, dot(LEVEL, top))));
     const end = carried[SAMPLES - 1];
     const off = Math.atan2(dot(top, cross(end, level)), dot(end, level));
-    this.twist = off + 2 * Math.PI * Math.round((this.twist - off) / (2 * Math.PI));
+    this.twist = off + Math.PI * Math.round((this.twist - off) / Math.PI);
+    // How many half turns are wound in beyond the least the ply's two ends need.
+    this.wound = this.twist - (off - Math.PI * Math.round(off / Math.PI));
+    if (Math.abs(this.wound) < 1e-6) this.wound = 0;
+    if (!relax || !this.wound) this.unwound = 0;
+    else {
+      this.unwound += (this.wound - this.unwound) * 0.1;
+      if (Math.abs(this.wound - this.unwound) < 0.02) {
+        this.twist -= this.wound;
+        this.wound = this.unwound = 0;
+      }
+    }
+    const twist = this.twist - this.unwound;
 
     let along = 0;
     for (let i = 0; i < SAMPLES; i++) {
       const tangent = tangents[i];
-      const turn = (this.twist * i) / (SAMPLES - 1);
+      const turn = (twist * i) / (SAMPLES - 1);
       // Rodrigues' rotation of a vector already at right angles to the axis.
       const s = normalise({
         x: carried[i].x * Math.cos(turn) + cross(tangent, carried[i]).x * Math.sin(turn),

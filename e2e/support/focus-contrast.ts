@@ -24,7 +24,9 @@ export const minimumChanged = 20;
  * through every control on the page; for each it captures the control with
  * its focus indicator and again with the indicator turned off, and compares
  * each pixel the indicator changed in the ring's band just outside the control, or in the few pixels just inside its edge
- * (so a pin lifting on focus doesn't count) with the pixel it covered. The
+ * (so a pin lifting on focus doesn't count) with the pixel it covered. A
+ * staff pass draws its ring on its card (or its back, turned), not round the
+ * lanyard above it, so it is measured round that part. The
  * ring is two-tone (technique C40): dark bands of 2 and 3 px either side of a
  * 3 px accent. A ring passes when at least one band, `minimumShare` of the
  * changed pixels, reaches 3:1.
@@ -49,7 +51,15 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
     await page.waitForTimeout(120);
     const box = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
-      const { left, top, width, height } = element.getBoundingClientRect();
+      for (const stale of document.querySelectorAll("[data-focus-ring]")) stale.removeAttribute("data-focus-ring");
+      const ringed =
+        // A pass rings its card or back; Threshold's amount rings the box it is typed in.
+        [element, ...element.querySelectorAll<HTMLElement>(".pass__card, .pass__back"), element.closest<HTMLElement>(".thr-calc__box")].filter((part) => part !== null).find((part) => {
+          const style = getComputedStyle(part);
+          return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+        }) ?? element;
+      ringed.setAttribute("data-focus-ring", "");
+      const { left, top, width, height } = ringed.getBoundingClientRect();
       return { focused: element.matches(":focus-visible"), x: left, y: top, w: width, h: height };
     });
     if (!box.focused) throw new Error(`Focus left "${name}" before it could be measured`);
@@ -61,14 +71,20 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
     const focused = await page.screenshot({ clip });
     const saved = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
-      const before = { outline: element.style.getPropertyValue("outline"), boxShadow: element.style.getPropertyValue("box-shadow") };
+      const ringed = document.querySelector<HTMLElement>("[data-focus-ring]") ?? element;
+      const before = { outline: element.style.getPropertyValue("outline"), boxShadow: element.style.getPropertyValue("box-shadow"), part: ringed.style.getPropertyValue("outline") };
       element.style.setProperty("outline", "none", "important");
       element.style.setProperty("box-shadow", "none", "important");
+      // A part keeps its own shadow: only its ring is the indicator.
+      ringed.style.setProperty("outline", "none", "important");
       return before;
     });
     const plain = await page.screenshot({ clip });
-    await page.evaluate(({ outline, boxShadow }) => {
+    await page.evaluate(({ outline, boxShadow, part }) => {
       const element = document.activeElement as HTMLElement;
+      const ringed = document.querySelector<HTMLElement>("[data-focus-ring]") ?? element;
+      ringed.style.setProperty("outline", part);
+      ringed.removeAttribute("data-focus-ring");
       element.style.setProperty("outline", outline);
       element.style.setProperty("box-shadow", boxShadow);
     }, saved);

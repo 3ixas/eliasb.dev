@@ -1,21 +1,80 @@
-import { expect, test } from "@playwright/test";
-import { sharePage } from "../src/app/share-card";
+import { expect, test, type Page } from "@playwright/test";
+import { sharePage } from "../src/content/share";
 import { projects } from "../src/content/projects";
 import { caseStudySlugs } from "../src/content/stretch/case-studies";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
 import { sayHello } from "../src/content/stretch/site-copy";
+import { contrastRatio } from "../src/content/stretch/story";
 
 /*
- * Share cards and favicon (docs/design/DESIGN.md, "Share cards", R-26, #469, R-44): one template in Newsreader carrying
- * each page's object on 1200 × 630 PNG (the current BNP Paribas pass on the homepage, the employer's pass on a Role
- * story, the screenshot on a case study), the Newsreader "E" favicon in site cobalt with dark-scheme SVG + PNG + Apple
- * touch icon fallbacks, and the Copy button's fallback.
+ * Share cards and favicon (docs/design/DESIGN.md "Share cards and favicon"; Take D 12, from
+ * docs/review/2026-12-07-endings/final/cards/): eight 1200 × 630 PNGs. The homepage's headline sits at the left with the
+ * BNP Paribas pass hanging at the right; the seven inner cards carry one large object at the left and their words in a
+ * column from x 600. Every card keeps its ink at 4.5:1 on the ground it is drawn on. Then the Newsreader "E" favicon and
+ * the Copy button's fallback.
  */
 
 const pngSize = (bytes: Buffer) => ({ width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) });
+const panelOf = (slug: string) => projects.find((project) => project.slug === slug)!.panel!;
+
+type Card = { path: string; field: string; ink: string; quiet?: string };
+const home: Card = { path: "/opengraph-image", field: sharePage.field, ink: sharePage.ink };
+const inner: Card[] = [
+  ...roleStorySlugs.map((slug) => ({ path: `/work/${slug}/opengraph-image`, ...roleStories[slug].panel })),
+  ...caseStudySlugs.map((slug) => ({ path: `/things-i-make/${slug}/opengraph-image`, ...panelOf(slug) })),
+  { path: "/things-i-make/opengraph-image", field: sharePage.field, ink: sharePage.ink, quiet: sharePage.quiet },
+];
+
+const rgb = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const hex = (colour: number[]) => `#${colour.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+
+/** A box of the card, read on a grid: [x0, y0, x1, y1, step]. */
+type Box = [number, number, number, number, number];
+type Reading = { count: number; differing: number; inkiest: number[]; grounds: number[][] };
+
+/**
+ * Opens a card and reads boxes of it: how many grid points differ from the field (by more than `tolerance` in any
+ * channel), the point most unlike the field (a glyph's core), and every point's colour, for the ground beside the words.
+ */
+async function read(page: Page, path: string, field: string, boxes: Box[], tolerance = 14): Promise<Reading[]> {
+  await page.goto(path);
+  return page.locator("img").evaluate(
+    async (image: HTMLImageElement, { boxes, field, tolerance }) => {
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      const at = (x: number, y: number) => [...data.slice((y * canvas.width + x) * 4, (y * canvas.width + x) * 4 + 3)];
+      const distance = (colour: number[]) => Math.max(...colour.map((value, index) => Math.abs(value - field[index])));
+      return boxes.map(([x0, y0, x1, y1, step]) => {
+        const reading = { count: 0, differing: 0, inkiest: field, grounds: [] as number[][] };
+        for (let x = x0; x <= x1; x += step) {
+          for (let y = y0; y <= y1; y += step) {
+            const colour = at(x, y);
+            reading.count += 1;
+            if (distance(colour) > tolerance) reading.differing += 1;
+            if (distance(colour) > distance(reading.inkiest)) reading.inkiest = colour;
+            reading.grounds.push(colour);
+          }
+        }
+        return reading;
+      });
+    },
+    { boxes, field: rgb(field), tolerance },
+  );
+}
+
+/** The ink as drawn is the declared ink, and it holds 4.5:1 on every point of ground read beside the words. */
+function expectInk(drawn: number[], ink: string, grounds: number[][]) {
+  drawn.forEach((value, index) => expect(Math.abs(value - rgb(ink)[index])).toBeLessThanOrEqual(10));
+  const worst = Math.min(...grounds.map((ground) => contrastRatio(hex(drawn), hex(ground))));
+  expect(worst).toBeGreaterThanOrEqual(4.5);
+}
 
 test.describe("Share cards", () => {
-  for (const path of ["/opengraph-image", ...roleStorySlugs.map((slug) => `/work/${slug}/opengraph-image`), ...caseStudySlugs.map((slug) => `/things-i-make/${slug}/opengraph-image`)]) {
+  for (const { path } of [home, ...inner]) {
     test(`${path} is one 1200 × 630 PNG`, async ({ request }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(200);
@@ -24,112 +83,63 @@ test.describe("Share cards", () => {
     });
   }
 
-  // R-26 & #469: every card is drawn on its field (corner check) and carries its object on the right side (not empty field).
-  const fields: [string, string][] = [
-    ["/opengraph-image", sharePage.field],
-    ...roleStorySlugs.map((slug): [string, string] => [`/work/${slug}/opengraph-image`, roleStories[slug].panel.field]),
-    ...caseStudySlugs.map((slug): [string, string] => [`/things-i-make/${slug}/opengraph-image`, projects.find((project) => project.slug === slug)!.panel!.field]),
-  ];
-  for (const [path, field] of fields) {
-    test(`${path} is drawn on ${field}, carries its object and clips nothing at the edges`, async ({ page }) => {
-      await page.goto(path);
-      const expectedRgb = [1, 3, 5].map((at) => parseInt(field.slice(at, at + 2), 16));
-      const { corner, nonFieldInObjectArea, clippedEdgePixels } = await page.locator("img").evaluate(async (image: HTMLImageElement, rgb: number[]) => {
-        await image.decode();
-        const canvas = document.createElement("canvas");
-        [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
-        const context = canvas.getContext("2d")!;
-        context.drawImage(image, 0, 0);
-        const differs = (x: number, y: number, tol = 12) => {
-          const [r, g, b] = context.getImageData(x, y, 1, 1).data;
-          return Math.abs(r - rgb[0]) > tol || Math.abs(g - rgb[1]) > tol || Math.abs(b - rgb[2]) > tol;
-        };
-        const corner = [...context.getImageData(8, 8, 1, 1).data].slice(0, 3);
-        // Sample the right-side object region (x: 680..1120, y: 120..520) on a 16 px grid.
-        let nonFieldInObjectArea = 0;
-        for (let x = 680; x <= 1120; x += 16) {
-          for (let y = 120; y <= 520; y += 16) {
-            if (differs(x, y)) nonFieldInObjectArea += 1;
-          }
-        }
-        // Sample the outer left, right and bottom margin bands (20 px inside each edge) to confirm nothing clips off the card.
-        let clippedEdgePixels = 0;
-        for (let y = 8; y < 622; y += 16) {
-          if (differs(12, y, 18)) clippedEdgePixels += 1;
-          if (differs(1188, y, 18)) clippedEdgePixels += 1;
-        }
-        for (let x = 8; x < 1192; x += 16) {
-          if (differs(x, 618, 18)) clippedEdgePixels += 1;
-        }
-        return { corner, nonFieldInObjectArea, clippedEdgePixels };
-      }, expectedRgb);
-      expect(corner).toEqual(expectedRgb);
-      expect(nonFieldInObjectArea).toBeGreaterThan(80);
-      expect(clippedEdgePixels).toBe(0);
+  test("/opengraph-image sets the headline at the left and hangs the one BNP Paribas pass at the right", async ({ page }) => {
+    const [headline, ground, pass, lanyard, band] = await read(page, home.path, home.field, [
+      [80, 70, 620, 220, 2],
+      // Under the headline, above "ELIAS BENNETT", and the left margin beside it.
+      [80, 250, 560, 500, 10],
+      [680, 120, 1120, 520, 16],
+      [0, 8, 1199, 8, 2],
+      [840, 240, 1120, 360, 8],
+    ]);
+    expectInk(headline.inkiest, home.ink, ground.grounds);
+    expect(ground.differing).toBe(0);
+    expect(pass.differing).toBeGreaterThan(80);
+    // One lanyard at the top edge, right of the headline: a single pass, not the retired cluster.
+    expect(lanyard.differing).toBeGreaterThan(0);
+    expect(lanyard.differing).toBeLessThanOrEqual(40);
+    // The pass's band is BNP Paribas's emerald.
+    expect(band.grounds.filter(([r, g, b]) => g > 110 && g > r + 60 && g > b + 20).length).toBeGreaterThan(40);
+  });
+
+  for (const { path, field, ink, quiet } of inner) {
+    test(`${path} is drawn on ${field} with its object at the left and its words at 4.5:1 in the column`, async ({ page }) => {
+      const [corner, object, gap, words, beside, margin, foot, line] = await read(page, path, field, [
+        [1190, 10, 1190, 10, 1],
+        [40, 120, 560, 520, 16],
+        // Between "ELIAS BENNETT" and the name: nothing of the object reaches the words' column.
+        [620, 100, 1150, 230, 10],
+        [600, 300, 1150, 570, 2],
+        // The ground beside the words: the gutter left of the column and the right margin, at the words' height.
+        [586, 300, 596, 570, 5],
+        [1160, 300, 1190, 570, 5],
+        // The foot and right margins stay clear: nothing reaches within 40 px of either edge on the words' side.
+        [760, 595, 1190, 625, 5],
+        [600, 500, 1000, 560, 2],
+      ]);
+      expect(corner.grounds[0]).toEqual(rgb(field));
+      expect(object.differing).toBeGreaterThan(80);
+      expect(gap.differing).toBe(0);
+      expect(margin.differing).toBe(0);
+      expect(foot.differing).toBe(0);
+      const grounds = [...beside.grounds, ...margin.grounds, ...gap.grounds];
+      expectInk(words.inkiest, ink, grounds);
+      // Things I make's second line is a quieter ink, and holds 4.5:1 too.
+      if (quiet) expectInk(line.inkiest, quiet, grounds);
     });
   }
 
-  test("/opengraph-image hangs only the single current BNP Paribas pass from the top edge (R-44)", async ({ page }) => {
-    await page.goto("/opengraph-image");
-    const fieldRgb = [1, 3, 5].map((at) => parseInt(sharePage.field.slice(at, at + 2), 16));
-    const { lanyards, bnpGreenPixels } = await page.locator("img").evaluate(async (image: HTMLImageElement, rgb: number[]) => {
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
-      const context = canvas.getContext("2d")!;
-      context.drawImage(image, 0, 0);
-      const pixel = (x: number, y: number) => [...context.getImageData(x, y, 1, 1).data].slice(0, 3);
-      const differs = (x: number, y: number) => {
-        const [r, g, b] = pixel(x, y);
-        return Math.abs(r - rgb[0]) > 14 || Math.abs(g - rgb[1]) > 14 || Math.abs(b - rgb[2]) > 14;
-      };
-      // Group top-edge lanyard plies (y = 8, within 40 px for one two-ply V-strap): 1 lanyard for a single pass, 3 for the retired cluster.
-      const lanyards: [number, number][] = [];
-      let start: number | null = null;
-      for (let x = 0; x < canvas.width; x += 2) {
-        if (differs(x, 8)) {
-          if (start === null) start = x;
-        } else if (start !== null) {
-          if (x - start >= 10) {
-            const last = lanyards[lanyards.length - 1];
-            if (last && start - last[1] <= 40) last[1] = x;
-            else lanyards.push([start, x]);
-          }
-          start = null;
-        }
-      }
-      if (start !== null && canvas.width - start >= 10) {
-        const last = lanyards[lanyards.length - 1];
-        if (last && start - last[1] <= 40) last[1] = canvas.width;
-        else lanyards.push([start, canvas.width]);
-      }
-      // Confirm the pass header band on the right carries BNP Paribas emerald green (#00965e family).
-      let bnpGreenPixels = 0;
-      for (let x = 840; x <= 1120; x += 8) {
-        for (let y = 240; y <= 360; y += 8) {
-          const [r, g, b] = pixel(x, y);
-          if (g > 110 && g > r + 60 && g > b + 20) bnpGreenPixels += 1;
-        }
-      }
-      return { lanyards, bnpGreenPixels };
-    }, fieldRgb);
-    expect(lanyards).toHaveLength(1);
-    expect(lanyards[0][0]).toBeGreaterThan(800);
-    expect(lanyards[0][1] - lanyards[0][0]).toBeLessThanOrEqual(80);
-    expect(bnpGreenPixels).toBeGreaterThan(40);
-  });
-
-  // Each page names a card from this template, never a raw screenshot: the headline card, or its own.
-  const cards = [
+  // Each page names its card: the homepage's (the Résumé takes it too), or its own.
+  const shares = [
     ["/", "/opengraph-image"],
-    ["/things-i-make", "/opengraph-image"],
     ["/resume", "/opengraph-image"],
+    ["/things-i-make", "/things-i-make/opengraph-image"],
     ...roleStorySlugs.map((slug) => [`/work/${slug}`, `/work/${slug}/opengraph-image`]),
     ...caseStudySlugs.map((slug) => [`/things-i-make/${slug}`, `/things-i-make/${slug}/opengraph-image`]),
   ];
-  for (const [path, card] of cards) {
+  for (const [path, card] of shares) {
     // The query is Next's cache hash, so a changed card is fetched again.
-    const hashed = new RegExp(`${card}\\?.`);
+    const hashed = new RegExp(`^https?://[^/]+${card}\\?.`);
     test(`${path} shares with ${card}`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", hashed);
@@ -137,6 +147,11 @@ test.describe("Share cards", () => {
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
     });
   }
+
+  test("/things-i-make names its card Things I make · Elias Bennett", async ({ page }) => {
+    await page.goto("/things-i-make");
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", "Things I make · Elias Bennett");
+  });
 });
 
 test.describe("Favicon", () => {

@@ -204,16 +204,42 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
         ],
         source: { href: "https://www.joveen.com/", label: "joveen.com" },
       },
-      // Each of its evidence figures, drawn in its own unit (#461): a change in per cent from 100, minutes, and a latency.
+      // Each of its evidence figures, drawn once in its own unit (#461): the front end's two after Decisions, a change in
+      // per cent from 100 each (ten frames of the page, a phone for every ten); the back end's two after What changed (a
+      // line ticked every 100 ms, and two ten-minute dials).
+      decisions: {
+        kind: "scale",
+        rows: [
+          {
+            what: "Page load",
+            unit: "change",
+            before: { label: "", amount: 100 },
+            after: { label: "−40%", amount: 60 },
+            description: "Page load: −40%. A change in per cent is drawn from 100.",
+          },
+          {
+            what: "Mobile retention",
+            unit: "change",
+            before: { label: "", amount: 100 },
+            after: { label: "+30%", amount: 130 },
+            description: "Mobile retention: +30%. A change in per cent is drawn from 100.",
+          },
+        ],
+        caption: "Bars to scale. A change in per cent is drawn from 100.",
+      },
       "what-changed": {
         kind: "scale",
         rows: [
-          { what: "Page load", unit: "change", before: { label: "", amount: 100 }, after: { label: "−40%", amount: 60 } },
-          { what: "Time to deploy", unit: "minutes", before: { label: "10 min", amount: 10 }, after: { label: "under 2 min", amount: 2, under: true } },
-          { what: "Mobile retention", unit: "change", before: { label: "", amount: 100 }, after: { label: "+30%", amount: 130 } },
-          { what: "Key API p95", unit: "ms", before: { label: "520 ms", amount: 520 }, after: { label: "230 ms", amount: 230 } },
+          { what: "Key API p95", unit: "ms", before: { label: "520 ms", amount: 520 }, after: { label: "230 ms", amount: 230 }, description: "Key API p95: from 520 ms to 230 ms." },
+          {
+            what: "Time to deploy",
+            unit: "minutes",
+            before: { label: "10 min", amount: 10 },
+            after: { label: "under 2 min", amount: 2, under: true },
+            description: "Time to deploy: from 10 minutes to under 2.",
+          },
         ],
-        caption: "Bars to scale. A change in per cent is drawn from 100.",
+        caption: "Bars to scale.",
       },
     },
     resume: [
@@ -323,9 +349,27 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
       "what-changed": {
         kind: "scale",
         rows: [
-          { what: "Core Web Vitals pass rate", unit: "rate", before: { label: "62%", amount: 62 }, after: { label: "88%", amount: 88 } },
-          { what: "p95 page load", unit: "change", before: { label: "", amount: 100 }, after: { label: "−30%", amount: 70 } },
-          { what: "Consultation conversion", unit: "change", before: { label: "", amount: 100 }, after: { label: "+15%", amount: 115 } },
+          {
+            what: "Core Web Vitals pass rate",
+            unit: "rate",
+            before: { label: "62%", amount: 62 },
+            after: { label: "88%", amount: 88 },
+            description: "Core Web Vitals pass rate: from 62% to 88%.",
+          },
+          {
+            what: "p95 page load",
+            unit: "change",
+            before: { label: "", amount: 100 },
+            after: { label: "−30%", amount: 70 },
+            description: "p95 page load: −30%. A change in per cent is drawn from 100.",
+          },
+          {
+            what: "Consultation conversion",
+            unit: "change",
+            before: { label: "", amount: 100 },
+            after: { label: "+15%", amount: 115 },
+            description: "Consultation conversion: +15%. A change in per cent is drawn from 100.",
+          },
         ],
         caption: "Bars to scale. A change in per cent is drawn from 100.",
       },

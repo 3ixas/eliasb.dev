@@ -25,7 +25,8 @@ test.describe("with motion", () => {
   test("pressing the Eclipse scales it to .97", async ({ page }) => {
     await page.goto("/nothing-here");
     const eclipse = page.locator("[data-site-header] [data-eclipse]");
-    await expect(eclipse).toHaveCSS("transition-duration", "0.15s, 0.15s");
+    // Its colour, its ground and its press.
+    await expect(eclipse).toHaveCSS("transition-duration", "0.18s, 0.15s, 0.15s");
     await hold(page, eclipse);
     await expect(eclipse).toHaveCSS("transform", scaled);
     await letGo(page);
@@ -61,8 +62,8 @@ test.describe("the focus ring", () => {
 });
 
 test.describe("a screenshot arriving", () => {
-  const route = "/things-i-make/threshold";
-  const shot = ".case-stage .zoom img";
+  const route = "/things-i-make/argus-risk";
+  const shot = ".scene--shot .zoom img";
   // The suite runs with reduced motion, which takes the fade away; the fade is what is measured here.
   test.use({ reducedMotion: "no-preference" });
 
@@ -75,6 +76,8 @@ test.describe("a screenshot arriving", () => {
     });
     await page.goto(route, { waitUntil: "domcontentloaded" });
     const image = page.locator(shot).first();
+    // The screen sits between the chapters: brought into view, it asks for its image.
+    await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveAttribute("data-arriving", "");
     await expect(image).toHaveCSS("opacity", "0");
     release();

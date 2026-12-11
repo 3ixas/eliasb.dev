@@ -1,0 +1,227 @@
+/*
+ * Things I make's objects as drawn (DESIGN.md "Pictures"; Take D 5): Threshold's savings jar (savings-jar.tsx), an Argus
+ * Risk price tick (price-tick.tsx) and Flowtime's dial (work-dials.tsx FocusDial). Only the drawings: where each sits and
+ * how it arrives belong to whatever holds it, the homepage's and the archive's plates (things.css) and the Résumé's
+ * sheet (resume.css). Each keeps its drawn colours in both themes; the jar reads its picture's --deep.
+ */
+
+/* ---- The jar: what is saved, then the surplus a month at a time, up to the line of what the move needs ---- */
+.jar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+}
+.jar__lid {
+  width: 74%;
+  height: 14px;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--deep);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18);
+}
+.jar__glass {
+  position: relative;
+  width: 100%;
+  margin-top: 3px;
+  overflow: hidden;
+  border: 2.5px solid var(--deep);
+  border-radius: 16px 16px 26px 26px;
+  background: linear-gradient(100deg, rgb(255 250 242 / 0.34), rgb(255 250 242 / 0.12) 40%, rgb(255 250 242 / 0.24));
+}
+.jar__line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(5px + 86%);
+  border-top: 2px dashed var(--deep);
+}
+.jar__fill {
+  position: absolute;
+  inset-inline: 5px;
+  bottom: calc(5px + var(--o) * 0.86);
+  height: calc(var(--h) * 0.86);
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #5a3d22;
+  color: #f6e7d4;
+  font-style: normal;
+  box-shadow: inset 0 0 0 1.5px rgb(246 231 212 / 0.3);
+}
+.jar__fill--saved {
+  background: #f6e7d4;
+  color: var(--deep);
+  box-shadow: inset 0 0 0 1.5px var(--deep);
+}
+.jar__fill s {
+  font-size: var(--type-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+/* ---- A price tick: a paper tag that hangs on a string with a peg ---- */
+.tick {
+  position: relative;
+  width: 150px;
+  padding: 9px 10px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  align-items: center;
+  border-radius: 9px;
+  background: #f4f7fe;
+  color: #060a14;
+  box-shadow: 0 0 0 1px rgb(6 10 20 / 0.2), 0 10px 18px -10px rgb(6 10 30 / 0.7);
+}
+.tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  height: 21px;
+  border-left: 1.5px solid #060a14;
+}
+.tick::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #4f86f7;
+  box-shadow: inset 0 0 0 1.5px #060a14;
+}
+.tag__sym {
+  padding-top: 6px;
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+.tick b {
+  grid-column: 1 / -1;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--type-lead);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tag__src {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+.tag__age {
+  font-style: normal;
+  font-weight: 600;
+}
+[data-stale] .tag__age {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #060a14;
+  color: #f4f7fe;
+}
+.tag__ring {
+  grid-area: 1 / 2;
+  width: 20px;
+  height: 20px;
+  margin-top: 6px;
+  transform: rotate(-90deg);
+}
+.tag__ring circle {
+  fill: none;
+  stroke: rgb(6 10 20 / 0.22);
+  stroke-width: 3;
+}
+.tag__ring .tag__left {
+  stroke: #060a14;
+  stroke-dasharray: 44;
+  stroke-dashoffset: calc((1 - var(--left, 1)) * 44);
+  transition: stroke-dashoffset 1s linear;
+}
+[data-stale] .tag__ring circle {
+  stroke-dasharray: 3 3;
+}
+
+/* ---- The dial: the focus counted, then the break it earns ---- */
+.dial {
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45));
+}
+.dial__face {
+  fill: #1c1612;
+  stroke: rgb(236 228 216 / 0.3);
+  stroke-width: 1.5;
+}
+.dial line {
+  stroke: rgb(236 228 216 / 0.3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: stroke 0.15s ease;
+}
+.dial line.is-f {
+  stroke: #ece4d8;
+  stroke-width: 2.4;
+}
+.dial line.is-b {
+  stroke: #e0a07c;
+  stroke-width: 2.8;
+}
+.dial .dial__hand {
+  stroke: #ece4d8;
+  stroke-width: 3.2;
+  transform-box: view-box;
+  transform-origin: 80px 80px;
+  transform: rotate(var(--turn));
+}
+.dial__hub {
+  fill: #e0a07c;
+  stroke: #1c1612;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag__ring .tag__left,
+  .dial line {
+    transition: none;
+  }
+}
+
+/* Forced colours: the jar keeps its drawing, as a picture of a thing; the tick keeps its edge and string, and the dial
+   and the ring keep their parts apart in the system's colours. */
+@media (forced-colors: active) {
+  .jar,
+  .dial,
+  .tag__ring {
+    forced-color-adjust: none;
+  }
+  .tick {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .tick::before {
+    border-color: CanvasText;
+  }
+  .dial__face {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .dial line,
+  .tag__ring circle {
+    stroke: GrayText;
+  }
+  .dial line.is-f,
+  .dial .dial__hand,
+  .tag__ring .tag__left {
+    stroke: CanvasText;
+  }
+  .dial line.is-b,
+  .dial__hub {
+    stroke: Highlight;
+    fill: Highlight;
+  }
+}

@@ -1,13 +1,13 @@
 /*
  * The BNP Paribas simulation (docs/design/DESIGN.md "Figures" and "Motion", #457): on its Role story, under The role,
- * on a panel in the employer's colour (role-story-figures.tsx; the plot and its controls are simulation-plot.tsx). The
+ * in its scene in the employer's colour (role-story-scenes.tsx; the plot and its controls are simulation-plot.tsx). The
  * walks are a canvas; the server draws the axes, a dot per endpoint and the price line. Whatever holds it sets --soft,
  * the dots' colour.
  */
 
 .sim {
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   gap: 34px;
   min-width: 0;
   padding-block: 44px 40px;
@@ -167,16 +167,19 @@
   color: var(--field);
 }
 
-/* Live tabular 10th–90th spread readout beside the controls (R-53), sitting on the panel's translucent well. */
+/* The readout beside the controls in live units (R-53, D4): one price against today and the 10th–90th spread. */
+.sim__readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 0 auto;
+}
+
 .sim__spread {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  margin-left: auto;
   padding: 10px 16px;
-  border: 1px solid var(--well-border);
-  border-radius: 999px;
-  background: var(--well);
   color: var(--panel-ink);
   font-size: var(--type-small);
   font-variant-numeric: lining-nums tabular-nums;
@@ -184,14 +187,8 @@
 }
 
 .sim__spread-value {
+  margin: 0;
   font-weight: 600;
-}
-
-.sim figcaption {
-  max-width: 36em;
-  font-size: var(--type-ui);
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 /*
@@ -217,14 +214,9 @@
   transition: opacity 200ms var(--out), top 120ms linear;
 }
 
-/* On a Role story's panel the panel's padding holds it, and its caption is in the panel's ink, not the page's muted caption colour. */
-.story-fig__panel--sim .sim {
+/* In its scene the field's padding holds it. */
+.field .sim {
   padding-block: 0;
-}
-
-.story-fig__panel--sim .sim figcaption {
-  margin: 0;
-  color: inherit;
 }
 
 /* ---- Phone ---- */
@@ -250,7 +242,7 @@
     transform: translateY(calc(-100% - 6px));
   }
 
-  .sim__spread {
+  .sim__readout {
     margin-left: 0;
   }
 }

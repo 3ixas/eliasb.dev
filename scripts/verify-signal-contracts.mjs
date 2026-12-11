@@ -16,12 +16,9 @@ import { filmLine } from "../src/content/stretch/film-line.ts";
 import { nowMakingEntry } from "../src/content/stretch/off-the-clock.ts";
 import { getHistorySignal, historyWeekStart, HISTORY_FALLBACK_EVENTS, selectHistoryEvents } from "../src/integrations/history.ts";
 import {
-  contributionAccessibleTag,
   contributionLevel,
-  contributionTag,
   createContributionCalendar,
   formatContributionDate,
-  moveContributionCalendarIndex,
   packContributionActivity,
   unpackContributionActivity,
 } from "../src/components/site/contribution-calendar-model.ts";
@@ -441,13 +438,6 @@ assert.ok(lateMonthStart);
 assert.equal(lateMonthStart.days[0].date, "2025-11-26");
 assert.deepEqual(lateMonthStart.monthLabels.slice(0, 2).map(({ label }) => label), ["Dec", "Jan"], "A leading November with no room for its label is left unlabelled");
 assert.deepEqual(contributionCalendar.monthLabels.slice(0, 2).map(({ label }) => label), ["Sep", "Oct"], "A leading month with room for its label keeps it");
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "ArrowLeft"), 93);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "ArrowRight"), 107);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "ArrowDown"), 101);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "ArrowUp"), 99);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "Home"), 95);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "End"), 101);
-assert.equal(moveContributionCalendarIndex(contributionCalendar, 100, "Escape"), null);
 assert.equal(createContributionCalendar([]), null);
 
 // Compact activity round-trips consecutive UTC days (including leap days and year boundaries) and rejects gaps.
@@ -494,13 +484,7 @@ assert.deepEqual(
 );
 
 const quietYear = datesForWindow(ACTIVITY_DAYS, new Date("2026-10-02T12:00:00Z")).map(({ date }) => ({ date, count: 0 }));
-// Day tags and month labels are written by the site, the same in every locale.
-assert.equal(contributionTag({ date: "2026-01-15", count: 12 }), "12 contributions on Thu 15 Jan");
-assert.equal(contributionTag({ date: "2026-01-15", count: 1 }), "1 contribution on Thu 15 Jan");
-assert.equal(contributionTag({ date: "2026-01-15", count: 0 }), "0 contributions on Thu 15 Jan");
-assert.equal(contributionAccessibleTag({ date: "2026-01-15", count: 12 }), "12 contributions on Thursday 15 January");
-assert.equal(contributionAccessibleTag({ date: "2026-01-15", count: 1 }), "1 contribution on Thursday 15 January");
-assert.equal(contributionAccessibleTag({ date: "2026-01-15", count: 0 }), "0 contributions on Thursday 15 January");
+// Month labels are written by the site, the same in every locale.
 assert.deepEqual([0, 1, 2, 3, 4, 40].map(contributionLevel), [0, 1, 2, 3, 4, 4]);
 assert.deepEqual(createContributionCalendar(quietYear).monthLabels.map(({ label }) => label).filter((label) => /^(Jun|Jul)$/.test(label)), ["Jun", "Jul"]);
 

@@ -183,6 +183,9 @@ export type CaseStudySlug = Extract<(typeof entries)[number], { links: { caseStu
 /** The catalogue as the general `Project` list that pages and checks read. */
 export const projects: readonly Project[] = entries;
 
+/** The same list, each project knowing its slug is one of the catalogue's: the archive picks each one's scene by it. */
+export const catalogue: readonly (Project & { slug: ProjectSlug })[] = entries;
+
 /** The featured projects, by slug, in the order they are shown. At most three. */
 export const featuredSlugs: readonly ProjectSlug[] = ["threshold", "argus-risk", "flowtime"];
 
@@ -191,14 +194,21 @@ export const MAX_FEATURED = 3;
 /** The homepage lists at most this many projects after the featured ones; the rest is on /things-i-make behind "Everything I’ve built". */
 export const HOMEPAGE_INDEX_ROWS = 10;
 
+/** A project opens at its case study, else its live site, else its code. */
+export function projectHref({ slug, links }: Project): string {
+  const href = links.caseStudy ?? links.live ?? links.code;
+  if (!href) throw new Error(`Project "${slug}" has no link; catalogueProblems requires one.`);
+  return href;
+}
+
 /** The featured projects, in the order of `featured`. Slugs not in the catalogue are skipped. */
 export function featuredProjects(catalogue: readonly Project[], featured: readonly string[]): Project[] {
   return featured.flatMap((slug) => catalogue.filter((project) => project.slug === slug));
 }
 
 /** Everything that isn't featured, newest year first; ties keep the catalogue's order. */
-export function projectIndex(catalogue: readonly Project[], featured: readonly string[]): Project[] {
-  return catalogue
+export function projectIndex<P extends Project>(list: readonly P[], featured: readonly string[]): P[] {
+  return list
     .filter((project) => !featured.includes(project.slug))
     .map((project, position) => ({ project, position }))
     .sort((a, b) => b.project.year - a.project.year || a.position - b.position)

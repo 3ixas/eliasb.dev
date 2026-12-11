@@ -22,11 +22,12 @@ test.describe("The simulation", () => {
     await page.goto(page_);
   });
 
-  test("it sits under The role, on a panel in BNP Paribas's colour, with its heading, and appears nowhere else", async ({ page }) => {
-    const sim = page.locator("section#the-role .story-fig__panel .sim");
+  test("it sits under The role, on a field in BNP Paribas's colour, with its heading, and appears nowhere else", async ({ page }) => {
+    const scene = page.locator("section#the-role + .scene--sim");
+    const sim = scene.locator(".field--bnp .sim");
     await expect(sim).toHaveCount(1);
     await expect(sim.getByRole("heading", { level: 3 })).toHaveText(simulationCopy.title);
-    await expect(sim).toHaveAccessibleName(simulationCopy.title);
+    await expect(scene).toHaveAccessibleName(simulationCopy.title);
     for (const other of ["/", "/work/joveen", "/work/optegra"]) {
       await page.goto(other);
       await expect(page.locator(".sim")).toHaveCount(0);
@@ -35,8 +36,8 @@ test.describe("The simulation", () => {
 
   test("the simulation: its bins sum to the number of paths, the price line sits at the mean of the endpoints, and it says it is illustrative", async ({ page }) => {
     const sim = page.locator(".sim");
-    await expect(sim).toHaveAccessibleDescription(/^Illustrative simulated paths/);
-    await expect(sim.locator("figcaption")).toHaveText(simulationCopy.caption);
+    await expect(page.locator(".scene--sim")).toHaveAccessibleDescription(/^Illustrative simulated paths/);
+    await expect(page.locator(".scene--sim > figcaption")).toHaveText(simulationCopy.caption);
     await expect(sim.locator(".sim__price")).toHaveText(simulationCopy.price);
     await expect(sim.locator(".sim__x")).toHaveText([simulationCopy.start, simulationCopy.end]);
     await sim.scrollIntoViewIfNeeded();
@@ -133,6 +134,23 @@ test.describe("The simulation, arriving", () => {
   });
 });
 
+/**
+ * The simulation's field, centred and whole. Its scene assembles frame by frame, and a paused clock holds the frames, so
+ * the clock is stepped until the field has finished: a field still clipping its edge would take the press (WebKit
+ * hit-tests the clip).
+ */
+const assembled = async (page: Page) => {
+  await page.locator(".scene--sim .field").evaluate((field) => field.scrollIntoView({ block: "center", behavior: "instant" }));
+  // Focus inside an unassembled thing finishes it, as a keyboard user's would.
+  await page.locator(".scene--sim .sim__step").first().focus();
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(50);
+      return page.locator(".scene--sim .field").getAttribute("data-asm-state");
+    })
+    .toBe("whole");
+};
+
 test.describe("The simulation's controls", () => {
   const step = (page: Page, label: string) => page.locator(".sim__step", { hasText: new RegExp(`^${label}$`) });
   const again = (page: Page) => page.getByRole("button", { name: simulationCopy.again });
@@ -146,10 +164,10 @@ test.describe("The simulation's controls", () => {
     await settled(page, SIM.paths);
   });
 
-  test("Paths sets 10, 100 or 1,000 walks, updates the live tabular 10th–90th spread readout to the sampled percentile gap, and tells a screen reader paths, price and spread", async ({ page }) => {
+  test("Paths sets 10, 100 or 1,000 walks and updates the live tabular 10th–90th spread readout to the sampled percentile gap, and announces nothing (S10)", async ({ page }) => {
     await expect(page.getByRole("group", { name: simulationCopy.paths }).getByRole("button")).toHaveText(["10", "100", "1,000"]);
     await expect(step(page, "100")).toHaveAttribute("aria-pressed", "true");
-    const spreadEl = page.locator(".sim__spread");
+    const spreadEl = page.locator(".sim__spread:has([data-readout='spread'])");
     await expect(spreadEl.locator(".sim__spread-label")).toHaveText(simulationCopy.spread);
     await expect(spreadEl).toHaveCSS("font-variant-numeric", /tabular-nums/);
     for (const [label, count] of [["10", 10], ["1,000", 1000], ["100", 100]] as const) {
@@ -164,8 +182,8 @@ test.describe("The simulation's controls", () => {
       const per = count >= 1000 ? 10 : 1;
       const dots = await page.locator(".sim__bin").evaluateAll((elements) => elements.map((element) => element.querySelectorAll("i").length));
       expect(dots).toEqual(run.bins.map((walks) => Math.ceil(walks / per)));
-      await expect(spreadEl.locator(".sim__spread-value")).toHaveText(simulationCopy.formatSpread(run.spread));
-      await expect(page.locator(".sim [aria-live='polite']")).toHaveText(simulationCopy.settled(new Intl.NumberFormat("en-GB").format(count), run.change, run.spread));
+      await expect(spreadEl.locator("[data-readout='spread']")).toHaveText(simulationCopy.formatSpread(run.spread));
+      await expect(page.locator(".sim [aria-live='polite']")).toHaveText("");
     }
   });
 
@@ -180,7 +198,9 @@ test.describe("The simulation's controls", () => {
       return Math.abs(element.querySelector(".sim__price")!.getBoundingClientRect().top - (box.top + at * box.height));
     }, run.mean);
     expect(offset).toBeLessThan(1.5);
-    await expect(page.locator(".sim__spread-value")).toHaveText(simulationCopy.formatSpread(run.spread));
+    await expect(page.locator("[data-readout='spread']")).toHaveText(simulationCopy.formatSpread(run.spread));
+    // Run again's settled run is read out (D4).
+    await expect(page.locator(".sim [aria-live='polite']")).toHaveText(simulationCopy.settled(new Intl.NumberFormat("en-GB").format(SIM.paths), run.change, run.spread));
   });
 
   test("the controls are buttons of at least 44 px, in reading order after the plot", async ({ page }, testInfo) => {
@@ -205,7 +225,7 @@ test.describe("The simulation's controls", () => {
     await page.reload();
     await hydrated(page);
     await page.clock.pauseAt(new Date(Date.now() + 60_000));
-    await page.locator(".sim").scrollIntoViewIfNeeded();
+    await assembled(page);
     // One run arrives in full, so every dot has landed, then the same step is pressed again.
     await step(page, "100").click();
     await page.clock.runFor(SIM.arrival * 1.5);
@@ -222,7 +242,7 @@ test.describe("The simulation's controls", () => {
     await page.reload();
     await hydrated(page);
     await page.clock.pauseAt(new Date(Date.now() + 60_000));
-    await page.locator(".sim").scrollIntoViewIfNeeded();
+    await assembled(page);
     await step(page, "10").click();
     await page.clock.runFor(SIM.arrival / 2);
     expect(Number(await plot(page).getAttribute("data-arrived"))).toBeLessThan(10);

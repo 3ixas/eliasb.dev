@@ -24,12 +24,13 @@ const canonicalPages = [
   "/resume",
 ];
 const expectedSitemapUrls = new Set(canonicalPages.map((route) => route === "/" ? "https://www.eliasb.dev" : `https://www.eliasb.dev${route}`));
-// Every page shares with the one card template (docs/design/DESIGN.md, "Share cards"): the archive and the Résumé take the
-// homepage's card, and each case study has its own, so each address carries Next's cache hash.
+// Every page shares a card (docs/design/DESIGN.md, "Share cards and favicon"): the Résumé takes the homepage's, and the
+// archive and each case study have their own, so each address carries Next's cache hash.
 const headlineAlt = "Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own.";
 const caseStudyAlt = "Case study · Elias Bennett";
+const archiveAlt = "Things I make · Elias Bennett";
 const expectedWorkSocialCards = new Map([
-  ["/things-i-make", { title: "Things I make · Elias Bennett", image: "/opengraph-image", alt: headlineAlt }],
+  ["/things-i-make", { title: "Things I make · Elias Bennett", image: "/things-i-make/opengraph-image", alt: archiveAlt }],
   ["/things-i-make/threshold", { title: "Threshold · Elias Bennett", image: "/things-i-make/threshold/opengraph-image", alt: caseStudyAlt }],
   ["/things-i-make/argus-risk", { title: "Argus Risk · Elias Bennett", image: "/things-i-make/argus-risk/opengraph-image", alt: caseStudyAlt }],
   ["/things-i-make/flowtime", { title: "Flowtime · Elias Bennett", image: "/things-i-make/flowtime/opengraph-image", alt: caseStudyAlt }],
@@ -62,48 +63,81 @@ const openerPolicyRoutes = ["/", "/resume"];
 const lanyardTextures = ["/lanyard/webbing.webp", "/lanyard/foil.webp"];
 const lanyardCacheControl = "public, max-age=86400, stale-while-revalidate=604800";
 // The pages with no card of their own, which take the homepage's.
-const headlineCardRoutes = ["/things-i-make", "/resume"];
+const headlineCardRoutes = ["/resume"];
 
 const requiredHomepageSections = ["work", "things-i-make", "how-i-work", "off-the-clock", "say-hello"];
 // A route's JavaScript may grow by this much over its measured baseline in scripts/js-budget.json (gzipped bytes of the scripts its HTML loads).
 const jsBudgetGrowth = 0.1;
 const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(new URL("./js-budget.json", import.meta.url), "utf8"));
 // First-load budgets (#572), held on a Turbopack build, which is what production serves (`--first-load`). Vercel sends
-// brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request; its mobile simulation hits a
-// TCP-window cliff at 43,800 bytes on `/`, and the target there is 42,500. CI builds without GITHUB_SIGNAL_TOKEN, which
-// leaves about 3,300 bytes of GitHub year out of the homepage's HTML, so its limit on `/` sits that far under the target.
-// A route's CSS is every stylesheet its HTML links or preloads.
+// brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request. CI builds without
+// GITHUB_SIGNAL_TOKEN, which leaves about 3,300 bytes of GitHub year out of the homepage's HTML. A route's CSS is every
+// stylesheet its HTML links or preloads. These limits hold the bytes where they are; they are not the speed target.
+// #612 measured that the homepage's Lighthouse LCP is set by when its largest text first paints and by the work before
+// that paint, not by document + CSS bytes (the earlier 42,500-byte target), and Elias retired that target for LCP
+// parity with production, measured by `.github/workflows/lighthouse.yml`. The Take D slices raised `/` and
+// `/things-i-make` with Elias's yes (#597 to #601, #604); #612 lowered `/` to its measurement (CSS 29,565, transfer
+// 56,088) with a little room, and #623 again (CSS 29,482, transfer 56,028), leaving about 500 bytes for the
+// document's live signals. Close-out (#608) deleted the passes and panels parts and lowered both routes again: `/` to
+// CSS 28,768, transfer 55,235, and `/things-i-make` to CSS 22,316, transfer 39,635.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 18_600,
-    maxTransfer: 39_200,
-    requiredCss: [".opening__line", ".otc__section", ".pass__card", ".project-city"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot"],
+    maxCss: 29_000,
+    maxTransfer: 55_800,
+    // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
+    // once the page is up.
+    requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city"],
   },
+  // The timeline, its six pictures and their objects; Work's pictures and the receipt are not on it. The drawn backs load after hydration, as the homepage's do.
   "/things-i-make": {
-    maxCss: 11_500,
-    maxTransfer: 21_200,
-    requiredCss: [".archive__grid"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card"],
+    maxCss: 22_600,
+    maxTransfer: 40_200,
+    requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".ud-thr"],
   },
+  // A case study's opening and its picture, its own object and back, its essay's scenes and its finds; the homepage's
+  // pictures, their objects and backs, and the receipt are the homepage's alone, and the Role stories' scenes are theirs.
   "/things-i-make/threshold": {
-    requiredCss: [".story-open"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".archive__grid"],
+    requiredCss: [".case-open", ".case-field", ".handle", ".thr-jar__fill", ".thr-calc", ".thr-keys", ".essay", ".pile__keys", ".tlink__cells", ".sf__weeks", ".sf__wv"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".jar__fill", ".stream__tags", ".ud-thr", ".case-header", ".working-fig", ".chapter-rail"],
   },
+  "/things-i-make/argus-risk": {
+    requiredCss: [".case-open", ".case-field", ".handle", ".arg-tags", ".arg-from", ".arg-sum", ".essay", ".sf__min", ".sf__lat"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".stream__tags", ".ud-arg", ".argus__row", ".working-fig"],
+  },
+  "/things-i-make/flowtime": {
+    requiredCss: [".case-open", ".case-field", ".handle", ".flo-dial", ".flo-flow__range", ".flo-ratios", ".flo-sweep", ".essay", ".sf__cut", ".sf__tab"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".dial__hand", ".ud-flo", ".ftbreak", ".working-fig"],
+  },
+  // A Role story's essay, its scenes, its object and its finds; the homepage's pictures, their backs and the receipt are
+  // the homepage's alone.
   "/work/bnp-paribas": {
-    requiredCss: [".story-open", ".pass__card", ".sim__plot"],
-    forbiddenCss: [".resume__sheet", ".otc__section", ".opening__line", ".archive__grid"],
+    requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".essay", ".sim__plot", ".handle", ".ud-load", ".hold6", ".runs"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim", ".ud-thr", ".story-open__card"],
   },
+  "/work/joveen": {
+    requiredCss: [".essay", ".handle", ".ud-shop", ".film__frames", ".mods"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
+  },
+  "/work/optegra": {
+    requiredCss: [".essay", ".handle", ".homepage__lens", ".ud-months", ".rate", ".sf__ticket"],
+    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
+  },
+  // The redrawn sheet and its subjects' objects, drawn by the live components (pass.css, things-objects.css); the plates
+  // that place those objects on the homepage and the archive are not on it.
   "/resume": {
-    requiredCss: [".resume__sheet"],
-    forbiddenCss: [".story-open", ".sim__plot", ".otc__section", ".opening__line", ".pass__card", ".archive__grid"],
+    requiredCss: [".resume__strand", ".resume__obj", ".pass--still", ".pass__card", ".jar__glass", ".tag__src", ".dial__face"],
+    forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".plate__pic", ".stream__tags"],
   },
+  // The 404's words, its list and its Visitor pass, hung and turned (not-found.css) over its print (pass.css). The Role
+  // stories' sheet and the old page head are not on it.
   "/nothing-here-at-all": {
     status: 404,
-    requiredCss: [".not-found", ".pass--visitor"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__section", ".opening__line", ".archive__grid"],
+    requiredCss: [".not-found__list", ".visitor__turn", ".visitor__back", ".pass--visitor", ".pass__address"],
+    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".story-open", ".essay", ".page-head__title", ".not-found__pass"],
   },
 };
 const failures = [];
@@ -260,7 +294,7 @@ function verifyHomepage(markup) {
   const navHrefs = hrefs(nav).map(({ href }) => href);
   equal(navHrefs.join("|"), "#work|#things-i-make|#how-i-work|#off-the-clock|#say-hello", "Homepage primary navigation targets");
   const navLabels = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(([, content]) => plainText(content));
-  equal(navLabels.join("|"), "Work|Things I make|How I work|Off the clock|Say hello", "Homepage primary navigation labels");
+  equal(navLabels.join("|"), "Work|Things I make|Where I’m headed|Off the clock|Say hello", "Homepage primary navigation labels");
 
   const pageIds = ids(markup);
   for (const sectionId of requiredHomepageSections) {
@@ -294,10 +328,10 @@ function verifyHomepage(markup) {
   const emailAction = hrefs(helloSection).find(({ href }) => href?.startsWith("mailto:"));
   check(emailAction, "Say hello should keep the email action");
   equal(emailAction?.href, "mailto:eliasthebennett@gmail.com", "The email action should write to Elias");
-  const helloLinks = helloSection.match(/<ul class="say-hello__links"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
+  const helloLinks = helloSection.match(/<ul class="say-hello__things"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] ?? "";
   const cards = [...helloLinks.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
-  // A link's name is its words, before the arrow and the new-tab note.
-  const titleOf = ([, , body]) => plainText(body.split("<span")[0]);
+  // A link's name is its words under its drawn object, before the arrow and the new-tab note.
+  const titleOf = ([, , body]) => plainText(body.match(/class="say-hello__word"[^>]*>([^<]*)/)?.[1] ?? "");
   equal(cards.map(titleOf).join("|"), "Résumé|GitHub|LinkedIn", "The links should be the résumé, GitHub and LinkedIn, in that order");
   const resumeCard = cards.find((card) => titleOf(card) === "Résumé");
   equal(attribute(resumeCard?.[1] ?? "", "href"), "/resume", "Say hello's Résumé should open /resume on this site");
@@ -317,7 +351,8 @@ function verifyHomepage(markup) {
   check(imageTags.some((tag) => (attribute(tag, "srcset") ?? "").includes("/_next/image")), "Homepage imagery should use responsive Next Image sources");
 
   // Nothing from the retired Board, or from the sources dropped before it.
-  check(!/data-board-|data-pin\b|board-surface|data-fixing/.test(markup), "No Board markup should remain on the homepage");
+  // `data-pin` is free again: passes and pictures pins found objects to the Staff pass (Take D 1).
+  check(!/data-board-|board-surface|data-fixing/.test(markup), "No Board markup should remain on the homepage");
   check(!/id="outside-work"|id="about"|id="contact"|id="experiments"/.test(markup), "The Board's section anchors are gone");
   check(!/spotify/i.test(markup), "Nothing from Spotify should remain on the homepage");
   check(!/sleeper|NFL fantasy/i.test(markup), "Nothing from Sleeper or fantasy football should remain on the homepage");
@@ -456,15 +491,17 @@ async function verifyFirstLoadBudget(baseUrl) {
   check(Boolean(firstArchivePreload), "Archive should preload its first screenshot (Threshold) in <head>");
   equal(attribute(firstArchivePreload ?? "", "fetchpriority"), "high", "Archive first screenshot preload fetchpriority");
 
-  const archiveImages = tags(archive.markup, "img");
-  check(archiveImages.length >= 3, "Archive should render its first-screen project screenshots");
-  check(hasImageTarget(archiveImages[0] ?? "", "threshold/answer.webp"), "Archive first image should be Threshold's screenshot");
-  equal(attribute(archiveImages[0] ?? "", "loading"), "eager", "Archive first screenshot loading");
-  equal(attribute(archiveImages[0] ?? "", "fetchpriority"), "high", "Archive first screenshot fetchpriority");
-  for (const index of [1, 2]) {
-    equal(attribute(archiveImages[index] ?? "", "loading"), "eager", `Archive screenshot #${index + 1} loading`);
-    equal(attribute(archiveImages[index] ?? "", "fetchpriority"), "low", `Archive screenshot #${index + 1} fetchpriority`);
-  }
+  // Threshold's three screenshots open the archive, eagerly: the answer it shows first at high priority, the two its link
+  // keys bring in at low.
+  const archiveImages = tags(archive.markup, "img").slice(0, 3);
+  check(archiveImages.length === 3, "Archive should render Threshold's three screenshots first");
+  archiveImages.forEach((tag, index) => {
+    const answer = hasImageTarget(tag, "threshold/answer.webp");
+    check(hasImageTarget(tag, "threshold/"), `Archive image #${index + 1} should be one of Threshold's screenshots`);
+    equal(attribute(tag, "loading"), "eager", `Archive screenshot #${index + 1} loading`);
+    equal(attribute(tag, "fetchpriority"), answer ? "high" : "low", `Archive screenshot #${index + 1} fetchpriority`);
+  });
+  check(archiveImages.some((tag) => hasImageTarget(tag, "threshold/answer.webp")), "Archive should show Threshold's answer first");
 }
 
 /** Every card address carries Next's cache hash, so a changed card is fetched again; a page without its own card takes the homepage's. */
@@ -620,6 +657,10 @@ async function verifyNotFound(baseUrl) {
   equal(plainText(heading), "This page doesn’t exist.", "404 heading");
   check(plainText(markup).includes("It’s moved, or it never did. Everything else is where you left it."), "404 line");
   check(hrefs(markup).some(({ href }) => href === "/#work"), "The 404 should link to the homepage's sections");
+  // Prerendered once for every address: the pass is a picture with no address, and its button waits hidden for script.
+  check(markup.includes('aria-label="Visitor. Not on file."'), "The 404's Visitor pass should be named Visitor. Not on file. before script");
+  check(/<button\b[^>]*class="visitor__turn"[^>]*\bhidden=""/.test(markup), "The 404's Visitor pass button should be hidden until script shows it");
+  check(/<div\b[^>]*class="visitor__face visitor__back"[^>]*\binert=""/.test(markup), "The 404's Visitor pass's back should be inert until it is turned");
 }
 
 async function verifyWorkSocialMetadata(baseUrl, document, route) {

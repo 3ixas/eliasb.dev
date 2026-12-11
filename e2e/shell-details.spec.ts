@@ -48,7 +48,7 @@ const arrowGap = (page: Page, selector: string) =>
 test.describe("Shell details: arrows", () => {
   test("the case study's back link and its Live site and Code keep a gap between label and arrow, with no literal space", async ({ page }) => {
     await page.goto("/things-i-make/threshold");
-    for (const selector of [".case-header .story-back", ".case-header__links .pill", ".tlink__open"]) {
+    for (const selector of [".case-open .story-back", ".case-open__act", ".tlink__open"]) {
       await expect.poll(() => arrowGap(page, selector)).toBeGreaterThanOrEqual(3);
       expect(await page.locator(selector).first().evaluate((link) => [...link.childNodes].filter((node) => !(node instanceof Element && node.classList.contains("sr-only"))).map((node) => node.textContent).join(""))).not.toMatch(/[←↗]\s|\s[←↗]/);
     }
@@ -73,8 +73,8 @@ test.describe("Shell details: separators", () => {
   test("a row's line stays inside its row, even at the narrowest width", async ({ page }) => {
     await page.goto("/nothing-here");
     await page.evaluate(() => document.fonts.ready);
-    // The quiet index's metadata lines and rows retired with the 404's in #419; its rows are the shared part now.
-    const rows = page.locator("main .row");
+    // The 404's list: each section's drawing, name and line.
+    const rows = page.locator(".not-found__list a");
     await expect(rows.first()).toBeVisible();
     await expect.poll(() => rows.evaluateAll((all) => all.filter((row) => row.scrollWidth > row.clientWidth).length)).toBe(0);
   });
@@ -112,7 +112,7 @@ test.describe("Shell details: hover and height", () => {
   });
 });
 
-test.describe("Shell details: skip link and greeting", () => {
+test.describe("Shell details: skip link", () => {
   for (const route of ["/", "/work/bnp-paribas", "/things-i-make"]) {
     test(`the skip link on ${route} is at least 44 px tall once focused`, async ({ page, browserName }) => {
       test.skip(browserName === "webkit", "Safari's Tab skips links unless the visitor has turned that on");
@@ -123,36 +123,4 @@ test.describe("Shell details: skip link and greeting", () => {
       expect((await skip.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     });
   }
-
-  test("the greeting keeps its tab stop after the name, has a role, a 44 px hit area and says London's time in a status", async ({ page, browserName }) => {
-    test.skip((page.viewportSize()?.width ?? 0) < 400, "The greeting hides under 400 px");
-    await page.goto("/");
-    const greeting = page.locator(".greeting");
-    const wide = await page.evaluate(() => matchMedia("(hover: hover) and (min-width: 900px)").matches);
-    // Script sets the role for the visitor's screen; the server renders the button.
-    await expect(greeting).toHaveAttribute("role", wide ? "group" : "button");
-    await expect(greeting).toHaveRole(wide ? "group" : "button");
-    if (wide) await expect(greeting).toHaveAccessibleName("Greeting");
-    else await expect(greeting).toHaveAttribute("aria-expanded", "false");
-
-    // The skip link, the name, then the greeting; Safari's Tab passes over links, so there it comes sooner. Never later than the third stop.
-    const stops: string[] = [];
-    for (let tab = 0; tab < 3 && !(await greeting.evaluate((element) => element === document.activeElement)); tab++) {
-      await page.keyboard.press("Tab");
-      stops.push(await page.evaluate(() => document.activeElement?.className || document.activeElement?.tagName || ""));
-    }
-    await expect(greeting).toBeFocused();
-    if (browserName !== "webkit") expect(stops).toEqual(["skip-link", "site-header__name", "greeting"]);
-
-    // Taller than its words: a point 21 px above and below its centre still lands on it.
-    const box = (await greeting.boundingBox())!;
-    const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    for (const dy of [-21, 21]) {
-      expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".greeting"), { x: centre.x, y: centre.y + dy }), `${dy} px from the centre`).toBe(true);
-    }
-
-    // Where it is a button, a key opens London's time; where it is not, focus has already said it.
-    if (!wide) await page.keyboard.press("Enter");
-    await expect(page.locator("[data-site-header]").getByRole("status")).toHaveText(/\d{2}:\d{2}/);
-  });
 });

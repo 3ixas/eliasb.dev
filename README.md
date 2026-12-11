@@ -2,19 +2,19 @@
 
 The source of [eliasb.dev](https://www.eliasb.dev), my personal site: what I build, how I work, and what my time looks like away from the keyboard.
 
-![The homepage at desktop width in the light theme: the headline "I build pricing and risk engines at BNP Paribas, and products of my own." beside my current BNP Paribas staff pass hanging on a green lanyard.](docs/screenshots/passes-and-panels-desktop-light.webp)
+![The homepage at desktop width in the light theme: the headline "I build pricing and risk engines at BNP Paribas, and products of my own." beside my current BNP Paribas staff pass hanging on a green lanyard.](docs/screenshots/passes-and-pictures-desktop-light.webp)
 
-I designed the site as **passes and panels**. The first screen is my opening line and my current **Staff pass** (BNP Paribas), hanging from the header as a real ID card (and in 3D where WebGL 2 is available). After that, each subject has a panel sized by how much it matters, in its own colour, with its proof drawn on it: bars to scale, a simulation, a working slice of a product, or a framed screenshot. The page is complete from its first frame, and nothing moves unless it means something. The terms I use in the code and docs are defined in [`GLOSSARY.md`](GLOSSARY.md), and the design contract is [`docs/design/DESIGN.md`](docs/design/DESIGN.md).
+I designed the site as **passes and pictures**. The first screen is my opening line and my current **Staff pass** (BNP Paribas), hanging from the header as a real ID card you can handle (and in 3D where WebGL 2 is available). After that, each subject is a picture: a drawn scene in its own colour, with its proof drawn to scale, a simulation, or a working slice of the product. Each picture has a small drawn object that turns it over to show what is behind it, and a receipt at the foot of the homepage counts the seven you can find. The page is complete from its first frame, and nothing moves unless it means something. The terms I use in the code and docs are defined in [`GLOSSARY.md`](GLOSSARY.md), and the design contract is [`docs/design/DESIGN.md`](docs/design/DESIGN.md).
 
 | Light | Dark |
 | --- | --- |
-| <img src="docs/screenshots/passes-and-panels-phone-light.webp" alt="The homepage at phone width in the light theme: the opening headline and actions above the BNP Paribas staff pass." width="260"> | <img src="docs/screenshots/passes-and-panels-phone-dark.webp" alt="The homepage at phone width in the dark theme, with the same headline and BNP Paribas staff pass on a near-black page." width="260"> |
+| <img src="docs/screenshots/passes-and-pictures-phone-light.webp" alt="The homepage at phone width in the light theme: the opening headline and actions above the BNP Paribas staff pass." width="260"> | <img src="docs/screenshots/passes-and-pictures-phone-dark.webp" alt="The homepage at phone width in the dark theme, with the same headline and BNP Paribas staff pass on a near-black page." width="260"> |
 
-![The homepage at desktop width in the dark theme, with the opening headline beside the BNP Paribas staff pass on a near-black page.](docs/screenshots/passes-and-panels-desktop-dark.webp)
+![The homepage at desktop width in the dark theme, with the opening headline beside the BNP Paribas staff pass on a near-black page.](docs/screenshots/passes-and-pictures-desktop-dark.webp)
 
 ## How the site changed
 
-I have rebuilt the site five times. Each version below is shown as it stood at its last commit, at 1440 px wide, in its own default theme with its entrance finished. The written design for each of the last three is in [`docs/design/history/`](docs/design/history).
+I have rebuilt the site six times. Each version below is shown as it stood at its last commit, at 1440 px wide, in its own default theme with its entrance finished. The written design for each earlier direction since Stretch is in [`docs/design/history/`](docs/design/history); the live one's is [`docs/design/DESIGN.md`](docs/design/DESIGN.md).
 
 ### V1: the first coding project (January 2025)
 
@@ -46,18 +46,24 @@ A neutral page with one cobalt accent used large, a condensed display face at po
 
 One 600 px reading column, one 300 px margin, rows instead of set pieces, closer looks instead of extra blocks, and a length budget the tests enforce. It made the site calm and focused; the next step was to give the strongest work more room and draw its proof on the page.
 
-### Passes and panels (November 2026 to now)
+### Passes and panels (November to December 2026)
 
-The live site, at the top of this page. The opening hangs the single current BNP Paribas pass, and each subject draws its proof directly on its panel rather than hiding it behind a hover or click. Refined in late November 2026 with full-bleed tonal bands, concentric optical bezels, sticky chapter rails on long-form pages, and a full readiness audit ([`docs/review/APP-AUDIT.md`](docs/review/APP-AUDIT.md)).
+![Passes and panels: the headline "I build pricing and risk engines at BNP Paribas, and products of my own." beside the BNP Paribas staff pass hanging on a green lanyard.](docs/screenshots/history/passes-and-panels.webp)
+
+The opening hung the single current BNP Paribas pass, and each subject drew its proof on a panel sized by how much it mattered, rather than hiding it behind a hover or click. Refined in late November 2026 with full-bleed tonal bands, concentric optical bezels, sticky chapter rails on long-form pages, and a full readiness audit ([`2026-11-25-final-pass/APP-AUDIT.md`](docs/review/2026-11-25-final-pass/APP-AUDIT.md)).
+
+### Passes and pictures (December 2026 to now)
+
+The live site, at the top of this page, built from approved prototypes on its own branch and merged whole. The pass stays; the panels became pictures with objects to find, and the long-form pages became narrow prose between drawn scenes. Its readiness audit is [`docs/review/APP-AUDIT.md`](docs/review/APP-AUDIT.md).
 
 ## What is on the site
 
 | Route | What it is |
 | --- | --- |
 | `/` | The homepage: the opening and current Staff pass, then Work, Things I make, Where I'm headed & How I work, Off the clock, and Say hello. Complete from its first frame. |
-| `/work/bnp-paribas`, `/work/joveen`, `/work/optegra` | Role stories: one page per employer, opening on its coloured hero and hanging Staff pass, with a sticky chapter rail, Problem and Decision cards, to-scale comparisons and BNP Paribas's Monte Carlo simulation. |
-| `/things-i-make` | The Work archive of every project, newest first. `/work` redirects here permanently. |
-| `/things-i-make/threshold`, `/things-i-make/argus-risk`, `/things-i-make/flowtime` | Case studies: an open-ground header above a project-coloured exhibition stage, sticky chapter rail, interactive working figures and a PRD card. |
+| `/work/bnp-paribas`, `/work/joveen`, `/work/optegra` | Role stories: one page per employer, opening on its hanging Staff pass, then narrow prose between drawn scenes in the employer's colour, every number drawn once to scale, and BNP Paribas's Monte Carlo simulation. |
+| `/things-i-make` | The Work archive of every project, newest first, hung on a strand with a drawn tag for each year. `/work` redirects here permanently. |
+| `/things-i-make/threshold`, `/things-i-make/argus-risk`, `/things-i-make/flowtime` | Case studies: the project's own homepage picture, large and playable, then its chapters with drawn scenes, from where it started to what's next. |
 | `/resume` | The résumé sheet, with a committed PDF (`public/Elias-Bennett-Resume.pdf`) that `pnpm verify:resume` keeps in step with the page. |
 | `/index.md`, `/llms.txt` | The homepage as Markdown, and a plain-text guide for language models. |
 | 404 | A custom not-found page with a Visitor pass showing the address asked for and five links back to the homepage. |

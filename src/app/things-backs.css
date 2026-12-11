@@ -1,0 +1,458 @@
+/*
+ * The drawn backs of Things I make's pictures (DESIGN.md "Pictures"; Take D 5): Threshold, Argus Risk and Flowtime, from
+ * the Take D prototype (take-d/take.css). They load with the other backs (work-backs.tsx), after work-backs.css, which
+ * holds the back's frame, its pause until round and the Work pictures' backs.
+ */
+
+/* Threshold: the screen swings open like a door on how it was made. */
+[data-under="threshold"] {
+  --kd: clamp(0, calc(var(--rv, 0) / 0.78), 1);
+  --ke: clamp(0, calc((var(--rv, 0) - 0.55) / 0.45), 1);
+}
+[data-under="threshold"][data-open] .plate__shot {
+  z-index: 5;
+  backface-visibility: hidden;
+  filter: brightness(calc(1 - var(--kd) * 0.4));
+  transform-origin: 0 50%;
+  transform: perspective(1500px) translateY(calc((0.5 - var(--p, 0.5)) * 44px)) rotateY(calc(var(--kd) * -104deg));
+}
+[data-under="threshold"] > .under {
+  clip-path: inset(calc((1 - var(--ke)) * 10%) 0 0 calc((1 - var(--ke)) * 8%) round calc((1 - var(--ke)) * 12px));
+}
+.ud-thr {
+  display: grid;
+  gap: 14px;
+}
+.ud-thr__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.5em;
+  gap: 18px;
+  align-items: center;
+}
+.ud-thr__row > span {
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.ud-thr__stories {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  gap: 4px;
+}
+.ud-thr__stories i {
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+  background: linear-gradient(#a5815e 0 0) 22% 30% / 56% 1.5px no-repeat, linear-gradient(#a5815e 0 0) 22% 52% / 40% 1.5px no-repeat, #f6e7d4;
+}
+.ud-thr__day {
+  position: relative;
+  padding-top: 20px;
+  container-type: inline-size;
+}
+.ud-thr__sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 12px rgb(255 210 122 / 0.9);
+  transform: translateX(calc(100cqw - 13px));
+}
+.ud-thr__slices {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+  height: 18px;
+}
+.ud-thr__slices i {
+  border-radius: 3px;
+  background: #ecc49b;
+}
+.ud-thr__tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.ud-thr__tests i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fe0a8;
+}
+
+/* Argus Risk: the picture wipes away a row at a time, like a price board, onto the services and their stream. */
+[data-under="argus"] > .under {
+  --full: clamp(0, calc((var(--rv, 0) - 0.97) * 40), 1);
+  --w: linear-gradient(#000 0 0);
+  mask: var(--w) 0 0 / calc(clamp(0, var(--rv, 0) * 1.7, 1) * 100%) 12.7%, var(--w) 0 14.286% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.37, 1) * 100%) 12.7%,
+    var(--w) 0 28.571% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.12, 1) * 100%) 12.7%, var(--w) 0 42.857% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.55, 1) * 100%) 12.7%,
+    var(--w) 0 57.143% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.22, 1) * 100%) 12.7%, var(--w) 0 71.429% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.66, 1) * 100%) 12.7%,
+    var(--w) 0 85.714% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.06, 1) * 100%) 12.7%, var(--w) 0 100% / calc(clamp(0, var(--rv, 0) * 1.7 - 0.44, 1) * 100%) 12.7%,
+    linear-gradient(rgb(0 0 0 / var(--full)) 0 0);
+  mask-repeat: no-repeat;
+}
+.ud-arg {
+  display: grid;
+  grid-template: "sims pipe engine push dash" ". . pg . ." / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: 16px 0;
+  align-items: center;
+  font-size: var(--type-small);
+}
+.ud-arg > div {
+  position: relative;
+}
+.ud-arg__sims {
+  grid-area: sims;
+  display: grid;
+  gap: 10px;
+}
+.ud-arg__engine {
+  grid-area: engine;
+}
+.ud-arg__dash {
+  grid-area: dash;
+}
+.ud-arg__pg {
+  grid-area: pg;
+}
+:is(.ud-arg__sims, .ud-arg__engine, .ud-arg__dash, .ud-arg__pg) span {
+  display: block;
+  padding: 10px 8px;
+  border: 1.5px solid rgb(243 245 242 / 0.55);
+  border-radius: 10px;
+  background: rgb(243 245 242 / 0.06);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+.ud-arg__engine span {
+  padding-block: 18px;
+  border-color: #f3f5f2;
+  background: rgb(243 245 242 / 0.14);
+}
+.ud-arg__pg::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 16px;
+  border-left: 1.5px dashed rgb(243 245 242 / 0.6);
+}
+.ud-arg__pipe,
+.ud-arg__push {
+  display: grid;
+  gap: 6px;
+  padding-inline: 8px;
+  text-align: center;
+}
+.ud-arg__pipe {
+  grid-area: pipe;
+}
+.ud-arg__push {
+  grid-area: push;
+}
+:is(.ud-arg__pipe, .ud-arg__push) > span {
+  font-size: var(--type-label);
+  font-weight: 500;
+}
+:is(.ud-arg__pipe, .ud-arg__push) b {
+  position: relative;
+  display: block;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid rgb(243 245 242 / 0.4);
+  border-radius: 999px;
+  background: rgb(243 245 242 / 0.14);
+  container-type: inline-size;
+}
+.ud-arg__push b {
+  height: 4px;
+  overflow: visible;
+  border: 0;
+  background: rgb(243 245 242 / 0.5);
+}
+:is(.ud-arg__pipe, .ud-arg__push) i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #f3f5f2;
+  transform: translateX(calc(var(--k) * 22cqw + 8cqw));
+}
+.ud-arg__push i {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #ffd479;
+  transform: translateX(100cqw);
+}
+
+/* Flowtime: the tomato sweeps the picture away round the clock, onto the same 38 minutes under both timers. */
+[data-under="flowtime"] > .under {
+  --full: clamp(0, calc((var(--rv, 0) - 0.97) * 40), 1);
+  mask: conic-gradient(from 0deg at var(--hx, 15%) var(--hy, 15%), #000 calc(var(--rv, 0) * 272deg), transparent 0), linear-gradient(rgb(0 0 0 / var(--full)) 0 0);
+}
+[data-under="flowtime"] > .under::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg at var(--hx, 15%) var(--hy, 15%), transparent calc(var(--rv, 0) * 272deg - 1.2deg), rgb(224 160 124 / 0.95) 0 calc(var(--rv, 0) * 272deg), transparent 0);
+  opacity: clamp(0, min(calc(var(--rv, 0) * 12), calc((1 - var(--rv, 0)) * 12)), 1);
+  pointer-events: none;
+}
+.ud-flo {
+  display: grid;
+  gap: 16px;
+}
+.ud-flo__row {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  gap: 6px 14px;
+  align-items: center;
+}
+.ud-flo__row > span:first-child {
+  grid-row: span 2;
+  align-self: start;
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 26px;
+}
+.ud-flo__ticks {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+}
+.ud-flo__ticks i {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 6px;
+  border-radius: 1px;
+  background: #f3f5f2;
+  transform-origin: 50% 100%;
+}
+.ud-flo__ticks i.is-lost {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(243 245 242 / 0.38);
+}
+.ud-flo__ticks i.is-break {
+  background: #e0a07c;
+}
+.ud-flo__ticks i.is-first {
+  margin-left: 8px;
+}
+.ud-flo__ticks i.is-cut {
+  position: relative;
+  margin-left: 7px;
+}
+.ud-flo__ticks i.is-cut::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -5px;
+  bottom: -5px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: #ff8a75;
+}
+.ud-flo__row b,
+.ud-flo__note {
+  margin: 0;
+  font-size: var(--type-label);
+  font-weight: 500;
+  color: rgb(243 245 242 / 0.86);
+  text-wrap: balance;
+}
+
+/* Each selector's part is in :where(), so work-backs.css's pause until the back is round outranks it. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-open] > .under :where(.ud-thr__stories i) {
+    animation: ud-card 0.3s ease both;
+    animation-delay: calc(var(--k) * 22ms);
+  }
+  [data-open] > .under :where(.ud-thr__sun) {
+    animation: ud-sun 2.4s ease-in-out 1.2s both;
+  }
+  [data-open] > .under :where(.ud-thr__slices i) {
+    animation: ud-card 0.2s ease both;
+    animation-delay: calc(1.2s + var(--k) * 0.17s);
+  }
+  [data-open] > .under :where(.ud-thr__tests i) {
+    animation: ud-card 0.2s ease both;
+    animation-delay: calc(3.4s + var(--k) * 6ms);
+  }
+  [data-open] > .under :where(.ud-arg__pipe i) {
+    animation: ud-flow 2.5s linear 2;
+    animation-delay: calc(var(--k) * -0.5s);
+  }
+  [data-open] > .under :where(.ud-arg__engine span) {
+    animation: ud-pulse 1s ease-out 3;
+  }
+  [data-open] > .under :where(.ud-arg__push i) {
+    animation: ud-push 1s ease-in 3;
+  }
+  [data-open] > .under :where(.ud-flo__ticks i) {
+    animation: flo-tick 0.14s ease both;
+    animation-delay: calc(var(--row) + var(--k) * 40ms);
+  }
+  [data-open] > .under :where(.ud-flo__row b) {
+    animation: flo-in 0.4s ease both;
+    animation-delay: calc(var(--row) + var(--n) * 40ms);
+  }
+  .ud-flo__row--pom {
+    --row: 0.4s;
+    --n: 31;
+  }
+  .ud-flo__row--flow {
+    --row: 2.1s;
+    --n: 46;
+  }
+}
+@keyframes ud-card {
+  from {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+}
+@keyframes ud-sun {
+  from {
+    transform: none;
+  }
+}
+@keyframes ud-flow {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(calc(100cqw + 10px));
+  }
+}
+@keyframes ud-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(243 245 242 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgb(243 245 242 / 0);
+  }
+}
+@keyframes ud-push {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(100cqw);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100cqw);
+  }
+}
+@keyframes flo-tick {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+}
+@keyframes flo-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 720px) {
+  .ud-thr {
+    gap: 8px;
+  }
+  .ud-thr__row {
+    grid-template-columns: minmax(0, 1fr) 7.6em;
+    gap: 10px;
+  }
+  .ud-thr__row > span {
+    font-size: var(--type-label);
+  }
+  .ud-thr__stories,
+  .ud-thr__tests {
+    gap: 2px;
+  }
+  .ud-thr__tests i {
+    width: 4px;
+    height: 4px;
+  }
+  .ud-arg {
+    grid-template: "sims sims sims" "pipe pipe pipe" "engine push dash" "pg . ." / minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 10px 0;
+    font-size: var(--type-label);
+  }
+  .ud-arg__sims {
+    grid-template-columns: 1fr 1fr;
+  }
+  :is(.ud-arg__sims, .ud-arg__engine, .ud-arg__dash, .ud-arg__pg) span {
+    padding: 6px;
+  }
+  .ud-arg__engine span {
+    padding-block: 8px;
+  }
+  .ud-arg__pg::before {
+    height: 10px;
+  }
+  .ud-flo {
+    gap: 10px;
+  }
+  .ud-flo__row {
+    grid-template-columns: 5.4em minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  .ud-flo__row > span:first-child {
+    font-size: var(--type-label);
+    line-height: 20px;
+  }
+  .ud-flo__ticks {
+    gap: 1.5px;
+    height: 20px;
+  }
+  .ud-flo__ticks i:is(.is-first, .is-cut) {
+    margin-left: 5px;
+  }
+  .ud-flo__ticks i.is-cut::before {
+    left: -4.5px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ud-thr__stories i,
+  .ud-thr__slices i,
+  .ud-thr__tests i,
+  .ud-thr__sun,
+  :is(.ud-arg__pipe, .ud-arg__push) i,
+  .ud-arg__push b,
+  .ud-flo__ticks i,
+  .ud-flo__ticks i.is-cut::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .ud-thr__tests i,
+  .ud-thr__sun,
+  .ud-arg__push i,
+  .ud-flo__ticks i.is-break,
+  .ud-flo__ticks i.is-cut::before {
+    background: Highlight;
+  }
+  .ud-flo__ticks i.is-lost {
+    background: Canvas;
+    outline: 1px solid GrayText;
+    outline-offset: -1px;
+  }
+}

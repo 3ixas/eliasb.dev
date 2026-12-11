@@ -1,328 +1,367 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { SIM, simulate, statsOf } from "../src/components/site/simulation-model";
+import { findKeys, finds, foundLine, objectName, receiptCopy } from "../src/content/stretch/finds";
 import { roleStories } from "../src/content/stretch/role-stories";
+import { simulationCopy } from "../src/content/stretch/simulation-copy";
 import { passRecords } from "../src/content/stretch/staff-pass";
-import { comparisonRow, workPanels } from "../src/content/stretch/work-panels";
-import { drawn, expectDrawn } from "./support/measure";
-import { shown } from "./support/roll";
+import { workObjects } from "../src/content/stretch/work-picture-facts";
+import { storyLink, workPictures } from "../src/content/stretch/work-pictures";
+import { expectMarksShow } from "./support/forced-colors";
+import { expectEndState } from "./support/reduced-motion";
 import { renderedContrast } from "./support/rendered-contrast";
+import { expectStableUnderResize } from "./support/resize";
 
 /*
- * Work (docs/design/DESIGN.md "The homepage, in order" 3 and "Figures", R-13 to R-15, R-45): the title and subheading,
- * BNP Paribas's panel with its translucent stat well and two drawn unit comparisons (its simulation is simulation.spec.ts),
- * then Joveen and Optegra side by side with a display figure and a compact three-metric tray each.
+ * Work (docs/design/DESIGN.md "The homepage, in order" 3, "Pictures", "Finds"; Take D 4): three pictures in a staggered
+ * gallery, BNP Paribas's running its pricing engine, each with an object that turns it to a drawn back and is found the
+ * first time; and the visit's receipt above Say hello, which reads the same state as the pass. Loaded with reduced
+ * motion (the config's default) unless a test says otherwise.
  */
 
-const section = (page: Page) => page.locator("section#work");
 const slugs = ["bnp-paribas", "joveen", "optegra"] as const;
-const panel = (page: Page, slug: string) => page.locator(`#${slug}`);
+const work = (page: Page) => page.locator("section#work");
+const plate = (page: Page, slug: (typeof slugs)[number]) => work(page).locator(`article#${slug}`);
+const handle = (page: Page, slug: (typeof slugs)[number], open = false) => plate(page, slug).getByRole("button", { name: objectName(workObjects[slug].subject, open), exact: true });
+const receipt = (page: Page) => page.locator(".receipt");
+const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
-const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
-const settled = (page: Page) => page.evaluate(() => document.fonts.ready.then(() => true));
-const hydrated = (page: Page) =>
-  page.waitForFunction(() => {
-    const element = document.querySelector("#joveen .roll");
-    return !!element && Object.keys(element).some((key) => key.startsWith("__reactProps$"));
-  });
+/** Again's first run: the next seed on from the opening's, a thousand walks. */
+const NEXT_SEED = 7919;
+/** Each object answers a press only once React has attached its handler. */
+const hydrated = async (page: Page) => {
+  for (const slug of slugs) {
+    await expect.poll(() => handle(page, slug).evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+  }
+};
+/** Every picture turned to its back, each back's drawing loaded and shown. */
+const openAll = async (page: Page) => {
+  for (const slug of slugs) {
+    await handle(page, slug).click();
+    await expect(plate(page, slug).locator(".under .ud").first()).toBeVisible();
+  }
+};
+const { optegra: optegraPicture } = workPictures;
 
-test.describe("Work: the panels", () => {
+test.describe("Work's pictures", () => {
   test.beforeEach(async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await hydrated(page);
   });
 
-  test("the title and its subheading, then BNP Paribas, Joveen and Optegra, each named one level below Work with its role and dates", async ({ page }) => {
-    await expect(section(page).getByRole("heading", { level: 2 }).first()).toHaveText(workPanels.heading);
-    await expect(section(page).locator(".work__subheading")).toHaveText(workPanels.subheading);
-    const names = section(page).locator(".panel h3");
-    await expect(names).toHaveText(slugs.map((slug) => passRecords[slug].short));
+  test("a heading and no subheading, then the three pictures in order, each with its name, role and dates, figures and story link", async ({ page }) => {
+    await expect(work(page).getByRole("heading", { level: 2 })).toHaveText(workPictures.heading);
+    await expect(work(page).locator(".section__note")).toHaveCount(0);
+    await expect(work(page).locator("article.plate")).toHaveCount(3);
+    expect(await work(page).locator("article.plate").evaluateAll((all) => all.map((element) => element.id))).toEqual([...slugs]);
     for (const slug of slugs) {
-      await expect(panel(page, slug).getByRole("heading", { level: 3 })).toHaveText(passRecords[slug].short);
-      await expect(panel(page, slug).locator(".panel__meta")).toHaveText(`${roleStories[slug].role}${roleStories[slug].dates}`);
-      const link = panel(page, slug).getByRole("link");
-      await expect(link).toHaveCount(1);
-      await expect(link).toHaveAccessibleName(`The ${passRecords[slug].short} story`);
+      const { role, dates } = roleStories[slug];
+      await expect(plate(page, slug).getByRole("heading", { level: 3 })).toHaveText(passRecords[slug].short);
+      await expect(plate(page, slug).locator(".plate__meta")).toHaveText(`${role} · ${dates}`);
+      const link = plate(page, slug).locator("a.plate__link");
+      await expect(link).toHaveText(storyLink(passRecords[slug].short));
       await expect(link).toHaveAttribute("href", `/work/${slug}`);
     }
-  });
-
-  test("BNP Paribas is full width; Joveen and Optegra sit side by side from 720 px and stack under it", async ({ page }) => {
-    const [bnp, joveen, optegra] = await Promise.all(slugs.map((slug) => boxOf(panel(page, slug))));
-    expect(joveen.y).toBeGreaterThan(bnp.y + bnp.height);
-    if (width(page) >= 720) {
-      expect(Math.abs(joveen.y - optegra.y)).toBeLessThan(1);
-      expect(Math.abs(joveen.width + optegra.width + 16 - bnp.width)).toBeLessThan(2);
-    } else {
-      expect(optegra.y).toBeGreaterThan(joveen.y + joveen.height);
-      expect(Math.abs(joveen.width - bnp.width)).toBeLessThan(1);
+    const { bnp, joveen, optegra } = workPictures;
+    await expect(plate(page, "bnp-paribas").locator(".plate__line")).toHaveText(`${bnp.figure.value} ${bnp.figure.label}`);
+    for (const comparison of bnp.comparisons) {
+      await expect(plate(page, "bnp-paribas").getByRole("img", { name: comparison.description, exact: true })).toHaveCount(1);
     }
+    const lap = plate(page, "joveen").getByRole("img", { name: joveen.latency.description, exact: true });
+    expect(squash(await lap.innerText())).toBe(squash(`${joveen.latency.title} ${joveen.latency.before.name} ${joveen.latency.before.value} ${joveen.latency.after.name} ${joveen.latency.after.value}`));
+    await expect(plate(page, "joveen").getByRole("img", { name: joveen.filmstrip.description, exact: true })).toContainText(joveen.filmstrip.value);
+    const iris = plate(page, "optegra").getByRole("img", { name: optegra.vitals.description, exact: true });
+    // The Optegra figure reads "Core Web Vitals pass rate · Before 62% · After 88%" (S4).
+    expect(squash(await iris.innerText())).toBe("Core Web Vitals pass rate Before 62% After 88%");
   });
 
-  test("BNP Paribas's panel holds its translucent stat well and two comparisons, and nothing else at display size but the employer's name", async ({ page }) => {
-    const bnp = panel(page, "bnp-paribas");
-    const well = bnp.locator(".work-bnp__figure");
-    await expect(well.locator(".figure__words")).toHaveText(workPanels.bnp.figure.value);
-    await expect(well.locator(".figure__label")).toHaveText(workPanels.bnp.figure.label);
-    await expect(well).toHaveCSS("background-color", "rgba(255, 255, 255, 0.22)");
-    await expect(well).toHaveCSS("border-top-width", "1px");
-    await expect(well).toHaveCSS("border-top-left-radius", "16px");
-    // Its simulation is on its Role story (#457).
-    await expect(bnp.locator("figure")).toHaveCount(0);
-    await expect(bnp.locator(".work-bnp__comparisons li")).toHaveCount(2);
-    const display = await bnp.evaluate((element) =>
-      [...element.querySelectorAll("*")].filter((node) => node.childElementCount === 0 && node.textContent?.trim() && !node.matches(".panel__name") && parseFloat(getComputedStyle(node).fontSize) >= 24).map((node) => node.textContent),
-    );
-    expect(display).toEqual([workPanels.bnp.figure.value]);
-  });
-
-  test("each comparison names both sides and writes their values, drawn in its own unit from the Role story's amounts", async ({ page }) => {
-    const story = roleStories["bnp-paribas"];
-    const items = panel(page, "bnp-paribas").locator(".work-bnp__comparisons li");
-    const drawings = await drawn(panel(page, "bnp-paribas"), ".work-bnp__comparisons li");
-    for (const [index, comparison] of workPanels.bnp.comparisons.entries()) {
-      const row = comparisonRow(story, comparison)!;
-      await expect(items.nth(index).getByRole("heading", { level: 4 })).toHaveText(row.what);
-      for (const side of [comparison.before, comparison.after]) {
-        await expect(items.nth(index)).toContainText(side.name);
-        await expect(items.nth(index)).toContainText(side.value);
-      }
-      expectDrawn(drawings[index], row, row.what);
-    }
-    // Ten working days against two; 30–40 minutes against under 5, on one scale of 40 (R-14).
-    expect(drawings[0].days).toEqual([10, 2]);
-    expect(drawings[1].minutes).toEqual([
-      { on: 30, range: 10, scale: 40 },
-      { on: 0, range: 5, scale: 40 },
-    ]);
-  });
-
-  test("Joveen and Optegra each show a display figure and its label, a compact three-metric tray from content, and the link to the story", async ({ page }) => {
-    await settled(page);
-    for (const { slug, figure, pairs } of workPanels.roles) {
-      const card = panel(page, slug);
-      const evidence = roleStories[slug].evidence[figure.evidence];
-      await expect.poll(() => shown(card.locator(".figure__value"))).toBe(evidence.value);
-      await expect(card.locator(".figure__label")).toHaveText(evidence.label);
-      const tray = card.locator(".work-metrics");
-      await expect(tray).toHaveCSS("background-color", "rgba(0, 0, 0, 0.22)");
-      await expect(tray).toHaveCSS("border-top-width", "1px");
-      await expect(tray).toHaveCSS("border-top-left-radius", "16px");
-      await expect(card.locator(".measure-pair")).toHaveCount(0);
-      const items = tray.locator(".work-metric");
-      await expect(items).toHaveCount(3);
-      for (const [index, pair] of pairs.entries()) {
-        await expect(items.nth(index).locator(".work-metric__value")).toHaveText(pair.value);
-        await expect(items.nth(index).locator(".work-metric__label")).toHaveText(pair.what);
-      }
-      const trayBox = await boxOf(tray);
-      const boxes = await Promise.all([0, 1, 2].map((index) => boxOf(items.nth(index))));
-      for (const box of boxes) {
-        expect(box.x, `${slug}: metric stays inside tray left`).toBeGreaterThanOrEqual(trayBox.x - 1);
-        expect(box.x + box.width, `${slug}: metric stays inside tray right`).toBeLessThanOrEqual(trayBox.x + trayBox.width + 1);
-      }
-      if (trayBox.width >= 360) {
-        for (let index = 1; index < boxes.length; index++) {
-          expect(Math.abs(boxes[index].y - boxes[0].y), `${slug}: metrics sit in one three-column row`).toBeLessThan(1);
-          expect(boxes[index].x, `${slug}: metrics flow left to right`).toBeGreaterThan(boxes[index - 1].x);
-        }
-      } else {
-        for (let index = 1; index < boxes.length; index++) {
-          expect(boxes[index].y, `${slug}: narrow tray stacks metrics into clean rows`).toBeGreaterThanOrEqual(boxes[index - 1].y + boxes[index - 1].height - 1);
-        }
-      }
-    }
-  });
-
-  test("without script every panel's text, the histogram and the price line are there", async ({ page }) => {
-    await page.route("**/*.js", (route) => route.abort());
-    await page.reload();
-    for (const slug of slugs) await expect(panel(page, slug)).toBeVisible();
-    // The simulation is on BNP Paribas's Role story, not the homepage (#457).
-    await expect(page.locator(".sim")).toHaveCount(0);
-    for (const { pairs } of workPanels.roles) for (const pair of pairs) await expect(section(page)).toContainText(pair.value);
-  });
-
-  test("the BNP Paribas staff pass in the opening lands on its employer's panel", async ({ page }) => {
-    await page.locator('.opening a.pass[href="#bnp-paribas"]').click();
-    await expect(page).toHaveURL(/#bnp-paribas$/);
-    await expect(panel(page, "bnp-paribas")).toBeInViewport();
-  });
-
-  test("a Role story's ← Work lands on this section, its heading on screen", async ({ page }) => {
-    await page.goto("/work/bnp-paribas");
-    await page.locator("article").getByRole("link", { name: "Work", exact: true }).first().click();
-    await expect(page).toHaveURL(/\/#work$/);
-    await expect(page.locator("#work h2")).toBeInViewport();
-  });
-
-  test("every in-page anchor exists, and no link points at a retired one", async ({ page }) => {
-    const hrefs = await page.locator("a[href]").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
-    expect(hrefs.filter((href) => href.includes("where-ive-been"))).toEqual([]);
-    for (const href of hrefs.filter((href) => href.startsWith("#") && href.length > 1)) await expect(page.locator(`[id="${href.slice(1)}"]`), href).toHaveCount(1);
-  });
-
-  test("the mini passes, enamel pins and employer rows are gone from Work", async ({ page }) => {
-    await expect(section(page).locator(".pass")).toHaveCount(0);
-  });
-
-  test("it fits the screen, nothing is under 13 px, and the links are 44 px targets", async ({ page }) => {
-    await settled(page);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const sizes = await section(page)
-      .locator(".panel")
-      .evaluateAll((panels) => panels.flatMap((element) => [...element.querySelectorAll("*")].filter((node) => node.childElementCount === 0 && node.textContent?.trim() && !node.closest("[hidden]")).map((node) => parseFloat(getComputedStyle(node).fontSize))));
-    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(13);
-    for (const link of await section(page).locator(".panel a").all()) expect((await boxOf(link)).height).toBeGreaterThanOrEqual(44);
+  test("the gallery staggers: from 1025 px BNP Paribas's and Optegra's pictures sit left of their words and Joveen's right; narrower, each picture sits over its words", async ({ page }) => {
+    const boxes = (slug: (typeof slugs)[number]) => Promise.all([plate(page, slug).locator(".plate__pic").boundingBox(), plate(page, slug).locator(".plate__text").boundingBox()]);
     for (const slug of slugs) {
-      const box = await boxOf(panel(page, slug));
-      expect(box.x + box.width).toBeLessThanOrEqual(width(page));
+      const [picture, text] = await boxes(slug);
+      if (width(page) >= 1025) {
+        if (slug === "joveen") expect(picture!.x, slug).toBeGreaterThanOrEqual(text!.x + text!.width - 1);
+        else expect(text!.x, slug).toBeGreaterThanOrEqual(picture!.x + picture!.width - 1);
+      } else {
+        expect(text!.y + text!.height, slug).toBeGreaterThan(picture!.y + picture!.height);
+      }
     }
   });
 
-  test("a story link is a keyboard stop with the panel's ink as its ring", async ({ page, browserName }) => {
-    test.skip(browserName === "webkit", "Safari does not Tab to links by default");
-    const link = panel(page, "joveen").getByRole("link");
-    await link.focus();
-    await page.keyboard.press("Shift+Tab");
-    await page.keyboard.press("Tab");
-    await expect(link).toBeFocused();
-    const [style, ink] = await link.evaluate((element) => [getComputedStyle(element).outline, getComputedStyle(element.closest(".panel")!).color]);
-    expect(style).toContain(ink);
-    expect(style).toContain("2px");
+  test("no picture says instant rollback", async ({ page }) => {
+    expect(await page.locator("body").innerText()).not.toMatch(/instant rollback/i);
+  });
+
+  test("the BNP Paribas engine shows its thousand with the readout in live units; Run again runs a new set, settles and says so once", async ({ page }) => {
+    const picture = plate(page, "bnp-paribas");
+    const values = picture.locator(".readout dd");
+    await expect(picture.locator(".readout dt")).toHaveText([simulationCopy.paths, simulationCopy.price, simulationCopy.spread]);
+    const opening = statsOf(simulate(SIM.seed, 1000), 1000);
+    await expect(values).toHaveText(["1,000", simulationCopy.formatPrice(opening.change), simulationCopy.formatSpread(opening.spread)]);
+    await expect(picture.getByRole("img", { name: workPictures.bnp.simulation.description, exact: true })).toHaveCount(1);
+    await expect(picture.locator(".readout-mark")).toHaveText(workPictures.bnp.simulation.mark);
+    const live = picture.locator("[aria-live='polite']");
+    // The scroll and the load say nothing.
+    await expect(live).toHaveText("");
+    await expect(receipt(page).locator(".receipt__part").first()).toHaveText(receiptCopy.paths("1,000"));
+
+    await picture.getByRole("button", { name: simulationCopy.again, exact: true }).click();
+    const next = statsOf(simulate((SIM.seed + NEXT_SEED) >>> 0, 1000), 1000);
+    await expect(live).toHaveText(simulationCopy.settled("1,000", next.change, next.spread));
+    await expect(values).toHaveText(["1,000", simulationCopy.formatPrice(next.change), simulationCopy.formatSpread(next.spread)]);
+    await expect(receipt(page).locator(".receipt__part").first()).toHaveText(receiptCopy.paths("2,000"));
+  });
+
+  test("each object is a 44 px button named for its picture, and turns it from the keyboard: Enter shows the back and finds it once, Escape turns it back to the object", async ({ page }) => {
+    const found = receipt(page).locator(".receipt__found");
+    await expect(found).toHaveText(receiptCopy.found(0));
+    for (const [index, slug] of slugs.entries()) {
+      const object = handle(page, slug);
+      const box = (await object.boundingBox())!;
+      expect(Math.min(box.width, box.height), slug).toBeGreaterThanOrEqual(44);
+      await expect(object).toHaveAttribute("aria-expanded", "false");
+      await object.focus();
+      await page.keyboard.press("Enter");
+      const turned = handle(page, slug, true);
+      await expect(turned).toHaveAttribute("aria-expanded", "true");
+      await expect(turned).toBeFocused();
+      const name = finds.find(({ key }) => key === workObjects[slug].find)!.name;
+      await expect(plate(page, slug).locator(".plate__pic [role='status']")).toHaveText(foundLine(name, index + 1));
+      // The back is shown and drawn; the front is out of reach while it is.
+      const back = plate(page, slug).locator(".under");
+      await expect(back).toBeVisible();
+      await expect(back.locator(".under__h")).toHaveText(workPictures[slug === "bnp-paribas" ? "bnp" : slug].back.heading);
+      await expect(plate(page, slug).locator(".turn__front")).toHaveAttribute("inert", "");
+      await expect(found).toHaveText(receiptCopy.found(index + 1));
+      await page.keyboard.press("Escape");
+      await expect(object).toHaveAttribute("aria-expanded", "false");
+      await expect(object).toBeFocused();
+      await expect(back).toBeHidden();
+      await expect(plate(page, slug).locator(".turn__front")).not.toHaveAttribute("inert", "");
+    }
+    // Found once: turned again, nothing more is said or counted.
+    await handle(page, "joveen").click();
+    await expect(plate(page, "joveen").locator(".plate__pic [role='status']")).toHaveText(foundLine("stopwatch", 2));
+    await expect(found).toHaveText(receiptCopy.found(3));
+  });
+
+  test("each back is described, Optegra's prints its figures, the labels show over 720 px, and a press on the back turns it back", async ({ page }) => {
+    await openAll(page);
+    for (const slug of slugs) {
+      const back = workPictures[slug === "bnp-paribas" ? "bnp" : slug].back;
+      await expect(plate(page, slug).locator(".under").getByRole("img", { name: back.description, exact: true }), slug).toHaveCount(1);
+      if (slug !== "joveen") await expect(plate(page, slug).locator(".under dl"), slug).toBeVisible({ visible: width(page) > 720 });
+    }
+    const back = plate(page, "optegra").locator(".under");
+    const { passing, changes } = optegraPicture.back;
+    // "Core Web Vitals passing {88%}", and the two changes, −30% and +15% (D5).
+    expect(squash(await back.locator(".ud-opt").innerText())).toBe(squash(`${passing.value} ${passing.label} ${changes.map(({ what, value }) => `${what} ${value}`).join(" ")}`));
+    await back.click();
+    await expect(handle(page, "optegra")).toHaveAttribute("aria-expanded", "false");
+    await expect(back).toBeHidden();
+  });
+
+  test("the visit's set is one state: the receipt, the pass's back and its sockets agree, and they carry across a reload", async ({ page }) => {
+    await handle(page, "bnp-paribas").click();
+    await handle(page, "optegra").click();
+    const pass = page.locator(".opening .pass").first();
+    await expect(pass).toHaveAccessibleDescription(/, 2 found\.$/);
+    const sockets = receipt(page).locator(".sockets i");
+    await expect(sockets).toHaveCount(findKeys.length);
+    await expect(sockets.and(page.locator("[data-on]"))).toHaveCount(2);
+    await page.reload();
+    await hydrated(page);
+    await expect(receipt(page).locator(".receipt__found")).toHaveText(receiptCopy.found(2));
+    await expect(pass).toHaveAccessibleDescription(/, 2 found\.$/);
+    expect(await sockets.evaluateAll((all) => all.map((socket) => socket.hasAttribute("data-on")))).toEqual(findKeys.map((key) => key === "chip" || key === "eye"));
+    // Already found, so the object says nothing this visit.
+    await handle(page, "bnp-paribas").click();
+    await expect(handle(page, "bnp-paribas", true)).toHaveAttribute("aria-expanded", "true");
+    await expect(plate(page, "bnp-paribas").locator(".plate__pic [role='status']")).toHaveText("");
+    // And across pages: the Role story's pass reads the same set.
+    await page.goto("/work/bnp-paribas");
+    await expect(page.locator(".pass").first()).toHaveAccessibleDescription(/, 2 found\.$/);
+  });
+
+  test("with all seven found the receipt strings them on a thread and the pass wears them as pins", async ({ page }) => {
+    await page.evaluate((found) => sessionStorage.setItem("eb-visit", JSON.stringify({ found, paths: 0, flags: 0 })), [...findKeys]);
+    await page.reload();
+    await expect(receipt(page).locator(".receipt__found")).toHaveText(receiptCopy.found(7));
+    await expect(receipt(page).locator(".receipt__found")).toHaveAttribute("data-all", "true");
+    await expect(page.locator(".opening .pass__pins i")).toHaveCount(findKeys.length);
+  });
+
+  test("New seed runs the engine again and counts its walks", async ({ page }) => {
+    const paths = receipt(page).locator(".receipt__part").first();
+    await expect(paths).toHaveText(receiptCopy.paths("1,000"));
+    await receipt(page).getByRole("button", { name: receiptCopy.seed, exact: true }).click();
+    await expect(paths).toHaveText(receiptCopy.paths("2,000"));
+    const next = statsOf(simulate((SIM.seed + NEXT_SEED) >>> 0, 1000), 1000);
+    await expect(plate(page, "bnp-paribas").locator("[aria-live='polite']")).toHaveText(simulationCopy.settled("1,000", next.change, next.spread));
+  });
+
+  test("the receipt keeps the visit's count above Say hello", async ({ page }) => {
+    const line = receipt(page);
+    await expect(line).toHaveCount(1);
+    expect(await line.evaluate((element) => element.nextElementSibling?.id)).toBe("say-hello");
+    await expect(line.locator(".receipt__part")).toHaveText([receiptCopy.paths("1,000"), receiptCopy.found(0), receiptCopy.flags("0"), receiptCopy.seed]);
+  });
+
+  test("no text in Work or the receipt is under 13 px, a back's included, and nothing scrolls sideways", async ({ page }) => {
+    await openAll(page);
+    const small = await page.locator("section#work, .receipt").evaluateAll((roots) =>
+      roots.flatMap((root) =>
+        [...root.querySelectorAll<HTMLElement>("*")]
+          .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()) && !element.closest(".sr-only"))
+          .filter((element) => element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible")
+          .map((element) => [element.textContent!.trim().slice(0, 30), parseFloat(getComputedStyle(element).fontSize)] as const)
+          .filter(([, size]) => size < 13),
+      ),
+    );
+    expect(small).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("has no axe violations with the pictures as they load and with every back open", async ({ page }) => {
+    const axe = () => new AxeBuilder({ page }).include("section#work").include(".receipt").analyze();
+    expect((await axe()).violations).toEqual([]);
+    await openAll(page);
+    expect((await axe()).violations).toEqual([]);
   });
 
   for (const scheme of ["light", "dark"] as const) {
-    test(`every text on the panels passes AA, measured on the rendered page (${scheme})`, async ({ page, browserName }) => {
+    test(`every text in Work, its backs and the receipt passes AA (${scheme})`, async ({ page, browserName }) => {
       test.skip(browserName !== "chromium", "Measured in Chromium");
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.reload();
-      await settled(page);
-      // The axis labels are hidden from assistive technology, which the measure skips, so they are measured with it shown.
-      await page.evaluate(() => document.querySelectorAll("#work .panel [aria-hidden='true']").forEach((element) => element.removeAttribute("aria-hidden")));
-      const texts = await section(page).evaluate((element) => [...element.querySelectorAll(".work__subheading, .panel")].map((part) => (part as HTMLElement).innerText).join("\n"));
-      const readings = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text));
-      for (const expected of [workPanels.subheading.slice(0, 20), "6 months", "Key API p95", "Consultation", "The Optegra story"]) {
-        expect(readings.some((reading) => reading.text.includes(expected)), expected).toBe(true);
+      await hydrated(page);
+      await page.evaluate(() => document.fonts.ready);
+      // Figures are drawn for sight and hidden from assistive technology, which the measure skips, so they are measured shown.
+      await page.evaluate(() => document.querySelectorAll("#work [aria-hidden='true'], .receipt [aria-hidden='true']").forEach((element) => element.removeAttribute("aria-hidden")));
+      const fronts = (await page.locator("section#work, .receipt").evaluateAll((elements) => elements.map((element) => (element as HTMLElement).innerText))).join("\n");
+      const failing = (readings: Awaited<ReturnType<typeof renderedContrast>>, texts: string) => readings.filter((reading) => texts.includes(reading.text) && (reading.median < reading.needs || reading.worst < reading.needs));
+      expect(failing(await renderedContrast(page), fronts)).toEqual([]);
+      for (const slug of slugs) {
+        await handle(page, slug).click();
+        const back = plate(page, slug).locator(".under");
+        await expect(back.locator(".under__h")).toBeVisible();
+        await page.evaluate((id) => document.querySelectorAll(`#${id} .under [aria-hidden='true']`).forEach((element) => element.removeAttribute("aria-hidden")), slug);
+        expect(failing(await renderedContrast(page), await back.innerText()), slug).toEqual([]);
+        await page.keyboard.press("Escape");
       }
-      expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
-    });
-
-    test(`has no axe violations (${scheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
-      await page.reload();
-      const results = await new AxeBuilder({ page }).include("#work").analyze();
-      expect(results.violations).toEqual([]);
     });
   }
 });
 
-test.describe("Work: arriving", () => {
-  test.use({ reducedMotion: "no-preference" });
-
-  test.beforeEach(async ({ page }) => {
+test.describe("Work's pictures with reduced motion", () => {
+  test("each picture, object and back shows its end state from the first frame and keeps it", async ({ page }) => {
     await page.goto("/");
     await hydrated(page);
-  });
-
-  test("below the fold the figures wait at their start, the bars are armed, and each arrives once in view", async ({ page }) => {
-    const bnp = panel(page, "bnp-paribas");
-    const joveen = panel(page, "joveen");
-    await expect(bnp.locator("[data-grow]")).toHaveAttribute("data-armed", "");
-    await expect.poll(() => shown(joveen.locator(".figure__value"))).toBe("−0%");
-    await expect.poll(() => shown(panel(page, "optegra").locator(".figure__value"))).toBe("62%");
-    // A screen reader is read the value, never the start.
-    await expect(joveen.locator(".figure__value .sr-only")).toHaveText("−40%");
-    await bnp.locator("[data-grow]").scrollIntoViewIfNeeded();
-    await expect(bnp.locator("[data-grow]")).not.toHaveAttribute("data-armed", "");
-    await joveen.scrollIntoViewIfNeeded();
-    await expect(joveen.locator(".roll")).not.toHaveAttribute("data-armed", "");
-    await joveen.locator(".figure__value").evaluate((element) => element.getAnimations({ subtree: true }).forEach((animation) => animation.finish()));
-    await expect.poll(() => shown(joveen.locator(".figure__value"))).toBe("−40%");
-    // On a phone Optegra is stacked under Joveen, so it arrives only when it is scrolled to.
-    const optegra = panel(page, "optegra").locator(".figure__value");
-    await optegra.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    await expect(optegra.locator(".roll")).not.toHaveAttribute("data-armed", "");
-    await optegra.evaluate((element) => element.getAnimations({ subtree: true }).forEach((animation) => animation.finish()));
-    await expect.poll(() => shown(optegra)).toBe("88%");
-  });
-
-  test("BNP Paribas's working days arrive a square at a time, before then after", async ({ page }) => {
-    const days = panel(page, "bnp-paribas").locator(".measure--days");
-    const delays = await days.evaluateAll((sides) => sides.map((side) => [...side.children].map((square) => parseFloat(getComputedStyle(square).transitionDelay.split(",")[0]))));
-    expect(delays.map((side) => side.length)).toEqual([10, 2]);
-    for (const side of delays) expect(side).toEqual([...side].sort((a, b) => a - b));
-    expect(delays[1][0]).toBeGreaterThan(delays[0][0]);
-  });
-
-});
-
-test.describe("Work: reduced motion", () => {
-  test.use({ reducedMotion: "reduce" });
-
-  test("everything is at its end state: the figures written and the bars full, with nothing armed", async ({ page }) => {
-    await page.goto("/");
-    await hydrated(page);
-    await expect(section(page).locator("[data-armed]")).toHaveCount(0);
-    await expect.poll(() => shown(panel(page, "joveen").locator(".figure__value"))).toBe("−40%");
-  });
-});
-
-// A visitor reads where I worked first (DESIGN.md "Type"): the employer is larger than the figure on every Work panel.
-// One structure in three panels (#458): the name over its role and dates, the figure, the evidence, the link.
-test.describe("Work: the panels' composition", () => {
-  test.use({ reducedMotion: "reduce" });
-
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await settled(page);
-  });
-
-  test("each panel's role and dates sit directly under its name, left-aligned, role over dates", async ({ page }) => {
     for (const slug of slugs) {
-      const [name, meta, lines] = await panel(page, slug).evaluate((element) => {
-        const box = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
-        const spans = [...element.querySelectorAll(".panel__meta span")].map((span) => span.getBoundingClientRect());
-        return [box(".panel__name"), box(".panel__meta"), spans.map((span) => ({ top: span.top, left: span.left }))];
-      });
-      expect(meta.top, `${slug}: under the name`).toBeGreaterThanOrEqual(name.bottom - 1);
-      expect(meta.top - name.bottom, `${slug}: directly under it`).toBeLessThan(24);
-      expect(Math.abs(meta.left - name.left), `${slug}: on the name's left edge`).toBeLessThan(2);
-      expect(lines.length, slug).toBe(2);
-      expect(lines[1].top, `${slug}: dates under role`).toBeGreaterThan(lines[0].top);
+      const picture = plate(page, slug).locator(".plate__pic");
+      await expectEndState(
+        picture,
+        // With reduced motion nothing is written: no assembly state, and the stylesheets read the end.
+        () => picture.evaluate((element) => [element.getAttribute("data-asm-state"), getComputedStyle(element).opacity]),
+        [null, "1"],
+      );
+      await handle(page, slug).click();
+      // Turned, it is round at once, with its drawing at its end.
+      await expect(picture).toHaveAttribute("data-shown", "");
+      await expectEndState(picture, () => picture.evaluate((element) => [getComputedStyle(element).getPropertyValue("--rv").trim(), element.hasAttribute("data-open")]), ["1.000", true]);
+      // The picture's name steps aside at once, and Run again keeps its place when pressed.
+      await expect(plate(page, slug).locator(".plate__name")).toHaveCSS("transition-duration", "0s");
+      await page.keyboard.press("Escape");
+      await expect(picture).not.toHaveAttribute("data-open", "");
     }
   });
+});
 
-  test("from 1000 px BNP Paribas is two columns: who and what at the left, the comparisons at the right from the name's top", async ({ page }) => {
-    test.skip(width(page) < 1000, "Stacked below 1000 px");
-    const bnp = panel(page, "bnp-paribas");
-    const [name, figure, story, comparisons] = await Promise.all(
-      [".panel__name", ".work-bnp__figure", ".work__story", ".work-bnp__comparisons"].map((selector) => boxOf(bnp.locator(selector).first())),
-    );
-    for (const left of [figure, story]) expect(Math.abs(left.x - name.x)).toBeLessThan(2);
-    expect(comparisons.x).toBeGreaterThan(name.x + name.width);
-    expect(Math.abs(comparisons.y - name.y)).toBeLessThan(24);
+test.describe("Work's pictures in forced colours", () => {
+  test.use({ forcedColors: "active", reducedMotion: "reduce" });
+
+  test.beforeEach(({ browserName }) => {
+    test.skip(browserName !== "chromium", "Forced-colours emulation is held on Chromium");
   });
 
-  test("side by side, Joveen's and Optegra's metric trays and links are level", async ({ page }) => {
-    test.skip(width(page) < 720, "Stacked below 720 px");
-    const rects = (selector: string) =>
-      page.locator(`.work-role ${selector}`).evaluateAll((elements) => elements.map((element) => {
-        const box = element.getBoundingClientRect();
-        return { top: box.top, bottom: box.bottom };
-      }));
-    const [trays, links] = await Promise.all([rects(".work-metrics"), rects(".work__story")]);
-    expect(Math.abs(trays[0].top - trays[1].top)).toBeLessThan(1);
-    expect(Math.abs(trays[0].bottom - trays[1].bottom)).toBeLessThan(1);
-    expect(Math.abs(links[0].top - links[1].top)).toBeLessThan(1);
+  test("the pictures keep their edge and drawing, the figures and backs their data, the objects their own colours, and the receipt its sockets", async ({ page }) => {
+    await page.goto("/");
+    await hydrated(page);
+    await openAll(page);
+    const colours = await expectMarksShow(page, {
+      picture: { selector: "#work .plate__pic", property: "border-top-color" },
+      object: { selector: "#work .handle", property: "border-top-color" },
+      engine: { selector: "#bnp-paribas canvas", property: "color" },
+      crossed: { selector: "#work .cal > i.is-x", property: "background-color" },
+      tick: { selector: "#work .clock line.is-on", property: "stroke" },
+      frame: { selector: "#joveen .jt__f:not(.is-saved)", property: "outline-color" },
+      was: { selector: "#optegra .iris line.is-was", property: "stroke" },
+      gain: { selector: "#optegra .iris line.is-gain", property: "stroke" },
+      back: { selector: "#optegra .under", property: "color" },
+      square: { selector: "#optegra .ud-opt__grid i.is-gain", property: "background-color" },
+      change: { selector: "#optegra .ud-opt__bar i", property: "background-color" },
+      module: { selector: "#joveen .ud-jov__mods i", property: "background-color" },
+      cell: { selector: "#bnp-paribas .ud-bnp__engine i", property: "background-color" },
+      socket: { selector: ".receipt .sockets i", property: "border-top-color" },
+    });
+    // Before and after stay apart.
+    expect(colours.was[0]).not.toBe(colours.gain[0]);
+    // The bars' own numbers read in the text colour on a pill of the page's.
+    for (const label of await page.locator("#work :is(.ud-lat, .ud-opt__bar) b").all()) {
+      const [color, background] = await label.evaluate((element) => [getComputedStyle(element).color, getComputedStyle(element).backgroundColor]);
+      expect(color).toBe(colours.back[0]);
+      expect(background).not.toBe(color);
+    }
+    for (const object of await page.locator("#work .handle__obj").all()) await expect(object).toHaveCSS("forced-color-adjust", "none");
   });
 });
 
-test.describe("Work: the employer leads", () => {
-  for (const slug of ["bnp-paribas", "joveen", "optegra"] as const) {
-    test(`${slug}: the employer's name is larger than its figure`, async ({ page }) => {
-      await page.goto("/");
-      const size = (selector: string) => panel(page, slug).locator(selector).first().evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
-      expect(await size(".panel__name")).toBeGreaterThan(await size(slug === "bnp-paribas" ? ".figure__words" : ".figure__value"));
-    });
-  }
+test.describe("Work's pictures under resizing", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("the engine's canvas and the pictures read the same after 25 height changes as on a fresh load", async ({ page, browserName }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    if (browserName === "webkit") test.slow();
+    await page.goto("/");
+    const at = await work(page).evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY));
+    const measure = () =>
+      page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>("#bnp-paribas canvas")!;
+        const box = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        return {
+          canvas: [canvas.width, canvas.height, Math.round(Math.round(box.width) * ratio), Math.round(Math.round(box.height) * ratio)],
+          pictures: [...document.querySelectorAll("#work .plate__pic")].map((element) => {
+            const rect = element.getBoundingClientRect();
+            return [Math.round(rect.width), Math.round(rect.height)];
+          }),
+        };
+      });
+    await expectStableUnderResize(page, measure, { at });
+  });
+});
+
+test.describe("BNP Paribas's engine with motion", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("scrolling through the picture runs ten, a hundred, then a thousand paths, and says nothing", async ({ page }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    await page.goto("/");
+    await hydrated(page);
+    const picture = plate(page, "bnp-paribas");
+    const paths = picture.locator(".readout dd").first();
+    const live = picture.locator("[aria-live='polite']");
+    const end = await picture.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY + window.innerHeight);
+    const seen: number[] = [];
+    for (let top = 0; top <= end; top += 120) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      seen.push(Number((await paths.innerText()).replace(/,/g, "")));
+    }
+    await expect(paths).toHaveText("1,000");
+    expect(seen.some((count) => count <= 10), "ten or fewer").toBe(true);
+    expect(seen.some((count) => count > 10 && count <= 100), "tens").toBe(true);
+    expect(seen.some((count) => count > 100 && count < 1000), "hundreds").toBe(true);
+    await expect(live).toHaveText("");
+  });
 });

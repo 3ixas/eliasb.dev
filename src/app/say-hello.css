@@ -1,0 +1,429 @@
+/*
+ * Say hello, the closing scene of every page (docs/design/DESIGN.md "Say hello"), from the final prototype
+ * (docs/review/2026-12-07-endings/final/hello). Each stage reads ScrollAssembly's --a, 0 to 1, as var(--a, 1), so
+ * without script, before it runs and with reduced motion the scene is whole from the first frame.
+ */
+
+/* ---- Say hello: the closing scene ---- */
+
+/* The glows' and the objects' values are the final prototype's (2026-12-07-endings/final/NOTES.md): text over the
+ * brightest glow holds 9:1, and the objects' edges and brass 3:1. */
+.say-hello {
+  --hello-glow-a: light-dark(rgb(36 67 214 / 0.17), rgb(112 136 255 / 0.34));
+  --hello-glow-b: light-dark(rgb(197 143 94 / 0.34), rgb(228 168 92 / 0.27));
+  --hello-glow-c: light-dark(rgb(255 255 255 / 0.6), rgb(176 192 255 / 0.14));
+  --hello-paper: light-dark(#fbfaf7, #e7e5de);
+  --hello-paper-end: light-dark(#efece4, #d9d6cd);
+  --hello-edge: light-dark(#5f5d58, #a3a29c);
+  --hello-brass: light-dark(#9b7432, #d6aa5c);
+  position: relative;
+  overflow: clip;
+  margin-top: var(--section-gap);
+  padding-block: clamp(56px, 7vw, 104px);
+  border-top: 1px solid var(--hair);
+  background-color: var(--band);
+}
+
+.say-hello:focus-visible {
+  outline: none;
+}
+
+.say-hello__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.say-hello__title {
+  margin: 0 0 22px;
+}
+
+/* The light: cool at the left, warm at the right, a pale lift between. It rises as the scene comes in. */
+.say-hello__air {
+  --g: clamp(0, calc(var(--a, 1) / 0.7), 1);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--g);
+  transform: translateY(calc((1 - var(--g)) * 60px));
+}
+
+.say-hello__air i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.say-hello__air i:nth-child(1) {
+  left: -8%;
+  top: 18%;
+  width: 62%;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--hello-glow-a), transparent);
+}
+
+.say-hello__air i:nth-child(2) {
+  right: -6%;
+  top: -30%;
+  width: 46%;
+  height: 110%;
+  background: radial-gradient(closest-side, var(--hello-glow-b), transparent);
+}
+
+.say-hello__air i:nth-child(3) {
+  left: 22%;
+  top: -40%;
+  width: 40%;
+  height: 90%;
+  background: radial-gradient(closest-side, var(--hello-glow-c), transparent);
+}
+
+/* The only motion that runs on its own: each glow drifts over 19 to 29 s. Still with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .say-hello__air i:nth-child(1) {
+    animation: hello-drift 19s ease-in-out infinite alternate;
+  }
+
+  .say-hello__air i:nth-child(2) {
+    animation: hello-drift 23s ease-in-out -7s infinite alternate-reverse;
+  }
+
+  .say-hello__air i:nth-child(3) {
+    animation: hello-drift 27s ease-in-out -12s infinite alternate;
+  }
+}
+
+@keyframes hello-drift {
+  from {
+    transform: translate(-3%, 2%) scale(1);
+  }
+
+  to {
+    transform: translate(4%, -3%) scale(1.08);
+  }
+}
+
+.say-hello__scene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 36px 72px;
+}
+
+/* The email and Copy: the email rises in and its cobalt underline draws (--u). */
+.say-hello__mail {
+  --u: clamp(0, calc((var(--a, 1) - 0.3) / 0.6), 1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  opacity: clamp(0, calc(var(--a, 1) * 3), 1);
+  transform: translateY(calc((1 - var(--a, 1)) * 16px));
+}
+
+.say-hello__address {
+  display: inline-block;
+  min-height: 44px;
+  padding-bottom: 0.08em;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(28px, 2.6vw + 18px, 56px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--cobalt), var(--cobalt)) 0 100% / calc(var(--u) * 100%) max(1.5px, 0.045em) no-repeat;
+  transition: color 0.2s ease;
+}
+
+.say-hello__address:focus-visible {
+  border-radius: 4px;
+}
+
+/* Résumé, GitHub and LinkedIn, each under its object, set down one by one (--l). */
+.say-hello__things {
+  display: flex;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.say-hello__things li {
+  --l: clamp(0, calc((var(--a, 1) - var(--k) * 0.2) / 0.5), 1);
+}
+
+.say-hello__thing {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 120px;
+  min-height: 44px;
+  padding: 6px 8px 8px;
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The word is centred under its object and its arrow hangs beside it, so the two share one axis. */
+.say-hello__word {
+  position: relative;
+  display: block;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: var(--type-hello);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  opacity: clamp(0, calc(var(--l) * 2 - 0.4), 1);
+}
+
+.say-hello__arrow {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  margin-left: 0.22em;
+  transition: transform 150ms var(--out);
+}
+
+.say-hello__object {
+  display: block;
+  width: 116px;
+  height: 95px;
+  overflow: visible;
+}
+
+.say-hello__drawing {
+  transform-box: view-box;
+  transform-origin: 50% 90%;
+  transition: translate 0.35s var(--spring);
+}
+
+.say-hello__paper {
+  fill: var(--hello-paper);
+  stroke: var(--hello-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.say-hello__fold {
+  fill: var(--hello-paper-end);
+  stroke: var(--hello-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.say-hello__ink {
+  fill: none;
+  stroke: #8a877f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.say-hello__face {
+  fill: #b9b8b1;
+  stroke: #8a877f;
+  stroke-width: 1;
+}
+
+.say-hello__brass {
+  fill: none;
+  stroke: var(--hello-brass);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.say-hello__string {
+  fill: none;
+  stroke: var(--hello-edge);
+  stroke-width: 1.5;
+}
+
+.say-hello__eyelet {
+  fill: var(--band);
+  stroke: var(--hello-brass);
+  stroke-width: 2.2;
+}
+
+.say-hello__strand {
+  fill: none;
+  stroke: var(--hello-brass);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--l));
+}
+
+.say-hello__node {
+  fill: var(--hello-paper);
+  stroke: var(--hello-brass);
+  stroke-width: 2.4;
+  opacity: clamp(0, calc(var(--l) * 2 - 0.6), 1);
+}
+
+/* Each set down its own way: the sheet slides up out of its fold, the tag swings in on its string, the card is laid
+ * down at a slant and straightens. */
+.say-hello__object--resume .say-hello__drawing {
+  opacity: var(--l);
+  transform: translateY(calc((1 - var(--l)) * 18px)) rotate(calc(-4deg - (1 - var(--l)) * 8deg));
+}
+
+.say-hello__object--github .say-hello__drawing {
+  opacity: clamp(0, calc(var(--l) * 3), 1);
+  transform-origin: 50% 0;
+  transform: rotate(calc(5deg - (1 - var(--l)) * 26deg));
+}
+
+.say-hello__object--linkedin .say-hello__drawing {
+  opacity: var(--l);
+  transform: translate(calc((1 - var(--l)) * 16px), calc((1 - var(--l)) * -6px)) rotate(calc(-3deg + (1 - var(--l)) * 14deg));
+}
+
+/* Hovering or focusing a link lifts its object. */
+.say-hello__thing:focus-visible .say-hello__drawing {
+  translate: 0 -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .say-hello__address:hover,
+  .say-hello__thing:hover .say-hello__word {
+    color: var(--cobalt);
+  }
+
+  .say-hello__thing:hover .say-hello__drawing {
+    translate: 0 -4px;
+  }
+
+  .say-hello__thing:hover .say-hello__arrow {
+    transform: translateX(4px);
+  }
+
+  .say-hello__thing[target="_blank"]:hover .say-hello__arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* From 1280 px, where the email and Copy hold one line: two columns, the heading and the email at the left and the
+ * three at the right, under the warm light. */
+@media (min-width: 1280px) {
+  .say-hello {
+    padding-block: 128px 136px;
+  }
+
+  .say-hello__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    align-items: end;
+  }
+
+  .say-hello__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .say-hello__scene {
+    display: contents;
+  }
+
+  .say-hello__mail {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .say-hello__things {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    margin-bottom: -4px;
+    margin-right: -8px;
+  }
+
+  .say-hello__air i:nth-child(1) {
+    left: -6%;
+    top: 10%;
+    width: 56%;
+    height: 130%;
+  }
+
+  .say-hello__air i:nth-child(2) {
+    right: -4%;
+    top: -6%;
+    width: 48%;
+    height: 118%;
+  }
+
+  .say-hello__air i:nth-child(3) {
+    left: 30%;
+    top: -46%;
+    width: 40%;
+    height: 96%;
+  }
+}
+
+/* A phone: the three take equal thirds, so each object and its word sit on the middle of its third. */
+@media (max-width: 720px) {
+  .say-hello__scene {
+    gap: 28px;
+  }
+
+  .say-hello__things {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+
+  .say-hello__thing {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .say-hello__object {
+    width: 76px;
+    height: 62px;
+  }
+
+  .say-hello__word {
+    font-size: var(--type-row);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say-hello__drawing,
+  .say-hello__arrow {
+    transition-duration: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .say-hello {
+    border-color: CanvasText;
+  }
+
+  .say-hello__address {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .say-hello__air {
+    display: none;
+  }
+
+  .say-hello__object * {
+    stroke: CanvasText;
+  }
+
+  :is(.say-hello__paper, .say-hello__fold, .say-hello__node, .say-hello__eyelet) {
+    fill: Canvas;
+  }
+}
+
+/* The Résumé prints its sheet alone. */
+@media print {
+  .say-hello {
+    display: none;
+  }
+}

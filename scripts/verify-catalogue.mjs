@@ -12,6 +12,7 @@ import {
   projects,
 } from "../src/content/projects.ts";
 import { thingsIMake } from "../src/content/stretch/site-copy.ts";
+import { archiveKeys, archiveYears, rowSizes } from "../src/components/site/archive-layout.ts";
 
 const caseStudySlugs = Object.keys(caseStudies);
 const shot = { src: "/x.webp", alt: "x", width: 1, height: 1 };
@@ -117,5 +118,20 @@ for (const [name, outcome, type, year] of rows("**Index rows**")) {
 }
 assert.equal(rows("**Featured tiles**").length, 3);
 assert.equal(rows("**Index rows**").length, 3);
+
+// The Work archive: each year shows its first four in full and hangs the rest in rows of two or three, never one.
+assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8].map(rowSizes), [[], [], [2], [3], [2, 2], [3, 2], [3, 3], [3, 2, 2], [3, 3, 2]]);
+const layout = (counts) =>
+  archiveYears(counts.flatMap(([year, count]) => Array.from({ length: count }, (_, index) => ({ year, slug: `${year}-${index}` })))).map(({ year, full, rows }) => [
+    year,
+    full.length,
+    rows.map((row) => row.length),
+  ]);
+// The layout test: busy years hang rows, a fifth project alone is shown in full, a year of one stands alone.
+assert.deepEqual(layout([[2026, 6], [2025, 4], [2024, 3], [2023, 1]]), [[2026, 4, [2]], [2025, 4, []], [2024, 3, []], [2023, 1, []]]);
+assert.deepEqual(layout([[2025, 5], [2026, 7]]), [[2026, 4, [3]], [2025, 5, []]], "Newest year first, and a fifth alone is shown in full");
+assert.deepEqual(archiveYears([base("a", 2025), base("b", 2026), base("c", 2025)]).map(({ entries }) => entries.map((entry) => entry.slug)), [["b"], ["a", "c"]], "A year keeps its order");
+// The real archive: every project has its colours on the timeline.
+assert.deepEqual(Object.keys(archiveKeys).sort(), projects.map((project) => project.slug).sort());
 
 console.log("Project catalogue checks passed.");

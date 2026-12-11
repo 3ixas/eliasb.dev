@@ -1,31 +1,42 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
+import { flipFlag } from "@/components/parts/visit";
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */
 const never = () => () => {};
 
 /**
- * Compact interactive feature-flag switch for How I work card 3 (DESIGN.md "The flag" & "How I work's cards", R-49):
- * named by the new path's words and described by the card's "defaults to off" phrase. Renders as a still Off figure
- * on the server and without script, matching FlagLanes, then upgrades to a working `role="switch"` on hydration.
+ * The feature flag on Ship it's note, on BNP Paribas's picture (DESIGN.md "The picture", Habits): named by the new
+ * path's words and described by the note's "defaults to off". Renders as a still Off figure on the server and without
+ * script, then upgrades to a working `role="switch"` on hydration.
+ * Switched, it reads its new state (D2, S10) and counts on the visit's receipt.
  */
 export function HowFlagSwitch({
   off,
   on,
   currentPath,
   newPath,
+  said,
   describedBy,
 }: {
   off: string;
   on: string;
   currentPath: string;
   newPath: string;
+  said: { on: string; off: string };
   describedBy: string;
 }) {
   const id = useId();
   const ready = useSyncExternalStore(never, () => true, () => false);
   const [enabled, setEnabled] = useState(false);
+  const [status, setStatus] = useState("");
+  const flip = () => {
+    const next = !enabled;
+    setEnabled(next);
+    setStatus(next ? said.on : said.off);
+    flipFlag();
+  };
 
   const label = (
     <>
@@ -48,7 +59,7 @@ export function HowFlagSwitch({
           aria-checked={enabled}
           aria-labelledby={`${id}-new`}
           aria-describedby={describedBy}
-          onClick={() => setEnabled((prev) => !prev)}
+          onClick={flip}
         >
           {label}
         </button>
@@ -64,6 +75,9 @@ export function HowFlagSwitch({
           {newPath}
         </span>
       </div>
+      <span className="sr-only" role="status">
+        {status}
+      </span>
     </div>
   );
 }

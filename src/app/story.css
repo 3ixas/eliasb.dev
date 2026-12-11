@@ -1,9 +1,8 @@
 /*
- * Long-form pages on the passes and panels design (docs/design/DESIGN.md "Long-form pages", R-21, R-22, R-52, R-54;
- * components/site/role-story.tsx, case-study.tsx and story-parts.tsx): a Role story's coloured hero banner beside its
- * hanging Staff pass, a case study's lifted open-ground header and project-colour exhibition stage, the shared sticky
- * chapter rail beside the reading stream of sections and bordered Problem/Decision cards, working figures and the PRD
- * card, and the next page (or archive) as a panel. The panel, bezels, bars and arrivals are parts.css's.
+ * Long-form pages (docs/design/DESIGN.md "Long-form pages"; components/site/role-story.tsx, case-study.tsx and
+ * story-parts.tsx): the back link, a Role story's opening beside its hanging Staff pass (its essay and scenes are
+ * role-story.css; a case study's opening and picture are case-study.css), the figures a Role story's scenes share, and
+ * the next page (or archive) as a panel. The panel's surface, the bars and their arrival are parts.css's.
  */
 
 /* ---- The back link ---- */
@@ -26,27 +25,15 @@
   }
 }
 
-/* The passes and panels ring on the page's own links (DESIGN.md "Controls"); the next panel's sits outside its colour, so it is cobalt too. */
-:where(.story-back, .story-fig__source, .next-panel):focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
+/* ---- A Role story's opening (Take D 7): back, title, meta and lede on the open ground, the pass hanging beside ---- */
 
-/* ---- A Role story's opening: coloured employer hero banner beside its hanging Staff pass (R-52) ---- */
-
-/* Coloured hero panel at the left, hanging Staff pass from the header's hairline at the right; stacks under 960 px. */
 .story-open {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(264px, 320px);
-  gap: clamp(24px, 3.5vw, 48px);
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(24px, 4vw, 64px);
   align-items: start;
-}
-
-.story-open__card {
-  display: grid;
-  gap: 28px;
-  min-width: 0;
-  margin-top: 24px;
+  padding-top: clamp(28px, 5vw, 64px);
+  margin-bottom: clamp(40px, 6vw, 88px);
 }
 
 .story-open__text {
@@ -55,12 +42,12 @@
 
 .story-open__title {
   width: fit-content;
-  margin: 14px 0 0;
+  margin: 8px 0 20px;
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-title);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 0.94;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -79,9 +66,9 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 1em;
-  margin: 16px 0 0;
+  margin: 0 0 22px;
   overflow: clip;
-  color: var(--panel-ink);
+  color: var(--muted);
   font-size: var(--type-ui);
   line-height: 1.5;
 }
@@ -100,9 +87,8 @@
 }
 
 .story-open__lede {
-  max-width: 28em;
-  margin: 22px 0 0;
-  color: var(--panel-ink);
+  max-width: 30em;
+  margin: 0 0 0 clamp(0px, 8vw, 104px);
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--type-lede);
@@ -110,369 +96,14 @@
   text-wrap: pretty;
 }
 
-/* The evidence figures: bordered 4-up cards shared by Role story hero banners (R-52) and Case study open headers (R-54). */
-.story-figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
-  gap: 12px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-  font-size: var(--type-small);
-  line-height: 1.4;
+/* The pass hangs from the header's hairline, its lanyard a little shorter beside the title. */
+.story-open__rail {
+  margin-top: calc(-1 * clamp(28px, 5vw, 64px) - 1px);
 }
-
-.story-figures li {
-  min-width: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--hair);
-  border-radius: 14px;
-  background: var(--paper);
-}
-
-.story-figures b {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-figure);
-  font-weight: 500;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-/* Inside a Role story's coloured hero banner, the evidence strip takes the panel's translucent well and full-strength ink. */
-.story-open__card .story-figures {
-  margin: 0;
-  color: var(--panel-ink);
-}
-
-.story-open__card .story-figures li {
-  border-color: var(--well-border);
-  background: var(--well);
-}
-
-.story-open__card .story-figures b {
-  color: inherit;
-}
-
-/* Beside the pass the cards are narrow, so from 720 px each value is a step smaller and stays on one line (#540). */
-@media (min-width: 720px) {
-  .story-open__card .story-figures b {
-    font-size: clamp(28px, 2.4vw, 34px);
-    white-space: nowrap;
-  }
-}
-
-/* On desktop, shorten the lanyard drop slightly so the card centres beside the coloured hero panel (.pass-rail in parts.css owns the rail geometry and phone steps). */
-@media (min-width: 960px) {
+@media (min-width: 1025px) {
   .story-open__rail .pass {
-    --drop: clamp(96px, 12svh, 136px);
+    --drop: clamp(80px, 11svh, 110px);
   }
-}
-
-/* ---- A case study's lifted open-ground header and project-colour exhibition stage (R-54) ---- */
-
-.case-header {
-  padding-top: 24px;
-}
-
-.case-header__title {
-  width: fit-content;
-  margin: 10px 0 0;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-title);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  overflow-wrap: break-word;
-}
-
-.case-header__lede {
-  max-width: 34em;
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-lede);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-.case-header__stack {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-header__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.case-header__note {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-small);
-}
-
-/* Full-width project-colour panel framing the whole uncropped screenshot in the shared concentric optical bezel (parts.css). */
-.case-stage {
-  margin-top: 24px;
-  padding: clamp(20px, 3vw, 36px);
-}
-
-.case-stage__bezel .zoom {
-  border-radius: 10px;
-}
-
-/* ---- The PRD: a paper card with the cobalt rule on top ---- */
-
-.prd {
-  margin: 0;
-  padding: 36px 40px;
-  /* A paper surface (parts.css): lit from above, its edge the hairline, a neutral shadow. */
-  border-radius: 16px;
-}
-
-/* The quote's opening mark hangs in the margin in cobalt, large, as a printed pull quote's does: the colour marks the words, not the card. */
-.prd__mark {
-  position: absolute;
-  top: -0.14em;
-  right: calc(100% + 0.06em);
-  color: var(--cobalt);
-  /* 2.2 times the quote's own clamp(22px, 2.2vw, 30px). */
-  font-size: clamp(44px, 3.74vw, 53px);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.prd__quote {
-  position: relative;
-  margin: 0;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-quote);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.prd__around {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-body);
-  line-height: 1.55;
-}
-
-.prd__around:first-child {
-  margin-bottom: 16px;
-}
-
-.prd__quote + .prd__around {
-  margin-top: 16px;
-}
-
-.prd figcaption {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: var(--type-small);
-}
-
-.prose + .prd,
-.story-cards + .prd {
-  margin-top: 32px;
-}
-
-/* ---- Shared long-form chapter rail and reading stream (R-52, R-54) ---- */
-
-.story-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  margin-top: 44px;
-}
-
-.chapter-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
-}
-
-.chapter-rail a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  color: var(--muted);
-  font-size: var(--type-small);
-  font-weight: 500;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: background-color 150ms var(--out), border-color 150ms var(--out), color 150ms var(--out);
-}
-
-.chapter-rail a::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: transparent;
-  transition: background-color 150ms var(--out);
-}
-
-.chapter-rail a[aria-current="location"] {
-  border-color: var(--hair);
-  background-color: var(--paper);
-  color: var(--ink);
-  box-shadow:
-    0 1px 2px light-dark(rgb(20 20 18 / 0.08), rgb(0 0 0 / 0.45)),
-    0 4px 12px -6px light-dark(rgb(20 20 18 / 0.14), rgb(0 0 0 / 0.55));
-}
-
-.chapter-rail a[aria-current="location"]::before {
-  background: var(--cobalt);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chapter-rail a:hover {
-    background-color: var(--tint);
-    color: var(--ink);
-  }
-
-  .chapter-rail a[aria-current="location"]:hover {
-    background-color: var(--paper);
-  }
-}
-
-.story-stream {
-  min-width: 0;
-  max-width: 760px;
-}
-
-@media (min-width: 960px) {
-  .story-layout {
-    grid-template-columns: 224px minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 68px);
-    align-items: start;
-    margin-top: 64px;
-  }
-
-  .chapter-rail {
-    position: sticky;
-    top: 28px;
-    display: grid;
-    gap: 4px;
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .chapter-rail a {
-    display: flex;
-  }
-}
-
-/* ---- Sections ---- */
-
-.story-section {
-  /* Half the section space above and below its hairline, so sections sit as far apart as the homepage's. */
-  padding: calc(var(--section-space) / 2) 0;
-  border-top: 1px solid var(--hair);
-  scroll-margin-top: 24px;
-}
-
-.story-section:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-/* Focused by an address that names it; the heading is what shows it. */
-.story-section:focus {
-  outline: none;
-}
-
-.story-section__title {
-  margin: 0 0 20px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-section);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-/* The text keeps prose's measure; a figure takes the text side's whole width (#461). */
-.story-section__body {
-  min-width: 0;
-}
-
-.story-section__body > :not(.story-fig, .working-fig, .working-fig__still) {
-  max-width: var(--measure);
-}
-
-.prose p {
-  margin: 0;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.prose p + p {
-  margin-top: 1em;
-}
-
-.prose + .story-cards {
-  margin-top: 32px;
-}
-
-/* Structured Problem & Decision cards: tonal bordered paper surfaces in the reading column (R-52, R-54). */
-.story-cards {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story-cards li.story-card {
-  padding: 20px 24px;
-  border-radius: 16px;
-  /* A long identifier breaks inside its card rather than widening it. */
-  overflow-wrap: anywhere;
-}
-
-.story-cards b {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-lead);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.story-cards span {
-  display: block;
-  color: var(--muted);
-  font-size: var(--type-body);
-  line-height: 1.55;
 }
 
 /* ---- Figures ---- */
@@ -486,19 +117,6 @@
   color: var(--muted);
   font-size: var(--type-small);
   line-height: 1.4;
-}
-
-/* Under a lit panel the caption clears its cast shadow, which would darken the page behind muted words below AA (#461). */
-.story-fig__panel + figcaption {
-  margin-top: 24px;
-}
-
-/* The before bar is the ink at 70%, so it holds 3:1 on the field (BNP Paribas's green is the closest); the after bar is the ink, and thicker. */
-.story-fig__panel {
-  --soft: color-mix(in srgb, var(--panel-ink) 70%, var(--field));
-  --solid: var(--panel-ink);
-  padding: 32px 36px 36px;
-  border-radius: 16px;
 }
 
 /*
@@ -648,31 +266,6 @@
   }
 }
 
-/* The comparisons: two side by side, each a title and its two bars to scale. */
-.cmps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 56px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cmps h3 {
-  margin: 0 0 4px;
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-/* Screenshots and the certificate: as they are, 16 px corners and a hairline edge. The frame does not clip, so the focus ring shows. Several sit side by side, bottoms aligned. */
-.story-fig__shots {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-}
-
 .story-fig__shot {
   flex: var(--ar, 1) 1 0;
   min-width: 0;
@@ -705,17 +298,6 @@
 
 .story-fig__mat + figcaption {
   margin-top: 24px;
-}
-
-/* On its own line and padded, so the link is a 44 px target; its words and arrow wrap as one run of text. */
-.story-fig__source {
-  display: inline-block;
-  min-height: 44px;
-  padding-block: 10px;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--hair);
-  text-underline-offset: 4px;
 }
 
 /* ---- The next page ---- */
@@ -760,125 +342,25 @@
   }
 }
 
-/* ---- The 404 (R-25): the title and its line, the visitor pass, then the five sections as rows ---- */
-
-.not-found {
-  padding-top: 64px;
-}
-
-.page-head__title {
-  margin: 0;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-title);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.page-head__note {
-  max-width: 28em;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.35;
-}
-
-/* The visitor pass where the missing line was, with "404" in cobalt at its foot (#470). */
-.not-found__pass {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  margin: 48px 0 0;
-}
-
-.not-found__pass b {
-  color: var(--cobalt);
-  font-size: var(--type-ui);
-  font-weight: 600;
-}
-
-.not-found__try {
-  padding-top: 96px;
-}
-
-.not-found__note {
-  max-width: 28em;
-  margin: -26px 0 32px;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-prose);
-  line-height: 1.35;
-}
-
-/* Under 960 px the Role story's hanging Staff pass stacks beneath the coloured hero banner (.pass-rail in parts.css adds the hairline and phone drop). */
-@media (max-width: 959.98px) {
+/* Under 1025 px the Role story's pass hangs beneath its words (.pass-rail in parts.css adds the hairline and phone drop). */
+@media (max-width: 1024.98px) {
   .story-open {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
-  .story-open__card {
-    gap: 24px;
+  .story-open__rail {
+    margin-top: 0;
+  }
+
+  .story-open__lede {
+    margin-left: 0;
   }
 }
 
 /* ---- Phone ---- */
 
 @media (max-width: 719.98px) {
-  .story-open__card {
-    margin-top: 16px;
-  }
-
-  .story-figures {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .story-figures li {
-    padding: 12px 14px;
-  }
-
-  /* An odd last card fills its row rather than leaving a cell empty. */
-  .story-figures li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .case-header {
-    padding-top: 16px;
-  }
-
-  .case-stage {
-    margin-top: 20px;
-    padding: 18px;
-  }
-
-  .story-cards li.story-card {
-    padding: 18px 20px;
-  }
-
-  .story-fig__panel {
-    padding: 24px 22px 26px;
-  }
-
-  .not-found__try {
-    padding-top: 72px;
-  }
-
-  /* Room at the left for the hanging quote mark. */
-  .prd {
-    padding: 26px 22px 26px 30px;
-  }
-
-  .cmps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
   .next-panel {
     flex-direction: column;
     gap: 8px;
@@ -887,30 +369,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .next-panel__name .arrow,
-  .chapter-rail a,
-  .chapter-rail a::before {
+  .next-panel__name .arrow {
     transition: none;
   }
 }
 
-/* Forced colours keep the flag, evidence cards and active chapter pill distinct (R-29, R-52, R-54). */
+/* Forced colours keep the flag distinct (R-29). */
 @media (forced-colors: active) {
-  .story-figures li {
-    border-color: CanvasText;
-  }
-
-  .chapter-rail a[aria-current="location"] {
-    forced-color-adjust: none;
-    border-color: Highlight;
-    background-color: Highlight;
-    color: HighlightText;
-  }
-
-  .chapter-rail a[aria-current="location"]::before {
-    background: HighlightText;
-  }
-
   .lane i,
   .lane__switch {
     border-color: CanvasText;
@@ -939,597 +404,5 @@
   .lane__request {
     forced-color-adjust: none;
     background: Highlight;
-  }
-}
-
-/*
- * A working figure (#462; parts/working-figure.tsx): a slice of the product on paper under a rule in the project's
- * colour, and its caption 24 px below to clear the surface's shadow. With script it is the figure; without, the
- * screenshot it stands in for, with that screenshot's caption.
- */
-.working-fig {
-  /* A key's light and cast shadow, shared by every control a visitor presses here, a slider's thumb included. */
-  --key-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    0 1px 2px rgb(0 0 0 / 0.18),
-    0 6px 14px -8px rgb(0 0 0 / 0.45);
-  margin: 36px 0 0;
-}
-
-/* Paper tinted with the project's colour, lit and cast like every surface (parts.css), so it rises off the page. */
-.working-fig__frame.surface {
-  --field: color-mix(in oklab, var(--project) 13%, var(--paper));
-  padding: 28px 32px 32px;
-  border-radius: 16px;
-}
-
-/*
- * What a visitor presses in a working figure: a raised key in the project's full colour, lit along its top and casting a
- * short shadow, pressed down 0.97 as every control is. Its ring is the page's cobalt, outside it on the tinted paper.
- */
-.working-fig .working-fig__control {
-  border: 1px solid transparent;
-  background: var(--project);
-  color: var(--project-ink);
-  box-shadow: var(--key-shadow);
-  transition:
-    transform 0.15s var(--out),
-    filter 0.15s var(--out);
-}
-
-.working-fig__control:enabled:active {
-  transform: scale(0.97);
-}
-
-/* Copied: the key turns over, the project's ink with its colour as the words, as the page's Copy fills with ink. */
-.working-fig .working-fig__control[data-copied] {
-  background: var(--project-ink);
-  color: var(--project);
-}
-
-.working-fig__control:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .working-fig__control:enabled:hover {
-    filter: brightness(1.06);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .working-fig__control {
-    transition: none;
-  }
-
-  .working-fig__control:enabled:active {
-    transform: none;
-  }
-}
-
-/* Forced colours: a key keeps its outline, in the text colour. */
-@media (forced-colors: active) {
-  .working-fig .working-fig__control {
-    border-color: CanvasText;
-  }
-}
-
-.working-fig figcaption {
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: var(--type-small);
-  line-height: 1.4;
-}
-
-:root:not([data-script]) .working-fig[data-still],
-:root[data-script] .working-fig__still {
-  display: none;
-}
-
-/*
- * Threshold's link (#462; site/threshold-link.tsx): three choices over the address bar they write and Copy link. The
- * changed part of the link arrives in 200 ms on a wash of Threshold's colour that fades, so the eye finds what moved.
- */
-.tlink__choices {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 16px;
-}
-
-.tlink__choice {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  color: var(--muted);
-  font-size: var(--type-label);
-  font-weight: 500;
-}
-
-.tlink__select {
-  position: relative;
-  display: block;
-}
-
-/* The chevron: drawn, so it takes the ink in both themes. */
-.tlink__select::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid var(--project-ink);
-  border-bottom: 1.5px solid var(--project-ink);
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-
-.tlink select {
-  appearance: none;
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 40px 0 18px;
-  border-radius: 999px;
-  font: 500 var(--type-ui) / 1.2 var(--sans);
-  text-overflow: ellipsis;
-}
-
-/* Held still while the island loads: drawn as it will work, never greyed. */
-.tlink select:disabled {
-  opacity: 1;
-  color: var(--project-ink);
-}
-
-.tlink option {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* Full-width address bar above the Copy link + Open this scenario action row; reserved line room keeps actions still as choices change (R-54). */
-.tlink__bar {
-  display: grid;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.tlink__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.tlink__address {
-  min-width: 0;
-  min-height: 44px;
-  padding: 11px 18px;
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--ink);
-  font-size: var(--type-ui);
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.tlink__host {
-  color: var(--muted);
-}
-
-/* A value never breaks at its own hyphen ("richmond-" / "thames"); the link breaks between its parts instead. */
-.tlink__part {
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-/*
- * What a choice or an event just changed, in any working figure: it arrives in 200 ms on a wash of the project's colour.
- * A value that follows a continuous control never fades: only its wash replays, on a layer behind it (`data-wash`).
- */
-.working-fig [data-new],
-.working-fig [data-wash] {
-  border-radius: 4px;
-}
-
-.working-fig [data-new] {
-  animation:
-    working-arrive 0.2s var(--out),
-    working-wash 1.2s var(--out);
-}
-
-.working-fig [data-wash] {
-  animation: working-wash 1.2s var(--out);
-}
-
-@keyframes working-arrive {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes working-wash {
-  from {
-    background: color-mix(in srgb, var(--project) 38%, transparent);
-  }
-}
-
-/* Copy keeps its room before the page has hydrated, so the action row never reflows. */
-.tlink .copy-button[hidden] {
-  display: inline-grid;
-  visibility: hidden;
-}
-
-/* Where the sticky chapter rail narrows the reading stream, keep two lines reserved so long districts never shift the actions. */
-@media (max-width: 1139.98px) and (min-width: 720px) {
-  .tlink__address {
-    min-height: calc(2 * 1.45em + 22px);
-  }
-}
-
-@media (max-width: 719.98px) {
-  .working-fig__frame.surface {
-    padding: 22px 20px 24px;
-  }
-
-  .tlink__choices {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .tlink__choice:nth-child(2) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  /* Room for the longest link, so a longer district never pushes Copy link or Open this scenario down: three lines at 390 px, four at 320. */
-  .tlink__address {
-    min-height: calc(3 * 1.45em + 22px);
-  }
-}
-
-@media (max-width: 359.98px) {
-  .tlink__address {
-    min-height: calc(4 * 1.45em + 22px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .working-fig [data-new],
-  .working-fig [data-wash] {
-    animation: none;
-  }
-}
-
-/* Forced colours: the bar keeps an edge, the open action keeps its outline, and the chevron the text colour. */
-@media (forced-colors: active) {
-  .tlink__address {
-    outline: 1px solid CanvasText;
-  }
-
-  .tlink__open {
-    border: 1px solid LinkText;
-  }
-
-  .tlink__select::after {
-    border-color: CanvasText;
-  }
-}
-
-/*
- * Argus Risk's numbers with their history (#463; site/argus-provenance.tsx): each position's P&L a disclosure that opens
- * on the price tick it came from and that price's age, and New event beneath. Lines are hairlines, as a row's are.
- */
-.argus__label {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: var(--type-label);
-  font-weight: 500;
-  text-align: right;
-}
-
-.argus__rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.argus__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 16px;
-  border-top: 1px solid var(--hair);
-}
-
-.argus__row:last-child {
-  border-bottom: 1px solid var(--hair);
-}
-
-.argus__symbol {
-  font-size: var(--type-ui);
-  font-weight: 600;
-}
-
-.argus__value {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 4px 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font: 500 var(--type-lead) / 1 var(--serif);
-  font-variant-numeric: tabular-nums lining-nums;
-  cursor: pointer;
-  transition: background-color 0.15s var(--out);
-}
-
-/* Held still while the island loads: drawn as it will work, never greyed. */
-.argus__value:disabled {
-  color: var(--ink);
-  cursor: default;
-}
-
-.argus__value:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
-
-/* Points down closed and up open. */
-.argus__chevron {
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.2s var(--out);
-}
-
-.argus__value[aria-expanded="true"] .argus__chevron {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.argus__source {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  margin: 0 0 16px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--page);
-  font-size: var(--type-small);
-}
-
-.argus__source[hidden] {
-  display: none;
-}
-
-.argus__source dt {
-  color: var(--muted);
-  font-size: var(--type-label);
-  font-weight: 500;
-}
-
-.argus__source dd {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 4px 0 0;
-  font-variant-numeric: tabular-nums;
-}
-
-/* A new price's wash sits behind its words, not the whole line. */
-.argus__source dd > span {
-  width: fit-content;
-}
-
-.argus__source div:last-child dd {
-  flex-direction: row;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.argus__stale {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--project);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.argus__foot {
-  margin-top: 20px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .argus__value[aria-expanded="false"]:enabled:hover {
-    background: var(--tint);
-  }
-}
-
-@media (max-width: 479.98px) {
-  .argus__source {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .argus__value,
-  .argus__chevron {
-    transition: none;
-  }
-}
-
-/*
- * Flowtime's break (#464; site/flowtime-break.tsx): a native range for the minutes of focus, its thumb a key in
- * Flowtime's colour, over Flowtime's focus and break and a Pomodoro's 25 and 5, each a tick a minute on the slider's one
- * scale (#456's minutes, parts.css). Flowtime's are solid in cobalt, the page's colour on paper; a Pomodoro's soft. The
- * track and thumb are drawn once each in custom properties: WebKit and Gecko need their own pseudo-elements, and a
- * selector list mixing the two is dropped whole.
- */
-.ftbreak {
-  --soft: color-mix(in srgb, var(--ink) 42%, transparent);
-  --solid: var(--cobalt);
-  --thumb: 28px;
-}
-
-.ftbreak__control {
-  display: grid;
-  gap: 4px;
-  color: var(--muted);
-  font-size: var(--type-label);
-  font-weight: 500;
-}
-
-/* A 44 px row to press anywhere along; the track fills to the thumb's centre in cobalt, as Flowtime's Focus does below. */
-.ftbreak__range {
-  --fill: var(--solid);
-  --rest: color-mix(in srgb, var(--ink) 16%, transparent);
-  --track: linear-gradient(to right, var(--fill) 0 calc(var(--thumb) / 2 + var(--filled) * (100% - var(--thumb))), var(--rest) 0);
-  --thumb-fill: var(--project);
-  --thumb-edge: var(--project-ink);
-  --thumb-press: scale(1);
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-
-.ftbreak__range:disabled {
-  opacity: 1;
-  cursor: default;
-}
-
-.ftbreak__range:enabled:active {
-  --thumb-press: scale(0.97);
-}
-
-.ftbreak__range:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-.ftbreak__range::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--track);
-}
-
-.ftbreak__range::-moz-range-track {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--track);
-}
-
-/* The thumb is a key (.working-fig's --key-shadow): Flowtime's field ringed in its ink, pressing to 0.97. */
-.ftbreak__range::-webkit-slider-thumb {
-  appearance: none;
-  width: var(--thumb);
-  height: var(--thumb);
-  margin-top: calc((6px - var(--thumb)) / 2);
-  border: 2px solid var(--thumb-edge);
-  border-radius: 50%;
-  background: var(--thumb-fill);
-  box-shadow: var(--key-shadow);
-  transform: var(--thumb-press);
-  transition: transform 0.15s var(--out);
-}
-
-.ftbreak__range::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
-  border: 2px solid var(--thumb-edge);
-  border-radius: 50%;
-  background: var(--thumb-fill);
-  box-shadow: var(--key-shadow);
-  transform: var(--thumb-press);
-  transition: transform 0.15s var(--out);
-}
-
-.ftbreak__rounds {
-  display: grid;
-  gap: 24px;
-  margin-top: 20px;
-}
-
-.ftbreak__name {
-  margin: 0;
-  font-size: var(--type-ui);
-  font-weight: 600;
-}
-
-.ftbreak .cmp {
-  margin-top: 10px;
-}
-
-/* The round is named once; its lines' names are plain and their minutes carry the weight. */
-.ftbreak .cmp--after span {
-  font-weight: 400;
-}
-
-/* A number's wash sits behind its words. */
-.ftbreak .cmp b {
-  position: relative;
-  isolation: isolate;
-  justify-self: end;
-  padding: 0 4px;
-}
-
-.ftbreak [data-wash] {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-/* A round's minutes follow the slider: ticks grow and fill as it moves (named in verify-craft.mjs). */
-.ftbreak .measure--minutes i {
-  transition:
-    height 0.15s var(--out),
-    background-color 0.15s var(--out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ftbreak .measure--minutes i,
-  .ftbreak__range::-webkit-slider-thumb {
-    transition: none;
-  }
-
-  .ftbreak__range::-moz-range-thumb {
-    transition: none;
-  }
-
-  .ftbreak__range:enabled:active {
-    --thumb-press: none;
-  }
-}
-
-/* Forced colours: the track in GrayText filled in Highlight, the thumb Highlight ringed in CanvasText, and the ring CanvasText. */
-@media (forced-colors: active) {
-  .ftbreak__range {
-    forced-color-adjust: none;
-    --fill: Highlight;
-    --rest: GrayText;
-    --thumb-fill: Highlight;
-    --thumb-edge: CanvasText;
-    /* The one ring keeps its rule; here its colour is the system's text, since the slider keeps its own colours. */
-    --cobalt: CanvasText;
-  }
-
-  .ftbreak__range::-webkit-slider-thumb {
-    box-shadow: none;
-  }
-
-  .ftbreak__range::-moz-range-thumb {
-    box-shadow: none;
   }
 }

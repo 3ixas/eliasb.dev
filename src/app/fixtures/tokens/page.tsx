@@ -9,6 +9,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 /** tokens.css's colours, in the order DESIGN.md's table gives them. */
 const colours = ["page", "band", "paper", "ink", "muted", "hair", "tint", "cobalt", "green"] as const;
 const yearLevels = ["year-0", "year-1", "year-2", "year-3", "year-4"] as const;
+/** An object's printed colours, the same in both themes. */
+const objectColours = ["brass-light", "brass", "brass-glint", "brass-deep", "brass-line", "object-paper", "object-edge"] as const;
 
 /** Every text colour on each surface that follows the theme. Hair and tint are never text, and green on the page is only an underline. */
 const pairs = (["page", "band", "paper"] as const).flatMap((surface) =>
@@ -21,6 +23,7 @@ const figures: CSSProperties = { fontVariantNumeric: "lining-nums tabular-nums" 
 
 /** The scale in DESIGN.md "Type", each step in its face with its notes. */
 const scale: { token: string; style: CSSProperties; text: string; measure?: true }[] = [
+  { token: "heading", style: { ...serif, fontWeight: 500, lineHeight: 1.04, letterSpacing: "-0.026em" }, text: "Things I make" },
   { token: "opening", style: { ...serif, lineHeight: 1.05, letterSpacing: "-0.028em", textWrap: "balance" }, text: opening.headline },
   { token: "title", style: { ...serif, lineHeight: 0.95, letterSpacing: "-0.04em" }, text: "BNP Paribas" },
   { token: "section", style: { ...serif, lineHeight: 1 }, text: "Work" },
@@ -40,7 +43,7 @@ const label: CSSProperties = { ...sans, fontSize: "var(--type-label)", color: "v
 const section: CSSProperties = { display: "grid", gap: 16, paddingBlock: 48, borderTop: "1px solid var(--hair)" };
 
 /**
- * The passes and panels tokens and type scale (tokens.css), on the page and on paper, for the end-to-end suite and
+ * The site's tokens and type scale (tokens.css), on the page and on paper, for the end-to-end suite and
  * for a look in both themes. It follows the device setting or the theme a visitor chose. It exists only when the
  * server is started with BOARD_FIXTURES=1.
  */
@@ -55,7 +58,7 @@ export default async function TokenFixtures() {
 
         <section style={section} aria-label="Colours">
           <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 16, listStyle: "none", padding: 0, margin: 0 }}>
-            {[...colours, ...yearLevels].map((name) => (
+            {[...colours, ...yearLevels, ...objectColours].map((name) => (
               <li key={name} data-token={name} style={{ display: "grid", gap: 8 }}>
                 <span style={{ height: 64, borderRadius: 16, background: `var(--${name})`, boxShadow: "inset 0 0 0 1px var(--hair)" }} />
                 <span style={{ fontSize: "var(--type-small)" }}>{name}</span>

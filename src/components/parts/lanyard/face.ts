@@ -1,7 +1,8 @@
 /*
  * Paints the card's print onto a canvas from the CSS pass itself (#448): a copy of the pass is laid out off screen, unturned,
  * and every word, rule, photo and mark is drawn where the browser put it. The scene and its fallback print the same values
- * from the same markup (PassCard), so they cannot disagree. The back is plain stock, so it needs no print.
+ * from the same markup (PassCard), so they cannot disagree. Both faces are printed: the back from the pass's own drawn
+ * back (.pass__back, PassBack), which the flat pass shows when turned.
  */
 
 /** The face's width in texture pixels; its height follows the card. */
@@ -10,14 +11,15 @@ const FACE_WIDTH = 1024;
 const PHOTO_WAIT = 4000;
 
 /**
- * `canvas` is the colour; `surface` and `foil` are data maps over the same layout, at half the width so the hologram's
- * engraved guilloche reads cleanly under the light. `surface`: green is roughness and blue metalness (three.js reads them
- * from those channels). `foil`: red is where the hologram's film is, and green the film's thickness derived from the
- * generated foil texture, which sets the colour each wave shows as the card turns (#486).
+ * The hologram as a disc of its own: the foil, its roughness (green) and its film (red the film, green its thickness),
+ * square over the disc; its centre and radius as fractions of the card's width and height.
  */
-export type Print = { canvas: HTMLCanvasElement; surface: HTMLCanvasElement; foil: HTMLCanvasElement; aspect: number };
+export type Holo = { image: HTMLImageElement; surface: HTMLCanvasElement; film: HTMLCanvasElement; x: number; y: number; r: number };
+/** `canvas` is the face's colour, plain laminate; `back` the back's, printed at the face's size and read from behind. */
+export type Print = { canvas: HTMLCanvasElement; aspect: number; back: HTMLCanvasElement; holo: Holo | null };
 
-export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement | null): Promise<Print> {
+/** Paints the pass's face and back. `holo: false` leaves the hologram's maps out: a reprint keeps the disc it has. */
+export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement | null, { holo = true } = {}): Promise<Print> {
   const holder = document.createElement("div");
   holder.setAttribute("aria-hidden", "true");
   holder.inert = true;
@@ -27,9 +29,18 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
   copy.style.animation = "none";
   copy.style.transition = "none";
   copy.style.opacity = "1";
+  // Its pins and sockets are printed where they rest, not caught part way through their own entrance (pass.css).
+  copy.querySelectorAll<HTMLElement | SVGElement>("*").forEach(({ style }) => {
+    style.animation = "none";
+    style.transition = "none";
+  });
   // The copy hangs outside its rail, so it keeps the card width the rail gave it (the opening's are smaller, #493).
   copy.style.setProperty("--card", getComputedStyle(pass).getPropertyValue("--card"));
   copy.removeAttribute("id");
+  // Laid out face up, with its back laid out too (over the face, where the flat pass shows it when turned).
+  copy.setAttribute("aria-pressed", "false");
+  const back = copy.querySelector<HTMLElement>(".pass__back");
+  if (back) back.style.display = "block";
   holder.append(copy);
   document.body.append(holder);
   try {
@@ -44,13 +55,17 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
         return Promise.race([image.decode().catch(() => undefined), new Promise((done) => setTimeout(done, PHOTO_WAIT))]);
       }),
     );
-    return paint(card, copy.dataset.state === "returned", foilImage);
+    const print = paint(card, copy.dataset.state === "returned", foilImage, holo);
+    await paintPins(print.canvas, card);
+    paintSlotShadow(print.canvas, card);
+    if (!back) throw new Error("The pass has no back to paint");
+    return { ...print, back: await paintBack(back, print.canvas.height) };
   } finally {
     holder.remove();
   }
 }
 
-function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement | null): Print {
+function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement | null, withHolo: boolean): Omit<Print, "back"> {
   const box = card.getBoundingClientRect();
   const s = FACE_WIDTH / box.width;
   const height = Math.round(box.height * s);
@@ -78,6 +93,7 @@ function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement
     light.addColorStop(1, "rgb(255 255 255 / 0)");
     context.fillStyle = light;
     context.fillRect(x, y, w, h);
+    bandLines(context, x, y, w, h, s);
   }
 
   const photo = card.querySelector<HTMLImageElement>(".pass__photo");
@@ -138,83 +154,51 @@ function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement
   }
 
   paintWords(context, card, box, s);
-  const finish = paintFinish(box, height, holo && foilImage ? { holo, foilImage } : null);
-  return { canvas, ...finish, aspect: box.height / box.width };
+  return { canvas, holo: withHolo && holo && foilImage ? holoMaps(box, holo, foilImage) : null, aspect: box.height / box.width };
 }
 
-/** The laminate's satin, and the hologram's metal foil and thin film derived from the generated guilloche texture (#486). */
-function paintFinish(box: DOMRect, faceHeight: number, hologram: { holo: HTMLElement; foilImage: HTMLImageElement } | null) {
-  const k = 1 / 2;
-  const width = FACE_WIDTH * k;
-  const height = Math.round(faceHeight * k);
+/**
+ * The hologram's metal foil and thin film, derived from the generated guilloche texture (#486). Square over
+ * the disc alone, for the disc the scene lays on the print (hanging.ts).
+ */
+function holoMaps(box: DOMRect, holo: HTMLElement, foilImage: HTMLImageElement): Holo {
+  const rect = holo.getBoundingClientRect();
+  const size = 256;
+  const r = size / 2;
   const surface = document.createElement("canvas");
-  const foil = document.createElement("canvas");
-  for (const canvas of [surface, foil]) {
-    canvas.width = width;
-    canvas.height = height;
-  }
+  const film = document.createElement("canvas");
+  for (const canvas of [surface, film]) canvas.width = canvas.height = size;
   const paint = surface.getContext("2d");
-  const film = foil.getContext("2d");
-  if (!paint || !film) throw new Error("No 2D canvas");
-  paint.fillStyle = "rgb(0 128 0)";
-  paint.fillRect(0, 0, width, height);
-  film.fillStyle = "#000";
-  film.fillRect(0, 0, width, height);
-
-  if (hologram) {
-    const { holo, foilImage } = hologram;
-    const rect = holo.getBoundingClientRect();
-    const s = width / box.width;
-    const r = (rect.width / 2) * s;
-    const cx = (rect.left - box.left) * s + r;
-    const cy = (rect.top - box.top) * s + r;
-    const x0 = Math.floor(cx - r);
-    const y0 = Math.floor(cy - r);
-    const size = Math.ceil(r * 2) + 1;
-
-    // Sample the generated foil at the disc's exact pixel resolution so its engraved guilloche drives roughness, metalness
-    // and thin-film thickness under the scene's light.
-    const sample = document.createElement("canvas");
-    sample.width = size;
-    sample.height = size;
-    const sampleContext = sample.getContext("2d")!;
-    sampleContext.drawImage(foilImage, 0, 0, size, size);
-    const src = sampleContext.getImageData(0, 0, size, size).data;
-
-    const surfacePatch = paint.getImageData(x0, y0, size, size);
-    const filmPatch = film.createImageData(size, size);
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        const dx = x0 + x + 0.5 - cx;
-        const dy = y0 + y + 0.5 - cy;
-        const dist = Math.hypot(dx, dy);
-        // Smooth 1 px edge coverage around the circular foil stamp.
-        const mask = Math.max(0, Math.min(1, r - dist + 0.5));
-        if (mask <= 0) continue;
-        const i = (y * size + x) * 4;
-        const luma = pixelLuma(src, i) / 255;
-        // Raised guilloche waves stay glossier and slightly more metallic than the recessed diamond mesh.
-        const roughness = 58 + (1 - luma) * 38;
-        const metalness = 118 + luma * 44;
-        surfacePatch.data[i] = 0;
-        surfacePatch.data[i + 1] = Math.round(surfacePatch.data[i + 1] * (1 - mask) + roughness * mask);
-        surfacePatch.data[i + 2] = Math.round(surfacePatch.data[i + 2] * (1 - mask) + metalness * mask);
-        surfacePatch.data[i + 3] = 255;
-
-        // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
-        // face-on and a clean diffraction band sweeps across the waves as the card turns.
-        const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
-        const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
-        const strength = (145 + luma * 75) * mask;
-        filmPatch.data[i] = Math.round(strength);
-        filmPatch.data[i + 1] = Math.round(255 * thickness);
-        filmPatch.data[i + 3] = 255;
-      }
+  const thin = film.getContext("2d");
+  if (!paint || !thin) throw new Error("No 2D canvas");
+  const sample = document.createElement("canvas");
+  sample.width = sample.height = size;
+  const sampleContext = sample.getContext("2d")!;
+  sampleContext.drawImage(foilImage, 0, 0, size, size);
+  const src = sampleContext.getImageData(0, 0, size, size).data;
+  const surfacePatch = paint.createImageData(size, size);
+  const filmPatch = thin.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = x + 0.5 - r;
+      const dy = y + 0.5 - r;
+      const i = (y * size + x) * 4;
+      const luma = pixelLuma(src, i) / 255;
+      // Raised guilloche waves stay glossier than the recessed diamond mesh.
+      surfacePatch.data[i + 1] = Math.round(58 + (1 - luma) * 38);
+      surfacePatch.data[i + 3] = 255;
+      // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
+      // face-on and a clean diffraction band sweeps across the waves as the card turns.
+      const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
+      const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
+      filmPatch.data[i] = Math.round(145 + luma * 75);
+      filmPatch.data[i + 1] = Math.round(255 * thickness);
+      filmPatch.data[i + 3] = 255;
     }
-    paint.putImageData(surfacePatch, x0, y0);
-    film.putImageData(filmPatch, x0, y0);
   }
-  return { surface, foil };
+  paint.putImageData(surfacePatch, 0, 0);
+  thin.putImageData(filmPatch, 0, 0);
+  return { image: foilImage, surface, film, x: (rect.left + rect.width / 2 - box.left) / box.width, y: (rect.top + rect.height / 2 - box.top) / box.height, r: rect.width / 2 / box.width };
 }
 
 /**
@@ -290,4 +274,137 @@ const pixelLuma = (data: Uint8ClampedArray, i: number) => 0.2126 * data[i] + 0.7
 function roundRect(context: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   context.beginPath();
   context.roundRect(x, y, w, h, r);
+}
+
+/** pass.css's band lines, white at 5%, 1 px wide every 6 px, at 118°. */
+function bandLines(context: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, s: number) {
+  context.save();
+  context.beginPath();
+  context.rect(x, y, w, h);
+  context.clip();
+  context.fillStyle = "rgb(255 255 255 / 0.05)";
+  context.translate(x, y);
+  context.rotate(((118 - 90) * Math.PI) / 180);
+  const reach = Math.hypot(w, h);
+  for (let at = -reach; at < reach; at += 6 * s) context.fillRect(at, -reach, s, reach * 2);
+  context.restore();
+}
+
+/** An inline SVG drawn through an image, with the gradients it uses from the page (its own come with it). */
+async function svgImage(svg: SVGSVGElement, width = 192, height = width) {
+  const ids = [...new Set([...svg.innerHTML.matchAll(/url\(#([\w-]+)\)/g)].map((match) => match[1]))].filter((id) => !svg.querySelector(`[id="${id}"]`));
+  const defs = ids.map((id) => document.getElementById(id)?.outerHTML ?? "").join("");
+  const image = new Image();
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${svg.getAttribute("viewBox")}" preserveAspectRatio="${svg.getAttribute("preserveAspectRatio") ?? "xMidYMid meet"}" width="${Math.ceil(width)}" height="${Math.ceil(height)}"><defs>${defs}</defs>${svg.innerHTML}</svg>`)}`;
+  await image.decode().catch(() => undefined);
+  return image;
+}
+
+/**
+ * The back, from its layout: the stock, then in the order the page draws them every box with a fill or a border (the
+ * slot) and every drawing (the back's art), each drawn at the texture's own size, then the words (the dates). Printed at
+ * the face's size; the card's geometry maps it so it reads from behind (models.ts).
+ */
+async function paintBack(card: HTMLElement, height: number) {
+  const box = card.getBoundingClientRect();
+  const s = FACE_WIDTH / box.width;
+  const canvas = document.createElement("canvas");
+  canvas.width = FACE_WIDTH;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("No 2D canvas");
+  const style = getComputedStyle(card);
+  const stock = context.createLinearGradient(0, 0, 0, height);
+  stock.addColorStop(0, style.getPropertyValue("--stock").trim() || "#fff");
+  stock.addColorStop(1, style.getPropertyValue("--stock-end").trim() || "#f5f4f0");
+  context.fillStyle = stock;
+  context.fillRect(0, 0, FACE_WIDTH, height);
+  const at = (rect: DOMRect) => ({ x: (rect.left - box.left) * s, y: (rect.top - box.top) * s, w: rect.width * s, h: rect.height * s });
+  const parts = [...card.querySelectorAll<HTMLElement | SVGSVGElement>("*")].filter((element) => !element.parentElement?.closest("svg"));
+  const drawings = new Map(
+    await Promise.all(
+      parts.filter((part): part is SVGSVGElement => part instanceof SVGSVGElement).map(async (svg) => {
+        const rect = at(svg.getBoundingClientRect());
+        return [svg, { image: await svgImage(svg, rect.w, rect.h), rect }] as const;
+      }),
+    ),
+  );
+  for (const element of parts) {
+    const drawing = drawings.get(element as SVGSVGElement);
+    if (drawing) {
+      // A back without its art would print blank: the flat pass, which draws it, is shown instead.
+      if (!drawing.image.naturalWidth) throw new Error("The pass's back did not draw");
+      context.drawImage(drawing.image, drawing.rect.x, drawing.rect.y, drawing.rect.w, drawing.rect.h);
+      continue;
+    }
+    if (element instanceof SVGElement) continue;
+    const computed = getComputedStyle(element);
+    const { x, y, w, h } = at(element.getBoundingClientRect());
+    if (!w || !h) continue;
+    const radius = Math.min(parseFloat(computed.borderTopLeftRadius) * s, w / 2, h / 2);
+    const fill = computed.backgroundColor;
+    if (fill && !/rgba\(0, 0, 0, 0\)|transparent/.test(fill)) {
+      context.fillStyle = fill;
+      roundRect(context, x, y, w, h, radius);
+      context.fill();
+    }
+    const border = parseFloat(computed.borderTopWidth);
+    if (border && computed.borderTopStyle !== "none") {
+      context.save();
+      context.strokeStyle = computed.borderTopColor;
+      context.lineWidth = border * s;
+      roundRect(context, x + (border * s) / 2, y + (border * s) / 2, w - border * s, h - border * s, Math.max(0, radius - (border * s) / 2));
+      context.stroke();
+      context.restore();
+    }
+  }
+  paintWords(context, card, box, s);
+  return canvas;
+}
+
+/** The pins the pass wears once all seven are found (PassPins), each drawn where the band holds it. */
+async function paintPins(canvas: HTMLCanvasElement, card: HTMLElement) {
+  const pins = [...card.querySelectorAll<SVGSVGElement>(".pass__pins svg")];
+  if (!pins.length) return;
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const box = card.getBoundingClientRect();
+  const s = canvas.width / box.width;
+  const drawn = await Promise.all(
+    pins.map(async (svg) => {
+      const rect = svg.getBoundingClientRect();
+      const at = { x: (rect.left - box.left) * s, y: (rect.top - box.top) * s, w: rect.width * s, h: rect.height * s };
+      return { image: await svgImage(svg, at.w, at.h), at };
+    }),
+  );
+  context.save();
+  context.shadowColor = "rgb(0 0 0 / 0.5)";
+  context.shadowBlur = 1.5 * s;
+  context.shadowOffsetY = s;
+  for (const { image, at } of drawn) if (image.naturalWidth) context.drawImage(image, at.x, at.y, at.w, at.h);
+  context.restore();
+}
+
+/**
+ * Where the clip's loop goes through the slot it stands a little off the face and throws a
+ * soft shadow onto the print just below the slot, under the light from the upper left. The clip always hangs there, so
+ * the shadow is printed rather than cast.
+ */
+function paintSlotShadow(canvas: HTMLCanvasElement, card: HTMLElement) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const box = card.getBoundingClientRect();
+  const s = canvas.width / box.width;
+  const em = box.width / 14.5;
+  const cx = canvas.width / 2 + 0.12 * em * s;
+  const cy = (0.9 + 0.8 + 0.42) * em * s;
+  context.save();
+  context.translate(cx, cy);
+  context.scale(1, 0.42);
+  const shade = context.createRadialGradient(0, 0, 0, 0, 0, 0.9 * em * s);
+  shade.addColorStop(0, "rgb(0 0 0 / 0.16)");
+  shade.addColorStop(1, "rgb(0 0 0 / 0)");
+  context.fillStyle = shade;
+  context.fillRect(-em * s, -em * s, 2 * em * s, 2 * em * s);
+  context.restore();
 }

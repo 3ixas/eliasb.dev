@@ -1,3 +1,4 @@
+import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { OUT } from "@/components/parts/panel";
 import type { ReactNode } from "react";
 import { FocusHashTarget } from "@/components/site/focus-hash-target";
@@ -22,7 +23,10 @@ export function Arrowed({ label }: { label: string }) {
   );
 }
 
-/** The page: the shared header, the page's own content, Say hello to end it, and the skip link's target. */
+/**
+ * The page: the shared header, the page's own content, Say hello to end it, the skip link's target, and the page's one
+ * ScrollAssembly, which brings its scenes in as they climb the screen.
+ */
 export function LongForm({ attrs, children }: { attrs: Record<`data-${string}`, string>; children: ReactNode }) {
   return (
     <div data-site {...attrs}>
@@ -32,6 +36,7 @@ export function LongForm({ attrs, children }: { attrs: Record<`data-${string}`, 
         {children}
         <SayHello />
       </main>
+      <ScrollAssembly />
     </div>
   );
 }

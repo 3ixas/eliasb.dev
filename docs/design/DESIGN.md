@@ -2,7 +2,7 @@
 
 The design contract for all of eliasb.dev: the homepage, the shell (header, theme and Say hello), the Role stories, the Case studies, the Work archive, the Résumé, the 404 and the share cards. It is the only live design reference. When this file and anything else disagree, a prototype included, this file wins.
 
-**On `main`.** `main` runs the old design, passes and panels (`history/PASSES-AND-PANELS.md`), until the build branch `integration/passes-and-pictures` merges. Each build slice lands on that branch; the close-out slice merges it whole, so production never shows half of each.
+**On `main`.** Passes and pictures was built slice by slice on `integration/passes-and-pictures` and reached `main` whole when Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)) merged that branch, so production never showed half of it and half of passes and panels (`history/PASSES-AND-PANELS.md`). Close-out deleted the passes and panels parts this build replaced, and `verify:retired` bans their names.
 
 **Keeping it current.** A tweak edits this file in place, in the same pull request as the change. A new direction first copies this file into `history/` with a superseded note at the top, then rewrites it. The directions it replaced are in `history/`: passes and panels (`PASSES-AND-PANELS.md`), the quiet index (`QUIET-INDEX.md`), the Stretch direction (`STRETCH.md`), the Board (`BOARD.md`) and the Cabinet of Curiosities (`SELECTED-DIRECTION.md`).
 
@@ -18,7 +18,7 @@ The design contract for all of eliasb.dev: the homepage, the shell (header, them
 | Say hello, the 404, share cards | `docs/review/2026-12-07-endings/final/` (`hello/`, `404/`, `cards/`: the eight stills, their HTML in `cards/src/`, and `index.html` beside today's cards in `../cards/held/`) |
 | Résumé | `docs/review/2026-12-07-resume/final/` (the PDF design in `pdf/final.pdf`) |
 
-**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)); each surface's pull request moves its rows into `docs/content/redesign-copy.md`, which `verify:copy` reads. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
+**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)). Its rows are in `docs/content/redesign-copy.md`, which `verify:copy` reads, and every surface is on in `scripts/copy-surfaces.mjs`, so the gate fails both ways: a visitor-facing string missing from the deck, and a deck line that has left the source. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
 
 ## Principle
 
@@ -54,9 +54,9 @@ These hold whatever the design does, and a change that fails one is not finished
   - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): pictures and their words sit side by side in the gallery's stagger, the BNP Paribas scene is held, and the archive hangs busy years in rows. At 1024 px and under, a picture sits over its words, inset from alternate sides, and openings stack.
   - **Header, under 900 px** (`max-width: 899px`): the section links go behind the menu.
   - **Phone, 720 px and under** (`max-width: 720px`).
-  A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints retire.
+  A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints are retired: the hanging pass's rail takes its hairline at the 1024 px breakpoint.
 - **Sections** open with a section heading (below) and are spaced as the prototype spaces them (`--section-gap`).
-- **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. The approved homepage measures 9.78 and 11.39.
+- **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. Since Take D 6 it measures about 9.2 and 11.0.
 
 ## Section headings
 
@@ -117,7 +117,7 @@ A laminated ID card on a woven two-ply lanyard from a metal clip. It is an objec
 - **Where it hangs**: the homepage opening (BNP Paribas, current) and each Role story beside its title (that employer's pass). The lanyard is plainly visible and runs out of view at the top; on a phone about 150 px of strap rises from the opening's rule.
 - **Handling** (CLIMB round 14): the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. Only the card as drawn and a band along each strap take a touch, so a swipe beside the pass scrolls the page. A press that lifts within 10 px turns it; one that moves further takes hold, and the card follows within a clamp, swinging and tugging on a spring. Pulled down past 0.3 of the card's width, it switches the theme once. Every end of a hold goes through one release, with a 1 s watchdog and a spring home, so it can never stay held. The focus ring is drawn on the card and follows it.
 - **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
-- **One input and spring module** drives the Staff pass and the Visitor pass. The Visitor pass lets a vertical swipe on it scroll (`touch-action: pan-y`); whether the Staff pass does too is settled when that module is built (Take D 3).
+- **One input and spring module** drives the Staff pass and the Visitor pass: `parts/press.ts` reads every press, and the site's spring module (`spring.ts`) springs the flat pass home. The Visitor pass lets a vertical swipe on it scroll (`touch-action: pan-y`); the Staff pass takes every touch that starts on its card or straps (`touch-action: none`), so a pull down never scrolls the page.
 
 ## The header (every page)
 
@@ -126,7 +126,7 @@ Fixed at the top. The name in Newsreader 500 at 20 px, a link to the homepage; t
 - **Under 900 px** the links are behind the menu: a drawn miniature of the page, with no word on screen (its name is "Menu"), that opens the five sections as rows, each with its section's small drawing. Escape or choosing one closes it and returns focus. Without script the links show.
 - **The greeting** is the existing one, whole: its lines by the visitor's time, its icon-sized scene in one line weight (the clock's pivot, the bulb and its light are the site's only amber, `--sun`). It shows at every width, tightened under 420 px.
 - **Eclipse**: a sun while light and a crescent moon while dark, redrawn, with no ground at rest; it keeps its focus ring. Pulling the pass down is a second way to switch.
-- **Arrival on load**: the hairline and name, the greeting draws, the opening line reads in word by word, the pass drops onto its lanyard and settles, then the line and actions rise; the page is readable by 1.3 s, with no layout shift. The content is in the HTML throughout.
+- **Arrival on load**: the hairline and name, the greeting draws, the opening line reads in word by word, the pass drops onto its lanyard and settles, then the line and actions rise; the line, the page's largest text, rises without fading, so it paints with the first frame. The page is readable by 1.3 s, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
 
@@ -135,7 +135,7 @@ Fixed at the top. The name in Newsreader 500 at 20 px, a link to the homepage; t
 | Button | 44 px tall, 20 px side padding, Instrument Sans 15 px / 500, a 1 px outline at 3:1; fills with ink on hover. A changing label (Copy → Copied) keeps one width, with zero shift |
 | Text link | Newsreader; the words underlined in hair, turning ink on hover; the arrow is not underlined |
 | Row | Things I make's other projects: thumbnail, name, line and arrow; the whole row takes the tint on hover |
-| Chip | 13 px / 500 to 600 in a round outline: a stack item |
+| Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
 | Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch |
 | Object | A button with `aria-expanded`, named as the copy deck gives it ("Look behind the {subject} picture" and, open, "Turn back the {subject} picture" on the homepage; each long-form object has its own pair) |
 
@@ -202,13 +202,13 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 **Employer fields** (field, ink): BNP Paribas `#00965e`, `#04140d`; Joveen `#1a1a1f`, `#f4f4f2`; Optegra `#07535b` (or `#006765`), `#f0fbf9` / `#ffffff`. **Project fields**: Threshold `#c58f5e`, `#1a1714`; Argus Risk `#4f86f7`, `#060a14`; Flowtime `#2a211b`, `#ece4d8`. They are data on each Role story and project, and a field keeps its colour in both themes. Lanyards: BNP Paribas `#0b6b47`, Joveen `#2b2b2d`, Optegra `#00aa90`.
 
-**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (values in `take.css`; Take D 1 makes them tokens). Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
+**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (from `take.css`: `--brass-light`, `--brass`, `--brass-glint`, `--brass-deep`, `--brass-line`, `--object-paper` and `--object-edge` in `tokens.css`, the same in both themes). Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
 
 ## Colour rules
 
 - **Cobalt** marks "products of my own.", the opening's Say hello link, the current section's line under its heading, the email's underline, the Résumé's pen line, focus, and the after side of a comparison on paper.
-- **Green** on the page is only the pen underline on "BNP Paribas". BNP Paribas's picture and pass carry it as their field.
-- **Employer and project colours** are whole pictures and their scenes, pass bands, lanyards, the strand's knots, a year tag's tiles and glow, and a working figure's tint and keys. They are never text on the page, and never a stripe along one edge of a block.
+- **Green** on the page is only the pen underline on "BNP Paribas" and the rule of the Ship it note on its picture. BNP Paribas's picture and pass carry it as their field.
+- **Employer and project colours** are whole pictures and their scenes, pass bands, lanyards, the strand's knots, a year tag's tiles and glow, a working figure's tint and keys, a habit note's rule, and Where I'm headed's strands. As text they appear only in Where I'm headed's lead, where a lit phrase takes its strand's text tone, a darker one that holds 4.5:1 in each theme. They are never a stripe along one edge of a block.
 - **GitHub's greens** appear only on the GitHub year.
 - **Colour never carries meaning alone**: a bar has its value written, a level has a text alternative, a knot has its project's name beside it.
 
@@ -216,7 +216,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 - **Newsreader** (variable in weight and optical size) for the opening line, headings, names, figures, ledes, prose, the email and the Résumé's name; **Instrument Sans** for interface text, labels, captions and the rest of the Résumé. Both self-hosted through `next/font` (Newsreader subset by `scripts/subset-newsreader.sh`). No other face loads anywhere.
 - **Scale**: page titles as each prototype sets them (a Role story `clamp(56px, 9vw, 132px)` at weight 400, Optegra's long title `clamp(44px, 5.2vw, 80px)`; a case study `clamp(56px, 7.4vw, 108px)`, `clamp(50px, 14vw, 88px)` under 900 px; the Work archive in the section-heading style at `clamp(44px, 2.8vw + 26px, 68px)`; the 404 `clamp(40px, 4.4vw, 64px)`; the Résumé's name 44 px, 38 px to 760 px); section headings `clamp(40px, 2.2vw + 26px, 58px)` at weight 500; the opening line, names, figures and ledes as the prototype sets them; prose 19 px (18 px under 720 px); interface 15 to 16 px; small text 13 to 14.5 px. `verify:type-scale` holds the tokens.
-- **One floor.** Nothing a visitor reads is smaller than 13 px: on the page, printed on a pass, on an object or in a drawn back.
+- **One floor.** Nothing a visitor reads is smaller than 13 px: on the page, printed on a pass, on an object or in a drawn back. A drawing hidden from assistive technology behind a named link, such as a Résumé object drawn at its rail's size, is a picture: its print is part of the picture, as the Résumé prototype's stills were.
 - **Figures** are lining and tabular wherever they are compared or roll.
 - **No italics for emphasis and no uppercase display.** Emphasis is colour or the pen underline.
 - **Lines of parts** (a role and its dates) wrap between parts; a date range breaks only after its dash.
@@ -240,11 +240,12 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 What holds the finish in place. Each rule is checked by a gate, or by hand where feel is the point.
 
+- **Largest paint**: the homepage's largest text, the supporting line, paints with the first frame, and its Lighthouse LCP is no slower than production's, both built and measured in turn in the same job (`.github/workflows/lighthouse.yml`, by hand).
 - **Layout shift**: at most 0.01 over a first visit, scrolled to the bottom and back, at 390 and 1440 px, on every route the build reaches; the load assembly and the fixed header included.
 - **Resize**: any layout measured in script gives the same answer on a second call. Every page with script-measured layout is checked by changing the viewport height 25 times while scrolling, in Chromium and WebKit, as a phone's toolbar does.
 - **Reduced motion**: every scene, object and find has an end-state check.
 - **Forced colours**: each surface keeps its data and drawings (bars, ticks, strands and knots take the text and highlight colours) and the passes keep the colours they were drawn in; checked per surface.
-- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the pass's scene chunk. The budget is re-measured when the handled pass is built (Take D 3); raising it is Elias's decision.
+- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the pass's scene chunk. The baselines were re-measured when the handled pass was built (Take D 3), set per route as each was built, and measured whole at Close-out; raising them is Elias's decision, and so is raising a route's first-load limit (`scripts/verify-release.mjs`).
 - **Spacing, type, feedback, press and focus** are the values in this file; `verify:craft` and `verify:type-scale` read the CSS for them.
 - **The component checkpoint**: each shared part is the same on every route, in both themes, at 390 and 1440 px, across its variants, hover, press, focus and keyboard use.
 - **States**: every fallback, slow and fast loading, the 404 and the clipboard refusal are complete, and none flashes an indicator.

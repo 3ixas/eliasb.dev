@@ -1,0 +1,991 @@
+/*
+ * The Work archive (DESIGN.md "The Work archive"; Take D 9), from the prototype (docs/review/2026-12-07-archive/final/
+ * and shared/): the homepage's plates and their pictures, hung on a timeline. Everything it adds to the shared sheets,
+ * in one request, as home.css does for the homepage:
+ *   1. The title and its note, and the filters.  2. The three new scenes, each reading --a (0 to 1) from ScrollAssembly
+ *   as it assembles, and from SceneReplay when its object plays it again.  3. The timeline: years as tags on one strand,
+ *   each project strung on it (archive-strand.ts).  4. Narrower: a lane beside each picture for the strand.
+ *   5. Forced colours and reduced motion.
+ * Without script, before it runs and with reduced motion, every scene shows its end, and every tag and tile is lit.
+ */
+@import "./plates.css";
+@import "./things.css";
+@import "./objects.css";
+
+/* Each project's own colours (the title mark's tiles) as --c-*, the strand's a step deeper as --s-*, so each holds 3:1 on
+   the page in either theme, and the year glow's as --l-*. */
+.arc {
+  --c-thr: #c58f5e;
+  --c-arg: #4f86f7;
+  --c-flo: light-dark(#2a211b, #8a6a55);
+  --c-hs: light-dark(#2a6b55, #4f9a80);
+  --c-ret: light-dark(#2b3d4c, #5d7a90);
+  --c-apl: light-dark(#6b4a33, #a77a58);
+  --s-thr: light-dark(#96592a, #e3b083);
+  --s-arg: light-dark(#2f62d6, #8fb0ff);
+  --s-flo: light-dark(#b1452b, #f08a6a);
+  --s-hs: light-dark(#2a6b55, #62c29b);
+  --s-ret: light-dark(#3d5a72, #93b4cc);
+  --s-apl: light-dark(#7a5236, #d2a37a);
+  --s-yr: light-dark(#5f5d57, #a9a79f);
+  --tag-brass: light-dark(#9b7432, #d6aa5c);
+  --l-thr: #f2c99c;
+  --l-arg: #a8c3ff;
+  --l-flo: #eeaa8c;
+  --l-hs: #9edcc0;
+  --l-ret: #a9c3d8;
+  --l-apl: #e7c39c;
+  overflow-x: clip;
+  padding-bottom: clamp(72px, 8vw, 120px);
+}
+
+/* ---- 1. The title, its note and the filters ---- */
+
+.arc-top {
+  padding-top: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(8px, 2vw, 24px);
+}
+.section-heading.arc-h {
+  font-size: clamp(44px, 2.8vw + 26px, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+.arc-note {
+  max-width: 30ch;
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: var(--type-quote);
+  line-height: 1.3;
+  color: var(--muted);
+  text-wrap: pretty;
+  opacity: var(--a, 1);
+  transform: translateY(calc((1 - var(--a, 1)) * 12px));
+}
+.archive__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.archive__filters .pill[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+.arc .plate__meta {
+  font-size: var(--type-ui);
+  font-weight: 500;
+  color: var(--muted);
+}
+.arc .plate__line {
+  max-width: 26ch;
+}
+
+/* ---- 2. The new scenes ---- */
+
+.plate__pic--hs,
+.plate__pic--apl {
+  aspect-ratio: 16 / 11;
+}
+.plate__pic--ret {
+  aspect-ratio: 16 / 10;
+}
+@media (min-width: 1025px) {
+  .plate--g .plate__pic {
+    grid-column: 2 / 9;
+  }
+  .plate--g .plate__text {
+    grid-column: 9 / 13;
+    align-self: center;
+  }
+  .plate--h .plate__pic {
+    grid-column: 6 / 13;
+  }
+  .plate--h .plate__text {
+    grid-column: 1 / 6;
+    align-self: start;
+    padding-top: 10%;
+  }
+  .plate--i .plate__pic {
+    grid-column: 1 / 8;
+  }
+  .plate--i .plate__text {
+    grid-column: 8 / 12;
+  }
+}
+
+/* Each picture's entrance: Home Secretary's board is set down, Risk Event Tracker's is wiped in from the left, and Ask
+   Professor Past's study brightens as its lamp comes up. */
+.plate--g .plate__pic {
+  --k: clamp(0, calc(var(--a, 1) / 0.26), 1);
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 34px)) rotate(calc((1 - var(--k)) * 1.4deg));
+}
+.plate--h .plate__pic[data-asm-state="assembling"] {
+  --k: clamp(0, calc(var(--a, 1) / 0.3), 1);
+  clip-path: inset(-80px -80px -80px calc((1 - var(--k)) * (100% + 80px) - 80px));
+}
+.plate--i .plate__pic {
+  --k: clamp(0, calc(var(--a, 1) / 0.3), 1);
+  opacity: var(--k);
+}
+.plate--i .plate__pic[data-asm-state="assembling"] {
+  filter: brightness(calc(0.55 + var(--k) * 0.45));
+}
+
+/* A crop of a real screenshot: its box is the crop's own ratio, and the image inside is moved, never stretched. Each sets
+   --x --y --w --h (the crop, in the image's pixels) and --W (the image's width). */
+.crop {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.16), 0 22px 40px -18px rgb(0 0 0 / 0.55);
+}
+.crop img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  width: calc(var(--W) / var(--w) * 100%);
+  height: auto;
+  left: calc(var(--x) / var(--w) * -100%);
+  top: calc(var(--y) / var(--h) * -100%);
+}
+.crop__in {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.sc-img {
+  position: absolute;
+  inset: 0;
+}
+
+/* The scene's own object is its control: drawn, with a crisp dark edge so it holds 3:1 on whatever it sits on. */
+.sc-obj {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc-obj svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
+  transition: transform 0.25s var(--out);
+}
+.sc-obj:active svg {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sc-obj:hover svg {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+/* Its focus ring is the pictures' objects' (objects.css): white, ringed in near-black, so it shows on any scene. */
+.sc-obj:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 7px #111113;
+}
+
+/* Home Secretary: a household's noticeboard. The form is on the board; Add event pins the dinner under Coming up and the
+   household is synced. */
+.plate__pic--hs {
+  --cast: rgb(20 70 55 / 0.6);
+  --glow: rgb(255 255 255 / 0.45);
+  --deep: #0f2a22;
+  --air: radial-gradient(110% 120% at 0% 0%, #5fae90 0%, rgb(42 107 85 / 0) 58%), radial-gradient(70% 60% at 100% 100%, rgb(10 40 30 / 0.5) 0%, rgb(10 40 30 / 0) 70%);
+  --k0: clamp(0, calc(var(--a, 1) / 0.24), 1);
+  --k1: clamp(0, calc((var(--a, 1) - 0.12) / 0.3), 1);
+  --k2: clamp(0, calc((var(--a, 1) - 0.42) / 0.14), 1);
+  --k3: clamp(0, calc((var(--a, 1) - 0.5) / 0.3), 1);
+  --k4: clamp(0, calc((var(--a, 1) - 0.78) / 0.12), 1);
+  --k5: clamp(0, calc((var(--a, 1) - 0.88) / 0.12), 1);
+  background: #2a6b55;
+}
+.hs-board {
+  position: absolute;
+  inset: 7% 6% 8%;
+  border-radius: 16px;
+  opacity: var(--k0);
+  transform: scale(calc(0.96 + var(--k0) * 0.04));
+  background: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1.4px) 0 0 / 9px 9px, radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1.4px) 4px 5px / 11px 11px,
+    linear-gradient(160deg, #22584a, #173f34);
+  box-shadow: inset 0 0 0 9px #c9a273, inset 0 0 0 10px #8f6a40, inset 0 2px 0 9px #e3c497, inset 0 14px 24px -6px rgb(0 0 0 / 0.45), 0 26px 40px -22px rgb(0 0 0 / 0.6);
+}
+.hs-form {
+  left: 11%;
+  top: 13%;
+  width: 56%;
+  aspect-ratio: 836 / 320;
+  opacity: var(--k1);
+  transform: translateX(calc((1 - var(--k1)) * -40px)) rotate(calc(-1deg - (1 - var(--k1)) * 3deg));
+}
+.hs-card {
+  left: 34%;
+  top: 47%;
+  width: 58%;
+  aspect-ratio: 836 / 262;
+  overflow: visible;
+  opacity: clamp(0, calc(var(--k3) * 3), 1);
+  transform: translateY(calc((1 - var(--k3)) * -120%)) rotate(calc(1.6deg + (1 - var(--k3)) * 9deg));
+  transform-origin: 50% 0;
+}
+/* The pin, pushed in once the card lands. */
+.hs-pin {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  z-index: 2;
+  width: 34px;
+  height: 40px;
+  margin-left: -17px;
+  opacity: var(--k4);
+  transform: translateY(calc((1 - var(--k4)) * -26px)) scale(calc(1.3 - var(--k4) * 0.3));
+  transform-origin: 50% 90%;
+}
+.hs-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1px 3px 2px rgb(0 0 0 / 0.4));
+}
+/* The press on Add event, and the sync dot catching. */
+.hs-ring,
+.hs-sync {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.hs-ring {
+  left: 35.6%;
+  top: 71.8%;
+  width: 28.7%;
+  height: 13.4%;
+  border: 3px solid #f5c84c;
+  opacity: clamp(0, min(var(--k2) * 4, (1 - var(--k2)) * 3), 1);
+  transform: scale(calc(0.8 + var(--k2) * 0.45));
+}
+.hs-sync {
+  left: 80.2%;
+  top: 7.6%;
+  width: 2.2%;
+  aspect-ratio: 1;
+  border: 2px solid #1f6b4c;
+  opacity: clamp(0, min(var(--k5) * 5, (1 - var(--k5)) * 2.4), 1);
+  transform: scale(calc(1 + var(--k5) * 2.2));
+}
+.hs-press {
+  left: 30.9%;
+  top: 37.5%;
+  width: 16.1%;
+  height: 48px;
+  translate: 0 -50%;
+  border-radius: 10px;
+}
+
+/* Risk Event Tracker: the request goes in along the wire, the API's rack lights, and 201 comes back with the event. */
+.plate__pic--ret {
+  --cast: rgb(10 20 30 / 0.65);
+  --glow: rgb(160 230 200 / 0.35);
+  --deep: #0e161d;
+  --air: radial-gradient(90% 90% at 92% 8%, rgb(127 216 180 / 0.32) 0%, rgb(34 50 63 / 0) 60%), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 28px);
+  --k0: clamp(0, calc(var(--a, 1) / 0.22), 1);
+  --k1: clamp(0, calc((var(--a, 1) - 0.08) / 0.26), 1);
+  --kw: clamp(0, calc((var(--a, 1) - 0.3) / 0.22), 1);
+  --kl: clamp(0, calc((var(--a, 1) - 0.5) / 0.12), 1);
+  --k3: clamp(0, calc((var(--a, 1) - 0.6) / 0.26), 1);
+  --k4: clamp(0, calc((var(--a, 1) - 0.86) / 0.12), 1);
+  background: #22323f;
+}
+.ret-req {
+  left: 4%;
+  top: 7%;
+  width: 70%;
+  aspect-ratio: 1732 / 395;
+  opacity: var(--k1);
+  clip-path: inset(0 calc((1 - var(--k1)) * 100%) 0 0 round 8px);
+}
+.ret-res {
+  left: 16%;
+  top: 62%;
+  width: 72%;
+  aspect-ratio: 1732 / 362;
+  overflow: visible;
+  clip-path: inset(-12px -12px calc((1 - var(--k3)) * 100%) -12px);
+}
+.ret-w {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.ret-w1 {
+  left: 74%;
+  top: calc(20% - 1.25px);
+  width: 14%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #7fd8b4 calc(var(--kw) * 100%), rgb(127 216 180 / 0.22) 0);
+}
+.ret-w2 {
+  left: calc(88% - 1.25px);
+  top: 20%;
+  width: 2.5px;
+  height: 7%;
+  background: linear-gradient(180deg, #7fd8b4 calc(clamp(0, calc((var(--kw) - 0.8) * 5), 1) * 100%), rgb(127 216 180 / 0.22) 0);
+}
+.ret-w3 {
+  left: calc(88% - 1.25px);
+  top: 54%;
+  width: 2.5px;
+  height: 8%;
+  background: linear-gradient(180deg, #7fd8b4 calc(clamp(0, calc(var(--k3) * 4), 1) * 100%), rgb(127 216 180 / 0.22) 0);
+}
+/* The request, as a sealed envelope, running along the wire into the rack: it travels by translate on a layer the size
+   of the picture, so nothing it does shifts layout. */
+.ret-env {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  translate: calc(var(--kw) * 14%) calc(clamp(0, calc((var(--kw) - 0.8) * 5), 1) * 6%);
+  opacity: clamp(0, min(var(--kw) * 12, (1 - var(--kw)) * 7), 1);
+}
+.ret-env svg {
+  position: absolute;
+  display: block;
+  left: 74%;
+  top: 20%;
+  width: 7.5%;
+  height: auto;
+  aspect-ratio: 1.45;
+  transform: translate(-50%, -50%) rotate(calc(-6deg + var(--kw) * 6deg));
+}
+.ret-rack {
+  right: 5%;
+  top: 27%;
+  width: 14%;
+  min-width: 56px;
+  aspect-ratio: 0.82;
+  opacity: var(--k0);
+}
+.ret-rack .led {
+  fill: color-mix(in srgb, #7fffc4 calc(var(--kl) * 100%), #2f4a40);
+}
+.plate__pic--ret[data-sent] .led {
+  animation: ret-blink 0.9s steps(2, jump-none) 2;
+}
+@keyframes ret-blink {
+  50% {
+    fill: #2f4a40;
+  }
+}
+/* 201, ringed once it comes back. */
+.ret-201 {
+  position: absolute;
+  left: 0.4%;
+  top: 1%;
+  width: 8%;
+  height: 14%;
+  border: 2.5px solid #0f7a4f;
+  border-radius: 999px;
+  opacity: var(--k4);
+  transform: scale(calc(1.5 - var(--k4) * 0.5));
+  pointer-events: none;
+}
+
+/* Ask Professor Past: in the professor's study, you ask; the answer is written out a line at a time with a quill. */
+.plate__pic--apl {
+  --cast: rgb(40 22 10 / 0.65);
+  --glow: rgb(240 190 120 / 0.4);
+  --deep: #170e08;
+  --air: radial-gradient(80% 90% at 88% 0%, rgb(240 186 110 / 0.55) 0%, rgb(58 38 24 / 0) 62%), radial-gradient(60% 50% at 0% 100%, rgb(10 5 2 / 0.45) 0%, rgb(10 5 2 / 0) 70%);
+  --k0: clamp(0, calc(var(--a, 1) / 0.22), 1);
+  --k1: clamp(0, calc((var(--a, 1) - 0.14) / 0.22), 1);
+  --k2: clamp(0, calc((var(--a, 1) - 0.3) / 0.26), 1);
+  --k3: clamp(0, calc((var(--a, 1) - 0.4) / 0.52), 1);
+  background: #3a2618;
+}
+.apl-q {
+  right: 7%;
+  top: 9%;
+  width: 42%;
+  aspect-ratio: 530 / 120;
+  border-radius: 12px;
+  opacity: var(--k1);
+  transform: translateX(calc((1 - var(--k1)) * 50px));
+}
+.apl-a {
+  left: 5%;
+  top: 28%;
+  width: 78%;
+  aspect-ratio: 1315 / 422;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  opacity: clamp(0, calc(var(--k2) * 3), 1);
+}
+.apl-a > .crop__in {
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.16), 0 22px 40px -18px rgb(0 0 0 / 0.55);
+  clip-path: inset(0 0 calc(76% - var(--k2) * 46% - var(--k3) * 30%) 0 round 10px);
+}
+/* The quill follows the line being written, then rests by its inkwell. */
+.apl-quill {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  translate: calc(var(--k3) * 60%) calc(var(--k2) * 12% + var(--k3) * 28%);
+  opacity: var(--k0);
+}
+.apl-quill svg {
+  position: absolute;
+  display: block;
+  left: 28%;
+  top: 24%;
+  width: 13%;
+  height: auto;
+  aspect-ratio: 0.5;
+  overflow: visible;
+  filter: drop-shadow(2px 6px 6px rgb(0 0 0 / 0.4));
+  transform: translate(-6%, -92%) rotate(calc(18deg - var(--k3) * 8deg));
+  transform-origin: 6% 96%;
+}
+.apl-well {
+  right: 5%;
+  bottom: 5%;
+  width: 13%;
+  min-width: 52px;
+  aspect-ratio: 1;
+  opacity: var(--k0);
+}
+
+/* ---- 3. The timeline ---- */
+
+.tl {
+  position: relative;
+  padding-bottom: 56px;
+}
+.tl__line {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.tl__line path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Where the strand will run: a pencilled dotted guide. The ink follows the reading. */
+.tl__bed {
+  stroke: var(--hair-strong);
+  stroke-width: 2.2;
+  stroke-dasharray: 0.01 8;
+}
+.tl__ink {
+  stroke-width: 3;
+}
+.tl__end {
+  fill: var(--s-yr);
+}
+.yr {
+  position: relative;
+  z-index: 1;
+}
+.tl .plate {
+  margin-bottom: 0;
+}
+.tl .entry,
+.yr__row {
+  margin-bottom: clamp(88px, 9vw, 132px);
+}
+/* A year's last project closes it with less air, and the last year's with none. */
+.tl .yr > :last-child {
+  margin-bottom: clamp(48px, 5vw, 72px);
+}
+.tl .yr:last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* A year: a paper tag, threaded on the strand by a loop of the same string, with a tile for each of its projects. Tags
+   alternate sides, each in its own row, so nothing of another year sits beside it. */
+.yr__head {
+  position: relative;
+  padding: clamp(20px, 3vw, 40px) 0 clamp(36px, 4vw, 56px);
+}
+.yr:first-of-type .yr__head {
+  padding-top: clamp(64px, 7vw, 96px);
+}
+.yr:nth-of-type(odd) {
+  --tx: 6%;
+  --tx-n: 38%;
+  --rest: -2.4deg;
+}
+.yr:nth-of-type(even) {
+  --tx: 46%;
+  --tx-n: 22%;
+  --rest: 2deg;
+}
+/* The year's air: a pale wash of its first two projects' colours behind the tag, as the pictures' fields have. */
+.yr__head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -8px;
+  bottom: 0;
+  left: calc(var(--tx) - 190px);
+  width: 640px;
+  max-width: calc(100% - var(--tx) + 190px);
+  pointer-events: none;
+  background: radial-gradient(closest-side, light-dark(color-mix(in srgb, var(--l1) 55%, transparent), color-mix(in srgb, var(--g1) 30%, transparent)), transparent) 4% 46% / 58% 96% no-repeat,
+    radial-gradient(closest-side, light-dark(color-mix(in srgb, var(--l2) 45%, transparent), color-mix(in srgb, var(--g2) 24%, transparent)), transparent) 96% 62% / 52% 86% no-repeat;
+  transition: opacity 1.4s var(--out);
+}
+.tl[data-reading] .yr__head:not([data-lit])::before {
+  opacity: 0;
+}
+.yr__tag {
+  display: inline-block;
+  margin: 0 0 0 var(--tx);
+  font: inherit;
+  vertical-align: top;
+}
+.yr__swing {
+  position: relative;
+  display: block;
+  padding-top: 34px;
+  transform-origin: 50% 0;
+  rotate: var(--rest);
+}
+/* The loop round the strand, and the string down to the eyelet. */
+.yr__swing::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--s-yr);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.yr__swing::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  z-index: 2;
+  width: 2px;
+  height: 41px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--s-yr);
+}
+.yr__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 22px 16px 24px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--paper) 35%, color-mix(in srgb, var(--paper) 86%, var(--l1)));
+  box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06)), 0 2px 3px light-dark(rgb(0 0 0 / 0.08), transparent),
+    0 22px 34px -21px light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.9));
+}
+/* The punched hole and its brass eyelet. */
+.yr__card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--page);
+  box-shadow: 0 0 0 2.5px var(--tag-brass), inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.yr__n {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 1.2vw + 24px, 44px);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+/* A tile for each project that year, outlined in the strand's colour for it; lit in its own as the strand reaches it. */
+.yr__tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: 12px 12px;
+  gap: 4px 3px;
+  padding-right: 10px;
+}
+.yr__tiles i {
+  display: block;
+  width: 21px;
+  height: 12px;
+  border-radius: 4px;
+  background-color: var(--c);
+  box-shadow: inset 0 0 0 1.5px var(--e);
+  transition: background-color 0.45s var(--out);
+}
+.yr__tiles i:nth-child(even) {
+  translate: 10px 0;
+}
+.tl[data-reading] .yr__tiles i:not([data-lit]) {
+  background-color: transparent;
+}
+.t--thr {
+  --c: var(--c-thr);
+  --e: var(--s-thr);
+}
+.t--arg {
+  --c: var(--c-arg);
+  --e: var(--s-arg);
+}
+.t--flo {
+  --c: var(--c-flo);
+  --e: var(--s-flo);
+}
+.t--hs {
+  --c: var(--c-hs);
+  --e: var(--s-hs);
+}
+.t--ret {
+  --c: var(--c-ret);
+  --e: var(--s-ret);
+}
+.t--apl {
+  --c: var(--c-apl);
+  --e: var(--s-apl);
+}
+/* The tag swings on its loop once, when the strand reaches it. */
+@keyframes yr-swing {
+  0% {
+    rotate: calc(var(--rest) + 10deg);
+  }
+  30% {
+    rotate: calc(var(--rest) - 6deg);
+  }
+  56% {
+    rotate: calc(var(--rest) + 3deg);
+  }
+  78% {
+    rotate: calc(var(--rest) - 1.2deg);
+  }
+  100% {
+    rotate: var(--rest);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yr__head[data-swung] .yr__swing {
+    animation: yr-swing 1.7s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+}
+
+/* Each project's knot on the strand, and the stitch from it to the picture's edge, in the project's colour. */
+.tl__ties g {
+  --s: var(--s-yr);
+}
+.tl__ties circle {
+  fill: var(--page);
+  stroke: var(--hair-strong);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: fill 0.35s var(--out), stroke 0.35s var(--out);
+}
+.tl__ties line {
+  stroke: var(--s);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: var(--len, 40);
+  stroke-dashoffset: var(--len, 40);
+  transition: stroke-dashoffset 0.5s var(--out) 0.1s;
+}
+.tl__ties [data-lit] circle {
+  fill: var(--s);
+  stroke: var(--page);
+}
+.tl__ties [data-lit] line {
+  stroke-dashoffset: 0;
+}
+@keyframes tl-knot {
+  0% {
+    scale: 0.4;
+  }
+  60% {
+    scale: 1.35;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tl[data-reading] .tl__ties [data-lit] circle {
+    animation: tl-knot 0.55s var(--out);
+  }
+}
+.k--thr {
+  --s: var(--s-thr);
+}
+.k--arg {
+  --s: var(--s-arg);
+}
+.k--flo {
+  --s: var(--s-flo);
+}
+.k--hs {
+  --s: var(--s-hs);
+}
+.k--ret {
+  --s: var(--s-ret);
+}
+.k--apl {
+  --s: var(--s-apl);
+}
+
+@media (min-width: 1025px) {
+  /* The strand runs between each picture and its words, so the words step a little further off. */
+  .tl :is(.plate--d, .plate--f, .plate--h) .plate__text {
+    padding-right: 28px;
+  }
+  .tl :is(.plate--e, .plate--g, .plate--i) .plate__text {
+    padding-left: 28px;
+  }
+
+  /* A busy year's rows: two or three projects hung from a run of the strand across the page, each on its own stitch at
+     its own drop, so the row never lines up into a grid. Each keeps its scene and its assembly; its words sit under
+     its picture. Rows alternate which side is wide. */
+  .yr__row {
+    display: grid;
+    align-items: start;
+    column-gap: 48px;
+    padding: 64px 5.5% 0;
+  }
+  .yr__row--2.yr__row--a {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .yr__row--2.yr__row--b {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .yr__row--3.yr__row--a {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4.4fr);
+  }
+  .yr__row--3.yr__row--b {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 4fr) minmax(0, 5fr);
+  }
+  .yr__row > .entry {
+    margin: 0;
+  }
+  .yr__row > .entry:nth-child(2) {
+    margin-top: 92px;
+  }
+  .yr__row > .entry:nth-child(3) {
+    margin-top: 34px;
+  }
+  .yr__row--b > .entry:nth-child(1) {
+    margin-top: 30px;
+  }
+  .yr__row .plate {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .yr__row .plate .plate__pic,
+  .yr__row .plate .plate__text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
+    padding: 0;
+  }
+  .yr__row .plate__name {
+    font-size: clamp(34px, 2vw + 8px, 46px);
+  }
+  .yr__row .plate__line {
+    font-size: var(--type-prose);
+  }
+}
+
+/* ---- 4. Narrower: a lane on one side of each picture and its words, which the strand runs down ---- */
+
+@media (max-width: 1024px) {
+  .yr__row {
+    display: contents;
+  }
+  .tl .plate--d {
+    --lane: 12%;
+  }
+  .tl .plate--e {
+    --lane: 13%;
+  }
+  .tl .plate--f {
+    --lane: 15%;
+  }
+  .tl .plate--g {
+    --lane: 12%;
+  }
+  .tl .plate--h {
+    --lane: 14%;
+  }
+  .tl .plate--i {
+    --lane: 11%;
+  }
+  .tl .plate .plate__pic {
+    margin-inline: 0;
+  }
+  .tl [data-lane="l"] .plate__pic {
+    margin-left: var(--lane);
+  }
+  .tl [data-lane="r"] .plate__pic {
+    margin-right: var(--lane);
+  }
+  .tl [data-lane] .plate__text > :not(.plate__name) {
+    width: auto;
+    max-width: calc(100% - var(--lane));
+  }
+  .tl [data-lane="l"] .plate__text > :not(.plate__name) {
+    margin-left: var(--lane);
+    margin-right: 0;
+  }
+  .tl [data-lane="r"] .plate__text > :not(.plate__name) {
+    margin-left: 0;
+    margin-right: var(--lane);
+  }
+  .tl [data-lane] .plate__text > .flow {
+    width: calc(100% - var(--lane));
+  }
+  .tl .entry {
+    margin-bottom: 96px;
+  }
+  .tl .yr > .yr__row:last-child > :last-child {
+    margin-bottom: clamp(48px, 5vw, 72px);
+  }
+  .tl .yr:last-child > .yr__row:last-child > :last-child {
+    margin-bottom: 0;
+  }
+  .yr__tag {
+    margin-left: var(--tx-n);
+  }
+  .yr__head::before {
+    left: calc(var(--tx-n) - 120px);
+    width: 520px;
+    max-width: calc(100% - var(--tx-n) + 120px);
+  }
+}
+
+@media (max-width: 720px) {
+  .tl .plate--h .plate__name {
+    align-self: flex-end;
+    padding: 10px 0 0 16px;
+    border-radius: 20px 0 0;
+  }
+  .tl .entry {
+    margin-bottom: 80px;
+  }
+  .yr__head {
+    padding: 12px 0 34px;
+  }
+  .yr:first-of-type .yr__head {
+    padding-top: 52px;
+  }
+  .yr__swing {
+    padding-top: 30px;
+  }
+  .yr__swing::after {
+    height: 37px;
+  }
+  .yr__card {
+    gap: 14px;
+    padding: 24px 18px 14px 20px;
+    border-radius: 14px;
+  }
+  .yr__n {
+    font-size: 34px;
+  }
+  .tl__ink {
+    stroke-width: 2.6;
+  }
+}
+
+/* ---- 5. Forced colours and reduced motion ---- */
+
+@media (forced-colors: active) {
+  .crop,
+  .hs-board {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .ret-w {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .tl__ink,
+  .tl__bed {
+    stroke: CanvasText;
+  }
+  .tl__bed {
+    stroke-dasharray: 2 6;
+  }
+  .tl__ties circle,
+  .tl__ties [data-lit] circle,
+  .tl__end {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+  .tl__ties line {
+    stroke: CanvasText;
+  }
+  .yr__card {
+    border-color: CanvasText;
+  }
+  .yr__swing::after {
+    background: CanvasText;
+  }
+  .yr__swing::before {
+    border-color: CanvasText;
+  }
+  .yr__tiles i {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    box-shadow: inset 0 0 0 1.5px CanvasText;
+  }
+  .tl[data-reading] .yr__tiles i:not([data-lit]) {
+    background-color: Canvas;
+  }
+  .yr__head::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yr__head::before,
+  .yr__tiles i,
+  .tl__ties *,
+  .sc-obj svg {
+    transition: none;
+  }
+}

@@ -167,9 +167,13 @@ export function SimulationPlot() {
     return () => sizes.disconnect();
   }, [run, phase]);
 
-  /** A new run, from a new seed or with a new count. A thousand that takes too long to work out falls back to a hundred. */
-  const draw = (seed: number, paths: number) => {
-    asked.current = true;
+  /**
+   * A new run, from a new seed or with a new count. A thousand that takes too long to work out falls back to a hundred.
+   * Only Run again has its settled run read out (D4); a count pressed says nothing (S10), its pressed state is enough.
+   */
+  const draw = (seed: number, paths: number, announce: boolean) => {
+    asked.current = announce;
+    if (!announce) setSaid("");
     const began = performance.now();
     let next = simulate(seed, paths);
     if (paths > SIM.paths && performance.now() - began > SLOW_MS) next = simulate(seed, SIM.paths);
@@ -204,21 +208,32 @@ export function SimulationPlot() {
         </span>
       </div>
       <div className="sim__controls">
-        <button type="button" className="pill pill--outline" onClick={() => draw(fresh(), run.walks.length)}>
+        <button type="button" className="pill pill--outline" onClick={() => draw(fresh(), run.walks.length, true)}>
           {copy.again}
         </button>
         <div className="sim__steps" role="group" aria-labelledby="sim-paths">
           <span id="sim-paths">{copy.paths}</span>
           {SIM.counts.map((count) => (
-            <button key={count} type="button" className="sim__step" aria-pressed={run.walks.length === count} onClick={() => draw(run.seed, count)}>
+            <button key={count} type="button" className="sim__step" aria-pressed={run.walks.length === count} onClick={() => draw(run.seed, count, false)}>
               {grouped.format(count)}
             </button>
           ))}
         </div>
-        <div className="sim__spread">
-          <span className="sim__spread-label">{copy.spread}</span>
-          <span className="sim__spread-value">{copy.formatSpread(run.spread)}</span>
-        </div>
+        {/* The readout in live units (D4): one price against today, and the spread. */}
+        <dl className="sim__readout">
+          <div className="sim__spread">
+            <dt className="sim__spread-label">{copy.price}</dt>
+            <dd className="sim__spread-value" data-readout="price">
+              {copy.formatPrice(run.change)}
+            </dd>
+          </div>
+          <div className="sim__spread">
+            <dt className="sim__spread-label">{copy.spread}</dt>
+            <dd className="sim__spread-value" data-readout="spread">
+              {copy.formatSpread(run.spread)}
+            </dd>
+          </div>
+        </dl>
       </div>
       <p className="sr-only" aria-live="polite">
         {said}
