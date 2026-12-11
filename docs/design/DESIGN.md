@@ -2,7 +2,7 @@
 
 The design contract for all of eliasb.dev: the homepage, the shell (header, theme and Say hello), the Role stories, the Case studies, the Work archive, the Résumé, the 404 and the share cards. It is the only live design reference. When this file and anything else disagree, a prototype included, this file wins.
 
-**On `main`.** `main` runs the old design, passes and panels (`history/PASSES-AND-PANELS.md`), until the build branch `integration/passes-and-pictures` merges. Each build slice lands on that branch; the close-out slice merges it whole, so production never shows half of each.
+**On `main`.** Passes and pictures was built slice by slice on `integration/passes-and-pictures` and reached `main` whole when Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)) merged that branch, so production never showed half of it and half of passes and panels (`history/PASSES-AND-PANELS.md`). Close-out deleted the passes and panels parts this build replaced, and `verify:retired` bans their names.
 
 **Keeping it current.** A tweak edits this file in place, in the same pull request as the change. A new direction first copies this file into `history/` with a superseded note at the top, then rewrites it. The directions it replaced are in `history/`: passes and panels (`PASSES-AND-PANELS.md`), the quiet index (`QUIET-INDEX.md`), the Stretch direction (`STRETCH.md`), the Board (`BOARD.md`) and the Cabinet of Curiosities (`SELECTED-DIRECTION.md`).
 
@@ -18,7 +18,7 @@ The design contract for all of eliasb.dev: the homepage, the shell (header, them
 | Say hello, the 404, share cards | `docs/review/2026-12-07-endings/final/` (`hello/`, `404/`, `cards/`: the eight stills, their HTML in `cards/src/`, and `index.html` beside today's cards in `../cards/held/`) |
 | Résumé | `docs/review/2026-12-07-resume/final/` (the PDF design in `pdf/final.pdf`) |
 
-**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)); each surface's pull request moves its rows into `docs/content/redesign-copy.md`, which `verify:copy` reads, and switches its surface on in `scripts/copy-surfaces.mjs`, so the gate fails both ways for it: a visitor-facing string missing from the deck, and a deck line that has left the source. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
+**Words** come only from the signed-off copy deck, `docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md` ([#594](https://github.com/3ixas/eliasb.dev/issues/594)). Its rows are in `docs/content/redesign-copy.md`, which `verify:copy` reads, and every surface is on in `scripts/copy-surfaces.mjs`, so the gate fails both ways: a visitor-facing string missing from the deck, and a deck line that has left the source. Where a prototype's wording differs from the deck, the deck wins. **Acceptance criteria** are in the build tickets under [What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593); there is no build spec. The passes and panels specs in `docs/specs/` are history. Terms follow `GLOSSARY.md`.
 
 ## Principle
 
@@ -54,7 +54,7 @@ These hold whatever the design does, and a change that fails one is not finished
   - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): pictures and their words sit side by side in the gallery's stagger, the BNP Paribas scene is held, and the archive hangs busy years in rows. At 1024 px and under, a picture sits over its words, inset from alternate sides, and openings stack.
   - **Header, under 900 px** (`max-width: 899px`): the section links go behind the menu.
   - **Phone, 720 px and under** (`max-width: 720px`).
-  A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints retire.
+  A part may add a width of its own where its content needs one, named here when it shapes a page: Say hello's two columns from 1280 px, the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the header's spacing under 420 px, the opening line's underlined phrases wrapping under 360 px) stay local to their part. The 1260 and 960 px breakpoints are retired: the hanging pass's rail takes its hairline at the 1024 px breakpoint.
 - **Sections** open with a section heading (below) and are spaced as the prototype spaces them (`--section-gap`).
 - **Length**: no fixed limit. A screen past 9 at 1440 × 900 or 12 at 390 × 844 is spent on a held scene, and every pull request that changes the homepage reports its length at both. Since Take D 6 it measures about 9.2 and 11.0.
 
@@ -135,7 +135,7 @@ Fixed at the top. The name in Newsreader 500 at 20 px, a link to the homepage; t
 | Button | 44 px tall, 20 px side padding, Instrument Sans 15 px / 500, a 1 px outline at 3:1; fills with ink on hover. A changing label (Copy → Copied) keeps one width, with zero shift |
 | Text link | Newsreader; the words underlined in hair, turning ink on hover; the arrow is not underlined |
 | Row | Things I make's other projects: thumbnail, name, line and arrow; the whole row takes the tint on hover |
-| Chip | 13 px / 500 to 600 in a round outline: a stack item |
+| Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
 | Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch |
 | Object | A button with `aria-expanded`, named as the copy deck gives it ("Look behind the {subject} picture" and, open, "Turn back the {subject} picture" on the homepage; each long-form object has its own pair) |
 
@@ -245,7 +245,7 @@ What holds the finish in place. Each rule is checked by a gate, or by hand where
 - **Resize**: any layout measured in script gives the same answer on a second call. Every page with script-measured layout is checked by changing the viewport height 25 times while scrolling, in Chromium and WebKit, as a phone's toolbar does.
 - **Reduced motion**: every scene, object and find has an end-state check.
 - **Forced colours**: each surface keeps its data and drawings (bars, ticks, strands and knots take the text and highlight colours) and the passes keep the colours they were drawn in; checked per surface.
-- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the pass's scene chunk. The baselines were re-measured when the handled pass was built (Take D 3) and are what later slices hold; raising them is Elias's decision, and so is raising a route's first-load limit (`scripts/verify-release.mjs`).
+- **JavaScript size**: a route fails `check:built` when its gzipped scripts grow more than 10% over `scripts/js-budget.json`, and so does the pass's scene chunk. The baselines were re-measured when the handled pass was built (Take D 3), set per route as each was built, and measured whole at Close-out; raising them is Elias's decision, and so is raising a route's first-load limit (`scripts/verify-release.mjs`).
 - **Spacing, type, feedback, press and focus** are the values in this file; `verify:craft` and `verify:type-scale` read the CSS for them.
 - **The component checkpoint**: each shared part is the same on every route, in both themes, at 390 and 1440 px, across its variants, hover, press, focus and keyboard use.
 - **States**: every fallback, slow and fast loading, the 404 and the clipboard refusal are complete, and none flashes an indicator.

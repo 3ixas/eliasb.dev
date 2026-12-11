@@ -46,6 +46,8 @@ export const siteCopy = {
   },
   /** Read after the name of a link that leaves the site, which opens in a new tab. */
   newTab: (host: string) => `opens ${host} in a new tab`,
+  /** A photo or picture that opens large: the button's name, from the image's description; the open view's name and its button. */
+  larger: { name: (description: string) => `${description} (view larger)`, dialog: "Larger view", close: "Close" },
   /** The header's greeting, by the visitor's own time of day. `hello` is the line before the browser has read it, and without script. The afternoon alone knows the day: Saturday and Sunday are the visitor's own. */
   greeting: {
     hello: "Hello",
