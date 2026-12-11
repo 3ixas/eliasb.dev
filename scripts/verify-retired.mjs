@@ -31,12 +31,12 @@ const retired = [
   [/Bricolage_Grotesque|--font-bricolage|Bricolage Fallback/, "Bricolage Grotesque"],
   [/JetBrains_Mono|--font-jetbrains-mono/, "JetBrains Mono"],
   [/#2340ff/i, "the retired Stretch cobalt (#2340ff; today's cobalt is #2443d6)"],
-  [/\bPanelHead\b|(?<![\w-])panel__(head|name|meta)\b|<Panel\b|\{ Panel\b|\bPanel,/, "the passes and panels Panel or its header (a long-form page ends on NextPanel)"],
-  [/\bProjectPanel\b|project-panel|\bprojects\.css|\bproject__[a-z]|\bproject--(wide|text)\b/, "the passes and panels project panel"],
+  [/\bPanelHead\b|(?<![\w-])panel__(head|name|meta)\b|<Panel[\s>/]|import \{[^}]*\bPanel\b[^}]*\} from "@\/components\/parts\/panel"/, "the passes and panels Panel or its header (a long-form page ends on NextPanel)"],
+  [/\bProjectPanel\b|project-panel|\bprojects\.css|\bproject__[a-z]|\bproject--(wide|text)\b|className=\{?[`"]project[\s"`]|(?:^|[\s,>+~])\.project\s*[{,]/, "the passes and panels project panel"],
   [/optical-bezel|OpticalBezel|--bezel-/, "the project panel's optical bezel"],
-  [/\bpanels--|className="panels\b|\.panels\s*[{,]/, "the passes and panels panels grid"],
-  [/chip--source|className="chips\b|\.chips\s*[{,]/, "the passes and panels chips"],
-  [/\bcmps?\b|cmp--after|MeasurePair|measure-pair|measure--rate/, "a passes and panels comparison row or paired measure"],
+  [/\bpanels--|className=\{?[`"]panels\b|(?:^|[\s,>+~])\.panels\s*[{,]/, "the passes and panels panels grid"],
+  [/chip--source|className=\{?[`"]chips?\b|(?:^|[\s,>+~])\.chips?\s*[{,]/, "the passes and panels chips"],
+  [/className=\{?[`"][^"`]*\bcmps?\b|(?:^|[\s,>+~])\.cmps?\s*[{,]|cmp--after|MeasurePair|measure-pair|measure--rate/, "a passes and panels comparison row or paired measure"],
   [/section__title|story-fig__panel/, "the passes and panels section title or figure panel"],
   [/data-rise|--well\b|--well-border/, "the passes and panels rise into view or a panel's well"],
 ];
@@ -59,4 +59,4 @@ if (problems.length) {
   console.error(`verify:retired found retired pieces still in use:\n${problems.join("\n")}`);
   process.exit(1);
 }
-console.log(`verify:retired: no retired header, Fastener, quiet index part or retired face in ${files.length} files`);
+console.log(`verify:retired: no retired header, Fastener, quiet index part, passes and panels part or retired face in ${files.length} files`);

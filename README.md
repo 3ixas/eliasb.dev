@@ -14,7 +14,7 @@ I designed the site as **passes and pictures**. The first screen is my opening l
 
 ## How the site changed
 
-I have rebuilt the site six times. Each version below is shown as it stood at its last commit, at 1440 px wide, in its own default theme with its entrance finished. The written design for each of the last three is in [`docs/design/history/`](docs/design/history).
+I have rebuilt the site six times. Each version below is shown as it stood at its last commit, at 1440 px wide, in its own default theme with its entrance finished. The written design for each earlier direction since Stretch is in [`docs/design/history/`](docs/design/history); the live one's is [`docs/design/DESIGN.md`](docs/design/DESIGN.md).
 
 ### V1: the first coding project (January 2025)
 

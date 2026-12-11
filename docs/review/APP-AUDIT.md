@@ -23,7 +23,7 @@ Browser work ran in CI only: a production build in the Playwright image, Chromiu
 
 ## Budgets
 
-Measured on CI's production builds at Close-out.
+Measured on CI's production builds of the Close-out branch: JavaScript and first-load bytes at `db6c911d`, the deletion ([quality run 48683065991](https://github.com/3ixas/eliasb.dev/actions/runs/48683065991)); later commits changed no route's scripts or styles beyond the Résumé's one forced-colours rule.
 
 | Route | JavaScript, gzipped | Baseline | First-load CSS | First-load transfer |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Every route is inside its JavaScript limit (its baseline plus 10%); no baseline 
 
 ## Lighthouse
 
-`/` against `main`, mobile, simulated throttling, both built in the same job, 9 runs each, in two jobs (`lighthouse.yml`'s method, #623).
+`/` at `3aff05ac` against `main`, mobile, simulated throttling, both built in the same job, 9 runs each, in two jobs (`lighthouse.yml`'s method, #623).
 
 | Job | Close-out, median LCP | `main`, median LCP |
 |---|---|---|

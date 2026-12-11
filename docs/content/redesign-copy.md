@@ -32,7 +32,7 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Social image alt (Role stories, case studies) | Name | Role story · Elias Bennett · Case study · Elias Bennett |
 | Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
 | Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
-| A picture that opens large; its open view; the view's button (Close is the word the site has used since #471; the deck has no row for it) | Name · Name · Shown | {its description} (view larger) · Larger view · Close |
+| A picture that opens large; its open view; the view's button (Close approved 11 December 2026, in the deck's log) | Name · Name · Shown | {its description} (view larger) · Larger view · Close |
 
 ### 404
 

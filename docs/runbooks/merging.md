@@ -39,7 +39,7 @@ The ruleset can require only a check that `main` already reports. Merge the work
 
 ## Redesign build branches
 
-Pull requests target `main`. A redesign big enough that production should not show half of it is built on its own branch instead, under a ruleset with `main`'s rules, and merged into `main` whole by its last slice. A production fix made meanwhile goes to `main`, and `main` is then merged into the build branch with a merge commit, not a squash, so the final merge carries no duplicate of it.
+Pull requests target `main`. A redesign big enough that production should not show half of it is built on its own branch instead, under a ruleset with `main`'s rules that also blocks force-pushes and deletion, and merged into `main` whole by its last slice; that ruleset is deleted after the merge so the branch can be. A production fix made meanwhile goes to `main`, and `main` is then merged into the build branch with a merge commit, not a squash, so the final merge carries no duplicate of it.
 
 Both redesigns so far were built this way: passes and panels ([#409](https://github.com/3ixas/eliasb.dev/issues/409)) on `integration/passes-and-panels`, merged by [#422](https://github.com/3ixas/eliasb.dev/issues/422), and passes and pictures ([What are the build slices, and in what order?](https://github.com/3ixas/eliasb.dev/issues/593)) on `integration/passes-and-pictures`, merged by Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)).
 
