@@ -1,13 +1,14 @@
 /*
- * The passes and panels parts every page shares (docs/design/DESIGN.md "Layout", "The panel", "Controls" and
- * "Motion"; R-03, R-04, R-05 and R-07): the page frame and section rhythm, the panel, one set of controls, and the
- * three arrival motions. Values are DESIGN.md's; tokens.css holds the colours, type and curves.
+ * The parts every page shares (docs/design/DESIGN.md "Layout", "Controls" and "Motion"): the page frame and section
+ * rhythm, the lit surface the next-page panel and the certificate's mat wear, one set of controls, the figures that
+ * grow and roll into view, and the hanging pass's rail. Values are DESIGN.md's; tokens.css holds the colours, type and
+ * curves.
  *
- * A panel sets --field and --panel-ink for everything inside it, and --line, the ink at 30%, for its outlines and
- * rules. On the page they fall back to the page's own ink and hairline, so a control means the same thing anywhere.
+ * A panel sets --field and --panel-ink for everything inside it, and --line, the ink at 30%, for its outlines. On the
+ * page they fall back to the page's own ink and hairline, so a control means the same thing anywhere.
  */
 
-/* ---- Layout (R-03) ---- */
+/* ---- Layout ---- */
 
 /* The page's content is --frame wide, with its gutters outside it, as the prototypes lay it out (DESIGN.md "Layout"). */
 .frame {
@@ -18,30 +19,6 @@
 
 .section {
   padding-top: var(--section-gap);
-}
-
-.section__title {
-  margin-bottom: 32px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: var(--type-section);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-/* Panels in one section: 16 px apart, two side by side stacking on a phone. */
-.panels {
-  display: grid;
-  gap: 16px;
-}
-
-.panels--two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.panels--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* ---- The surface (#458, #476) ---- */
@@ -88,16 +65,10 @@
   pointer-events: none;
 }
 
-/* ---- The panel (R-04): a surface in a panel's shape ---- */
+/* ---- The panel: a surface in a panel's shape (the next page at a long-form page's end) ---- */
 
 .panel {
   --line: color-mix(in srgb, var(--panel-ink) 30%, transparent);
-  --well: rgb(0 0 0 / 0.22);
-  --well-border: color-mix(in srgb, var(--panel-ink) 18%, transparent);
-  /* Default concentric optical bezel tuning for dark coloured fields (Flowtime #2a211b, etc.). */
-  --bezel-bg: rgb(255 255 255 / 0.09);
-  --bezel-border: var(--line);
-  --bezel-img-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.48), 0 0 0 1px var(--edge);
   overflow: hidden;
   padding: 44px;
   border-radius: 28px;
@@ -112,9 +83,6 @@
 .surface--bright {
   --foot: var(--field);
   --rim: rgb(255 255 255 / 0.42);
-  --well: rgb(255 255 255 / 0.22);
-  --bezel-bg: color-mix(in srgb, var(--panel-ink) 16%, transparent);
-  --bezel-img-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.32), 0 0 0 1px var(--edge);
 }
 
 /* A surface that follows the theme: paper, its edge the page's hairline in both themes and its shadow neutral, not paper-white. */
@@ -122,64 +90,11 @@
   --line: var(--hair);
   --edge: var(--hair);
   --rim: var(--hair);
-  --bezel-bg: light-dark(var(--band), rgb(255 255 255 / 0.07));
-  --bezel-border: var(--hair);
-  --bezel-img-shadow: 0 8px 20px -10px light-dark(rgb(20 20 18 / 0.18), rgb(0 0 0 / 0.45)), 0 0 0 1px var(--hair);
   --cast: light-dark(rgb(20 20 18 / 0.12), rgb(0 0 0 / 0.55));
   --foot: light-dark(color-mix(in srgb, var(--field), #000 3%), color-mix(in srgb, var(--field), #000 8%));
 }
 
-.panel__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 24px;
-  flex-wrap: wrap;
-}
-
-.panel__name {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: var(--type-panel);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
-}
-
-/* Role and dates: two lines at the right, wrapping between parts and never inside one. */
-.panel__meta {
-  margin-left: auto;
-  text-align: right;
-  font-size: var(--type-small);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.panel__meta span {
-  display: block;
-}
-
-/* Concentric optical bezel (28/22 px panel -> 16 px bezel -> 10 px uncropped image; R-46, R-47, R-54). */
-.optical-bezel {
-  display: block;
-  padding: 10px;
-  border: 1px solid var(--bezel-border);
-  border-radius: 16px;
-  background: var(--bezel-bg);
-}
-
-/* The inline screenshot only (`> img` on ProjectPanel, `> .zoom img` on CaseStage): never match the lightbox `<dialog>` image. */
-.optical-bezel > img,
-.optical-bezel > .zoom img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: var(--bezel-img-shadow);
-}
-
-/* ---- Controls (R-05) ---- */
+/* ---- Controls ---- */
 
 .pill,
 .button {
@@ -195,7 +110,7 @@
   font-family: var(--sans);
   font-size: var(--type-ui);
   font-weight: 500;
-  /* One line in every real case; a long name (Optegra's in full) wraps inside the pill rather than out of its panel. */
+  /* One line in every real case; a longer label wraps inside its control rather than out of its box. */
   line-height: 1.2;
   text-align: center;
   text-wrap: balance;
@@ -204,7 +119,7 @@
   transition: transform 150ms var(--out), background-color 200ms var(--out), color 200ms var(--out);
 }
 
-/* On a panel: its ink as the fill and its field as the text. */
+/* In a field: its ink as the fill and its field as the text; on the page, ink on the page. */
 .pill {
   background: var(--panel-ink, var(--ink));
   color: var(--field, var(--page));
@@ -222,11 +137,6 @@
   background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--page);
 }
 
 /* The words underlined in hair; the arrow sits outside the underline. 10 px above and below make it a 44 px target. */
@@ -260,7 +170,7 @@
   margin-left: 0;
 }
 
-/* A row: the other projects and the 404's suggestions. The whole row takes the tint. */
+/* A row: Things I make's other projects. The whole row takes the tint. */
 .rows {
   border-top: 1px solid var(--line, var(--hair));
 }
@@ -308,40 +218,10 @@
   white-space: nowrap;
 }
 
-/* A chip: a stack item in a round outline, or a source in its own colour. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: inset 0 0 0 1px var(--line, var(--hair));
-}
-
-.chip--source {
-  font-weight: 600;
-  background: color-mix(in srgb, var(--source) 14%, transparent);
-  box-shadow: inset 0 0 0 1.5px var(--source);
-}
-
-/* One ring: 2 px cobalt at 3 px offset; on a panel, the panel's ink. */
+/* One ring: 2 px cobalt at 3 px offset. */
 :where(.pill, .button, .text-link, .row):focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
-}
-
-.panel :focus-visible {
-  outline-color: var(--panel-ink);
 }
 
 /* Hover is feedback for a hovering fine pointer only: it never sticks after a tap. Arrows move 4 px. */
@@ -378,22 +258,13 @@
   transform: scale(0.97);
 }
 
-/* ---- Arrival motion (R-07) ---- */
+/* ---- Figures arriving ---- */
 
 /*
- * Each motion arms only what starts below the fold (components/parts/on-view.tsx sets data-armed), and lets it go
- * once, when it is 15% into the viewport. The server, a browser without script, a visitor who prefers reduced
- * motion and anything already in view get the finished state, so nothing is ever held back.
+ * A figure arms only when it starts below the fold (components/parts/on-view.tsx sets data-armed), and is let go once,
+ * when it is 15% into the viewport. The server, a browser without script, a visitor who prefers reduced motion and
+ * anything already in view get the finished state, so nothing is ever held back.
  */
-[data-rise] {
-  transition: opacity 600ms var(--out), transform 900ms var(--out);
-}
-
-[data-rise][data-armed] {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
 /* Bars to scale grow from their left edge, the after bar 300 ms behind the before. */
 [data-grow] .bar {
   transform-origin: left center;
@@ -516,7 +387,7 @@
  * Every comparison is drawn in its unit by components/parts/measure.tsx. Whatever holds one sets --soft (before) and
  * --solid (after), and may set --thin and --thick, the before and after weights. A bar (`.bar`, with --share, its
  * length as a share of the pair's scale) draws a latency, a rate or a change; working days are squares; minutes are
- * ticks. A comparison (`.cmp`) is its name and value on one line over its drawing.
+ * ticks.
  */
 .bar {
   display: block;
@@ -602,76 +473,12 @@
   background: var(--solid);
 }
 
-/* A rate: one 0 to 100 axis, before as far as its mark, the gain to after solid between the two marks. */
-.measure--rate {
-  display: grid;
-  align-items: center;
-  min-height: var(--thick, 12px);
-  background: linear-gradient(var(--faint), var(--faint)) left center / 100% 1px no-repeat;
-}
-
-.measure--rate .bar {
-  grid-area: 1 / 1;
-  width: calc(var(--from) * 100%);
-}
-
-.measure--rate .bar--after {
-  width: calc((var(--to) - var(--from)) * 100%);
-  margin-left: calc(var(--from) * 100%);
-  border-radius: 0 calc(var(--thick, 12px) / 2) calc(var(--thick, 12px) / 2) 0;
-}
-
-.measure-pair {
-  display: grid;
-  gap: 4px;
-}
-
-.cmp {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 12px;
-  margin-top: 14px;
-  font-size: var(--type-small);
-}
-
-.cmp b {
-  font-weight: 600;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.cmp .measure {
-  grid-column: 1 / -1;
-}
-
-.cmp--after span {
-  font-weight: 600;
-}
-
 /* ---- Phone ---- */
 
-@media (max-width: 1259.98px) {
-  .panels--three {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 719.98px) {
-  .section__title {
-    margin-bottom: 28px;
-  }
-
-  .panels--two,
-  .panels--three {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .panel {
     padding: 26px 22px;
     border-radius: 22px;
-  }
-
-  .optical-bezel {
-    padding: 8px;
   }
 
   .row {
@@ -693,8 +500,8 @@
 
 /*
  * Shared hanging Staff pass rail (PassLight: homepage opening and Role stories). Clips the strap and 3D canvas cleanly
- * at its top hairline while letting the 3D scene bleed 320 px below (matching scene.ts BLEED). Under 960 px it hangs
- * beneath the opening text or Role hero from a quiet 1 px hairline.
+ * at its top hairline while letting the 3D scene bleed 320 px below (matching scene.ts BLEED). At 1024 px and under it
+ * hangs beneath the opening's words or the Role story's from a quiet 1 px hairline.
  */
 .pass-rail {
   display: flex;
@@ -704,7 +511,7 @@
   clip-path: inset(0 -100vw -320px -100vw);
 }
 
-@media (max-width: 959.98px) {
+@media (max-width: 1024.98px) {
   .pass-rail {
     padding-bottom: 24px;
     border-top: 1px solid var(--hair);
@@ -735,15 +542,8 @@
     border: 1px solid ButtonText;
   }
 
-  .pass-rail,
-  .optical-bezel {
+  .pass-rail {
     border-color: CanvasText;
-  }
-
-  .optical-bezel > img,
-  .optical-bezel > .zoom img {
-    outline: 1px solid GrayText;
-    outline-offset: -1px;
   }
 
   .bar,

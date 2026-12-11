@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /*
- * The materials of the shared parts, held by picture: the section headings with their drawings, the controls on the
- * page and rows on paper, in both themes, from /fixtures/parts. The panels' pictures retired in Take D 1: panels go with
+ * The materials of the shared parts, held by picture: the section headings with their drawings, the controls and
+ * rows on the page, in both themes, from /fixtures/parts. The panels' pictures retired in Take D 1: panels go with
  * the surfaces the build rebuilds. Whole pages are not compared, since their live data and copy
  * change; these groups don't. One Chromium project, at 2x so a hairline and a top edge show. Baselines come from the
  * Playwright image CI runs in (docs/runbooks/visual-baselines.md).

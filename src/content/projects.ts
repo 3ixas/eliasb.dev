@@ -194,6 +194,13 @@ export const MAX_FEATURED = 3;
 /** The homepage lists at most this many projects after the featured ones; the rest is on /things-i-make behind "Everything I’ve built". */
 export const HOMEPAGE_INDEX_ROWS = 10;
 
+/** A project opens at its case study, else its live site, else its code. */
+export function projectHref({ slug, links }: Project): string {
+  const href = links.caseStudy ?? links.live ?? links.code;
+  if (!href) throw new Error(`Project "${slug}" has no link; catalogueProblems requires one.`);
+  return href;
+}
+
 /** The featured projects, in the order of `featured`. Slugs not in the catalogue are skipped. */
 export function featuredProjects(catalogue: readonly Project[], featured: readonly string[]): Project[] {
   return featured.flatMap((slug) => catalogue.filter((project) => project.slug === slug));

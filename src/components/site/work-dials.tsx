@@ -47,7 +47,7 @@ export function Clock({ least, most }: { least: number; most: number }) {
     return { angle, from: fifth ? 23 : 25, to: 26.5 };
   });
   return (
-    <svg className="clock" viewBox="0 0 64 64" style={{ "--n": most } as CSSProperties} focusable="false">
+    <svg className="clock" viewBox="0 0 64 64" style={{ "--n": most } as CSSProperties} aria-hidden="true" focusable="false">
       <circle className="clock__face" cx="32" cy="32" r="30" />
       {drawn && <Ticks cx={32} cy={32} ticks={ticks} />}
       <circle className="clock__pin" cx="32" cy="32" r="2.2" />
@@ -67,7 +67,7 @@ export function Lap({ ms }: { ms: number }) {
     at: tick < lit ? tick : undefined,
   }));
   return (
-    <svg className="lap" viewBox="0 0 64 64" style={{ "--n": lit } as CSSProperties} focusable="false">
+    <svg className="lap" viewBox="0 0 64 64" style={{ "--n": lit } as CSSProperties} aria-hidden="true" focusable="false">
       <circle className="clock__face" cx="32" cy="32" r="30" />
       {drawn && <Ticks cx={32} cy={32} ticks={ticks} />}
       <line className="lap__hand" x1="32" y1="32" x2="32" y2="12" />
@@ -87,7 +87,7 @@ export function Iris({ was, now }: { was: number; now: number }) {
     at: tick < now ? tick : undefined,
   }));
   return (
-    <svg className="iris" viewBox="0 0 120 120" focusable="false">
+    <svg className="iris" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
       {drawn && <Ticks cx={60} cy={60} ticks={ticks} />}
       <circle className="iris__pupil" cx="60" cy="60" r="20" />
       <circle className="iris__glint" cx="53" cy="53" r="4" />
@@ -100,7 +100,7 @@ export function Lens() {
   const drawn = useDrawn();
   const ticks = Array.from({ length: 48 }, (_, tick): Tick => ({ angle: (tick * Math.PI) / 24, from: tick % 4 ? 31.5 : 29, to: 33.5 }));
   return (
-    <svg viewBox="0 0 100 100" focusable="false">
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <rect className="opt-lens__tab" x="44" y="84" width="12" height="15" rx="3" />
       <circle className="opt-lens__glass" cx="50" cy="50" r="36" />
       <circle className="opt-lens__rim" cx="50" cy="50" r="38" />

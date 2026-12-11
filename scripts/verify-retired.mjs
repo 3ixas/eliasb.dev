@@ -6,7 +6,12 @@
 //
 // Passes and pictures (Take D 1) brings back three names the quiet index used: the pen (the opening's pen underline and
 // other pen marks), objects (each picture's object) and pins (found objects pinned to the Staff pass). They are free
-// again: `Pen`, `ProjectObject` and `PassPins` are no longer banned. Close-out bans the old parts this build replaces.
+// again: `Pen`, `ProjectObject` and `PassPins` are no longer banned.
+//
+// Close-out (Take D 13) bans the passes and panels parts this build replaced: the Panel and its header, the project
+// panel and its optical bezel, the panels grid, chips, the comparison rows and paired measures, the section title, the
+// panel that rose into view, and the panel's wells. The next-page panel's surface (`panelSurface`, `.panel.surface`)
+// stays: it is how a long-form page ends.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
@@ -26,6 +31,14 @@ const retired = [
   [/Bricolage_Grotesque|--font-bricolage|Bricolage Fallback/, "Bricolage Grotesque"],
   [/JetBrains_Mono|--font-jetbrains-mono/, "JetBrains Mono"],
   [/#2340ff/i, "the retired Stretch cobalt (#2340ff; today's cobalt is #2443d6)"],
+  [/\bPanelHead\b|(?<![\w-])panel__(head|name|meta)\b|<Panel[\s>/]|import \{[^}]*\bPanel\b[^}]*\} from "@\/components\/parts\/panel"/, "the passes and panels Panel or its header (a long-form page ends on NextPanel)"],
+  [/\bProjectPanel\b|project-panel|\bprojects\.css|\bproject__[a-z]|\bproject--(wide|text)\b|className=\{?[`"]project[\s"`]|(?:^|[\s,>+~])\.project\s*[{,]/, "the passes and panels project panel"],
+  [/optical-bezel|OpticalBezel|--bezel-/, "the project panel's optical bezel"],
+  [/\bpanels--|className=\{?[`"]panels\b|(?:^|[\s,>+~])\.panels\s*[{,]/, "the passes and panels panels grid"],
+  [/chip--source|className=\{?[`"]chips?\b|(?:^|[\s,>+~])\.chips?\s*[{,]/, "the passes and panels chips"],
+  [/className=\{?[`"][^"`]*\bcmps?\b|(?:^|[\s,>+~])\.cmps?\s*[{,]|cmp--after|MeasurePair|measure-pair|measure--rate/, "a passes and panels comparison row or paired measure"],
+  [/section__title|story-fig__panel/, "the passes and panels section title or figure panel"],
+  [/data-rise|--well\b|--well-border/, "the passes and panels rise into view or a panel's well"],
 ];
 
 const files = execFileSync("git", ["ls-files", "src", "scripts", "e2e", "playwright.config.ts"], { encoding: "utf8" })
@@ -46,4 +59,4 @@ if (problems.length) {
   console.error(`verify:retired found retired pieces still in use:\n${problems.join("\n")}`);
   process.exit(1);
 }
-console.log(`verify:retired: no retired header, Fastener, quiet index part or retired face in ${files.length} files`);
+console.log(`verify:retired: no retired header, Fastener, quiet index part, passes and panels part or retired face in ${files.length} files`);

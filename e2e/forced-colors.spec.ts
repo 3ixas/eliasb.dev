@@ -150,7 +150,7 @@ test.describe("Forced colours", () => {
     expect(text).not.toBe(canvas);
   });
 
-  test("the Résumé keeps its sheet's edge, the strand, the cords and the date tags' edges, and its objects as drawn", async ({ page }) => {
+  test("the Résumé keeps its sheet's edge, its name in the system's text, the strand, the cords and the date tags' edges, and its objects as drawn", async ({ page }) => {
     await page.goto("/resume");
     const text = await page.evaluate(() => getComputedStyle(document.body).color);
     const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -160,6 +160,9 @@ test.describe("Forced colours", () => {
     // The strand is a background, which forced colours would drop: it is kept, and the words on it are the system's.
     await expect(page.locator(".resume__strand")).not.toHaveCSS("background-image", "none");
     await expect(page.locator(".resume__who").first()).toHaveCSS("color", text);
+    // The name sits in its pen line, which keeps its drawn blue: the name itself is the system's text.
+    await expect(page.locator(".resume__pen")).toHaveCSS("color", text);
+    await expect(page.locator(".resume__pen")).not.toHaveCSS("background-image", "none");
     await expect(page.locator(".resume__results li").first()).toHaveCSS("color", text);
     expect(await page.locator(".resume__rail--pass").first().evaluate((element) => getComputedStyle(element, "::before").backgroundColor)).toBe(text);
     // The objects are pictures of things: the passes keep their printed bands, the dial its face.

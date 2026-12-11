@@ -131,7 +131,9 @@ test.describe("Worst-case data", () => {
   test("a name at its limit still fits, and an unbroken one breaks inside its panel", async ({ page }) => {
     await open(page);
     expect(TEXT_LIMITS.name).toBe(60);
-    for (const heading of await page.locator("[data-case=heads] .panel__name, [data-case=projects] .project__name, [data-case=next] .next-panel__name").all()) {
+    const headings = await page.locator("[data-case=next] .next-panel__name").all();
+    expect(headings).toHaveLength(2);
+    for (const heading of headings) {
       const fits = await heading.evaluate((element) => {
         const panel = element.closest<HTMLElement>(".panel")!.getBoundingClientRect();
         const box = element.getBoundingClientRect();
@@ -143,9 +145,9 @@ test.describe("Worst-case data", () => {
 
   test("an empty value leaves the part its padding", async ({ page }) => {
     await open(page);
-    for (const panel of await page.locator("[data-case=heads] .panel").all()) {
-      expect((await panel.boundingBox())!.height).toBeGreaterThan(40);
-    }
+    const empty = page.locator("[data-case=next] .panel").nth(1);
+    await expect(empty.locator(".next-panel__line span").nth(1)).toHaveText("");
+    expect((await empty.boundingBox())!.height).toBeGreaterThan(40);
   });
   test("the 404's pass shortens a 200-character address in the middle to its limit, names it whole, and keeps it on the card", async ({ page }) => {
     const long = `/${"a-very-long-lost-address-".repeat(9)}end`.slice(0, 200);

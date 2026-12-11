@@ -61,15 +61,14 @@ const released = (element: HTMLElement) => element.removeAttribute("data-armed")
 const lift: Arrival = { arm: (element) => element.setAttribute("data-armed", ""), release: released, finish: released };
 
 /**
- * Wraps a panel or card so it rises 16 px and fades in once (`rise`), or wraps bars to scale so they grow from the
- * left once (`grow`; mark them `.bar` and the after bar `.bar--after`). Styles are in parts.css.
+ * Wraps figures drawn to scale so they grow once as they come into view: bars from the left (mark them `.bar` and the
+ * after bar `.bar--after`), working days a square at a time and minutes a tick at a time. Styles are in parts.css.
  */
-export function OnView({ motion, className, children }: { motion: "rise" | "grow"; className?: string; children: ReactNode }) {
+export function OnView({ className, children }: { className?: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useFirstSight(box, lift);
-  const marker = motion === "rise" ? { "data-rise": "" } : { "data-grow": "" };
   return (
-    <div ref={box} className={className} {...marker}>
+    <div ref={box} className={className} data-grow="">
       {children}
     </div>
   );

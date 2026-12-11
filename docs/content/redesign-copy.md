@@ -1,12 +1,12 @@
 # Site copy
 
-Approved copy for the shipped Passes and panels site (first approved 8 October 2026 for [#113](https://github.com/3ixas/eliasb.dev/issues/113); refined in [#512](https://github.com/3ixas/eliasb.dev/issues/512) and reviewed across every surface in [#528](https://github.com/3ixas/eliasb.dev/issues/528), signed off by Elias on 24 November 2026). Every line traces to #103, the CV, `docs/content/CASE-STUDY-SOURCES.md`, and each project’s own records. Retired Stretch and quiet-index copy lives in `docs/content/quiet-index-copy.md` and git history.
+The site’s copy: the Take D deck for Passes and pictures (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, signed off by Elias for [#594](https://github.com/3ixas/eliasb.dev/issues/594)), surface by surface in its order. Each build slice replaced its surface’s rows with the deck’s, and since Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)) `verify:copy` holds every surface both ways: a visitor-facing string missing from here fails, and so does a line here that has left the source. The deck it replaced, for Passes and panels (signed off 24 November 2026, [#528](https://github.com/3ixas/eliasb.dev/issues/528)), is in git history. Every line traces to #103, the CV, `docs/content/CASE-STUDY-SOURCES.md`, and each project’s own records. Retired Stretch and quiet-index copy lives in `docs/content/quiet-index-copy.md` and git history.
 
 `{braces}` are live values.
 
 ## Site-wide
 
-From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-wide"). The two-way gate holds this table; the subsections below it are switched on by the slices that build them.
+From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-wide"). The two-way gate holds this table and the 404 below it.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -32,14 +32,7 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Social image alt (Role stories, case studies) | Name | Role story · Elias Bennett · Case study · Elias Bennett |
 | Social image (Role stories, case studies) | Shown | {Employer} · {Role} · ELIAS BENNETT · {Project} · {outcome} · ELIAS BENNETT |
 | Social image (Argus Risk), beside the price tags (D7) | Shown | Illustrative |
-
-### Still to switch on
-
-Site-wide rows whose parts a later slice builds: a picture that opens large (with the first slice that rebuilds one), which moves its row into the table above.
-
-| Where | Kind | Copy |
-| --- | --- | --- |
-| A picture that opens large; its dialog | Name | {its description} (view larger) · Larger view |
+| A picture that opens large; its open view; the view's button (Close approved 11 December 2026, in the deck's log) | Name · Name · Shown | {its description} (view larger) · Larger view · Close |
 
 ### 404
 

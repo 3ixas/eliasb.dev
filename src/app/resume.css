@@ -988,6 +988,11 @@
     border-color: CanvasText;
   }
 
+  /* The pen keeps its blue line, but the name it underlines takes the system's text colour. */
+  .resume__pen {
+    color: CanvasText;
+  }
+
   /* The strand and the knots' strings are backgrounds, which forced colours drop: keep them on the strand and its
      entries, and give every word inside back to the system colours. */
   .resume__strand,

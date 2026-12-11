@@ -362,6 +362,9 @@ for (const [href, expected] of [
 {
   const takeD = readFileSync(new URL("../docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md", import.meta.url), "utf8");
   assert.deepEqual(Object.keys(copySurfaces), deckSurfaces(takeD), "copy-surfaces.mjs lists the Take D deck's surfaces, in its order");
+  // The build is whole (Take D 13): the gate is on for every surface, and no subsection is left for a later slice.
+  const held = Object.entries(copySurfaces).filter(([, entry]) => !entry.on || entry.without?.length).map(([surface]) => surface);
+  assert.deepEqual(held, [], "Every Take D deck surface has the two-way copy gate on, with nothing left `without`");
   const problems = Object.entries(copySurfaces)
     .filter(([, entry]) => entry.on)
     .flatMap(([surface, { modules = {}, built = [], files = [], without = [] }]) =>

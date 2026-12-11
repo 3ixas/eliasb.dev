@@ -200,24 +200,18 @@ test.describe("Panel to page title transitions", () => {
   }
 
   /**
-   * Waits until the panel holding `link` has finished its 900 ms rise (`[data-rise]`, parts.css), or the Work picture
-   * holding it has come whole (`data-asm-state`, ScrollAssembly), with its title and the link on screen. A click on a
-   * moving link is retried at other scroll positions, one of which puts the title off screen, where it takes no part in
-   * the transition (#553).
+   * Waits until the picture holding `link` has come whole (`data-asm-state`, ScrollAssembly), with its title and the
+   * link on screen. A click on a moving link is retried at other scroll positions, one of which puts the title off
+   * screen, where it takes no part in the transition (#553).
    */
   async function waitForArrival(link: Locator) {
     await expect
       .poll(() =>
         link.evaluate((element) => {
-          const title = element.closest(".panel, .plate")?.querySelector(".panel__name, .project__name, .plate__name");
+          const title = element.closest(".plate")?.querySelector(".plate__name");
           const inView = ({ top, bottom }: DOMRect) => bottom > 0 && top < innerHeight;
           if (!title || !inView(title.getBoundingClientRect()) || !inView(element.getBoundingClientRect())) return false;
-          const assembly = element.closest("[data-asm]");
-          if (assembly) return assembly.getAttribute("data-asm-state") === "whole";
-          const rise = element.closest("[data-rise]");
-          if (!rise) return false;
-          const { opacity, transform } = getComputedStyle(rise);
-          return parseFloat(opacity) > 0.99 && transform === "none";
+          return element.closest("[data-asm]")?.getAttribute("data-asm-state") === "whole";
         }),
       )
       .toBe(true);

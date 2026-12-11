@@ -10,7 +10,7 @@
 //     without: ["Later rows"],                 // `### ` subsections of its section that a later slice switches on
 //   },
 //
-// Close-out requires every surface on, with nothing left `without`.
+// Since Close-out (Take D 13) every surface is on, with nothing left `without`, and verify-copy.mjs holds it there.
 import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../src/content/projects.ts";
 import { ageText, argusPositions, argusProvenanceCopy, convertedAt, pricedAt } from "../src/content/stretch/argus-provenance.ts";
 import { foundLine, objectName, receiptCopy } from "../src/content/stretch/finds.ts";
@@ -116,11 +116,11 @@ const indexOffTheClock = lines(index.slice(index.indexOf(`## ${offTheClock.headi
 export const copySurfaces = {
   // The shell (Take D 2): the header, the titles and the new-tab name; the Staff pass (Take D 3), its name and its back;
   // the finds (Take D 4), each object's name and the line read on finding it; the 404 and its Visitor pass (Take D 10).
-  // "Still to switch on" holds the share cards' and the larger view's, for the slices that build them.
+  // Close-out: a picture that opens large, its name and its open view's.
   "Site-wide": {
     on: true,
-    modules: { titleHome, description, menu, header, greeting, notFound },
-    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
+    modules: { titleHome, description, menu, header, greeting, notFound, larger: siteCopy.larger },
+    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), siteCopy.larger.name("{its description}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
       objectName("{subject}", false),
       objectName("{subject}", true),
       foundLine("{chip}", 1),
@@ -153,8 +153,8 @@ export const copySurfaces = {
       "src/app/work/[slug]/opengraph-image.tsx",
       "src/app/things-i-make/opengraph-image.tsx",
       "src/app/things-i-make/[slug]/opengraph-image.tsx",
+      "src/components/site/zoomable-image.tsx",
     ],
-    without: ["Still to switch on"],
   },
   // Take D 4: the opening, Work's three pictures and their drawn backs, and the receipt.
   Opening: {

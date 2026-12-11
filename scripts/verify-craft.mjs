@@ -10,14 +10,13 @@ const OUT = 'cubic-bezier(.22,1,.36,1)';
 const FEEDBACK_MS = [100, 250];
 
 /**
- * The one ring (DESIGN.md "Controls", R-05): 2 px cobalt at 3 px offset, taking the panel's ink on a panel. The page-wide
+ * The one ring (DESIGN.md "Controls"): 2 px cobalt at 3 px offset, taking a field's ink where it sits on a field. The page-wide
  * rule in shell.css gives it to anything without its own; parts.css gives it to the controls.
  */
 const RING = { colour: 'var(--cobalt)', offset: '3px', page: ':where([data-site] :focus-visible)', controls: ':where(.pill, .button, .text-link, .row):focus-visible' };
 
 /** Selectors whose focus ring differs, and exactly how. */
 const ringExceptions = [
-  { selector: '.panel :focus-visible', colour: 'var(--panel-ink)', why: 'cobalt would not hold 3:1 on every panel field' },
   { selector: '.zoom__close:focus-visible', colour: '#fff', why: 'the Close button sits on a dark scrim' },
   { selector: '.resume__sheet :focus-visible', colour: 'var(--sheet-focus)', why: 'the Résumé sheet is paper with its own ink' },
   { selector: '.resume__obj:focus-visible .resume__obj-in', colour: 'var(--sheet-focus)', why: "a Résumé object's ring goes round the drawing, not its touch box, on the sheet's paper" },
@@ -41,13 +40,11 @@ const motionTransitions = [
   ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],
   ['.pass__sheen', 'a staff pass catches the light'],
-  ['[data-rise]', 'a panel or card rises into view (DESIGN.md "Motion")'],
   ['[data-grow] .bar', 'bars to scale grow from the left'],
   ['.roll__strip', 'a figure rolls its digits to its value'],
   ['.roll__face > span', 'the digits a rolling figure gains fade in'],
   ['[data-grow] .measure--ms', 'a latency fills in its own time'],
   ['[data-grow] :is(.measure--days', 'working days arrive a square at a time, minutes a tick at a time'],
-  ['.project__shot', "a project's screenshot lifts on hover (DESIGN.md \"Motion\")"],
   ['.sim__plot[data-armed] .sim__bin i[data-landed]', "the simulation's endpoints land as dots"],
   ['.sim__plot[data-armed] .sim__price[data-pricing]', "the simulation's price follows the mean so far and settles"],
   ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
@@ -186,7 +183,7 @@ const mustFail = (name, changed, pattern) => assert.ok(craftProblems(changed).so
 mustFail('focus ring width', broken('src/app/shell.css', ':where([data-site] :focus-visible) {\n  outline: 2px solid var(--cobalt);', ':where([data-site] :focus-visible) {\n  outline: 3px solid var(--cobalt);'), /focus ring/);
 mustFail('focus ring offset', broken('src/app/zoom.css', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;\n  outline-offset: 4px;'), /offset/);
 mustFail('controls ring offset', broken('src/app/parts.css', '  outline: 2px solid var(--cobalt);\n  outline-offset: 3px;', '  outline: 2px solid var(--cobalt);\n  outline-offset: 2px;'), /focus ring/);
-mustFail('panel ring colour', broken('src/app/parts.css', 'outline-color: var(--panel-ink);', 'outline-color: var(--cobalt);'), /var\(--panel-ink\)/);
+mustFail('field ring colour', broken('src/app/case-study.css', '.case-field :focus-visible {\n  outline-color: var(--fi);', '.case-field :focus-visible {\n  outline-color: var(--cobalt);'), /var\(--fi\)/);
 mustFail('spring', broken('src/app/tokens.css', '--spring: cubic-bezier(.3, 1.5, .4, 1);', '--spring: cubic-bezier(.3, 1.4, .64, 1);'), /--spring/);
 mustFail('feedback timing', broken('src/app/parts.css', 'transition: background-color 150ms var(--out);', 'transition: background-color 400ms var(--out);'), /400 ms/);
 mustFail('view-transition naming', broken('src/app/zoom.css', '::view-transition-group(zoom-shot)', '::view-transition-group(unnamed-shot)'), /280 ms/);
