@@ -78,13 +78,14 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // parity with production, measured by `.github/workflows/lighthouse.yml`. The Take D slices raised `/` and
 // `/things-i-make` with Elias's yes (#597 to #601, #604); #612 lowered `/` to its measurement (CSS 29,565, transfer
 // 56,088) with a little room, and #623 again (CSS 29,482, transfer 56,028), leaving about 500 bytes for the
-// document's live signals.
+// document's live signals. Close-out (#608) deleted the passes and panels parts and lowered both routes again: `/` to
+// CSS 28,768, transfer 55,235, and `/things-i-make` to CSS 22,316, transfer 39,635.
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
   "/": {
-    maxCss: 29_600,
-    maxTransfer: 56_500,
+    maxCss: 29_000,
+    maxTransfer: 55_800,
     // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
     // once the page is up.
     requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
@@ -92,8 +93,8 @@ const firstLoadBudgets = {
   },
   // The timeline, its six pictures and their objects; Work's pictures and the receipt are not on it. The drawn backs load after hydration, as the homepage's do.
   "/things-i-make": {
-    maxCss: 23_500,
-    maxTransfer: 41_500,
+    maxCss: 22_600,
+    maxTransfer: 40_200,
     requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
     forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".ud-thr"],
   },
