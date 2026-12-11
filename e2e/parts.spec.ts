@@ -158,8 +158,8 @@ test.describe("Feedback", () => {
       await page.goto(fixture);
       const outline = page.locator(".pill--outline");
       await outline.hover();
-      // color-mix() computes to color(srgb …) in Chromium and rgba() in WebKit: the ink at 10% either way.
-      await expect(outline).toHaveCSS("background-color", /^(rgba\(20, 20, 22, 0\.1\)|color\(srgb 0\.0784314 0\.0784314 0\.0862745 \/ 0\.1\))$/);
+      // color-mix() computes to color(srgb …), to six or seven places by engine: the ink (20, 20, 22) at 10%.
+      await expect(outline).toHaveCSS("background-color", /^color\(srgb 0\.07843\d* 0\.07843\d* 0\.08627\d* \/ 0\.1\)$/);
       await expect(outline.locator(".arrow")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 3, -3)");
       const pill = page.locator(".pill:not(.pill--outline)");
       await pill.hover();
