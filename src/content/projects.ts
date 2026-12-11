@@ -195,6 +195,13 @@ export const MAX_FEATURED = 3;
 export const HOMEPAGE_INDEX_ROWS = 10;
 
 /** The featured projects, in the order of `featured`. Slugs not in the catalogue are skipped. */
+/** A project opens at its case study, else its live site, else its code. */
+export function projectHref({ slug, links }: Project): string {
+  const href = links.caseStudy ?? links.live ?? links.code;
+  if (!href) throw new Error(`Project "${slug}" has no link; catalogueProblems requires one.`);
+  return href;
+}
+
 export function featuredProjects(catalogue: readonly Project[], featured: readonly string[]): Project[] {
   return featured.flatMap((slug) => catalogue.filter((project) => project.slug === slug));
 }

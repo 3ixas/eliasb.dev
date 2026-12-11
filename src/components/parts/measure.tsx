@@ -40,24 +40,3 @@ export function MeasureSide({ measure, side }: { measure: Measure; side: Side })
       return <i className={`measure ${bar}`} data-side={side} style={vars({ share: amount / scale })} aria-hidden="true" />;
   }
 }
-
-/**
- * Both sides of a comparison, before over after; a rate is one 0 to 100 axis instead, with before marked, the gain to
- * after filled solid between the two marks.
- */
-export function MeasurePair({ measure }: { measure: Measure }) {
-  if (measure.unit === "rate") {
-    return (
-      <span className="measure-pair measure measure--rate" style={vars({ from: measure.before.amount / 100, to: measure.after.amount / 100 })} aria-hidden="true">
-        <i className="bar" />
-        <i className="bar bar--after" />
-      </span>
-    );
-  }
-  return (
-    <span className="measure-pair" aria-hidden="true">
-      <MeasureSide measure={measure} side="before" />
-      <MeasureSide measure={measure} side="after" />
-    </span>
-  );
-}

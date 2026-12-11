@@ -152,7 +152,7 @@ export function SixScene() {
   return (
     <Scene place="left" kind="six" field="bnp" caption={scale.caption}>
       <HoldSix value={six.value} label={six.label} />
-      <OnView motion="grow">
+      <OnView>
         <div className="units">
         {scale.rows.map((row, index) => {
           const named = workPictures.bnp.comparisons[index];

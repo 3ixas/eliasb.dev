@@ -86,17 +86,16 @@ const firstLoadBudgets = {
     maxCss: 29_600,
     maxTransfer: 56_500,
     // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
-    // once the page is up. The project panels are the archive's alone.
+    // once the page is up.
     requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city", ".project__shot"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city"],
   },
-  // The timeline, its six pictures and their objects; Work's pictures, the receipt and the old project panels are not
-  // on it. The drawn backs load after hydration, as the homepage's do.
+  // The timeline, its six pictures and their objects; Work's pictures and the receipt are not on it. The drawn backs load after hydration, as the homepage's do.
   "/things-i-make": {
     maxCss: 23_500,
     maxTransfer: 41_500,
     requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".project__shot", ".ud-thr"],
+    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".ud-thr"],
   },
   // A case study's opening and its picture, its own object and back, its essay's scenes and its finds; the homepage's
   // pictures, their objects and backs, and the receipt are the homepage's alone, and the Role stories' scenes are theirs.

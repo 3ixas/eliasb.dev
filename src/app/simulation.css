@@ -167,8 +167,7 @@
   color: var(--field);
 }
 
-/* The readout beside the controls in live units (R-53, D4): one price against today and the 10th–90th spread, each on
-   the panel's translucent well. */
+/* The readout beside the controls in live units (R-53, D4): one price against today and the 10th–90th spread. */
 .sim__readout {
   display: flex;
   flex-wrap: wrap;
@@ -181,9 +180,6 @@
   align-items: baseline;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid var(--well-border);
-  border-radius: 999px;
-  background: var(--well);
   color: var(--panel-ink);
   font-size: var(--type-small);
   font-variant-numeric: lining-nums tabular-nums;
