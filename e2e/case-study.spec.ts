@@ -280,6 +280,8 @@ for (const slug of slugs) {
       test("the slider sets the focus, the break follows Flowtime's rule, and a Pomodoro stays 25 and 5", async ({ page }) => {
         await hydrated(page, slug);
         const slider = picture(page).getByRole("slider", { name: flowtimeBreakCopy.slider });
+        // Held still until the page can work it.
+        await expect(slider).toBeEnabled();
         await slider.focus();
         for (const [key, focus] of [["Home", 5], ["End", 90]] as const) {
           await page.keyboard.press(key);

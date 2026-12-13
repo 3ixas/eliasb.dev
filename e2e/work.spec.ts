@@ -344,6 +344,29 @@ test.describe("Work's pictures under resizing", () => {
 test.describe("BNP Paribas's engine with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
+  test("reduced motion switched on mid-scroll settles the engine at its thousand, and Run again keeps it there", async ({ page }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    await page.goto("/");
+    await hydrated(page);
+    const picture = plate(page, "bnp-paribas");
+    const paths = picture.locator(".readout dd").first();
+    const end = await picture.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY + window.innerHeight);
+    let shown = 0;
+    for (let top = 0; top <= end && !(shown > 10 && shown < 1000); top += 60) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      shown = Number((await paths.innerText()).replace(/,/g, ""));
+    }
+    expect(shown, "part of the way through").toBeGreaterThan(10);
+    expect(shown, "part of the way through").toBeLessThan(1000);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(paths).toHaveText("1,000");
+    await expect(receipt(page).locator(".receipt__part").first()).toHaveText(receiptCopy.paths("1,000"));
+    await picture.getByRole("button", { name: simulationCopy.again, exact: true }).click();
+    await expect(paths).toHaveText("1,000");
+    await expect(receipt(page).locator(".receipt__part").first()).toHaveText(receiptCopy.paths("2,000"));
+  });
+
   test("scrolling through the picture runs ten, a hundred, then a thousand paths, and says nothing", async ({ page }, info) => {
     test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
     await page.goto("/");

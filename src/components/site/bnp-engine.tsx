@@ -305,6 +305,8 @@ export function BnpSimulation({ description }: { description: string }) {
       if (!reduced.matches) return;
       cancelAnimationFrame(playing);
       playing = 0;
+      // The next run starts from the thousand on show, not from where the scroll had it.
+      current = MOST;
       show(MOST, true);
       count(MOST);
     };
