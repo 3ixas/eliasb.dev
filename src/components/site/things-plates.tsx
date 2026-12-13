@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useArgusPrices } from "@/components/site/argus-prices";
 import { PriceTick } from "@/components/site/price-tick";
 import { FocusDial } from "@/components/site/work-dials";
-import { argusPositions, argusProvenanceCopy as argusCopy, formatUsd, isStale, priceSteps, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
+import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
@@ -65,7 +66,10 @@ export function ThresholdFrame({ className, id, children }: { className: string;
     // writes neither, and the link stays whole.
     const read = () => {
       if (pressed.current || !picture.dataset.asmState) return;
-      const p = Number(article.style.getPropertyValue("--p") || 0);
+      const drift = article.style.getPropertyValue("--p");
+      // No drift is reduced motion, switched on mid-visit too: the picture rests at its answer.
+      if (!drift) return setStep(LAST_STEP);
+      const p = Number(drift);
       // District holds until the plate is halfway across: at 1440 px the picture comes whole near p 0.41, so an earlier
       // edge left District a few pixels of scroll.
       setStep(picture.dataset.asmState !== "whole" ? 0 : p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
@@ -130,40 +134,19 @@ export function LinkKeys({ style }: { style: CSSProperties }) {
 
 /* ---- Argus Risk: price ticks hang on the stream with what they priced, and age ---- */
 
-type Tick = (typeof argusPositions)[number] & { fresh?: number };
-
 /**
  * The stream: Argus's illustrative positions hang on it as price ticks, each with the number it priced, the price it
  * came from and that price's age. The ages count while the stream is on screen, and stop once every tick is stale
  * (Argus's rule: older than 5 seconds). New event brings the next price for the oldest, which runs in fresh, and says so.
+ * The case study's picture keeps the same prices (argus-prices.ts).
  */
 export function ArgusStream() {
   const box = useRef<HTMLDivElement>(null);
-  const [ticks, setTicks] = useState<readonly Tick[]>(argusPositions);
+  const { ticks, newEvent: nextPrice } = useArgusPrices(box);
   const [said, setSaid] = useState("");
-  const [seen, setSeen] = useState(false);
-  const step = useRef(0);
-
-  useEffect(() => {
-    const element = box.current;
-    if (!element || reduced()) return;
-    const watcher = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
-    watcher.observe(element);
-    return () => watcher.disconnect();
-  }, []);
-
-  const ageing = seen && ticks.some(({ age }) => !isStale(age));
-  useEffect(() => {
-    if (!ageing) return;
-    const timer = window.setInterval(() => setTicks((all) => all.map((tick) => (isStale(tick.age) ? tick : { ...tick, age: tick.age + 1 }))), 1000);
-    return () => window.clearInterval(timer);
-  }, [ageing]);
 
   const newEvent = () => {
-    const oldest = ticks.reduce((a, b) => (b.age > a.age ? b : a));
-    const price = Math.round(oldest.price * (1 + priceSteps[step.current++ % priceSteps.length]) * 100) / 100;
-    const next = { ...oldest, price, age: 0, fresh: step.current };
-    setTicks(ticks.map((tick) => (tick.symbol === oldest.symbol ? next : tick)));
+    const next = nextPrice();
     setSaid(argusCopy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
   };
 
@@ -174,8 +157,8 @@ export function ArgusStream() {
           const stale = isStale(tick.age);
           return (
             <li
-              key={`${tick.symbol}-${tick.fresh ?? 0}`}
-              className={tick.fresh ? "tick is-new" : "tick"}
+              key={`${tick.symbol}-${tick.round}`}
+              className={tick.round ? "tick is-new" : "tick"}
               data-stale={stale ? "" : undefined}
             >
               <PriceTick tick={tick} />

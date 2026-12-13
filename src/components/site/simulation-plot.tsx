@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { pricePaths } from "@/components/parts/visit";
 import { SIM, simulate, simulation, type Simulation } from "@/components/site/simulation-model";
 import { simulationCopy as copy } from "@/content/stretch/simulation-copy";
 
@@ -178,6 +179,8 @@ export function SimulationPlot() {
     let next = simulate(seed, paths);
     if (paths > SIM.paths && performance.now() - began > SLOW_MS) next = simulate(seed, SIM.paths);
     arrived.current = 0;
+    // The receipt counts the paths this run priced, after the fallback.
+    pricePaths(next.walks.length);
     setRun(next);
     setPhase(still() ? "settled" : "arriving");
   };

@@ -300,10 +300,22 @@ export function BnpSimulation({ description }: { description: string }) {
     } else {
       drive.current();
     }
+    // Reduced motion switched on mid-visit: the engine settles at its thousand, as it opens with reduced motion.
+    const settleStill = () => {
+      if (!reduced.matches) return;
+      cancelAnimationFrame(playing);
+      playing = 0;
+      // The next run starts from the thousand on show, not from where the scroll had it.
+      current = MOST;
+      show(MOST, true);
+      count(MOST);
+    };
+    reduced.addEventListener("change", settleStill);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     return () => {
       alive = false;
+      reduced.removeEventListener("change", settleStill);
       cancelAnimationFrame(queued);
       cancelAnimationFrame(playing);
       cancelAnimationFrame(saying);

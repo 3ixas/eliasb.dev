@@ -199,6 +199,8 @@ test.describe("The simulation's controls", () => {
     }, run.mean);
     expect(offset).toBeLessThan(1.5);
     await expect(page.locator("[data-readout='spread']")).toHaveText(simulationCopy.formatSpread(run.spread));
+    // The receipt counts the run's paths for the visit.
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("eb-visit") ?? "{}").paths)).toBe(SIM.paths);
     // Run again's settled run is read out (D4).
     await expect(page.locator(".sim [aria-live='polite']")).toHaveText(simulationCopy.settled(new Intl.NumberFormat("en-GB").format(SIM.paths), run.change, run.spread));
   });

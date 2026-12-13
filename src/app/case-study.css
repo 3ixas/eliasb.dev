@@ -1392,6 +1392,10 @@
 .essay .tlink select:disabled {
   opacity: 1;
 }
+/* The calculator and the slider are held still until the page can work them, and look as they will. */
+:is(.thr-calc, .flo-flow) :is(input, select):disabled {
+  opacity: 1;
+}
 .essay .tlink__map {
   grid-area: map;
   display: grid;

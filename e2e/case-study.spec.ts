@@ -150,6 +150,15 @@ for (const slug of slugs) {
         for (const name of [calculator.district, calculator.type, calculator.arrangement]) await expect(form.getByRole("combobox", { name })).toBeVisible();
       });
 
+      test("pence typed after a point are left off the pounds, never joined on to them", async ({ page }) => {
+        await hydrated(page, slug);
+        const pay = picture(page).getByRole("form", { name: calculator.name }).getByRole("textbox", { name: calculator.pay });
+        await pay.fill("700.00");
+        await expect(picture(page).locator(".thr-answer__big b")).toHaveText(calculator.short);
+        await pay.blur();
+        await expect(pay).toHaveValue("700");
+      });
+
       test("the answer's three kinds in Decisions each set the calculator to that answer, pressed", async ({ page }) => {
         await hydrated(page, slug);
         const kinds = [calculator.now, null, calculator.short];
@@ -271,6 +280,8 @@ for (const slug of slugs) {
       test("the slider sets the focus, the break follows Flowtime's rule, and a Pomodoro stays 25 and 5", async ({ page }) => {
         await hydrated(page, slug);
         const slider = picture(page).getByRole("slider", { name: flowtimeBreakCopy.slider });
+        // Held still until the page can work it.
+        await expect(slider).toBeEnabled();
         await slider.focus();
         for (const [key, focus] of [["Home", 5], ["End", 90]] as const) {
           await page.keyboard.press(key);
@@ -446,6 +457,9 @@ for (const slug of slugs) {
       await expect(essay(page).locator(".refer")).toHaveCount(0);
       if (slug === "flowtime") await expect(page.locator(".flo-sweep")).toBeHidden();
       if (slug === "threshold") await expect(essay(page).locator(".tlink__address")).toContainText("/london?district=");
+      // A control that needs script is held still, on the example the server drew.
+      const controls = { threshold: ".thr-calc :is(input, select), .tlink select", "argus-risk": null, flowtime: "#flo-focus" }[slug];
+      if (controls) for (const control of await page.locator(controls).all()) await expect(control).toBeDisabled();
     });
 
     test("what script measured reads the same after 25 height changes as on a fresh load", async ({ page, browserName }, info) => {

@@ -18,8 +18,11 @@ const empty: Visit = { found: [], paths: 0, flags: 0 };
 const listeners = new Set<() => void>();
 let current: Visit | null = null;
 
-/** The stored visit, keeping only what this build knows: an object it no longer has, or a count that is not one, is dropped. */
-function read(): Visit {
+/**
+ * The stored visit, keeping only what this build knows: an object it no longer has, or a count that is not one, is
+ * dropped. Null when storage is refused or what it holds cannot be read.
+ */
+function read(): Visit | null {
   try {
     const stored = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null") as Partial<Visit> | null;
     if (!stored) return empty;
@@ -27,11 +30,11 @@ function read(): Visit {
     const count = (value: unknown) => (typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0);
     return { found, paths: count(stored.paths), flags: count(stored.flags) };
   } catch {
-    return empty;
+    return null;
   }
 }
 
-const snapshot = () => (current ??= read());
+const snapshot = () => (current ??= read() ?? empty);
 
 function write(next: Visit) {
   current = next;
@@ -41,6 +44,17 @@ function write(next: Visit) {
     // Refused storage keeps the count for this page only.
   }
   listeners.forEach((listener) => listener());
+}
+
+// A page brought back by the browser's Back kept the visit it left with, and another page may have added to it since:
+// read the stored visit again, so what is found here next adds to it. With storage refused, the page's own count stays.
+if (typeof window !== "undefined") {
+  window.addEventListener("pageshow", (event) => {
+    const stored = event.persisted ? read() : null;
+    if (!stored) return;
+    current = stored;
+    listeners.forEach((listener) => listener());
+  });
 }
 
 /** Calls `listener` whenever the visit changes; returns the way to stop. */

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Turnable } from "@/components/parts/turnable";
 import { usePictureCommands, useRing } from "@/components/site/case-study-picture";
-import { Status, useSaid } from "@/components/site/story-finds";
+import { Status, useReady, useSaid } from "@/components/site/story-finds";
 import { answerLines, answerSaid, answerWords, caseStudyPictures } from "@/content/stretch/case-study-pictures";
 import { propertyTypes, pounds, thresholdAnswer, thresholdScenario, type PropertyType, type Scenario } from "@/content/stretch/threshold-calculator";
 import { thresholdCities } from "@/content/stretch/threshold-link";
@@ -19,8 +19,8 @@ import { thresholdCities } from "@/content/stretch/threshold-link";
 const { calculator, box, sets } = caseStudyPictures.threshold;
 const london = thresholdCities.find(({ id }) => id === "london")!.districts;
 const districtName = (id: string) => london.find(([district]) => district === id)?.[1] ?? id;
-/** The amounts as typed: digits only, up to £99,999. */
-const amount = (typed: string) => Math.min(99999, Number(typed.replace(/[^\d]/g, "")) || 0);
+/** The amounts as typed: whole pounds, up to £99,999. Pence after a point are left off, never joined on to the pounds. */
+const amount = (typed: string) => Math.min(99999, Number(typed.split(".")[0].replace(/[^\d]/g, "")) || 0);
 /** The jar holds what is saved, then up to 48 months of surplus; past that, the last block holds the rest. */
 const MOST_BLOCKS = 48;
 
@@ -40,9 +40,11 @@ function jar(upfront: number, savings: number, answer: ReturnType<typeof thresho
 export function ThresholdPicture() {
   const [state, setState] = useState<Typed>(() => typed(thresholdScenario));
   // Each set of blocks drops in from the first block it adds; a sentence's answer starts the jar over.
-  const [drawn, setDrawn] = useState({ count: 0, from: -8, round: 0 });
+  const [drawn, setDrawn] = useState({ count: 0, from: 0, round: 0 });
   const [lit, ring] = useRing<"answer" | "totals">();
   const [said, say] = useSaid();
+  // Without script the calculator shows the site's own answer and its controls are held still.
+  const ready = useReady();
   const nameId = useId();
 
   const pay = amount(state.pay);
@@ -139,12 +141,12 @@ export function ThresholdPicture() {
             <h2 className="sr-only" id={nameId}>
               {calculator.name}
             </h2>
-            <Amount id="thr-pay" label={calculator.pay} value={state.pay} max={6000} step={50} onChange={(value) => set("pay", value)} />
-            <Amount id="thr-savings" label={calculator.savings} value={state.savings} max={12000} step={100} onChange={(value) => set("savings", value)} />
+            <Amount id="thr-pay" label={calculator.pay} value={state.pay} max={6000} step={50} ready={ready} onChange={(value) => set("pay", value)} />
+            <Amount id="thr-savings" label={calculator.savings} value={state.savings} max={12000} step={100} ready={ready} onChange={(value) => set("savings", value)} />
             <div className="thr-calc__picks">
               <label className="thr-calc__pick thr-calc__pick--wide">
                 <span className="thr-calc__label">{calculator.district}</span>
-                <select value={state.district} onChange={(event) => set("district", event.target.value)}>
+                <select value={state.district} disabled={!ready} onChange={(event) => set("district", event.target.value)}>
                   {london.map(([id, name]) => (
                     <option key={id} value={id}>
                       {name}
@@ -154,7 +156,7 @@ export function ThresholdPicture() {
               </label>
               <label className="thr-calc__pick">
                 <span className="thr-calc__label">{calculator.type}</span>
-                <select value={state.type} onChange={(event) => set("type", event.target.value as PropertyType)}>
+                <select value={state.type} disabled={!ready} onChange={(event) => set("type", event.target.value as PropertyType)}>
                   {propertyTypes.map((type) => (
                     <option key={type} value={type}>
                       {calculator.types[type]}
@@ -164,7 +166,7 @@ export function ThresholdPicture() {
               </label>
               <label className="thr-calc__pick">
                 <span className="thr-calc__label">{calculator.arrangement}</span>
-                <select value={state.occupants} onChange={(event) => set("occupants", event.target.value)}>
+                <select value={state.occupants} disabled={!ready} onChange={(event) => set("occupants", event.target.value)}>
                   {calculator.occupants.map((name, index) => (
                     <option key={name} value={index + 1}>
                       {name}
@@ -206,8 +208,11 @@ export function ThresholdPicture() {
   );
 }
 
-/** An amount typed or slid: its label, a text box that takes digits, and a slider that leaves a vertical swipe to the page. */
-function Amount({ id, label, value, max, step, onChange }: { id: string; label: string; value: string; max: number; step: number; onChange: (value: string) => void }) {
+/**
+ * An amount typed or slid: its label, a text box that takes digits, and a slider that leaves a vertical swipe to the
+ * page. Held still (`ready` false) until the page can work it.
+ */
+function Amount({ id, label, value, max, step, ready, onChange }: { id: string; label: string; value: string; max: number; step: number; ready: boolean; onChange: (value: string) => void }) {
   const whole = amount(value);
   return (
     <div className="thr-calc__amount">
@@ -216,9 +221,9 @@ function Amount({ id, label, value, max, step, onChange }: { id: string; label: 
       </label>
       <span className="thr-calc__box">
         <span aria-hidden="true">£</span>
-        <input id={id} type="text" inputMode="numeric" autoComplete="off" value={value} onChange={(event) => onChange(event.target.value)} onBlur={() => onChange(String(whole))} />
+        <input id={id} type="text" inputMode="numeric" autoComplete="off" value={value} disabled={!ready} onChange={(event) => onChange(event.target.value)} onBlur={() => onChange(String(whole))} />
       </span>
-      <input className="thr-calc__range" type="range" min={0} max={max} step={step} value={Math.min(max, whole)} aria-label={label} onChange={(event) => onChange(event.target.value)} />
+      <input className="thr-calc__range" type="range" min={0} max={max} step={step} value={Math.min(max, whole)} aria-label={label} disabled={!ready} onChange={(event) => onChange(event.target.value)} />
     </div>
   );
 }

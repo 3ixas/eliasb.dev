@@ -48,13 +48,14 @@ const columns: Record<ThresholdCity, number> = { london: 11, zurich: 6, basel: 7
 
 /** The working link, with the city's map beside its choices: a cell a district, the chosen one filled. */
 export function ThresholdLink() {
+  const ready = useReady();
   const { choice, changed, choose } = useLink();
   const city = thresholdCities.find(({ id }) => id === choice.city)!;
   return (
     <ThresholdLinkView
       choice={choice}
       changed={changed}
-      choose={choose}
+      choose={ready ? choose : undefined}
       map={
         <div className="tlink__map" aria-hidden="true">
           <span className="tlink__cells" style={{ "--cols": columns[city.id] } as CSSProperties}>

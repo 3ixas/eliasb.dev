@@ -1,23 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { Turnable } from "@/components/parts/turnable";
+import { useArgusPrices, type ArgusTick } from "@/components/site/argus-prices";
 import { usePictureCommands, useRing } from "@/components/site/case-study-picture";
 import { Status, useSaid } from "@/components/site/story-finds";
 import {
   ageText,
-  argusPositions,
   argusProvenanceCopy as copy,
   convertedAt,
   formatUsd,
   isStale,
   pricedAt,
-  priceSteps,
   priceText,
   STALE_AFTER_S,
   unrealisedUsd,
-  type ArgusPosition,
 } from "@/content/stretch/argus-provenance";
 import { caseStudyPictures, caseStudyStory } from "@/content/stretch/case-study-pictures";
 import type { ProjectImage } from "@/content/projects";
@@ -31,51 +29,19 @@ import type { ProjectImage } from "@/content/projects";
  */
 
 const { object, number, back } = caseStudyPictures["argus-risk"];
-/**
- * A price as it arrived: `at` is the picture's clock when it came in and `round` the event that brought it, so the
- * oldest is the earliest whatever age shows, and the earlier event when the clock stood still (reduced motion).
- */
-type Held = Omit<ArgusPosition, "age"> & { at: number; round: number };
-type Tick = ArgusPosition & { round: number };
-const oldest = (held: readonly Held[]) => held.reduce((a, b) => (b.at < a.at || (b.at === a.at && b.round < a.round) ? b : a));
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ArgusPicture({ shot }: { shot: ProjectImage }) {
-  const [held, setHeld] = useState<readonly Held[]>(() => argusPositions.map(({ age, ...position }) => ({ ...position, at: -age, round: 0 })));
-  const [clock, setClock] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
-  const [seen, setSeen] = useState(false);
   const [said, say] = useSaid();
   const [lit, ring] = useRing<string>();
-  const step = useRef(0);
   const stream = useRef<HTMLDivElement>(null);
+  const { ticks, newEvent: nextPrice, oldest } = useArgusPrices(stream, open);
   const nameId = useId();
   const fromId = useId();
   const aboutId = useId();
 
-  useEffect(() => {
-    const element = stream.current;
-    if (!element || reduced()) return;
-    const watcher = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
-    watcher.observe(element);
-    return () => watcher.disconnect();
-  }, []);
-
-  const ticks: readonly Tick[] = held.map(({ at, ...tick }) => ({ ...tick, age: clock - at }));
-
-  // The clock runs while an age on show still counts: a fresh price's, or the open one's past stale.
-  const ageing = seen && ticks.some((tick) => !isStale(tick.age) || tick.symbol === open);
-  useEffect(() => {
-    if (!ageing) return;
-    const timer = window.setInterval(() => setClock((now) => now + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [ageing]);
-
   const newEvent = () => {
-    const last = oldest(held);
-    const price = Math.round(last.price * (1 + priceSteps[step.current++ % priceSteps.length]) * 100) / 100;
-    const next = { ...last, price, at: clock, round: step.current };
-    setHeld(held.map((tick) => (tick.symbol === last.symbol ? next : tick)));
+    const next = nextPrice();
     say(copy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
     return next;
   };
@@ -83,14 +49,14 @@ export function ArgusPicture({ shot }: { shot: ProjectImage }) {
   usePictureCommands((command) => {
     if (command === "event") ring(newEvent().symbol);
     if (command === "fresh") {
-      setOpen(oldest(held).symbol);
+      setOpen(oldest());
       ring("from");
     }
   });
 
   const opened = ticks.find((tick) => tick.symbol === open);
   const summed = opened ?? ticks[0];
-  const fx = (tick: Tick) => convertedAt(tick.currency);
+  const fx = (tick: ArgusTick) => convertedAt(tick.currency);
 
   return (
     <Turnable

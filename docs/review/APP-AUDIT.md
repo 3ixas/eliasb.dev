@@ -35,7 +35,7 @@ Measured on CI's production builds of the Close-out branch: JavaScript and first
 | The 404 | 189,640 | 189,601 | 16,673 | 26,359 |
 | The lanyard's scene chunk | 144,702 | 144,702 | | |
 
-Every route is inside its JavaScript limit (its baseline plus 10%); no baseline was raised. Deleting the passes and panels styles took about 700 bytes off every route's first-load CSS, and the `/` and `/things-i-make` limits came down to the new measurement.
+Every route is inside its JavaScript limit (its baseline plus 10%), and Close-out raised no baseline. Across the build, the baselines moved three times. The handled pass re-measured `/`, `/work/bnp-paribas` and Threshold inside the 10% allowance ([#613](https://github.com/3ixas/eliasb.dev/pull/613)). The case studies' picture and essay took their shared bundle from 194,917 to 218,173, past the allowance, which Elias approved on 10 December 2026 ([#618](https://github.com/3ixas/eliasb.dev/pull/618)). `/things-i-make`, the 404 and the Résumé are new entries, set at their first measurement. Deleting the passes and panels styles took about 700 bytes off every route's first-load CSS, and the `/` and `/things-i-make` limits came down to the new measurement.
 
 ## Lighthouse
 
