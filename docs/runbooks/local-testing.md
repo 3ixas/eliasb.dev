@@ -19,6 +19,15 @@ The config starts `pnpm start` (a production build) on port 3100 if nothing is l
 - `pnpm verify:routes` can run against it with `CANONICAL_ROUTE_BASE_URL=http://127.0.0.1:3100`.
 - `pnpm verify:release` needs a production build, so CI is where it first runs. It has caught real issues that no other check did (attribute entities, the sitemap list), so read its failures rather than re-running.
 
+## Lighthouse
+
+Lighthouse runs in CI only, never on the laptop. `.github/workflows/lighthouse.yml` is started by hand (Actions, Lighthouse, Run workflow, on the branch to measure). It builds the branch and, unless `compare` is left empty, a second ref (`main` by default) in the same job, then runs Lighthouse 12.8.2's mobile simulation on each in turn, nine times per route (`scripts/lighthouse.mjs`), and prints each run and both medians. A run sometimes fails to record its trace and is skipped.
+
+- The runner's speed varies from job to job, so compare against the second build in the same job, never against a figure from another day. On 10 December 2026, across four such jobs, `/` measured a median LCP of 3.17 s on the build branch and 3.24 s on `main` (#623).
+- Each build reads at two levels, by whether its larger script chunks happen to run before the first frame is shown: `main` about 2.8 s or 3.3 s (the higher in about two runs of three), the build branch about 3.2 s or 3.7 s (the higher in about one run of three). One job's medians can land either way, so for a decision run more than one job, and never read one run.
+- LCP counts every request that finishes before the largest text first paints (scripts only if they run before that frame is shown) and the main-thread work before that paint, slowed fourfold. Anything that holds back the homepage's supporting line, its largest text, makes the whole page's scripts count (#612).
+- On the homepage the two fonts are about 0.5 s of it (blocking them read 2.65 s). The task before the first paint, about 114 ms on the branch against 77 ms on `main`, is mostly the first style pass over every rule `/` ships, so trimming stylesheets helps more than trimming markup. No single section moved it, and `content-visibility` did not help (#623).
+
 ## The résumé PDF
 
 `public/Elias-Bennett-Resume.pdf` is committed, and `pnpm verify:resume` (part of `pnpm check`) fails when its text no longer matches the sheet or it runs past two pages. After changing anything `/resume` shows (a Role story's résumé lines, `src/content/resume.ts`, the sheet's CSS), start the dev server on 3100 as above, run `pnpm resume:pdf` and commit the result. Playwright's Chromium renders it, so the Vercel build never needs a browser.

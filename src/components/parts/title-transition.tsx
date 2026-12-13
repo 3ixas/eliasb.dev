@@ -33,7 +33,7 @@ function isCaseStudySlug(slug: string): slug is CaseStudySlug {
 }
 
 /**
- * Lets a panel title (Work, ProjectPanel, or NextPanel) pair on its own link navigation or on an untyped browser Back,
+ * Lets a picture or panel title (Work, Things I make, or NextPanel) pair on its own link navigation or on an untyped browser Back,
  * while suppressing it whenever a sibling panel's link is followed so no bystander title leaves a ghost snapshot.
  */
 function panelShare(name: TitleTransitionName, siblings: readonly TitleTransitionName[], style: TitleTransitionStyle): TitleTransitionShare {

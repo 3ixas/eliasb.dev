@@ -1,7 +1,7 @@
 // Relative, with the extension, so Node can load this file directly (verify:copy) as well as Next.
 import { profile, siteName } from "./site.ts";
 import { projects } from "./projects.ts";
-import { howIWork } from "./stretch/how-i-work.ts";
+import { habits, howIWork } from "./stretch/how-i-work.ts";
 import { offTheClock } from "./stretch/off-the-clock.ts";
 import { opening } from "./stretch/opening.ts";
 import { roleStories } from "./stretch/role-stories.ts";
@@ -38,7 +38,7 @@ export function homepageMarkdown(): string {
       const name = project.links.code ? link(project.name, project.links.code) : project.name;
       return `- ${name} (${project.year}): ${project.outcome}`;
     });
-  const habits = howIWork.beats.map(({ habit, proof }, index) => `${index + 1}. **${habit}** ${proof}`);
+  const habitLines = habits.map(({ habit, proof }, index) => `${index + 1}. **${habit}** ${proof}`);
   const week = offTheClock.training.days.map(({ long, session }) => `- ${long}: ${session}`);
 
   return [
@@ -52,13 +52,9 @@ export function homepageMarkdown(): string {
     "",
     `## ${work.heading}`,
     "",
-    work.note,
-    "",
     ...employers,
     "",
     `## ${thingsIMake.heading}`,
-    "",
-    thingsIMake.note,
     "",
     ...made,
     ...others,
@@ -73,13 +69,11 @@ export function homepageMarkdown(): string {
     "",
     `## ${howIWork.heading}`,
     "",
-    howIWork.note,
-    "",
-    ...habits,
+    ...habitLines,
     "",
     `## ${offTheClock.heading}`,
     "",
-    `${offTheClock.note} My usual training week:`,
+    "My usual training week:",
     "",
     ...week,
     "",

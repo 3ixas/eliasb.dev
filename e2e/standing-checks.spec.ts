@@ -56,6 +56,10 @@ test("every page fits its width with no sideways scroll and no visible text unde
                 const text = node.textContent?.trim();
                 const element = node.parentElement;
                 if (!text || !element || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
+                // A Résumé object is a live component drawn at the rail's size, inside a link that names it: its print is part
+                // of the picture, hidden from assistive technology, as the approved stills were (DESIGN.md "Type"), and
+                // as the Role stories' and Case studies' floors pass over aria-hidden drawings.
+                if (element.closest(".resume__art[aria-hidden='true']")) continue;
                 const style = getComputedStyle(element);
                 const box = element.getBoundingClientRect();
                 if (style.visibility === "hidden" || style.display === "none" || box.width === 0 || box.height === 0) continue;
@@ -143,16 +147,18 @@ test.describe("axe on every page and open state", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const isNarrow = (page.viewportSize()?.width ?? 0) < 900;
 
-    await test.step("/: Menu and How I work switch", async () => {
+    await test.step("/: Menu and Ship it's flag", async () => {
       await open(page, "/");
-      const howSwitch = page.locator("#how-i-work [role='switch']");
+      const howSwitch = page.locator("#bnp-paribas [role='switch']");
       await expect(howSwitch).toHaveCount(1);
       await howSwitch.click();
       await expect(howSwitch).toHaveAttribute("aria-checked", "true");
 
       if (isNarrow) {
         const menu = page.locator("button.menu-button");
-        await expect(menu).toBeVisible();
+        // The switch is down the page, where the bar has gone away; a little way back up brings it back.
+        await page.mouse.wheel(0, -120);
+        await expect(menu).toBeInViewport();
         await waitForHydration(menu);
         await menu.click();
         await expect(menu).toHaveAttribute("aria-expanded", "true");
@@ -167,7 +173,7 @@ test.describe("axe on every page and open state", () => {
     });
 
     await test.step("/: lightbox", async () => {
-      const trigger = page.locator("#off-the-clock [data-otc='training'] .zoom").first();
+      const trigger = page.locator("#off-the-clock .otc__run .zoom").first();
       await trigger.scrollIntoViewIfNeeded();
       await waitForHydration(trigger);
       await trigger.click();
@@ -180,7 +186,7 @@ test.describe("axe on every page and open state", () => {
 
     await test.step("/work/bnp-paribas: flag switch", async () => {
       await open(page, "/work/bnp-paribas");
-      const flagSwitch = page.locator("section#decisions [role='switch']");
+      const flagSwitch = page.locator(".scene--flag [role='switch']");
       await expect(flagSwitch).toHaveCount(1);
       await flagSwitch.click();
       await expect(flagSwitch).toHaveAttribute("aria-checked", "true");
@@ -189,10 +195,9 @@ test.describe("axe on every page and open state", () => {
 
     await test.step("/things-i-make/argus-risk: Argus disclosures", async () => {
       await open(page, "/things-i-make/argus-risk");
-      const figure = page.locator("section#decisions figure.working-fig");
-      await figure.scrollIntoViewIfNeeded();
-      await expect(figure.locator(".argus[data-live]")).toHaveCount(1);
-      const disclosures = figure.locator("button[aria-expanded]");
+      const figure = page.locator(".case-pic");
+      await expect.poll(() => figure.locator(".arg-tag__v").first().evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+      const disclosures = figure.locator(".arg-tag__v");
       const count = await disclosures.count();
       expect(count, "Argus disclosures").toBeGreaterThan(0);
       for (let index = 0; index < count; index++) {
@@ -237,8 +242,13 @@ test.describe("contrast and focus rings on every page", () => {
           const focused = await page.evaluate(() => {
             const element = document.activeElement as HTMLElement | null;
             if (!element || element === document.body) return null;
-            const style = getComputedStyle(element);
-            const ring = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+            // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned),
+            // and Threshold's amount rings the box it is typed in.
+            const ringed = (part: Element) => {
+              const style = getComputedStyle(part);
+              return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+            };
+            const ring = [element, ...element.querySelectorAll(".pass__card, .pass__back"), element.closest(".thr-calc__box")].some((part) => part !== null && ringed(part));
             return { name: (element.getAttribute("aria-label") ?? element.textContent ?? element.tagName).trim().slice(0, 40), ring };
           });
           if (!focused) break;

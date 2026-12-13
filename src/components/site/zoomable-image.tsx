@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ArrivalImage } from "@/components/site/arrival-image";
+import { siteCopy } from "@/content/stretch/site-copy";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type TouchEvent } from "react";
 import { flushSync } from "react-dom";
 
@@ -376,6 +377,7 @@ export function ZoomableImage({ src, alt, width, height, sizes, preload }: { src
         ref={trigger}
         type="button"
         className="zoom"
+        aria-label={siteCopy.larger.name(alt)}
         aria-haspopup="dialog"
         onBlur={(event) => delete event.currentTarget.dataset.pointer}
         onKeyDown={(event) => delete event.currentTarget.dataset.pointer}
@@ -385,12 +387,11 @@ export function ZoomableImage({ src, alt, width, height, sizes, preload }: { src
         onClick={open}
       >
         <ArrivalImage src={src} alt={alt} width={width} height={height} sizes={sizes} preload={preload} />
-        <span className="sr-only"> (view larger)</span>
       </button>
       <dialog
         ref={dialog}
         className="zoom__dialog"
-        aria-label="Larger view"
+        aria-label={siteCopy.larger.dialog}
         onCancel={(event) => {
           if (closing.current) return;
           event.preventDefault();
@@ -445,7 +446,7 @@ export function ZoomableImage({ src, alt, width, height, sizes, preload }: { src
               if (event.detail === 0) lastInput.current = "keyboard";
             }}
           >
-            Close
+            {siteCopy.larger.close}
           </button>
         </form>
       </dialog>

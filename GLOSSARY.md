@@ -9,7 +9,7 @@ Elias's public corner of the internet, containing professional work, interests, 
 _Avoid_: Online CV, LinkedIn replacement
 
 **Passes and pictures**:
-The site's direction from 8 December 2026 ([#592](https://github.com/3ixas/eliasb.dev/issues/592); `docs/design/DESIGN.md`), built from the approved Take D prototypes ([#586](https://github.com/3ixas/eliasb.dev/issues/586), [#588](https://github.com/3ixas/eliasb.dev/issues/588) to [#591](https://github.com/3ixas/eliasb.dev/issues/591)). The opening keeps a handled **Staff pass**; after it each subject is a **Picture**, and things to **Find** are scattered through the site. It is judged against six qualities and five exclusions ([#585](https://github.com/3ixas/eliasb.dev/issues/585)), not the four rules of **Passes and panels**. `main` runs passes and panels until `integration/passes-and-pictures` merges.
+The site's direction from 8 December 2026 ([#592](https://github.com/3ixas/eliasb.dev/issues/592); `docs/design/DESIGN.md`), built from the approved Take D prototypes ([#586](https://github.com/3ixas/eliasb.dev/issues/586), [#588](https://github.com/3ixas/eliasb.dev/issues/588) to [#591](https://github.com/3ixas/eliasb.dev/issues/591)). The opening keeps a handled **Staff pass**; after it each subject is a **Picture**, and things to **Find** are scattered through the site. It is judged against six qualities and five exclusions ([#585](https://github.com/3ixas/eliasb.dev/issues/585)), not the four rules of **Passes and panels**. It was built on `integration/passes-and-pictures` and reached `main` whole with Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)).
 _Avoid_: Take D (the name of the prototype, not of the built site)
 
 **Picture**:
@@ -61,7 +61,7 @@ In **Passes and pictures**, only the endings of the long-form pages: the next ro
 _Avoid_: Using it for a picture, card (a card sits inside a panel)
 
 **Surface**:
-The light a **Panel**, card or pill is drawn in ([#476](https://github.com/3ixas/eliasb.dev/issues/476); `parts.css` `.surface`): lit from above, with edges that catch the light and a shadow tinted by its own field. A surface tunes its knobs, never its own shadows. A **Picture** is not a surface; it carries its scene's own light.
+The light the next-page **Panel** and a certificate's mat are drawn in ([#476](https://github.com/3ixas/eliasb.dev/issues/476); `parts.css` `.surface`): lit from above, with edges that catch the light and a shadow tinted by its own field. A surface tunes its knobs, never its own shadows. A **Picture** is not a surface; it carries its scene's own light.
 _Avoid_: Elevation, shadow (one layer of it), material (the **Staff pass**'s own)
 
 **Cobalt accent**:
@@ -184,7 +184,7 @@ _Avoid_: Calling it a stress test or an automated check
 Terms the earlier directions retired: **Passes and panels** ([#592](https://github.com/3ixas/eliasb.dev/issues/592)), before it the **Quiet index** ([#409](https://github.com/3ixas/eliasb.dev/issues/409)), and before that the Stretch-era pages ([#300](https://github.com/3ixas/eliasb.dev/issues/300)). They stay here so older issues and `docs/design/history/` still read.
 
 **Passes and panels** (superseded):
-The site's direction from 13 November to 8 December 2026 ([#409](https://github.com/3ixas/eliasb.dev/issues/409)): the **Staff pass** in the opening, then a **Panel** per subject sized by importance with its proof drawn on its face, under four rules (rank by importance; proof visible without a click; text earns its place; motion has a job, nothing loops). Replaced by **Passes and pictures**; its contract is `docs/design/history/PASSES-AND-PANELS.md`, and `main` runs it until the build branch merges.
+The site's direction from 13 November to 8 December 2026 ([#409](https://github.com/3ixas/eliasb.dev/issues/409)): the **Staff pass** in the opening, then a **Panel** per subject sized by importance with its proof drawn on its face, under four rules (rank by importance; proof visible without a click; text earns its place; motion has a job, nothing loops). Replaced by **Passes and pictures**; its contract is `docs/design/history/PASSES-AND-PANELS.md`, and Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)) deleted its parts.
 
 **Panel** (passes and panels sense, superseded):
 The block that holds one subject in the passes and panels direction, Elias's approved redesign ([#409](https://github.com/3ixas/eliasb.dev/issues/409); `docs/design/DESIGN.md`). It is sized by how much the subject matters, takes the subject's own field and ink (an **Employer colour** or **Project colour**) or paper that follows the theme, and carries its proof on its face: a display figure, a chart, bars to scale or a screenshot. BNP Paribas's is the largest. A panel never carries a **Staff pass**'s furniture ("Valid · present", a barcode).

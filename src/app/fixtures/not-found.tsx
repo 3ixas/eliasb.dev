@@ -1,5 +1,5 @@
 import "../pass.css";
-import "../story.css";
+import "../not-found.css";
 import { NotFoundView, notFoundMetadata } from "@/components/site/not-found-view";
 
 export const metadata = notFoundMetadata;

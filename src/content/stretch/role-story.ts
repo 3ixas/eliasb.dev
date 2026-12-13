@@ -34,9 +34,11 @@ export const roleStorySectionKeys = [
 
 export type RoleStorySectionKey = (typeof roleStorySectionKeys)[number];
 
-/** The sections' headings. Summary is the opening's lede, so its label heads nothing on the page. */
-export const roleStorySectionLabels: Record<RoleStorySectionKey, string> = {
-  summary: "Summary",
+/** A chapter: every section but the summary, which is the opening's lede. */
+export type RoleStoryChapter = Exclude<RoleStorySectionKey, "summary">;
+
+/** The chapters' headings. */
+export const roleStorySectionLabels: Record<RoleStoryChapter, string> = {
   "the-role": "The role",
   "the-problems": "The problems",
   decisions: "Decisions",
@@ -44,8 +46,8 @@ export const roleStorySectionLabels: Record<RoleStorySectionKey, string> = {
   "what-i-took-with-me": "What I took with me",
 };
 
-/** The label every Role story shares for the link to the next one. */
-export const roleStoryCopy = { nextRole: "Next role" } as const;
+/** The words every Role story shares: the link to the next one, the last one's landmark, and a measure's two sides. */
+export const roleStoryCopy = { nextRole: "Next role", backToWork: "Back to Work", before: "Before", after: "After" } as const;
 
 /** The one back link every Role story shares: the homepage's Work section. */
 export const roleStoryBack = { label: siteCopy.header.backToWork, href: "/#work" } as const;
@@ -69,8 +71,12 @@ export type RoleStoryFigure =
     }
   | {
       kind: "scale";
-      /** Each row is one measurement, drawn in its own unit (`content/stretch/measure.ts`), both sides to one scale. */
-      rows: readonly { what: string; unit: Unit; before: ScaleBar; after: ScaleBar }[];
+      /**
+       * Each row is one measurement, drawn in its own unit (`content/stretch/measure.ts`), both sides to one scale. Its
+       * description names the drawing for a screen reader; BNP Paribas's rows are drawn as Work's comparisons, which
+       * carry their own (work-pictures.ts).
+       */
+      rows: readonly { what: string; unit: Unit; before: ScaleBar; after: ScaleBar; description?: string }[];
       caption: string;
     }
   | {
@@ -112,7 +118,10 @@ export type RoleStory = {
   figures?: Partial<Record<RoleStorySectionKey, RoleStoryFigure>>;
   /** The achievement lines the Résumé shows for this role (see Résumé in GLOSSARY.md): written to stand alone, not the evidence fragments. */
   resume: readonly string[];
-  /** At most four, shown in the opening under the lede. */
+  /**
+   * At most four: the story's headline facts. The page no longer shows them as a strip (D3); each is drawn once in its
+   * own unit under What changed, and the Staff pass and Work's picture check their figures against them.
+   */
   evidence: readonly EvidenceItem[];
   /** The employer's colour in each theme. */
   colours: { light: StoryColours; dark: StoryColours };
@@ -122,8 +131,6 @@ export type RoleStory = {
   next: RoleStorySlug | null;
 };
 
-/** The band's metadata line: the setting, then the dates. */
-export const roleStoryMetadata = ({ setting, dates }: RoleStory) => [setting, dates].filter(Boolean).join(" · ");
 
 /** "Software Engineer at BNP Paribas": the page's name, which the title adds "· Elias Bennett" to. */
 export const roleStoryName = ({ role, employer }: RoleStory) => `${role} at ${employer}`;

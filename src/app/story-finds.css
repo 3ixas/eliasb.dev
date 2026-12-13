@@ -1,0 +1,329 @@
+/* The small finds in the role stories' words: each plays once pressed, and the case-study page counts the ones that
+   count. Loaded with role-story.css on the case-study page. */
+
+/* ---- The small finds in the words ---- */
+
+/* A phrase that does something: dotted underline, a 44 px target, the ring when focused. */
+.essay :is(.runs, .skip, .sf) {
+  position: relative;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--cobalt) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  -webkit-tap-highlight-color: transparent;
+}
+.essay :is(.runs, .skip, .sf)::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+.essay li strong .sf {
+  font-weight: inherit;
+}
+.essay .sf__g {
+  display: inline-block;
+  width: 1.1em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  overflow: visible;
+  vertical-align: -0.12em;
+}
+
+/* "both CPU and GPU": the same tests land on each, a tick over each word. */
+.essay .runs {
+  --ok: light-dark(#00764a, #3ecf8e);
+}
+.essay .runs__p {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.essay .runs__p::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1px);
+  width: 6px;
+  height: 10px;
+  margin-left: -3px;
+  border: solid var(--ok);
+  border-width: 0 2.4px 2.4px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.3);
+  pointer-events: none;
+}
+.essay .runs[data-run] .runs__p {
+  color: var(--ok);
+}
+.essay .runs[data-run] .runs__p::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+/* "Give AI work phases": each phase marked in turn, as its own stage. */
+.essay .phased {
+  --mk: light-dark(rgb(0 150 94 / 0.26), rgb(62 207 142 / 0.26));
+}
+.essay .ph {
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(var(--mk), var(--mk)) 0 92% / 0% 46% no-repeat;
+  transition: background-size 0.25s var(--out);
+}
+.essay .ph[data-done] {
+  background-size: 100% 46%;
+}
+
+/* "module by module": eight modules after the words, dragged to Spring Boot. */
+.essay .mods {
+  position: relative;
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 0.4em;
+  padding: 3px;
+  border-radius: 6px;
+  vertical-align: -0.1em;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.essay .mods::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+.essay .mods i {
+  width: 11px;
+  height: 15px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.essay .mods i[data-on] {
+  background: #9ad06a;
+  box-shadow: inset 0 0 0 1.5px light-dark(#2c2c34, #9ad06a);
+}
+
+/* A hold: pressing fills over --hold; held through, it stays. */
+.essay .sf--hold {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.essay .sf--cloud .sf__g {
+  width: 1.5em;
+}
+.essay .sf__cloud {
+  fill: color-mix(in srgb, var(--cobalt) 32%, transparent);
+  stroke: var(--cobalt);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s var(--out);
+}
+.essay .sf--hold[data-holding] .sf__cloud {
+  transform: scale(var(--to));
+  transition: transform var(--hold) linear;
+}
+.essay .sf--hold[aria-pressed="true"] .sf__cloud {
+  transform: scale(var(--to));
+}
+.essay .sf__was {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.essay .sf__code {
+  width: 1.9em;
+  height: 1em;
+}
+.essay .sf__br {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.essay .sf__c {
+  fill: var(--cobalt);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.essay .sf--hold[data-holding] .sf__c {
+  opacity: 1;
+  transition: opacity 0.15s ease calc(var(--c) * var(--hold) / 3);
+}
+.essay .sf--code[aria-pressed="true"] .sf__c {
+  opacity: 1;
+}
+
+/* "1,000 code items": a square for each, 50 by 20; pressed, they are reviewed a row at a time. */
+.essay .sf__items {
+  position: relative;
+  width: 3.5em;
+  height: 1.4em;
+  vertical-align: -0.3em;
+}
+.essay .sf__items i {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(90deg, #000 62%, transparent 0) 0 0 / 2% 100% repeat-x, linear-gradient(#000 62%, transparent 0) 0 0 / 100% 5% repeat-y;
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #000 62%, transparent 0) 0 0 / 2% 100% repeat-x, linear-gradient(#000 62%, transparent 0) 0 0 / 100% 5% repeat-y;
+  mask-composite: intersect;
+}
+.essay .sf__items-all {
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.essay .sf__items-lit {
+  background: var(--cobalt);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.6s steps(20, end);
+}
+.essay .sf--items[aria-pressed="true"] .sf__items-lit {
+  clip-path: inset(0 0 0 0);
+}
+
+/* "split tests": the two pages, and which one is lit, swap. */
+.essay .sf__ab {
+  width: 1.4em;
+  height: 1em;
+}
+.essay .sf__ab rect {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.6;
+  transition: fill 0.2s ease;
+}
+.essay .sf__ab .sf__a,
+.essay .sf--ab[aria-pressed="true"] .sf__b {
+  fill: var(--cobalt);
+}
+.essay .sf--ab[aria-pressed="true"] .sf__a {
+  fill: none;
+}
+
+/* "ticketed them": the stub tears off along its perforation. */
+.essay .sf__ticket {
+  position: relative;
+  /* Above the phrase's widened target, so a press on the ticket starts its tear. */
+  z-index: 1;
+  display: inline-flex;
+  width: auto;
+  height: 0.95em;
+  margin-left: 0.35em;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.essay .sf__ticket::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+.essay .sf__ticket-body {
+  display: block;
+  width: 1.3em;
+  height: 100%;
+  border: 1.6px solid var(--cobalt);
+  border-right-style: dashed;
+  border-radius: 3px 0 0 3px;
+}
+.essay .sf__ticket-stub {
+  display: block;
+  width: 0.55em;
+  height: 100%;
+  border: 1.6px solid var(--cobalt);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: color-mix(in srgb, var(--cobalt) 28%, transparent);
+  transform: translateX(calc(var(--tear, 0) * 0.5em)) rotate(calc(var(--tear, 0) * 16deg));
+  transform-origin: 0 100%;
+  transition: transform 0.25s var(--spring);
+}
+.essay .sf--ticket[data-dragging] .sf__ticket-stub {
+  transition: none;
+}
+
+/* ---- Motion: the finds play; with reduced motion each is drawn at its end ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .essay .runs[data-run] .runs__p::after {
+    animation: story-tick 0.45s var(--spring) backwards;
+  }
+  .essay .runs[data-run] .runs__p:first-of-type::after {
+    animation-delay: 0.25s;
+  }
+  .essay .runs[data-run] .runs__p:last-of-type::after {
+    animation-delay: 0.8s;
+  }
+  .essay .skip[data-held] {
+    animation: story-no 0.45s ease;
+  }
+}
+@keyframes story-tick {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.3) translateY(4px);
+  }
+}
+@keyframes story-no {
+  20% {
+    translate: -3px 0;
+  }
+  45% {
+    translate: 3px 0;
+  }
+  70% {
+    translate: -2px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .essay :is(.runs__p, .ph, .mods i, .sf__cloud, .sf__c, .sf__items-lit, .sf__ab rect, .sf__ticket-stub) {
+    transition: none !important;
+  }
+}
+
+/* ---- Forced colours: the finds keep their marks in the system's colours ---- */
+
+@media (forced-colors: active) {
+  .essay :is(.sf__g, .mods, .phased) {
+    --ink: CanvasText;
+    --cobalt: LinkText;
+    --mk: Highlight;
+  }
+  .essay :is(.mods, .sf__g, .ph) {
+    forced-color-adjust: none;
+  }
+  .essay :is(.runs, .skip, .sf) {
+    text-decoration-color: LinkText;
+  }
+  .essay .mods {
+    box-shadow: none;
+    outline: 1px solid GrayText;
+  }
+  .essay .mods i {
+    box-shadow: none;
+    outline: 1.5px solid GrayText;
+    outline-offset: -1.5px;
+    background: Canvas;
+  }
+  .essay .mods i[data-on] {
+    outline-color: Highlight;
+    background: Highlight;
+  }
+  .essay .ph {
+    color: CanvasText;
+  }
+  .essay .ph[data-done] {
+    background-image: linear-gradient(Highlight, Highlight);
+    color: HighlightText;
+  }
+}

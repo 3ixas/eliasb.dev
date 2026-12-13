@@ -5,21 +5,55 @@ import { withoutScene } from "./support/scene";
 test.describe("Hover that needs a hover", () => {
   test.use({ reducedMotion: "no-preference", hasTouch: true, isMobile: true, viewport: { width: 1200, height: 900 } });
 
-  test("a project's screenshot does not lift on a device with no hover", async ({ page, browserName }) => {
+  test("an archive scene's object does not lift on a device with no hover", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Touch emulation, Chromium");
-    await page.goto("/");
+    await page.goto("/things-i-make");
     expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
-    const row = page.locator("#things-i-make .project").nth(1);
-    const shot = row.locator(".project__shot");
-    await row.scrollIntoViewIfNeeded();
-    const resting = await shot.evaluate((element) => getComputedStyle(element).transform);
-    await row.hover();
+    const object = page.locator("#risk-event-tracker .sc-obj");
+    const drawing = object.locator("svg");
+    await object.scrollIntoViewIfNeeded();
+    const resting = await drawing.evaluate((element) => getComputedStyle(element).transform);
+    await object.hover();
     await page.waitForTimeout(700);
-    expect(await shot.evaluate((element) => getComputedStyle(element).transform)).toBe(resting);
+    expect(await drawing.evaluate((element) => getComputedStyle(element).transform)).toBe(resting);
   });
 });
 
 // A Role story's pass is the shared staff pass since #417: its hover lean is opening.spec's, on the same part.
+
+/*
+ * What runs on its own (DESIGN.md "Motion"): after the arrival, the only motion that runs by itself is a drifting glow,
+ * light behind content (Say hello's ground, the Résumé's desk), each pass taking 19 to 29 s, and it holds still with
+ * reduced motion. A glow is marked `data-glow`. Glows are not counted against "one at a time", since they are light
+ * behind the page rather than something moving on it.
+ */
+type SelfRunning = { name: string; glow: boolean; stir: string | null; duration: number };
+const GLOW_PASS_MS = [19_000, 29_000] as const;
+
+/** Every animation playing on its own: on screen right now, or anywhere with `everywhere`. */
+const selfRunning = (page: Page, everywhere = false) =>
+  page.evaluate((everywhere): SelfRunning[] => {
+    const onScreen = (target: Element) => {
+      const { top, bottom } = target.getBoundingClientRect();
+      return bottom > 0 && top < innerHeight;
+    };
+    return document
+      .getAnimations()
+      .filter((animation) => !(animation instanceof CSSTransition) && animation.timeline instanceof DocumentTimeline && animation.playState === "running")
+      .flatMap((animation) => {
+        const target = (animation.effect as KeyframeEffect | null)?.target;
+        if (!target || (!everywhere && !onScreen(target))) return [];
+        const duration = Number(animation.effect?.getComputedTiming().duration ?? 0);
+        // A glow is light behind content, never on it (DESIGN.md "Motion"): hidden from assistive technology, out of the
+        // pointer's way and holding no words. Anything else marked data-glow counts as content.
+        const glow = target.closest("[data-glow]");
+        const behind = glow !== null && glow.getAttribute("aria-hidden") === "true" && getComputedStyle(glow).pointerEvents === "none" && !glow.textContent?.trim();
+        // An object catches the light once and stirs as its picture comes whole (DESIGN.md "Motion"): one motion, by object.
+        const object = target.closest(".handle");
+        const stir = object ? (object.closest("[id]")?.id ?? "object") : null;
+        return [{ name: (animation as CSSAnimation).animationName ?? "script", glow: behind, stir, duration }];
+      });
+  }, everywhere);
 
 test.describe("One self-running motion on screen at a time", () => {
   test.use({ reducedMotion: "no-preference" });
@@ -27,47 +61,47 @@ test.describe("One self-running motion on screen at a time", () => {
   // CI's does, the scene times one frame and keeps the printed passes, a pause that would shift the others' timing.
   test.beforeEach(({ page }) => withoutScene(page));
 
-  /** The name of every animation playing on its own, on an element that is on screen right now: one entry per running animation. */
-  const selfRunning = (page: Page) =>
-    page.evaluate(() => {
-      const onScreen = (animation: Animation) => {
-        const target = (animation.effect as KeyframeEffect | null)?.target;
-        if (!target) return false;
-        const { top, bottom } = target.getBoundingClientRect();
-        return bottom > 0 && top < innerHeight;
-      };
-      return document
-        .getAnimations()
-        .filter((animation) => !(animation instanceof CSSTransition) && animation.timeline instanceof DocumentTimeline && animation.playState === "running")
-        .filter(onScreen)
-        .map((animation) => (animation as CSSAnimation).animationName ?? "script");
-    });
-
   test("a scroll pass down the homepage never has two on screen together", async ({ page }) => {
+    // The pass samples every 240 px, so it takes as long as the homepage is tall: 23 to 28 s on WebKit since Take D 6.
+    test.setTimeout(60_000);
     await page.goto("/");
     // The arrival reactions (the underline drawing, the greeting's scene) play once on every load and finish by themselves; what the pass looks for is what keeps running.
-    await expect.poll(async () => selfRunning(page)).toEqual([]);
+    await expect.poll(async () => (await selfRunning(page)).filter(({ glow }) => !glow)).toEqual([]);
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
-    const seen = new Set<string>();
+    const seen: SelfRunning[] = [];
     for (let y = 0; ; y += 240) {
       await page.evaluate((to) => scrollTo(0, to), y);
       for (let sample = 0; sample < 4; sample++) {
         await page.waitForTimeout(60);
         const running = await selfRunning(page);
-        running.forEach((name) => seen.add(name));
-        expect(running.length, `at scroll ${y}px: ${running.join(", ")}`).toBeLessThanOrEqual(1);
+        seen.push(...running);
+        const moving = running.filter(({ glow }) => !glow).map(({ name, stir }) => stir ?? name);
+        expect(new Set(moving).size, `at scroll ${y}px: ${moving.join(", ")}`).toBeLessThanOrEqual(1);
       }
       if (await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) break;
     }
-    // Off the clock's live dots, the last thing that rang on its own, are a still dot since #416: nothing on the page loops.
-    expect([...seen]).toEqual([]);
+    // Once arrived, nothing but a glow runs on its own, and a glow drifts slowly: 19 to 29 s a pass. An object's stir plays
+    // once as its picture comes whole, and is quick.
+    expect(seen.filter(({ glow, stir }) => !glow && !stir).map(({ name }) => name)).toEqual([]);
+    for (const { name, duration } of seen.filter(({ stir }) => stir)) expect(duration, name).toBeLessThanOrEqual(1200);
+    for (const { name, duration } of seen.filter(({ glow }) => glow)) {
+      expect(duration, `the glow ${name}`).toBeGreaterThanOrEqual(GLOW_PASS_MS[0]);
+      expect(duration, `the glow ${name}`).toBeLessThanOrEqual(GLOW_PASS_MS[1]);
+    }
+  });
+
+  test("with reduced motion, nothing runs on its own, the glows included", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(() => selfRunning(page, true)).toEqual([]);
   });
 });
 
-// Threshold's working link (#462): a choice rewrites the link at once, the changed part arriving in 200 ms on a wash of
-// Threshold's colour; with reduced motion it simply changes.
+// Threshold's working link (Take D 8): a choice rewrites the link at once, the changed part on a wash of Threshold's
+// colour; with reduced motion it simply changes.
 test.describe("Threshold's link rewrites itself", () => {
-  const changedPart = (page: Page) => page.locator("section#how-its-built .tlink__part[data-new]");
+  const changedPart = (page: Page) => page.locator("#threshold-link .tlink__part[data-new]");
   const animations = (page: Page) =>
     changedPart(page).evaluate((part) =>
       part
@@ -77,17 +111,17 @@ test.describe("Threshold's link rewrites itself", () => {
     );
   const choosePlace = async (page: Page) => {
     await page.goto("/things-i-make/threshold");
-    const figure = page.locator("section#how-its-built .working-fig");
-    await figure.scrollIntoViewIfNeeded();
-    await expect(figure.locator(".tlink[data-live]")).toHaveCount(1);
-    await figure.getByLabel("Place", { exact: true }).selectOption("studio");
+    const link = page.locator("#threshold-link");
+    await link.scrollIntoViewIfNeeded();
+    await expect(link.locator(".tlink[data-live]")).toHaveCount(1);
+    await link.getByLabel("Place", { exact: true }).selectOption("studio");
     await expect(changedPart(page)).toHaveText("studio");
   };
 
-  test("with motion, the changed part arrives in 200 ms and its wash fades over 1.2 s", async ({ page }) => {
+  test("with motion, the changed part arrives on a wash that fades over 1.2 s", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await choosePlace(page);
-    await expect.poll(() => animations(page)).toEqual(["working-arrive 200", "working-wash 1200"]);
+    await expect.poll(() => animations(page)).toEqual(["case-wash 1200"]);
   });
 
   test("with reduced motion, the link changes and nothing moves", async ({ page }) => {
@@ -97,22 +131,22 @@ test.describe("Threshold's link rewrites itself", () => {
   });
 });
 
-// Flowtime's slider (#542): the one continuous control in a working figure, so its numbers hold still through a run of
-// steps and only their wash replays behind them.
+// Flowtime's slider (Take D 8): the one continuous control on its picture, so its rounds' numbers hold still through a
+// run of steps.
 test.describe("Flowtime's numbers under a moving slider", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("12 steps at 50 ms never fade a number, and each change replays its wash", async ({ page }) => {
+  test("12 steps at 50 ms never fade or replace a number", async ({ page }) => {
     await page.goto("/things-i-make/flowtime");
-    const figure = page.locator("section#decisions .working-fig");
-    await figure.scrollIntoViewIfNeeded();
-    await expect(figure.locator(".ftbreak[data-live]")).toHaveCount(1);
-    const slider = figure.getByRole("slider");
+    const front = page.locator(".case-pic .flo-front");
+    await expect(front).toHaveAttribute("data-arrival", "swept");
+    const slider = front.getByRole("slider");
+    await expect.poll(() => slider.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     const start = Number(await slider.inputValue());
     await slider.focus();
-    // Every frame: the faintest either of Flowtime's numbers is drawn, and whether either node has been swapped out.
-    const record = await figure.locator(".ftbreak").evaluateHandle((box) => {
-      const numbers = () => [...box.querySelectorAll(".ftbreak__round:first-child .cmp b")];
+    // Every frame: the faintest of the rounds' numbers is drawn, and whether any of them has been swapped out.
+    const record = await front.evaluateHandle((box) => {
+      const numbers = () => [...box.querySelectorAll(".flo-flow__row b")];
       const first = numbers();
       const seen = { frames: 0, lowest: 1, swapped: false };
       const sample = () => {
@@ -131,24 +165,14 @@ test.describe("Flowtime's numbers under a moving slider", () => {
       return seen;
     });
     for (let step = 0; step < 12; step += 1) {
-      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press(start + step < 90 ? "ArrowRight" : "ArrowLeft");
       await page.waitForTimeout(50);
     }
-    await expect(slider).toHaveValue(String(start + 12));
-    // Keep sampling past the 200 ms an arrival would take after the last step.
     const atLastStep = await record.evaluate(({ frames }) => frames);
     await expect.poll(() => record.evaluate(({ frames }) => frames)).toBeGreaterThan(atLastStep + 15);
     const { lowest, swapped } = await record.jsonValue();
     expect(swapped).toBe(false);
     expect(lowest).toBeGreaterThanOrEqual(0.9);
-
-    const wash = figure.locator(".ftbreak__round").first().locator("[data-wash]").first();
-    await expect(wash).toHaveCSS("animation-name", "working-wash");
-    await expect(wash).toHaveCSS("animation-duration", "1.2s");
-    const last = await wash.elementHandle();
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(() => last!.evaluate((element) => element.isConnected)).toBe(false);
-    await expect(wash).toHaveCSS("animation-name", "working-wash");
   });
 });
 
@@ -176,7 +200,7 @@ test.describe("Panel to page title transitions", () => {
   }
 
   /**
-   * Waits until the panel holding `link` has finished its 900 ms rise (`[data-rise]`, parts.css), with its title and the
+   * Waits until the picture holding `link` has come whole (`data-asm-state`, ScrollAssembly), with its title and the
    * link on screen. A click on a moving link is retried at other scroll positions, one of which puts the title off
    * screen, where it takes no part in the transition (#553).
    */
@@ -184,12 +208,10 @@ test.describe("Panel to page title transitions", () => {
     await expect
       .poll(() =>
         link.evaluate((element) => {
-          const title = element.closest(".panel")?.querySelector(".panel__name, .project__name");
-          const rise = element.closest("[data-rise]");
-          if (!title || !rise) return false;
-          const { opacity, transform } = getComputedStyle(rise);
+          const title = element.closest(".plate")?.querySelector(".plate__name");
           const inView = ({ top, bottom }: DOMRect) => bottom > 0 && top < innerHeight;
-          return parseFloat(opacity) > 0.99 && transform === "none" && inView(title.getBoundingClientRect()) && inView(element.getBoundingClientRect());
+          if (!title || !inView(title.getBoundingClientRect()) || !inView(element.getBoundingClientRect())) return false;
+          return element.closest("[data-asm]")?.getAttribute("data-asm-state") === "whole";
         }),
       )
       .toBe(true);
@@ -298,17 +320,19 @@ test.describe("Panel to page title transitions", () => {
     expect(distStartMid).toBeLessThan(distStartEnd);
   }
 
-  test("project panel on the homepage and next-project panel morph only the clicked title", async ({ page }) => {
+  test("a Things I make picture and next-project panel morph only the clicked title", async ({ page }) => {
     await withoutScene(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
-    const thresholdPanel = page.locator('#things-i-make .project a[href="/things-i-make/threshold"]');
-    await thresholdPanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, '#things-i-make .project a[href="/things-i-make/threshold"]');
-    await waitForArrival(thresholdPanel);
+    await page.evaluate(() => document.fonts.ready);
+    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    await page.locator("#threshold .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    const thresholdLink = page.locator("#threshold .plate__link");
+    await waitForHydration(page, "#threshold .plate__link");
+    await waitForArrival(thresholdLink);
 
-    const forward = await sampleRouteTransition(page, () => thresholdPanel.click(), /\/things-i-make\/threshold$/);
+    const forward = await sampleRouteTransition(page, () => thresholdLink.click(), /\/things-i-make\/threshold$/);
     expectSingleTitleMorph(forward, "route-title-project-threshold");
 
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
@@ -319,39 +343,44 @@ test.describe("Panel to page title transitions", () => {
     expectSingleTitleMorph(toNext, "route-title-project-argus-risk");
   });
 
-  test("archive project panel to case study and back link carry only the project title with no next-panel ghost", async ({ page }) => {
+  test("archive picture to case study and back link carry only the project title with no next-panel ghost", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/things-i-make");
-    const flowtimePanel = page.locator('a.project[href="/things-i-make/flowtime"]');
-    await flowtimePanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, 'a.project[href="/things-i-make/flowtime"]');
+    const flowtimePanel = page.locator("#flowtime .plate__link");
+    await flowtimePanel.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await waitForHydration(page, "#flowtime .plate__link");
     await waitForArrival(flowtimePanel);
 
     const forward = await sampleRouteTransition(page, () => flowtimePanel.click(), /\/things-i-make\/flowtime$/);
     expectSingleTitleMorph(forward, "route-title-project-flowtime");
 
-    // Threshold sits first on /things-i-make, so its title is in view at every width on the back link.
+    // Threshold sits first on /things-i-make. Its title morphs home where it lands in view; at a tablet's width (721 to
+    // 1024 px) its picture stands over it and puts it under the fold, so nothing moves at all. No ghost either way.
     await page.goto("/things-i-make/threshold");
     const backLink = page.locator(".story-back").first();
     await expect(backLink).toBeVisible();
     await waitForHydration(page, ".story-back");
     const back = await sampleRouteTransition(page, () => backLink.click(), /\/things-i-make$/);
-    expectSingleTitleMorph(back, "route-title-project-threshold");
+    const width = page.viewportSize()!.width;
+    const tablet = width > 720 && width <= 1024;
+    if (!tablet) expectSingleTitleMorph(back, "route-title-project-threshold");
+    else expect(back).toMatchObject({ groups: [], rootAnimated: false });
   });
 
-  test("Work panel, next-role panel (including Optegra) and back link carry only the employer title", async ({ page }) => {
+  test("Work picture, next-role panel (including Optegra) and back link carry only the employer title", async ({ page }) => {
     await withoutScene(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
     await page.evaluate(() => document.fonts.ready);
 
-    // Center Joveen so both its visible title (.panel__name) and story link stay on-screen.
-    await page.locator("#joveen").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    await waitForHydration(page, "#joveen .work__story");
-    await waitForArrival(page.locator("#joveen .work__story"));
+    // Center Joveen so both its visible title (.plate__name) and story link stay on-screen.
+    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    await page.locator("#joveen .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await waitForHydration(page, "#joveen .plate__link");
+    await waitForArrival(page.locator("#joveen .plate__link"));
 
-    const toJoveen = await sampleRouteTransition(page, () => page.locator("#joveen .work__story").click(), /\/work\/joveen$/);
+    const toJoveen = await sampleRouteTransition(page, () => page.locator("#joveen .plate__link").click(), /\/work\/joveen$/);
     expectSingleTitleMorph(toJoveen, "route-title-employer-joveen");
 
     const nextOptegra = page.locator(".next-panel");
@@ -360,7 +389,7 @@ test.describe("Panel to page title transitions", () => {
     const toOptegra = await sampleRouteTransition(page, () => nextOptegra.click(), /\/work\/optegra$/);
     expectSingleTitleMorph(toOptegra, "route-title-employer-optegra", "none");
 
-    // Navigate from BNP Paribas back to /#work: BNP is the first Work panel, so its title is in view at every width.
+    // Navigate from BNP Paribas back to /#work: BNP is the first Work picture, so its title is in view at every width.
     await page.goto("/work/bnp-paribas");
     await waitForHydration(page, ".story-back");
     const backToWork = await sampleRouteTransition(page, () => page.locator(".story-back").first().click(), /\/#work$/);
@@ -372,9 +401,9 @@ test.describe("Panel to page title transitions", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
 
-    const thresholdPanel = page.locator('#things-i-make .project a[href="/things-i-make/threshold"]');
+    const thresholdPanel = page.locator("#threshold .plate__link");
     await thresholdPanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, '#things-i-make .project a[href="/things-i-make/threshold"]');
+    await waitForHydration(page, "#threshold .plate__link");
     const scrollBefore = await page.evaluate(() => window.scrollY);
     expect(scrollBefore).toBeGreaterThan(200);
 
@@ -414,9 +443,9 @@ test.describe("Panel to page title transitions", () => {
   test("with reduced motion, no view-transition animation plays", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/things-i-make");
-    const flowtimePanel = page.locator('a.project[href="/things-i-make/flowtime"]');
+    const flowtimePanel = page.locator("#flowtime .plate__link");
     await flowtimePanel.scrollIntoViewIfNeeded();
-    await waitForHydration(page, 'a.project[href="/things-i-make/flowtime"]');
+    await waitForHydration(page, "#flowtime .plate__link");
 
     const sample = await sampleRouteTransition(page, () => flowtimePanel.click(), /\/things-i-make\/flowtime$/);
     expect(sample.animatedPseudos).toEqual([]);
@@ -431,7 +460,7 @@ test.describe("Panel to page title transitions", () => {
     });
 
     await page.goto("/things-i-make");
-    await page.locator('a.project[href="/things-i-make/threshold"]').click();
+    await page.locator("#threshold .plate__link").click();
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
     await expect(page.getByRole("heading", { level: 1, name: "Threshold" })).toBeVisible();
 

@@ -46,9 +46,51 @@ const FACING = 26;
  * and springs back when let go. Measured against the card, not the strap, so a short strap on a phone gives as much. The
  * give eases in and out over these times (s), so the card is never jerked.
  */
-const STRETCH = 1;
+// 0.3 keeps the pull cord's give and its click (`click`) but stops the card a fifth of a card down at most: more let a
+// phone pull it most of its own height below its rest (CLIMB round 14).
+const STRETCH = 0.3;
 const GIVE_IN = 0.03;
 const GIVE_OUT = 0.45;
+/**
+ * The loop sleeps soon. Once nothing has disturbed the card for CALM_AFTER seconds, the
+ * air thickens by CALM_RATE a second, up to CALM_MAX, so the last millimetres of swing die out in a second or two
+ * instead of twenty; the swing itself, in its first seconds, is the site's. Still for STILL seconds, it sleeps.
+ */
+const CALM_AFTER = 1.6;
+const CALM_RATE = 3;
+const CALM_MAX = 9;
+const STILL = 0.35;
+/**
+ * A pass has two faces. The facing torque turns the card to whichever face it is nearer (front or back), so a card
+ * thrown past edge-on settles on its back, as a real one does.
+ *
+ * A tap turns the card over in TURN_TIME seconds: the hand's turn follows an eased path
+ * (off at once, slowing into the far face) and the card follows the hand on a spring a little softer than the path, so
+ * it lags, catches up and swings a few degrees past before it settles. TURN_K and TURN_C are that spring (rad/s² per
+ * radian, per rad/s). A second turn while one is under way starts from where the card is, so it reverses at once.
+ */
+const TURN_TIME = 0.56;
+const TURN_K = 120;
+const TURN_C = 12.5;
+/**
+ * Let go after a pull, the strap takes its length back in RECOIL seconds rather than
+ * GIVE_OUT, so it throws the card up past where it hangs: the strap goes slack and bows, then catches the card again.
+ * (0.07 threw the card a third of its height above its rest at 1440; 0.11 keeps the bow and halves the throw.)
+ */
+const RECOIL = 0.11;
+/**
+ * Let go, the card goes home. It swings back freely for HOME_AFTER seconds, then the air
+ * round it thickens by HOME_RATE a second up to HOME_MAX, and a spring (HOME_K, ramped in with the air) draws the card's
+ * centre to where it rests, so it comes back once without swinging on and is at rest, squarely facing, within about a
+ * second. Damping alone (HOME_MAX 6 and no spring) took up to 2.5 s in the browser after a grab by
+ * the strap: the swing's own period (about 1.9 s) is too slow for a critically damped return to beat 1.5 s from a card
+ * width away. Simulated (nine grabs by the card and the strap, held 0.6 s, let go): 0.2 to 0.9 s to within 2 px and 1°,
+ * asleep by 2.1 s; with damping alone 0.4 to 1.5 s, asleep by 3.9 s.
+ */
+const HOME_AFTER = 0.1;
+const HOME_RATE = 60;
+const HOME_MAX = 10;
+const HOME_K = 80;
 
 type Link = { a: number; b: number; length: number; mode: "rigid" | "rope" | "apart" };
 
@@ -73,9 +115,26 @@ export class Lanyard {
   /** How far the strap is stretched now (1 is its own length), and how far the pull asks it to be. */
   private give = 1;
   private wantGive = 1;
+  // `side` is the face to settle on (0 the front, π the back, counted round, so turns wind the strap); `yaw` follows the
+  // card's turn continuously; `guided` while a turn or a return home settles on the turn's own spring; `age` is the
+  // seconds since anything moved the card (see CALM_AFTER); `slack` is the pull cord's give.
+  private side = 0;
+  private yaw = 0;
+  private yawLast = 0;
+  private guided = false;
+  private age = 0;
+  private slack = 0;
+  /** The timed turn under way (see TURN_TIME), how fast the strap takes its length back, and whether it is going home. */
+  private turning: { from: number; to: number; t: number; length: number } | null = null;
+  private recoil = GIVE_OUT;
+  private homing = false;
 
-  constructor(rest: Rest, shape: CardShape) {
+  /** Where the card's centre was laid at rest, for the hold's reach (scene.ts). */
+  readonly home: Vec3;
+
+  constructor(rest: Rest, shape: CardShape, facing: 0 | 1 = 0) {
     const { width, height, hangY } = shape;
+    this.home = { ...rest.centre };
     this.room = width * STRETCH;
     const depth = width / 2;
     this.local = [
@@ -109,8 +168,11 @@ export class Lanyard {
         this.set(index, { x: rest.crimp.x + (top.x - rest.crimp.x) * t, y: rest.crimp.y + (top.y - rest.crimp.y) * t, z: rest.crimp.z + (top.z - rest.crimp.z) * t });
       });
     });
-    this.card.forEach((index, i) => this.set(index, add(rest.centre, this.local[i])));
+    // A card already turned over (by a tap before the scene came, or before a resize) hangs on its back.
+    const flip = facing ? -1 : 1;
+    this.card.forEach((index, i) => this.set(index, add(rest.centre, { x: this.local[i].x * flip, y: this.local[i].y, z: this.local[i].z * flip })));
     this.prev.set(this.pos);
+    if (facing) this.side = this.yaw = this.yawLast = Math.PI;
 
     // A card particle weighs enough that the card's centre of mass is its centre: the slot is above it, the corners below.
     const cornerMass = 1;
@@ -171,6 +233,63 @@ export class Lanyard {
       this.prev[i + 2] = p.z - vz * STEP;
     });
     this.still = 0;
+    this.age = 0;
+    this.homing = false;
+  }
+
+  /**
+   * A small push that adds to the card's motion rather than setting it (the draught of the
+   * page scrolling past, a pointer brushing by, a finger landing on it). `velocity` in card widths a second.
+   */
+  nudge(velocity: Vec3, spin = 0) {
+    const centre = this.cardCentre();
+    this.card.forEach((index) => {
+      const i = index * 3;
+      const p = this.get(index);
+      this.prev[i] -= (velocity.x + spin * (p.z - centre.z)) * STEP;
+      this.prev[i + 1] -= velocity.y * STEP;
+      this.prev[i + 2] -= (velocity.z - spin * (p.x - centre.x)) * STEP;
+    });
+    this.still = 0;
+    this.age = 0;
+  }
+
+  /**
+   * Turns the card over, one way (+1) or the other (-1), from the face it is settling on, in TURN_TIME from wherever it
+   * is now.
+   */
+  turn(direction: 1 | -1) {
+    this.side += Math.PI * direction;
+    const left = Math.abs(this.side - this.yaw);
+    this.turning = { from: this.yaw, to: this.side, t: 0, length: Math.max(0.22, TURN_TIME * Math.min(1.25, left / Math.PI)) };
+    this.guided = true;
+    this.still = 0;
+    this.age = 0;
+  }
+
+  /** The turn (rad) the card is settling on. */
+  get settlesOn() {
+    return this.side;
+  }
+
+  /** Which face is towards the viewer once the card settles: 0 the front, 1 the back. */
+  get facing(): 0 | 1 {
+    return (((Math.round(this.side / Math.PI) % 2) + 2) % 2) as 0 | 1;
+  }
+
+  /** The card's turn now, in radians from its front, counted round. */
+  get turned() {
+    return this.yaw;
+  }
+
+  /** The pull cord's click: while held, the strap gives `units` more, at once. */
+  click(units: number) {
+    this.slack = units;
+    this.age = 0;
+  }
+
+  private nearestSide() {
+    return Math.round(this.yaw / Math.PI) * Math.PI;
   }
 
   /** The card's frame: its centre, and its x (right), y (up) and z (out of the face) axes in world space. */
@@ -198,28 +317,49 @@ export class Lanyard {
     const reach = this.strapLength + this.clipLength + distance(point, o);
     this.grab = { weights: [1 - weights.x - weights.y - weights.z, weights.x, weights.y, weights.z], target, reach };
     this.still = 0;
+    // A hand overrides any turn.
+    this.age = 0;
+    this.guided = false;
+    this.turning = null;
+    this.homing = false;
   }
 
   move(target: Vec3) {
     if (this.grab) this.grab.target = target;
   }
 
-  release() {
+  /** Lets go. `keep` is the face (rad) the card then settles on, whatever the strap twisted it to; it goes home
+   *  (HOME_AFTER), turning squarely to that face on the turn's own spring. */
+  release(keep?: number) {
+    const was = this.grab !== null;
     this.grab = null;
     this.wantGive = 1;
+    // A stretched strap recoils (see RECOIL).
+    this.recoil = this.give > 1.02 ? RECOIL : GIVE_OUT;
+    // The give goes with the hand.
+    this.slack = 0;
+    this.age = 0;
+    this.still = 0;
+    this.side = keep ?? this.nearestSide();
+    if (was) {
+      this.homing = true;
+      this.turning = null;
+      this.guided = true;
+    }
   }
 
   get held() {
     return this.grab !== null;
   }
 
-  /** True once nothing has moved for a second, the card is not held and the strap is back to its length: the loop can sleep. */
+  /** True once nothing has moved for STILL, the card is not held or turning and the strap is back to its length: the loop can sleep. */
   get asleep() {
-    return !this.grab && this.give === 1 && this.still > 1 / STEP;
+    return !this.grab && this.give === 1 && !this.guided && this.still > STILL / STEP;
   }
 
   wake() {
     this.still = 0;
+    this.age = 0;
   }
 
   /**
@@ -244,21 +384,36 @@ export class Lanyard {
   step() {
     const { pos, prev, inverseMass } = this;
     // The strap's give follows the pull, quickly while held and more slowly as it springs back.
-    if (this.grab) this.wantGive = this.pulled(this.grab);
-    const ease = this.wantGive > this.give ? GIVE_IN : GIVE_OUT;
+    // Plus the pull cord's click, `slack`.
+    if (this.grab) this.wantGive = this.pulled(this.grab) + this.slack / this.strapLength;
+    const ease = this.wantGive > this.give ? GIVE_IN : this.grab ? GIVE_OUT : this.recoil;
     this.give += (this.wantGive - this.give) * Math.min(1, STEP / ease);
-    if (Math.abs(this.give - this.wantGive) < 1e-4) this.give = this.wantGive;
+    if (Math.abs(this.give - this.wantGive) < 1e-4) {
+      this.give = this.wantGive;
+      if (this.give === 1) this.recoil = GIVE_OUT;
+    }
     const aim = this.grab && this.withinReach(this.grab);
     const card = new Set(this.card);
     let fastest = 0;
+    // See CALM_AFTER.
+    this.age += STEP;
+    const calm = this.grab ? 0 : Math.min(CALM_MAX, Math.max(0, (this.age - CALM_AFTER) * CALM_RATE));
+    // Going home (see HOME_AFTER).
+    const home = this.grab || !this.homing ? 0 : Math.min(HOME_MAX, Math.max(0, (this.age - HOME_AFTER) * HOME_RATE));
+    let draw: Vec3 | null = null;
+    if (home > 0 && HOME_K > 0) {
+      const centre = this.cardCentre();
+      const k = ((HOME_K * home) / HOME_MAX) * STEP * STEP;
+      draw = { x: (this.home.x - centre.x) * k, y: (this.home.y - centre.y) * k, z: (this.home.z - centre.z) * k };
+    }
     for (let index = 0; index < inverseMass.length; index++) {
       if (inverseMass[index] === 0) continue;
-      const keep = 1 - (card.has(index) ? CARD_DAMPING : STRAP_DAMPING) * STEP;
+      const keep = 1 - ((card.has(index) ? CARD_DAMPING : STRAP_DAMPING) + Math.max(calm, home)) * STEP;
       const i = index * 3;
       for (let k = 0; k < 3; k++) {
         const velocity = (pos[i + k] - prev[i + k]) * keep;
         prev[i + k] = pos[i + k];
-        pos[i + k] += velocity + (k === 1 ? -this.gravity * STEP * STEP : 0);
+        pos[i + k] += velocity + (k === 1 ? -this.gravity * STEP * STEP : 0) + (draw && card.has(index) ? (k === 0 ? draw.x : k === 1 ? draw.y : draw.z) : 0);
         fastest = Math.max(fastest, Math.abs(velocity));
       }
     }
@@ -268,14 +423,40 @@ export class Lanyard {
       if (this.grab && aim) this.pull(this.grab.weights, aim);
     }
     this.still = fastest < 2e-5 ? this.still + 1 : 0;
+    // Home and still, it is the card at rest again.
+    if (this.homing && this.still > STILL / STEP) this.homing = false;
   }
 
   /** Turns the card back towards the viewer about the vertical axis through its centre, as an angular acceleration. */
   private face() {
-    if (this.grab) return;
+    // The turn is followed round (held or not), and the card is turned to its `side` (front or back).
     const { centre, x } = this.frame();
-    const yaw = Math.atan2(x.z, x.x);
-    const angle = FACING * yaw * STEP * STEP;
+    const now = Math.atan2(x.z, x.x);
+    const delta = wrap(now - this.yawLast);
+    this.yawLast = now;
+    this.yaw += delta;
+    if (this.grab) return;
+    let target = this.side;
+    // The timed turn: the hand's path and its speed (see TURN_TIME).
+    let rate = 0;
+    if (this.turning) {
+      const turn = this.turning;
+      turn.t += STEP;
+      const u = Math.min(1, turn.t / turn.length);
+      const span = turn.to - turn.from;
+      const rest = 1 - u;
+      target = turn.from + span * (1 - rest * rest * rest);
+      rate = (span * 3 * rest * rest) / turn.length;
+      if (u >= 1) this.turning = null;
+    }
+    const error = this.yaw - target;
+    let acceleration = -FACING * error;
+    if (this.guided) {
+      // A tapped turn, or a return home, settles on the face on the turn's own spring.
+      acceleration = -TURN_K * error - TURN_C * (delta / STEP - rate);
+      if (!this.turning && Math.abs(error) < 0.02 && Math.abs(delta / STEP) < 0.15) this.guided = false;
+    }
+    const angle = -acceleration * STEP * STEP;
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
     for (const index of this.card) {
@@ -335,6 +516,8 @@ export const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y:
 export const distance = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 export const midpoint = (a: Vec3, b: Vec3): Vec3 => scale(add(a, b), 0.5);
 export const normalise = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(a.x, a.y, a.z) || 1));
+/** An angle brought into (-π, π]. */
+const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
 
 /** Solves a·u + b·v + c·w = p for (u, v, w), by Cramer's rule. */
 function solveAffine(a: Vec3, b: Vec3, c: Vec3, p: Vec3): Vec3 {

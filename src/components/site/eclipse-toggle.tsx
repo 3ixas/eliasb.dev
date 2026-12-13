@@ -21,8 +21,9 @@ const TURNED_BACK = "rotate(-120deg) scale(0.6)";
 const TURN_OVER_TIMING = { duration: 600, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" };
 
 /**
- * The Eclipse, the header's theme control (DESIGN.md "Controls"): a 36 px round
- * icon button, named "Dark theme" and pressed while the dark theme is in force. Which icon shows comes from the theme in CSS, so
+ * The Eclipse, the header's theme control (DESIGN.md "The header (every page)"): a 44 px icon button with no ground of
+ * its own, named "Dark theme" and pressed while the dark theme is in force: a small sun with eight rays clear of it while
+ * light, the full disc bitten to a crescent moon while dark. Which icon shows comes from the theme in CSS, so
  * it is right from the first paint; the pressed state follows once script runs.
  * Pressing it also turns the whole icon over (not with reduced motion); pressed again part-way, the turn starts from
  * where the icon has reached, so nothing snaps.
@@ -60,14 +61,14 @@ export function EclipseToggle() {
         </mask>
         <circle className="eclipse__disc" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#eclipse-bite)" />
         <g className="eclipse__rays" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-          <line x1="12" y1="1.5" x2="12" y2="3.5" />
-          <line x1="12" y1="20.5" x2="12" y2="22.5" />
-          <line x1="1.5" y1="12" x2="3.5" y2="12" />
-          <line x1="20.5" y1="12" x2="22.5" y2="12" />
-          <line x1="4.6" y1="4.6" x2="6" y2="6" />
-          <line x1="18" y1="18" x2="19.4" y2="19.4" />
-          <line x1="4.6" y1="19.4" x2="6" y2="18" />
-          <line x1="18" y1="6" x2="19.4" y2="4.6" />
+          <line x1="19" y1="12" x2="22" y2="12" />
+          <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+          <line x1="7.05" y1="16.95" x2="4.93" y2="19.07" />
+          <line x1="5" y1="12" x2="2" y2="12" />
+          <line x1="7.05" y1="7.05" x2="4.93" y2="4.93" />
+          <line x1="12" y1="5" x2="12" y2="2" />
+          <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
         </g>
       </svg>
     </button>

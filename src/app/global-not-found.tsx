@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 // Before the 404's own sheets, so the shared stylesheets come first in the cascade.
 import { SiteDocument } from "./site-document";
 import "./pass.css";
-import "./story.css";
+import "./not-found.css";
 import { NotFoundView, notFoundMetadata } from "@/components/site/not-found-view";
 
 export const metadata: Metadata = {

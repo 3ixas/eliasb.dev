@@ -1,233 +1,123 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { offTheClock } from "../src/content/stretch/off-the-clock";
+import { expectMarksShow } from "./support/forced-colors";
+import { expectEndState } from "./support/reduced-motion";
 import { renderedContrast } from "./support/rendered-contrast";
-import { spoken } from "./support/roll";
+import { expectStableUnderResize } from "./support/resize";
 
 /*
- * Off the clock (docs/design/DESIGN.md "The homepage, in order" 6, R-19, R-30, R-34, R-50): one bordered paper panel
- * holding four nested stone rows, each with its heading in a margin column from 960 px: Today's workout (with static
- * 7-day cue tiles and tap-to-enlarge Central London running photo), On my shelf and screen, Odd but true from this week
- * in history (with tap-to-enlarge 3:2 illustration), and GitHub, the past year (with What I'm building now as a
- * full-width strip above the contribution grid). Each state is a whole panel on /fixtures/off-the-clock, with one cell
- * swapped, so every test also shows the panel keeping its shape.
+ * Off the clock (docs/design/DESIGN.md "The homepage, in order" 6; Take D 6, D6, D7, S6, S7): the running photo and the
+ * training week, whose days can be chosen; the book and the film, each a picture; this week in history, whose date is a
+ * calendar leaf; and the GitHub year as one named picture. The homepage shows it on live feeds; `/fixtures/off-the-clock`
+ * holds each cell's states in a whole panel. Loaded with reduced motion (the config's default) unless a test says otherwise.
  */
 
-const { days } = offTheClock.training;
+const { training, reading, watched, curiosity, github } = offTheClock;
+const { days } = training;
 const fixture = (page: Page, name: string) => page.locator(`[data-fixture='${name}']`);
-const cell = (panel: Locator, item: string) => panel.locator(`[data-otc='${item}']`);
+const cell = (scope: Locator, item: string) => scope.locator(`[data-otc='${item}']`);
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
-const phone = (page: Page) => width(page) < 720;
-const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
+const squash = (text: string) => text.replace(/\s+/g, " ").trim();
+const box = async (locator: Locator) => (await locator.boundingBox())!;
+const week = (scope: Locator) => scope.getByRole("radiogroup", { name: training.week });
+const day = (scope: Locator, index: number) => week(scope).getByRole("radio", { name: `${days[index].long}: ${days[index].session}` });
 
-/** The colour the page paints for a token, read the way the browser resolves it. */
-const token = (page: Page, name: string) =>
-  page.evaluate((variable) => {
-    const probe = document.createElement("span");
-    probe.style.backgroundColor = `var(${variable})`;
-    document.body.append(probe);
-    const colour = getComputedStyle(probe).backgroundColor;
-    probe.remove();
-    return colour;
-  }, name);
-
-const hydrated = (page: Page) => page.waitForFunction(() => Object.keys(document.querySelector(".otc__week")!).some((key) => key.startsWith("__reactProps$")));
-
-/** The panel's sections in order. */
-const bands = (panel: Locator) =>
-  panel.evaluate((element) => [...element.children].map((child) => (child as HTMLElement).dataset.otc ?? child.className));
-const sections = ["training", "shelf", "history", "github"];
+/** The week answers only once React has attached its handlers. */
+const hydrated = (scope: Locator) => expect.poll(() => scope.locator(".otc__week").first().evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
 
 test.describe("Off the clock: on the homepage", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
 
-  test("its title, then one paper panel with four nested stone rows and margin headings", async ({ page }) => {
+  test("its heading, then the photo and the week, the book and the film, this week in history and the GitHub year, with no note", async ({ page }) => {
     const section = page.locator("section#off-the-clock");
     await expect(section.getByRole("heading", { level: 2 })).toHaveText(offTheClock.heading);
-    const panel = section.locator(".otc");
-    await expect(panel).toHaveClass(/surface--paper/);
-    expect(await bands(panel)).toEqual(sections);
-    await expect(cell(panel, "training").getByRole("heading", { level: 3 })).toHaveText(offTheClock.training.title);
-    await expect(cell(panel, "shelf").getByRole("heading", { level: 3 })).toHaveText(offTheClock.shelf.title);
-    await expect(cell(panel, "history").getByRole("heading", { level: 3 })).toHaveText(offTheClock.curiosity.label);
-    const githubHeading = cell(panel, "github").getByRole("heading", { level: 3 });
-    await expect(githubHeading).toHaveText(offTheClock.github.heading);
-    await expect(githubHeading).toBeVisible();
+    await expect(section.locator(".section__note")).toHaveCount(0);
+    const order = await section.locator(".otc > *").evaluateAll((all) => all.map((element) => (element as HTMLElement).dataset.otc ?? element.className));
+    expect(order).toEqual(["otc__run", "training", "reading", "film", "history", "github"]);
   });
 
-  test("each section sits as a nested stone row with a 1 px hairline border inside the paper panel", async ({ page }) => {
-    const panel = page.locator("section#off-the-clock .otc");
-    const pageColour = await token(page, "--page");
-    const rows = await panel.evaluate((element) =>
-      [...element.children].map((child) => {
-        const style = getComputedStyle(child);
-        return {
-          background: style.backgroundColor,
-          borders: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth],
-          radius: style.borderRadius,
-        };
-      }),
+  test("the pieces stagger across twelve columns from 1025 px and stack under it", async ({ page }) => {
+    const section = page.locator("section#off-the-clock");
+    const [run, train, book, film, history, year] = await Promise.all(
+      [".otc__run", "[data-otc='training']", "[data-otc='reading']", "[data-otc='film']", "[data-otc='history']", "[data-otc='github']"].map((selector) => box(section.locator(selector))),
     );
-    expect(rows).toHaveLength(4);
-    for (const row of rows) {
-      expect(row.background).toBe(pageColour);
-      expect(row.borders).toEqual(["1px", "1px", "1px", "1px"]);
-      expect(row.radius).toBe("16px");
+    if (width(page) >= 1025) {
+      expect(train.x).toBeGreaterThan(run.x + run.width);
+      expect(film.x).toBeGreaterThan(book.x + book.width);
+      expect(film.y).toBeGreaterThan(book.y);
+      expect(year.x).toBeGreaterThan(history.x + history.width - 1);
+    } else {
+      for (const [above, below] of [[run, train], [train, book], [history, year]]) expect(below.y).toBeGreaterThanOrEqual(above.y + above.height - 1);
+      if (width(page) > 720) expect(Math.abs(film.y - book.y)).toBeLessThan(2);
+      else expect(film.y).toBeGreaterThanOrEqual(book.y + book.height - 1);
     }
   });
 
-  test("the panel is paper in light and the dark surface in dark, with stone rows on --page", async ({ page }) => {
-    for (const scheme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
-      await page.reload();
-      await expect(page.locator("#off-the-clock .otc")).toHaveCSS("background-color", await token(page, "--paper"));
-      await expect(page.locator("#off-the-clock .otc__section").first()).toHaveCSS("background-color", await token(page, "--page"));
-    }
-  });
-
-  test("without script the panel is whole: the static 7-day week, running photo, shelf, first oddity and GitHub row", async ({ page }) => {
-    await page.route("**/*.js", (route) => route.abort());
-    await page.reload();
-    const panel = page.locator("#off-the-clock .otc");
-    await expect(cell(panel, "training").getByRole("list", { name: offTheClock.training.week })).toBeVisible();
-    await expect(cell(panel, "training").locator(".otc__run-photo img")).toBeVisible();
-    await expect(cell(panel, "history").locator("p[aria-live]")).not.toBeEmpty();
-    expect(await bands(panel)).toEqual(sections);
-  });
-
-  test("no visible Enlarge instruction text appears anywhere in Off the clock", async ({ page }) => {
-    const text = await page.locator("section#off-the-clock").innerText();
-    expect(text).not.toMatch(/\bEnlarge\b/i);
+  test("no line sits under the workout heading: the heading, the session, then the week", async ({ page }) => {
+    const train = page.locator("section#off-the-clock [data-otc='training']");
+    expect(await train.locator("> *").evaluateAll((all) => all.map((element) => element.className))).toEqual(["otc__k", "otc__session", "otc__week"]);
   });
 });
 
-test.describe("Off the clock: training", () => {
-  for (const [name, index] of [["monday", 0], ["saturday", 5], ["sunday", 6]] as const) {
-    test(`${name}: today's session is shown large above a calm, non-interactive 7-day cue schedule with today clear without colour alone`, async ({ page }) => {
-      await page.goto("/fixtures/off-the-clock");
-      const training = cell(fixture(page, `training-${name}`), "training");
-      await expect(training.getByRole("heading", { level: 3 })).toHaveText(offTheClock.training.title);
-      await expect(training.locator(".otc__today > span:last-child")).toHaveText(days[index].session);
-      const list = training.getByRole("list", { name: offTheClock.training.week });
-      await expect(list).toBeVisible();
-      // Static display: zero interactive day-preview buttons or links inside the week list, and no redundant 4× summary line.
-      await expect(list.locator("button, a")).toHaveCount(0);
-      expect(await training.innerText()).not.toMatch(/4×|gym strength/i);
-
-      const marked = training.locator(".otc__week li[data-today]");
-      await expect(marked).toHaveCount(1);
-      await expect(marked).toHaveAttribute("aria-current", "date");
-      await expect(training.locator(".otc__week li").nth(index)).toHaveAttribute("data-today", "");
-
-      // Today is distinguished by inverted fill + dot mark (not colour alone).
-      const other = training.locator(".otc__week li:not([data-today])").first();
-      const [todayStyle, otherStyle] = await Promise.all([
-        marked.evaluate((el) => ({
-          bg: getComputedStyle(el).backgroundColor,
-          dotContent: getComputedStyle(el, "::after").content,
-          dotWidth: parseFloat(getComputedStyle(el, "::after").width),
-        })),
-        other.evaluate((el) => ({
-          bg: getComputedStyle(el).backgroundColor,
-          dotContent: getComputedStyle(el, "::after").content,
-        })),
-      ]);
-      expect(todayStyle.bg).not.toBe(otherStyle.bg);
-      expect(todayStyle.dotContent).not.toBe("none");
-      expect(todayStyle.dotWidth).toBeGreaterThan(0);
-      expect(otherStyle.dotContent).toBe("none");
-
-      for (let i = 0; i < days.length; i += 1) {
-        const tile = training.locator(".otc__week li").nth(i);
-        await expect(tile.locator(".otc__week-day")).toHaveText(days[i].short);
-        await expect(tile.locator(".otc__week-cue")).toHaveText(days[i].cue);
-        await expect(tile).toContainText(`${days[i].long}: ${days[i].session}`);
-      }
-    });
-  }
-});
-
-test.describe("Off the clock: tap-to-enlarge imagery", () => {
+test.describe("Off the clock: the training week", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/fixtures/off-the-clock");
-    await hydrated(page);
   });
 
-  test("the running photo opens full-size in the lightbox by pointer and keyboard, returns focus on close, and has an unclipped focus ring", async ({ page }) => {
-    const training = cell(fixture(page, "training-saturday"), "training");
-    const button = training.locator(".otc__run-photo .zoom");
-    await expect(button).toHaveCSS("cursor", "zoom-in");
-    await expect(button).toHaveAttribute("aria-haspopup", "dialog");
-    await expect(button).toHaveAccessibleName(`${offTheClock.training.photo.alt} (view larger)`);
-    await expect(training.locator(".otc__run-caption")).toHaveText(offTheClock.training.photoCaption);
-
-    const dialog = page.getByRole("dialog", { name: "Larger view" }).first();
-    await button.click();
-    await expect(dialog).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(button).toBeFocused();
-
-    await page.keyboard.press("Enter");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(dialog).toBeHidden();
-    await expect(button).toBeFocused();
-  });
-
-  test("the history illustration opens in the lightbox by pointer and keyboard, returns focus, and tracks stepped oddities", async ({ page }) => {
-    const history = cell(fixture(page, "history-live"), "history");
-    const button = history.locator(".otc__history-image .zoom");
-    const step = history.locator(".otc__step");
-
-    await expect(button).toHaveCSS("cursor", "zoom-in");
-    await expect(button).toHaveAttribute("aria-haspopup", "dialog");
-    await expect(button).toHaveAccessibleName("Douglas World Cruisers on a beach (view larger)");
-
-    // No ancestor clips the 2 px focus ring at 3 px offset.
-    const clipped = await button.evaluate((element) => {
-      const ring = element.getBoundingClientRect();
-      for (let parent = element.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement) {
-        if (getComputedStyle(parent).overflow === "visible") continue;
-        const box = parent.getBoundingClientRect();
-        if (box.left > ring.left - 4 || box.right < ring.right + 4 || box.top > ring.top - 4 || box.bottom < ring.bottom + 4) return parent.className;
-      }
-      return null;
+  for (const [name, today] of [["monday", 0], ["saturday", 5], ["sunday", 6]] as const) {
+    test(`${name}: today is marked and chosen, and the heading is today's workout`, async ({ page }) => {
+      const scope = fixture(page, `training-${name}`);
+      await hydrated(scope);
+      await expect(day(scope, today)).toHaveAttribute("aria-checked", "true");
+      await expect(day(scope, today)).toHaveAttribute("data-today", "");
+      await expect(week(scope).locator("[data-today]")).toHaveCount(1);
+      await expect(cell(scope, "training").locator(".otc__k")).toHaveText(training.title);
+      await expect(cell(scope, "training").locator(".otc__session > span:not([aria-hidden])")).toHaveText(days[today].session);
     });
-    expect(clipped).toBeNull();
+  }
 
-    const firstDialog = page.getByRole("dialog", { name: "Larger view" });
-    await button.click();
-    await expect(firstDialog).toBeVisible();
-    await expect.poll(() => firstDialog.locator("img").evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  test("a day can be pressed, dragged to, or reached with the arrow keys, Home and End; the heading says the day", async ({ page }) => {
+    const scope = fixture(page, "training-saturday");
+    await hydrated(scope);
+    const heading = cell(scope, "training").locator(".otc__k");
+    const session = cell(scope, "training").locator(".otc__session > span:not([aria-hidden])");
+    await day(scope, 2).click();
+    await expect(day(scope, 2)).toHaveAttribute("aria-checked", "true");
+    await expect(heading).toHaveText(training.dayTitle(days[2].long));
+    await expect(session).toHaveText(days[2].session);
+    await page.keyboard.press("ArrowRight");
+    await expect(day(scope, 3)).toBeFocused();
+    await expect(heading).toHaveText(training.dayTitle(days[3].long));
+    await page.keyboard.press("End");
+    await expect(day(scope, 6)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(day(scope, 0)).toBeFocused();
+    await expect(day(scope, 0)).toHaveAttribute("tabindex", "0");
+    await expect(day(scope, 5)).toHaveAttribute("tabindex", "-1");
+    // Dragged along the week, the day under the pointer is chosen.
+    const [from, to] = [await box(day(scope, 1)), await box(day(scope, 4))];
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 6 });
+    await page.mouse.up();
+    await expect(day(scope, 4)).toHaveAttribute("aria-checked", "true");
+    // Back on today, the heading is today's workout again.
+    await day(scope, 5).click();
+    await expect(heading).toHaveText(training.title);
+  });
+
+  test("the running photo opens larger and returns focus when it closes", async ({ page }) => {
+    const trigger = fixture(page, "training-saturday").locator(".otc__run .zoom").first();
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(firstDialog).toBeHidden();
-    await expect(button).toBeFocused();
-
-    await page.keyboard.press("Enter");
-    await expect(firstDialog).toBeVisible();
-    await expect(firstDialog.getByRole("button", { name: "Close" })).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(firstDialog).toBeHidden();
-    await expect(button).toBeFocused();
-
-    // Stepping to an unpictured oddity shows its year with no zoom button; stepping to the third opens the third image.
-    await step.click();
-    await expect(history.locator(".otc__history-image .zoom")).toHaveCount(0);
-    await expect(history.locator(".otc__history-year")).toHaveText("1781");
-
-    await step.click();
-    const thirdButton = history.locator(".otc__history-image .zoom");
-    await expect(thirdButton).toHaveAccessibleName("Henri Moissan in his laboratory (view larger)");
-    await thirdButton.click();
-    const thirdDialog = page.getByRole("dialog", { name: "Larger view" });
-    await expect(thirdDialog).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(thirdDialog).toBeHidden();
-    await expect(thirdButton).toBeFocused();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
   });
 });
 
@@ -236,80 +126,36 @@ test.describe("Off the clock: the book and the film", () => {
     await page.goto("/fixtures/off-the-clock");
   });
 
-  test("the book links out to Goodreads, marked ↗: its cover, title, Now reading and author", async ({ page }) => {
+  test("the book is a picture linking out to Goodreads: its cover, Now reading, its title and author, marked ↗", async ({ page }) => {
     const book = cell(fixture(page, "book"), "reading");
     const link = book.getByRole("link");
     await expect(link).toHaveAttribute("href", /goodreads\.com/);
-    await expect(link).toHaveAttribute("target", "_blank");
-    await expect(link).toHaveAccessibleName(/^Cover of Dark Age by Pierce Brown Dark Age Now reading · Pierce Brown opens .+ in a new tab$/);
-    await expect(book.locator(".arrow--out")).toHaveText("\u2197\uFE0E");
-    await expect(book.getByRole("heading", { level: 4 })).toHaveText("Dark Age");
+    await expect(link).toHaveAccessibleName(/opens Goodreads in a new tab/);
+    await expect(book.locator(".otc__k")).toHaveText(reading.label);
+    await expect(book.locator("img.otc__cover-img")).toHaveAttribute("alt", /^Cover of /);
+    await expect(book.locator(".arrow--out")).toBeVisible();
   });
 
-  test("a film date never splits across lines", async ({ page }) => {
-    const line = cell(fixture(page, "film-long"), "film").locator("p").first();
-    // textContent, since toContainText folds a non-breaking space into a plain one.
-    expect(await line.evaluate((element) => element.textContent)).toContain("9\u00a0Oct");
-    await expect.poll(() => line.evaluate((element) => {
-      const text = [...element.querySelectorAll("span"), element].flatMap((node) => [...node.childNodes]).find((node) => node.nodeType === 3 && node.textContent?.includes("9\u00a0Oct"));
-      if (!text) return -1;
-      const range = document.createRange();
-      const start = text.textContent!.indexOf("9\u00a0Oct");
-      range.setStart(text, start);
-      range.setEnd(text, start + 5);
-      return range.getClientRects().length;
-    })).toBe(1);
+  test("the film's line is the date it was watched, with its stars, and is heard in full", async ({ page }) => {
+    const film = cell(fixture(page, "film-long"), "film");
+    // The date never splits from its words or its stars.
+    expect(await film.locator(".otc__k [aria-hidden='true']").textContent()).toBe("Last watched 9\u00a0Oct\u00a0·\u00a0★★★½");
+    await expect(film.locator(".otc__k .sr-only")).toHaveText("Last watched 9 October, rated 3.5 out of 5");
+    await expect(film.getByRole("link")).toHaveAccessibleName(/opens Letterboxd in a new tab/);
   });
 
-  test("the film links out to Letterboxd, marked ↗: its poster, title, Last watched with its date and stars", async ({ page }) => {
-    const film = cell(fixture(page, "film"), "film");
-    await expect(film.getByRole("link")).toHaveAttribute("href", /letterboxd\.com/);
-    await expect(film.getByRole("link")).toHaveAttribute("target", "_blank");
-    await expect(film.getByRole("heading", { level: 4 })).toHaveText("The Invite");
-    await expect(film.locator("p").first()).toContainText("Last watched 14 Sep");
-    await expect(film.locator("p").first()).toContainText("★★★★½");
-    await expect(film).toContainText("rated 4.5 out of 5");
-  });
-
-  for (const [name, item, fallback, label] of [
-    ["book-empty", "reading", offTheClock.reading.fallback, offTheClock.reading.label],
-    ["book-unfetched", "reading", offTheClock.reading.fallback, offTheClock.reading.label],
-    ["film-empty", "film", offTheClock.watched.fallback, offTheClock.watched.label],
-  ] as const) {
-    test(`${name}: the written fallback, with no cover, no placeholder and nothing to open`, async ({ page }) => {
-      const target = cell(fixture(page, name), item);
-      await expect(target.getByRole("heading", { level: 4 })).toHaveText(fallback);
-      await expect(target.locator("p").first()).toHaveText(label);
-      await expect(target.getByRole("link")).toHaveCount(0);
-      await expect(target.locator("img, .otc__cover")).toHaveCount(0);
+  for (const [name, item, fallback] of [["book-empty", "reading", reading.fallback], ["film-empty", "film", watched.fallback]] as const) {
+    test(`${name}: the written fallback, with no cover and nothing to open`, async ({ page }) => {
+      const shown = cell(fixture(page, name), item);
+      await expect(shown).toContainText(fallback);
+      await expect(shown.locator("img")).toHaveCount(0);
+      await expect(shown.getByRole("link")).toHaveCount(0);
     });
   }
 
-  test("a cell with no cover has none, and no placeholder box", async ({ page }) => {
-    for (const [name, item] of [["book-uncovered", "reading"], ["film-unrated", "film"]] as const) {
-      const target = cell(fixture(page, name), item);
-      await expect(target.locator("img")).toHaveCount(0);
-      const [media, text] = await Promise.all([boxOf(target.locator(".otc__media")), boxOf(target.locator(".otc__media-text"))]);
-      expect(Math.abs(media.x - text.x)).toBeLessThan(1);
-    }
-  });
-
   test("stale saved data says when it is from; current data says nothing of its source", async ({ page }) => {
-    await expect(cell(fixture(page, "book-stale"), "reading").locator(".otc__source")).toContainText(offTheClock.fromAsOf("Goodreads", "2 Aug"));
-    await expect(cell(fixture(page, "film-stale"), "film").locator(".otc__source")).toContainText("From Letterboxd, as of");
-    for (const name of ["book", "film"]) await expect(fixture(page, name).locator(".otc__media .otc__source")).toHaveCount(0);
-    await expect(page.locator(".otc__media").getByText(/^Live from/)).toHaveCount(0);
-  });
-
-  test("a long title wraps inside its column, and the link carries it whole", async ({ page }) => {
-    const panel = fixture(page, "long");
-    for (const item of ["reading", "film"]) {
-      const target = cell(panel, item);
-      const [box, heading] = await Promise.all([boxOf(target), boxOf(target.getByRole("heading", { level: 4 }))]);
-      expect(heading.x + heading.width).toBeLessThanOrEqual(box.x + box.width + 1);
-    }
-    await expect(cell(panel, "film").getByRole("link")).toHaveAccessibleName(/The Assassination of Jesse James by the Coward Robert Ford/);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect(cell(fixture(page, "book-stale"), "reading").locator(".otc__source")).toContainText(`From ${reading.sourceName}, as of`);
+    await expect(cell(fixture(page, "book"), "reading").locator(".otc__source")).toHaveCount(0);
   });
 });
 
@@ -318,308 +164,214 @@ test.describe("Off the clock: this week in history", () => {
     await page.goto("/fixtures/off-the-clock");
   });
 
-  test("every history picture is described in words, never by a file name", async ({ page }) => {
-    const alts = await page.locator("[data-otc='history'] .otc__history-image img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") ?? ""));
-    expect(alts.length).toBeGreaterThan(0);
-    for (const alt of alts) {
-      expect(alt.length).toBeGreaterThan(0);
-      expect(alt).not.toMatch(/(?:\d|\.(?:jpe?g|png|webp|gif|avif|svg))$/i);
-    }
-  });
-
-  test("full width: the zoomable picture, the title, the date and fact, its credit, and an outline pill that counts", async ({ page }) => {
+  test("live: it says so, credits the image as creator · licence, and its date is a leaf that turns to the next fact, politely announced", async ({ page }) => {
     const history = cell(fixture(page, "history-live"), "history");
-    await expect(history.getByRole("heading", { level: 3 })).toHaveText(offTheClock.curiosity.label);
-    await expect(history.locator("p[aria-live='polite']")).toHaveText("28 September 1924 The first aerial circumnavigation is completed by a team from the US Army.");
-    await expect(history.locator(".otc__history-now .otc__credit")).toHaveText("Image: The Museum of Flight · Public domain");
-    await expect(history.locator(".otc__history-image img")).toHaveAttribute("alt", "Douglas World Cruisers on a beach");
-    const step = history.locator(".otc__step");
-    await expect(step).toHaveClass(/pill--outline/);
-    await expect(step).toHaveAccessibleName(`${offTheClock.curiosity.count(1, 3)}, ${offTheClock.curiosity.nextFact}`);
-    const [band, panel] = await Promise.all([boxOf(history), boxOf(fixture(page, "history-live").locator(".otc"))]);
-    expect(band.width).toBeGreaterThan(panel.width - 100);
+    await hydrated(fixture(page, "history-live"));
+    const now = history.locator(".otc__hist-now");
+    await expect(now.locator(".otc__src")).toHaveText(`${offTheClock.live(curiosity.sourceName)} · ${curiosity.imageCredit} The Museum of Flight · Public domain`);
+    const leaf = now.getByRole("button", { name: curiosity.nextFact("28 September 1924") });
+    await expect(leaf).toBeVisible();
+    await expect(now.locator(".otc__fact")).toHaveAttribute("aria-live", "polite");
+    await leaf.click();
+    await expect(now.getByRole("button", { name: curiosity.nextFact("28 September 1781") })).toBeVisible();
+    await expect(now.locator(".otc__fact")).toHaveText(/A cow wanders into a cathedral/);
+    await expect(now.locator(".otc__src")).toHaveText(offTheClock.live(curiosity.sourceName));
+    // After the last it comes back round to the first.
+    await now.getByRole("button").click();
+    await now.getByRole("button").click();
+    await expect(now.getByRole("button", { name: curiosity.nextFact("28 September 1924") })).toBeVisible();
   });
 
-  test("the pill steps to the next oddity in place, politely announced, and wraps after the last; nothing else moves", async ({ page }) => {
-    const panel = fixture(page, "history-live");
-    const history = cell(panel, "history");
-    await hydrated(page);
-    const step = history.locator(".otc__step");
-    // Where the pill and the row below sit: stepping through oddities of every length, with and without a picture, moves neither.
-    // Measured against the document, not the window: a click scrolls its target into view.
-    const place = (locator: Locator) => locator.evaluate((element) => {
-      const { left, top, width } = element.getBoundingClientRect();
-      return [Math.round(left + scrollX), Math.round(top + scrollY), Math.round(width)];
-    });
-    const places = () => Promise.all([place(step), place(cell(panel, "github"))]);
-    const before = await places();
-    await step.click();
-    await expect(step).toHaveAccessibleName(`${offTheClock.curiosity.count(2, 3)}, ${offTheClock.curiosity.nextFact}`);
-    await expect(history.locator("p[aria-live='polite']")).toContainText("A cow wanders into a cathedral");
-    await expect(history.locator(".otc__history-image img")).toHaveCount(0);
-    expect(await places()).toEqual(before);
-    await step.click();
-    await expect(history.locator("p[aria-live='polite']")).toContainText("Born 28 September 1852");
-    expect(await places()).toEqual(before);
-    await step.click();
-    await expect(step).toHaveAccessibleName(`${offTheClock.curiosity.count(1, 3)}, ${offTheClock.curiosity.nextFact}`);
-    await expect(history.locator("p[aria-live='polite']")).toContainText("1924");
-  });
-
-  test("with one oddity there is nothing to step", async ({ page }) => {
-    const history = cell(fixture(page, "history-one"), "history");
-    await expect(history.locator(".otc__step")).toHaveCount(0);
-    await expect(history.locator(".otc__history-image .zoom")).toHaveCount(1);
-  });
-
-  test("a text-only story has no picture, creator or licence and still reads whole", async ({ page }) => {
-    const history = cell(fixture(page, "history-text-only"), "history");
-    await expect(history.locator("img, .otc__history-now .otc__credit")).toHaveCount(0);
-    await expect(history.locator("p[aria-live]")).toContainText("A cow wanders into a cathedral");
-  });
-
-  test("without a live week it is the archive, and says so", async ({ page }) => {
-    const history = cell(fixture(page, "history-saved"), "history");
-    await expect(history).toHaveAttribute("data-state", "archive");
-    await expect(history.locator(".otc__source")).toHaveText(offTheClock.curiosity.fallback);
-  });
-});
-
-test.describe("Off the clock: Now making", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/fixtures/off-the-clock");
-  });
-
-  test("a repository that is not a project runs as a full-width strip above the contribution grid: heading, live mark, link marked ↗, and description", async ({ page }) => {
-    const github = cell(fixture(page, "making"), "github");
-    const section = github.locator("[data-otc='making']");
-    await expect(section.getByRole("heading", { level: 4 })).toHaveText(offTheClock.nowMaking.label);
-    await expect(section.locator(".otc__live")).toHaveText(offTheClock.live(offTheClock.nowMaking.sourceName));
-    await expect(section.locator(".otc__making-line")).toHaveText("Personal site for Elias B.");
-    const making = section.locator("a");
-    await expect(making).toContainText("eliasb.dev");
-    await expect(making).toHaveAttribute("href", "https://github.com/3ixas/eliasb.dev");
-    await expect(making).toHaveAttribute("target", "_blank");
-    expect((await boxOf(making)).height).toBeGreaterThanOrEqual(44);
-
-    // Strip sits above the contribution grid and spans the full content column.
-    const [stripBox, totalBox, bodyBox] = await Promise.all([
-      boxOf(section),
-      boxOf(github.locator(".stretch-gh__total")),
-      boxOf(github.locator(".otc__github-body")),
-    ]);
-    expect(totalBox.y).toBeGreaterThanOrEqual(stripBox.y + stripBox.height - 1);
-    expect(Math.abs(stripBox.width - bodyBox.width)).toBeLessThanOrEqual(2);
-  });
-
-  test("a project with a case study shows the project's name, linked to its case study; one without, linked to GitHub", async ({ page }) => {
-    await expect(fixture(page, "making-project").locator("[data-otc='making'] a")).toHaveAttribute("href", "/things-i-make/threshold");
-    await expect(fixture(page, "making-project").locator("[data-otc='making'] a")).toContainText("Threshold");
-    await expect(fixture(page, "making-project").locator("[data-otc='making'] .otc__making-line")).toHaveText("A clearer view of what moving could cost.");
-    await expect(fixture(page, "making-project-code").locator("[data-otc='making'] a")).toHaveAttribute("href", "https://github.com/3ixas/risk-event-tracker");
-  });
-
-  test("with no repository there is no Now making, and the year keeps its row", async ({ page }) => {
-    await expect(fixture(page, "making-none").locator("[data-otc='making']")).toHaveCount(0);
-    await expect(cell(fixture(page, "making-none"), "github").locator("[data-github-days]")).toBeVisible();
-  });
-});
-
-test.describe("Off the clock: the GitHub year", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/fixtures/off-the-clock");
-  });
-
-  const totalOf = async (card: Locator) => /: ([\d,]+)\.$/.exec((await card.locator("[data-github-days]").getAttribute("aria-label"))!)![1];
-
-  test("draws the year with a visible heading, a total, a text alternative and a Less / More key", async ({ page }) => {
-    const card = cell(fixture(page, "github"), "github");
-    await expect(card.getByRole("heading", { level: 3 })).toHaveText(offTheClock.github.heading);
-    const days = card.locator("[data-github-days]");
-    await expect(days.locator("button")).toHaveCount(365);
-    await expect(days).toHaveAttribute("aria-label", /^GitHub contributions over the past year: [\d,]+\.$/);
-    expect((await spoken(card.locator(".stretch-gh__total")))[0]).toContain(`${await totalOf(card)} contributions in the past year`);
-    await expect(card.locator(".stretch-gh__legend")).toContainText(offTheClock.github.legend.less);
-    await expect(card.locator(".stretch-gh__legend")).toContainText(offTheClock.github.legend.more);
-  });
-
-  test("the five levels take the year ramps, light and dark", async ({ page }) => {
-    for (const scheme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
-      await page.reload();
-      const days = cell(fixture(page, "github"), "github").locator("[data-github-days] button");
-      for (const level of [0, 1, 2, 3, 4]) {
-        await expect(days.locator(`xpath=self::*[@data-level='${level}' and not(@data-today)]`).first()).toHaveCSS("background-color", await token(page, `--year-${level}`));
-      }
+  test("turning the leaf moves nothing around it", async ({ page }) => {
+    const history = cell(fixture(page, "history-live"), "history");
+    await hydrated(fixture(page, "history-live"));
+    await history.scrollIntoViewIfNeeded();
+    const before = await box(history);
+    for (let turn = 0; turn < 3; turn += 1) {
+      await history.locator(".leaf").click();
+      expect(await box(history), `turn ${turn + 1}`).toEqual(before);
     }
   });
 
-  test("today is the last day, ringed in cobalt, not filled, and marked once", async ({ page }) => {
-    const today = cell(fixture(page, "github"), "github").locator("[data-github-days] button[data-today]");
-    const cobalt = await token(page, "--cobalt");
+  test("from the archive it says so; with one oddity the date is plain; a text-only story has no picture or credit", async ({ page }) => {
+    await expect(cell(fixture(page, "history-saved"), "history").locator(".otc__hist-now .otc__src")).toContainText(curiosity.fallback);
+    await expect(cell(fixture(page, "history-one"), "history").locator(".leaf")).toHaveCount(0);
+    const text = cell(fixture(page, "history-text-only"), "history");
+    await expect(text.locator("img")).toHaveCount(0);
+    await expect(text.locator(".otc__src")).not.toContainText(curiosity.imageCredit);
+  });
+});
+
+test.describe("Off the clock: the GitHub year and Now making", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/fixtures/off-the-clock");
+  });
+
+  test("the year is one named picture with its total, without a legend or an arrow-keys hint; today is ringed, not filled", async ({ page }) => {
+    const year = cell(fixture(page, "github"), "github");
+    await expect(year.locator(".otc__k")).toHaveText(github.heading);
+    const picture = year.getByRole("img", { name: /^GitHub contributions over the past year: [\d,]+\.$/ });
+    await expect(picture).toHaveCount(1);
+    await expect(year).not.toContainText("Less");
+    await expect(year).not.toContainText("arrow keys");
+    await expect(picture.locator("[tabindex], button")).toHaveCount(0);
+    const today = picture.locator(".gh-year__day[data-today]");
     await expect(today).toHaveCount(1);
-    await expect(today).toHaveAttribute("aria-current", "date");
-    await expect(today).toHaveAttribute("aria-label", /2 October$/);
-    await expect(today).toHaveCSS("background-color", await token(page, `--year-${await today.getAttribute("data-level")}`));
-    await expect(today).toHaveCSS("box-shadow", new RegExp(cobalt.replace(/[()]/g, "\\$&")));
+    await expect(today).toHaveCSS("box-shadow", /rgb/);
+    await expect(year.locator(".otc__count")).toContainText(github.contributions("").trim());
   });
 
-  test("focusing a day reads out its count; arrow keys move between days; one day is the tab stop", async ({ page }) => {
-    const card = cell(fixture(page, "github"), "github");
-    await expect(card.locator("[data-github-days] button:not([tabindex='-1'])")).toHaveCount(1);
-    await card.locator("[data-github-days] button[data-today]").focus();
-    await expect(card.locator("[data-readout]")).toHaveText(/2 Oct/);
-    await page.keyboard.press("ArrowUp");
-    await expect(card.locator("[data-github-days] button:focus")).toHaveAttribute("aria-label", /1 Oct/);
+  test("on a phone only the year scrolls sideways, and it opens on today", async ({ page }) => {
+    test.skip(width(page) > 760, "Phone widths");
+    const picture = cell(fixture(page, "github"), "github").locator(".gh-year");
+    await expect.poll(() => picture.evaluate((element) => element.scrollWidth > element.clientWidth && element.scrollLeft + element.clientWidth >= element.scrollWidth - 2)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width(page));
   });
 
-  test("Escape lets go of the grid: the next Tab leaves it instead of landing on today", async ({ page }) => {
-    const card = cell(fixture(page, "github"), "github");
-    const days = card.locator("[data-github-days]");
-    await card.locator("[data-github-days] button[data-today]").focus();
-    for (let step = 0; step < 4; step += 1) await page.keyboard.press("ArrowLeft");
-    await expect(days.locator("button:focus")).toHaveAttribute("aria-label", /\d+ contributions? on /);
-    await page.keyboard.press("Escape");
-    await expect(days.locator("button:focus")).toHaveCount(0);
-    await page.keyboard.press("Tab");
-    await expect.poll(() => days.evaluate((element) => element.contains(document.activeElement))).toBe(false);
+  test("Now making: the live mark, the repository linked out, and its line; a project links to its case study", async ({ page }) => {
+    const making = cell(fixture(page, "making"), "github").locator(".otc__making");
+    await expect(making.locator(".otc__live")).toHaveText(offTheClock.live(offTheClock.nowMaking.sourceName));
+    await expect(making.getByRole("link")).toHaveAccessibleName(/opens GitHub in a new tab/);
+    await expect(cell(fixture(page, "making-project"), "github").locator(".otc__making-link")).toHaveAttribute("href", "/things-i-make/threshold");
+    await expect(cell(fixture(page, "making-none"), "github").locator(".otc__making")).toHaveCount(0);
   });
 
-  test("a stale year says when its data is from; a missing year still keeps the row", async ({ page }) => {
-    await expect(cell(fixture(page, "github-stale"), "github").locator(".otc__source")).toContainText(offTheClock.fromAsOf("GitHub", "28 Sep"));
-    await expect(cell(fixture(page, "github"), "github").locator(".otc__source")).toHaveCount(0);
-    const missing = cell(fixture(page, "github-unavailable"), "github");
-    await expect(missing.locator("[data-github-days]")).toHaveCount(0);
-    await expect(fixture(page, "github-unavailable").locator("[data-otc='making'] a")).toBeVisible();
-  });
-
-  test("on phones only the grid scrolls sideways, and it opens on today", async ({ page }) => {
-    const scroller = cell(fixture(page, "github"), "github").locator("[data-github-scroll]");
-    if (phone(page)) {
-      await expect.poll(() => scroller.evaluate((el) => el.scrollLeft + el.clientWidth >= el.scrollWidth - 1)).toBe(true);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    } else {
-      expect(await scroller.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    }
+  test("every feed down: the fallbacks, the archive's oddity, and GitHub's link", async ({ page }) => {
+    const scope = fixture(page, "fallback");
+    await expect(cell(scope, "reading")).toContainText(reading.fallback);
+    await expect(cell(scope, "film")).toContainText(watched.fallback);
+    await expect(cell(scope, "history")).toContainText(curiosity.fallback);
+    await expect(cell(scope, "github").getByRole("link", { name: new RegExp(`^${github.sourceName}`) })).toBeVisible();
   });
 });
 
-test.describe("Off the clock: every feed down", () => {
-  test("the panel keeps its four rows: the fallbacks, the archive's oddity, and GitHub's link", async ({ page }) => {
-    await page.goto("/fixtures/off-the-clock");
-    const panel = fixture(page, "fallback").locator(".otc");
-    expect(await bands(panel)).toEqual(sections);
-    await expect(cell(panel, "reading")).toContainText(offTheClock.reading.fallback);
-    await expect(cell(panel, "film")).toContainText(offTheClock.watched.fallback);
-    await expect(cell(panel, "history").locator(".otc__source")).toHaveText(offTheClock.curiosity.fallback);
-    const github = cell(panel, "github").getByRole("link");
-    await expect(github).toHaveAttribute("href", "https://github.com/3ixas");
-    const height = (await boxOf(cell(panel, "github"))).height;
-    expect(height).toBeGreaterThan(44);
-    await expect(page.locator("[role='progressbar'], [aria-busy='true']")).toHaveCount(0);
+test.describe("Off the clock without script", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("it is whole: the photo, the seven days as a plain list, the book, the film, the first oddity and the year", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("section#off-the-clock");
+    await expect(section.locator(".otc__run img")).toHaveCount(1);
+    await expect(section.locator(".otc__day")).toHaveCount(7);
+    await expect(section.locator("[role='radio']")).toHaveCount(0);
+    await expect(section.locator("[data-otc='history'] .otc__hist-now .otc__date")).toBeVisible();
+    await expect(section.locator("[data-otc='history'] .leaf")).toHaveCount(0);
+  });
+});
+
+test.describe("Off the clock with reduced motion", () => {
+  test("each piece, the week's days and the leaf show their end state at once", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("section#off-the-clock");
+    const read = () =>
+      section.evaluate((root) =>
+        [...root.querySelectorAll(".otc__run img, .otc__session, .otc__day, .otc__cover-img, .otc__hist-pic, .otc__hist-now > *, .otc__gh > :not(.gh-year)")].every((element) => {
+          const style = getComputedStyle(element);
+          return style.opacity === "1" && (style.transform === "none" || style.transform === "matrix(1, 0, 0, 1, 0, 0)");
+        }),
+      );
+    await expectEndState(section.locator(".otc"), read, true);
+    await hydrated(section);
+    await section.locator("[data-otc='history'] .leaf").click();
+    await expectEndState(section.locator("[data-otc='history']"), () => section.locator(".leaf__d").evaluate((element) => getComputedStyle(element).animationName), "none");
   });
 });
 
 test.describe("Off the clock: contrast, sizes and layout", () => {
   for (const scheme of ["light", "dark"] as const) {
-    test(`every text passes AA, measured on the rendered page (${scheme})`, async ({ page, browserName }) => {
-      test.skip(browserName !== "chromium", "Measured in Chromium");
-      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    test(`every text passes AA, measured on the rendered page, with another day chosen (${scheme})`, async ({ page, browserName }, info) => {
+      test.skip(!info.project.name.endsWith(`-${scheme}`) || browserName !== "chromium", `Measured in Chromium, in the ${scheme} projects`);
       await page.goto("/fixtures/off-the-clock");
-      await page.evaluate(() => document.fonts.ready);
-      // Hydration must finish in every panel before panels are removed: the page hydrates in pieces, and removing a panel
-      // first makes React rebuild the tree when it gets there, so every position measured before that is stale.
-      await page.waitForFunction(() => [...document.querySelectorAll(".otc__week, .otc__history")].every((element) => Object.keys(element).some((key) => key.startsWith("__react"))));
-      // Measure the states that carry every kind of text: the cells, history's credit, a stale line, the tiles and the year.
-      await page.evaluate(() => document.querySelectorAll("[data-fixture]").forEach((element) => {
-        if (!["history-live", "book-stale", "github", "fallback"].includes((element as HTMLElement).dataset.fixture!)) element.remove();
-      }));
-      // Visible tile abbreviations and stale short dates are aria-hidden for screen readers, which the measure skips.
-      await page.evaluate(() =>
-        document.querySelectorAll(".otc__source [aria-hidden='true'], .otc__week [aria-hidden='true']").forEach((element) => element.removeAttribute("aria-hidden")),
-      );
+      const scope = fixture(page, "training-saturday");
+      await hydrated(scope);
+      await day(scope, 2).click();
       const texts = await page.locator("main").innerText();
-      const readings = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text));
-      for (const expected of [
-        "Skipping rope intervals",
-        "Rope",
-        "Out on a run, central London.",
-        "Dark Age",
-        "Odd but true",
-        "Image: The Museum of Flight",
-        "From Goodreads",
-        "GitHub, the past year",
-        "contributions in the past year",
-        "Between books.",
-      ]) {
-        expect(readings.some((reading) => reading.text.includes(expected)), expected).toBe(true);
-      }
-      expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
+      const failing = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text) && (reading.median < reading.needs || reading.worst < reading.needs));
+      expect(failing).toEqual([]);
     });
   }
 
   test("nothing is under 13 px, nothing scrolls sideways, and axe finds no violations", async ({ page }) => {
-    await page.goto("/fixtures/off-the-clock");
-    await page.evaluate(() => document.fonts.ready);
-    const sizes = await page.locator(".otc").evaluateAll((panels) =>
-      panels.flatMap((panel) => [...panel.querySelectorAll("*")].filter((node) => node.childElementCount === 0 && node.textContent?.trim() && !node.closest(".sr-only")).map((node) => parseFloat(getComputedStyle(node).fontSize))),
+    await page.goto("/");
+    const section = page.locator("section#off-the-clock");
+    await hydrated(section);
+    const smallest = await section.evaluate((root) =>
+      Math.min(...[...root.querySelectorAll("*")].filter((element) => [...element.childNodes].some((child) => child.nodeType === 3 && child.textContent!.trim())).map((element) => parseFloat(getComputedStyle(element).fontSize))),
     );
-    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(13);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const results = await new AxeBuilder({ page }).include("[data-fixture='history-live']").include("[data-fixture='fallback']").analyze();
+    expect(smallest).toBeGreaterThanOrEqual(13);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width(page));
+    const results = await new AxeBuilder({ page }).include("#off-the-clock").analyze();
     expect(results.violations).toEqual([]);
   });
 
-  test("all four rows stack; from 960 px every heading sits in the left margin column; the book and film sit side by side from 720 px", async ({ page }) => {
-    await page.goto("/fixtures/off-the-clock");
-    const panel = fixture(page, "github").locator(".otc");
-    const [training, shelf, history, github] = await Promise.all(sections.map((item) => boxOf(cell(panel, item))));
-    expect(shelf.y).toBeGreaterThan(training.y + training.height - 1);
-    expect(history.y).toBeGreaterThan(shelf.y + shelf.height - 1);
-    expect(github.y).toBeGreaterThan(history.y + history.height - 1);
-    const [book, film] = await Promise.all(["reading", "film"].map((item) => boxOf(cell(panel, item))));
-    if (phone(page)) expect(film.y).toBeGreaterThan(book.y);
-    else expect(Math.round(book.y)).toBe(Math.round(film.y));
-    for (const item of sections) {
-      const [heading, content] = await Promise.all([boxOf(cell(panel, item).getByRole("heading", { level: 3 })), boxOf(cell(panel, item).locator(":scope > :not(h3)").first())]);
-      if (width(page) >= 960) expect(content.x).toBeGreaterThan(heading.x + heading.width);
-      else expect(content.y).toBeGreaterThan(heading.y + heading.height - 1);
-    }
-  });
-
-  test("the static 7-day schedule shows all seven cue tiles with or without script and never overflows", async ({ browser, page, baseURL }) => {
-    await page.goto("/fixtures/off-the-clock");
-    await hydrated(page);
-    const training = cell(fixture(page, "training-saturday"), "training");
-    const [today, week] = await Promise.all([boxOf(training.locator(".otc__today")), boxOf(training.locator(".otc__week"))]);
-    expect(week.y).toBeGreaterThan(today.y + today.height - 1);
-    const rows = await training.locator(".otc__week li").evaluateAll((items) => new Set(items.map((item) => Math.round(item.getBoundingClientRect().top))).size);
-    if (width(page) >= 720) expect(rows).toBe(1);
-    else if (width(page) >= 380) expect(rows).toBe(2);
-    else expect(rows).toBe(3);
-    await expect(training.getByRole("listitem").nth(5)).toContainText(`${days[5].long}: ${days[5].session}`);
-
-    const bare = await browser.newContext({ javaScriptEnabled: false, viewport: page.viewportSize()!, baseURL });
-    const plain = await bare.newPage();
-    await plain.goto("/fixtures/off-the-clock");
-    const plainTraining = cell(fixture(plain, "training-saturday"), "training");
-    await expect(plainTraining.locator(".otc__week-cue")).toHaveCount(7);
-    await expect(plainTraining.locator(".otc__week-cue").nth(5)).toHaveText("Rope");
-    expect(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await bare.close();
+  test("filling in today's session moves nothing: the week sits where it does without script, where the session is empty", async ({ browser, page, baseURL }) => {
+    /** Where the week sits under the workout's heading, and how tall the session's line is. */
+    const place = (scope: Page) =>
+      scope.locator("section#off-the-clock [data-otc='training']").evaluate((train) => {
+        const top = train.getBoundingClientRect().top;
+        return [Math.round(train.querySelector(".otc__week")!.getBoundingClientRect().top - top), Math.round(train.querySelector(".otc__session")!.getBoundingClientRect().height)];
+      });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const section = page.locator("section#off-the-clock");
+    await hydrated(section);
+    await expect(section.locator(".otc__session > span:not([aria-hidden])")).not.toBeEmpty();
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: page.viewportSize()! });
+    const still = await context.newPage();
+    await still.goto("/");
+    await still.evaluate(() => document.fonts.ready);
+    await expect(still.locator("section#off-the-clock .otc__session > span:not([aria-hidden])")).toBeEmpty();
+    const without = await place(still);
+    await context.close();
+    expect(await place(page)).toEqual(without);
   });
 });
 
-// Today's session is filled in after the page loads (it knows the day only then), so its line must already be as tall as the
-// longest session at this width, or a phone sees everything below it jump.
-test("filling in today's session moves nothing: its line is as tall with script as without", async ({ browser, page, baseURL }) => {
-  const heightOf = (target: Page) => target.locator("#off-the-clock .otc__today").evaluate((element) => Math.round(element.getBoundingClientRect().height));
-  await page.goto("/");
-  await hydrated(page);
-  const hydratedHeight = await heightOf(page);
-  const bare = await browser.newContext({ javaScriptEnabled: false, viewport: page.viewportSize()!, baseURL });
-  const plain = await bare.newPage();
-  await plain.goto("/");
-  expect(await heightOf(plain)).toBe(hydratedHeight);
-  await bare.close();
+test.describe("Off the clock in forced colours", () => {
+  test.use({ forcedColors: "active", reducedMotion: "reduce" });
+
+  test.beforeEach(({ browserName }) => {
+    test.skip(browserName !== "chromium", "Forced-colours emulation is held on Chromium");
+  });
+
+  test("the days, the chosen day, the live dot and the year's squares show, the chosen day apart from the rest", async ({ page }) => {
+    await page.goto("/fixtures/off-the-clock");
+    await hydrated(fixture(page, "training-saturday"));
+    const colours = await expectMarksShow(page, {
+      day: { selector: "[data-fixture='training-saturday'] .otc__day[aria-checked='false']", property: "border-top-color" },
+      chosen: { selector: "[data-fixture='training-saturday'] .otc__day[aria-checked='true']", property: "background-color" },
+      dot: { selector: "[data-fixture='making'] .otc__dot", property: "background-color" },
+      square: { selector: "[data-fixture='github'] .gh-year__day", property: "outline-color" },
+    });
+    expect(colours.chosen[0]).not.toBe(colours.day[0]);
+  });
+});
+
+test.describe("Off the clock under resizing", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("the pieces and the year read the same after 25 height changes as on a fresh load", async ({ page, browserName }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    if (browserName === "webkit") test.slow();
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const section = page.locator("section#off-the-clock");
+    const at = await section.evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY));
+    const measure = () =>
+      section.evaluate((root) => [
+        ...[...root.querySelectorAll(".otc > *, .otc__week")].map((element) => {
+          const rect = element.getBoundingClientRect();
+          return [Math.round(rect.width), Math.round(rect.height)];
+        }),
+        root.querySelector<HTMLElement>(".gh-year")?.scrollLeft ?? 0,
+      ]);
+    await expectStableUnderResize(page, measure, { at });
+  });
+});
+
+test("the whole week fits its column at every width, with or without script", async ({ page }) => {
+  await page.goto("/fixtures/off-the-clock");
+  const fits = () => fixture(page, "training-saturday").locator(".otc__week").evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
+  await expect.poll(fits).toBe(true);
+  expect(squash(await fixture(page, "training-saturday").locator(".otc__week").innerText())).toContain(days[0].short);
 });

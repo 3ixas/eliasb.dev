@@ -1,3 +1,5 @@
+import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { BookCell, FilmCell, GitHubCell, HistoryCell, OffTheClockPanel } from "@/components/site/off-the-clock-cells";
 import { TrainingCell } from "@/components/site/training-today";
 import { offTheClock } from "@/content/stretch/off-the-clock";
@@ -7,8 +9,9 @@ import { getCachedHistorySignal } from "@/integrations/history-cache";
 import { getFilmSignal } from "@/integrations/letterboxd";
 
 /**
- * Off the clock (DESIGN.md "The homepage, in order" 7, R-19): its title, then one paper panel. It reads the live signals,
- * each of which falls back to written copy (R-30), so the panel keeps its shape whatever the feeds do.
+ * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7): its heading, then the running photo, the training week,
+ * the book, the film, this week in history and the GitHub year. It reads the live signals, each of which falls back to
+ * written copy, so the grid keeps its shape whatever the feeds do.
  */
 export async function OffTheClock() {
   const now = new Date();
@@ -20,20 +23,19 @@ export async function OffTheClock() {
     getGitHubSignal(),
   ]);
   return (
-    <section id="off-the-clock" className="frame section" aria-labelledby="off-the-clock-heading">
-      <div className="section__head">
-        <h2 id="off-the-clock-heading" className="section__title">
+    <section id="off-the-clock" className="section" aria-labelledby="off-the-clock-heading">
+      <div className="frame">
+        <SectionHeading id="off-the-clock-heading" mark={sectionMarks["off-the-clock"]}>
           {offTheClock.heading}
-        </h2>
-        <p className="section__note">{offTheClock.note}</p>
+        </SectionHeading>
+        <OffTheClockPanel
+          training={<TrainingCell />}
+          book={<BookCell reading={reading} now={now} />}
+          film={<FilmCell signal={film} now={now} />}
+          history={<HistoryCell history={history} />}
+          year={<GitHubCell github={github} latest={latest} now={now} />}
+        />
       </div>
-      <OffTheClockPanel
-        training={<TrainingCell />}
-        book={<BookCell reading={reading} now={now} />}
-        film={<FilmCell signal={film} now={now} />}
-        history={<HistoryCell history={history} />}
-        year={<GitHubCell github={github} latest={latest} now={now} />}
-      />
     </section>
   );
 }

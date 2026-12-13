@@ -538,3 +538,4 @@ Signed off by Elias on 8 December 2026 ([#594](https://github.com/3ixas/eliasb.d
 
 | Date | Issue | What changed |
 | --- | --- | --- |
+| 11 Dec 2026 | [#608](https://github.com/3ixas/eliasb.dev/issues/608) | A picture's open view keeps its button's word, Close, the site's word since #471 |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { GreetingScene } from "@/components/site/greeting-scene";
 import { greetingKey, greetingLine, greetingLines, isWeekend, type GreetingKey } from "@/content/stretch/greeting";
 import { siteCopy } from "@/content/stretch/site-copy";
@@ -14,17 +14,6 @@ function subscribe(onChange: () => void) {
   return () => window.clearInterval(timer);
 }
 
-/** Where London's time and the greeting's tab stop belong: a wide screen with a pointer that hovers. Phones have neither. */
-const WIDE = "(hover: hover) and (min-width: 900px)";
-
-function subscribeWide(onChange: () => void) {
-  const media = window.matchMedia(WIDE);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-
-const readWide = () => window.matchMedia(WIDE).matches;
-
 const londonClock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 
 /** The scene starts a moment after the page is up, so its resting state is seen first, and plays for this long. */
@@ -34,25 +23,25 @@ const PLAY_FOR = 3000;
 const longest = greetingLines.reduce((a, b) => (b.length > a.length ? b : a));
 
 /**
- * A greeting from the visitor's time of day, with a small scene for it. The page is cached, so the server cannot
- * know the hour or the day: the server and the first browser render say "Hello" with its prompt, then the browser's
- * own clock picks the words and the scene (and, in the afternoon, whether it is a weekend). The time never leaves the browser. The words are as wide as the longest greeting
- * (shell.css sets it from data-longest), so the swap moves nothing, and it is not a live region, so a change
- * is not announced; London's time is, in a status.
+ * A greeting from the visitor's time of day, with a small scene for it (DESIGN.md "The header (every page)"). The page
+ * is cached, so the server cannot know the hour or the day: the server and the first browser render say "Hello" with
+ * its prompt, then the browser's own clock picks the words and the scene (and, in the afternoon, whether it is a
+ * weekend). The time never leaves the browser. The words are as wide as the longest greeting (shell.css sets it from
+ * data-longest), so the swap moves nothing, and it is not a live region, so a change is not announced.
  *
- * The scene plays once on every load (data-playing), and again on hover or focus. With reduced motion it rests:
- * shell.css moves nothing. On a wide screen, hover or focus also adds London's time, read when the pointer
- * arrives and placed absolutely, so it can never widen the header. Anywhere else the greeting is a button: a tap
- * plays the scene again and says London's time on a line of its own beneath, and a second tap puts it away.
+ * It is a button. The scene plays once on every load (data-playing), and again on hover or focus; with reduced motion
+ * it rests. London's time hangs under it as a pill that takes no room: shown while a hovering pointer is over it, and
+ * when it is pressed, which also plays the scene and says the time in a status; pressing it again, Escape or a press
+ * or focus elsewhere puts it away.
  */
 export function SiteGreeting() {
   const key = useSyncExternalStore(subscribe, readGreeting, () => "hello" as const);
   const weekend = useSyncExternalStore(subscribe, readWeekend, () => false);
-  const wide = useSyncExternalStore(subscribeWide, readWide, () => false);
   const [playing, setPlaying] = useState(false);
   const [london, setLondon] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const replay = useRef(0);
 
   useEffect(() => {
     const start = window.setTimeout(() => setPlaying(true), PLAY_AFTER);
@@ -60,63 +49,59 @@ export function SiteGreeting() {
     return () => {
       window.clearTimeout(start);
       window.clearTimeout(stop);
+      window.clearTimeout(replay.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    // A press or focus anywhere else (the menu, say) puts it away.
+    const onElsewhere = (event: Event) => !button.current?.contains(event.target as Node) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onElsewhere);
+    document.addEventListener("focusin", onElsewhere);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onElsewhere);
+      document.removeEventListener("focusin", onElsewhere);
+    };
+  }, [open]);
 
   const readLondon = () => setLondon(londonClock.format(new Date()));
   const toggle = () => {
     if (!open) {
       readLondon();
       setPlaying(true);
-      window.setTimeout(() => setPlaying(false), PLAY_FOR);
+      window.clearTimeout(replay.current);
+      replay.current = window.setTimeout(() => setPlaying(false), PLAY_FOR);
     }
     setOpen(!open);
   };
 
-  // London's time is said once it is shown: where the greeting is a button, when it opens; elsewhere, when it has focus.
-  const said = wide ? focused : open;
-
   return (
     <>
-      <p
+      <button
+        ref={button}
+        type="button"
         className="greeting"
         data-greeting={key}
         data-playing={playing || undefined}
-        data-open={open || undefined}
-        tabIndex={0}
-        role={wide ? "group" : "button"}
-        aria-label={wide ? siteCopy.header.greeting : undefined}
-        aria-expanded={wide ? undefined : open}
-        onPointerEnter={wide ? readLondon : undefined}
-        onFocus={() => {
-          setFocused(true);
-          if (wide) readLondon();
-        }}
-        onBlur={() => setFocused(false)}
-        onClick={wide ? undefined : toggle}
-        onKeyDown={
-          wide
-            ? undefined
-            : (event) => {
-                if (event.key !== "Enter" && event.key !== " ") return;
-                event.preventDefault();
-                toggle();
-              }
-        }
+        aria-expanded={open}
+        onPointerEnter={readLondon}
+        onClick={toggle}
       >
         <GreetingScene period={key} />
         <span className="greeting__words" data-longest={longest}>
           <span>{greetingLine(key, weekend)}</span>
         </span>
-        <span className="greeting__more" aria-hidden="true">
-          <span>
-            <span>{london && siteCopy.header.londonTime(london)}</span>
-          </span>
+        <span className="greeting__time" aria-hidden="true">
+          <span>{london && siteCopy.header.londonTime(london)}</span>
         </span>
-      </p>
+      </button>
       {/* Outside the button, whose children are presentational to assistive technology. */}
       <span className="sr-only" role="status">
-        {said && london ? siteCopy.header.londonTime(london) : ""}
+        {open && london ? siteCopy.header.londonTime(london) : ""}
       </span>
     </>
   );

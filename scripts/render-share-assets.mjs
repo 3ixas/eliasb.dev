@@ -1,10 +1,12 @@
-// Renders the committed PNG assets for share cards under public/share/:
-// 1. Each employer's StaffPass captured from the dev/fixture route `/fixtures/share-passes` (transparent background,
-//    punched slot kept transparent behind the metal clip so the pass sits cleanly on both the page colour and its
-//    employer field). Requires a running server started with `BOARD_FIXTURES=1` (e.g. `sh scripts/t3-worktree.sh dev`).
-// 2. Crisp PNG copies of each featured case study's WebP screenshot (Satori/resvg drops image/webp silently).
-// Run against a running fixture-enabled site: `SHARE_BASE_URL=http://127.0.0.1:3115 pnpm share:assets`.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+// Renders the committed stills for share cards under public/share/ (DESIGN.md "Share cards and favicon"):
+// 1. Each employer's StaffPass, captured from the dev fixture `/fixtures/share-passes` (transparent background, the
+//    punched slot kept transparent behind the metal clip so the pass sits cleanly on any field).
+// 2. The objects the other cards carry, captured where they live on their Take D pages with reduced motion (so each shows
+//    its end state): Threshold's jar, Argus Risk's first two price ticks and Flowtime's dial from the homepage, and the
+//    newest year's tag from the Work archive. Everything but the object is hidden, the page is shot on a transparent
+//    ground with room for its shadow, and the still is trimmed to what was drawn.
+// Run against a running site started with `BOARD_FIXTURES=1`: `SHARE_BASE_URL=http://127.0.0.1:3115 pnpm share:assets`.
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import {
   RENDER_VERSION,
@@ -19,10 +21,102 @@ const expected = expectedShareAssets();
 const assetsOut = {};
 
 async function saveSharePng(name, spec, png, extra = {}) {
-  const { width, height } = pngDimensions(png, spec.path);
-  await writeFile(new URL(`../${spec.path}`, import.meta.url), png);
+  const { width, height } = pngDimensions(png, spec.file);
+  await writeFile(new URL(`../${spec.file}`, import.meta.url), png);
   assetsOut[name] = { width, height, ...extra, fingerprint: spec.fingerprint };
-  console.log(`Wrote ${spec.path} (${width}×${height}, ${(png.length / 1024).toFixed(0)} KB).`);
+  console.log(`Wrote ${spec.file} (${width}×${height}, ${(png.length / 1024).toFixed(0)} KB).`);
+}
+
+const OBJECT_SCALE = 3;
+/** Room around an object for its shadow, in CSS pixels; the still is trimmed back to what was drawn. */
+const OBJECT_ROOM = 72;
+
+/**
+ * Shoots one object where it sits: everything else on the page is hidden (visibility only, so nothing moves), the ground
+ * is transparent, and the shot keeps OBJECT_ROOM around the object for its shadow. Then it is trimmed to its drawn
+ * pixels. `box` is the object's own box in the trimmed still (its `frame`, shadow aside), and `anchor`, when asked, where a
+ * point inside it lands, both in the still's pixels.
+ */
+async function captureObject(page, spec) {
+  const measured = await page.evaluate(
+    async ({ target, frame, hide, anchor, room }) => {
+      const element = document.querySelector(target);
+      if (!(element instanceof Element)) throw new Error(`No element matches "${target}".`);
+      element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      const style = document.createElement("style");
+      style.id = "share-object-only";
+      style.textContent = [
+        "html, body { background: transparent !important; }",
+        "body * { visibility: hidden !important; transition: none !important; animation: none !important; }",
+        `${target}, ${target} * { visibility: visible !important; }`,
+        ...hide.map((selector) => `${selector}, ${selector} * { visibility: hidden !important; }`),
+      ].join("\n");
+      document.head.append(style);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      const box = element.getBoundingClientRect();
+      const clip = {
+        x: Math.max(0, Math.floor(box.left - room)),
+        y: Math.max(0, Math.floor(box.top - room)),
+        right: Math.min(innerWidth, Math.ceil(box.right + room)),
+        bottom: Math.min(innerHeight, Math.ceil(box.bottom + room)),
+      };
+      const framed = [...document.querySelectorAll(frame)].map((part) => part.getBoundingClientRect());
+      if (!framed.length) throw new Error(`No element matches "${frame}".`);
+      const edges = {
+        left: Math.min(...framed.map((rect) => rect.left)),
+        top: Math.min(...framed.map((rect) => rect.top)),
+        right: Math.max(...framed.map((rect) => rect.right)),
+        bottom: Math.max(...framed.map((rect) => rect.bottom)),
+      };
+      const own = { x: edges.left - clip.x, y: edges.top - clip.y, width: edges.right - edges.left, height: edges.bottom - edges.top };
+      let point = null;
+      if (anchor) {
+        const marker = document.createElement("span");
+        marker.style.cssText = `position: absolute; left: ${anchor.left}; top: ${anchor.top}; width: 0; height: 0;`;
+        document.querySelector(anchor.within).append(marker);
+        const mark = marker.getBoundingClientRect();
+        point = { x: mark.left - clip.x, y: mark.top - clip.y };
+        marker.remove();
+      }
+      return { clip: { x: clip.x, y: clip.y, width: clip.right - clip.x, height: clip.bottom - clip.y }, own, point };
+    },
+    { target: spec.target, frame: spec.frame ?? spec.target, hide: spec.hide ?? [], anchor: spec.anchor ?? null, room: OBJECT_ROOM },
+  );
+  const raw = await page.screenshot({ clip: measured.clip, omitBackground: true });
+  await page.evaluate(() => document.querySelector("#share-object-only")?.remove());
+
+  // Trim to the drawn pixels; an object that reaches the shot's edge has lost part of its shadow.
+  const trimmed = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+    let [left, top, right, bottom] = [width, height, -1, -1];
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        if (data[(y * width + x) * 4 + 3] < 3) continue;
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+    }
+    if (right < 0) return { empty: true };
+    const out = document.createElement("canvas");
+    [out.width, out.height] = [right - left + 1, bottom - top + 1];
+    out.getContext("2d").drawImage(canvas, left, top, out.width, out.height, 0, 0, out.width, out.height);
+    return { left, top, touches: left === 0 || top === 0 || right === width - 1 || bottom === height - 1, png: out.toDataURL("image/png").split(",")[1] };
+  }, raw.toString("base64"));
+  if (trimmed.empty) throw new Error(`${spec.file}: nothing was drawn at "${spec.target}".`);
+  if (trimmed.touches) console.warn(`${spec.file}: the object reaches the edge of its shot; its shadow may be cut.`);
+  const inStill = ({ x, y }) => ({ x: Math.round(x * OBJECT_SCALE - trimmed.left), y: Math.round(y * OBJECT_SCALE - trimmed.top) });
+  const box = { ...inStill(measured.own), width: Math.round(measured.own.width * OBJECT_SCALE), height: Math.round(measured.own.height * OBJECT_SCALE) };
+  return { png: Buffer.from(trimmed.png, "base64"), box, anchor: measured.point && inStill(measured.point) };
 }
 
 await mkdir(new URL(`../${SHARE_ASSET_DIR}`, import.meta.url), { recursive: true });
@@ -177,34 +271,27 @@ try {
     await saveSharePng(name, spec, Buffer.from(combinedBase64, "base64"), { shadowPadX: metrics.padX * 2 });
   }
 
-  // Convert each featured case study's WebP screenshot to a crisp 2x PNG for Satori/resvg.
-  await page.setContent("<!doctype html><html><body></body></html>");
+  // The objects, each where it lives on its page. Three device pixels to one, so a card can draw it larger than the page does.
+  const objectContext = await browser.newContext({
+    colorScheme: "light",
+    reducedMotion: "reduce",
+    deviceScaleFactor: OBJECT_SCALE,
+    viewport: { width: 1440, height: 1000 },
+  });
+  const objectPage = await objectContext.newPage();
+  let at = null;
   for (const [name, spec] of Object.entries(expected)) {
-    if (spec.kind !== "screenshot") continue;
-    const webpBytes = await readFile(new URL(`../${spec.source}`, import.meta.url));
-    const pngBase64 = await page.evaluate(
-      async ({ b64, maxWidth }) => {
-        const img = await new Promise((resolve, reject) => {
-          const el = new Image();
-          el.onload = () => resolve(el);
-          el.onerror = reject;
-          el.src = `data:image/webp;base64,${b64}`;
-        });
-        const scale = Math.min(1, maxWidth / img.naturalWidth);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.naturalWidth * scale);
-        canvas.height = Math.round(img.naturalHeight * scale);
-        const ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL("image/png").split(",")[1];
-      },
-      { b64: webpBytes.toString("base64"), maxWidth: 1080 },
-    );
-
-    await saveSharePng(name, spec, Buffer.from(pngBase64, "base64"));
+    if (spec.kind !== "object") continue;
+    if (at !== spec.path) {
+      await objectPage.goto(`${base}${spec.path}`, { waitUntil: "networkidle" });
+      await objectPage.evaluate(() => document.fonts.ready);
+      at = spec.path;
+    }
+    await objectPage.locator(spec.ready ?? spec.target).first().waitFor({ state: "attached" });
+    const shot = await captureObject(objectPage, spec);
+    await saveSharePng(name, spec, shot.png, { box: shot.box, ...(shot.anchor ? { anchor: shot.anchor } : {}) });
   }
+  await objectContext.close();
 
   const manifest = { version: RENDER_VERSION, assets: assetsOut };
   await writeFile(new URL(`../${SHARE_MANIFEST_PATH}`, import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);

@@ -12,7 +12,7 @@ const floor = 13;
 
 const problems = [];
 
-// The passes and panels scale: every --type-* token tokens.css defines, at every width it is set for.
+// The scale: every --type-* token tokens.css defines, at every width it is set for.
 // A token is a px size of at least the floor, or a clamp() whose least size is at least the floor.
 const typeTokens = new Set();
 readFileSync(new URL("tokens.css", dir), "utf8").split("\n").forEach((line, index) => {
@@ -22,11 +22,20 @@ readFileSync(new URL("tokens.css", dir), "utf8").split("\n").forEach((line, inde
   const least = Number(value.trim().match(/^(?:clamp\(\s*)?(\d*\.?\d+)px/)?.[1]);
   if (!(least >= floor)) problems.push(`tokens.css:${index + 1} ${name}: ${value.trim()} is not a px size or clamp() of at least ${floor} px`);
 });
-if (typeTokens.size < 12) problems.push(`tokens.css defines ${typeTokens.size} --type-* tokens; the scale has twelve`);
+// The scale's steps, by name (DESIGN.md "Type"). A step added to or taken from tokens.css is added to or taken from this
+// list in the same change, so the count always follows the tokens. Close-out retires the steps only the old surfaces read.
+const scale = [
+  "heading", "opening", "title", "section", "panel", "employer", "figure", "prose", "lede", "lead", "quote",
+  "row", "hello", "name", "link", "body", "ui", "small", "label",
+].map((step) => `--type-${step}`);
+const missing = scale.filter((name) => !typeTokens.has(name));
+const extra = [...typeTokens].filter((name) => !scale.includes(name));
+if (missing.length) problems.push(`tokens.css lacks ${missing.join(", ")}, which the scale names`);
+if (extra.length) problems.push(`tokens.css defines ${extra.join(", ")}, which the scale in verify-type-scale.mjs does not name`);
 
 /**
  * A staff pass is drawn in em of its card's width ÷ 14.5 (pass.css), so it prints the same at any card width. Its em is
- * the card's width ÷ 14.5, its sizes are 1 em or more (the 404's 184 px visitor pass, #470, has the smallest em, 12.7 px),
+ * the card's width ÷ 14.5, its sizes are 1 em or more,
  * its small print is floored at the 13 px floor, and the band's name at 24 px, so it stays large text. Only pass.css may
  * size text this way.
  */

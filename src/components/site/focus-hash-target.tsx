@@ -26,6 +26,8 @@ export function FocusHashTarget() {
     };
     const hashOfUrl = () => decodeURIComponent(window.location.hash.slice(1));
     const onClick = (event: MouseEvent) => {
+      // A link whose own handler took over (a case study's return pill, which focuses the sentence it came from) owns focus.
+      if (event.defaultPrevented) return;
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
       if (!link) return;
       const id = decodeURIComponent(new URL(link.href, window.location.href).hash.slice(1));

@@ -153,9 +153,9 @@ test("dark mode smooths text to greyscale and light mode keeps the default", asy
   expect(smoothing).toBe(/-dark$/.test(testInfo.project.name) ? "antialiased" : "auto");
 });
 
-test("homepage sections sit 128 px apart on a wide screen and 88 px on a phone (R-03)", async ({ page }) => {
+test("homepage sections are spaced by the section gap: clamp(76px, 8.5vw, 120px), and 56 px on a phone (DESIGN.md \"Layout\")", async ({ page }) => {
   await page.goto("/");
   const width = page.viewportSize()!.width;
-  const padding = await page.locator("#main-content > section.section").first().evaluate((element) => getComputedStyle(element).paddingTop);
-  expect(padding).toBe(width >= 720 ? "128px" : "88px");
+  const padding = await page.locator("#main-content > section.section").first().evaluate((element) => Number.parseFloat(getComputedStyle(element).paddingTop));
+  expect(padding).toBeCloseTo(width <= 720 ? 56 : Math.min(120, Math.max(76, 0.085 * width)), 1);
 });

@@ -1,9 +1,10 @@
-import { hangingPassAside, shareCard, shareSize } from "@/app/share-card";
+import { hangingPass, innerCard, shareSize } from "@/app/share-card";
 import { roleStoryFor, roleStorySlugs } from "@/content/stretch/role-stories";
 import { hasLongEmployer } from "@/content/stretch/role-story";
+import { siteCopy } from "@/content/stretch/site-copy";
 import { notFound } from "next/navigation";
 
-export const alt = "Role story · Elias Bennett";
+export const alt = siteCopy.socialImage.roleStoryAlt;
 export const size = shareSize;
 export const contentType = "image/png";
 
@@ -11,27 +12,17 @@ export function generateStaticParams() {
   return roleStorySlugs.map((slug) => ({ slug }));
 }
 
-/** The Role story's card: its employer's panel field and ink, the name and role at the left, and its hanging pass at the right. */
+/** A Role story's card: its employer's field and ink, its pass hanging at the left, the employer and role at the right. */
 export default async function RoleStoryImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) notFound();
-  const { field, ink } = story.panel;
-
-  // A long employer wraps cleanly inside the left column rather than colliding with the pass or clipping.
-  const employerSize = hasLongEmployer(story) ? 62 : story.employer.length > 10 ? 104 : 124;
-
-  return shareCard({
-    field,
-    ink,
-    children: (
-      <div style={{ display: "flex", flexDirection: "column", rowGap: 18 }}>
-        <div style={{ display: "flex", fontSize: employerSize, lineHeight: 0.98, letterSpacing: -2.6 }}>
-          {story.employer}
-        </div>
-        <div style={{ display: "flex", fontSize: 42, lineHeight: 1.15 }}>{story.role}</div>
-      </div>
-    ),
-    aside: await hangingPassAside(`pass-${slug}.png`),
+  return innerCard({
+    ...story.panel,
+    object: await hangingPass(slug, -2),
+    name: story.employer,
+    // A long employer breaks over three lines in the column's measure.
+    size: hasLongEmployer(story) ? 52 : 56,
+    line: story.role,
   });
 }

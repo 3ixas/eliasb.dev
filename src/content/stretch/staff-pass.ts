@@ -73,6 +73,19 @@ export const unbrokenEnds = (dates: string) => dates.replace(/ (?=\d)/g, "\u00a0
 /** What a pass says its status is: "Valid · present" while the job is current, otherwise "Returned". */
 export const passStatus = (state: PassState) => (state === "current" ? currentPassStatus : "Returned");
 
+/** How many things there are to find on the site: a pass's back has a socket for each. */
+export const findCount = 7;
+
+/** A pass's dates as its two ends, as its back prints them under the holes: "Jul 2025 – now" is "Jul 2025" and "now". */
+export const dateEnds = (dates: string): readonly [string, string] => {
+  const [from = "", to = ""] = dates.split(/\s+–\s+/);
+  return [from, to];
+};
+
+/** What a pass's back holds, for assistive technology (its description): from its dates, and how many things are found. */
+export const passBackNote = (from: string, to: string, found: number | string) =>
+  `On its back: a hole punched for each month, ${from} to ${to}, and sockets for the ${findCount} things to find on this site, ${found} found.`;
+
 /** Only a current pass shows a status; a returned one has the "Returned" stamp, and its dates line already says when it ended. */
 export const currentPassStatus = "Valid · present";
 

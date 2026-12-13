@@ -1,0 +1,162 @@
+/*
+ * The ground every passes-and-pictures surface stands on (docs/design/DESIGN.md "Section headings" and "Motion"; Take D 1):
+ * the section heading, scroll assembly and the held scene, from the prototype (docs/review/2026-12-04-takes/take-d/take.css).
+ *
+ * Scroll assembly: ScrollAssembly writes --a, 0 to 1, on each [data-asm] element as it climbs the screen, and
+ * `data-asm-state="assembling"` only mid-assembly. Everything here reads var(--a, 1), so without script, before it runs
+ * and with reduced motion each part is in its end state from the first frame.
+ *
+ * Every page loads it (site-document.tsx): Say hello, which ends every page, opens with a section heading, and the
+ * header's menu draws each section with its miniature.
+ */
+
+/* ---- The section heading ---- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.26em;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: var(--type-heading);
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+  /* It rises 14 px into place as it assembles. */
+  transform: translateY(calc((1 - var(--a, 1)) * 14px));
+}
+
+.section-heading__mark {
+  position: relative;
+  flex: none;
+  align-self: baseline;
+  width: 1.04em;
+  height: 0.78em;
+}
+
+.section-heading__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.section-heading__words {
+  display: block;
+  min-width: 0;
+  /* The words ink in from the left once the drawing is under way. */
+  --ink-in: clamp(0, calc((var(--a, 1) - 0.22) / 0.78), 1);
+}
+
+.section-heading[data-asm-state="assembling"] .section-heading__words {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--ink-in) * 140% - 40%), transparent calc(var(--ink-in) * 140%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--ink-in) * 140% - 40%), transparent calc(var(--ink-in) * 140%));
+}
+
+/* The drawing comes together a piece at a time, in the order each piece's --k gives, only while it assembles: whole,
+   without script and with reduced motion every piece is simply there. The stagger lets the week's seventh day (--k 6)
+   arrive by --a 1, so nothing jumps as the heading turns whole. */
+.section-heading .mark {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.section-heading[data-asm-state="assembling"] .mark {
+  --m: clamp(0, calc(var(--a, 1) * 3 - var(--k, 0) * 0.33), 1);
+  opacity: var(--m);
+  transform: translateY(calc((1 - var(--m)) * -7px)) scale(calc(0.78 + var(--m) * 0.22));
+}
+
+/* The miniatures' colours: each subject's field, lifted a step in dark where the field would sink into the page. */
+.mark--tile {
+  stroke: var(--page);
+  stroke-width: 1.6;
+}
+.mark--bnp { fill: light-dark(#00965e, #2fbf80); }
+.mark--joveen { fill: light-dark(#2c2c34, #55556a); }
+.mark--optegra { fill: light-dark(#07535b, #0f7f8a); }
+.mark--threshold { fill: #c58f5e; }
+.mark--argus { fill: #4f86f7; }
+.mark--flowtime { fill: light-dark(#2a211b, #8a6a55); }
+.mark--strand-0 { fill: light-dark(#007680, #4fc4cd); }
+.mark--strand-1 { fill: light-dark(#00965e, #3ecf8e); }
+.mark--strand-2 { fill: light-dark(#c58f5e, #e3b083); }
+.mark--day { fill: color-mix(in srgb, var(--ink) 34%, transparent); }
+.mark--today { fill: var(--ink); }
+.mark--envelope :is(rect, path) {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Where you are: under the section being read, a cobalt line beneath its drawing, as the header marks it. */
+.section-heading__mark::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -0.17em;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--out);
+}
+
+.section-heading[data-here] .section-heading__mark::after {
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .section-heading {
+    gap: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading__mark::after {
+    transition: none;
+  }
+}
+
+/* The drawings keep their shapes in the system's colours: the pieces in text colour, parted by the page's, and the line highlighted. */
+@media (forced-colors: active) {
+  .mark,
+  .mark * {
+    fill: CanvasText;
+  }
+  .mark--tile {
+    stroke: Canvas;
+  }
+  .mark--envelope :is(rect, path) {
+    fill: none;
+    stroke: CanvasText;
+  }
+  .section-heading__mark::after {
+    background: Highlight;
+  }
+}
+
+/* ---- The held scene ---- */
+
+/* From 1025 px with motion, once the boot script has said script runs: the scene sticks while the page scrolls through
+   0.8 of a screen of room. Decided before paint, so the room never arrives late and moves nothing. */
+.hold__room {
+  display: none;
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  :root[data-script] .hold__scene {
+    position: sticky;
+    top: var(--hold-top, 64px);
+  }
+  :root[data-script] .hold__room {
+    display: block;
+    height: 80vh;
+  }
+}

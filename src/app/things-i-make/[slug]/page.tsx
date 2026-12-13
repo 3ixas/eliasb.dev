@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../../story.css";
+import "../../objects.css";
+import "../../role-story.css";
+import "../../story-finds.css";
+import "../../case-study.css";
 import { CaseStudyPage } from "@/components/site/case-study";
 import { pageTitle, siteName } from "@/content/site";
 import { projects } from "@/content/projects";

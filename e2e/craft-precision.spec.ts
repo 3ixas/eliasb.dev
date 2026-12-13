@@ -6,21 +6,20 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
-const wide = (page: Page) => width(page) >= 1180;
 
 // Interrupting a closer look retired with the closer looks in #420; a panel's interrupted arrival is parts.spec's.
 
 test.describe("Nothing is blank", () => {
   test("the first screen of the Work archive has its screenshots", async ({ page }) => {
     await page.goto("/things-i-make");
-    const shots = page.locator(".archive__grid .project__shot img");
-    expect(await shots.count()).toBeGreaterThan(2);
-    for (const shot of (await shots.all()).slice(0, 3)) await expect(shot).toHaveAttribute("loading", "eager");
+    const shots = page.locator("#threshold .plate__shot");
+    await expect(shots).toHaveCount(3);
+    for (const shot of await shots.all()) await expect(shot).toHaveAttribute("loading", "eager");
   });
 
   test("an expanded screenshot has started loading before it opens, and opens on the picture", async ({ page }) => {
-    await page.goto("/things-i-make/threshold");
-    const button = page.locator(".case-stage .zoom").first();
+    await page.goto("/things-i-make/argus-risk");
+    const button = page.locator(".scene--shot .zoom").first();
     await expect.poll(() => button.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     const dialog = page.locator(".zoom__dialog").first();
     await expect(dialog.locator("img")).toHaveCount(0);
@@ -36,8 +35,8 @@ test.describe("Nothing is blank", () => {
   });
 
   test("opening waits for the image to decode, even for a click with nothing before it", async ({ page }) => {
-    await page.goto("/things-i-make/threshold");
-    const button = page.locator(".case-stage .zoom").first();
+    await page.goto("/things-i-make/argus-risk");
+    const button = page.locator(".scene--shot .zoom").first();
     await expect.poll(() => button.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     // A click from assistive technology: no pointer or focus first, so nothing has asked for the large image yet.
     await button.evaluate((element) => {
@@ -61,9 +60,9 @@ test.describe("Nothing is blank", () => {
     expect(calls.indexOf("decode")).toBeLessThan(calls.indexOf("showModal"));
   });
 
-  test("a full-column screenshot asks for a full-column file", async ({ page }) => {
+  test("a full-width scene's screenshot asks for a full-width file", async ({ page }) => {
     await page.goto("/work/optegra");
-    await expect(page.locator(".story-fig .zoom img").first()).toHaveAttribute("sizes", "(min-width: 1260px) 840px, (min-width: 720px) 64vw, 100vw");
+    await expect(page.locator(".essay .homepage__shot")).toHaveAttribute("sizes", "(max-width: 1024px) 90vw, 1100px");
   });
 
   test("the site declares a touch icon", async ({ page }) => {
@@ -102,11 +101,11 @@ test.describe("Reading on a phone", () => {
     });
   }
 
-  test("a role and its dates on a Work panel each stay whole", async ({ page }) => {
+  test("a role and its dates on a Work picture each stay whole", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const parts = page.locator("#work .panel__meta span");
-    expect(await parts.count()).toBeGreaterThan(0);
+    const parts = page.locator("#work .plate__meta span");
+    await expect(parts).toHaveCount(6);
     for (const part of await parts.all()) {
       const lines = await part.evaluate((element) => new Set([...element.getClientRects()].map((rect) => Math.round(rect.top))).size);
       expect(lines).toBe(1);
@@ -115,25 +114,10 @@ test.describe("Reading on a phone", () => {
 
   test("prose and row lines avoid a lone last word", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
-    await expect(page.locator(".story .prose p").first()).toHaveCSS("text-wrap-style", "pretty");
-    // The 404's suggestions are rows of the shared part since #419.
+    await expect(page.locator(".essay__prose p").first()).toHaveCSS("text-wrap-style", "pretty");
+    // The 404's list gives each section a line.
     await page.goto("/nothing-here");
-    await expect(page.locator("main .row__line").first()).toHaveCSS("text-wrap-style", "pretty");
-  });
-
-  test("the greeting is a 44 px target on a phone", async ({ page }) => {
-    test.skip(wide(page) || width(page) >= 900, "On a wide screen it is not a button");
-    test.skip(width(page) < 400, "Under 400 px the greeting is not shown");
-    await page.goto("/");
-    const greeting = page.locator(".greeting");
-    const hits = await greeting.evaluate((element) => {
-      const box = element.getBoundingClientRect();
-      const x = box.left + box.width / 2;
-      const inside: number[] = [];
-      for (let y = box.top - 12; y <= box.bottom + 20; y++) if (document.elementFromPoint(x, y) === element) inside.push(y);
-      return inside.length;
-    });
-    expect(hits).toBeGreaterThanOrEqual(44);
+    await expect(page.locator(".not-found__row-line").first()).toHaveCSS("text-wrap-style", "pretty");
   });
 });
 
@@ -172,13 +156,13 @@ test.describe("Colour", () => {
     return 0.2126 * x + 0.7152 * y + 0.0722 * z;
   };
 
-  test("a to-scale figure's before side holds 3:1 on its panel", async ({ page }) => {
+  test("a to-scale figure's before side holds 3:1 on its field", async ({ page }) => {
     await page.goto("/work/bnp-paribas");
-    const bar = page.locator('section#what-changed .measure--days[data-side="before"] i').first();
+    const bar = page.locator('.scene--six .measure--days[data-side="before"] i').first();
     await bar.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     const colours = await bar.evaluate((element) => {
       const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-      const field = getComputedStyle(element.closest(".panel")!).backgroundColor;
+      const field = getComputedStyle(element.closest(".field")!).backgroundColor;
       // The bar is painted over the panel, so a translucent bar is read as the colour it composites to there.
       const pixel = (...layers: string[]) => {
         for (const colour of layers) {

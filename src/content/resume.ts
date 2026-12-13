@@ -11,8 +11,10 @@
 import { featuredProjects, featuredSlugs, projects } from "./projects.ts";
 import { profile } from "./site.ts";
 import { opening } from "./stretch/opening.ts";
+import type { RoleStorySlug } from "./stretch/role-story.ts";
 import { roleStories, roleStorySlugs } from "./stretch/role-stories.ts";
 import { passRecords } from "./stretch/staff-pass.ts";
+import { thingsPictures } from "./stretch/things-pictures.ts";
 
 /** The public address the PDF's links point at; the page links to its own paths. */
 export const resumeOrigin = "https://www.eliasb.dev";
@@ -25,6 +27,8 @@ export const resumeCopy = {
   description: "My résumé on one page: my roles at BNP Paribas, Joveen and Optegra, three projects, awards, skills and education.",
   download: "Download PDF",
   sections: { experience: "Experience", projects: "Selected projects", awards: "Awards", skills: "Skills", education: "Education" },
+  /** Under Argus Risk's tag, on screen only (D7): the tag's figures are the stream's, not data. */
+  illustrative: thingsPictures.argus.mark,
 } as const;
 
 /** Education is not on the site anywhere else; Elias checks these on the pull request. */
@@ -49,8 +53,9 @@ export type ResumeSheet = {
   location: string;
   contacts: readonly ResumeLink[];
   summary: string;
-  experience: readonly { role: string; employer: string; dates: string; results: readonly string[]; story: ResumeLink }[];
-  projects: readonly { name: string; outcome: string; meta: string; study: ResumeLink }[];
+  /** `slug` and `object` are the subject and its object's name (#591): the object is on screen only, so not in resumeText. */
+  experience: readonly { slug: RoleStorySlug; object: string; role: string; employer: string; dates: string; results: readonly string[]; story: ResumeLink }[];
+  projects: readonly { slug: string; object: string; name: string; outcome: string; meta: string; study: ResumeLink }[];
   awards: readonly { label: string; detail: string }[];
   skills: readonly { group: string; items: string }[];
   education: readonly { school: string; course: string; dates: string }[];
@@ -76,6 +81,8 @@ export function resumeSheet(): ResumeSheet {
     experience: roleStorySlugs.map((slug) => {
       const story = roleStories[slug];
       return {
+        slug,
+        object: passRecords[slug].short,
         role: story.role,
         employer: story.employer,
         dates: story.dates,
@@ -84,8 +91,8 @@ export function resumeSheet(): ResumeSheet {
       };
     }),
     // A featured project always has a case study (catalogueProblems).
-    projects: featuredProjects(projects, featuredSlugs).flatMap(({ name, outcome, type, year, links: { caseStudy } }) =>
-      caseStudy ? [{ name, outcome, meta: `${type} · ${year}`, study: { label: `${siteHost}${caseStudy}`, href: caseStudy } }] : [],
+    projects: featuredProjects(projects, featuredSlugs).flatMap(({ slug, name, outcome, type, year, links: { caseStudy } }) =>
+      caseStudy ? [{ slug, object: name, name, outcome, meta: `${type} · ${year}`, study: { label: `${siteHost}${caseStudy}`, href: caseStudy } }] : [],
     ),
     awards: passRecords["bnp-paribas"].pins?.map(({ label, detail }) => ({ label, detail })) ?? [],
     skills,

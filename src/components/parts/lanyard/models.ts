@@ -8,7 +8,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 export const em = 1 / 14.5;
 /** The card's thickness against its width: a CR80 card is 0.76 mm on 54 mm. */
 const THICKNESS = 0.76 / 54;
-/** The card's material slots: its printed face, its plain back and its edge. */
+/** The card's material slots: its printed face, its printed back and its edge. */
 export const FACE = 0;
 export const BACK = 1;
 export const EDGE = 2;
@@ -37,9 +37,14 @@ export function cardGeometry(height: number) {
   const position = geometry.getAttribute("position");
   const uv = geometry.getAttribute("uv");
   for (let i = lids.start + half; i < lids.start + lids.count; i++) uv.setXY(i, position.getX(i) + width / 2, (position.getY(i) + height / 2) / height);
+  // The back is printed too, read from behind, so its print runs the other way across.
+  for (let i = lids.start; i < lids.start + half; i++) uv.setXY(i, width / 2 - position.getX(i), (position.getY(i) + height / 2) / height);
   uv.needsUpdate = true;
   return geometry;
 }
+
+/** How far the face and the back are from the card's middle, in card widths. */
+export const FACE_Z = THICKNESS / 2;
 
 function roundedRect(shape: Shape, x: number, y: number, w: number, h: number, r: number) {
   shape.moveTo(x + r, y);

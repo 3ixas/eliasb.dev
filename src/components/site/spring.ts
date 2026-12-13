@@ -1,9 +1,9 @@
 /**
  * The site's spring module: `spring(bounce, duration)` returns a CSS `linear()`
  * curve, so a spring needs no motion library in the browser (ADR 0004, amended
- * by ADR 0005). No surface plays it today: a Staff pass's hover lean plays the
- * CSS `--spring` curve (tokens.css, pass.css). `scripts/verify-springs.mjs`
- * checks this module against Motion's `spring`, so it is ready for future use.
+ * by ADR 0005). A flat Staff pass springs home on it (signature-springs.ts);
+ * its hover lean still plays the CSS `--spring` curve (tokens.css, pass.css).
+ * `scripts/verify-springs.mjs` checks this module against Motion's `spring`.
  *
  * This module has no imports so `scripts/verify-springs.mjs` can load it.
  */
