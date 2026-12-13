@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Turnable } from "@/components/parts/turnable";
 import { usePictureCommands, useRing } from "@/components/site/case-study-picture";
+import { useReady } from "@/components/site/story-finds";
 import { caseStudyPictures } from "@/content/stretch/case-study-pictures";
 import { breakMinutes, flowtimeBreakCopy as copy, focusRange, pomodoro } from "@/content/stretch/flowtime-break";
 
@@ -44,6 +45,8 @@ export function FlowtimePicture() {
   const [focus, setFocus] = useState<number>(focusRange.start);
   const [arrival, setArrival] = useState<"waiting" | "sweeping" | "swept">("waiting");
   const [lit, ring] = useRing<"dial">();
+  // Without script the slider is held still at the figures the server drew.
+  const ready = useReady();
   const field = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const tween = useRef(0);
@@ -135,6 +138,7 @@ export function FlowtimePicture() {
               max={focusRange.max}
               step={1}
               value={focus}
+              disabled={!ready}
               aria-valuetext={copy.valueText(focus, rest)}
               onChange={(event) => {
                 moved.current = true;

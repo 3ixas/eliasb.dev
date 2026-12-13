@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { pageTitle } from "../src/content/site";
+import { findKeys } from "../src/content/stretch/finds";
 import { howIWork } from "../src/content/stretch/how-i-work";
 import { passName } from "../src/content/stretch/pass-name";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
@@ -128,6 +129,12 @@ for (const slug of roleStorySlugs) {
         await objectOf(page, slug).click();
         await expect(pass(page)).toHaveAccessibleDescription(/, 1 found\.$/);
         expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("eb-visit") ?? "{}").found)).toEqual(["file"]);
+        // Brought back by the browser's Back, the page reads the visit again and keeps what another page found since.
+        await page.evaluate((found) => {
+          sessionStorage.setItem("eb-visit", JSON.stringify({ found, paths: 0, flags: 0 }));
+          window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+        }, findKeys.slice(0, 3));
+        await expect(pass(page)).toHaveAccessibleDescription(/, 3 found\.$/);
         const { back } = roleStoryScenes["bnp-paribas"];
         const under = essay(page).locator('[data-under="loader"] > .under');
         await expect(under.locator(".under__h")).toHaveText(back.heading);

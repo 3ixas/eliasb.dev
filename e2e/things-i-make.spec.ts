@@ -156,6 +156,30 @@ test.describe("Things I make", () => {
     await expect(tags.nth(2).locator("b")).toHaveText(formatUsd(unrealisedUsd(next)));
   });
 
+  test("New event goes round Argus Risk's prices in turn, the oldest first, however fast it is pressed", async ({ page }) => {
+    const picture = plate(page, "argus-risk");
+    const status = picture.locator(".stream [role='status']");
+    const oldestFirst = [...argusPositions].sort((a, b) => b.age - a.age).map(({ symbol }) => symbol);
+    for (const symbol of [...oldestFirst, ...oldestFirst]) {
+      await picture.getByRole("button", { name: argusProvenanceCopy.newEvent, exact: true }).click();
+      await expect(status).toHaveText(new RegExp(`^${symbol.replace(".", "\\.")}:`));
+    }
+  });
+
+  test("reduced motion switched on mid-visit rests Threshold's link on its answer", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.reload();
+    await hydrated(page);
+    // The picture just coming on screen: the link is at its first step.
+    await plate(page, "threshold").evaluate(async (element) => {
+      window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - window.innerHeight + 40, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    await expect(plate(page, "threshold")).toHaveAttribute("data-step", "0");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(plate(page, "threshold")).toHaveAttribute("data-step", "2");
+  });
+
   test("Flowtime's slider starts on the 38-minute session and an 8-minute break, and the dial follows it by keyboard", async ({ page }) => {
     const range = slider(page);
     const dial = plate(page, "flowtime").locator(".dial");

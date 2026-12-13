@@ -641,6 +641,10 @@ html:has([data-site]) {
     top: 62px;
     right: var(--gutter);
     width: min(340px, calc(100vw - 2 * var(--gutter)));
+    /* On a short screen (a phone on its side, a zoomed window) the rows scroll within the menu, so each stays in reach. */
+    max-height: calc(100dvh - 62px - 12px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 8px;
     border-radius: 24px;
     background-color: var(--paper);

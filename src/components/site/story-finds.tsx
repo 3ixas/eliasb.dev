@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 
 /*
@@ -27,10 +27,11 @@ const pressKeys = (press: () => void) => (event: KeyboardEvent) => {
 /** A status line: set to "" then the words on the next frame, so the same words are read again. */
 export function useSaid(): [string, (words: string) => void] {
   const [said, setSaid] = useState("");
-  const say = (words: string) => {
+  // The same function for the component's life, so an effect that says something does not start over at each draw.
+  const say = useCallback((words: string) => {
     setSaid("");
     requestAnimationFrame(() => setSaid(words));
-  };
+  }, []);
   return [said, say];
 }
 

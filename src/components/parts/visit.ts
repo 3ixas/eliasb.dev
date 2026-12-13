@@ -43,6 +43,16 @@ function write(next: Visit) {
   listeners.forEach((listener) => listener());
 }
 
+// A page brought back by the browser's Back kept the visit it left with, and another page may have added to it since:
+// read the stored visit again, so what is found here next adds to it.
+if (typeof window !== "undefined") {
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    current = null;
+    listeners.forEach((listener) => listener());
+  });
+}
+
 /** Calls `listener` whenever the visit changes; returns the way to stop. */
 export function subscribeVisit(listener: () => void) {
   listeners.add(listener);

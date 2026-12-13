@@ -241,6 +241,24 @@ test.describe("The menu", () => {
     for (const link of await nav(page).getByRole("link").all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 
+  test("on a short screen the rows scroll within the menu, so the keyboard reaches the last", async ({ page }) => {
+    const height = 280;
+    await page.setViewportSize({ width: page.viewportSize()!.width, height });
+    await menuButton(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
+    await expect
+      .poll(async () => {
+        const box = (await nav(page).boundingBox())!;
+        return box.y + box.height;
+      })
+      .toBeLessThanOrEqual(height);
+    await page.keyboard.press("Shift+Tab");
+    const last = nav(page).getByRole("link").last();
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport({ ratio: 1 });
+  });
+
   test("holds focus while open, closes on Escape and gives focus back", async ({ page }) => {
     await menuButton(page).focus();
     await page.keyboard.press("Enter");
