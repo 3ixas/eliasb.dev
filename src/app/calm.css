@@ -1403,7 +1403,7 @@
   font-weight: 400;
   line-height: 1.45;
 }
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.iris-fig__v span, .route-chip) {
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
   color: var(--prose);
 }
 :root[data-v="1"] body:has(.opening) :is(.pics__one, .iris-fig__v) b {
