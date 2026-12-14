@@ -166,6 +166,9 @@ function JoveenPlate() {
             {phone && <Image className="plate__shot plate__shot--phone" src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} sizes="(max-width: 1024px) 24vw, 14vw" />}
             <div className="jt" role="img" aria-label={filmstrip.description}>
               <Filmstrip frames={10} whole={6} />
+              <span className="jt__k calm-on" aria-hidden="true">
+                {passRecords.joveen.headline.label}
+              </span>
               <b className="jt__v" aria-hidden="true">
                 {filmstrip.value}
               </b>

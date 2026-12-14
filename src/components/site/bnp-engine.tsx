@@ -129,8 +129,10 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats:
   const part = count - whole;
   const shown = Math.min(run.walks.length, Math.ceil(count));
   if (shown > 0) {
+    // A page may ask for fainter walks (`--walk-ink`, the calm climb's pale fields), so the price and readout lead.
+    const faint = Number.parseFloat(style.getPropertyValue("--walk-ink")) || 1;
     const stride = Math.max(1, Math.ceil(shown / 220));
-    line(shown <= 12 ? 0.6 : shown <= 120 ? 0.32 : 0.2, shown <= 12 ? 1.4 : 1);
+    line((shown <= 12 ? 0.6 : shown <= 120 ? 0.32 : 0.2) * faint, shown <= 12 ? 1.4 : 1);
     for (let walk = 0; walk < shown; walk += stride) {
       const upto = walk === whole && part > 0 ? Math.floor(part * SIM.steps) : SIM.steps;
       trace(run.walks[walk], upto, shown > 120 ? 2 : 1);
@@ -138,7 +140,7 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats:
     const done = Math.max(1, whole);
     const ends = run.ends.slice(0, done);
     if (whole >= 10) {
-      line(0.95, 1.8);
+      line(0.95 * faint, 1.8);
       for (const walk of stats.featured) trace(run.walks[walk], SIM.steps, 1);
     }
     // Endpoints, a dot for every one, two or ten walks, stacked in bands at the right edge.
@@ -170,6 +172,16 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats:
     context.globalAlpha = 1;
     context.font = `600 13px ${style.fontFamily}`;
     context.textAlign = "right";
+    // A page may set the label on a backing in its field's colour (`--price-back`), clear of the walks under it.
+    const back = style.getPropertyValue("--price-back").trim();
+    if (back && back !== "rgba(0, 0, 0, 0)") {
+      const label = context.measureText(copy.price).width;
+      context.fillStyle = back;
+      context.beginPath();
+      context.roundRect(padL + plotW - 6 - label - 6, mean - 8 - 14, label + 12, 20, 4);
+      context.fill();
+      context.fillStyle = ink;
+    }
     context.fillText(copy.price, padL + plotW - 6, mean - 8);
   }
   context.globalAlpha = 0.9;

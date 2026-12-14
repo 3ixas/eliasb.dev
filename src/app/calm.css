@@ -1219,7 +1219,7 @@
   left: clamp(16px, var(--x, calc(100% - 74px)), calc(100% - var(--tile-size) - 16px));
 }
 /* Every tile rests in its field's bottom right corner, clear of the one thing the field shows. */
-:root[data-v="1"] body .plate__pic:not(.plate__pic--bnp) > .handle:not([aria-expanded="true"]) {
+:root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
   --x: 100% !important;
   --y: 100% !important;
 }
@@ -1555,4 +1555,132 @@
   :root[data-v="1"] .story-open__rail.pass-rail {
     padding-bottom: 72px;
   }
+}
+
+/* ======== Pale fields, the last loud parts (run 10) ======== */
+
+/* ---- BNP Paribas: fainter walks, so the price and readout lead; "One price" on a backing in the field's colour; the
+   tile in the field's bottom right corner like every other, the plot ending short of it ---- */
+
+/* The canvas reads both: a registered colour resolves the field's light-dark() to the colour it paints. */
+@property --price-back {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--bnp canvas {
+  --walk-ink: 0.55;
+  --price-back: var(--fc);
+}
+:root[data-v="1"] body .plate__pic--bnp .plate__sim {
+  right: calc(var(--tile-size) + 24px);
+}
+
+/* ---- Joveen: the field's one caption, its page-load figure with its own label, set like BNP's readout ---- */
+
+:root[data-v="1"] body .plate__pic .jt {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: var(--type-small);
+}
+:root[data-v="1"] body .plate__pic .jt__k {
+  font-weight: 500;
+  opacity: clamp(0, calc((var(--pl, 1) - 0.88) / 0.08), 1);
+}
+:root[data-v="1"] body .plate__pic .jt__v {
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Flowtime: in a pale field the dial has a light face (the page's ground), ink ticks, its focus arc in the
+   subject's terracotta and a small shadow, so it no longer outweighs the words. Full fields keep the dark face. ---- */
+
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial {
+  --dial-arc: light-dark(#b0623c, #e0a07c);
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.12));
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial__face {
+  fill: var(--page);
+  stroke: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial line {
+  stroke: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial :is(line.is-b, .dial__hand) {
+  stroke: var(--ink);
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial line.is-f {
+  stroke: var(--dial-arc);
+}
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial__hub {
+  fill: var(--dial-arc);
+  stroke: var(--page);
+}
+
+/* ---- Threshold's "Write it down first.": the pencil at the heading's start at the tile size, and the note only as
+   tall as the words it shows (the written page takes its place when pressed, so nothing reserves room for it). ---- */
+
+:root[data-v="1"] body .wd > h4 {
+  padding-right: 0;
+  padding-left: calc(var(--tile-size) + 4px);
+}
+:root[data-v="1"] body .wd .pencil {
+  top: calc(var(--note-title-h, 24px) / 2 - var(--tile-size) / 2);
+  right: auto;
+  left: -6px;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  padding: calc(var(--tile-size) * 0.14);
+}
+:root[data-v="1"] body .wd:not([data-written]) .writ__page,
+:root[data-v="1"] body .wd[data-written] .writ__said {
+  position: absolute;
+  inset: 0 0 auto;
+}
+:root[data-v="1"] body .writ {
+  position: relative;
+}
+
+/* ---- Off the clock: What I'm building now, its live dot and its source spaced like the other labels (the making
+   block's 2 px row gap was reaching the label's own row) ---- */
+
+:root[data-v="1"] body .otc__making .otc__now {
+  gap: 2px 10px;
+}
+
+/* ---- Off the clock's week on a phone: each cue keeps one line under its day ("Zone 2" was breaking in two), at the
+   small step, by giving the day its whole width ---- */
+
+:root[data-v="1"] body .otc__week-cue {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .otc__day {
+    padding-inline: 0;
+  }
+}
+
+/* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
+
+@media (max-width: 719.98px) {
+  :root[data-v="1"] .story-open__rail.pass-rail .pass {
+    --card: min(264px, calc((100vw - 80px) * 0.7));
+  }
+}
+
+/* ---- The header under a visitor's own text spacing (WCAG 1.4.12): the greeting gives way (its words may wrap) and
+   "Menu" keeps its width, so nothing pushes the page sideways ---- */
+
+:root[data-v="1"] .greeting {
+  min-width: 0;
+  flex-shrink: 1;
+}
+:root[data-v="1"] .greeting__words,
+:root[data-v="1"] .greeting__words > span {
+  min-width: 0;
+  white-space: normal;
+}
+:root[data-v="1"] .site-header__tools {
+  flex-shrink: 0;
 }
