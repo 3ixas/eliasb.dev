@@ -1,0 +1,232 @@
+/*
+ * Calm climb, crafted objects: Joveen's lightbox (src/components/site/lightbox-parts.tsx, hand.tsx). Only under the
+ * variant; elsewhere it is not shown and the baseline is `main` exactly. Its place on the ground is crafted.css's.
+ *
+ * Its build reads --a, scrubbed both ways: the lightbox settles (0 to 0.22), switches on (0.18 to 0.36), the strips
+ * slide on one after the other (0.32 to 0.56), the frames develop in order (0.52 to 0.87), the grease-pencil ring
+ * draws itself (0.86 to 0.94) and then the words (0.93 to 1). With reduced motion, or no script, it is whole.
+ */
+
+.lb {
+  display: none;
+}
+
+:root[data-v="1"] body .plate__pic--joveen :is(.plate__shot, .jl, .jt) {
+  display: none;
+}
+
+:root[data-v="1"] .lb--front {
+  --l1: clamp(0, calc(var(--a, 1) / 0.22), 1);
+  --l2: clamp(0, calc((var(--a, 1) - 0.18) / 0.18), 1);
+  --lr: clamp(0, calc((var(--a, 1) - 0.86) / 0.08), 1);
+  --lw: clamp(0, calc((var(--a, 1) - 0.93) / 0.07), 1);
+}
+
+:root[data-v="1"] .lb {
+  position: relative;
+  display: block;
+  aspect-ratio: 244 / 162;
+}
+:root[data-v="1"] .lb__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:root[data-v="1"] .lb--front {
+  opacity: clamp(0, calc(var(--l1) * 2.5), 1);
+  translate: 0 calc((1 - var(--l1)) * 48px);
+}
+
+/* Switched on: the diffuser brightens, its grid shows faintly through, the lamp lights. */
+:root[data-v="1"] .lb__on,
+:root[data-v="1"] .lb__lamp {
+  opacity: var(--l2);
+}
+:root[data-v="1"] .lb__grid {
+  stroke-opacity: calc(0.05 + var(--l2) * 0.08);
+}
+
+/* The strips slide on, the first from the left and then the second from the right. */
+:root[data-v="1"] .lb__strip {
+  --ls: clamp(0, calc((var(--a, 1) - 0.32 - var(--s) * 0.1) / 0.14), 1);
+  opacity: clamp(0, calc(var(--ls) * 3), 1);
+  translate: calc((1 - var(--ls)) * (var(--s) * 2 - 1) * 46px) calc((1 - var(--ls)) * -4px);
+}
+/* Each frame develops in its turn, out of the dark base. */
+:root[data-v="1"] .lb__frame {
+  --lf: clamp(0, calc((var(--a, 1) - 0.52 - var(--k) * 0.03) / 0.08), 1);
+}
+:root[data-v="1"] .lb__frame > svg {
+  opacity: var(--lf);
+}
+
+/* The grease pencil: the ring draws round frame 6, then the words are written a letter at a time. */
+:root[data-v="1"] .lb__ring path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--lr));
+  opacity: clamp(0, calc(var(--lr) * 40), 1);
+}
+:root[data-v="1"] .lb__words {
+  stroke-width: 2.3;
+}
+:root[data-v="1"] .lb__words path {
+  --lg: clamp(0, calc((var(--lw) - var(--g) * 0.78) / 0.22), 1);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--lg));
+  opacity: clamp(0, calc(var(--lg) * 40), 1);
+}
+
+/* In the dark, the diffuser lights the ground round it, held by its own falloff. */
+:root[data-v="1"] .lb__glow {
+  position: absolute;
+  inset: -16% -6% -24%;
+  background: radial-gradient(closest-side, rgb(236 242 255 / 0.17), rgb(236 242 255 / 0.07) 52%, rgb(236 242 255 / 0));
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .lb__glow,
+:root[data-v="1"][data-theme="dark"] .lb__glow {
+  opacity: var(--l2);
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .lb__cast,
+:root[data-v="1"][data-theme="dark"] .lb__cast {
+  opacity: 0.6;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .lb__glow {
+    inset: -14% 0 -22%;
+  }
+}
+
+/* The light: on a fine pointer with motion, a sheen runs across the film where the pointer is. */
+:root[data-v="1"] .lb__sheen {
+  position: absolute;
+  top: 8.6%;
+  left: 5.7%;
+  width: 81.2%;
+  height: 75.3%;
+  background: linear-gradient(104deg, rgb(255 255 255 / 0) calc(var(--lx, 0.5) * 100% - 16%), rgb(255 255 255 / 0.34) calc(var(--lx, 0.5) * 100%), rgb(255 255 255 / 0) calc(var(--lx, 0.5) * 100% + 16%));
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] [data-lit] .lb__sheen {
+    opacity: 1;
+  }
+}
+
+/* ---- The back: the underside, the cross-section card taped to it ---- */
+
+:root[data-v="1"] .xcard {
+  position: absolute;
+  top: 10%;
+  left: 11%;
+  width: min(62%, 400px);
+  padding: clamp(12px, 3.4cqi, 22px) clamp(12px, 3cqi, 20px) clamp(12px, 3cqi, 18px);
+  background: #f4f2ec;
+  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.2), 0 12px 20px -10px rgb(0 0 0 / 0.5);
+  rotate: -0.8deg;
+  color: #1a1a1f;
+  font-family: var(--sans);
+  font-size: clamp(13px, 2.1cqi, 14px);
+  line-height: 1.2;
+}
+:root[data-v="1"] .xcard__h {
+  margin: 0 0 0.7em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #1a1a1f;
+  font-family: var(--serif);
+  font-size: clamp(15px, 2.9cqi, 19px);
+}
+:root[data-v="1"] .xcard__bands {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root[data-v="1"] .xcard__bands li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46%;
+  gap: 10px;
+  align-items: center;
+}
+:root[data-v="1"] .xcard__name {
+  font-weight: 500;
+}
+/* Each band of the cross-section, drawn in pencil on the card: the front end's blocks, the API's modules moving
+   across, the database's rows. */
+:root[data-v="1"] .xcard__band {
+  display: block;
+  height: clamp(16px, 3.6cqi, 24px);
+  border: 1px solid rgb(26 26 31 / 0.7);
+  border-radius: 2px 5px 3px 4px;
+}
+:root[data-v="1"] .xcard__band--plain {
+  background:
+    repeating-linear-gradient(90deg, rgb(26 26 31 / 0.22) 0 14%, transparent 14% 20%) 4px 50% / calc(100% - 8px) 46% no-repeat,
+    #ecebe6;
+}
+:root[data-v="1"] .xcard__band--hatch {
+  background:
+    repeating-linear-gradient(90deg, rgb(26 26 31 / 0.72) 0 12%, transparent 12% 17%) 4px 50% / 50% 56% no-repeat,
+    repeating-linear-gradient(45deg, rgb(26 26 31 / 0.3) 0 1px, transparent 1px 4px),
+    #d6d4cd;
+}
+:root[data-v="1"] .xcard__band--dots {
+  background:
+    linear-gradient(rgb(26 26 31 / 0.7), rgb(26 26 31 / 0.7)) 4px 60% / calc(100% - 8px) 1.5px no-repeat,
+    radial-gradient(circle, rgb(26 26 31 / 0.4) 0.9px, transparent 1.1px) 0 0 / 5px 5px,
+    #c4c1b8;
+}
+:root[data-v="1"] .xcard__tape {
+  position: absolute;
+  width: 54px;
+  height: 18px;
+  background: rgb(238 228 196 / 0.72);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06);
+}
+:root[data-v="1"] .xcard__tape--a {
+  top: -8px;
+  left: -16px;
+  rotate: -32deg;
+}
+:root[data-v="1"] .xcard__tape--b {
+  right: -16px;
+  bottom: -6px;
+  rotate: -28deg;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .xcard {
+    top: 6%;
+    left: 6%;
+    width: 88%;
+    padding: 10px 12px;
+  }
+  :root[data-v="1"] .xcard__h {
+    margin-bottom: 0.4em;
+    padding-bottom: 0.3em;
+  }
+  :root[data-v="1"] .xcard__bands {
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-v="1"] .lb--front {
+    --a: 1;
+  }
+  :root[data-v="1"] .lb__sheen {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-v="1"] .xcard {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

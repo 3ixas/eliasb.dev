@@ -11,6 +11,7 @@ import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/
 import { Drawn } from "@/components/site/drawn";
 import { BulldogClip, PlotterBack, PlotterDefs, SheetPaper } from "@/components/site/plotter-parts";
 import { PlotterSheet } from "@/components/site/plotter-sheet";
+import { Lightbox, LightboxBack } from "@/components/site/lightbox-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
@@ -166,7 +167,7 @@ function JoveenPlate() {
   return (
     <article className="plate plate--b" id={joveen.slug}>
       <Turnable
-        className="plate__pic plate__pic--joveen"
+        className="plate__pic plate__pic--joveen plate__pic--crafted"
         under="joveen"
         object={workObjects.joveen.find}
         names={objectNames(workObjects.joveen.subject)}
@@ -186,9 +187,16 @@ function JoveenPlate() {
                 {filmstrip.value}
               </b>
             </div>
+            {/* Under the calm variant the picture is the lightbox, and the screens above are not shown. */}
+            <Lightbox />
           </>
         }
-        back={<Drawn part="joveen" />}
+        back={
+          <>
+            <Drawn part="joveen" />
+            <LightboxBack />
+          </>
+        }
       />
       <div className="plate__text" data-asm="0.55">
         <Head slug={joveen.slug} />
