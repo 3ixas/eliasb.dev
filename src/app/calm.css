@@ -84,22 +84,22 @@
 /* ---- Steps: sizes not set from tokens ---- */
 
 :root[data-v] .plate__name {
-  font-size: var(--step-a);
+  font-size: var(--type-heading);
 }
 :root[data-v] .headed__lead {
-  font-size: var(--step-b);
+  font-size: var(--type-opening);
 }
 :root[data-v] .say-hello__address {
-  font-size: var(--step-b);
+  font-size: var(--type-opening);
 }
 @media (min-width: 721px) {
   :root[data-v] .say-hello__address {
-    font-size: var(--step-a);
+    font-size: var(--type-heading);
   }
 }
 /* A row's meta reads at the interface step, in the prose ink. */
 :root[data-v] body .row .row__meta {
-  font-size: var(--step-ui);
+  font-size: var(--type-ui);
   color: var(--prose);
 }
 /* Off the clock's fact is prose; the receipt's parts are labels. */
@@ -110,27 +110,30 @@
   color: var(--muted);
 }
 :root[data-v] :is(.story-open__title) {
-  font-size: var(--step-a);
+  font-size: var(--type-heading);
 }
-:root[data-v] body :where(.plate__line b, .pics__one *, .say-hello__arrow, .cal, .cal *, .row__line) {
-  font-size: inherit;
+:root[data-v] body :where(.plate__line b) {
+  font-size: var(--type-prose);
+}
+:root[data-v] body :where(.pics__one *, .say-hello__arrow, .cal, .cal *) {
+  font-size: var(--type-ui);
 }
 /* Figures beside a picture, the day's session and the row's line sit on the prose step; Say hello's words and a
    calendar leaf's day on the interface step, so no screen holds more than four sizes. */
 :root[data-v] body :is(.iris-fig__v b, .otc__session, .otc__session *) {
-  font-size: var(--step-prose);
+  font-size: var(--type-prose);
 }
 :root[data-v] body :is(.say-hello__word, .leaf__d) {
-  font-size: var(--step-ui);
+  font-size: var(--type-ui);
 }
 :root[data-v] body :is(.pics__one, .unit-block__title) {
-  font-size: var(--step-ui);
+  font-size: var(--type-ui);
 }
 :root[data-v] body :is(.row__name, .things__all) {
-  font-size: var(--step-prose);
+  font-size: var(--type-prose);
 }
 :root[data-v] body :is(.route-chip, .otc__week-day, .otc__week-cue, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
-  font-size: var(--step-small);
+  font-size: var(--type-label);
 }
 
 /* ---- Inks ---- */
@@ -147,7 +150,7 @@
   color: var(--muted);
 }
 :root[data-v] body :is(.row__line) {
-  font-size: var(--step-prose);
+  font-size: var(--type-prose);
 }
 
 /* Pressed and chosen states take an ink outline on a tint rather than an ink fill, so their words stay in the three inks. */
@@ -394,7 +397,7 @@
 /* Where I'm headed's lead takes the title step on wider screens, so its screen holds four sizes. */
 @media (min-width: 721px) {
   :root[data-v] .headed__lead {
-    font-size: var(--step-a);
+    font-size: var(--type-heading);
   }
 }
 
