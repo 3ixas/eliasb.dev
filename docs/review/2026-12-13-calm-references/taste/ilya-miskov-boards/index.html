@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Ilya Miskov portfolio boards (image)</title>
+<!-- Fonts the items use. Both are open-licence faces from Google Fonts, not the source's own files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Read from an image, so every one is ≈ (see the header). */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-plate: #f6f6f6;
+    --taste-tint: #f4f4f4;
+    --taste-ink: #171717;
+    --taste-ink-soft: #5e5e5e;
+    --taste-ink-faint: #a8a8a8;
+    --taste-line: rgb(0 0 0 / .08);
+    --taste-line-strong: rgb(0 0 0 / .12);
+    --taste-ring: 0 0 0 1px rgb(0 0 0 / .06);
+    --taste-lift: 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .05);
+    --taste-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --taste-mono: 'Geist Mono', ui-monospace, monospace;
+    --taste-radius: 10px;
+    --taste-ease: cubic-bezier(.2, .8, .2, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Ilya Miskov portfolio boards, an image of four page designs (Home, Resume, Photography, Cave) and a photo viewer
+Source:   docs/review/2026-12-13-calm-references/sources/ilya-miskov-boards.png, 2000 × 1111, shared by Elias on 13 Dec 2026; measured
+          14 Dec 2026 with extract-taste's image, crop and pick plus a pixel-profile script. No live site was opened.
+          Scale: assumes body text is 14 px (cap height ≈ 4.8 image px), so 1 image px ≈ 2.06 page px; each board ≈ 848 wide.
+          Every value is read from the scaled image and is ≈. Pieces are at page size (1:1 after scaling). Hover, press and
+          motion are not in the image and are not drawn; focus rings are the canvas's own. source.png is the reference: not
+          committed, remove it before sharing. All copy outside Source and Application is invented.
+Feels:    white and still; one 14 px voice in a mid grey, ink only on names and headings; rows, pills and plates a step off white
+Rules:    - Ink ≈#171717 for names and headings, ≈#5e5e5e for prose and roles, ≈#a8a8a8 for dates and counts: ≈85% of words are mid
+          - Inter 14/22 prose, 14/20 rows, headings 16/24 at 500; dates and counts in mono 13; largest ÷ body ≈ 1.14, no hero size
+          - Sections ≈80 apart, ≈20 from heading to content: 4×; rows and pill lines keep one 52 px beat (16 + 20 + 16)
+          - Lines are 1px a step off white: row rules ink ≈8%, underlines ≈12% offset 4; pills and plates add a ≈5% shadow under
+          - Work sits on #f6f6f6 plates, radius 16, a square and a 2.2× wide per row, 14 apart; photos radius 6, 3 columns 6 apart
+          - Links centred on the page; the page you are on is the faintest link (≈#a8a8a8), and the contact sits alone at the right
+Swaps:    the sans is read as Inter by eye (kept, OFL); the mono for dates is unidentified → Geist Mono (OFL)
+Avoid:    a size above 16 or a display headline, weights above 500, colour outside photos and marks, lines darker than 12%, deep shadows
+-->
+
+<!-- Source: the image, shown once, whole. -->
+<template id="source" data-name="Source · the boards image, 2000 × 1111" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--taste-line); }
+    p { margin: 12px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="Four white page boards on a grey design canvas: a Home page with an intro and a grid of work tiles on pale plates, a Resume page with About, Work Experience rows and Testimonials pills, a Photography page with a three-column photo grid, and a Cave page with dated article rows and a bookshelf; below the last, a photo viewer with thumbnails and camera details" width="2000" height="1111">
+    <p>ilya-miskov-boards.png, 2000 × 1111, shown at 34%; each board is drawn at ≈ 0.485 of its page · the reference only, never shipped</p>
+  </div>
+</template>
+
+<!-- Palette: one strip, each band as wide as its share of the boards; below, a key per colour. -->
+<template id="palette" data-name="Palette · white, one plate grey, three inks; colour only in pictures" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 10px; overflow: hidden; box-shadow: var(--taste-ring); }
+    .pics { flex: 18.5; background: linear-gradient(90deg, #1f2a1c 0 22%, #c9762f 22% 34%, #e9b8c9 34% 47%, #2d4f6d 47% 62%, #7b3fb0 62% 70%, #b73a2a 70% 80%, #0e0f12 80%); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 18px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 4px; margin-bottom: 8px; box-shadow: var(--taste-ring); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:66;background:#ffffff"></div><div style="flex:7.3;background:#f6f6f6"></div><div style="flex:1.8;background:#ebebeb"></div><div style="flex:4.4;background:#5e5e5e"></div><div style="flex:1;background:#171717"></div><div style="flex:1;background:#a8a8a8"></div><div class="pics"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">ground · every page, 66% of the boards</div></div>
+      <div><i style="background:#f6f6f6"></i>≈ #f6f6f6<div class="role">plate · work tiles, control grounds (≈ #f4f4f4), 7%</div></div>
+      <div><i style="background:#ebebeb"></i>≈ #ebebeb<div class="role">line · row rules, edges of plates and pills, 2%</div></div>
+      <div><i style="background:#5e5e5e"></i>≈ #5e5e5e<div class="role">soft ink · prose, roles, links, the footer: ≈ 85% of words</div></div>
+      <div><i style="background:#171717"></i>≈ #171717<div class="role">ink · the name, headings, linked names: ≈ 8%</div></div>
+      <div><i style="background:#a8a8a8"></i>≈ #a8a8a8<div class="role">faint ink · dates, counts, the current page: ≈ 6% (2.4:1)</div></div>
+      <div><i style="background:#2d4f6d"></i>photos and objects<div class="role">all the colour there is: 18% of the boards, mostly Photography</div></div>
+      <div><i style="background:#e5502b"></i>marks<div class="role">16 px company marks in their own colours, one per row</div></div>
+      <div><i style="background:#f0f0f0"></i>≈ #f0f0f0<div class="role">the photo viewer's ground, the one page that is not white</div></div>
+    </div>
+  </div>
+</template>
+
+<!-- Fonts: a specimen per family, with each weight in use and its job. -->
+<template id="fonts" data-name="Fonts · Inter at 400 and 500; a mono for dates and counts" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 28px; }
+    .head { display: flex; align-items: baseline; gap: 18px; }
+    .aa { font: 500 72px/1 var(--taste-sans); letter-spacing: -0.02em; }
+    .fam { font: 500 14px/20px var(--taste-sans); }
+    .fam span { display: block; font-weight: 400; color: var(--taste-ink-soft); }
+    .alpha { margin: 14px 0 0; font: 400 14px/22px var(--taste-sans); color: var(--taste-ink-soft); overflow-wrap: anywhere; }
+    .w { display: grid; grid-template-columns: 52px 1fr; gap: 12px; margin-top: 8px; font: 14px/22px var(--taste-sans); }
+    .w b { font-weight: 400; color: var(--taste-ink-faint); }
+    .mono .aa { font: 400 48px/1 var(--taste-mono); }
+    .mono .alpha { font: 400 13px/22px var(--taste-mono); color: var(--taste-ink-faint); }
+  </style>
+  <div class="wrap">
+    <div>
+      <div class="head"><span class="aa">Aa</span><span class="fam">Inter<span>read by eye from the letterforms (the a, t and ’); OFL</span></span></div>
+      <p class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp; ’ – ↗</p>
+      <div class="w"><b>400</b><span style="font-weight:400;color:var(--taste-ink-soft)">prose, roles, links, the footer, pill names</span></div>
+      <div class="w"><b>500</b><span style="font-weight:500">the name, section headings, a row's linked name</span></div>
+    </div>
+    <div class="mono">
+      <div class="head"><span class="aa">Aa</span><span class="fam">Geist Mono<span>stands in for an unidentified mono; dates, counts, camera details</span></span></div>
+      <p class="alpha">0123456789 07/22 2016 – 2020 F/2.8 52.6K</p>
+    </div>
+  </div>
+</template>
+
+<!-- Type scale: every style in use, largest first, at page size, labelled. -->
+<template id="type-scale" data-name="Type scale · 16 is the largest; weight and three inks do the rest" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 280px; align-items: baseline; gap: 24px; padding: 9px 28px; }
+    .row:first-child { padding-top: 26px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); }
+    .label b { display: block; font-weight: 500; color: var(--taste-ink); }
+    .n { color: var(--taste-ink-faint); font-weight: 400; margin-left: 6px; }
+    .chip { font: 400 10px/16px var(--taste-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .chip span { color: var(--taste-ink-faint); margin-left: 4px; }
+  </style>
+  <div class="row"><span style="font: 500 16px/24px var(--taste-sans)">Field notes<span class="n">12</span></span><span class="label"><b>a section heading, with its count in faint ink</b>heading · 500 · 16/24 · ink ≈ cap 5.7 image px</span></div>
+  <div class="row"><span style="font: 500 14px/20px var(--taste-sans)">Mara Lind</span><span class="label"><b>the owner's name in the header; a viewer photo's title</b>name · 500 · 14/20 · ink</span></div>
+  <div class="row"><span style="font: 500 14px/20px var(--taste-sans); text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 4px">Halflight ↗</span><span class="label"><b>a row's linked name</b>row name · 500 · 14/20 · ink, underline 12%</span></div>
+  <div class="row"><span style="font: 400 14px/22px var(--taste-sans); color: var(--taste-ink-soft)">I light small theatres and write about the dimmer curve.</span><span class="label"><b>the intro and About paragraphs</b>prose · 400 · 14/22 · soft ink · ≈ 15 between paragraphs</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft)">Lighting Designer</span><span class="label"><b>a row's role; an article's title; header links; the footer</b>row text · 400 · 14/20 · soft ink</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-faint)">Notes</span><span class="label"><b>the header link for the page you are on</b>current · 400 · 14/20 · faint ink</span></div>
+  <div class="row"><span style="font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-soft)">Ines Duarte</span><span class="label"><b>a name inside a pill; a control's label</b>small · 400 · 13/20 · soft ink</span></div>
+  <div class="row"><span style="font: 400 13px/20px var(--taste-mono); color: var(--taste-ink-faint); font-variant-numeric: tabular-nums">2019 – 2023</span><span class="label"><b>a row's dates, an article's 07/22, flush right</b>date · mono 400 · 13/20 · faint ink · tabular</span></div>
+  <div class="row"><span class="chip">Vimeo<span>8.4K</span></span><span class="label"><b>a social chip; camera details in the viewer (below the 13 px floor)</b>chip · mono 400 · ≈10/16 · caps, ≈0.06em · soft and faint</span></div>
+</template>
+
+<!-- Spacing: the Resume board's rhythm, drawn at half size, with the inner gaps against the gaps between sections. -->
+<template id="spacing" data-name="Spacing · gaps between sections against gaps inside" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+    .col { position: relative; border-radius: 8px; box-shadow: var(--taste-ring); padding: 0 16px; }
+    .b { background: var(--taste-tint); border-radius: 3px; }
+    .gap { position: relative; }
+    .gap.s { background: repeating-linear-gradient(135deg, rgb(0 0 0 / .045) 0 4px, transparent 4px 8px); }
+    .gap.h { background: rgb(0 0 0 / .1); }
+    .rows .r { height: 26px; border-bottom: 1px solid var(--taste-line); display: flex; align-items: center; }
+    .rows .r i { display: block; height: 5px; width: 60%; border-radius: 3px; background: var(--taste-tint); }
+    dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-content: start; }
+    dt { color: var(--taste-ink-soft); }
+    dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+    .k { grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--taste-line); color: var(--taste-ink); font-weight: 500; }
+    .k span { display: block; font-weight: 400; color: var(--taste-ink-soft); margin-top: 4px; }
+    .lg { display: flex; gap: 14px; margin-top: 4px; grid-column: 1 / -1; color: var(--taste-ink-soft); }
+    .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+  </style>
+  <div class="wrap">
+    <div class="col" aria-hidden="true">
+      <div class="gap" style="height:30px"></div>
+      <div class="b" style="height:10px"></div>
+      <div class="gap s" style="height:40px"></div>
+      <div class="b" style="height:12px;width:40%"></div>
+      <div class="gap h" style="height:10px"></div>
+      <div class="b" style="height:44px"></div>
+      <div class="gap s" style="height:40px"></div>
+      <div class="b" style="height:12px;width:55%"></div>
+      <div class="gap h" style="height:6px"></div>
+      <div class="rows"><div class="r"><i></i></div><div class="r"><i></i></div><div class="r"><i></i></div><div class="r"><i></i></div></div>
+      <div class="gap s" style="height:40px"></div>
+      <div class="b" style="height:12px;width:45%"></div>
+      <div class="gap h" style="height:10px"></div>
+      <div class="b" style="height:62px"></div>
+      <div class="gap s" style="height:40px"></div>
+      <div class="b" style="height:22px"></div>
+      <div class="gap" style="height:24px"></div>
+    </div>
+    <dl>
+      <dt>Board top to header line</dt><dd>≈ 58</dd>
+      <dt>Header to the first heading</dt><dd>≈ 80</dd>
+      <dt>Section to section (last ink or rule to the next heading)</dt><dd>≈ 76–80</dd>
+      <dt>Heading to its content</dt><dd>≈ 20</dd>
+      <dt>Paragraph to paragraph (14/22 lines)</dt><dd>≈ 15</dd>
+      <dt>Row: 16 + one 20 line + 16, a rule under each</dt><dd>52</dd>
+      <dt>Pill lines: 36 tall, 16 apart</dt><dd>52</dd>
+      <dt>Between plates, and between photos</dt><dd>≈ 14 · ≈ 6</dd>
+      <dt>Board side padding · content width</dt><dd>≈ 64 · ≈ 720</dd>
+      <dt>Last line to the board's foot</dt><dd>≈ 46</dd>
+      <div class="k">Section ≈ 80 : heading ≈ 20 : item beat 52 → 4 : 1 : 2.6<span>Ink to ink the eye sees ≈ 83 between sections and ≈ 35 under a heading (2.4×); the same gaps hold on all four boards, ≈ 54 on the shorter Cave page.</span></div>
+      <div class="lg"><span><i style="background:repeating-linear-gradient(135deg, rgb(0 0 0 / .1) 0 3px, transparent 3px 6px)"></i>between sections</span><span><i style="background:rgb(0 0 0 / .1)"></i>heading to content</span></div>
+    </dl>
+  </div>
+</template>
+
+<!-- Lines: every line, border and shadow, with weight and ink. -->
+<template id="lines" data-name="Lines · every rule, underline, ring and shadow" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 20px; }
+    .row { display: grid; grid-template-columns: 270px 1fr; align-items: center; gap: 24px; }
+    .row > span { color: var(--taste-ink-soft); }
+    .rule { justify-self: stretch; height: 40px; border-bottom: 1px solid var(--taste-line); display: flex; align-items: center; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .under { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 4px; }
+    .pill { justify-self: start; height: 36px; padding: 0 14px; display: flex; align-items: center; border-radius: var(--taste-radius); box-shadow: var(--taste-lift); font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .plate { justify-self: start; width: 120px; height: 64px; border-radius: 16px; background: var(--taste-plate); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .03), 0 1px 1px rgb(0 0 0 / .05); }
+    .seg { justify-self: start; display: flex; padding: 3px; border-radius: 10px; background: var(--taste-tint); }
+    .seg i { width: 52px; height: 22px; border-radius: 7px; }
+    .seg i:first-child { background: var(--taste-ground); box-shadow: var(--taste-lift); }
+    .tile { justify-self: start; width: 120px; height: 64px; border-radius: 10px; background: linear-gradient(160deg, #f4f2ee, #e9e7e1); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 2px 6px rgb(0 0 0 / .05); }
+    .photo { justify-self: start; width: 120px; height: 64px; border-radius: 6px; background: linear-gradient(180deg, #e98a3d, #2c3550 70%, #11141d); }
+    .vr { display: flex; align-items: center; gap: 10px; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .vr i { width: 1px; height: 12px; background: rgb(0 0 0 / .14); }
+    .deep { justify-self: start; width: 120px; height: 64px; border-radius: 8px; background: linear-gradient(140deg, #1f3a26, #0f1a14); box-shadow: 0 16px 32px rgb(0 0 0 / .16); margin-bottom: 14px; }
+    .shelf { justify-self: start; width: 160px; height: 10px; border-radius: 3px; background: linear-gradient(#ffffff, #eeeeee); box-shadow: 0 6px 12px rgb(0 0 0 / .08), 0 0 0 1px rgb(0 0 0 / .04); }
+  </style>
+  <div class="wrap">
+    <div class="row"><span>row rule · 1px ink ≈ 8% (≈ #ebebeb) under every row, the last included</span><div class="rule">Lighting Designer</div></div>
+    <div class="row"><span>underline · 1px ink ≈ 12%, offset ≈ 4 · linked names, inline links, footer links</span><div><span class="under">Halflight</span></div></div>
+    <div class="row"><span>pill · ring 1px ≈ 6% + 0 1px 2px ≈ 5% · radius ≈ 10 · chips the same, fully round</span><div class="pill">Ines Duarte</div></div>
+    <div class="row"><span>plate · #f6f6f6, inner ring ≈ 3%, a ≈ 5% edge under it · radius ≈ 16</span><div class="plate"></div></div>
+    <div class="row"><span>control · tint ground ≈ #f4f4f4; the chosen part white, ring ≈ 6% + ≈ 5% shadow</span><div class="seg"><i></i><i></i></div></div>
+    <div class="row"><span>small picture tile · ring ≈ 8% + 0 2px 6px ≈ 5% · radius ≈ 10 (the map)</span><div class="tile"></div></div>
+    <div class="row"><span>photo · no ring, no shadow · radius ≈ 6</span><div class="photo"></div></div>
+    <div class="row"><span>divider in a line · 1px ink ≈ 14%, 12 tall (the place and the time)</span><div class="vr">Porto <i></i> 09:41</div></div>
+    <div class="row"><span>shelf · white plank, 0 6px 12px ≈ 8%</span><div class="shelf"></div></div>
+    <div class="row"><span>the one deep shadow · the viewer's open photo, 0 16px 32px ≈ 16%, radius ≈ 8</span><div class="deep"></div></div>
+  </div>
+</template>
+
+<!-- Signature: the work tiles, drawn things on pale plates, a square and a wide per row. At page size. -->
+<template id="signature" data-name="Signature · drawn work on pale plates, a square and a wide per row" data-w="800">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .wrap { padding: 40px; }
+    .grid { display: grid; gap: 14px; }
+    .r { display: grid; gap: 14px; height: 218px; }
+    .r.a { grid-template-columns: 2.22fr 1fr; }
+    .r.b { grid-template-columns: 1fr 2.22fr; }
+    .p { position: relative; overflow: hidden; border-radius: 16px; background: var(--taste-plate); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .03), 0 1px 1px rgb(0 0 0 / .05); display: grid; place-items: center; }
+
+    /* 1 · an app window rising from the plate's lower right */
+    .win { position: absolute; left: 30px; top: 26px; right: -20px; bottom: -24px; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06); display: grid; grid-template-columns: 92px 1fr; }
+    .side { border-right: 1px solid rgb(0 0 0 / .06); padding: 14px 10px; display: grid; align-content: start; gap: 9px; }
+    .side i { display: block; height: 5px; border-radius: 3px; background: #e6e6e6; }
+    .side i.on { background: #cfcfcf; width: 70%; }
+    .side b { display: block; width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #4e7bff, #2a4fd8); margin-bottom: 6px; }
+    .main { padding: 18px 20px; display: grid; align-content: start; gap: 10px; }
+    .main .t { height: 8px; width: 34%; border-radius: 4px; background: #2a2a2a; }
+    .main .s { height: 5px; width: 62%; border-radius: 3px; background: #e2e2e2; margin-bottom: 6px; }
+    .li { display: grid; grid-template-columns: 10px 1fr 46px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+    .li i { width: 8px; height: 8px; border-radius: 50%; }
+    .li span { height: 5px; border-radius: 3px; background: #d9d9d9; }
+    .li em { height: 5px; border-radius: 3px; background: #ececec; }
+
+    /* 2 · an app icon: a tide clock */
+    .icon { width: 108px; height: 108px; border-radius: 26px; background: radial-gradient(120% 90% at 30% 15%, #2d4b7c, #142441 70%); box-shadow: 0 1px 1px rgb(0 0 0 / .2), 0 10px 20px rgb(20 36 65 / .28), inset 0 1px 0 rgb(255 255 255 / .25); display: grid; place-items: center; }
+    .dial { position: relative; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fbf6ea, #e9dfc8); box-shadow: inset 0 0 0 2px #c9a35a, inset 0 2px 4px rgb(0 0 0 / .15); }
+    .dial::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: repeating-conic-gradient(#8a7a5c 0 1.4deg, transparent 1.4deg 30deg); -webkit-mask: radial-gradient(circle, transparent 23px, #000 24px); mask: radial-gradient(circle, transparent 23px, #000 24px); }
+    .dial::after { content: ""; position: absolute; left: 34px; top: 12px; width: 2px; height: 24px; border-radius: 2px; background: linear-gradient(#b88a35, #7a5a1f); transform-origin: 1px 23px; transform: rotate(48deg); }
+
+    /* 3 · a calendar widget */
+    .cal { width: 132px; height: 132px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 10px 22px rgb(0 0 0 / .08); display: grid; grid-template-rows: auto 1fr; overflow: hidden; font-family: var(--taste-sans); text-align: center; }
+    .cal b { display: block; padding-top: 18px; font: 600 13px/16px var(--taste-sans); letter-spacing: .04em; color: #e2533a; }
+    .cal span { font: 400 58px/1 var(--taste-sans); letter-spacing: -0.03em; color: #1b1b1b; padding-top: 6px; }
+
+    /* 4 · a radio: brushed body, grille, dial window, two knobs */
+    .radio { position: relative; width: 410px; height: 150px; margin-right: -60px; border-radius: 18px; background: linear-gradient(180deg, #e9e9e7, #c9c9c6); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(0 0 0 / .08), 0 14px 26px rgb(0 0 0 / .14); display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 18px; box-sizing: border-box; }
+    .grille { border-radius: 10px; background: radial-gradient(circle, #6f6f6c 1.3px, transparent 1.8px) 0 0 / 8px 8px, linear-gradient(#d6d6d3, #c3c3bf); box-shadow: inset 0 1px 3px rgb(0 0 0 / .25); }
+    .face { display: grid; grid-template-rows: 44px 1fr; gap: 14px; }
+    .band { position: relative; border-radius: 8px; background: linear-gradient(#20201f, #2c2c2a); box-shadow: inset 0 1px 3px rgb(0 0 0 / .6); overflow: hidden; }
+    .band::before { content: ""; position: absolute; left: 10px; right: 10px; top: 14px; height: 14px; background: repeating-linear-gradient(90deg, #9b9b97 0 1px, transparent 1px 9px); opacity: .7; }
+    .band::after { content: ""; position: absolute; top: 6px; bottom: 6px; left: 58%; width: 2px; background: #ff6a2b; box-shadow: 0 0 6px #ff6a2b; }
+    .knobs { display: flex; gap: 18px; align-items: center; }
+    .knob { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fafafa, #bdbdba 70%); box-shadow: 0 3px 6px rgb(0 0 0 / .25), inset 0 -2px 3px rgb(0 0 0 / .12); position: relative; }
+    .knob::after { content: ""; position: absolute; left: 24px; top: 6px; width: 4px; height: 12px; border-radius: 2px; background: #ff6a2b; }
+    .knob.sm { width: 36px; height: 36px; }
+    .knob.sm::after { left: 16px; top: 4px; height: 9px; width: 3px; background: #4a4a48; }
+    .keys { display: grid; grid-template-columns: repeat(4, 14px); gap: 7px; margin-left: auto; }
+    .keys i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #5a5a58, #2b2b2a); box-shadow: 0 1px 1px rgb(0 0 0 / .3); }
+
+    /* 5 · three phones on dark glass */
+    .phones { display: flex; gap: 16px; align-items: flex-end; margin-bottom: -30px; }
+    .ph { width: 92px; height: 196px; border-radius: 20px; background: #0d0d0e; box-shadow: 0 0 0 2px #2b2b2d, 0 12px 24px rgb(0 0 0 / .25); padding: 6px; box-sizing: border-box; }
+    .sc { height: 100%; border-radius: 15px; position: relative; overflow: hidden; background: radial-gradient(70% 40% at 50% 42%, rgb(255 140 50 / .55), transparent 70%), linear-gradient(#1a1410, #0b0908); }
+    .sc::before { content: ""; position: absolute; left: 50%; top: 34%; width: 34px; height: 34px; margin-left: -17px; border-radius: 10px; background: linear-gradient(140deg, #ffb066, #ff6a1f); box-shadow: 0 0 22px rgb(255 120 40 / .7); transform: rotate(45deg); }
+    .sc::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 22px; height: 18px; border-radius: 9px; background: rgb(255 255 255 / .9); }
+    .ph.m { height: 210px; }
+    .ph.m .sc { background: radial-gradient(60% 30% at 50% 30%, rgb(255 160 70 / .35), transparent 70%), linear-gradient(#141010, #0a0808); }
+    .ph.m .sc::before { top: 24%; border-radius: 50%; }
+    .ph.r .sc::after { background: #ff7a2e; }
+
+    /* 6 · a notebook icon */
+    .note { width: 108px; height: 108px; border-radius: 26px; background: linear-gradient(160deg, #fbf3df, #eedfbd); box-shadow: 0 1px 1px rgb(0 0 0 / .15), 0 10px 20px rgb(120 90 30 / .2), inset 0 1px 0 #fff; position: relative; overflow: hidden; }
+    .note::before { content: ""; position: absolute; left: 22px; right: 18px; top: 30px; bottom: 22px; background: repeating-linear-gradient(#c9b48a 0 1px, transparent 1px 11px); }
+    .note::after { content: ""; position: absolute; right: 26px; top: -2px; width: 12px; height: 54px; background: linear-gradient(#d2412f, #a92c1e); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+  </style>
+  <div class="wrap">
+    <div class="grid">
+      <div class="r a">
+        <div class="p"><div class="win"><div class="side"><b></b><i class="on"></i><i></i><i></i><i></i><i style="width:60%"></i></div><div class="main"><div class="t"></div><div class="s"></div><div class="li"><i style="background:#ff7a2e"></i><span></span><em></em></div><div class="li"><i style="background:#34b36a"></i><span style="width:70%"></span><em></em></div><div class="li"><i style="background:#4e7bff"></i><span style="width:84%"></span><em></em></div></div></div></div>
+        <div class="p"><div class="icon"><div class="dial"></div></div></div>
+      </div>
+      <div class="r b">
+        <div class="p"><div class="cal"><b>TUE</b><span>14</span></div></div>
+        <div class="p"><div class="radio"><div class="grille"></div><div class="face"><div class="band"></div><div class="knobs"><div class="knob"></div><div class="knob sm"></div><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
+      </div>
+      <div class="r a">
+        <div class="p"><div class="phones"><div class="ph"><div class="sc"></div></div><div class="ph m"><div class="sc"></div></div><div class="ph r"><div class="sc"></div></div></div></div>
+        <div class="p"><div class="note"></div></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- Header: name with a picture, links centred on the page, the contact alone at the right. -->
+<template id="header" data-name="Header · name, centred links with the current page faintest, the contact" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 14px/20px var(--taste-sans); }
+    header { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 40px 32px; }
+    .me { display: flex; align-items: center; gap: 8px; color: var(--taste-ink); font-weight: 500; text-decoration: none; border-radius: 6px; }
+    .me i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #d8b49a 0 26%, transparent 27%), radial-gradient(circle at 50% 100%, #3b4a5a 0 46%, transparent 47%), #c9d2da; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+    nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 24px; }
+    a { color: inherit; text-decoration: none; border-radius: 6px; }
+    nav a[aria-current] { color: var(--taste-ink-faint); }
+    .chat { color: var(--taste-ink-soft); }
+    .chat sup { display: inline-block; font-size: 9px; margin-left: 2px; }
+    a:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 3px; }
+  </style>
+  <header>
+    <a class="me" href="#header"><i></i>Mara Lind</a>
+    <nav aria-label="Site"><a href="#header">Work</a><a href="#header" aria-current="page">Notes</a><a href="#header">Photos</a><a href="#header">Lamps</a></nav>
+    <a class="chat" href="#header">Write to me<sup>↗</sup></a>
+  </header>
+</template>
+
+<!-- List rows: a work-experience row and a dated article row, each over its rule. -->
+<template id="row" data-name="List row · a mark, linked name, role and dates; a dated article row" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 14px/20px var(--taste-sans); }
+    .wrap { padding: 28px 32px 32px; }
+    h3 { margin: 0 0 20px; font: 500 16px/24px var(--taste-sans); color: var(--taste-ink); }
+    h3 span { font-weight: 400; color: var(--taste-ink-faint); margin-left: 6px; }
+    .job { display: grid; grid-template-columns: 29% 1fr auto; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--taste-line); }
+    .co { display: flex; align-items: center; gap: 8px; }
+    .mk { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+    a { color: var(--taste-ink); font-weight: 500; text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 4px; border-radius: 4px; }
+    a sup { display: inline-block; font-size: 9px; margin-left: 2px; }
+    a:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 3px; }
+    .d { font: 400 13px/20px var(--taste-mono); color: var(--taste-ink-faint); font-variant-numeric: tabular-nums; text-align: right; }
+    h3.second { margin-top: 48px; }
+    .art { display: grid; grid-template-columns: 64px 1fr 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--taste-line); }
+    .art .d { text-align: left; }
+    .chev { width: 6px; height: 6px; border-top: 1.5px solid var(--taste-ink-soft); border-right: 1.5px solid var(--taste-ink-soft); transform: rotate(45deg); justify-self: end; margin-right: 2px; }
+  </style>
+  <div class="wrap">
+    <h3>Work<span>2</span></h3>
+    <div class="job"><span class="co"><i class="mk" style="background:linear-gradient(135deg,#ff8a3d,#e5502b)"></i><a href="#row">Halflight<sup>↗</sup></a></span><span>Lighting Designer</span><span class="d">2023 – 2026</span></div>
+    <div class="job"><span class="co"><i class="mk" style="background:linear-gradient(135deg,#7b62ff,#3a22d6)"></i><a href="#row">Teatro Norte<sup>↗</sup></a></span><span>Production Electrician</span><span class="d">2019 – 2023</span></div>
+    <h3 class="second">Notes</h3>
+    <div class="art"><span class="d">07/22</span><span>Why the dimmer curve matters more than the lamp</span><i class="chev"></i></div>
+    <div class="art"><span class="d">04/03</span><span>Gels I keep coming back to</span><i class="chev"></i></div>
+  </div>
+</template>
+
+<!-- Pills: name pills with a face, and social chips with a count. -->
+<template id="pills" data-name="Pill · name pills on one 52 px beat; count chips in mono caps" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 32px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 16px 10px; }
+    .pill { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; border-radius: var(--taste-radius); background: var(--taste-ground); box-shadow: var(--taste-lift); box-sizing: border-box; }
+    .pill i { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+    .chips { display: flex; gap: 8px; margin-top: 40px; }
+    .chip { height: 20px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 999px; box-shadow: var(--taste-lift); font: 400 10px/16px var(--taste-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--taste-ink-soft); text-decoration: none; }
+    .chip span { color: var(--taste-ink-faint); }
+    .chip b { width: 8px; height: 8px; border-radius: 2px; background: currentColor; opacity: .7; }
+    .chip:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="pills">
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#c99a7a 0 28%,transparent 29%),#5a4436"></i>Ines Duarte</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#e8c4a8 0 28%,transparent 29%),#9aa7b4"></i>Tomas Reyes</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#b98868 0 28%,transparent 29%),#2e2e33"></i>Hana Okafor</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#f0cfb4 0 28%,transparent 29%),#c7a05a"></i>Lev Aronson</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#d7a98a 0 28%,transparent 29%),#6b7d6a"></i>Sofia Brandt</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#a87658 0 28%,transparent 29%),#3e3a52"></i>Joel Park</span>
+      <span class="pill"><i style="background:radial-gradient(circle at 50% 38%,#e9c2a3 0 28%,transparent 29%),#8b5a4a"></i>Marta Kowal</span>
+    </div>
+    <div class="chips"><a class="chip" href="#pills"><b></b>Vimeo <span>8.4K</span></a><a class="chip" href="#pills"><b></b>Mastodon <span>1.2K</span></a><a class="chip" href="#pills"><b></b>Flickr <span>3.9K</span></a></div>
+  </div>
+</template>
+
+<!-- Controls: a two-part switch on a tint, a dropdown on a tint, and year tabs, as the image shows them. -->
+<template id="controls" data-name="Segmented control · the chosen part white on a tint; a select; year tabs" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 32px; display: grid; gap: 28px; }
+    .line { display: flex; justify-content: space-between; align-items: center; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--taste-tint); gap: 2px; }
+    .seg button { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 7px; color: var(--taste-ink-faint); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--taste-ground); color: var(--taste-ink-soft); box-shadow: var(--taste-lift); }
+    .seg i { width: 12px; height: 12px; border-radius: 3px; }
+    .sel { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--taste-tint); color: var(--taste-ink-soft); cursor: pointer; }
+    .sel span { color: var(--taste-ink-faint); }
+    .sel::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-left: 2px; }
+    h3 { margin: 0; font: 500 16px/24px var(--taste-sans); color: var(--taste-ink); }
+    .years { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--taste-tint); }
+    .years button { all: unset; height: 26px; padding: 0 10px; border-radius: 999px; font: 400 13px/26px var(--taste-mono); color: var(--taste-ink-faint); cursor: pointer; }
+    .years button[aria-pressed="true"] { background: var(--taste-ground); color: var(--taste-ink-soft); box-shadow: var(--taste-lift); }
+    button:focus-visible, .sel:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="line">
+      <div class="seg" role="group" aria-label="Show"><button type="button" aria-pressed="true"><i style="background:linear-gradient(160deg,#9cc3ff,#f2b46b)"></i>Prints</button><button type="button" aria-pressed="false"><i style="background:#b9b9b9"></i>Kit</button></div>
+      <button class="sel" type="button"><span>Show:</span> Every print</button>
+    </div>
+    <div class="line"><h3>Notes</h3><div class="years" role="group" aria-label="Year"><button type="button" aria-pressed="false">2024</button><button type="button" aria-pressed="false">2025</button><button type="button" aria-pressed="true">2026</button></div></div>
+  </div>
+</template>
+<script>
+  taste.setup('controls', (root) => {
+    const groups = root.querySelectorAll('[role="group"]');
+    const offs = [];
+    groups.forEach((g) => {
+      const on = (e) => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+      g.addEventListener('click', on); offs.push(() => g.removeEventListener('click', on));
+    });
+    return () => offs.forEach((f) => f());
+  });
+</script>
+
+<!-- Photo grid: three columns of drawn photographs, radius 6, 6 apart, heights in units of 1, 1.5 and 2. -->
+<template id="photos" data-name="Photo grid · three columns, heights of 1, 1.5 and 2 units, radius 6" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .wrap { padding: 24px 0 0 24px; height: 520px; overflow: hidden; box-sizing: border-box; }
+    .g { display: grid; grid-template-columns: repeat(3, 218px); gap: 6px; }
+    .c { display: grid; gap: 6px; align-content: start; }
+    .ph { border-radius: 6px; position: relative; overflow: hidden; }
+    .u1 { height: 177px; } .u15 { height: 268px; } .u2 { height: 358px; }
+    .dusk { background: linear-gradient(180deg, #f2a35a 0%, #d9764a 22%, #4a4f72 46%, #1d2236 60%, #384261 61%, #5a5f80 70%, #141827 100%); }
+    .dusk::after { content: ""; position: absolute; left: 46%; bottom: 40%; width: 4px; height: 26%; background: #0d0f16; box-shadow: -8px 10px 0 -1px #0d0f16, 8px 6px 0 -1px #0d0f16; border-radius: 2px; }
+    .bog { background: radial-gradient(22% 16% at 30% 40%, #0f1d2c 60%, transparent 62%), radial-gradient(18% 14% at 66% 62%, #0f1d2c 60%, transparent 62%), radial-gradient(12% 10% at 70% 24%, #13243a 60%, transparent 62%), radial-gradient(circle at 50% 50%, #5d6b2e, #2b3a1d 70%); }
+    .bloom { background: radial-gradient(18% 14% at 52% 48%, #2a1c10 50%, transparent 52%), radial-gradient(60% 45% at 40% 30%, #f6c6d6, transparent 70%), radial-gradient(70% 50% at 70% 80%, #e790b0, transparent 70%), #f3d7e1; }
+    .bloom::after { content: ""; position: absolute; left: 30%; top: 36%; width: 38%; height: 20%; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #f0c040, #8a5a12); box-shadow: 0 0 0 3px rgb(30 20 10 / .6); transform: rotate(-20deg); }
+    .night { background: radial-gradient(30% 22% at 54% 12%, rgb(255 190 120 / .6), transparent 70%), linear-gradient(180deg, #120c0a, #1e1612 60%, #3a2414 80%, #120c0a); }
+    .night::after { content: ""; position: absolute; left: 50%; top: 10%; width: 2px; height: 80%; background: linear-gradient(#b6463a, #4a1a16); box-shadow: 0 0 10px rgb(255 120 80 / .4); }
+    .palms { background: radial-gradient(30% 20% at 30% 80%, #1f4d2a 60%, transparent 62%), radial-gradient(34% 24% at 74% 86%, #2a5e30 60%, transparent 62%), linear-gradient(180deg, #4f8fc7, #a9cbe6 70%, #2f6a3a 71%, #19331d); }
+    .burst { background: radial-gradient(circle at 50% 44%, rgb(255 200 120 / .5), transparent 22%), #0b0705; }
+    .burst::before { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 3deg at 50% 44%, #ff6a3d 0 1.2deg, transparent 1.2deg 7deg); -webkit-mask: radial-gradient(circle at 50% 44%, transparent 6%, #000 12%, rgb(0 0 0 / .5) 34%, transparent 46%); mask: radial-gradient(circle at 50% 44%, transparent 6%, #000 12%, rgb(0 0 0 / .5) 34%, transparent 46%); }
+    .burst::after { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 34% 78%, #ffd36a 0 1deg, transparent 1deg 11deg); -webkit-mask: radial-gradient(circle at 34% 78%, transparent 3%, #000 6%, transparent 22%); mask: radial-gradient(circle at 34% 78%, transparent 3%, #000 6%, transparent 22%); }
+    .flower { background: radial-gradient(circle at 50% 46%, #b06cf0 0 14%, #7b3fb0 26%, transparent 34%), radial-gradient(circle at 50% 50%, #3d6a2c, #1c3517 70%); }
+    .cabin { background: radial-gradient(14% 9% at 62% 58%, #ffb54a 40%, rgb(255 160 60 / .3) 70%, transparent 100%), linear-gradient(180deg, #0e1116 0 40%, #1c2129 40% 41%, #11141a 41%); }
+    .cabin::before { content: ""; position: absolute; left: 22%; right: 18%; top: 40%; height: 34%; background: repeating-linear-gradient(#1b1f26 0 9px, #23282f 9px 11px); clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%); opacity: .9; }
+    .cabin::after { content: ""; position: absolute; left: 55%; top: 50%; width: 14%; height: 14%; background: #ffbf5a; box-shadow: 0 0 24px 6px rgb(255 170 70 / .45); border-radius: 2px; }
+  </style>
+  <div class="wrap" aria-hidden="true">
+    <div class="g">
+      <div class="c"><div class="ph u1 dusk"></div><div class="ph u2 cabin"></div><div class="ph u1 bog"></div></div>
+      <div class="c"><div class="ph u15 bloom"></div><div class="ph u1 palms"></div><div class="ph u15 dusk" style="filter:hue-rotate(-10deg) saturate(.8)"></div></div>
+      <div class="c"><div class="ph u2 night"></div><div class="ph u2 burst"></div></div>
+    </div>
+  </div>
+</template>
+
+<!-- Footer: three columns, the name and place at the left, links in the middle, the address at the right. -->
+<template id="footer" data-name="Footer · name and place, links, the address; every link underlined at 12%" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 14px/20px var(--taste-sans); }
+    footer { display: grid; grid-template-columns: 1fr 140px auto; gap: 24px; padding: 40px 32px 46px; }
+    .col { display: grid; gap: 10px; align-content: start; }
+    .me { color: var(--taste-ink-soft); }
+    .place { display: flex; align-items: center; gap: 10px; }
+    .place i { width: 1px; height: 12px; background: rgb(0 0 0 / .14); }
+    .place b { width: 14px; height: 10px; border-radius: 2px; background: linear-gradient(#1f4fa0 0 33%, #f2f2f2 33% 66%, #2b8a4a 66%); font-weight: 400; }
+    a { color: inherit; text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 4px; border-radius: 4px; justify-self: start; }
+    a sup { display: inline-block; font-size: 9px; margin-left: 2px; }
+    .r { justify-self: end; }
+    a:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 3px; }
+  </style>
+  <footer>
+    <div class="col"><span class="me">© Mara Lind</span><span>Every print is mine.</span><span class="place"><b></b>Porto <i></i> 09:41</span></div>
+    <div class="col"><a href="#footer">Vimeo<sup>↗</sup></a><a href="#footer">Mastodon<sup>↗</sup></a><a href="#footer">Flickr<sup>↗</sup></a></div>
+    <div class="col r"><a href="#footer">mara@halflight.pt<sup>↗</sup></a></div>
+  </footer>
+</template>
+
+<!-- Application: eliasb.dev's header over the Résumé's experience, built only from this source's values and rules. -->
+<template id="application" data-name="Application · eliasb.dev, the site header over the Résumé's experience" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 14px/20px var(--taste-sans); }
+    .page { padding: 40px 24px 46px; }
+    header { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 20px; }
+    .me { display: flex; align-items: center; gap: 8px; color: var(--taste-ink); font-weight: 500; text-decoration: none; }
+    .me img { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+    nav { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: center; gap: 24px; }
+    a { color: inherit; text-decoration: none; border-radius: 4px; }
+    a:focus-visible { outline: 2px solid rgb(0 0 0 / .3); outline-offset: 3px; }
+    .hello { color: var(--taste-ink-soft); }
+    section { margin-top: 80px; }
+    h2 { margin: 0 0 4px; font: 500 16px/24px var(--taste-sans); color: var(--taste-ink); }
+    h2 span { font-weight: 400; color: var(--taste-ink-faint); margin-left: 6px; }
+    .job { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; column-gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--taste-line); }
+    .co { display: flex; align-items: center; gap: 8px; }
+    .mk { width: 16px; height: 16px; border-radius: 4px; flex: none; align-self: center; }
+    .co a { color: var(--taste-ink); font-weight: 500; text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 4px; }
+    .d { font: 400 13px/20px var(--taste-mono); color: var(--taste-ink-faint); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  </style>
+  <div class="page">
+    <header>
+      <a class="me" href="#application"><img alt="" width="20" height="20" src="data:image/jpeg;base64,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">Elias Bennett</a>
+      <nav aria-label="Site"><a href="#application">Work</a><a href="#application">Things I make</a><a href="#application">Where I’m headed</a><a href="#application">Off the clock</a></nav>
+      <a class="hello" href="#application">Say hello</a>
+    </header>
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience<span>3</span></h2>
+      <div class="job"><span class="co"><i class="mk" style="background:#00965e"></i><a href="#application">BNP Paribas</a></span><span>Software Engineer</span><span class="d">Jul 2025 – now</span></div>
+      <div class="job"><span class="co"><i class="mk" style="background:#1a1a1f"></i><a href="#application">Joveen</a></span><span>Full Stack Software Engineer</span><span class="d">Aug 2024 – Jun 2025</span></div>
+      <div class="job"><span class="co"><i class="mk" style="background:#07535b"></i><a href="#application">Optegra Eye Healthcare &amp; Kensington Medical</a></span><span>Marketing Executive</span><span class="d">Sep 2021 – Aug 2024</span></div>
+    </section>
+  </div>
+</template>
+</body>
+</html>
