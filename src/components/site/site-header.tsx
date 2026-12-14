@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EclipseToggle } from "@/components/site/eclipse-toggle";
 import { HeaderBar } from "@/components/site/header-bar";
 import { SectionLinks } from "@/components/site/section-links";
+import { SectionReadout } from "@/components/site/sheet-parts";
 import { sectionLinks } from "@/components/site/sections";
 import { SiteGreeting } from "@/components/site/site-greeting";
 import { profile } from "@/content/site";
@@ -25,7 +26,10 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         <Link className="site-header__name" href="/" prefetch={home ? false : undefined}>
           {profile.name}
         </Link>
+        {/* Calm climb prototype, variant 2: the title block's role and, on the homepage, its readout (calm.css shows them). */}
+        <span className="sheet-role">{profile.role}</span>
         <SiteGreeting />
+        {home && <SectionReadout />}
         <div className="site-header__tools">
           <SectionLinks
             home={home}

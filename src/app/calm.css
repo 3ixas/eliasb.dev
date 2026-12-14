@@ -404,33 +404,33 @@
   }
 }
 
-/* ======== Variant 2, A middle step: variant 1 plus a regrouping inside sections ======== */
+/* ======== Variant 3 (round 1), A middle step's regrouping, which variant 3 carries; round 2 replaces both ======== */
 
 /* One grammar for a picture's words: name, line, one figure, link; the role and dates the pass already printed close
    the block, small and muted. */
-:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__name {
+:root[data-v="3"] .plate__text > .plate__name {
   order: 0;
 }
-:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__line {
+:root[data-v="3"] .plate__text > .plate__line {
   order: 1;
 }
-:root:is([data-v="2"], [data-v="3"]) .plate__text > :is(.pics, .plate__unit) {
+:root[data-v="3"] .plate__text > :is(.pics, .plate__unit) {
   order: 2;
 }
-:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__links,
-:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__link {
+:root[data-v="3"] .plate__text > .plate__links,
+:root[data-v="3"] .plate__text > .plate__link {
   order: 3;
 }
-:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__meta {
+:root[data-v="3"] .plate__text > .plate__meta {
   order: 4;
 }
 /* Figures speak on the same voice as the line: the serif, in the prose ink. */
-:root:is([data-v="2"], [data-v="3"]) body :is(.iris-fig__v, .iris-fig__v *, .pics__one b) {
+:root[data-v="3"] body :is(.iris-fig__v, .iris-fig__v *, .pics__one b) {
   font-family: var(--serif);
 }
 
 /* Small raised things in the one raised frame: the rows' thumbnails, Run again, the flag switch, the receipt's sockets. */
-:root:is([data-v="2"], [data-v="3"]) body :is(.row__thumb, .plate__again, .flag-switch, .sockets i, .key) {
+:root[data-v="3"] body :is(.row__thumb, .plate__again, .flag-switch, .sockets i, .key) {
   border: 0;
   outline: 0;
   box-shadow: var(--raised);
@@ -445,20 +445,20 @@
 }
 
 /* The Role story: narrow prose, the figure wider on a pale plate, blocks closer together. */
-:root:is([data-v="2"], [data-v="3"]) .essay__prose :is(p, li) {
+:root[data-v="3"] .essay__prose :is(p, li) {
   max-width: 34em;
 }
-:root:is([data-v="2"], [data-v="3"]) .essay .story-fig__mat {
+:root[data-v="3"] .essay .story-fig__mat {
   background: var(--band);
 }
-:root:is([data-v="2"], [data-v="3"]) {
+:root[data-v="3"] {
   --inside-gap: clamp(20px, 2.2vw, 32px);
 }
 @media (min-width: 1025px) {
-  :root:is([data-v="2"], [data-v="3"]) .essay__scene--right {
+  :root[data-v="3"] .essay__scene--right {
     grid-column: 3 / 13;
   }
-  :root:is([data-v="2"], [data-v="3"]) .essay__scene--left {
+  :root[data-v="3"] .essay__scene--left {
     grid-column: 1 / 11;
   }
 }
@@ -496,27 +496,27 @@
   font-weight: 500;
 }
 
-/* ======== Variants 2 and 3: Things I make's rows held by space ======== */
+/* ======== Variant 3 (round 1): Things I make's rows held by space ======== */
 
 /* Jakub Krehel's row grammar: no box and no rules, the rows held apart by space; the framed thumbnail is the one
    raised thing; name in ink, line in the prose grey, year at the right. The hover tint stays. */
-:root:is([data-v="2"], [data-v="3"]) body .things__rows .row {
+:root[data-v="3"] body .things__rows .row {
   margin-inline: -14px;
   padding: 14px;
   border: 0;
   background-color: transparent;
   border-radius: var(--r-small);
 }
-:root:is([data-v="2"], [data-v="3"]) .things__all {
+:root[data-v="3"] .things__all {
   margin-top: 14px;
 }
-:root:is([data-v="2"], [data-v="3"]) .things__rows {
+:root[data-v="3"] .things__rows {
   gap: 0;
   /* The first row's padding is its hover tint's room, not a gap: its words sit an inside gap under the picture. */
   margin-top: -14px;
 }
 @media (hover: hover) and (pointer: fine) {
-  :root:is([data-v="2"], [data-v="3"]) body .things__rows .row:hover {
+  :root[data-v="3"] body .things__rows .row:hover {
     background-color: var(--tint);
   }
 }
@@ -941,5 +941,542 @@
 @media (prefers-reduced-motion: no-preference) {
   :root[data-v] .plate--d[data-step="2"] .jar__fill {
     transition-delay: calc(0.1s + var(--k) * 0.15s);
+  }
+}
+
+/* ======== Variant 2, Working sheet: an engineer's working sheet ======== */
+
+/* The sheet's own parts (sheet-parts.tsx, the header's role) are drawn on every page and show only here. */
+.sheet-role,
+.sheet-readout,
+.sheet-ruler {
+  display: none;
+}
+
+/* Warm drafting paper; AA holds for all three inks on it in both themes (ink 16.3, prose 10.1, muted 5.75 light;
+   15.4, 11.2, 6.9 dark). Inside the site the paper is the page, so a tab or cut-out drawn in the page's colour matches. */
+:root[data-v="2"] {
+  --sheet: #f5f1e6;
+  --mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --col-gap: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-v="2"]:not([data-lights]):not([data-theme]) {
+    --sheet: #1a1815;
+  }
+}
+:root[data-v="2"][data-lights="on"]:not([data-theme="light"]),
+:root[data-v="2"][data-theme="dark"] {
+  --sheet: #1a1815;
+}
+:root[data-v="2"] {
+  background-color: var(--sheet);
+}
+:root[data-v="2"] body {
+  background-color: transparent;
+}
+:root[data-v="2"] [data-site] {
+  --page: var(--sheet);
+  background-color: transparent;
+}
+
+/* The grid: the frame's twelve columns as faint vertical hairlines, drawn once behind everything, under the pictures;
+   four columns on a phone. No line runs across. */
+:root[data-v="2"] body::before {
+  --cols: 12;
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: max(var(--gutter), calc(50% - var(--frame) / 2));
+  right: max(var(--gutter), calc(50% - var(--frame) / 2));
+  pointer-events: none;
+  background:
+    linear-gradient(to left, var(--hair) 1px, transparent 1px),
+    repeating-linear-gradient(to right, var(--hair) 0 1px, transparent 1px calc((100% + var(--col-gap)) / var(--cols)));
+  transform-origin: 50% 0;
+}
+@media (max-width: 720px) {
+  :root[data-v="2"] body::before {
+    --cols: 4;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-v="2"] body::before,
+  :root[data-v="2"] .sheet-ruler {
+    display: none;
+  }
+}
+
+/* Arrival: the column lines draw down once, then the opening is whole; no word-by-word arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="2"][data-arrive] body::before {
+    animation: sheet-draw 0.4s var(--out) both;
+  }
+  :root[data-v="2"][data-arrive] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__pen, .opening__support, .opening__actions) {
+    animation: none;
+  }
+}
+@keyframes sheet-draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* The margin ruler: ticks down the right margin, and an ink line that fills to the place read so far. */
+:root[data-v="2"] .sheet-ruler {
+  display: block;
+  position: fixed;
+  z-index: 2;
+  top: 120px;
+  bottom: 120px;
+  right: max(12px, calc((100vw - var(--frame)) / 4 - 6px));
+  width: 12px;
+  background: repeating-linear-gradient(to bottom, var(--muted) 0 1px, transparent 1px 12px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+:root[data-v="2"] .sheet-ruler__mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--ink);
+  transform-origin: 50% 0;
+  scale: 1 0;
+  animation: sheet-read linear both;
+  animation-timeline: scroll(root block);
+}
+@keyframes sheet-read {
+  to {
+    scale: 1 1;
+  }
+}
+@media (max-width: 720px) {
+  :root[data-v="2"] .sheet-ruler {
+    top: 96px;
+    bottom: 96px;
+    right: 4px;
+    width: 8px;
+    background-size: 100% 10px;
+  }
+}
+
+/* The pass hangs from the title block's foot: its lanyard is cut where the opening begins, so it never crosses the
+   block's links. */
+:root[data-v="2"] .opening__rail {
+  clip-path: inset(0 -100vw -100vw -100vw);
+}
+
+/* ---- The title block: four cells on the column lines, in flow, scrolling away; the links in the same row ---- */
+
+:root[data-v="2"] .site-header::after {
+  content: none;
+}
+:root[data-v="2"] .site-header,
+:root[data-v="2"] .site-header :is(.site-header__bar, .site-header__inner) {
+  height: auto;
+}
+:root[data-v="2"][data-script] .site-header__bar {
+  position: relative;
+}
+:root[data-v="2"] .site-header__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+:root[data-v="2"] .site-header__name {
+  grid-column: 1 / 3;
+  justify-self: start;
+  margin-left: 0;
+  padding: 0;
+  font-size: var(--type-prose);
+}
+:root[data-v="2"] .sheet-role {
+  display: block;
+  grid-column: 3 / 5;
+  font-size: var(--type-label);
+  color: var(--muted);
+}
+:root[data-v="2"] .site-header .greeting {
+  grid-column: 5 / 7;
+  justify-self: start;
+  margin-left: -8px;
+}
+:root[data-v="2"] .sheet-readout {
+  display: block;
+  grid-column: 7 / 9;
+  font-family: var(--mono);
+  font-size: var(--type-label);
+  color: var(--ink);
+  white-space: nowrap;
+}
+:root[data-v="2"] .sheet-readout__n {
+  color: var(--muted);
+}
+:root[data-v="2"] .site-header__tools {
+  grid-column: 9 / 13;
+  justify-self: end;
+  margin-left: 0;
+}
+:root[data-v="2"] .site-header .site-nav a {
+  padding-inline: 8px;
+  font-size: var(--type-label);
+}
+:root[data-v="2"] .site-header .site-nav__mark {
+  display: none;
+}
+@media (max-width: 1024px) {
+  :root[data-v="2"] .sheet-role {
+    display: none;
+  }
+  :root[data-v="2"] .site-header .greeting {
+    grid-column: 3 / 6;
+  }
+  :root[data-v="2"] .sheet-readout {
+    grid-column: 6 / 9;
+  }
+}
+/* Under 900 px the menu button says its name, "Menu", as a word. */
+@media (max-width: 899px) {
+  :root[data-v="2"][data-script] .menu-button {
+    width: auto;
+    padding: 0 12px;
+  }
+  :root[data-v="2"] .menu-button svg {
+    display: none;
+  }
+  :root[data-v="2"] .menu-button .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: nowrap;
+    font-size: var(--type-ui);
+    font-weight: 500;
+  }
+}
+/* A phone: four columns; the name and the menu, then the greeting and the readout. */
+@media (max-width: 720px) {
+  :root[data-v="2"] .site-header__inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  :root[data-v="2"] .site-header__name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+  :root[data-v="2"] .site-header__tools {
+    grid-column: 3 / 5;
+    grid-row: 1;
+  }
+  :root[data-v="2"] .site-header .greeting {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  :root[data-v="2"] .sheet-readout {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+/* ---- Type: the mono for margin labels and the readout; Newsreader for prose, names and figures ---- */
+
+/* Each section's heading is its margin label: the mono at the small step, top-left of the section. */
+:root[data-v="2"] body .section-heading {
+  font-family: var(--mono);
+  font-size: var(--type-label);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+:root[data-v="2"] body .section-heading__mark {
+  display: none;
+}
+:root[data-v="2"] .things .section-heading {
+  margin-left: 0;
+}
+:root[data-v="2"] body .plate__name {
+  font-size: var(--step-b);
+  line-height: 1.05;
+}
+:root[data-v="2"] body :is(.plate__line, .headed__lead, .essay__prose p) {
+  font-family: var(--serif);
+}
+
+/* The figures, set large on the prose side: each comparison's label in the sans, then before → after in Newsreader. */
+:root[data-v="2"] .pics {
+  gap: 28px;
+}
+:root[data-v="2"] body :is(.pics, .plate__unit) .unit-block__title {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+:root[data-v="2"] .pics__pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 0.4em;
+}
+:root[data-v="2"] body .pics__pair .pics__one {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 1;
+}
+:root[data-v="2"] :is(.pics__one, .iris-fig) > :is(.cal, .clock, .lap, .iris) {
+  display: none;
+}
+:root[data-v="2"] body .iris-fig {
+  display: block;
+}
+:root[data-v="2"] body .iris-fig__v {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4em;
+  margin: 0;
+}
+:root[data-v="2"] body .plate :is(.iris-fig__v, .iris-fig__v *) {
+  font-family: var(--serif);
+  font-size: var(--step-b);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--prose);
+}
+:root[data-v="2"] .iris-fig__v > span:first-child::after {
+  content: " \2192" / "";
+}
+:root[data-v="2"] body .pics__one > b {
+  order: 1;
+  font-family: var(--serif);
+  font-size: var(--step-b);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+:root[data-v="2"] .pics__one--soft > b::after {
+  content: " \2192" / "";
+}
+:root[data-v="2"] body .pics__one > span {
+  font-size: var(--type-label);
+  color: var(--muted);
+}
+
+/* ---- Composition: prose on the words' columns, pictures on seven, alternating sides, never central ---- */
+
+:root[data-v="2"] body :is(.plate__pic, .field, .next-panel, [data-picture]):not(.sheet-ruler) {
+  border-radius: var(--r-small);
+  box-shadow: none;
+}
+@media (min-width: 1025px) {
+  :root[data-v="2"] .gallery .plate {
+    align-items: start;
+    column-gap: var(--col-gap);
+  }
+  :root[data-v="2"] .gallery .plate .plate__text {
+    grid-row: 1;
+    align-self: start;
+    padding: 0;
+    gap: 16px;
+  }
+  :root[data-v="2"] .gallery .plate .plate__pic {
+    grid-row: 1;
+    align-self: start;
+  }
+  /* Words on columns 1 to 5, the picture on 6 to 12; then the picture on 1 to 7, the words on 8 to 12. */
+  :root[data-v="2"] .gallery :is(.plate--a, .plate--c, .plate--e) .plate__text {
+    grid-column: 1 / 6;
+  }
+  :root[data-v="2"] .gallery :is(.plate--a, .plate--c, .plate--e) .plate__pic {
+    grid-column: 6 / 13;
+  }
+  :root[data-v="2"] .gallery :is(.plate--b, .plate--d, .plate--f) .plate__pic {
+    grid-column: 1 / 8;
+  }
+  :root[data-v="2"] .gallery :is(.plate--b, .plate--d, .plate--f) .plate__text {
+    grid-column: 8 / 13;
+  }
+  /* A habit's note sits under the words, on the words' columns. */
+  :root[data-v="2"] .gallery .plate .note {
+    grid-row: 2;
+    margin: 0;
+  }
+  :root[data-v="2"] .gallery :is(.plate--a, .plate--c, .plate--e) .note {
+    grid-column: 1 / 6;
+  }
+  :root[data-v="2"] .gallery :is(.plate--b, .plate--d, .plate--f) .note {
+    grid-column: 8 / 13;
+  }
+}
+@media (max-width: 1024px) {
+  :root[data-v="2"] .gallery .plate :is(.plate__pic, .plate__text) {
+    margin-inline: 0;
+    padding-left: 0;
+  }
+}
+/* On a phone every picture takes the four columns and its words start on the first line, the name with them rather
+   than tucked into the picture's corner. */
+@media (max-width: 720px) {
+  :root[data-v="2"] .gallery .plate .plate__pic {
+    margin: 0;
+  }
+  :root[data-v="2"] .gallery .plate .plate__text > * {
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+    align-self: flex-start;
+  }
+  :root[data-v="2"] .plate:not(.plate--a) .plate__name {
+    margin-top: 0;
+    padding: 0;
+    background: none;
+  }
+}
+/* Words: name, role and dates, the line, the figures, the story link. */
+:root[data-v="2"] .plate__text > * {
+  order: 3;
+}
+:root[data-v="2"] .plate__text > .plate__name,
+:root[data-v="2"] .plate__text > :is(a, div):has(> .plate__name) {
+  order: 0;
+}
+:root[data-v="2"] .plate__text > .plate__meta {
+  order: 1;
+}
+:root[data-v="2"] .plate__text > .plate__line {
+  order: 2;
+}
+:root[data-v="2"] .plate__text > :is(.plate__links, .plate__link) {
+  order: 4;
+}
+:root[data-v="2"] .plate__line {
+  max-width: 30ch;
+}
+
+/* Assembly: a picture slides up its column lines into place as it reaches the middle of the screen, and back down as
+   you scroll back (ScrollAssembly writes --a both ways); its scene reads --a as it always has. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="2"] .plate__pic[data-asm] {
+    translate: 0 calc((1 - var(--a, 1)) * 72px);
+    opacity: calc(0.35 + var(--a, 1) * 0.65);
+  }
+}
+
+/* ---- Things I make's smaller projects: entries on the grid, held by space ---- */
+
+:root[data-v="2"] body .things__rows .row {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+:root[data-v="2"] .things__rows {
+  gap: 0;
+  margin-top: -10px;
+}
+:root[data-v="2"] .things__rows .row__thumb {
+  display: none;
+}
+:root[data-v="2"] .things__rows .row__name {
+  grid-column: 1 / 4;
+  grid-row: 1;
+}
+:root[data-v="2"] .things__rows .row__line {
+  grid-column: 4 / 11;
+  grid-row: 1;
+}
+:root[data-v="2"] body .things__rows .row .row__meta {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: var(--type-label);
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v="2"] .things__rows .row:hover .row__name {
+    text-decoration: underline;
+    text-decoration-color: var(--cobalt);
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 720px) {
+  :root[data-v="2"] body .things__rows .row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-v="2"] .things__rows .row__name {
+    grid-column: 1 / 4;
+  }
+  :root[data-v="2"] body .things__rows .row .row__meta {
+    grid-column: 4 / 5;
+  }
+  :root[data-v="2"] .things__rows .row__line {
+    grid-column: 1 / 5;
+    grid-row: 2;
+  }
+}
+:root[data-v="2"] .things__all {
+  margin-top: 12px;
+}
+
+/* ---- Say hello: bare on the sheet, its label at the top-left with the address under it ---- */
+
+:root[data-v="2"] .say-hello {
+  border-top: 0;
+  background-color: transparent;
+}
+@media (min-width: 1280px) {
+  :root[data-v="2"] .say-hello__inner {
+    grid-template-rows: auto 1fr;
+  }
+  :root[data-v="2"] .say-hello__mail {
+    align-self: start;
+  }
+}
+@media (min-width: 721px) {
+  :root[data-v="2"] .say-hello {
+    padding-top: calc(var(--section-gap) * 0.6);
+  }
+}
+
+/* Labels on the sheet are the small step in muted: the title block's role and readout, a figure's before and after. */
+:root[data-v="2"] body:has(.opening, [id="role-story-title"]) .site-header :is(.sheet-role, .sheet-readout, .sheet-readout *),
+:root[data-v="2"] body:has(.opening, [id="role-story-title"]) .plate .pics__one > span {
+  color: var(--muted);
+}
+
+/* ---- The Role story: the same grammar, prose on six columns, scenes on seven, alternating ---- */
+
+@media (min-width: 1025px) {
+  :root[data-v="2"] .essay__prose--l {
+    grid-column: 1 / 7;
+  }
+  :root[data-v="2"] .essay__prose--r {
+    grid-column: 7 / 13;
+  }
+  :root[data-v="2"] :is(.essay__scene--right, .essay__scene--full) {
+    grid-column: 6 / 13;
+  }
+  :root[data-v="2"] .essay__scene--left {
+    grid-column: 1 / 8;
   }
 }

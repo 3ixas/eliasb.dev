@@ -1,5 +1,6 @@
 import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
+import { SheetRuler } from "@/components/site/sheet-parts";
 import { CalmAnchors } from "@/components/parts/calm-anchors";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock } from "@/components/site/off-the-clock";
@@ -38,6 +39,7 @@ export function Homepage() {
         <SayHello closing={<Receipt calm="in" />} />
       </main>
       <ScrollAssembly />
+      <SheetRuler />
       <CalmAnchors />
     </div>
   );

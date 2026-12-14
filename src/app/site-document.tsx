@@ -1,5 +1,5 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./base.css";
 import "./tokens.css";
@@ -34,6 +34,17 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+// Calm climb prototype, variant 2 (Working sheet): a third face, a mono, for its margin labels and the header's readout
+// only. One weight, latin, self-hosted at build like the others; not preloaded, so a page that does not set it (every
+// page outside variant 2) never fetches the file.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  style: "normal",
+  preload: false,
+  variable: "--font-mono",
+});
+
 // Boot script run synchronously in <head> before paint:
 // - Sets data-script so header links may wait behind Menu on phones (shell.css); without script they show.
 // - Restores remembered theme (elias-theme) and sets data-lights so the theme controller decides when the room changes.
@@ -60,7 +71,7 @@ export function SiteDocument({ children }: Readonly<{ children: React.ReactNode 
       lang="en-GB"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${instrumentSans.variable}`}
+      className={`${newsreader.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: siteBootScript }} />

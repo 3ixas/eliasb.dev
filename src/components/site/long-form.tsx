@@ -1,4 +1,5 @@
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
+import { SheetRuler } from "@/components/site/sheet-parts";
 import { OUT } from "@/components/parts/panel";
 import type { ReactNode } from "react";
 import { FocusHashTarget } from "@/components/site/focus-hash-target";
@@ -37,6 +38,7 @@ export function LongForm({ attrs, children }: { attrs: Record<`data-${string}`, 
         <SayHello />
       </main>
       <ScrollAssembly />
+      <SheetRuler />
     </div>
   );
 }
