@@ -1465,6 +1465,14 @@
     position: sticky;
     top: calc(var(--strip) + 24px);
   }
+  /* Each block keeps a little room after its words, so its picture holds while they pass and the next block's
+     picture takes over as that block arrives. Only where the picture holds; reduced motion keeps the plain spacing. */
+  :root[data-v="3"][data-script] body .gallery .plate {
+    padding-bottom: 26vh;
+  }
+  :root[data-v="3"][data-script] body .essay__block {
+    padding-bottom: 22vh;
+  }
 }
 
 /* A phone: the block is one column, its picture across the screen at the top, held under the strip while the words
