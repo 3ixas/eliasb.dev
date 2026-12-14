@@ -1,14 +1,12 @@
 # Calm climb variants
 
-`?v=1` shows the variant, Pale fields, on any page; it is kept in `sessionStorage` (`calm-v`), so it follows the visitor from the homepage to `/work/bnp-paribas` and back. `?v=0`, any other value, or no parameter (nothing stored) shows the baseline, `main` exactly. The boot script in `src/app/site-document.tsx` sets `data-v="1"` on the root before paint, and only for 1.
-
-**The field switch**, `?fields=pale|full|auto`, is carried the same way (`calm-fields`) and set before paint as `data-fields` on the root, only under the variant. `pale` (the default) tints each subject's field with its own colour: about 15% of it into the paper in light, a deep tint in dark. `full` keeps Take D's own fields. `auto` is pale in light and full in dark. Example: `/?v=1&fields=auto`.
+`?v=1` shows the variant on any page; it is kept in `sessionStorage` (`calm-v`), so it follows the visitor from the homepage to `/work/bnp-paribas` and back. `?v=0`, any other value, or no parameter (nothing stored) shows the baseline, `main` exactly. The boot script in `src/app/site-document.tsx` sets `data-v="1"` on the root before paint, and only for 1.
 
 **One more switch:** under the variant the opening paints whole and only the pass swings in (`data-arrive="pass"`); `?arrive=1` shows the old word-by-word arrival, and `?arrive=0` turns the arrival off altogether. The baseline keeps its arrival.
 
 **Playwright default:** start the dev server with `NEXT_PUBLIC_CALM_V=1` and a page with no `?v` (and nothing stored) shows the variant.
 
-**Where it lives:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Pale fields. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture. Assembly runs through `[data-asm]` and `--a` (`src/components/parts/assembly.ts`, the canonical module): under the variant a picture's `--a` follows its place alone, 0 while its top is below the fold and 1 once its top is 40% up the screen (or at the page's foot, if it cannot get there), written every frame both ways, so scrolling up takes it apart exactly as it came together. The opening's two phrases are drawn once, as `CalmLink` (`src/components/parts/calm-link.tsx`): an `a` with no `href` (plain text, as the baseline's span) that takes its `href` once a variant shows, so the heading's text is its sentence with or without script. `.calm-on` shows words only a variant needs (Joveen's "page load").
+**Where it lives:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is the variant; BNP Paribas's plotter sheet is `src/app/plotter.css` with `src/components/site/plotter-parts.tsx` and `plotter-sheet.tsx`. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture. Assembly runs through `[data-asm]` and `--a` (`src/components/parts/assembly.ts`, the canonical module): under the variant a picture's `--a` follows its place alone, 0 while its top is below the fold and 1 once its top is 40% up the screen (or at the page's foot, if it cannot get there), written every frame both ways, so scrolling up takes it apart exactly as it came together. The opening's two phrases are drawn once, as `CalmLink` (`src/components/parts/calm-link.tsx`): an `a` with no `href` (plain text, as the baseline's span) that takes its `href` once a variant shows, so the heading's text is its sentence with or without script. `.calm-on` shows words only a variant needs (Joveen's "page load").
 
 ## The shared base (`:root[data-v]`)
 
@@ -37,7 +35,7 @@ The ground reads like the quiet sites: one reading size, two inks, space instead
 - **Where I'm headed:** the statement on the title step; each strand's rule is a short line ending in a dot in the strand's colour, drawn from `--a`; its line on the prose step, its sentence at the interface step. At 1440 the strands start at column 3.
 - **Off the clock:** the run photo in one frame (a 5 px paper well, a faint ring, one soft shadow), settling in from `--a`; the days as words with no boxes, the chosen day marked by an ink dot that hops to a pressed day.
 - **Things I make's other projects:** rows held by space, a small framed thumbnail, the name in ink, the line in grey, the year at the right; then "Everything I've built (6) →".
-- **Role story:** the same ground; its scenes are fields that follow the switch.
+- **Role story:** the same ground; its scenes keep the pale tints.
 - **Delight:** pointing at one field dims its neighbours in the same section a little, on hover-capable pointers and with motion only.
 
 ## The quieting pass (run 9)
@@ -62,3 +60,16 @@ Checkpoint 3 kept the direction and asked for less shouting. On top of the above
 - **Where I'm headed:** a pressed end lights its phrase and its noun in the strand's colour again.
 - **The header:** the greeting gives way under a visitor's own text spacing, so "Menu" never pushes the page sideways. The opening links' tap area leads them, so the heading's name has no stray space.
 - **The Role story's pass on a phone:** about 70% of the column, as on the homepage.
+
+## Crafted objects (round 4, run 11)
+
+Checkpoint 4 kept the calm and raised the bar to the staff pass; board 4's answers put every subject's picture on the ground. On top of the above, and replacing what it contradicts:
+
+- **No panels, no switch.** The field switch (`?fields`, `calm-fields`, `data-fields`) is gone, and with it every field's tint, radius, box and pointer light: each subject's picture sits straight on the page's ground. The Role story's three scenes keep their pale tints (they are scenes, not the subjects' objects).
+- **The brass objects** rest on the ground beside their subject's object, 46 px at 1440 and 44 on a phone, each with a small contact shadow and no paper tile. Pressing one still turns the picture over, and the receipt still counts every find.
+- **BNP Paribas: the plotter sheet.** An A4 sheet in landscape (297 × 210) with a printed 5 mm grid, paper grain, a curled corner and an edge shadow, held by a black bulldog clip (spring-steel body, folded lip, rolled hinge, two wire handles, all SVG). The engine's run is plotted on it in green ink: six heavier pen lines with pen pressure and blots, the faint many, every end stacked at the horizon and the dashed one price, with Today and Horizon. Its readout is a small ruled table printed on the sheet in live text (13 px at least; two rows on a phone), and "Illustrative" is a rubber stamp in uneven ink, turned a little. Its colours are printed: the same in both themes.
+  - **Build, from `--a`, both ways:** the sheet slides up (0 to 0.3), the clip drops on (0.25 to 0.45), the pen plots as `--a` rises (0.4 to 0.85: the pen lines one after another, then ten to a thousand walks, then the ends and one price; scrolling up un-draws them), and the readout and stamp print last (0.85 to 1). With reduced motion the sheet is whole.
+  - **Run again** plots a new run, a pen line at a time, and prints that run's own figures and its settled line, in the site's wording.
+  - **Light:** on a fine pointer with motion, a sheen follows the pointer over the paper and the clip.
+  - **The back:** the brass object turns the sheet over (a card turn about its vertical axis): its reverse, the paths showing through faintly and mirrored, with the routing slip clipped on: "A pricer, a phase at a time, into the engine.", one ink stamp per phase (dated rings and ruled bars, each turned and inked differently) and its three labels, described as the back it replaces.
+- **The other five** keep their one thing at its size, now on the ground: Joveen's and Optegra's screens with their shadow, Threshold's jar and Flowtime's dial each with a soft contact shadow, Argus Risk's tickers as they were. An interim state until each gets its object.
