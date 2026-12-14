@@ -97,4 +97,13 @@ Elias, by question dialog on the board (14 December 2026):
   - Header: "Scrolls away (Recommended)". Arrival: "Show it whole (Recommended)".
   - My reading: the direction holds; the next round is a quieting pass. Each picture gets one focal point (one screen or live demo, plus its object tile); the figures' drawings leave the homepage and the figures read as words; filled black controls, heavy weights, thick underlines and stray cobalt step down; the phone pass shrinks. The header stays in flow; the opening paints whole and only the pass swings in.
 
+
+## Checkpoint 4 (14 December 2026)
+
+Preview: https://eliasb-16llx2vv8-elias-projects-6b28dac4.vercel.app/?v=1 (commit `4e2fca99`).
+
+Elias, in his words: "This is much better. We're moving in the right direction, but we're still very early on this. I think one of the things that also makes a difference here is, in all the other sites (and I'll link one as an example, though it's not a site but a tweet of a video of someone screen recording part of their portfolio site), the level of detail and refinement is just levels above what we have going on currently.  The only thing that comes close and is more acceptable is the staff pass, because of the amount of detail and thought and just the level that it's on. It stands out because nothing else on the site comes close. Everything else looks like a first iteration; for example, the panels are just a Colour panel with a half assed image on top. That's what needs to be continued with.  I think the level of calm is pretty good. I think there's more polish and refinement to be done, but in general, I think the quality bar needs to be raised massively. Example: https://x.com/romatesla/status/2132454529236979966?s=46"
+
+My reading: the calm is settled; the target moves from quiet to crafted. The staff pass is the bar: every field must be an object made with that much detail and thought, not a tinted rectangle with a screenshot on it.
+
 ## Routing
