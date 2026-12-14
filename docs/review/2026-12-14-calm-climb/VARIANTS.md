@@ -8,7 +8,7 @@
 
 **Playwright default:** start the dev server with `NEXT_PUBLIC_CALM_V=1` and a page with no `?v` (and nothing stored) shows the variant.
 
-**Where it lives:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Pale fields. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture. Assembly runs through `[data-asm]` and `--a` (`src/components/parts/assembly.ts`, the canonical module): under the variant a picture's `--a` follows its place alone, 0 while its top is below the fold and 1 once its top is 40% up the screen (or at the page's foot, if it cannot get there), written every frame both ways, so scrolling up takes it apart exactly as it came together. The opening's two links render beside the baseline's spans (`src/components/site/opening.tsx`); `.calm-on` / `.calm-off` show one, decided before paint.
+**Where it lives:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Pale fields. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture. Assembly runs through `[data-asm]` and `--a` (`src/components/parts/assembly.ts`, the canonical module): under the variant a picture's `--a` follows its place alone, 0 while its top is below the fold and 1 once its top is 40% up the screen (or at the page's foot, if it cannot get there), written every frame both ways, so scrolling up takes it apart exactly as it came together. The opening's two phrases are drawn once, as `CalmLink` (`src/components/parts/calm-link.tsx`): an `a` with no `href` (plain text, as the baseline's span) that takes its `href` once a variant shows, so the heading's text is its sentence with or without script. `.calm-on` shows words only a variant needs (Joveen's "page load").
 
 ## The shared base (`:root[data-v]`)
 
@@ -52,3 +52,13 @@ Checkpoint 3 kept the direction and asked for less shouting. On top of the above
 - **One rhythm:** sections 120 apart at 1440 and 96 on a phone; subjects half that, less 4; a subject's own parts 20 to 28.
 - **Fixes:** the Role story's pass rail ends 72 px below the card on a phone, so its 3D card, which hangs further than the printed one, clears the first chapter; the pale Role story inks apply only to the three Role story fields, so a case study's own field keeps its ring colour.
 
+## The last loud parts (run 10)
+
+- **BNP Paribas:** the walks fainter in a pale field (`--walk-ink` on the canvas), "One price" on a backing in the field's colour (`--price-back`, a registered colour, so the canvas reads `light-dark()` resolved), and the tile in the field's bottom right corner like every other, the plot ending short of it.
+- **Joveen:** the field's one caption is "page load −40%", its own label from the pass record, set like BNP's readout, settling last.
+- **Flowtime:** in a pale field the dial has a light face (the page's ground), ink ticks, its focus arc in the subject's terracotta and a small shadow; full fields keep the dark face. The slider's thumb is 20 px on a 4 px track.
+- **Threshold:** "Write it down first." has its pencil at the heading's start, at the tile size, and the note is only as tall as the words it shows (the written page takes its place when pressed).
+- **Off the clock:** What I'm building now, its dot and its source spaced like the other labels; each day's cue on one line ("Zone 2"); in forced colours the chosen day is filled in the system highlight.
+- **Where I'm headed:** a pressed end lights its phrase and its noun in the strand's colour again.
+- **The header:** the greeting gives way under a visitor's own text spacing, so "Menu" never pushes the page sideways. The opening links' tap area leads them, so the heading's name has no stray space.
+- **The Role story's pass on a phone:** about 70% of the column, as on the homepage.
