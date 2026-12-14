@@ -6,7 +6,7 @@
 
 **Playwright default:** start the dev server with `NEXT_PUBLIC_CALM_V=<n>` and a page with no `?v` (and nothing stored) shows variant n.
 
-**Where the variants live:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Gallery, `:root[data-v="2"]` the Working sheet, `:root[data-v="3"]` round 1's open composition (with round 1's middle-step rules). Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture, so ground parts sit at their end state from the first frame. The opening's two links render beside the baseline's spans (`src/components/site/opening.tsx`); `.calm-on` / `.calm-off` show one, decided before paint.
+**Where the variants live:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Gallery, `:root[data-v="2"]` the Working sheet, `:root[data-v="3"]` the Stage. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture, so ground parts sit at their end state from the first frame. The opening's two links render beside the baseline's spans (`src/components/site/opening.tsx`); `.calm-on` / `.calm-off` show one, decided before paint.
 
 ## 1. Tune and trim (the shared base)
 
@@ -39,11 +39,12 @@ Replaces round 1's "A middle step". Its old rules now read `:root[data-v="3"]`, 
 - **Things I make's rows:** grid entries, name on 1–3, line on 4–10, year in the mono at the right; no box, rule or thumbnail.
 - **Role story:** prose on 6 columns (1–6 or 7–12), scenes on 7 (6–12 or 1–7), chapter headings as margin labels.
 
-## 3. Open composition (variant 2 plus)
+## 3. Stage (round 2, run 6)
 
-- Where I'm headed moves up, straight after the opening, as the continuation of its line; the opening's height is held to 640 px so it follows on. It is drawn twice (`calm-up` after the opening, `calm-down` in its usual place) and calm.css shows one; `src/components/parts/calm-anchors.tsx` hands `#how-i-work` to the copy that shows under variant 3, so the header link still lands on it.
-- Work and Things I make read as one gallery: six pictures alternating left and right on two shared pairs of column lines (a picture on 1 to 8 with its words on 8 to 13, or on 6 to 13 with its words on 1 to 6), the notes on their picture's or words' line, Things I make's heading in the run on the line of the picture it introduces (the wide-layout references' stagger on shared column lines).
-- The receipt joins Say hello as its last line, one closing scene (drawn twice, `calm-out` / `calm-in`, one shown).
-- Off the clock as one still band on the 1, 5 and 9 lines: the run small beside the week, the book and the film side by side, the day in history beside the GitHub year.
-- At 1440 the header's words take the interface step, so the opening's screen keeps four sizes with Where I'm headed in it.
-- Canvas details: the wide-layout references' shared column lines (the gallery and Off the clock); Noé Chagué's one voice and Timothy Maarv's still band (Off the clock); Jakub Krehel's rows and Atelier's bare fields, carried from 1 and 2.
+Replaces round 1's open composition, which is gone with its machinery (the twice-drawn Where I'm headed and receipt, `calm-anchors.tsx`).
+
+- **Blocks:** each subject (the six plates; on the Role story a chapter and the scene after it, `.essay__block`, a box only under v3) is one block with `data-asm="stage"`. ScrollAssembly's stage kind (`stageProgress` in `assembly.ts`) writes the block's --a from its place alone: 0 as it enters, 1 while its words are read, back to 0 as its foot leaves; the picture inside takes the same value. Words in the block read --a as 1 and stay still.
+- **Composition (from 900 px):** words on columns 1 to 5, the picture on 6 to 13, `position: sticky` under the strip while its words pass, with 26vh of room after a plate's words (22vh after a chapter) where it holds. A phone: the plate is one column, its picture across the screen and held under the strip, words passing beneath. The Role story on a phone stays in flow. Reduced motion or no script: nothing sticks, no room.
+- **Assembly:** the field comes in from 64 px with a 2.5 degree turn, scaled and faded from 0.12, and leaves the same way; each scene's own parts read --a as before.
+- **Header:** a fixed 48 px strip on the page colour with one hairline, the pass docked as a still drawing (`.pass-mark`, `data-picture`, `aria-hidden`) in the name's home link, the section links at 1440 or "Menu" as a word under 900 px. The opening keeps the first screen.
+- **No arrival.** Ground: Gallery's paper wall, shared. Things I make's other projects: Gallery's plain index, shared.
