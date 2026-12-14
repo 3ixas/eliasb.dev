@@ -78,7 +78,7 @@ function Thing({ id, label }: { id: LinkId; label: string }) {
  * reduced motion. The server renders all of it: without script the email is a working link, Copy is not shown, and
  * everything is whole. No page has any other footer.
  */
-export function SayHello({ includeResume = true }: { includeResume?: boolean } = {}) {
+export function SayHello({ includeResume = true, closing }: { includeResume?: boolean; /** Calm climb prototype: variant 3's receipt. */ closing?: ReactNode } = {}) {
   const links = includeResume ? sayHello.links : sayHello.links.filter(({ id }) => id !== "resume");
 
   return (
@@ -115,6 +115,7 @@ export function SayHello({ includeResume = true }: { includeResume?: boolean } =
             ))}
           </ul>
         </div>
+        {closing}
       </div>
     </section>
   );

@@ -12,5 +12,7 @@ export function calmVariant(): number {
 
 /** Whether this element sits on the ground (outside every picture) while a calm variant shows: it stays still. */
 export function stillOnCalmGround(element: Element): boolean {
-  return calmVariant() > 0 && !element.closest(PICTURE);
+  if (calmVariant() === 0 || element.closest(PICTURE)) return false;
+  // `?assemble=1`: Where I'm headed's strands and Off the clock assemble as they do on `main`.
+  return !("assemble" in document.documentElement.dataset && element.closest(".headed, #off-the-clock"));
 }

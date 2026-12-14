@@ -92,11 +92,6 @@
 :root[data-v] .say-hello__address {
   font-size: var(--type-opening);
 }
-@media (min-width: 721px) {
-  :root[data-v] .say-hello__address {
-    font-size: var(--type-heading);
-  }
-}
 /* A row's meta reads at the interface step, in the prose ink. */
 :root[data-v] body .row .row__meta {
   font-size: var(--type-ui);
@@ -349,7 +344,8 @@
   border-radius: var(--r-pill);
 }
 :root[data-v] .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
-  box-shadow: var(--raised);
+  background-color: transparent;
+  box-shadow: none;
 }
 
 /* ---- Rules: no row rules ---- */
@@ -361,7 +357,16 @@
 
 /* ---- Stillness: only pictures assemble on scroll ---- */
 
-/* The header stays where it is, whole. */
+/* The header sits at the top of the page in its flow and scrolls away with it: no fixed bar, no hide-and-return, no
+   pills. Its parts, the menu and the Eclipse are as they are. */
+:root[data-v][data-script] .site-header__bar {
+  position: absolute;
+}
+@media (forced-colors: active) {
+  :root[data-v] .site-header[data-scrolled] :is(.site-header__name, .site-header__tools):not(:focus-visible) {
+    outline: 0;
+  }
+}
 :root[data-v] .site-header .site-header__bar,
 :root[data-v] .site-header[data-away] .site-header__bar,
 :root[data-v][data-held] .site-header__bar {
@@ -392,12 +397,6 @@
 @media (max-width: 720px) {
   :root[data-v] .say-hello__scene {
     gap: 16px;
-  }
-}
-/* Where I'm headed's lead takes the title step on wider screens, so its screen holds four sizes. */
-@media (min-width: 721px) {
-  :root[data-v] .headed__lead {
-    font-size: var(--type-heading);
   }
 }
 
@@ -462,5 +461,140 @@
 @media (min-width: 721px) {
   :root[data-v="1"] .headed__lead {
     margin-bottom: 32px;
+  }
+}
+
+/* ======== Fixes shared by every variant (run 3) ======== */
+
+/* The GitHub year keeps a week wide enough for its month labels at the small step; narrower, it scrolls inside itself
+   as it does on a phone, opening on today. */
+:root[data-v] .gh-year__sheet {
+  min-width: 700px;
+}
+:root[data-v] .gh-year {
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+
+/* Words that repeat a picture step back: Flowtime's focus and break, which its dial shows, read as the slider's small
+   label on one line; a book or film's title beside its cover reads at the interface step, the cover carrying it. */
+:root[data-v] .flow__out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+:root[data-v] body .flow__out :is(p, span, b) {
+  font-size: var(--type-label);
+  font-weight: 400;
+  color: var(--muted);
+}
+:root[data-v] .flow__out b {
+  min-width: 0;
+  text-align: left;
+}
+:root[data-v] body .otc__media .otc__title {
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+
+/* ======== Variants 2 and 3: Things I make's rows held by space ======== */
+
+/* Jakub Krehel's row grammar: no box and no rules, the rows held apart by space; the framed thumbnail is the one
+   raised thing; name in ink, line in the prose grey, year at the right. The hover tint stays. */
+:root:is([data-v="2"], [data-v="3"]) body .things__rows .row {
+  margin-inline: -14px;
+  padding: 14px;
+  border: 0;
+  background-color: transparent;
+  border-radius: var(--r-small);
+}
+:root:is([data-v="2"], [data-v="3"]) .things__rows {
+  gap: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:is([data-v="2"], [data-v="3"]) body .things__rows .row:hover {
+    background-color: var(--tint);
+  }
+}
+
+/* ======== Variant 3, Open composition ======== */
+
+/* Where I'm headed and the receipt are drawn in two places; one shows. Variant 3 shows Where I'm headed after the
+   opening, as the opening line's continuation, and the receipt inside Say hello, one closing scene. */
+:root:not([data-v="3"]) :is(.calm-up, .calm-in),
+:root[data-v="3"] :is(.calm-down, .calm-out) {
+  display: none;
+}
+:root[data-v="3"] .receipt.calm-in {
+  margin-top: var(--inside-gap);
+  padding-bottom: 0;
+}
+
+/* Work and Things I make as one gallery: six pictures staggered left and right on two shared pairs of column lines
+   (a picture on 1 to 8 with its words on 8 to 13, or on 6 to 13 with its words on 1 to 6), alternating across both
+   sections, so Things I make's heading sits in the run. */
+@media (min-width: 1025px) {
+  :root[data-v="3"] :is(.plate--a, .plate--c, .plate--e) .plate__pic {
+    grid-column: 1 / 8;
+  }
+  :root[data-v="3"] :is(.plate--a, .plate--c, .plate--e) .plate__text {
+    grid-column: 8 / 13;
+    padding-top: 0;
+  }
+  :root[data-v="3"] :is(.plate--b, .plate--d, .plate--f) .plate__pic {
+    grid-column: 6 / 13;
+  }
+  :root[data-v="3"] :is(.plate--b, .plate--d, .plate--f) .plate__text {
+    grid-column: 1 / 6;
+  }
+  :root[data-v="3"] .gallery .plate__text {
+    align-self: end;
+  }
+  :root[data-v="3"] .plate--a .plate__pic {
+    align-self: end;
+  }
+  /* Notes take their picture's line or the words' line. */
+  :root[data-v="3"] .note--a {
+    grid-column: 1 / 7;
+  }
+  :root[data-v="3"] .note--c {
+    grid-column: 8 / 13;
+  }
+  :root[data-v="3"] .note--d {
+    grid-column: 6 / 13;
+  }
+  /* Things I make's heading sits in the run, on the line of the picture it introduces. */
+  :root[data-v="3"] .things .section-heading {
+    margin-left: calc((100% + 24px) * 5 / 12);
+  }
+  /* The opening keeps its height to its own words and pass, so Where I'm headed follows it as its next line. */
+  :root[data-v="3"] .opening {
+    min-height: min(calc(100svh - 64px), 640px);
+  }
+}
+
+/* Off the clock as one still band on three column lines: the run small beside the week, then the book, the film, the
+   day in history and the GitHub year in one row of pairs. */
+@media (min-width: 1025px) {
+  :root[data-v="3"] .otc__run {
+    grid-column: 1 / 5;
+    grid-row: 1 / 3;
+  }
+  :root[data-v="3"] .otc__train {
+    grid-column: 5 / 13;
+    padding-top: 0;
+  }
+  :root[data-v="3"] .otc__cover--reading {
+    grid-column: 5 / 9;
+  }
+  :root[data-v="3"] .otc__cover--film {
+    grid-column: 9 / 13;
+    margin-top: 0;
+  }
+  :root[data-v="3"] .otc__hist {
+    grid-column: 1 / 9;
+  }
+  :root[data-v="3"] .otc__gh {
+    grid-column: 9 / 13;
   }
 }

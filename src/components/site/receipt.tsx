@@ -12,11 +12,11 @@ const grouped = new Intl.NumberFormat("en-GB");
  * runs every engine on the page again. It reads the visit's one shared state (visit.ts), so it agrees with the pass's
  * sockets and pins. The server and the first frame show a fresh visit; the stored one follows on hydration.
  */
-export function Receipt() {
+export function Receipt({ calm }: { /** Calm climb prototype: variant 3 shows the receipt inside Say hello ("in") instead. */ calm?: "in" | "out" } = {}) {
   const { paths, found, flags } = useVisit();
   const { paths: priced, found: finding, flags: flipped, seed } = receiptCopy;
   return (
-    <p className="frame receipt">
+    <p className={calm === "in" ? "receipt calm-in" : `frame receipt${calm ? " calm-out" : ""}`}>
       <span className="receipt__part">{priced(grouped.format(paths))}</span>
       <span className="receipt__part receipt__found" data-all={found.length === findKeys.length || undefined}>
         <span className="sockets" aria-hidden="true">
