@@ -1,0 +1,3769 @@
+{
+ "base": "http://127.0.0.1:3645",
+ "query": "?v=3",
+ "when": "2026-12-14T12:30:21.878Z",
+ "cases": [
+  "bnp-1440-light"
+ ],
+ "score": {
+  "bnp-1440-light": {
+   "steps": {
+    "met": true,
+    "number": "5 sizes (both pages); max 4 per screen",
+    "sizes": [
+     57.5,
+     44,
+     19,
+     15,
+     13
+    ],
+    "problems": [],
+    "whoAtSize": {
+     "13": [
+      "bnp: #_R_6opbn5ritmlb_ a > span \"Work\" (Instrument Sans)",
+      "bnp: #_R_6opbn5ritmlb_ a > span \"Things I make\" (Instrument Sans)",
+      "bnp: #_R_6opbn5ritmlb_ a > span \"Where I’m headed\" (Instrument Sans)",
+      "bnp: #_R_6opbn5ritmlb_ a > span \"Off the clock\" (Instrument Sans)"
+     ],
+     "15": [
+      "bnp: header.story-open p.story-open__meta > span.story-open__part \"Software Engineer\" (Instrument Sans)",
+      "bnp: header.story-open p.story-open__meta > span.story-open__part \"Jul 2025 – now\" (Instrument Sans)",
+      "bnp: header.story-open p.story-open__meta > span.story-open__part \"Risk division\" (Instrument Sans)",
+      "bnp: header.story-open p.story-open__meta > span.story-open__part \"London\" (Instrument Sans)"
+     ],
+     "19": [
+      "bnp: header.site-header div.frame.site-header__inner > a.site-header__name \"Elias Bennett\" (newsreader)",
+      "bnp: header.story-open div.story-open__text > p.story-open__lede \"I’m a software engineer \" (newsreader)",
+      "bnp: #the-role section#the-role.essay__prose.essay__prose--l > p \"The engines run large si\" (newsreader)",
+      "bnp: #the-role section#the-role.essay__prose.essay__prose--l > p \"I joined in July 2025 ha\" (newsreader)"
+     ],
+     "44": [
+      "bnp: #say-hello div.say-hello__mail > a#say-hello-email.say-hello__address \"eliasthebennett@gmail.co\" (newsreader)"
+     ],
+     "57.5": [
+      "bnp: header.story-open div.story-open__text > h1#role-story-title.story-open__title \"BNP Paribas\" (newsreader)",
+      "bnp: #the-role h2#the-role-heading.section-heading > span.section-heading__words \"The role\" (newsreader)",
+      "bnp: #the-problems h2#the-problems-heading.section-heading > span.section-heading__words \"The problems\" (newsreader)",
+      "bnp: #decisions h2#decisions-heading.section-heading > span.section-heading__words \"Decisions\" (newsreader)"
+     ]
+    },
+    "perScreen": [
+     "57.5/19/15/13",
+     "57.5/19/13",
+     "57.5/19/13",
+     "57.5/19/13",
+     "57.5/44/15"
+    ],
+    "families": [
+     "newsreader",
+     "Instrument Sans"
+    ]
+   },
+   "cobalt": {
+    "met": true,
+    "number": 0,
+    "others": [],
+    "allowed": 5
+   },
+   "inks": {
+    "met": true,
+    "number": "3 inks; 0 AA fails; 0 job violations",
+    "inks": [
+     {
+      "ink": "#141416",
+      "share": 7.8,
+      "minContrast": 14.09,
+      "vsPage": 15.71,
+      "sample": "header.site-header div.frame.site-header__inner > a.site-header__name",
+      "failing": [],
+      "failingCount": 0
+     },
+     {
+      "ink": "#3b3a37",
+      "share": 85,
+      "minContrast": 10.98,
+      "vsPage": 9.71,
+      "sample": "header.story-open p.story-open__meta > span.story-open__part",
+      "failing": [],
+      "failingCount": 0
+     },
+     {
+      "ink": "#5f5e5a",
+      "share": 7.2,
+      "minContrast": 6.26,
+      "vsPage": 5.54,
+      "sample": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption",
+      "failing": [],
+      "failingCount": 0
+     }
+    ],
+    "jobViolations": 0,
+    "violationExamples": []
+   },
+   "headingGap": {
+    "met": true,
+    "number": "max 12.4 vs section 120 (limit 30)",
+    "headingGaps": [
+     {
+      "heading": "The role",
+      "gap": 12,
+      "next": "#the-role section#the-role.essay__prose.essay__prose--l > p"
+     },
+     {
+      "heading": "The problems",
+      "gap": 12,
+      "next": "#the-problems ul > li"
+     },
+     {
+      "heading": "Decisions",
+      "gap": 12,
+      "next": "#decisions ul > li"
+     },
+     {
+      "heading": "What changed",
+      "gap": 12,
+      "next": "#what-changed section#what-changed.essay__prose.essay__prose--r > p"
+     },
+     {
+      "heading": "What I took with me",
+      "gap": 12,
+      "next": "#what-i-took-with-me section#what-i-took-with-me.essay__prose.essay__prose--l > p"
+     },
+     {
+      "heading": "Say hello",
+      "gap": 12.4,
+      "next": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address"
+     }
+    ],
+    "sectionGaps": [
+     {
+      "before": "The problems",
+      "gap": 120,
+      "after": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption"
+     },
+     {
+      "before": "Decisions",
+      "gap": 120,
+      "after": "#the-problems ul > li"
+     },
+     {
+      "before": "What changed",
+      "gap": 120,
+      "after": "#decisions li > span.phased"
+     },
+     {
+      "before": "What I took with me",
+      "gap": 120,
+      "after": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption"
+     },
+     {
+      "before": "Say hello",
+      "gap": 120,
+      "after": "nav.frame.story-next nav.frame.story-next > a.panel.surface"
+     }
+    ]
+   },
+   "insideGaps": {
+    "met": true,
+    "number": "section 120 / largest inside 40 = 3×; section gaps 120, 120, 120, 120, 120 vs 120±2",
+    "largest": {
+     "heading": "What I took with me",
+     "gap": 40,
+     "above": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+     "below": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+     "at": 3572
+    },
+    "perSection": [
+     {
+      "heading": "What I took with me",
+      "gap": 40,
+      "above": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+      "below": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+      "at": 3572
+     },
+     {
+      "heading": "The role",
+      "gap": 20,
+      "above": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+      "below": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption",
+      "at": 1161
+     },
+     {
+      "heading": "What changed",
+      "gap": 20,
+      "above": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp",
+      "below": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption",
+      "at": 2957
+     },
+     {
+      "heading": "The problems",
+      "gap": 18,
+      "above": "#the-problems ul > li",
+      "below": "#the-problems ul > li",
+      "at": 1479
+     },
+     {
+      "heading": "Decisions",
+      "gap": 18,
+      "above": "#decisions ul > li",
+      "below": "#decisions ul > li",
+      "at": 2155
+     }
+    ],
+    "sectionGaps": [
+     {
+      "before": "The problems",
+      "gap": 120,
+      "after": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption"
+     },
+     {
+      "before": "Decisions",
+      "gap": 120,
+      "after": "#the-problems ul > li"
+     },
+     {
+      "before": "What changed",
+      "gap": 120,
+      "after": "#decisions li > span.phased"
+     },
+     {
+      "before": "What I took with me",
+      "gap": 120,
+      "after": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption"
+     },
+     {
+      "before": "Say hello",
+      "gap": 120,
+      "after": "nav.frame.story-next nav.frame.story-next > a.panel.surface"
+     }
+    ]
+   },
+   "edges": {
+    "met": true,
+    "number": "1 borders, 0 shadows, 3 radii, 0/5 fields edged",
+    "borders": [
+     {
+      "value": "1px solid #141416@14%",
+      "n": 18,
+      "sels": [
+       "header.site-header header.site-header > div.site-header__bar",
+       "main#main-content > section#say-hello.say-hello",
+       "#say-hello div.say-hello__mail > button.button.copy-button",
+       "#say-hello li > a.say-hello__thing"
+      ]
+     }
+    ],
+    "shadows": [],
+    "radii": [
+     {
+      "value": "12px",
+      "n": 17,
+      "sels": [
+       "#the-problems li > span.runs",
+       "#decisions span.phased > span.ph",
+       "#decisions span.phased > span.skip",
+       "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface",
+       "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface::after",
+       "#take-ownership-certificate div.story-fig__shot > button.zoom"
+      ]
+     },
+     {
+      "value": "999px",
+      "n": 9,
+      "sels": [
+       "header.site-header header.site-header > a.skip-link",
+       "header.site-header div.frame.site-header__inner > a.site-header__name",
+       "header.site-header div.frame.site-header__inner > div.site-header__tools",
+       "#_R_6opbn5ritmlb_ li > a",
+       "header.site-header div.site-header__tools > button.theme-control"
+      ]
+     },
+     {
+      "value": "28px",
+      "n": 3,
+      "sels": [
+       "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+       "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > div.field.field--bnp",
+       "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp"
+      ]
+     }
+    ],
+    "radiiPainted": [
+     "12px",
+     "28px",
+     "999px"
+    ],
+    "dropShadows": [],
+    "fieldEdges": [
+     {
+      "sel": "header.site-header a.site-header__name > svg.pass-mark",
+      "border": "none",
+      "boxShadow": "none"
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+      "border": "none",
+      "boxShadow": "none"
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > div.field.field--bnp",
+      "border": "none",
+      "boxShadow": "none"
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp",
+      "border": "none",
+      "boxShadow": "none"
+     },
+     {
+      "sel": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+      "border": "none",
+      "boxShadow": "none"
+     }
+    ]
+   },
+   "rules": {
+    "met": true,
+    "number": "0 (with boxed runs 2)",
+    "hrs": [],
+    "runs": [
+     {
+      "parent": "#say-hello div.say-hello__scene > ul.say-hello__things",
+      "side": "top",
+      "siblings": 3,
+      "rel": "li a.say-hello__thing",
+      "value": "1px solid #141416@14%",
+      "box": true
+     },
+     {
+      "parent": "#say-hello div.say-hello__scene > ul.say-hello__things",
+      "side": "bottom",
+      "siblings": 3,
+      "rel": "li a.say-hello__thing",
+      "value": "1px solid #141416@14%",
+      "box": true
+     }
+    ]
+   },
+   "stillness": {
+    "met": true,
+    "number": 0,
+    "byPart": {},
+    "header": {
+     "steps": [
+      "bar opacity 1, transform none"
+     ],
+     "afterUp": "bar opacity 1, transform none"
+    },
+    "onLoad": {}
+   },
+   "assembly": {
+    "met": true,
+    "moving": 7,
+    "reversing": 7,
+    "oneWay": [],
+    "pictures": [
+     {
+      "sel": "DIV:1/HEADER:0/DIV:1/DIV:0/A:0/svg:0",
+      "text": 0
+     },
+     {
+      "sel": "DIV:1/DIV:2",
+      "text": 0
+     }
+    ]
+   },
+   "report": {
+    "length": {
+     "reducedScreens": 4.6,
+     "motionScreens": 4.6,
+     "reducedH": 4137,
+     "motionH": 4137
+    },
+    "leftEdges": {
+     "median": 3,
+     "max": 11,
+     "perScreen": [
+      11,
+      3,
+      3,
+      3,
+      9
+     ]
+    }
+   },
+   "gates": {
+    "theme": {
+     "ok": true,
+     "page": "#eeede9"
+    },
+    "overflow": {
+     "ok": true,
+     "scrollWidth": 1425,
+     "clientWidth": 1440,
+     "bodyScrollWidth": 1425,
+     "motion": {
+      "scrollWidth": 1425,
+      "clientWidth": 1440
+     }
+    },
+    "consoleErrors": {
+     "ok": true,
+     "errors": [],
+     "warnings": 1,
+     "warningSamples": [],
+     "devOnly": [
+      "Loading the script 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js' violates the following Content Secu"
+     ]
+    },
+    "stuckHidden": {
+     "ok": true,
+     "n": 0,
+     "examples": []
+    },
+    "under13": {
+     "ok": true,
+     "n": 0,
+     "examples": []
+    },
+    "contrastAA": {
+     "ok": true,
+     "fails": [],
+     "n": 0
+    }
+   }
+  }
+ },
+ "raw": {
+  "bnp-1440-light": {
+   "case": "bnp-1440-light",
+   "url": "http://127.0.0.1:3645/work/bnp-paribas?v=3",
+   "tokens": {
+    "reduced": {
+     "page": "#eeede9",
+     "cobalt": "#2443d6",
+     "ink": "#141416",
+     "muted": "#5f5e5a",
+     "scheme": "light",
+     "dataTheme": ""
+    },
+    "motion": {
+     "page": "#eeede9",
+     "cobalt": "#2443d6",
+     "ink": "#141416",
+     "muted": "#5f5e5a",
+     "scheme": "light",
+     "dataTheme": ""
+    }
+   },
+   "static": {
+    "url": "http://127.0.0.1:3645/work/bnp-paribas?v=3",
+    "vw": 1440,
+    "vh": 900,
+    "H": 4137,
+    "overflow": {
+     "scrollWidth": 1425,
+     "clientWidth": 1440,
+     "bodyScrollWidth": 1425
+    },
+    "texts": [
+     {
+      "sel": "header.site-header div.frame.site-header__inner > a.site-header__name",
+      "text": "Elias Bennett",
+      "chars": 13,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": true,
+      "ariaHidden": false,
+      "top": 2,
+      "bottom": 46,
+      "left": 90.5,
+      "block": {
+       "left": 104.5,
+       "top": 2,
+       "bottom": 46
+      }
+     },
+     {
+      "sel": "#_R_6opbn5ritmlb_ a > span",
+      "text": "Work",
+      "chars": 4,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 16.203125,
+      "bottom": 31.796875,
+      "left": 803.890625,
+      "block": {
+       "left": 803.890625,
+       "top": 16.203125,
+       "bottom": 31.796875
+      }
+     },
+     {
+      "sel": "#_R_6opbn5ritmlb_ a > span",
+      "text": "Things I make",
+      "chars": 13,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 16.203125,
+      "bottom": 31.796875,
+      "left": 862.703125,
+      "block": {
+       "left": 862.703125,
+       "top": 16.203125,
+       "bottom": 31.796875
+      }
+     },
+     {
+      "sel": "#_R_6opbn5ritmlb_ a > span",
+      "text": "Where I’m headed",
+      "chars": 16,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 16.203125,
+      "bottom": 31.796875,
+      "left": 971.125,
+      "block": {
+       "left": 971.125,
+       "top": 16.203125,
+       "bottom": 31.796875
+      }
+     },
+     {
+      "sel": "#_R_6opbn5ritmlb_ a > span",
+      "text": "Off the clock",
+      "chars": 13,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 16.203125,
+      "bottom": 31.796875,
+      "left": 1107.28125,
+      "block": {
+       "left": 1107.28125,
+       "top": 16.203125,
+       "bottom": 31.796875
+      }
+     },
+     {
+      "sel": "#_R_6opbn5ritmlb_ a > span",
+      "text": "Say hello",
+      "chars": 9,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 16.203125,
+      "bottom": 31.796875,
+      "left": 1209.625,
+      "block": {
+       "left": 1209.625,
+       "top": 16.203125,
+       "bottom": 31.796875
+      }
+     },
+     {
+      "sel": "header.story-open div.story-open__text > a.story-back",
+      "text": "Work",
+      "chars": 4,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 112,
+      "bottom": 156,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 112,
+       "bottom": 362.5
+      }
+     },
+     {
+      "sel": "header.story-open a.story-back > span",
+      "text": "←",
+      "chars": 1,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 124.25,
+      "bottom": 143.75,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 124.25,
+       "bottom": 143.75
+      }
+     },
+     {
+      "sel": "header.story-open div.story-open__text > h1#role-story-title.story-open__title",
+      "text": "BNP Paribas",
+      "chars": 11,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 164,
+      "bottom": 218.21875,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 164,
+       "bottom": 218.21875
+      }
+     },
+     {
+      "sel": "header.story-open p.story-open__meta > span.story-open__part",
+      "text": "Software Engineer",
+      "chars": 17,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 238.21875,
+      "bottom": 260.71875,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 238.21875,
+       "bottom": 260.71875
+      }
+     },
+     {
+      "sel": "header.story-open p.story-open__meta > span.story-open__part",
+      "text": "Jul 2025 – now",
+      "chars": 14,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 238.21875,
+      "bottom": 260.71875,
+      "left": 247.34375,
+      "block": {
+       "left": 247.34375,
+       "top": 238.21875,
+       "bottom": 260.71875
+      }
+     },
+     {
+      "sel": "header.story-open p.story-open__meta > span.story-open__part",
+      "text": "Risk division",
+      "chars": 13,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 238.21875,
+      "bottom": 260.71875,
+      "left": 363.515625,
+      "block": {
+       "left": 363.515625,
+       "top": 238.21875,
+       "bottom": 260.71875
+      }
+     },
+     {
+      "sel": "header.story-open p.story-open__meta > span.story-open__part",
+      "text": "London",
+      "chars": 6,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 238.21875,
+      "bottom": 260.71875,
+      "left": 462.5,
+      "block": {
+       "left": 462.5,
+       "top": 238.21875,
+       "bottom": 260.71875
+      }
+     },
+     {
+      "sel": "header.story-open div.story-open__text > p.story-open__lede",
+      "text": "I’m a software engineer in BNP Paribas’s risk di",
+      "chars": 180,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 282.71875,
+      "bottom": 362.5,
+      "left": 208.5,
+      "block": {
+       "left": 208.5,
+       "top": 282.71875,
+       "bottom": 362.5
+      }
+     },
+     {
+      "sel": "header.story-open span.pass__band > span",
+      "text": "BNP Paribas",
+      "chars": 11,
+      "ground": false,
+      "size": 25.5,
+      "rawSize": 25.67,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "span.pass__band",
+      "contrast": 4.97,
+      "need": 3,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 196.39720153808594,
+      "bottom": 227.45799255371094,
+      "left": 1062.0687255859375,
+      "block": {
+       "left": 1062.0687255859375,
+       "top": 196.39720153808594,
+       "bottom": 227.45799255371094
+      }
+     },
+     {
+      "sel": "header.story-open span.pass__who > b",
+      "text": "Elias Bennett",
+      "chars": 13,
+      "ground": false,
+      "size": 22.5,
+      "rawSize": 22.58,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.pass__card",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 244.04510498046875,
+      "bottom": 270.36248779296875,
+      "left": 1153.947021484375,
+      "block": {
+       "left": 1153.947021484375,
+       "top": 244.04510498046875,
+       "bottom": 270.36248779296875
+      }
+     },
+     {
+      "sel": "header.story-open span.pass__who > span",
+      "text": "Software Engineer",
+      "chars": 17,
+      "ground": false,
+      "size": 14,
+      "rawSize": 13.84,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.pass__card",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 272.93133544921875,
+      "bottom": 292.20294189453125,
+      "left": 1154.451171875,
+      "block": {
+       "left": 1154.451171875,
+       "top": 272.93133544921875,
+       "bottom": 292.20294189453125
+      }
+     },
+     {
+      "sel": "header.story-open span.pass__who > span",
+      "text": "Jul 2025 – now",
+      "chars": 14,
+      "ground": false,
+      "size": 14,
+      "rawSize": 13.84,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#5c5b56",
+      "colour": "#5c5b56",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.pass__card",
+      "contrast": 6.57,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 291.615966796875,
+      "bottom": 310.8875732421875,
+      "left": 1154.77734375,
+      "block": {
+       "left": 1154.77734375,
+       "top": 291.615966796875,
+       "bottom": 310.8875732421875
+      }
+     },
+     {
+      "sel": "header.story-open span.pass__foot > span.pass__status",
+      "text": "Valid · present",
+      "chars": 15,
+      "ground": false,
+      "size": 14,
+      "rawSize": 13.84,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#4b4a46",
+      "colour": "#4b4a46",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.pass__card",
+      "contrast": 8.56,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 374.8908996582031,
+      "bottom": 397.69769287109375,
+      "left": 1065.179931640625,
+      "block": {
+       "left": 1065.179931640625,
+       "top": 374.8908996582031,
+       "bottom": 397.69769287109375
+      }
+     },
+     {
+      "sel": "#the-role h2#the-role-heading.section-heading > span.section-heading__words",
+      "text": "The role",
+      "chars": 8,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 546.375,
+      "bottom": 606.359375,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 546.375,
+       "bottom": 606.359375
+      }
+     },
+     {
+      "sel": "#the-role section#the-role.essay__prose.essay__prose--l > p",
+      "text": "The engines run large simulation-based calculati",
+      "chars": 174,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 618.359375,
+      "bottom": 703.859375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 618.359375,
+       "bottom": 703.859375
+      }
+     },
+     {
+      "sel": "#the-role section#the-role.essay__prose.essay__prose--l > p",
+      "text": "I joined in July 2025 having never written C#. T",
+      "chars": 132,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 722.859375,
+      "bottom": 808.359375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 722.859375,
+       "bottom": 808.359375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim > h3#sim-title.sim__title",
+      "text": "How the pricing engines work",
+      "chars": 28,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": true,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 592.390625,
+      "bottom": 611.890625,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 592.390625,
+       "bottom": 611.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full span.sim__price > b",
+      "text": "One price",
+      "chars": 9,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#00643f",
+      "colour": "#00643f",
+      "backdrop": "#ffffff",
+      "backdropGradient": "",
+      "contrast": 7.25,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 792.96875,
+      "bottom": 815.96875,
+      "left": 1191.328125,
+      "block": {
+       "left": 1202.328125,
+       "top": 792.96875,
+       "bottom": 815.96875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__plot > span.sim__x.sim__x--start",
+      "text": "Today",
+      "chars": 5,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": true,
+      "top": 982.890625,
+      "bottom": 1002.390625,
+      "left": 670.15625,
+      "block": {
+       "left": 670.15625,
+       "top": 982.890625,
+       "bottom": 1002.390625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__plot > span.sim__x.sim__x--end",
+      "text": "Horizon",
+      "chars": 7,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": true,
+      "top": 982.890625,
+      "bottom": 1002.390625,
+      "left": 998.109375,
+      "block": {
+       "left": 998.109375,
+       "top": 982.890625,
+       "bottom": 1002.390625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__controls > button.pill.pill--outline",
+      "text": "Run again",
+      "chars": 9,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1018.890625,
+      "bottom": 1062.890625,
+      "left": 669.15625,
+      "block": {
+       "left": 689.15625,
+       "top": 1018.890625,
+       "bottom": 1062.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__steps > span#sim-paths",
+      "text": "Paths",
+      "chars": 5,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1029.640625,
+      "bottom": 1052.140625,
+      "left": 800.953125,
+      "block": {
+       "left": 814.953125,
+       "top": 1029.640625,
+       "bottom": 1052.140625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__steps > button.sim__step",
+      "text": "10",
+      "chars": 2,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1018.890625,
+      "bottom": 1062.890625,
+      "left": 863.875,
+      "block": {
+       "left": 877.875,
+       "top": 1018.890625,
+       "bottom": 1062.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__steps > button.sim__step",
+      "text": "100",
+      "chars": 3,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#00965e",
+      "colour": "#00965e",
+      "backdrop": "#04140d",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1018.890625,
+      "bottom": 1062.890625,
+      "left": 911.875,
+      "block": {
+       "left": 925.875,
+       "top": 1018.890625,
+       "bottom": 1062.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__steps > button.sim__step",
+      "text": "1,000",
+      "chars": 5,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1018.890625,
+      "bottom": 1062.890625,
+      "left": 968.875,
+      "block": {
+       "left": 982.875,
+       "top": 1018.890625,
+       "bottom": 1062.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__spread > dt.sim__spread-label",
+      "text": "One price",
+      "chars": 9,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1087.890625,
+      "bottom": 1103.484375,
+      "left": 896.796875,
+      "block": {
+       "left": 896.796875,
+       "top": 1087.890625,
+       "bottom": 1103.484375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__spread > dd.sim__spread-value",
+      "text": "1.0% above today",
+      "chars": 16,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1087.890625,
+      "bottom": 1103.484375,
+      "left": 962.703125,
+      "block": {
+       "left": 962.703125,
+       "top": 1087.890625,
+       "bottom": 1103.484375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__spread > dt.sim__spread-label",
+      "text": "10th–90th spread",
+      "chars": 16,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1087.890625,
+      "bottom": 1103.484375,
+      "left": 1106.734375,
+      "block": {
+       "left": 1106.734375,
+       "top": 1087.890625,
+       "bottom": 1103.484375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full div.sim__spread > dd.sim__spread-value",
+      "text": "95.1%",
+      "chars": 5,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1087.890625,
+      "bottom": 1103.484375,
+      "left": 1221.71875,
+      "block": {
+       "left": 1221.71875,
+       "top": 1087.890625,
+       "bottom": 1103.484375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption",
+      "text": "Illustrative. Thousands of possible market paths",
+      "chars": 86,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#5f5e5a",
+      "colour": "#5f5e5a",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 6.26,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1181.484375,
+      "bottom": 1199.671875,
+      "left": 621.15625,
+      "block": {
+       "left": 621.15625,
+       "top": 1181.484375,
+       "bottom": 1199.671875
+      }
+     },
+     {
+      "sel": "#the-problems h2#the-problems-heading.section-heading > span.section-heading__words",
+      "text": "The problems",
+      "chars": 12,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1321.65625,
+      "bottom": 1381.640625,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 1321.65625,
+       "bottom": 1381.640625
+      }
+     },
+     {
+      "sel": "#the-problems ul > li",
+      "text": "Loaders written in Java had to be ported to C#, ",
+      "chars": 124,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1393.640625,
+      "bottom": 1479.140625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1393.640625,
+       "bottom": 1479.140625
+      }
+     },
+     {
+      "sel": "#the-problems li > strong",
+      "text": "Market data.",
+      "chars": 12,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1393.640625,
+      "bottom": 1422.140625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1393.640625,
+       "bottom": 1422.140625
+      }
+     },
+     {
+      "sel": "#the-problems ul > li",
+      "text": "The live pricing pipeline relied on a data file ",
+      "chars": 100,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1497.140625,
+      "bottom": 1582.640625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1497.140625,
+       "bottom": 1582.640625
+      }
+     },
+     {
+      "sel": "#the-problems li > strong",
+      "text": "A stale dependency.",
+      "chars": 19,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1497.140625,
+      "bottom": 1525.640625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1497.140625,
+       "bottom": 1525.640625
+      }
+     },
+     {
+      "sel": "#the-problems ul > li",
+      "text": "Pricing code written by quantitative developers ",
+      "chars": 85,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1600.640625,
+      "bottom": 1686.140625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1600.640625,
+       "bottom": 1686.140625
+      }
+     },
+     {
+      "sel": "#the-problems li > strong",
+      "text": "Quant code.",
+      "chars": 11,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1600.640625,
+      "bottom": 1629.140625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1600.640625,
+       "bottom": 1629.140625
+      }
+     },
+     {
+      "sel": "#the-problems ul > li",
+      "text": "The same tests had to run on .",
+      "chars": 30,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1704.140625,
+      "bottom": 1761.140625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1704.140625,
+       "bottom": 1761.140625
+      }
+     },
+     {
+      "sel": "#the-problems li > strong",
+      "text": "Two execution paths.",
+      "chars": 20,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1704.140625,
+      "bottom": 1732.640625,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1704.140625,
+       "bottom": 1732.640625
+      }
+     },
+     {
+      "sel": "#the-problems li > span.runs",
+      "text": "both and",
+      "chars": 8,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1736.640625,
+      "bottom": 1755.640625,
+      "left": 328.96875,
+      "block": {
+       "left": 104.5,
+       "top": 1704.140625,
+       "bottom": 1761.140625
+      }
+     },
+     {
+      "sel": "#the-problems span.runs > span.runs__p",
+      "text": "CPU",
+      "chars": 3,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1736.640625,
+      "bottom": 1755.640625,
+      "left": 369.09375,
+      "block": {
+       "left": 104.5,
+       "top": 1704.140625,
+       "bottom": 1761.140625
+      }
+     },
+     {
+      "sel": "#the-problems span.runs > span.runs__p",
+      "text": "GPU",
+      "chars": 3,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1736.640625,
+      "bottom": 1755.640625,
+      "left": 444.90625,
+      "block": {
+       "left": 104.5,
+       "top": 1704.140625,
+       "bottom": 1761.140625
+      }
+     },
+     {
+      "sel": "#decisions h2#decisions-heading.section-heading > span.section-heading__words",
+      "text": "Decisions",
+      "chars": 9,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1883.125,
+      "bottom": 1943.109375,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 1883.125,
+       "bottom": 1943.109375
+      }
+     },
+     {
+      "sel": "#decisions ul > li",
+      "text": "Removing the dependency touched live pricing, so",
+      "chars": 337,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1955.109375,
+      "bottom": 2154.609375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1955.109375,
+       "bottom": 2154.609375
+      }
+     },
+     {
+      "sel": "#decisions li > strong",
+      "text": "Ship the risky change behind a flag, switched of",
+      "chars": 50,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1955.109375,
+      "bottom": 1983.609375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 1955.109375,
+       "bottom": 1983.609375
+      }
+     },
+     {
+      "sel": "#decisions ul > li",
+      "text": "The commodity loader was the harder one: ten fil",
+      "chars": 250,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2172.609375,
+      "bottom": 2343.609375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2172.609375,
+       "bottom": 2343.609375
+      }
+     },
+     {
+      "sel": "#decisions li > strong",
+      "text": "Validate the data before trusting it.",
+      "chars": 37,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2172.609375,
+      "bottom": 2201.109375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2172.609375,
+       "bottom": 2201.109375
+      }
+     },
+     {
+      "sel": "#decisions li > strong",
+      "text": "Give AI work phases.",
+      "chars": 20,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2361.609375,
+      "bottom": 2390.109375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2390.109375
+      }
+     },
+     {
+      "sel": "#decisions li > span.phased",
+      "text": "I built a phased agentic workflow where each sta",
+      "chars": 157,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2390.109375,
+      "bottom": 2504.109375,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.ph",
+      "text": "grill the problem",
+      "chars": 17,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.ph",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2422.609375,
+      "bottom": 2441.609375,
+      "left": 212.40625,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.ph",
+      "text": "plan",
+      "chars": 4,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.ph",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2422.609375,
+      "bottom": 2441.609375,
+      "left": 349.859375,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.ph",
+      "text": "build test-first",
+      "chars": 16,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.ph",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2422.609375,
+      "bottom": 2441.609375,
+      "left": 391.8125,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.ph",
+      "text": "self-review",
+      "chars": 11,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.ph",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2422.609375,
+      "bottom": 2441.609375,
+      "left": 507.21875,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.ph",
+      "text": "a health review",
+      "chars": 15,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "span.ph",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2451.109375,
+      "bottom": 2470.109375,
+      "left": 143.859375,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "#decisions span.phased > span.skip",
+      "text": "skipping ahead",
+      "chars": 14,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2479.609375,
+      "bottom": 2498.609375,
+      "left": 260.078125,
+      "block": {
+       "left": 104.5,
+       "top": 2361.609375,
+       "bottom": 2504.109375
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--right p.lane > span",
+      "text": "Live pricing · today’s path",
+      "chars": 27,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1929.140625,
+      "bottom": 1948.640625,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 1929.140625,
+       "bottom": 1948.640625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--right p.lane.lane--new > span",
+      "text": "New path · no stale file · cached",
+      "chars": 33,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 1985.640625,
+      "bottom": 2005.140625,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 1985.640625,
+       "bottom": 2005.140625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--right p.lane.lane--new > b",
+      "text": "off by default",
+      "chars": 14,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2013.390625,
+      "bottom": 2032.890625,
+      "left": 1191.859375,
+      "block": {
+       "left": 1191.859375,
+       "top": 2013.390625,
+       "bottom": 2032.890625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > figcaption",
+      "text": "Protect the blast radius.",
+      "chars": 25,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#5f5e5a",
+      "colour": "#5f5e5a",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 6.26,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2101.140625,
+      "bottom": 2119.328125,
+      "left": 621.15625,
+      "block": {
+       "left": 621.15625,
+       "top": 2101.140625,
+       "bottom": 2119.328125
+      }
+     },
+     {
+      "sel": "#what-changed h2#what-changed-heading.section-heading > span.section-heading__words",
+      "text": "What changed",
+      "chars": 12,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2626.09375,
+      "bottom": 2686.078125,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 2626.09375,
+       "bottom": 2686.078125
+      }
+     },
+     {
+      "sel": "#what-changed section#what-changed.essay__prose.essay__prose--r > p",
+      "text": "I used that workflow to integrate a pricer into ",
+      "chars": 178,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2698.078125,
+      "bottom": 2783.578125,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2698.078125,
+       "bottom": 2783.578125
+      }
+     },
+     {
+      "sel": "#what-changed section#what-changed.essay__prose.essay__prose--r > p",
+      "text": "The bank’s digitisation competition is the other",
+      "chars": 259,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2802.578125,
+      "bottom": 2945.078125,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 2802.578125,
+       "bottom": 2945.078125
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left button.hold6 > strong",
+      "text": "6 months",
+      "chars": 8,
+      "ground": false,
+      "size": 43,
+      "rawSize": 43.2,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 3,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2672.109375,
+      "bottom": 2717.46875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2672.109375,
+       "bottom": 2717.46875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.essay__stat > span",
+      "text": "from never writing C# to shipping production cod",
+      "chars": 49,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2721.46875,
+      "bottom": 2743.96875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2721.46875,
+       "bottom": 2743.96875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left div.unit > p.unit__title",
+      "text": "Integrating a pricer",
+      "chars": 20,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 2765.96875,
+      "bottom": 2783.21875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2765.96875,
+       "bottom": 2783.21875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > span",
+      "text": "Usually",
+      "chars": 7,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2797.21875,
+      "bottom": 2816.71875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2797.21875,
+       "bottom": 2816.71875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > b",
+      "text": "about two weeks",
+      "chars": 15,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2797.21875,
+      "bottom": 2816.71875,
+      "left": 843.765625,
+      "block": {
+       "left": 843.765625,
+       "top": 2797.21875,
+       "bottom": 2816.71875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > span",
+      "text": "With my phased agentic workflow",
+      "chars": 31,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2848.71875,
+      "bottom": 2868.21875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2848.71875,
+       "bottom": 2868.21875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > b",
+      "text": "a couple of days",
+      "chars": 16,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2870.21875,
+      "bottom": 2889.71875,
+      "left": 669.15625,
+      "block": {
+       "left": 669.15625,
+       "top": 2870.21875,
+       "bottom": 2889.71875
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left div.unit > p.unit__title",
+      "text": "The competition dashboard’s data load",
+      "chars": 37,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 2765.96875,
+      "bottom": 2802.15625,
+      "left": 994.828125,
+      "block": {
+       "left": 994.828125,
+       "top": 2765.96875,
+       "bottom": 2802.15625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__title > small.unit__when",
+      "text": "Nov 2025",
+      "chars": 8,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 2783.21875,
+      "bottom": 2802.15625,
+      "left": 1036.96875,
+      "block": {
+       "left": 994.828125,
+       "top": 2765.96875,
+       "bottom": 2802.15625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > span",
+      "text": "Before",
+      "chars": 6,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2816.15625,
+      "bottom": 2835.65625,
+      "left": 994.828125,
+      "block": {
+       "left": 994.828125,
+       "top": 2816.15625,
+       "bottom": 2835.65625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > b",
+      "text": "30–40 min",
+      "chars": 9,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2816.15625,
+      "bottom": 2835.65625,
+      "left": 1206.21875,
+      "block": {
+       "left": 1206.21875,
+       "top": 2816.15625,
+       "bottom": 2835.65625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > span",
+      "text": "After",
+      "chars": 5,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2867.65625,
+      "bottom": 2887.15625,
+      "left": 994.828125,
+      "block": {
+       "left": 994.828125,
+       "top": 2867.65625,
+       "bottom": 2887.15625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left p.unit__top > b",
+      "text": "under 5 min",
+      "chars": 11,
+      "ground": false,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 600,
+      "ink": "#04140d",
+      "colour": "#04140d",
+      "backdrop": "#00965e",
+      "backdropGradient": "",
+      "contrast": 4.97,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2867.65625,
+      "bottom": 2887.15625,
+      "left": 1200.015625,
+      "block": {
+       "left": 1200.015625,
+       "top": 2867.65625,
+       "bottom": 2887.15625
+      }
+     },
+     {
+      "sel": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption",
+      "text": "Bars to scale. Two weeks is taken as ten working",
+      "chars": 54,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#5f5e5a",
+      "colour": "#5f5e5a",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 6.26,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 2977.15625,
+      "bottom": 2995.34375,
+      "left": 621.15625,
+      "block": {
+       "left": 621.15625,
+       "top": 2977.15625,
+       "bottom": 2995.34375
+      }
+     },
+     {
+      "sel": "#what-i-took-with-me h2#what-i-took-with-me-heading.section-heading > span.section-heading__words",
+      "text": "What I took with me",
+      "chars": 19,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 17.76,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3117.328125,
+      "bottom": 3237.296875,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 3117.328125,
+       "bottom": 3237.296875
+      }
+     },
+     {
+      "sel": "#what-i-took-with-me section#what-i-took-with-me.essay__prose.essay__prose--l > p",
+      "text": "I was nominated as an AI Champion in the risk di",
+      "chars": 159,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3249.296875,
+      "bottom": 3334.796875,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 3249.296875,
+       "bottom": 3334.796875
+      }
+     },
+     {
+      "sel": "#what-i-took-with-me section#what-i-took-with-me.essay__prose.essay__prose--l > p",
+      "text": "The habit underneath all of it: write down what ",
+      "chars": 115,
+      "ground": true,
+      "size": 19,
+      "rawSize": 19,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#3b3a37",
+      "colour": "#3b3a37",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 10.98,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3353.796875,
+      "bottom": 3410.796875,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 3353.796875,
+       "bottom": 3410.796875
+      }
+     },
+     {
+      "sel": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+      "text": "Take Ownership · _nology · Q1 2026 · awarded May",
+      "chars": 53,
+      "ground": true,
+      "size": 13,
+      "rawSize": 13,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#5f5e5a",
+      "colour": "#5f5e5a",
+      "backdrop": "#fbfbf9",
+      "backdropGradient": "",
+      "contrast": 6.26,
+      "need": 4.5,
+      "heading": false,
+      "link": false,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3553.515625,
+      "bottom": 3571.703125,
+      "left": 621.15625,
+      "block": {
+       "left": 621.15625,
+       "top": 3553.515625,
+       "bottom": 3571.703125
+      }
+     },
+     {
+      "sel": "nav.frame.story-next span.next-panel__line > span",
+      "text": "Next role",
+      "chars": 9,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#f4f4f2",
+      "colour": "#f4f4f2",
+      "backdrop": "#1a1a1f",
+      "backdropGradient": "a.panel.surface",
+      "contrast": 15.74,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3670.703125,
+      "bottom": 3692.453125,
+      "left": 148.5,
+      "block": {
+       "left": 148.5,
+       "top": 3670.703125,
+       "bottom": 3692.453125
+      }
+     },
+     {
+      "sel": "nav.frame.story-next span.next-panel__line > span",
+      "text": "Full Stack Software Engineer · Aug 2024 – Jun 20",
+      "chars": 50,
+      "ground": false,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 400,
+      "ink": "#f4f4f2",
+      "colour": "#f4f4f2",
+      "backdrop": "#1a1a1f",
+      "backdropGradient": "a.panel.surface",
+      "contrast": 15.74,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3692.453125,
+      "bottom": 3714.203125,
+      "left": 148.5,
+      "block": {
+       "left": 148.5,
+       "top": 3692.453125,
+       "bottom": 3714.203125
+      }
+     },
+     {
+      "sel": "nav.frame.story-next span.next-panel__name > span.vt-title",
+      "text": "Joveen",
+      "chars": 6,
+      "ground": false,
+      "size": 48,
+      "rawSize": 48,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#f4f4f2",
+      "colour": "#f4f4f2",
+      "backdrop": "#1a1a1f",
+      "backdropGradient": "a.panel.surface",
+      "contrast": 15.74,
+      "need": 3,
+      "heading": false,
+      "link": true,
+      "name": true,
+      "ariaHidden": false,
+      "top": 3651.703125,
+      "bottom": 3699.703125,
+      "left": 1080.234375,
+      "block": {
+       "left": 1080.234375,
+       "top": 3651.703125,
+       "bottom": 3699.703125
+      }
+     },
+     {
+      "sel": "nav.frame.story-next span.next-panel__name > span.arrow",
+      "text": "→",
+      "chars": 1,
+      "ground": false,
+      "size": 48,
+      "rawSize": 48,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#f4f4f2",
+      "colour": "#f4f4f2",
+      "backdrop": "#1a1a1f",
+      "backdropGradient": "a.panel.surface",
+      "contrast": 15.74,
+      "need": 3,
+      "heading": false,
+      "link": true,
+      "name": true,
+      "ariaHidden": true,
+      "top": 3651.703125,
+      "bottom": 3699.703125,
+      "left": 1230.25,
+      "block": {
+       "left": 1230.25,
+       "top": 3651.703125,
+       "bottom": 3699.703125
+      }
+     },
+     {
+      "sel": "#say-hello h2#say-hello-heading.section-heading.say-hello__title > span.section-heading__words",
+      "text": "Say hello",
+      "chars": 9,
+      "ground": true,
+      "size": 57.5,
+      "rawSize": 57.68,
+      "family": "newsreader",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 3,
+      "heading": true,
+      "link": false,
+      "name": true,
+      "ariaHidden": false,
+      "top": 3876.15625,
+      "bottom": 3936.140625,
+      "left": 179.46875,
+      "block": {
+       "left": 179.46875,
+       "top": 3876.15625,
+       "bottom": 3936.140625
+      }
+     },
+     {
+      "sel": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address",
+      "text": "eliasthebennett@gmail.com",
+      "chars": 25,
+      "ground": true,
+      "size": 44,
+      "rawSize": 44,
+      "family": "newsreader",
+      "weight": 300,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "a#say-hello-email.say-hello__address",
+      "contrast": 14.09,
+      "need": 3,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3948.515625,
+      "bottom": 4001.296875,
+      "left": 104.5,
+      "block": {
+       "left": 104.5,
+       "top": 3948.515625,
+       "bottom": 4001.296875
+      }
+     },
+     {
+      "sel": "#say-hello button.button.copy-button > span.copy-button__word",
+      "text": "Copy",
+      "chars": 4,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "Instrument Sans",
+      "weight": 500,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3965.90625,
+      "bottom": 3983.90625,
+      "left": 638.875,
+      "block": {
+       "left": 638.875,
+       "top": 3965.90625,
+       "bottom": 3983.90625
+      }
+     },
+     {
+      "sel": "#say-hello a.say-hello__thing > span.say-hello__word",
+      "text": "Résumé",
+      "chars": 6,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 936.515625,
+      "block": {
+       "left": 936.515625,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     },
+     {
+      "sel": "#say-hello span.say-hello__word > span.say-hello__arrow",
+      "text": "→",
+      "chars": 1,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 989.78125,
+      "block": {
+       "left": 989.78125,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     },
+     {
+      "sel": "#say-hello a.say-hello__thing > span.say-hello__word",
+      "text": "GitHub",
+      "chars": 6,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 1087.21875,
+      "block": {
+       "left": 1087.21875,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     },
+     {
+      "sel": "#say-hello span.say-hello__word > span.say-hello__arrow",
+      "text": "↗︎",
+      "chars": 2,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 1139.0625,
+      "block": {
+       "left": 1139.0625,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     },
+     {
+      "sel": "#say-hello a.say-hello__thing > span.say-hello__word",
+      "text": "LinkedIn",
+      "chars": 8,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": false,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 1232.265625,
+      "block": {
+       "left": 1232.265625,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     },
+     {
+      "sel": "#say-hello span.say-hello__word > span.say-hello__arrow",
+      "text": "↗︎",
+      "chars": 2,
+      "ground": true,
+      "size": 15,
+      "rawSize": 15,
+      "family": "newsreader",
+      "weight": 400,
+      "ink": "#141416",
+      "colour": "#141416",
+      "backdrop": "#e4e1da",
+      "backdropGradient": "",
+      "contrast": 14.09,
+      "need": 4.5,
+      "heading": false,
+      "link": true,
+      "name": false,
+      "ariaHidden": true,
+      "top": 3979.796875,
+      "bottom": 3996.296875,
+      "left": 1294.015625,
+      "block": {
+       "left": 1294.015625,
+       "top": 3979.796875,
+       "bottom": 3996.296875
+      }
+     }
+    ],
+    "surfaces": {
+     "borders": [
+      {
+       "value": "1px solid #141416@14%",
+       "n": 18,
+       "sels": [
+        "header.site-header header.site-header > div.site-header__bar",
+        "main#main-content > section#say-hello.say-hello",
+        "#say-hello div.say-hello__mail > button.button.copy-button",
+        "#say-hello li > a.say-hello__thing"
+       ]
+      }
+     ],
+     "shadows": [],
+     "radii": [
+      {
+       "value": "12px",
+       "n": 17,
+       "sels": [
+        "#the-problems li > span.runs",
+        "#decisions span.phased > span.ph",
+        "#decisions span.phased > span.skip",
+        "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface",
+        "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface::after",
+        "#take-ownership-certificate div.story-fig__shot > button.zoom"
+       ]
+      },
+      {
+       "value": "999px",
+       "n": 9,
+       "sels": [
+        "header.site-header header.site-header > a.skip-link",
+        "header.site-header div.frame.site-header__inner > a.site-header__name",
+        "header.site-header div.frame.site-header__inner > div.site-header__tools",
+        "#_R_6opbn5ritmlb_ li > a",
+        "header.site-header div.site-header__tools > button.theme-control"
+       ]
+      },
+      {
+       "value": "28px",
+       "n": 3,
+       "sels": [
+        "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+        "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > div.field.field--bnp",
+        "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp"
+       ]
+      }
+     ],
+     "radiiVisible": [
+      {
+       "value": "12px",
+       "n": 12,
+       "sels": [
+        "#decisions span.phased > span.ph",
+        "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface",
+        "#take-ownership-certificate button.zoom > img",
+        "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+        "#say-hello div.say-hello__mail > button.button.copy-button",
+        "#say-hello li > a.say-hello__thing"
+       ]
+      },
+      {
+       "value": "28px",
+       "n": 3,
+       "sels": [
+        "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+        "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > div.field.field--bnp",
+        "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp"
+       ]
+      },
+      {
+       "value": "999px",
+       "n": 1,
+       "sels": [
+        "header.site-header header.site-header > a.skip-link"
+       ]
+      }
+     ],
+     "dropShadows": [],
+     "fieldEdges": [
+      {
+       "sel": "header.site-header a.site-header__name > svg.pass-mark",
+       "border": "none",
+       "boxShadow": "none"
+      },
+      {
+       "sel": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+       "border": "none",
+       "boxShadow": "none"
+      },
+      {
+       "sel": "figure.essay__scene.essay__scene--right figure.essay__scene.essay__scene--right > div.field.field--bnp",
+       "border": "none",
+       "boxShadow": "none"
+      },
+      {
+       "sel": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp",
+       "border": "none",
+       "boxShadow": "none"
+      },
+      {
+       "sel": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+       "border": "none",
+       "boxShadow": "none"
+      }
+     ],
+     "cobalt": [
+      {
+       "sel": "#the-problems li > span.runs",
+       "prop": "text-decoration",
+       "value": "#2443d6@70%",
+       "pressable": true,
+       "currentLine": false,
+       "text": "both CPU and GPU"
+      },
+      {
+       "sel": "#decisions span.phased > span.skip",
+       "prop": "text-decoration",
+       "value": "#2443d6@70%",
+       "pressable": true,
+       "currentLine": false,
+       "text": "skipping ahead"
+      },
+      {
+       "sel": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address",
+       "prop": "background-image",
+       "value": "#2443d6",
+       "pressable": true,
+       "currentLine": false,
+       "text": "eliasthebennett@gmail.com"
+      },
+      {
+       "sel": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address",
+       "prop": "background-image",
+       "value": "#2443d6",
+       "pressable": true,
+       "currentLine": false,
+       "text": "eliasthebennett@gmail.com"
+      },
+      {
+       "sel": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address",
+       "prop": "text-decoration",
+       "value": "#2443d6",
+       "pressable": true,
+       "currentLine": false,
+       "text": "eliasthebennett@gmail.com"
+      }
+     ],
+     "hrs": [],
+     "rules": [
+      {
+       "parent": "#say-hello div.say-hello__scene > ul.say-hello__things",
+       "side": "top",
+       "siblings": 3,
+       "rel": "li a.say-hello__thing",
+       "value": "1px solid #141416@14%",
+       "box": true
+      },
+      {
+       "parent": "#say-hello div.say-hello__scene > ul.say-hello__things",
+       "side": "bottom",
+       "siblings": 3,
+       "rel": "li a.say-hello__thing",
+       "value": "1px solid #141416@14%",
+       "box": true
+      }
+     ]
+    },
+    "geometry": [
+     {
+      "heading": "The role",
+      "sel": "#the-role section#the-role.essay__prose.essay__prose--l > h2#the-role-heading.section-heading",
+      "top": 544.4,
+      "bottom": 606.4,
+      "nextContent": "#the-role section#the-role.essay__prose.essay__prose--l > p",
+      "headingGap": 12,
+      "largestInside": {
+       "gap": 20,
+       "above": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+       "below": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption",
+       "at": 1161
+      },
+      "insideGaps": [
+       {
+        "gap": 20,
+        "above": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > div.field.field--bnp",
+        "below": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption",
+        "at": 1161
+       }
+      ],
+      "regionBottom": 1199.7,
+      "lastContent": "figure.essay__scene.essay__scene--full figure.essay__scene.essay__scene--full > figcaption"
+     },
+     {
+      "heading": "The problems",
+      "sel": "#the-problems section#the-problems.essay__prose.essay__prose--r > h2#the-problems-heading.section-heading",
+      "top": 1319.7,
+      "bottom": 1381.6,
+      "nextContent": "#the-problems ul > li",
+      "headingGap": 12,
+      "largestInside": {
+       "gap": 18,
+       "above": "#the-problems ul > li",
+       "below": "#the-problems ul > li",
+       "at": 1479
+      },
+      "insideGaps": [
+       {
+        "gap": 18,
+        "above": "#the-problems ul > li",
+        "below": "#the-problems ul > li",
+        "at": 1479
+       },
+       {
+        "gap": 18,
+        "above": "#the-problems ul > li",
+        "below": "#the-problems ul > li",
+        "at": 1583
+       },
+       {
+        "gap": 18,
+        "above": "#the-problems ul > li",
+        "below": "#the-problems ul > li",
+        "at": 1686
+       }
+      ],
+      "regionBottom": 1761.1,
+      "lastContent": "#the-problems ul > li",
+      "sectionGapBefore": 120
+     },
+     {
+      "heading": "Decisions",
+      "sel": "#decisions section#decisions.essay__prose.essay__prose--l > h2#decisions-heading.section-heading",
+      "top": 1881.1,
+      "bottom": 1943.1,
+      "nextContent": "#decisions ul > li",
+      "headingGap": 12,
+      "largestInside": {
+       "gap": 18,
+       "above": "#decisions ul > li",
+       "below": "#decisions ul > li",
+       "at": 2155
+      },
+      "insideGaps": [
+       {
+        "gap": 18,
+        "above": "#decisions ul > li",
+        "below": "#decisions ul > li",
+        "at": 2155
+       },
+       {
+        "gap": 18,
+        "above": "#decisions ul > li",
+        "below": "#decisions li > strong",
+        "at": 2344
+       }
+      ],
+      "regionBottom": 2504.1,
+      "lastContent": "#decisions li > span.phased",
+      "sectionGapBefore": 120
+     },
+     {
+      "heading": "What changed",
+      "sel": "#what-changed section#what-changed.essay__prose.essay__prose--r > h2#what-changed-heading.section-heading",
+      "top": 2624.1,
+      "bottom": 2686.1,
+      "nextContent": "#what-changed section#what-changed.essay__prose.essay__prose--r > p",
+      "headingGap": 12,
+      "largestInside": {
+       "gap": 20,
+       "above": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp",
+       "below": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption",
+       "at": 2957
+      },
+      "insideGaps": [
+       {
+        "gap": 20,
+        "above": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > div.field.field--bnp",
+        "below": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption",
+        "at": 2957
+       }
+      ],
+      "regionBottom": 2995.3,
+      "lastContent": "figure.essay__scene.essay__scene--left figure.essay__scene.essay__scene--left > figcaption",
+      "sectionGapBefore": 120
+     },
+     {
+      "heading": "What I took with me",
+      "sel": "#what-i-took-with-me section#what-i-took-with-me.essay__prose.essay__prose--l > h2#what-i-took-with-me-heading.section-heading",
+      "top": 3115.3,
+      "bottom": 3237.3,
+      "nextContent": "#what-i-took-with-me section#what-i-took-with-me.essay__prose.essay__prose--l > p",
+      "headingGap": 12,
+      "largestInside": {
+       "gap": 40,
+       "above": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+       "below": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+       "at": 3572
+      },
+      "insideGaps": [
+       {
+        "gap": 40,
+        "above": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+        "below": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+        "at": 3572
+       },
+       {
+        "gap": 20,
+        "above": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > div.story-fig__mat.surface",
+        "below": "#take-ownership-certificate figure#take-ownership-certificate.story-fig.story-fig--mat > figcaption",
+        "at": 3534
+       }
+      ],
+      "regionBottom": 3754.2,
+      "lastContent": "nav.frame.story-next nav.frame.story-next > a.panel.surface",
+      "sectionGapBefore": 120
+     },
+     {
+      "heading": "Say hello",
+      "sel": "#say-hello div.frame.say-hello__inner > h2#say-hello-heading.section-heading.say-hello__title",
+      "top": 3874.2,
+      "bottom": 3936.1,
+      "nextContent": "#say-hello div.say-hello__mail > a#say-hello-email.say-hello__address",
+      "headingGap": 12.4,
+      "largestInside": null,
+      "insideGaps": [],
+      "regionBottom": 4005.3,
+      "lastContent": "#say-hello li > a.say-hello__thing",
+      "sectionGapBefore": 120
+     }
+    ]
+   },
+   "length": {
+    "reducedScreens": 4.6,
+    "motionScreens": 4.6,
+    "reducedH": 4137,
+    "motionH": 4137
+   },
+   "overflowMotion": {
+    "scrollWidth": 1425,
+    "clientWidth": 1440
+   },
+   "assembly": [
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:0",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:0/SECTION:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:0/SECTION:0/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:0/FIGURE:1/DIV:0",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/SECTION:1",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/SECTION:1/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:2",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:2/SECTION:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:2/SECTION:0/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:2/FIGURE:1/DIV:0",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:3",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:3/SECTION:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:3/SECTION:0/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:3/FIGURE:1/DIV:0",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:4",
+     "moves": true,
+     "reverses": true,
+     "misses": 0,
+     "minUp": 0
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:4/SECTION:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:4/SECTION:0/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/ARTICLE:1/DIV:1/DIV:4/DIV:1",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/SECTION:3/DIV:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/SECTION:3/DIV:1/H2:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/SECTION:3/DIV:1/DIV:1/DIV:0",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    },
+    {
+     "path": "DIV:1/MAIN:1/SECTION:3/DIV:1/DIV:1/UL:1",
+     "moves": false,
+     "reverses": false,
+     "misses": 0,
+     "minUp": 1
+    }
+   ],
+   "pictures": [
+    {
+     "sel": "DIV:1/HEADER:0/DIV:1/DIV:0/A:0/svg:0",
+     "text": 0
+    },
+    {
+     "sel": "DIV:1/DIV:2",
+     "text": 0
+    }
+   ],
+   "movers": [],
+   "header": {
+    "steps": [
+     "bar opacity 1, transform none"
+    ],
+    "afterUp": "bar opacity 1, transform none"
+   },
+   "loadMoves": [],
+   "stuck": [],
+   "errors": [
+    {
+     "level": "log-error",
+     "text": "Loading the script 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has "
+    }
+   ],
+   "seconds": 39
+  }
+ }
+}

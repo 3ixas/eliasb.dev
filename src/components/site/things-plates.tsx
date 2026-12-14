@@ -93,7 +93,7 @@ export function ThresholdFrame({ className, id, children }: { className: string;
   };
   return (
     <StepContext value={{ step, press }}>
-      <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
+      <article ref={plate} className={className} data-asm="stage" id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
         {children}
       </article>
     </StepContext>
@@ -211,7 +211,7 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
   };
   return (
     <FocusContext value={{ focus, move }}>
-      <article ref={plate} className={className} id={id}>
+      <article ref={plate} className={className} data-asm="stage" id={id}>
         {children}
       </article>
     </FocusContext>

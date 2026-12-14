@@ -23,7 +23,9 @@ import { readingIndex } from "@/components/site/use-section-in-view";
  * Calm climb prototype: under a variant (`data-v`) assembly follows the scroll both ways. Every frame writes --a from the
  * element's place on the screen, so scrolling back up takes it apart again; nothing is kept whole. Focus inside a picture
  * still holds it whole while focus stays there, and an object stirs again each time its picture comes whole. Under
- * variant 1 a picture also drifts apart as it leaves at the top (`leavingPresence`).
+ * variant 1 a picture also drifts apart as it leaves at the top (`leavingPresence`). Under variant 3 each subject's block is
+ * a stage (`data-asm="stage"`): its --a follows the block through the screen (`stageProgress`), and the picture inside it
+ * takes the same value, so the picture gathers as its block arrives and comes apart as it leaves.
  *
  * Without script, before it runs and with reduced motion, nothing is written: the stylesheets read --a as 1, the end
  * state, from the first frame. Should reduced motion come on mid-visit, everything still assembling finishes at once. Every position is read first and every value written after, once a frame, so the scroll
@@ -40,9 +42,18 @@ export function ScrollAssembly() {
     const variant = calmVariant();
     const scrubs = variant > 0;
     const phone = window.matchMedia(breakpoints.phone);
+    // A stage (variant 3's subject block) assembles only under variant 3, and its picture takes the stage's --a.
+    const staged = variant === 3;
     let pending = reduced.matches
       ? []
-      : [...document.querySelectorAll<HTMLElement>("[data-asm]")].filter((element) => !stillOnCalmGround(element)).map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
+      : [...document.querySelectorAll<HTMLElement>("[data-asm]")]
+          .filter((element) => (element.dataset.asm === "stage" ? staged : !stillOnCalmGround(element)))
+          .map((element) => ({
+            element,
+            kind: assemblyKind(element.dataset.asm),
+            written: -1,
+            stage: staged && element.dataset.asm === "picture" ? (element.parentElement?.closest<HTMLElement>('[data-asm="stage"]') ?? null) : null,
+          }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
     let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
 
@@ -82,8 +93,11 @@ export function ScrollAssembly() {
       const tops = headings.map((heading) => heading.getBoundingClientRect().top);
       const drifts = drifting.map((element) => element.getBoundingClientRect());
       const here = readingIndex(tops, screen);
+      // Stages come before the pictures inside them, so each picture finds its stage's value already reckoned.
+      const stages = new Map<HTMLElement, number>();
       pending.forEach((item, index) => {
-        let value = assemblyProgress(boxes[index], item.kind, screen);
+        let value = (item.stage && stages.get(item.stage)) ?? assemblyProgress(boxes[index], item.kind, screen);
+        if ("stage" in item.kind) stages.set(item.element, value);
         if (scrubs && item.kind.picture && variant === 1) value = Math.min(value, leavingPresence(boxes[index], screen));
         if (scrubs && holdsFocus(item.element)) value = 1;
         write(item, value);

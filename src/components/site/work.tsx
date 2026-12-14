@@ -74,7 +74,7 @@ function BnpPlate() {
   return (
     <BnpEngine>
       <HeldScene>
-        <article className="plate plate--a" id={bnp.slug}>
+        <article className="plate plate--a" data-asm="stage" id={bnp.slug}>
           <Turnable
             className="plate__pic plate__pic--bnp"
             under="bnp"
@@ -151,7 +151,7 @@ function JoveenPlate() {
   const [desktop, phone] = screens(joveen.slug);
   const { latency, filmstrip } = joveen;
   return (
-    <article className="plate plate--b" id={joveen.slug}>
+    <article className="plate plate--b" data-asm="stage" id={joveen.slug}>
       <Turnable
         className="plate__pic plate__pic--joveen"
         under="joveen"
@@ -194,7 +194,7 @@ function OptegraPlate() {
   const [home] = screens(optegra.slug);
   const { vitals } = optegra;
   return (
-    <article className="plate plate--c" id={optegra.slug}>
+    <article className="plate plate--c" data-asm="stage" id={optegra.slug}>
       <Turnable
         className="plate__pic plate__pic--optegra"
         under="optegra"

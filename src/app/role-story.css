@@ -9,6 +9,10 @@
 
 /* ---- The essay: full-width scenes, prose set off-centre ---- */
 
+/* A chapter and its scene as one block (role-story.tsx); a box only under the calm climb's variant 3 (calm.css). */
+.essay__block {
+  display: contents;
+}
 .essay {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1282,7 +1286,7 @@
 /* ---- Narrower: the essay is one column; on a phone the fields round less and the backs stack ---- */
 
 @media (max-width: 1024.98px) {
-  .essay > * {
+  :is(.essay, .essay__block) > * {
     grid-column: 1 / -1;
   }
 }
