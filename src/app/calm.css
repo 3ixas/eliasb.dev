@@ -476,16 +476,16 @@
 }
 
 /* Words that repeat a picture step back: Flowtime's focus and break, which its dial shows, read as the slider's small
-   label on one line; a book or film's title beside its cover reads at the interface step, the cover carrying it. */
+   label on one line, unweighted; a book or film's title beside its cover reads at the interface step, the cover carrying it. */
 :root[data-v] .flow__out {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
 }
 :root[data-v] body .flow__out :is(p, span, b) {
-  font-size: var(--type-label);
+  font-size: var(--type-ui);
   font-weight: 400;
-  color: var(--muted);
+  color: var(--prose);
 }
 :root[data-v] .flow__out b {
   min-width: 0;
@@ -507,6 +507,9 @@
   border: 0;
   background-color: transparent;
   border-radius: var(--r-small);
+}
+:root:is([data-v="2"], [data-v="3"]) .things__all {
+  margin-top: 14px;
 }
 :root:is([data-v="2"], [data-v="3"]) .things__rows {
   gap: 0;
@@ -618,4 +621,10 @@
   height: 5px;
   border-radius: var(--r-pill);
   background: currentColor;
+}
+
+/* Where I'm headed's strands speak on the prose step, their story links with them, so the lead's screen keeps four
+   sizes with the lead a step under its heading. */
+:root[data-v] body .headed__parts :is(p, .headed__link) {
+  font-size: var(--type-prose);
 }
