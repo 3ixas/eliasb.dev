@@ -168,6 +168,9 @@
 .otc__media:not(:has(.otc__cover-img)) {
   grid-template-columns: minmax(0, 1fr);
 }
+.otc__cover-frame {
+  display: block;
+}
 .otc__cover-img {
   display: block;
   width: 96px;
