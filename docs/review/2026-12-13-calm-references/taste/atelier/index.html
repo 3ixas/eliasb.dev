@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Atelier (nexvyn.dev)</title>
+<!-- Fonts the items use. Both are open-licence faces from Google Fonts, not the source's own files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Caveat:wght@400&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #0a0a0a;
+    --taste-ink-soft: #737373;
+    --taste-line: #e5e5e5;
+    --taste-line-soft: #f4f4f5;
+    --taste-tint: rgb(10 10 10 / .05);
+    --taste-plate: #cddeff;
+    --taste-blue-ink: #4c7795;
+    --taste-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --taste-hand: 'Caveat', cursive;
+    --taste-radius: 16px;
+    --taste-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Atelier, the personal site at nexvyn.dev
+Source:   https://nexvyn.dev (live, measured 14 Dec 2026 at 1440×900 and 390×844) and github.com/Nexvyn/atelier @ eb1039b (MIT).
+          Code values win where they exist; the live site has moved on from the repository (Inter not Geist, two columns
+          from 1024 px not one 640 px column), so each piece says which it follows. source.png is the reference: not committed,
+          remove it before sharing. The Layout piece is drawn at 50%; every other piece is at 1:1.
+Feels:    white, even and unhurried; one ink at two levels, colour only inside pictures, almost nothing moves
+Rules:    - Ink #0a0a0a for names and links, #737373 for everything else: 77% of the words on the page are the grey
+          - One face at two weights, Inter 400/500, three sizes: 18/29.25, 16/24, 14/20; nothing on the page is bigger than 18
+          - Pictures sit on pale plates (#cddeff, #f0f9ff, #fbf1de) at radius 16: no border, no shadow, the name 8 px under
+          - Sections 64 apart, 16 from heading to content, 24 between items, 8 inside one: section gap = 4× the inner gap
+          - Lines are rare and pale: 1px #e5e5e5 or #f4f4f5 between rows only; words carry a 1px dashed underline, offset 4
+          - Hover changes colour only, in 120–200 ms; sections rise 6–8 px over 400–550 ms, 50 ms apart, once
+Swaps:    none (Inter and Caveat are OFL; the repository's Geist is OFL too)
+Avoid:    weights above 500, any size above 18, borders or shadows on pictures, more than one accent ink, uppercase labels
+-->
+
+<!-- Source: the first desktop screen, shown once, whole. -->
+<template id="source" data-name="Source · nexvyn.dev, first screen at 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; outline: 1px solid var(--taste-line); }
+    p { margin: 12px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source's first desktop screen: an intro column at the left and a project picture on a pale blue plate at the right" width="1440" height="900">
+    <p>nexvyn.dev, 1440 × 900, shown at 50%, captured 14 December 2026 · the reference only, never shipped</p>
+  </div>
+</template>
+
+<!-- Palette: one strip, each band as wide as its share; below, a key per colour: hex, role, where. -->
+<template id="palette" data-name="Palette · white, two greys and four pale plates" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 12px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 18px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 5px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+    h3 { font: 500 13px/18px var(--taste-sans); margin: 28px 0 10px; }
+    .dark { display: flex; height: 40px; border-radius: 10px; overflow: hidden; }
+    .note { margin-top: 18px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:62;background:#ffffff"></div><div style="flex:8;background:#cddeff"></div><div style="flex:7;background:#e4edf4"></div><div style="flex:7;background:#f0f9ff"></div><div style="flex:7;background:#fbf1de"></div><div style="flex:4;background:#737373"></div><div style="flex:2;background:#0a0a0a"></div><div style="flex:2;background:#f3f3f3"></div><div style="flex:1;background:#4c7795"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">ground · page and icon tiles, ≈ 62%</div></div>
+      <div><i style="background:#737373"></i>#737373<div class="role">ink, soft · intro, lines, meta · 77% of words</div></div>
+      <div><i style="background:#0a0a0a"></i>#0a0a0a<div class="role">ink · names, links, the dot · 17% of words</div></div>
+      <div><i style="background:#cddeff"></i>#cddeff<div class="role">plate · first project</div></div>
+      <div><i style="background:#e4edf4"></i>#e4edf4<div class="role">plate · second project</div></div>
+      <div><i style="background:#f0f9ff"></i>#f0f9ff<div class="role">plate · third project</div></div>
+      <div><i style="background:#fbf1de"></i>#fbf1de<div class="role">plate · fourth project</div></div>
+      <div><i style="background:#f3f3f3"></i>#0a0a0a at 5%<div class="role">tint · the tab pill, row hover</div></div>
+      <div><i style="background:#4c7795"></i>#4c7795<div class="role">blue ink · handwritten asides, name hover</div></div>
+      <div><i style="background:#e5e5e5"></i>#e5e5e5<div class="role">line · the one outlined pill</div></div>
+      <div><i style="background:#f4f4f5"></i>#f4f4f5<div class="role">line, soft · rows and icon wells (code)</div></div>
+      <div><i style="background:#e4e4e7"></i>#e4e4e7 at 60%<div class="role">ring · screenshots in an open row (code)</div></div>
+    </div>
+    <h3>Dark, from the code (zinc): page, surface, line, soft ink, ink</h3>
+    <div class="dark"><div style="flex:70;background:#09090b"></div><div style="flex:12;background:#18181b"></div><div style="flex:6;background:#27272a"></div><div style="flex:8;background:#9f9fa9"></div><div style="flex:4;background:#f4f4f5"></div></div>
+    <div class="note">Shares by area from the rendered page; word shares by characters. Live plates measured on rendered pixels.</div>
+  </div>
+</template>
+
+<!-- Fonts: a specimen per family, set in the face, with each weight in use and what it is for. -->
+<template id="fonts" data-name="Fonts · Inter at two weights, Caveat for asides" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 112px; line-height: .8; font-weight: 500; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid var(--taste-line-soft); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--taste-line-soft); font-size: 18px; line-height: 29px; }
+    .weights span { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); white-space: nowrap; }
+    .name { grid-column: 1 / -1; margin-top: 12px; font-size: 13px; color: var(--taste-ink-soft); }
+    .hand { grid-column: 1 / -1; margin-top: 26px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .hand b { font: 400 40px/1 var(--taste-hand); color: var(--taste-blue-ink); }
+    .hand span { font-size: 12px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:500">Small things, done properly <span>500 · names, titles, the pill label</span></div>
+      <div style="font-weight:400;color:var(--taste-ink-soft)">Small things, done properly <span>400 · intro, lines, meta, links</span></div>
+    </div>
+    <div class="name">Inter, variable 100–900, used at 400 and 500 only · the repository sets Geist the same way</div>
+    <div class="hand"><b>go on, press it</b><span>Caveat 400 · 17 px asides in blue ink, one per screen</span></div>
+  </div>
+</template>
+
+<!-- Type scale: every style in use, largest first, at real size, labelled, with its job. -->
+<template id="type-scale" data-name="Type scale · six styles, none above 18" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 236px; align-items: baseline; gap: 24px; padding: 13px 28px; border-top: 1px solid var(--taste-line-soft); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .label b { display: block; font-weight: 500; color: var(--taste-ink); }
+  </style>
+  <div class="row"><span style="font: 500 18px/29.25px var(--taste-sans)">Mara Okafor</span><span class="label"><b>the name</b>name · 500 · 18/29.25 · 0 · ink</span></div>
+  <div class="row"><span style="font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-soft)">I make tools for people who notice the second decimal.</span><span class="label"><b>intro and role</b>intro · 400 · 18/29.25 · 0 · soft ink</span></div>
+  <div class="row"><span style="font: 400 18px/29.25px var(--taste-sans)">write to me</span><span class="label"><b>contact links, stacked</b>link · 400 · 18/29.25 · 0 · ink</span></div>
+  <div class="row"><span style="font: 500 16px/24px var(--taste-sans)">tidepool</span><span class="label"><b>a project's name (h3)</b>name · 500 · 16/24 · 0 · ink</span></div>
+  <div class="row"><span style="font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft)">A tide table that reads like a weather report.</span><span class="label"><b>a project's line, one line, cut</b>line · 400 · 16/24 · 0 · soft ink</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums">2,418 · Writing · 2023–2025</span><span class="label"><b>counts, dates, the tab pill</b>meta · 400 (500 on the outlined pill) · 14/20 · 0</span></div>
+  <div class="row"><span style="font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft)">Made slowly, in the evenings.</span><span class="label"><b>the footnote</b>small · 400 · 12/16 · 0 · soft ink</span></div>
+</template>
+
+<!-- Spacing: the gaps between sections against the gaps inside them. -->
+<template id="spacing" data-name="Spacing · gaps between sections against gaps inside" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    h3 { margin: 0 0 14px; font: 500 13px/18px var(--taste-sans); }
+    .bar { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar i { display: block; height: 12px; border-radius: 3px; background: var(--taste-plate); }
+    .bar span { color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-end; padding-top: 18px; border-top: 1px solid var(--taste-line-soft); }
+    .ratio div { background: #f0f9ff; border-radius: 4px; display: grid; place-items: end center; padding-bottom: 6px; width: 64px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio p { margin: 0 0 0 12px; color: var(--taste-ink-soft); max-width: 260px; }
+  </style>
+  <div class="wrap">
+    <div>
+      <h3>Code (one column)</h3>
+      <div class="bar"><span>64 · sections</span><i style="width:128px"></i></div>
+      <div class="bar"><span>24 · items</span><i style="width:48px"></i></div>
+      <div class="bar"><span>24 · header</span><i style="width:48px"></i></div>
+      <div class="bar"><span>16 · heading</span><i style="width:32px"></i></div>
+      <div class="bar"><span>12 · links</span><i style="width:24px"></i></div>
+      <div class="bar"><span>8 · in an item</span><i style="width:16px"></i></div>
+    </div>
+    <div>
+      <h3>Live (two columns, 1440)</h3>
+      <div class="bar"><span>80 · columns</span><i style="width:160px"></i></div>
+      <div class="bar"><span>64 · page top</span><i style="width:128px"></i></div>
+      <div class="bar"><span>28 · tab → first</span><i style="width:56px"></i></div>
+      <div class="bar"><span>24 · intro blocks</span><i style="width:48px"></i></div>
+      <div class="bar"><span>16 · projects</span><i style="width:32px"></i></div>
+      <div class="bar"><span>8 · plate → name</span><i style="width:16px"></i></div>
+    </div>
+    <div class="ratio">
+      <div style="height:128px">64</div><div style="height:48px">24</div><div style="height:32px">16</div><div style="height:16px">8</div>
+      <p>4 : 1.5 : 1 : 0.5. A section is set off by four times the gap under its heading; inside an item the gap halves again.</p>
+    </div>
+  </div>
+</template>
+
+<!-- Lines: every line, border and shadow, with its weight and ink. -->
+<template id="lines" data-name="Lines · every border, underline and shadow" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 0; }
+    .row { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--taste-line-soft); }
+    .row:first-child { border-top: 0; padding-top: 0; }
+    .row span { color: var(--taste-ink-soft); }
+    .pill { justify-self: start; border: 1px solid #e5e5e5; border-radius: 999px; height: 32px; padding: 0 14px; display: inline-flex; align-items: center; font: 500 14px/20px var(--taste-sans); }
+    .rows { border-top: 1px solid #f4f4f5; border-bottom: 1px solid #f4f4f5; height: 26px; }
+    .ring { width: 120px; height: 56px; border-radius: 12px; background: #f0f9ff; box-shadow: 0 0 0 1px rgb(228 228 231 / .6); }
+    .dash { font-size: 16px; color: var(--taste-ink-soft); text-decoration: underline dashed 1px; text-underline-offset: 4px; }
+    .dash.g { text-decoration-color: #a9c08a; } .dash.b { text-decoration-color: #8f9ff0; }
+    .solid { font-size: 16px; text-decoration: underline 1px; text-underline-offset: 2px; }
+    .focus { justify-self: start; padding: 2px 4px; border-radius: 4px; outline: 2px solid #18181b; outline-offset: 3px; font-size: 14px; }
+    .none { justify-self: start; width: 120px; height: 56px; border-radius: 16px; background: #fbf1de; }
+  </style>
+  <div class="wrap">
+    <div class="row"><span>1px #e5e5e5 · the one outlined pill (live)</span><b class="pill">All notes →</b></div>
+    <div class="row"><span>1px #f4f4f5 · between list rows (code)</span><div class="rows"></div></div>
+    <div class="row"><span>1px #e4e4e7 at 60% · ring on a screenshot (code)</span><div class="ring"></div></div>
+    <div class="row"><span>1px dashed, offset 4, a pale tint per word ≈ #a9c08a / #8f9ff0 (live)</span><div><span class="dash g">quiet</span> <span class="dash b">tools</span></div></div>
+    <div class="row"><span>1px solid ink, offset 2 · the email (live)</span><div><span class="solid">hi@tidepool.studio</span></div></div>
+    <div class="row"><span>2px #18181b, offset 3 · focus (code)</span><span class="focus">Writing</span></div>
+    <div class="row"><span>none · plates have no border and no shadow; no shadow anywhere on the page</span><div class="none"></div></div>
+  </div>
+</template>
+
+<!-- Signature: a project picture, the plate with its icon tile and a screen rising from its lower edge. -->
+<template id="signature" data-name="Signature · project plate, icon tile and a rising screen" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; }
+    a.card { display: block; color: inherit; text-decoration: none; border-radius: var(--taste-radius); }
+    a.card:focus-visible { outline: 2px solid #18181b; outline-offset: 3px; }
+    .plate { position: relative; height: 353px; border-radius: var(--taste-radius); corner-shape: squircle; background: var(--taste-plate); overflow: hidden; }
+    .tile { position: absolute; left: 50%; top: 74px; width: 64px; height: 64px; margin-left: -32px; border-radius: 16px; corner-shape: squircle; background: #fff; display: grid; place-items: center; }
+    .screen { position: absolute; left: 40px; right: 40px; top: 212px; height: 200px; background: #f5f5f5; border-radius: 10px 10px 0 0; }
+    .bar { display: flex; align-items: center; gap: 18px; height: 31px; padding: 0 12px; border-bottom: 1px dashed #e5e5e5; font-size: 10px; color: #8a8a8a; }
+    .bar b { font-weight: 500; color: #0a0a0a; font-size: 11px; display: flex; align-items: center; gap: 5px; margin-right: auto; }
+    .bar .go { background: #0a0a0a; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 9px; }
+    .hero { padding: 18px 12px; }
+    .chip { display: inline-flex; gap: 6px; align-items: center; font-size: 9px; color: #555; border: 1px solid #e5e5e5; border-radius: 6px; padding: 2px 6px; background: #fff; }
+    .chip i { font-style: normal; background: #2559e8; color: #fff; border-radius: 3px; padding: 0 4px; }
+    .hero h4 { margin: 12px 0 0; font: 400 32px/1 var(--taste-sans); letter-spacing: -0.03em; }
+    .wave { position: absolute; right: 24px; top: 58px; }
+    .meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+    .name { font: 500 16px/24px var(--taste-sans); transition: color 200ms cubic-bezier(.4, 0, .2, 1); }
+    a.card:hover .name { color: var(--taste-blue-ink); }
+    .stars { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; display: flex; gap: 4px; align-items: center; transition: color 200ms cubic-bezier(.4, 0, .2, 1); }
+    a.card:hover .stars { color: var(--taste-ink); }
+    .line { margin: 0; padding: 0 4px; font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (prefers-reduced-motion: reduce) { .name, .stars { transition: none; } }
+  </style>
+  <div class="wrap">
+    <a class="card" href="#signature">
+      <div class="plate" role="img" aria-label="A pale blue plate with a white icon tile holding a wave mark, and a product's home screen rising from the lower edge">
+        <div class="tile"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 21c4-6 8-6 12 0s8 6 14 0" fill="none" stroke="#2559e8" stroke-width="4" stroke-linecap="round"/><path d="M4 13c4-6 8-6 12 0s8 6 14 0" fill="none" stroke="#2559e8" stroke-width="4" stroke-linecap="round" opacity=".45"/></svg></div>
+        <div class="screen">
+          <div class="bar"><b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" fill="#2559e8"/></svg>tidepool</b><span>Ports</span><span>Charts</span><span>About</span><span class="go">Open tables</span></div>
+          <div class="hero"><span class="chip"><i>New</i>212 ports, hourly</span><h4>Tides, plainly</h4></div>
+          <svg class="wave" width="200" height="90" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 60 C 25 20, 50 20, 75 60 S 125 100, 150 60 S 190 20, 200 30" fill="none" stroke="#c9c9c9" stroke-width="1.2"/><path d="M0 70 C 25 30, 50 30, 75 70 S 125 110, 150 70 S 190 30, 200 40" fill="none" stroke="#dcdcdc" stroke-width="1"/></svg>
+        </div>
+      </div>
+      <div class="meta"><span class="name">tidepool</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>2,418</span></div>
+      <p class="line">A tide table that reads like a weather report.</p>
+    </a>
+  </div>
+</template>
+
+<!-- Layout: the page's two columns, at 50%. -->
+<template id="layout" data-name="Layout · a held intro column beside a scrolling column of pictures, at 50%" data-w="760" data-h="520">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font-family: var(--taste-sans); overflow: hidden; }
+    .page { position: absolute; inset: 0 32px; display: grid; grid-template-columns: 160px 336px; column-gap: 40px; justify-content: center; padding-top: 32px; }
+    .left { display: flex; flex-direction: column; height: 418px; }
+    .left .n { font: 500 9px/14.6px var(--taste-sans); color: var(--taste-ink); }
+    .left .r, .left p { font: 400 9px/14.6px var(--taste-sans); color: var(--taste-ink-soft); margin: 0; }
+    .left p { margin-top: 12px; }
+    .links { margin-top: auto; display: grid; gap: 2px; font: 400 9px/14.6px var(--taste-sans); color: var(--taste-ink); }
+    .right { position: relative; height: 488px; overflow: hidden; }
+    .track { display: grid; gap: 8px; transition: transform 2400ms cubic-bezier(.65, 0, .35, 1); }
+    .tab { justify-self: start; font: 400 7px/10px var(--taste-sans); background: var(--taste-tint); border-radius: 8px; padding: 4px 6px; margin-bottom: 6px; }
+    .proj i { position: relative; display: block; height: 176px; border-radius: 8px; overflow: hidden; }
+    .proj i::before { content: ''; position: absolute; left: 50%; top: 37px; width: 32px; height: 32px; margin-left: -16px; border-radius: 8px; background: #fff; }
+    .proj i::after { content: ''; position: absolute; left: 20px; right: 20px; top: 106px; height: 90px; border-radius: 5px 5px 0 0; background: #f5f5f5; }
+    .proj b { display: block; margin-top: 4px; font: 500 8px/12px var(--taste-sans); color: var(--taste-ink); }
+    .proj span { font: 400 8px/12px var(--taste-sans); color: var(--taste-ink-soft); }
+    .fold { position: absolute; left: 0; right: 0; top: 450px; border-top: 1px dashed #d4d4d4; }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid #18181b; outline-offset: 2px; border-radius: 2px; }
+    .scrolled .track { transform: translateY(-260px); }
+    @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
+  </style>
+  <div class="page">
+    <div class="left">
+      <div class="n">Mara Okafor</div><div class="r">Toolmaker</div>
+      <p>I make tools for people who notice the second decimal, and I keep them small.</p>
+      <p>Most of it starts as a question I could not answer with what I had.</p>
+      <div class="links"><span>write to me</span><span>elsewhere</span><span>the archive</span></div>
+    </div>
+    <div class="right">
+      <div class="track">
+        <span class="tab">Projects</span>
+        <div class="proj"><i style="background:#cddeff"></i><b>tidepool</b><span>A tide table that reads like a weather report.</span></div>
+        <div class="proj"><i style="background:#e4edf4"></i><b>ledgerlight</b><span>Receipts sorted before the kettle boils.</span></div>
+        <div class="proj"><i style="background:#f0f9ff"></i><b>slowmail</b><span>A newsletter that arrives on Sundays only.</span></div>
+        <div class="proj"><i style="background:#fbf1de"></i><b>hearth</b><span>Recipes scaled to the pan you own.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fold" aria-hidden="true"></div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('layout', (root) => {
+    const host = root.querySelector('.page'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    let on = false, paused = false
+    const id = setInterval(() => { if (paused) return; on = !on; host.classList.toggle('scrolled', on) }, 4200)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- Pills: the tab pill and the outlined pill, every state. -->
+<template id="pills" data-name="Pill · tab and outlined, rest, hover and focus" data-w="460">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 14px 22px; padding: 28px; align-items: center; }
+    .label { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+    .tab { font: 400 14px/20px var(--taste-sans); padding: 8px 12px; border-radius: 16px; corner-shape: squircle; background: var(--taste-tint); transition: background-color 120ms cubic-bezier(.4, 0, .2, 1); }
+        .more { font: 500 14px/20px var(--taste-sans); height: 32px; padding: 0 12px; border: 1px solid #e5e5e5; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; transition: background-color 120ms cubic-bezier(.4, 0, .2, 1); }
+    .more:hover, .more.is-hover { background: var(--taste-tint); }
+    .tab:focus-visible, .more:focus-visible, .is-focus { outline: 2px solid #18181b; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .tab, .more { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover: tab unchanged, pill ≈ tint</span><span class="label">focus</span>
+    <button class="tab" type="button">Writing</button><button class="tab is-hover" type="button">Writing</button><button class="tab is-focus" type="button">Writing</button>
+    <button class="more" type="button">All notes →</button><button class="more is-hover" type="button">All notes →</button><button class="more is-focus" type="button">All notes →</button>
+  </div>
+</template>
+
+<!-- Text links: the three kinds, with their underlines and hovers. -->
+<template id="links" data-name="Link · dashed words, the email and the plain stack" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 22px; }
+    p { margin: 0; font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-soft); max-width: 320px; }
+    .w { color: inherit; text-decoration: underline dashed 1px; text-underline-offset: 4px; transition: color 320ms cubic-bezier(.4, 0, .2, 1); cursor: help; }
+    .w.g { text-decoration-color: #a9c08a; } .w.b { text-decoration-color: #8f9ff0; }
+    .w:hover { color: var(--taste-ink); }
+    .k { color: var(--taste-ink); text-decoration: underline dashed 1px #c9c9c9; text-underline-offset: 4px; }
+    .stack { display: grid; gap: 4px; justify-items: start; }
+    .stack a { font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink); text-decoration: none; border-radius: 4px; transition: color 120ms cubic-bezier(.4, 0, .2, 1); }
+    .stack a.mail { text-decoration: underline 1px; text-underline-offset: 2px; cursor: copy; }
+    .stack a:hover { color: var(--taste-ink-soft); }
+    a:focus-visible { outline: 2px solid #18181b; outline-offset: 3px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { .w, .stack a { transition: none; } }
+  </style>
+  <div class="wrap">
+    <p><a class="w g" href="#links">Quiet</a> <a class="w b" href="#links">toolmaker</a>. Most of it starts as a question I could <span class="k">not answer</span> with what I had.</p>
+    <div class="stack"><a class="mail" href="#links">hi@tidepool.studio</a><a href="#links">elsewhere</a><a href="#links">the archive</a></div>
+  </div>
+</template>
+
+<!-- List row: the work history accordion from the code, closed and open. -->
+<template id="row" data-name="List row · work history, closed and open (code)" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 20px 28px 28px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li + li { border-top: 1px solid var(--taste-line-soft); }
+    summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; border-radius: 8px; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid #18181b; outline-offset: 3px; }
+    .logo { width: 40px; height: 40px; border-radius: 12px; corner-shape: squircle; background: #f4f4f5; display: grid; place-items: center; font: 500 14px/20px var(--taste-sans); color: var(--taste-ink-soft); flex: none; }
+    .who { flex: 1; min-width: 0; }
+    .who b { display: block; font: 500 16px/24px var(--taste-sans); }
+    .who span, .when { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .chev { flex: none; color: var(--taste-ink-soft); transition: rotate 200ms cubic-bezier(.23, 1, .32, 1); }
+    details[open] .chev { rotate: 180deg; }
+    .body { padding: 4px 0 20px 52px; display: grid; gap: 16px; }
+    .shot { aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(180deg, #f0f9ff 0 18%, #ffffff 18%); box-shadow: 0 0 0 1px rgb(228 228 231 / .6); position: relative; overflow: hidden; }
+    .shot::before { content: ''; position: absolute; left: 8%; top: 30%; width: 46%; height: 10px; border-radius: 3px; background: #e4edf4; box-shadow: 0 22px 0 #f4f4f5, 0 44px 0 #f4f4f5; }
+    .shot::after { content: ''; position: absolute; right: 8%; top: 30%; width: 30%; height: 46%; border-radius: 10px; background: #cddeff; }
+    .body p { margin: 0; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+  </style>
+  <div class="wrap">
+    <ul>
+      <li><details name="t-work" open><summary><span class="logo">H</span><span class="who"><b>Toolmaker</b><span>Harbour Lab</span></span><span class="when">2023–now</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body"><div class="shot" role="img" aria-label="A drawn screen: a pale blue band, three lines of text and a blue panel"></div><p>Rebuilt the tide engine so a forecast loads before the page does.</p></div></details></li>
+      <li><details name="t-work"><summary><span class="logo">N</span><span class="who"><b>Designer</b><span>North Paper Co.</span></span><span class="when">2020–2023</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body"><p>Drew the order forms people stopped complaining about.</p></div></details></li>
+      <li><details name="t-work"><summary><span class="logo">S</span><span class="who"><b>Intern</b><span>Saltmarsh</span></span><span class="when">2019</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body"><p>Learnt that a good default beats a good setting.</p></div></details></li>
+    </ul>
+  </div>
+</template>
+
+<!-- Motion: sections rise in once, 50 ms apart. -->
+<template id="motion" data-name="Motion · sections rise 8 px, 50 ms apart, once" data-w="480" data-h="260">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .col { display: grid; gap: 24px; padding: 32px 40px; }
+    .s { opacity: 0; transform: translateY(8px); transition: opacity 400ms cubic-bezier(.23, 1, .32, 1), transform 400ms cubic-bezier(.23, 1, .32, 1); transition-delay: calc(var(--i) * 50ms); }
+    .on .s { opacity: 1; transform: none; }
+    .s b { display: block; font: 500 16px/24px var(--taste-sans); color: var(--taste-ink); }
+    .s span { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid #18181b; outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { .s { transition: none; opacity: 1; transform: none; } }
+  </style>
+  <div class="col">
+    <div class="s" style="--i:0"><b>Selected work</b><span>Four things, newest first</span></div>
+    <div class="s" style="--i:1"><b>Where I've been</b><span>Three places, one line each</span></div>
+    <div class="s" style="--i:2"><b>Notes</b><span>The latest, with its date</span></div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const col = root.querySelector('.col'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { col.classList.add('on'); btn.hidden = true; return }
+    let on = false, paused = false
+    const tick = () => { if (paused) return; on = !on; col.classList.toggle('on', on) }
+    tick()
+    const id = setInterval(tick, 2200)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- Application: a part of eliasb.dev, Threshold's picture with its words, built only from the values and rules above. -->
+<template id="application" data-name="Application · eliasb.dev, Threshold's picture and words" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; }
+    a.card { display: block; color: inherit; text-decoration: none; border-radius: var(--taste-radius); }
+    a.card:focus-visible { outline: 2px solid #18181b; outline-offset: 3px; }
+    .plate { position: relative; height: 311px; border-radius: var(--taste-radius); corner-shape: squircle; background: #f5ebe2; overflow: hidden; }
+    .tile { position: absolute; left: 50%; top: 64px; width: 64px; height: 64px; margin-left: -32px; border-radius: 16px; corner-shape: squircle; background: #fff; display: grid; place-items: center; }
+    .screen { position: absolute; left: 40px; right: 40px; top: 180px; height: 260px; border-radius: 10px 10px 0 0; overflow: hidden; background: #f8f7f4; }
+    .screen img { display: block; width: 100%; height: auto; }
+    .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 8px; }
+    .name { font: 500 16px/24px var(--taste-sans); transition: color 200ms cubic-bezier(.4, 0, .2, 1); }
+    a.card:hover .name { color: var(--taste-blue-ink); }
+    .go { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); white-space: nowrap; transition: color 200ms cubic-bezier(.4, 0, .2, 1); }
+    a.card:hover .go { color: var(--taste-ink); }
+    .line { margin: 0; padding: 0 4px; font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (prefers-reduced-motion: reduce) { .name, .go { transition: none; } }
+  </style>
+  <div class="wrap">
+    <a class="card" href="#application">
+      <div class="plate">
+        <div class="tile"><svg width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Threshold's key"><circle cx="11" cy="18" r="6.5" fill="none" stroke="#8a5a30" stroke-width="3"/><path d="M17.5 18H31M26 18v5M30 18v4" fill="none" stroke="#8a5a30" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="screen"><img alt="Threshold's affordability answer: monthly take-home pay £2400, current savings £2500, three months until you can move in" width="1472" height="1056" src="data:image/webp;base64,UklGRpR7AABXRUJQVlA4IIh7AABQyQKdASrABSAEPkkkj0YioiEhIPMY0FAJCWlu/Gph06v+E/bln/oF/9WX7CW77HnavylRgPzt6G/SA/kX+m9QH6xeiJ6gPQA/n3+H6wD0AP2g9Uz/dew1+5H7q/AX+y3//1nr4V/S/6Z/Uf1o/Hz6z/GP0L+8f3L/Ef5r+xeo/4l84/ef7X+139v/+P+v+F7+x8O3m38X/w/89/k/ZH+N/Xf79/af25/vn71/D3+p/sP7Z/5n0h/Lv2//J/2/9vv7l8gv5T/Lv8J/b/2+/wX73+5//jf5/ujtC/1X/E/yfsC+tf0L/a/3z/K/+X/G/uz8d/vf+e/y/7u/v/8mflX96/5H+V+AD+R/0j/S/3r98/8v///p//PeEJ+L/0//N/w390/cn7A/5x/fP/J/k/9n+5/0sfzP/h/yP+v/bD2xfmX+S/8f+a/3P7e/YX/M/7B/1P8L/pv2W+dj//+7H9yf//7rn7o//8MZz0C3wdSSHHOoanfVBwi6kkOOdQ1O+qDhF1JIcc6hqd9UHCLqSQ451DU76oOEXUkhxwy1jHfoGC3wdSSHHOoanfVBwi6kkOOdQ1O+qDhF1JIcc6hqd9UHCLqSQ451DU76oOEXUkhxwy1jHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGjc2v83tpjTl8utbJFtNHeqKESBlV2tFRsC82w1aezpW+PK83SRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjFAvsX+2Vt9nTIrgWWkHesLBRtmy0pZdzW8ZW7FJDpBsOkH17e93BBucx5UE7HWQWpBjR7PS81kR39CbDGgHkKK+Ge1ubyONzWRPlGSUlUP1pCtpgipabuCVKdUKixJhPUPyZ+ua12HNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8Q/g5xUeCzYKAgKNfwGqpR2iGXU/WhkHojgFZsLaBmgOykBdQvEErHSIbwCLWMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jLcSMtoEK1enGKlI9dNQH68bcVIuW7PcDy1jHhMXdkCNSn9T/iMtQuphXWHakYo4d/v+I0kY8JjrpAeWsY8Rl77dkwTFSHMf2P/NIYU3p6GTetRDY/DGQMGbaNHuFulPRyYiHlVrOO4K5/3fTo17eTilOt99Ahi7igBK530AyMzKe8ZKntt2VxpW9w9TTSWxd2qGoE+/hSFhInG6tJgVn/twHF6fZSC5rSfjBV3UA14mldipXCtO/vkYX8sHDaZ7F2B/nI9nAqM68KesC1DDIx8LkQDmHuu5dk5VUkJvntl+QmCmiQ897UkSjnME7q63cNge7maGdADKN2AnBzoQEz2N1YEtaHF42+lwT4IQo1eGzvAO5QCBV1Q5LKePBdjdhZ/CZSJJ/+PUqz3PAVOUDJ/PEsac88ZLB6/b3VBid0TEWT2uRoLshCawey4r0XZQ8QibH7YT8MXq8IQ8t9yzQiZd45Q5i2Zvr3w/jIE7yJxtzRsvLolmrieKCLuK5pX2usZlJyCFHJKfsjCykVlcMvS5my3Z2VKuNduEloKQMdii+SwnWXNBTsptRRfIQuYs+K7obgpGDQrmjMYuh8AlZCDNEirM3Y9zgcsbjXKxp1D1al1VDurJHnPj+62uT8HrX6I/8WSoSz9aabMm068dSXam5PuhuIBTpDpd/ipwnj/IZcz5BwERGWvWe0aWotCZmwnkLVZbsTXRSWDMiq7f8zpgBEj5Ek+bA1GfaWyiPNW2HIPhZSENp11f9QBBtIsZzhgn3Ff1hjmc10HMce2T3LVVTJrruA9RNJGKna0idxYkTk52BycHCg3n89a4QCJW6TQhO4YINgybQguLs5CgrxtMgGNMptmSjCqECRIIjrYP945zp0bEIBXJvAN/BF6DWDOBQBOu7BlyDBcC1e4eG2BXZRxP5X7YWwaSzC14TViwDX1kDvYgxWyFfKvg6kAQlsCXieBXFrhYfXB46qCaGhDOhNysdiODZzomn+NnUtqcyQGMowYNPl0Bfk45CMWR1sKSNBP8I4oQkjqEEsjUkTnwCAgoMasBYXiCzyWnUSTH/XliAuTSxQC+/IbqaipPVdaWZwDXSFRstYx4jSSeJ6+GGaNUNTkd1hF0yhI51DU76oOEXTEPUaoOEXUkhwtdVfwD0C3wdSSFcRpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RlksDX7KQGCzXxC6dHGk1KdanKiUoXHMx8lByScLDxXJ1Fd1w4K6Z1purWZTLZkBcfUD+r9uph4OKULMj/ngPTuz2YP915y3CwA3PKaPQ19TKflHcYCIklsHEMRAi5ECRo0Aezl4BEi5CzMte8Hds6VvjyvN0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8Rl5rTJ5BRZSc4krHPxgCC/YVi4Ui8TlXPBx65YYmuGA80S5isXqD3a7t8EoFogvwyHbSJ2L8j03aNM9jYzFG0SrU0p2zi7QLSL2bQK2QC5p+I0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4j4MiOdRE27isKI+GAH73szS/VBwi7CLzPVBwjFyyR6nKBk+9pZCpSSHHPxnCMXLJHOoa6Yx4jTRAo87zdJGVzLXN5eYcYnf6VvjyvN0kY8RpIx46Ih7FCt8eV5ukeMGY5XQ2p2UyIMjaPex28Dy3hAkkX3x4o4qGdfUTYXltD0kY+8gAeWsY8RphlcJ+JHUztePnt8MfO5MNI7Qc8truYcERnQUUw3fkRk8FQj2W3tMpfR3FqXQkuTYxyAvA9RW3pisA4Yao60tjxG740AHux0KZ1AeWsZNx2vRa/nr04iHrlO/9mJpIy5g78kqgYNr5PnH1CrZJZhXxEP/7/SsoEhK3ubUYFoxySKkf3cNo3SWdzPtGOR/dw2jdGPltZ/LHhL4U5KlWBaMckwRuikckiuWVKsD69HyypVgduFOSpVgWjHnSh6Mcj+7htHO/7tr6KDTkp44H1vPlrGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkirFSY4wpkXKMwT1hvCCqAkL9fXypGyGDo6ogfM991VhNemeTHZMtaS+55UBsuyhCF5lvfTsdJEZvAzvOqxbbsMKsuTrHJ4TBHWxSWdRh/TLelb48rzdJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMdaip+FTcLp/U7By1z1j/Ak+QtQLiLUWCkhF2tY34A11MNtlFcLX1+a5HF5AZXynj5jHGjUIMkRkZZbIRge1DhxafiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kFFfrjngxhqBYmZQcIupJDjnUNTvqg4RdSSHHOoanfVBwi6kkOOdQ1O+qDhF1JIcc6hqdJvA8tYx4kdHlrGPEaYZUTTEcvSt8iZiaSssTSVsMB5ax4n0rhjjxG4Ta8DzWcWn5AMxCpWda9gP0rfIObRB0kItPxGlh6SMeJHR7S2PEaSgtYx4jYXmR48Ro24B9cT+Fptcd6E2ci/QIYHXXbB35VFL68q6sLLMkLbQaeYKsOhevUjDGZitC2KrsGAuuVeBF7l+pji5pLYIF+FJU4z4gtlvPhbTQJwEBvuARmbaaAbZzvryw27A0m8kUwvF9M0oin51AZdy8RnREs3lQcIupJDjnUNTvqg4RdSSHHOoanfVBwi6kkOOdQ1O+qDhF1JIcc6hqd9UJgjROUCZvqJl1te/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGOR/dw2jdGK/A8tYx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0iiU3ezJHOoanfVBwi6kkOOdQ1O+qDhF1JIcc6hqd9UHCLqSQ451DU76oOEXUkhxzqGopcrzdJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGki2kLaoOEXUkhxzqGp31QcIupJDjnUNTvqg4RdSSHHOoanfVBwi6kkOOdQ1O+qDhF1JIYmz/SxL0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNOXgeos2B5axjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeSbwPLgh/lGPpr6EE6os9KezRItA/kIxEcOiKWqlaASUvyNJHkVjqFXwEh0B2OK7hEhY9pTr62UYaQXqxeZEiu2kSK8WurZzbGAmv9T4KhluHUzGs6eS4S8QgdK3x5Xm6SMeI0kY8RpIx4jSRjxGkjHiNJIb48r10FPaED8X4fnVvpYr0psm2PI6EfyArSI2fk6C8OFyXA7g8jf1/kx243nZSQ9tnWClMDqsXlbuJUr3xJkSbuSRlxWepcDcDR6RdSSNiwQP3ia4fO6/gPq41wq0NwvZ9m7XvIdICowVStx5R6hLQ22w8DNhQ918SsfDG8rzdJGPEaSMeI0kY8RpIx4jSRjxGkjHiZsDy1wt8eV5ukjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI05eB6izVjC/9H30LplROfifzyo5PjmbyvN0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRj/7/SuMsXycMMhKRR832rJZukjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0mFvjyxElctnFZC4mUxgQIUgWRGrxukjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kZps/0sSFvfp5Pw4LYcfcLmaEPUTSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPJN4HlwRO12VILdcO7kzTbmIYD1E0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxM2B5a4W+W8A8tYx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNOXgeos2B5axjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeSbwPLgvA9RNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpJDfHldtHsDwLJ97Mkc6hqd9UHCLqSQ451DU76oOEXUkhxzqGp31QcIupJDjnUNTvqg4RdSSHHOntJIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY6vTxty+woZxxfR6MLIaULUz8cmUIBTggzNoQovoKGZIMAKZanXQqKoM55Dp3obwPLWMeI0kY8RpIx4jSRjxGkjHiNJGPEaN2P2nX4fEGS1AqRQYWBGfe+G5SnFzndhNqMeIeG//Qp81YAxbu6hR5aFpUZVtL8aSSp/DAhu1Mii6IpBcqInV4Cqruz1zwJRRWPOT+kTE9EQ8lCjZ6bY9nDQT5hiiKB4UlDmQrzb/8tYCCOPrU7U58BOpemtlXTqdYg/nRiqVn972oeyP3YaGL5OXpKIX611WkYNSfA9RNJGPEaSMeI0kY8RpIx4jSRjxGkjHiHmkL+oscTCjcorWp+sXwMjbOQTBG6H3PU+1QPiuG40H1iD0gMfFiaQoNYmo6V5ukjRUSga5fF4HlrGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGlUSshKmtNQ3lebpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeEsHeKsQFaSXACVeMqA3op+IlbxOkn0nzFWlViDdgfGFfBcNm6SMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0jreljaTtD+MzexcQYVcSMMAfy5BRmcrFA15ukdKCcSmDlx2BPDjOA+JiExFTVkM1v6Bn6Xkldlb5b+URFSY2tCKy57ovipR0VA12odhTG2snkRhCZEe9qGwWFBAz8yZP4RLiWWq2pth7tHU1NhuTetXAzYCVbZp7jb7kSEN8eV5ukjHiNJGPEaSMeI0kY8RpIx4jSRjxGkiorllJLsXfmO5EhkGFrMITj7tblxiM5aFHXQG2Rj1iJC45WEV0kY8ynSMeW4GswM+fiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaOCOEbcqkY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeIy3ZfmxQYEnDShcNAMlDIFddBx/i/sctQUGp+e333LUZtv9t9kEqWw/z/AZDFXM27BfmC2iBIbbCJC6veFwgMqRahZ7+9DNkVckP520L7X7TMz6dK3x5Xm6SMeIyzLD4ttbU4MXCaqtnSGWjTqrMIi4km2si66WvwBdvlgIYT4QXuiR3jiaP1smWl3ZHslCaQfTD768yOcZ4k0CF7CN3AtVV5oa1CB7qWlNqAodxyk6vlUP8Yw+rEN8/1elGeg2myr/Uv6Q0KZXR++6sAMDjFP337ZKBPkRZr+gqEKthosFgvXAgS+KqPLfWKwWHjJFi7hFFnMYK9wkGC1/6twWL278wR/vY0YzmnKm0GVBKZjqZpiFJ3fO80UXuj9aDZFU+hhNTkWrAVN5P3/gyZYqVnTBmmFb7dwVkbRimRVWl61wMEU/ZL1Ujw3NqGoRszOmO0EbzLDnZaP7P73xVY4/zgQlxBdR38Ap2s8pgnM/4mORJpRAEK4KDg8teO5b5dZcAPjgTgyi6HH/72EzoIgDhTDQnzbrfLzXy8tzGd3ApDxhIBCTaUAUpp3mlXagZ7Sewhv8xAZZzXDCGpEHHuuizPOAhbeIdebsH9vBEkvjzjyRk/8RRpHrlT1Vmekd0QFkWSaTU/z+0hPC5TD2BZN0FQ7P43Qomw6xpQCnylDjQ0AZ7OlmlNePHwwKzPuF2UIrx8WkmjnjJDyGDS2mkowFSCjm4GGbwPUTSRjxGkjHiNJGKOEfDysc6bAeWsY8JoziOLiU3F/q8hK3ym4n1fbsc91fiyP3HOf6ToZtMxvjyvN0kY8RpIx4jSRjxHaRjxGkjHiNJGPEaSMiT6SMeI0kY8zFSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4jSRjxGkjHiNJGPEaSMeI0kY8RpIx4h4AA/v9uj/u3yANnQIciXXqzsycxWTmKycKAAAAFCbGi2MlwGWHqF8HqF8HqF8HqAAAAAAhRjw62pwYhbiFCYDE8CgKUiqIWmt96btP57vsQjKMQR4nhpZRM70znH5e0XA+mqknkEHTBfMEsi5cc2H5Y9YfK3cceGmNRXJ5h5qPXsW2A4glE3NlFp/1DFVQqZiH08Nlw8KhBclV8CXvemjf/t/LbAWtIXmYN9miyJkCq6GGAGTTfX/c4LGjr2R2xIMynoM+vnpjEF9cB2dupu1+KTlY8zMAxvdJvpbRsno1MQsD1AAAAAt9oOCgJDDQYzToUNNNFhSWjgUespRAiKvcO79w72Ef2ivBgaCwpdonAKyTXJKaIrPR+f4QYY1OiQWLge/6yddWDvZS0NYXjFVzmHeNxDP2RCVsPcYKWWE3CzY1bX2JM7VIHBzPNY/l+pZOEnqfTBX5TZDYNA3saGaK7z9gX9ouRmP7vhFwfr8VKXiQquyIverE2GjvVMNO8NgYcEoVFrlIEdCqHl1qClq4rrBsPidizDIfx2nK8oHCUz6i7yyA8SbJ5w3p6C5fsNP5W1SyPJawz4WgWELdxh113vNOFyUmS07SdSVsoHUcc2LX+4wLO3it2xfaZR14bjRF+5fzfCnzSU0/irzkTsT+n2UTXPSWrN3VZHRl8bprWxkyHK0VjAB+hDVnIoDf5IgCoKbTNf3w7X8baaIx+1M9X6Gy+UTX3arfWIvy+baSezQNA1hgjsNE+kS5ir3iD8KK2Ctx46SoqN43zoVG54Eb3MD5xQjCEJ9rO1b5N1ZSXfmktSPXibOcW99BBR/a61qk3/71lIeQVJVbwKpfUebczww84etxp9ITtThCXfjnhwon08cEGp5LLo6WO9lsnrcSKQwICZ53gqpSKujeOnxAgFuPKpzB4g8ZUjTt7Es1iBgVwoqBtvcvvgCMuKqJIu6SNzF3MEjqFxTUOn3WOlXZLuGH89ghtJrqEPzSu+ZqocJIHbBoWn5IQNqY0OcZSTyc/UDJvrD566RUIsBCD2MLS+iR71SeTMJpM+7Zr/88APN6w1dczZC9MSDKe4O3yBa5V+VMRRF3jJ34VwRqMn1HxQLkaoC9FbKHZpef87y2ObR85nbU1pxjto/xtm1aThHorei4kUSWDaibO/qCy7099YtPXBYZ0RxmvVbl6IO5ifv5uQ40zhZ/z6sYEsz3YCGFyjFxQ3yx24Obeuwh1H55PzqO+TW5Igm3rRU6GfWt1ME5ZMP9QKdfeQDTiyl0yGsaglDb0nzXmmYbl5jsejbHnio66XD8OYGxHpGGnFQHt22qz1eFdXGOPCbE+0TacRuCHGEQ19Q47q6K34cEiAZrEsYclu/dU2cO/3Tp/pf83TNtI4JFv6JxyyRr7uvPpx+Yoaxowwdl6Bwwgt3PzWaUxNkEjy0RIIxRHlIYp1zAW6VyT0friV/b6ypWW44m2bb7moVRHoAPvUmjEOjNyC/+DUWOXLm8R/OqQRYTeKCSUKZ7JaweM2eu5hQwwq8u4nucPYQhKsAeeg3+hx2uz6AAAABJpgciZtFoDlxqp5fsgG1a6EQNFlBjPB/7UxDH98Jk1zH/6WmfsMVajvJodhblfT4Oi/+sfbozvoL1E9f2fXtoGsQYikPB0OPsF0SrEvxSYukyi8pho1R8GLatOmUELZj0+57tROG2JOTqayrBlbSRV5q33MKX355lskXn2yw0XKIV8s9yLoRSNp1QaggJvCOHzDb8dgmlOyR7OlaY24OlkH/9mQQ1NYV15FP8B+3piVuPt5FEHdSCc2K6KMpsTUFoL34SO8QPIgNQyF3pVHF2ihK1WA7DfiS/ecowCX9MJAYkSeklo+cpJOYRKfkcNBUoRmU5TGAnpIAAAADYxZMFxXRm82/fGwGXY7Jy1+HlDtsjlJ1M/peeryyf9zmHp/q6UF0Pkm6eM21hfUvEWTW2K18RkzGLO4O+RMMhtYs7jmNZLfZYxUiYqHutT0TLN/VFG7VSyIaHRz9r3OVFPBFCvGYEzMvuJt7NcponRZFmFSAeOJX3XKDwSriNRX56X7YhK4cSJPyehXH463wuZHx0guneu2LxkkiZxbvLOZUK6HYi4zW0DMcgEwNg+j5u7SFMdbH/qaQLyoFer1g2qYzI06eL6guCW37M4k7Pz4fmkIwFZ3sG64WrzjAcmIJaG0JkmAZbXd3oAMKOCi7pf4mraH+4o5sCOwWh5zzWU+I9MCOlSChuJyugzWX7yFzoxePbX12I6j+y/S7XpxvlFh2WoDlqh7YxG4PSmHpn9G0Rcog/ikwts5MT68D7Ut4mF3LONkZrKl/zE61W0TtXUn8xccaNOR67GBmn8CBlgdDg0IFLfg17MACa5Hdsb74fxLsm0wHHZLI0LZjtabz795lziGz/4suQCP9Zpz74rnbg6K2QwsjEh0TTfmKYHrOYtV86x8g1WiyfTAenEaUAY+NFW+R2H8fy10lErlLSnBLYN1M6dnqsOeyfuEcLahDiUd1HLLKChDcskXDFFQcWNFhNx8sL2PDVvWCkvkJ+mnLc+iWRhPGHsWzn3xjA9f/0sOAXprH81MlQi87MNnc/Rj89+zQdMHkM0vYFD06iphsnP4+sVw25vCGXhnQ1EwTR5dAkyLANaRm/aURIeRC8XOzd1cJeQQjdQsQUoNis7cF13XLqpvf8MGmVhpJwSQEu0+AG0bh/irGe7o5CelB2/BkqM+tWGipY1wj9+wmYvXga0mvcsQFo9xoK/NvSZpSGtpKCIBpL2EqunOsyiY+rdetqsbH5t4DND/NPsYE+MmYD8bz+kUVGK8xb6LBeFrRugZ/19luRBKP796bAexI9k19F/WzT/dq9qCDe3QmhwrRJh8gedLv2kSUXaU/0CIKh1Re5ZWvgLl752Xw6BkhZnQEaCMDCBMKVNjkfn0AF66UMqS9kSgwtfNQHGU2Lf12Zs9yUlwtWnV4Q8LGwW42BObb2lQ5TbhT/XAH/suus3CM8YRxje2UC6B6S5Adeo5fExsELg2FjmdvgsAbAhy3H/v+tbX7JM3fUTvrxJct+nY2YtyZtWlrFI9Zui8+7R2L2oFODxr2aEo27SHBSPkTTqkpxGLlxOcLeORqPpLuYme+p8VE9tdjSdwIWhbZBq+3GyeA6LwjDXQRf+Pg4QL24qnLOMJlmsjE4Bx8Vj/ykPxwCbgWvnWvsn4OY3dwtC3bJl8iWQsH+xu+cSHVV3dVUAyPJCYRf4cW6t6STtoL0W1Fglu0TK2TdF7WV5dKBKQHvi9EtwVGgq50fLeVd+6vkCOkhq5Jrl+6u+AbP1z33fv8QygvEZI47tmgo/g83Vhp17yNzvL3v+OkJIGs3NfZ5uQEAviBNds9dU+aubTo2OyBG5gbOSED41aGEjqRlDWkNnb5iWbtut/3VVuSRt1PkmwbWcE0oZRO5kVPYdlrsA1hMv1Tfl7oyEhIPKMrMZZvc0vG1l4bxQWYM3FZfXR2LffFh0O4vCLSMkZXyzsFnXT0BCgNRb9btFqvE7mtGAzRQdsV6dhmLsE74ppwnXf1cMyMfjeVv59mCjEJbYzSlzWWxUsvAErZa+QbvJWSpb44T32jmwp5brqM40IzhZPgRpYbtFb2LSNuqOHf5pgcXNHwes5xcXsYHD0x4MaGoF28dDS05m/MaRchFlk3hMSiyNtJLuX61wTXuyzy3ac9RWdFVjCcQrQPUayGz21Mv4fJ/Cs114aaBzmQIuwFxiLPmCkJMRgRyTv9lfiZ2jOjlXvu+9U+Iwj1AO9AQL399t4DSv2IV4xTtjpD0D+HgA3StL6J4pvUNVcCeNkQRZ1EtCYagdijkJUMhOVlRigSJJacNt7RL+PwNYnT+WX9IuV7YdTK93FOvsp1ZnZ1bj2l0xSxiEd/WDdA+dJS5GJcWrqRnix6h/y+/6OISFJqim3w8raWOpeIbGjgRUBoV8dqntWhOEwEZphz/cpOAnLJB0Ne+7bu/mDyyWIolK8EbxqWNPazERZ7+0DATz2v1/AOzmAXOD+HeqxfihaGKY9rXfRCCBdHpC19qFQI1+AN7q8Q9y9W3XN7QaNSl3Tj/dC+nkgLFyWD+GqEZTKt1xKKfWJnzQR7DZXaULySJhMy0CYmEJmGZ32RCbAALITgeZ35JwqBCA5XkETRDqr0uu/ZGhsnEY8WCv7KKP9faHFc0VlR2AEfRfmgQ85xj73VEy6IgjdyCDNE0LhS8ZF+FQiRcPbvofJtb3sErnGVVMl+0zej33H/Bpal+IK04soR+2tjwHZPnFp47lx3WUrzghHIHAYcpbVOwclEV1emqDt/oxrBbvT9ADyMnJct+fokkZHxnnR6Sj4caMGjD1H4+BYgg7PfVNmAJ373AEkeSS5nuXOLYOqOmJwiHGr0J0BBaiInVVnTY8H6XYnOPQYh29086HL5Qct8Ey7KNwdjNlY5vJuDQCTc8pv6WsyONOgJ+wqK61pk6mcVzyXnavGKetUPRQfnl+6JAcgoJeRS2A66HCC0KuBX/JFKFJMDqt52C1ilh3O/7PBqSAS3ejmWftOyIoDFiuW1rvZAGN8pnILmlj1tiTainPZOOCYgwXh7R7hNl3QZJaxvUcqPP42PWYLjypxRwZdAo4B6Co7Vp34jMaU49hyiCG7iq8q0ImzUGFHAeK0xS4hCk3zcftrRdhi/JXgAEj2NDGKd6XPPQeHZloy/ylDsvdaHVexSmNZsin0TiXhvrve9tqBBw+DjNByI0eAs3gReV2+DOZf2gz9qhs1F8ipybNT20vC76w4lX45fktIbrLUo6PE45i9kP83flvtUfXjfmnsZKwEZgkgQhXv+1pGr7n+8swQwhFeR6s1urq3x5Hol7v/MyePc4Zjm5E1M4HOUNjwkzd/hH371HJaYP2tKTdgwM2fOWDFuqgK0m2sqwJmy2YQde48FV554W5AFTYJeusCeo5opxbAAwxO8s5djFEcjUVimmMXSh0MKwfkusLwtib8Cf/5kUMmniQbFfFrsHy3KbARGLjKTK+4S/TUzt1MYu1dUIRmJH5wJT1LHYNSgrj9QMhKkfpwvXkXfDJBul5eztgQdxWKdNNkcyxjo3s5m+yq9nEWkImKoUtP61IRjvcZbn1Rq0Aqx9h/FdCPAWddYPZcfDRi+XGtOgf58tMxU6JDaqOpyeRhuB8hG6PjJm6f/IfJ4YCIYTdOV5+2IYSSHhVikqFti3JI3qYrQ/Qlb8OG/EMPTf25j3+yAyvJHf7p2Q/qV4MrNMQc6FlQUs2QGmpOZzMb/v9zBfWynFDrfKhZQFcJStCWz/TFIYr8e+HBllr4Ydf625Lmris5ScTvAurbsNkIZ5/bXq7ZRDJebj7cm6huU1pAbATKqRw8PVlPtgLms69JKC4faEor0i9ZN+WNh3R35I4MlnXtGtPKRIt0wULkBaWxHYxneX/j0DUETw1P1W7IkrUnMwA+RDRRAZ/WQOuByAFgx//qSo6MnmXzvSCeRbOZ2GzgP3lbWhl6T45GQhYSULdqb3tfvcV4IiOEHkDIblzzXwcisC10KVxzH6Put7vXjQIBcpOMHuBN9XYZmFV9BEDzpeHIl+hONdCDHaxZ22EtO/22e0Wa7uBJ7vZkHA+KJLm2neGDQPs3Xi1CGD029Sk1BtQKuRInBcO0MZKzdxY95ceYr0/0j1pPnuhzIhSqr2blptwwpBSfGWZr4HHMniVFE4f9MBUQDEMvbUurk+Sv/c9PvQsco+/MFEoS/M1tDja5blL6D32unJ97WkRZJU/Rcrh0rdVfNYPdfNzQRa38bfR24hTpsPmvcJC/MoHR0z5dNlJIJH8VPvfOV0sOuSTmtLeUchiyagJG6yFzjCvHfuGZucfIi7ZDgAWUdXVKKajpAoAAdaN0mO6s4Ncc9KMlm+N/PYkQU0imbu6BBq8Dz+NIkYO4hzL2yAPAgbq8RbAoKVsuI+Eb4Ak0jTQBKu/hDZ7h61NRXOb2CNKjiwJET/4PWhrQ50MwLs9EcWiw9e76VT5UnOATxgzCiUlaLwx8mZtB/cyL7eGSkUATZFOHIqXe90FPry1cWymHMX//WAsxFhA5o9d4qldNmeiPqF1mJHJDqQI4t7vTOax/cLQKAYOl/UuiNN3yCZOJ/BQx1baVWGo+rHF38EgGnEa9hA4LbpVF0Ss1UIeaGUFmNTA4MH52ilBhPlFlfsZlVjte8LTweKlZ/mAssbPfXPM8m9uIFeCmOGDbP2IIM0cH9tg6va2DzeyQC4R1FDRp6AFYV46gfqvlPkt3+MwuqqSc2yuokjw8cSeSN37D9FVptCZcunmEJc6MLpe03RSDoKkqNMok5p4we7kBK8mJwD/hd8VE33C7Su4QqJZ3VRDSnU865wyMoS1bjPVn+ad9bTDLPA27kqGAmqGH/RSLabRFh87l7IMsARcDKxI4leYrzGS25KX34H3lMVktx9Gi16VpHs3bqX7AHgITasM1OQvYEyYuWeGNp3XmlqFSJ7qlR2ZEMNeFsSRHPzCZlmnMqkN0s4bVV6AYjnJJmknJQ8CQgXMmGAo/A30wtymCyS9LJszinq6eUofcRYPkxmuNwskdzn/OePapeJhrcwx2BS/ZD5CLYJJRyL+XuE6Xm1aMugyWyeIxsO1P0vKO5omDt3eeY6OWkHUngP+Csp0DUVKvjkZUt4kBkfKYKmTOVjPHr3/jXa6HJzjNoJ8pXY267P7Z0x/ovjPoZxDO5X8PFmgABsEL7B0NsIlFyrsGKvnN+O8K+vD84u9/ErXxoduA0RSiBCffIn3l3ilKe/+etScfTPOYyAGgvbGAqMv0GV3Q6j3GE1L8H94rgpbH8E9RulYPvudWnk1waXqU5Tgukgv5Onw39i/SwgYHmb6svKe39zVK50g5VapIODRZw8ZefwloJ32UxyyuwOp4PZ9YpIqe95f01uBZfqGd/Ra5ViNRfc17qDKli/qfsCmBbZ1Pwy0M2hRLpTrYXcusNET26rC9dOJ1N2VPnkGHFK3VQntfjZmTPiFFXyFEXL8EvJhojT/hEru7n0lpa7fEcIDUNSmhfyRZZ27p7bWnYTSWqjc8VFvSo/pMkpubZ8kFVCrtxuJXCtIZD6ruBs4izRZ2CInOdP1fhxIVoA1mT107M7UMyvOG/k/vGx9treTHtaHplAgKVyApv9i79xRqBr5BOZfSDIlmKmw/QpDiKA9k1wsLsiaaXppaXafvXZDSvJBTwe56A5pfGpTyJTMUeg7jFnrYfO2YIekTvLL9QhW2TRCZg/IoJdlfcOzHIi8RBokWC+PrPnsO/mdXgi1i0HgWiP+jsG8Xu/uBZhIUtr9gcng4gdGRhmw7Kt1+1dg3ZYjLKMYBeSe6yy/RlqzJ4+k9aWmhqaz6k2F5yERfqCfdjWAj50EqhchyCpGeYsu4sHUkAbqJi2HiGXu2J0BzFa3s4km45mPvNGgnuHiPny8M/dGMbzSTIQLpshyakLK9JVZenEBF0NL3kU0uw4QLp5OdMcwN2mp+SGM/b3Ggv0dj0C+Yx92EGJMlSMX8wDeRX+efBqtq6UomDrfq5JdKD3hXaQZiRpJvmXZKODhaAO11603B4n1DNuIzEYmsSgSY6RWdBdCD2bsz/3iAFQ/bq6h50eYC95uUqND1LPAmIUGX5uAihLKI47SWzzZRRsIIW14euLw9h31aEonWUc+brOA/5oNLlVhy0F9WOaNneuQfrBYe2VkyH+tX61iPPheQm4DY8AH/sVIg/fnwxHy0gidVUoMqxIjZ23J9QHJY1egdKUdb7R8DoE8RoFkj6eZ8TALyKBA3cZWyEg93QdXFTKkgHGv5RtN41gtsv7aSFEDhOjLXWhRA6dAp/NnamjF6d0SUM3QUomlYVk9hmtU+aUOf4e19uuOUyM9rlKHRSTuZU6WfoZnQFyRxK2rMHagHf1rW9Jm0wRI8x1sWfGKdrHFM5m3hKQuc2jFufkqfF8plNfoCaxuy04qhjh8h51KKjUAoxn3rnYhrhJy3C/WSVMUKV3wilNej4rEc76IeT3tAJYcl/H2wGVmiLnqmqSt8YqFGVfxaWv1HKqsqUd/wauIovM8gmZMleEDZjqKQMnSXOKOTQW7b8ha+zBq9go2C2DXsol3+ww4rmisqOwAkbosLXMrRuMTyNczK9F+XVjXI1yb8nCUIBjnI2UcNXlDm9tO3UF1MTmsH5DsS2nsefZrXO6x9peLXQir9XQq7YdiZHkBYOP/5Gra4zwyr78C6w6j7HqwV/sbvmqAYCFa4ofY5+ooTbPngs7EW1bfuT+Rud5e9/wRR3BwBUS/on0B93n1afoPqmmmnQneW9E0iYTnUZwjOYzDibVYl0mpL+xnaNAZxu8TF6kSw3R1+zF1VHhYD8HuVshdaeZcVwuR9iyxOmKrV8iDCy9dKwxRDpg+AJUapbsWGyOxaL7slUyISewYDCC+ev0ltDE1Ohh0LC880plwgGiX6NPdU7XzRuYfyzr9dMonKACyFSmGHcjCwOOxc+40Ypj+Sb3asX4E/JPUdTlaK6cgFIPISPyvrcwgXrEeX/xsg6zriFp3x8stE8tnSGzLBep9D7VkWRxaQSH9KV6WmxVGjZ7XzQg7TRtMt8K8U1NxNVnC38s9oNGpS7ledmbKKzoqsXRtIVWfNBGV8ORCsw7CpHmTreGcTr5ou4G/UNUTYBcFR8N3c9RHuea5mKEvdzUU7Iwhti31pWgd3Fw/nK3Vr6U2j0gHJrBnD7vib9zEqupRXHupzug3FwbAyGnNUHXFa44IWyM1fshq9MOMjZNwroTPkcYuXt9DsW2T58mrHxXatggP4C20IKS1Jkqw/FjH9tHoI4H2DzaWiFDQNRJxng5vk4qhIVmas/5KSzu6i0OLRB2WxfrZNLpY69o53KAcCHTvNDMVvTGnXojKyewXJtgqPbrtWn4OUJNe0dDuflT7s86kzhpz8fDsFHOy+4EvYkVh5SB7eDelobBo8h55AlgULSryTKvW6Oa862sXZWPDQy/8HhVs0mmtNFsfdtv3c6Jll+jhQj2qS5a81g7GjmwhouC6Bfi32mjep2sS+VxOxUjTAbSpDuceSRHb5o8N4kdRGQmfH3fsz5V51hkgcBStaQ7vliOvihWQeSMBN5OKLMvK6Br7wX/ZP6KLcbZX+qjdCE+THc55/SPBHCgNhaIG3qq4QFzyq2B2gYe0VJlQDNoUm4pvu7Vl4I2CcX3KT7HY3HYwZ6YTjubkL827ipmetu4LbExFnRmQ71NqjgL765BThp6apEeloxUNRSChoaL0mGrdCky8kDlEoaf7OUu6PRO1ULaAuhYuM9vwu6lasK+oJ0S/9hxJsBFuLsk/k4yyMK8R90rqvkxKDk/1pN7P96+AcgNGUgcbNeDE4D+uboGWPqEy4tanKYKuMbBwvKQSzh731Soo2svFrxofopmSgRzR2UmF4hX8s1r7J4Fph/4G+z2KKJDVf1rmR3fhdu6L2E/Iz7czZfLa1DT+P9pCHEgWuLlAR/iLW0aLLmrrXOZaTNA2InZ57svDUOQC2BLHblefzhiBat8dJ2HCi3KJmBnyV2UOji2mhinc0EYGURQDNDI4szAMvFjvWtdJ3Oywakq23YsT3IRgQIQuTvRL6c6DMkULdUyi+olpI2MZUivPhG7JgaJjZ6SK9uKuupPXqD+QZ8KJqhIdaAATagwRzTGvIn4CV9gbw/mzkC0YV8boXPqptvWASe60AdCCARIgqKXK7DTX3obsdC3+K2nA9gcpDDZ8Y4TjetbWuloaDHx1J5SRMAG3L9BQKP4eO5qbJ60lP+5mzdbIl3E2vA1xiotuKBzNf2C3lu1mHRc+i7JYNyf/rHZGtFQ5BdZe9mH5JNhJDJ6SrBI5wriKt/g/Yz0VOR8uLT6d9D9QErJ8fgoAgCLqBMvrSGp+gUGZQjJwcUDrWgvk/TY+na/4xVaLQJ6wC6A59gqouZ9lS0WtTX/85muz/ySDcu+wLdsvIEnpAc4gfjHUJO/BqYIAtif99dBSzwonA7zg0U8U1OVkZjj7CO57zBlfeA8FhMk8NpS8FdJN5tQGXVURU4K1//4f+0kfF7ADozo0Q2vnQK7jSiQk09AvWjUBPaKBvZPT0/TXHkts8HfjLf3xrtMtMwckmpD9fHNfJTmfCQlGEq+Vu7H+o26kTv1PFFc0wBNvVVU5nOcZC9vcTrHi5yxNE/nKChV4vD7p93RvgmlcxElohguMprNKxxiYITcAqwirBHt0wFljy1GxwAp7TBPT03R+HTpFfkPQm72buuf0iYqSepXsRh6HHv6SaF5v3DmJlQshLugJXJH4jn4RtFXfpeb3JBRQXWnRlJJU7MDgzp9PdoOcdc9zxABmx9H8kcOmyrqLSu54/QDpPFkcZChy6lqZm89MzL+7OLecG5CiRs4ww+aFY8UwNSnh7neIYAqu2LJosdGiGiQ5hF2zJj3Ia5GcgM7is52qnLXHXgI5HFDcnJ2Rg8RWPqsL6uirm1gF7tqmZ1ARLh4P8okVdG1Ls+H6Jnio+WC3Gq4Vy+RG+X8gfolfYuN5go42LnsOAAHKUm6HCYRjKdYWbBRalJx3hwHR2gWHqgYuY6jUREVGRS4VypgA7q2gUu2E42JSP0F81nk0fbAFhZWCRvF52gX88J1Dk1mX7gBILubRIWZd3iApNgSTSQ0QIeiCVvEWCkzoXs66i7CawcTklcKSCNbHDshkGFNiDYUG9n95AN73YCfxQyeV1hOV9+xNBZV+oXeZ2WfV+4gqp+uEit0v2XoM1r7npkIQ5A/UBqTcqCKUo3OiQTZuXEBM2gGkQUdjCuRgWEMJUiIea/niyhH83t3jBUogvigDd98RQ9xroCqQAZycsp9zEbUuJ3e1OOTJPo1gjN47PetOjkjwjS5l2YP81bG5Z/3QWCBCRaXoF97N/PgHykKDZ9DDb56/X37s8nh6vBfLflOLaaHoShDoOAffR+JG5vsCZxoJj+HMVo3NGFGbMHhHq5F8EQmPFypq/4/rcAZeKV37CJbPcUWatx1vT/oFMOzyBFALbv3Xn6EAetHMRfNVK59EV3EvbXkBZABS+gjdaakOE897FRkLwQj5fWMSgRlDqFo+UQf5l90gC77uED/gakT6i1dhKP2RoEWuGn/GlfZVDob4OC3s1lt7tyxG5zyZBT3dHEE42JTwPCiaqIc/ugyWYall1IIUA1+E2aeVHbA62DK0BLPnsQ61SSNGfOjF2IF7ElthUfl7uQ5VzFZWuG4RBk9EKpQh9QMKMNuOz+aV6teFDRlCCgshjRs2oaulYXs6MooZsH+LwEkai3XIeJnZU5E8xzp1UzJkDrIN+2N9Owa7nQSAAAAAAAAAAAAAAAAAAAh3rNZoD6wJpqkMB72WWBgV+C8lZO1a3ILTfhsOa2XkreLqowbRjgGi8YvsNGByCDa8YUUD6udtbT1ZcLVJmybts3lmdqD8YJKnWFWU0x2O9ZMsd36Xca778KetssQoOtiwkYY9irBOLi4EMKxGUA0lHuvnt6dsAy7XkZeEXAeFjp/QZEtz9RdLwY2ghQ9VbQuKZW/82JL6mB7tuACpiBMo3ofOYEvlvSpTLLTz26KyaiFTojhkfkjO3tUYijPZsO4EHdKMGEH+47YAyl2wzS3F+CX9U2d6B9qemF+azIWPpG/LUn/5KTR3g51cQlvQYBMNwo2pC/ePrIVXIMBJxArLf+dJBZ2Y8mi9Nogpp33CnrIv8IWVKjo3ZMtHagMoIrbf0AGEB9gojMkcOqa75mrQr+35JxYmB8TyXm6pwhrD91qR8fw71YEBdFd0DVjAiZ8FI4UwlulAks9cCOgxIdafQFUHj44Ho76hWvs4DqMXSURe/sUoNbRLFL1AjJebXeBVBRkMyGlDHSozEQE1oiBFRh/yHF0UWNjQPrVtDRHDiq3n0GlYSxe5Z4UyGY8UorplIis7aYYOchqX2wZoOKy3+nZtbtBUmOLxz2JKm9akWLCchPaNWctydojvs5aDIo7A5wTxcT0sTENIoKEWCsycF5gXIJ2ZB4lIsEcTYGNDXQ9MVfhKHKlGXAdrjYf/rnasE/38bCRkgIPTJa0QN4yEuCMuME1r32MD6/iOHP1EGG8AbNz0c3IzGUr7WvO/M7iiyADKxxsfNv9JsC828tsT3lC87lLD35Tpdb1y5eNs83dlYkWmO55QWzma8zcBgtPAHP3iW3NzaAXExqEc5JiAmp9ez3gjI/XJaakpYXUqmruAveFEggIHWK46uDD12O8WaNu+0H26pjMNhXoTAf4eSFEFfiAx48uqLmtB++/ZD+lpPs1sCJCFOg+d8XyZx+1BwtXYx3QEP/Ouy99fxY6l3+W7MonjPwiLPQfsb7S8aGspjkBsN07rG/zDlG9BVyC/XM7lj2fcGunmfn7C/4UTkx9HePEFJZFy46EsfdzkUB1Nk1fUHlfufvugu6N3JT1xffQDlPI6v80DlfLcv10N6xmbrOuSKH6mqtBa5qyan0qobX24dWl+9hDhxCOMHHLLGV0wXRMXIqAYk5od6tLuiBYKHFwMbEcU3c0LLv4So4syHP7V1NoEA1LsnJQyJ0DbcQyQs8HMu6rPxRmVlLHHBTj1BiKb9oqppHjd5yqvYX+V0qslmmmPZjOmyjwt0bwCZjS7ZzH9jrNB4m4DrU7474OzcJjDqUswLa6hxSbVdN7tW1bwXEZK49eJfrzNGWY+MPQK1mojiK+w0jBKqEJe4K0pQSNcDA9U8DYxPmJ47qibxnrV/tOUY0wZZ1JGJGl28DEBgM3oOS+FnPW8Lz0L6F2XMd5nApLIuXHOZZXjWWTPrcD10AjL/SaAT0rLBY06ZEzjfM45/Qqh59pLGmNKmNspy5YCIJs4pWFA8FeMiZb9t2KYpgFxVzUCXdNtMWCTfQUrJKvCy1xk7/GyxJWPv9lXIf3GVXU2hNCPSSKoycCLrVxRtema9NctZymz7vPajnlKyeC8pt1GAAAAjXc6ADYeKYzvK1SIwyljIsT4cwWkfGfbJe7wA88xIA0sIqKtt6Ua4wmcK/iv2YrCxI7x78Vw89tbUyo3ryMmE2YBrYn078VjGwTHir335aquNcqz10iP20ae++VxNMC9GvDC3MQifCUtolkt9PiJFjzIIAePNWSEbV2indPCI2YAhdqfEcMCLrPFR6ZSYGbn1HvFOMtj2P6EvTtQME4nERhjv/PNBftg1PCARtQiUgBeZH7kFf93BuuvfDxIIhAJUFyPznH7BANa1P+/OU+uMuZjrddQldY34TgOm0W2wQcLu9V6JsueOOCUd+Wtk1UiDuLY9GVRp4AcBObFFoRp/3146pl2YFP0AvAVILGE5cnjawcdwy461yvQOEej1jcIxDhMwwfOBcu8c6vimJzLtmuUX4eah1J1qp13KgJypAQxgMvHMXbhNNnfQD1LIATpDKxSlxeLIqb5HuuCUmsVzCXcyYQeUNcENz/y3DHraVrdjz4opTuxc9/4uXm6vN3Om9PEyf/gapOwAcZOU9sL9ksLRPOHc103PM/VgXXL+0PpmSoz2548jRiSAADdnRCzhucPS/AKM4C3Q3cOg2UxYT5864v5yjgSo6BbekaWjwVy4GrifTIMKkXDeeMFJnU/2q65jg3Pt7ToYBGHB/h7lnjckKqCdj5LfevK6FfG1+b9zMEHbNEDLFpMWII1iMh5ca+VoJUSb4DOR/tzYfzQzWvUHwJ1oYL5dhnkpTYeDFAnMRsR6hAN1kjtX69JtXKKDDtDS6ZGznZAAAACu+K5/q3pof4barv19gQ96+i8UW/U1HTyjwdDX2PKj3jsURJLNsIbAz0Els9WiJJHQ+rRcHSSHsc7FEWPNctrjn0PBKNxdctsVb+dsdwM7Y7gZ2xzZkGjMcTtGkRZ6tFwdJIexzsURJLNqrH+rRcDHE7RpEWZVnq1Vj/VqrH+rRFi29mxq5acDO2Odi7Cd+rRcDHE7RpEWerRcDHE7RpEWZVnq1Vj/VqrH+rQyWKe/9MgaBg7wehSHZP1w3uaOO6raQpAY2V3YVUC7/nYMk/KObk7qUS+XulD0Xfse/BCJP4eNrwZSZB+D3siR7uY9zCelxQ4VbnJHsY9uN2RI93Me5gakcQ3dR/DbNbq4CjeE8E0ucEDff9iU12nY19r5Db/4QyNuOZyz7NQi82nwbJnNTHQ/bez+EEH0aAWGzlL4L46J1amRODkKeYZBoIuBHYZ6RcuM1+5ZltatbNx5Y5WJVeqNh32J133a9TEdFn9/8KpN15F7BAcpxm2XrUdxAOhBMykTa6r41zASwXKTCrdKS+pz5ELBuIivL2jYTwoKgBCwi0grBIqlgTJJAKtgteH3zEcYhCHFTAIUr0XV9gdd2g4z+7HZplys8DIZ5/hnmiEHfzlji/Wei7qXjwzz4uhwjnabJKJvcrLKeOTaY1T3BnsjN/ig9mIz4DhQ/4CcFGiCQRiSKek5Twkc6n9zxFbPgMTq2ghbSzEx6+6/lC2uZ2eYF0TdDtqs9g7HWeV4Ur54OUAkpYUsnS4CJ1g8IpFGDkc8U3hv7J+lMbYEYKRPUz8RKZs+bGhZ0y3R+YezR1TxUPE7kJL93fM6BtK6EhM/b1NZmJ9ysLQxa+VaFC0CoLHR+B8TISrTY6JTFKQP9CVT3pk36BrpAl4IBkcfkZ80dhW53P5qRytajtqSrzovKEko/x3rV8/w86/xVhfZA3pJBnbxQneHU/CxShivJbzTfcbix6VxckJ6u+93dr1biq/lH0X2lzcw137WfbO5BTK1ghZleiP04yBq9Wy7NFlj9BaECRl+upXlnWm7tu7ZXAqmxL5FI2XWw2R6DeabMTNl9ghVJ6fXGyE+Flgl8icQaGoO3wbvMgH5YEhuU7zNgM9CVPobMkXamkj889Rk7IpkhwMUGTzXkjR/TvSNSnR95KGsQPZBiOZM5mLAyCF16m8C0KDQKzSYwTzV7TOnoFsbKgiYKBBMyRQU/+rRJjG8TYTbc3KVz1qzGZyinnc9pQuKz5lJFqKBEijTfmvXAhKMt2pTvOEOAjIzEApZ3KAMwmmVBhqJfyR+e4dLPQNgm5kOsczHGOucyytmxyOOTbthXHSa/nb0rLmMFacn3vm6BrvPhCSZ/8NlXXysucVnU2csZMR3Y2u1b8faJciYmTIAAAAAAAAAAADCS6gboxaPZ10bp9AymCkRmHXEQe2729P3sQMpjpOZwS8X4PDLRFMKY2GVKMWDrx8o7Vt4NMUgHvECIvqT4T5X35thCCC8MyiIhDhWABWlJJKq+ZkWMDoM9gAEvjz4ydnCF9fI4CN1AP+jiTXFERP5WIin9qW+FPbj+5QxVgnuequ4bhla252H07Am5pqTNslX7Im5pD/g6mOhQ5iIt5xTw6S428i5yi+3hOaN4pltYeLOmOpaSNEgsFw0tMZgWcjEuMr5ZhJ498i2FhfnGhYanIjh00eRLGNph1VfPuP9td+a4zs62jsB8yVTb+5rx0+0t9DwbBXwHwvJUXLwP7R7F+S+78tUVlliCnf7vmTtU+vlOGXh6xCfYx81yi2Wzj7dW+fUgxKOV0RhzA4E2rWypPLppt0gmq1tcI++kmIGEYYss+7SfiI1sTUzithztcv8K6h/QgA6Np2qrz5pJWUP2AehW5en4keB9ntJYI67n7vU3w19yDy5SR6PWTNp/jr57+z4BNT6TPp4Z3sMxCzwT35N7vgNQU4hLSFLp9TQnfs0hb5HQB6APSDyq8nKqjO3C1KvqmEmTNgQOY8Mp42oy9hHwTBlyvhM8LkJW7/Bxk2QSmz5xc2uYjMKlJlZ1Z5owgUizey3OqmzebPnLsQapIaOlpLXC8lZNuy2s/4aQtIgPxin7nCOcwr7GICXvITULxdIVK3rzupzGzKqGvgUxyWTZIi6OJ6PLjwV0zd1xgYMU3ucMCCdFoewYjGIA4g5mIdZfLBBncVIFIruRJb7NuFJd8AfDX9f+DJ0Wqt73aR5nbak0ZG3yD/MhIG2sx2rDkiPzRV4sS9wT2eCOv7yUnDEzyhBC56B2x6xx6JM/y58prbsLN7eH+lh+pV+F2hO6uNDRv6AEarE+eY2tWCMJD2xxFIO2mso4OQdRPjpnEF/gr700fvzrDQxRADdn7EVxfcpgIIAkW7aBzUwKHVZnS/c4Sk8XYkRmWvFuOwYc6Qqc2geC+88I9MlGaEE1UQYCn6fxPWLrAAAABkPkCb8nstxSu2a/ZY+m0hQGsfOFPa30tdeyVu/+8fVuYDERX7nEzp4LXQnj06BhG5t7H3wh4JYQdPyCD/S68gsMEcpL5PgXjPKZ6xD80bBCYFGmR9QW+xp7LkHWaRfdEF8Py77t0l8Vn6Z7/mWmPm2mAiuEub8A1FWmqxTiqHeRdsez/va1o87giuc1d+pIdshxpz1wFOzHzo6HXCdTmvEELwhSQeQpJ10x4k8nvBPo3zbNWQXtAVwPSBQ5lBW4eSg8UQPI7OhVB2os2nW1HO6BTh9jPr9adlyRyHZDmheA1pSMfk2L3qRHEZkWQaJgpJzI3dHYkYFbJL5aHlRIX7aHvv5RGqM6fk2597aWVQGAUr6E7Noszx9gGedUEuYC0/wS9LOg9k9WnLPDWo9oATb6caeoQGIwAkvHyWYcZwh2dyz4/oSnqI6UssTQwmeEkpCrWN2MxstswUPr5KQL/1ksQMox4YQSn2FmiRgo9lF6J2EiM/QwebmOJKRykRAjss10dg9O8YIeJry+dr5OXPQLaGzOzM1NMl99UBI3zQMctdmcu3CNZAWW+4t2dbz0zQlS7BhWz9SEZo4AhNrT8+tvnFXTjVuIiuEBfVYX7d++ihZnKNDIb1G3ialz5Z6za8zNNo9FBN8PlhaHi85pFP3D2yC3sT64yz53ew7iq0zuzoqxV/p3/ZvixXffCMnvmJZV7m47AYNRz0g9iHHdaJkOaeD1FyHp7pHnbT9ciZKdFyB4aa2eJJITe04dGK5l58/7NmwAAAAEuKlUM/Jyl/q0XBIXim3it4reK3it+wEvOBnJM+cdsyrPVouCRFmVZj8U28Vv1RnXim3it35/OUvyrMqzKsyrMqzH4mn85S/KsyrMqzKsyrMfim3it+qM68U28Vu/P5yl+VZlWZVmVZlWY/E0/nKX5VmVZlWZVmVZj8U28Vv1RnXim3it35/OUvyrMqzKsyrMqxSXtJd5vao72a6TvVFw872ISca+qRibPMPfgg+FVrVm5pYXyyguiXNf1Gkd9KTFj1Pn8i8XuWiO42aIa/qNI76UmLHqfP5F4vctEdxs0Q1/UaR3l5XzZLs8DuyifpgzeXvjLeuR52tFUrMPBfU3nEu3yX4JQFJW0os9Av2lWvz79uP1IK778l3PUy76XxxuSmUXw/P0UrmC12EHRJvMqMNChALaTgW+4u9Rp5+xuFDaNROH+FreY3Q8PGONqz8Bgzh/ha3mN0PDxjjas/AYM4fwnHLcGwCimxBEjWY1eOXCdXjaiK/tEiaPgxD69+N6SSeJwQXOfY4FOtGWd8Gzqer4mZg9AGy32F5kfj/cSm1u1CRZq1MruFwPD6Q+HFvb3NeBSFJYoTdyABlPbMkSkAquakULvWI5UHSsd5q0+4VFtgQv3BIJpP5NYvbgEnOZdxOEM09Nzl3gFzFTvX2goe5BCUfraML9dbqGj4a+2MBevCxK7f959xymgFDRe4NCpG/H6kdZAH6hLuZ7yvtE5BcqsCsdH8KBvFqEz+7UYiRrIxbkmlKiuVGkhOSe1sF/c3mMLjnPJ/mb+qngahER4O3hggxS/pfrWHrTpP1Eau96fICvdkdBZddEJdgM/88fs13Nd9cPx/L4Ju3xPup+VL3+iTFnlmmZs/YkJbRMtqtRYfvIhJsATPDpmsVIxY5PsBEXpOGOzgyZcXKTrngqPuJ98/6FvU/hh4N7nGaC2tiWEu8Q5V8yv6W8JG3KKTkiXsPJckUe4DllNzWDuuHT4uzJU7MgSXyJQqmX7bMIpMCBl3eBY/hs6AacxVEIUtywbIv4KoI6hGADTtTpVomTBF/BVBHUIwAadqdKtEyYIv4jnHzg7wncWJTqf5TLDV+9Nq1v50AqUr6/z6Saque9qLcU3yarPcvGfs6MtjCguU2PRHeKeBiBZDe1T3gIVAm8rHUcuvH4nHIK0JMY5xkZiM/IZcdRWhC52ntnuI/RABU3jF3B8a3Vor5U/smnABm0jiAHuMkyMoRrvBrbZ3LQtZUGttLRhtDuxjGZ7AWYUuI4eRt2YUt2lA3un4jUiYl9itLTXrpaNPDJZyQnbgrKgws6WPXjYWjhNCGkrdiwxoJhrVco3hJtGaqmm4emw63JMAAAAPQ3BJZlonMLAqygAAAAAAAAAAAAAAAAF+HgEAAAAAAAAAAAAK13ZPAAAAAAAAAAAAAAAAAAtc3bqR5kwyPqUyuhgQ8yadORfFuFIQHwJq6lEtMZqefDyNDhyy7ML2FA9LTt5KhOQg2lgsTYr21Eu7d6PnGLDgskjeMbRnsn6GrgdppsXp6KLNOjBFT/u9KeV5PxUjpaAytn3IGu+9VeXdUtV0G8mWB0BIxlU0DvWffNIZ8n9QV0VZ/xjVC9QeIt3E88zkyyFjV+esQB+kFvFDUHBxzasByFD4FAEB6Mtt7QxmOl9R4UN8QQWJnFP6vo9qjf3Y6VG52U0ZSnyZypX/obZVjSzVBz62bi9sP74rZSIHTzS04rZKrZrS4zqfpJO/haav++yFXmvnkr/6Jz3EeMz1DnhBIRgsmjPun2jP4Iq5JNx2zPxMHoZmXoimuaz0VouG9WAzZ1rrJMV6Y2w9+XMEambTwA7UU9tW9/gwY9wLlS2TjmrN57nRRY+qXthm/ZXzLLzTttQIHALFA4B2nF7UguQQMgIBf7x8STYcwJac6DUZwlijBU5nURi6qFZkbz+gny0TGXRWsALzA7VVdopx4XoKzTsZfpd3JgSs3ydXq6ldlqMZkN9v6ZPrgOH/BytnnOyfoC5Avl/PS1uQJ8mdfAwoOWvPx84dcZBB4wfMRbG73n0QS5z+Dad6hd7s2Mpx8OAAko4m5PhoKeQI24kQW5QK0fndcmYgxqiVlKvN5lOALYUutmpJTpSWvIFZtRwd2PGSdwHMLC+bE9LnxsHccZrasvPsgQ5IGhjwZ7Nk1p/BZr46l+ebAOJG7bGaU3rx3Bh76Qp/x646/3gGIhPr9UYly4gYREnp4KMi4XckR2gVfew0k1l/b4Qeu+CitrODdqkmnSboblSTvSsLD7QI9kqPDk3TnSbZcasC7GtNqI0/OVX8KWKfObT/J+acTqu9FzGv3COFsK/WLIP+uuSm/p8U6Zpe7TBhpCPWitJbxxJgPaC1RYOHo6UworQrGqnURutURUC/wSfyPLTJcnVA+h59YRpGmIA8PpP0ZAks2NGjoNFdf/W07OGsqXZ57bdKLxl9KKv7gV+/X8KUWIl/BrytciWVY3xWy+5nVvd/Bj1+R7aRPofyIkEAIdocghxurfM0zfFYs0r4Rdo0Yo0dN4AAAATpLYQV360rYrX0mvmm5QvAoUerHS9i35o8keLx8bLN7wijVxR+41TLTl9or8NeTS/goCX415aw4SfIIt5jcsL6v8eo841yybytIeQZu0CA3n/SgsgrTSzp0CVKgkOyfhL6EsktKdeVel3xD4A4Aluy/HFs5eP444YrB77lQrqohweMSmtsJ+lKIJOFtsEvBBQbRjlOHccTEZNsdFoeXbV+z8p+PmXqNAInwi7KN+cYSYWKLJah5dSAOpkJhZa3vhz3Dwh3gkEa53ob1L/1UdHg55bkyPqqnRiv+pJkOxYqa75DA9/rGOpdIdv8gGJL3Ww7NFoxzMywjy4DsY1tkW3HvV6ed2IfKoyE042THjEdxa9W8PRFEJKMoLnXT0V9rbjHYmhtHhxtgaLHnCqBb8oAobbNfJjJqVQfgpRtAL3dSjf/W2g1m1JgGAzkvFObzhJ8V7QTunLgY6w6Ase4rs9Ky+3ymWYtGogN6LzIRQAu1GHNiRwk5JRBmuxek7pEhF6MORfzPmub7/CgmB6r8koOl3tBK/cU00T6fVQrbW0MGv68ANtOSCuA07Px/UiBwegzVg6Y+hZKmWfWBD2UFKx86kHftuzngLT89N5aqZ0Ggkq+QwHpwPrqU1BxP2VMHZTfBay5Hu2KmD9SGFtLs9EWyRHxElpvNQ5ZCm8ZGxt1RcHgahVwJGEJlFWsmUn0tb94jSWaP+y+HgbwbdHhxtjxLNiaaxwNaD0SB3DCQcJVkVrMaIRfubZ+WqM9AV+6riv1Jseoa1wk4m0dpUiu+COCttIM9XwLLVW24qEqY6atoPk7Co3gsp4XEMUdNJBcogyDmq2iuznSbv+8AkD8mpiJ2JkKGMzhCKzkXXzlueFJLYA3YQKFcpEcAYTJe+PLdWy6weXpc9nwsfbozNLB5Zhh+GAk6XwBJet+mwCBV1BaYs4m5TQ4ufgezj2pOJSO0MxtFkRoAKgXofYkxXRm+zVL2DlmdjoGc5A+XqR1S/1c6+INnXs5efwKwZydUUOA7tttVjvn1RKXHcT7Lwts06bebppBvdBG8l4QpervN0aMTeoSxtPXj1mcHGLrntnqx90ULfsHGfI+Yl1kdVCz0AIgrZq3iUpefkPMlhZ5AFHk/NKke2tlks6pb6m8MY/WYzrUwjGP4Hp8kGPb5eCmif41hLByE+Co/oPP0EuObq72J5NPze1/nBMb2/38uzGiB833rWUklrdxmGlDaf2sjUFyQ+HYwAE9+3EdzKoXEtpxGSNU9bEnKwTbdMfWcnlKCiGXfCeDjtKAUf4Gzs4G7vT1FJowovyjY6AdNJ3LeRbUgzgs6U7JmIykBswKJExUMbHDWqrjWZ2qqj6CJq0mhOhE5CxqS0cqYaX4vKCwqEC2TYblxCAPrn2g2AKzY+ggQRkYcMkgAAAAAAAAAeaMY7a3w4UnkgTfc3AslZWl/7gjAKYMV6UtuZ+z4EpJhj5ZM/IEjDdFIuqaN5KeeRLWJiVTGC/bXn/3o+Tkph3lRUrHtJQeB0pUGRTR9YMiL51qhrsEdTmtUjCJkru83p2ix9EEQF43WmOxxaEiMpUg+fRhdytRJf6bZ/GVWoa7DEmkyWAIUAAAABuPauRxj2NkfZFSSBsgD/TLeLdQOQuDAygdW/+iN99mOiPVqLMS8BJ5+vJ8vWQanNCpMMpB6atATFU7TrFkZV0A7meU6f7+vOJG2RkZaF1AJyHHFnn16GO+S0CN99sdxXNymqyiyp1bHuc+EAAAAAMo71sQ+0AdYa3TZxbxclN6fdLKjoszfGx+RFoUcAwDMg4uBSKUCZMm1cVdSD8iVrORze6PsosYbnNqg7Q21+XMhQxko3USkANT3VmeUlxTpC8Mp7oouaME6hN+1D+gX7mXEKoyQ2BhJhJr9gUdJfYXYHTaM2k1lJYy55+dOogAAAAA5ixvGMKF6mrYpHlhRJ2xMvUiIosiAF2othurTkCTgQoOGbQm9ubn3BD4YbT6dT2MSO0HxnQQbt2nV+vNS1o4cWB5HI3VGOvfoUSVxG9GhRxfcebGE4ykgAAAAE+nIRzNnu4sgIhqMmqqK2/ke0pFdexaMGmaHqz8gne+my/FdFzS4sqyvTZBhyXjiM4YjHm6RZEeoo0xi5XeMpSKSS9ewYt/QoL+FD0TVNhPM25FQoylOFjIFPW3o0zkOQq2YFMALTNwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANOcHKIe//OxDHTPLAiAtCZoYYuiOltUVR8pp+2nNTu1Iuv0RFpRLJU0NvpeVwaGRYjI9+/T/i22iV5MynEcdDiTIo9of1hKtcL3+pZbDtndJ9s/FY2kS9bB9PG48JVE2pDj/E6Rd0yXJsHPIJzUlv8qcYOgRCqv7LXEKwYRd14oGV4n8hzHtSTIBWNKZHG0dqSO9CbqQ/KEQec8m02sBVqIA0W9ng0PArhQU++su030VCbp/vwTGHwTEMEHg8mlxBNa2/e3vSwFku37JPML1glRcjPuX3y+WDAENA/joE+03DypiYVNq+tp32Q01z6pFYh5CervcovQXy1UMakZ6HF8Qxxhr/+uuqg59Aabido82EHVOQl5f6V4ur9tm9ZAXlrD6aFneXTAvvT+bmxWjWuQvDzOkR3THL89b6q1r1pZwneOcBS+5aui+XGPi5m0vFKvmsmbcZTroOO3g/reQWTcQnTEI8XVAzZWU3a495NRo/tu4McZNg/YrBbxSv5UT8u4qajHQHvHDeqd3gw8xO17kP2rjCU81gIAABevBh6R0FrA2OWDNPL+lNemdU0GLTWkJLj5UJkWfcsUhTOaAuG6cp780Zhn4S/+X8FhZWb+OE+s9ABv/VGZpoewepyek9Qtfi7++fpPAOOj5mdrwyXHUD372rLXAnTItDBiiIyUP/zklIsbuvajixDXEaGMoqaYL9qHatvbsT8rxr2bJ09afIlMkQ2B1Qx57GYs5xQIN3SrjkbzOYEf8Gk046dd/+6UvFjfdv0C5fFSRcKFom5P157HNitSiXl/z6bYTI2abSF/eiWfSSXfAfN5VpeaqDtEmdg0l1R+/Cw83kn1h856au3niq2XgJNFYtmeilxdiQ3vdS2Fx+wbmPEGWRZIY2Sj0h5A3gv31PCnnq9dT/XFvGV0kPICv3AlyVg2mHeRNHuzJb1cW576uhYVw6RXEH5hGtxMQU6QENxmbFHnzANHUjet1vKYH9Zf+eWMcXwcpyEjpLwVf7atV1Dd5WcD2t70yrQ9LA/up58Palgjc2HabsJkZTZRrRV1+X7RaZfb1GPw7DMpanflxBE2vCt1Dl4rkSmMuAoZDwsgnyCWKFvyu/VMTnSOwOMtJLQoBVuWY4eAJpUlxDPXEzmBS+PK/RK8gsydCrwXut/w9Rbmj7xQGtjTFUW5B+g71fjdgQeO41AegU6Ovqwq4okg1DEG/x0fJwUc/a2PfPtKRFCle/0dJMWmRC3XRLDRWm6+DuWxQje13qGS8MPvQJBCkrl0ktMpkKa/7fHp9ijQz1w5LUmvm1GB6YyvkBJxEMEkJnZU0q+cdIO6ftNqFeTrCNx2CFh9vE0LhM9rg/+s9J3LD1FjbKvdczmF8+X4IT4w4pdoaSC5nKQFHzkGlI0b9f8SfuPAmpT/oIoYYV3e1aSzKEpUkKhWqn1kVsPTF+V/4enblhhL+tvFp1VeFYLU5y4ebEZ426h1hvfz1wIxFTkq16FAFkbwoGFUTdNxCttZacHmgUKPEQQ7U0dZ/8N+XhRPApHm2c82lwlwqem9pzpQ59MntmMI5od1dSoLDyt+ikEdR7cJhJlTkL9QgKTkW0QHZJ1tR7q7nCZ9dPO8iyAr9nO+Q/Wn7QkhXTQTaecC/s79/su69miwnupxLMZ4PeWLC+tTv81n8NGqdexN+zCYtXC6h708IzBshD/rs5gY/B54yJtz76EZzcXkbjwDX2RujjiHHSXkxJiRBv72EdRJ6TUxDs1/G13S+H9zDqtzS0rM9FGNaIuxEEaA77/cxXNpTUsAiNLxSfwxgDzp+Cr2epXciTryWxM813J9/Sob/nYdRUj1Ak+YtihjdBArR9ql+CmaU6oDxnXdrS8rFAxgYs8qi0MCnJZkf/3Ny1nQwFEhsnKIGNp0COVckyAYprMuM3b3ip8+7Sx55gBx1dEx4J+71xv06/Z3WbLfPRU1bMTL+avNgGdr5p7IBlkeaWfMK5gJdriSoNxnBIprDMnc+KfUFvsaey5JJg3ukxzwt2apUNg1Q7Sbr7oGotifUcg7kdoXhgLTG/glKyTF6huDjJ4ZyLE50DNH3RaT7+3yC9NIB/3IZdlE0FbdkIG3iwbUJDioc1/hTP4MwjMHHfIotPAlYgw8fz9EvwfwOfsWwm+3oc8lPktFYsFe8UKKGMAELYxDTXxeXk6wTiu1My5HzmGGjYcjSvm/RRHC0KVmyEcEJLLdht2YayfoiO7XdmjpAk3X+MUrJIiqeZ78yuMVlSb8JL1EEdppDPhz5E5EMP5NF+7pkU4L02/5M/0Kbj7ewAfFTIgOKiiNkTR8GHw8ck6acs3I06nIKOL+MVgtJOGQA1oIbkh6x9Rwli4MrHU6Cuz8HLVCOSPloZkCvUClHtN1pUr3Yv41nYkY3VDzpXjHNubcOl3J/FwjKE35csSWL0xrFntvyZ7Bh8Ys4i5LYhN+dcvkPf4ruZa5PABCxCAiZDfUEjBn3Q5XAAAJTZ/VH/xmbh5ZQgZ5eZDsOwJg2IjeUBTC2YHVqfxoGRprnjGECgZaHGADYunrjWwcQER+bKqxaaLE/qIMDEJFHfHlqgnPPbnCN5z9Ak6+/o82n+QhjKELAaOlfhRHkLWtdIF0D/97YE3yglZovR2DZCv4ZUvIohaIUuycRjT47y3xkjar5BTBtXm0pWENtxIlklfx5pRCQCpVMl2MHPqD6Qv9evbFSJZtRh/D/gz1wWI9qMxGK0eRLJtBchy0pSZxlYeUKZq25oEVr8sDtSRve/MWBbUX6fX2Oxdggy5Z3H8McUk/IRZlpSocjDW0Ts2e3asWu/XjGQT3ABxtyQ5Ar4FrBGt77nfs6eiOByByeiAs8hS1U+LwjzcbV5/4U4URNHz9hqltMAU3Fypy53R9F7eP7daXywiKLakX/Y7wtRmVbjBsLNFFk7wE2bhaQCZOnUM75SntT30ivR7vY8yz7LgQu+NNN3VSxPpvXKGR2KZmNVTeBle9q3F92JyPazgSzOkPBUVUjF4OXoRQEDlba4EYqo97WLyN7QkZpbQjRfoUGKh68YljHSjtERaZq1NHM7La/9x/3lUHXE+JIPXgv0+lFB87vJrR4C+m3jfM6OGDlJsn+5PY0ue0uD7m4H+Q5X+hQDoeUNFcDnONl88FsY1dD/Hsb/J9e/bQxQ+3W0XpTCk6R1roq/f+wN4Y2ZReV+GokmtPCk+Rg0AGEsiimbh9NbVeqvMwHGwUennd1vaETzCMHbvr8HKRk7oQGj6fl+Fr07wSmjpMQD29fKH+1q2lO62ogNGscY13krv9uHdkVFQ4Kf6AIAAAAABnFQ4nO6jxglZA4gKjKUCT8hyjDJ5E7QcagAAAAAAAAAAABxm7D/ZxZUGeIUNVqN6/aveVtSjlpWZ6JOQA42TvugV2Bd1SlpK6nXCtsyrLTeHfXm4viFORvuItYZSMZG2fczxUw+XP5JyVuGxHVvNDQJ1QR5e45j6UNXLKjo8vDIRoBKrLA7HzFNI0kGVIXX/huv54uNnATCXy5OIVI9hl3QdvmewGo75ciDvRZIkHmF2xGZeDHlR4YTk6vDWMHeSwDf1pPZglkXLjsu5Hw1IPlhoOy3GCWtj69EIj9xMZZv4po8PxGOKhu03VLen1jM8pH+fGHtkt26KXc+GVaJYtDDKjXNIfne5wY3PVf23w/kPf3NJaY0FtM2HM9qi3KBgInBwxGQb6Gs7xl2b9dSUI+RQop3J9sVP8VB7q9dKlNApbqs7MzSToZA1lJYR86q/lk/NnxQb2I711wwi9qnUMT5vzi1/3ufueqDSn/wyZXFiOe8DGgAAC3VTt3M87Uz0tG//6TWpeJh2DmYTilU2bcWKEbD4uMhRNr8Rd2rfuGO8NwEGdLUaxt5kAEiCxj1lRwJKXW9lN0jELbnHvhiCZfCpMEj6iwp7qqWGy3xz8Cvc84dizBngzOc+Ws46XCk8kCXN2oYphMl7BrMHcmpCaSbSMzIwBHLn5ryL29erhJWtG/nTVNorZojQnLJ243a+6olfMfd5MJeTWfD817sKT5JiAyKFfHIH9wC6ZnH+Kyj+EsSfoOEzkWHa7JXNiridVDtNxIe9ixlp7FXGW6SzA/f8LLPPIDprO0ejyizNqq7iIeeRrMQh4kOOIEPaa3sqWfWZEwM3ew6TlbmCNQz29wcGDPuzojdTbSLSrzssYlL/pmx9hkewoPCUxbkLKWyvI5nxjFR3IqtQ57O0v4pMNoTC7eMqkKfhxYF0edzDOekMppp7vkdr/vPdnW8iSe6r1xRk1KNlweM+/923WDLgzAYDVMv70Uj5OzOIkLB9zJv5YRvqedID/bXOWbPTiIZ/A1SPWNgCGlxzta1K7/CCrGf9J5zifmdMeSVfNEAXUj0lkmN4izCyZaN94spBVCK9939RDxon1Nc+Qff3NhGIYL8edBlnBqEJcigjnzSkgWj6D2th80XOemerklzhxSwvhEK1US9UCFzejBvpLxdMNBCE2faLa1xWSvmc7LWWKfumZTCaWPmhISjAA47NJZRStR3r2YC3SYs2+zSKvtP8dpCgcTfsZMwD2JGbZLqqPRwFbbfmPzl2l0J7n3tjN0Auz8AXaJYCRyfJDxNP4Dt8c2Ija6x/Dcs06IIuzPDFht3+RY1uVEu9ocS6HLYaVqjg8gamEa9E76812QwSjAhDaH5J1GHitRS1lUz0+mftJODx4XotccnhRPN51ahp+X3kIDpScpnb1ET579OvQZN0T2T3sqxy084vB8fGWMPxyvLwxJjDe7wZ2PcLOGXyC6l6FcIf9JL923uqYsyQDgFlQymWkQ0Nhz7BXZHTbK998qgMANLJZFB6h8+O4H2YTaBBKhWVago+zY3bDkIXHfdGNYR9QZSuaG23aNRZTQd/tyYqfUa8NUOav55oa8qabbu2dq6hWsfKokvvkjx8ykZqo4Lvv68ya4SJsTM0nqWe++N3JzJWKjStvTMBpaPzR25k3CPJXgsvns8Uu47zdsf7UETTKjolEi38FLc617s0RhjFvgsvjV1hA3jlcVfXBUaU7UmH1gmEVmNBGnWWvM6OUIlS8hI5HD78w3r7Mrz57d1Y7s1us6D8mISbQhzjqU0nR8nYBQsACt5GmsFbJzsUxFHv4MhGZjj4ToipDo9jKPbIbx+czPxCz6IQ4IN2Ai+IrQrQpfw35d9rmXPCGnPNH0gcykgsHrI+4i0OlNmYEtbLMTvpOdrcAipTyW9Q4Gvn2ZKtF72YoSTNXjuHHU4G/SSd1Wl8dSAqkj6V5z1bab3bVuT1apiNbtaJ7RvxCIdN/C7HtWE8xvD0FY8G/YDHKaxoQ3+uN05MuljfSNGiacumbJmvWX+yCJLcpHtnbSxIFv2oXbWFuD3wKsLj34AAADa08EFz4iWmWqDLK2MwyAF1J4P+2jxzASTcxBXIbh2ierBb03Z0Z4S6r/P8dGqitMhsI0X3WyxLPQ2f9fRkPwmVX6BE4t6b2aqZDcyclhjXBeOFA0ZA0UKrk0g1gq7fwjN2/kAwW20j8Obg/8JywxSXexyY5O8PubQZGHrp/GsfGMDnFJDK/VlOu7haXUCOma09Dr37kH2/ks6fT+554rMEYBlPQB8cfJvLeA9vn78DyuRkiym3GDhVNZ4tMtjLIFJnSIPmcxQyJIhxc+HKxmgy39QtOXwP/wkLafa+Zt6azoIwPh5+dJt+hX3+OfHeO0L9lKvWeJfYO2IB6ZulasjEnaZHVKMy7089BU6CmzWgvH3hPxPDu85T8gPV20X3htTt54hrwuaffJUt3w+KDiONdFZw10ImyTq65/zNc/M0AktHLvvHlQ8J+8DMXVRYMEXsYJq5/gx/gDqqfnQFojwRz9BgBby1gAeoRMuGgplC1V7BTBfisg8kOck44cr4bLWmBNuYa/CGPgbF6GYVMXXxr8/XIllYJFLo/t8byxm+Yq6QK+d7fsEBnBuEIpTiEYZrxTJ28/s0KjZhzQHCWRwoCllq0wsZz6L0B7wAoAAAAADQNQy842KBBzksjgBNYAAAAAAAAAAAAAWFfrY5yIMa32+qoB22QUu7jgzRnPdIfvZGVt4eMiis9bYa/F/1xGoXArZit9+YT08d1O3aS9I+nNwwsLYre9QqFCN1Zgv3h+M45h+BU8Og4QlggoAbo5gYwxAb/KC1W7zbDK365i8JZQtq+OFV1tDb9cHpSOHNe591IKZxSQMVMGYbKtR9hUKlBeWf92eUULajH6jYdxB7nbHptO22vzslU7knQyk+TauAqbavvciv/53WrETPqRwQaUOzTmjkem+F6cwuX947PVumGCeontKLEgQ2P1R5FUjMJD7WKSSlXe7RU21LGiltJFT5e4uoW1HZPLkU13kym7+Gf9WA/TeWT7eTpADbZ8tedEiZasDWF3hTrdg2+YhigLQ/PwhUMWlN5xNN1fsnvELV3h2ieKlpIRrFKKFi8BQZOip7XevgQo8afnV6kK8xnX84LrNUQDwr4VmzAVXHWpxZpKMstfciz1zEnun7czShLeHbVgx5hRFcfw4LKPZw047cdCnzgba9JFzPLFqTrfVui/nYLVRTQx1MPgpkPNxabcWxFksfMMMbyNHHbM3yjswU6Gu6l23agzKp9zx0lCYSULCWAeFEggCYArQLJ3CGErIy6e7/CrUfhBzQx2++CbvRAg+U0Jx+CGAfQF2GsOZTil5QKTuEE1XDtqwZPZlOKhQbMLg6fwqFPHzDLNsrAj5CeGBIIueiWiGGUo4BHenD/PaQKeoVNDHUyyhbUY/Ua+245MAz8OxqwrMo5nxvlXsQ9PFsUjB+RkwfLMbOm3uPFwQS/MGIMPmjsaMe/+K78eA9FNk+h+IUiQYwa2o09xjK2ssN0OY3+xigk1gNsxOfRA9ADi5q5UBq9FL++ziod6/ZuY+3BdsxP4cCb4FFSbw2qVTRa/UIyCQ3QmRu1eEKMp2ud9dLb86Ia2+nl6E8eZUUwUgsaoff+yCMpZF72BOTLvjklajKE/Jt8JpFwAsu3sSW21Yr9JpF3mZfFun6Ko85MviQaxMg0N4yRlxGiIqB293ZyfxBCcXyqxATgdqrhe4zJ5l/VRjKUbE6kzZhzfy3ALgqUp1femELBjMAID1laHAE0l+JcRwq9kDXWh5HPvIw5SRlX6e6TL5C3czL9Qa46ajNlsMOr8VlYGPGXIeYiq4qrune4qpFxhnhOlpV96AknCsGs8kUblzrvmNQYwhehZx9n9z4sze0jKu80GQN+J1oRCvNOlfTQdkvDpRe1TWAjZJ2R1ECK8uIUt+OJzBN/KMpfmtRAOUbA1H/7bqw05UWzCNWSqbJhOBZbIpIwLNNqNDn6NNFFd0Fni9CFDFFyxTgV0bVOHziWKbteLls41DdBJmJtuU79iwH9Ngjjwb2dUglh5u1NMA00r7CBY0ossxHJO+tmNBdhw3YB9HGI1TD5Z2nrgEfMwf/R6UdD3BachOWbCGhycE8dDXI8K1ujliO7fmnx/kjDzgfNaoh0UoU3XiDwcpSW5mVYDUqtn4m2LUGfFAHLNRRjUfjX3mTXbCPg3AjqlCrlx9Q/cXCVHLJj6A8EpVKtBiQJTCugAcsBjDISSWPAIk5l3neViZoFee6Qw35rpOTpz1eJ4I17o9tBhSDOUbWRViv2zf9xPd1yLkZywf/sJaDM9aW+IqLbr/0nxBa00fIwtYIk7x1kFWV0Pykq4QDplCbBuxgku/KCnF07+dF1aiypiC7Pp3O/YO+BCqYGG3GQ3dr/PL87FJt6bFDlmGwkW++bG42fg2FvcxjQPYqytWzrbS9npAl+C1ZPqIyVZq8x8ngQhFVsTTCMQIxizbA/7j6cFw4hW/6mqK1x7SNQauQTK0MpW0UsVDRKTdiSYqATrAr74LCBHjV+11WaN+A30CRHwLOAw5xbgo1id+8uEyQbLZY6ATIRLzr6eRE4OqIBru1vTyuNuSWc5FnRxCH6ZX3KMI6gkkgnnVfo9lHcL/Tmye9jNwOk+xvvat0tQQGKe6Gfl+4Ct86EE2JEh7G/fvmp80D0g/l9X5yd/jmB+RUN6NdmUQpjp5dQyiRAxiHEvMmw5Hw2g/RSMeSAMSCSV2D1BXAaGPRYkAmGrZaWaOm+vXdm/MTSHq/ok1iovfK4OiWKAItRan2Wnj7PANtwMKUGX682xF5Vx32R9NBjf1q50F8UZtNhIVJtajzQ1sUGYdFCw6pOML1yfq7YFVNe0MST6c2r41jG3EQcJ/3KKUv+OjplaOLbXICMmbAGCN2TaVDPPiMU9bOapFxhDXBSIDBZShgqMlWqaWT7LV0ePFJPnVil9N/7Da8VwuMRQplOaEOSvwK4eDsXcI8CvZZcXr4Sg7BNDxSr/bezhno8YKiGMYxc+vLabDMltiYqImrOiAXtw7F0hkREtifg2RXaa2D9GBU5/aibBujLNBzOb5utbWpJMkeVzPFOexzGEVzFn6Rkt7kOqnPkWuGzQG+9fLZxRL+tApJAg8se1JeGBErFkyyGpvDFJs/7WNwBP2RJVcruTTVhOklu0e8T5BwWI4uMM8J0tW161GHKSMrAZ1Xcw3Hn04mc5qjT6voZo5YLSp8gZE5Ehhi3iONEDFnqBUfn1DEvs4NHN6CDUAPY8nytWx+rXIMqinMAe4RyusoZ5ZnIltRlkVyuZQ67/u5IZphL8D+xJwZBayhAzYEszarxbSUT5kgZLlQgcm4ORFdgwE92md3+27f3jSyO2qttplSrPOjhwy/rxpv1hxH0HoAaYHHG2musIPrz2wDYEVCGsxQz+uxj5OiYTdaXh7r9FuwExm4xnwJemTtNW9dAWpUAbjnVw7iVnf3FKXQBFYpJDvcTaa/YiEogVw3GMrmGhJVSQTYd6BTXJA07oKrFiwxAm5Qiwq3G//mFVygrZ8JMg68ak3vpPi3Zm5J2s/92Bt9leTv87GRBw2a7Daosr3Sgh6ZSvIVluTwznr9TNieZjVMDV/vvPvYSIcMG25rIma0RWpXRCdpqZOKgxvxteqk2DBdZJ/WcNjpg6z85LsSUEGmlWUTA5T53NKs8q2JT0xHI7dcbKf7Il8L4MKOFf7w877EeuSxBRCMFjx/W+zjMxN5D1UMBDogJM3Nze8weR9bJ2JhqwzexbFG+aiHkDALxFOFbxKLuNkNi/YwWMwB+J6+6bD9TV+m1xTKp7hbkQ9GRtRIH7qRywhdHLfPWmUW86gUXWS/W1BY0HAYBv3Azt0yfgnHOlI+laCElOYknRtTjnvWsKl0BHAO4NnPuI6Ii0FcLWyouglOgMAmwON6qnNGbxRotDDCzaCGu+u+y6R0pb/FnGcXUQp1+BdDKaPmSW94lXyDaAMaqflFRdCVFKgGeRV0JuDLudBcUmSR+/6wte7wZ8olgNyNTfiTIEk/WSizOW8VdcrIlNS8GfaL30caiObdBcVdqTmVvgvCi1uu3qVPWEzEt1KGs0YNlh2EUqbLbILp3iK8KmlQeSYSLlk0bqjQOh7UmxKpWcWOK0RM4v6UuvPGcoP1cts1Keb04onUd5bopfczHh8FOLgAc7N05Fhuq/cnPahnMDBIUXenLPKM9lbSRVR8i9kOr9i9NUV0TYSiR9YjQSqiyGJvfZcyc+vAz/v+NAVQ+Y+PoMhMMLmvlgwnVuys/3ypBFPYtgXQDLhEAIKp1KpQz3TZxwXTYIeTf5Emon6p5kXZB4VXR5dBdLUQkOJJzEPUxGRgC5cn+6BVxL9ldgu9nWrfDGjyv1mS4O9APo2OyDg+fLI1krKJLRI60zrgmqxpqxTAR0Ssj3tMsSgo2MbubIS4QBLoLAFgV8iEoKrJ2KgQ7xOy5fh4vKP+es3UuaoVWvzwdBBxl48yrP3eAmkcgHjBc2W/Lfl56Lv0kfgjIUBSpuqU+eA/US/WG4D8/VLma6dv+FK988ezkoo1yTzkVaIGOBOfdFpjOhrs4+UrUgvRH1ubPk7nY1NU6bKbPdUvMC+W7T4ktcYwAlyA+By8sfeoXIY7HwUPK7HgYzZtZGU5rDv7gID4kCoPXKPwTW1/ZJR9OujA7hoY8lqcCjq+Difng6ZiLAmqUFPu9fVELFUHLJvW1h2g2kGvs8DadlMPZss0TWW3FLCNqwxY+wzzKn6E4nL7uJAYxUopP+e8CQxP/ELnxpaN+p4FKcyIxHjw0bLcbqih5B1Ddk/a6d2pfv1pwuLGBfBmkocck3DmvdnPT63/ZmtjW7xnX/1yWIKrcJkmI+lK8vdrly80OaY+tnddnM1SfsbuTWXVxDZzyCncyJ6HFcAwHG2G7hf6c16bCHriigbC59xMcPpmrbnf9fddOqX7s87IkC2FdtCGOChFSr/sjFxBbxxf83cch/0QThuG/7Q+ugwK1iCn7gc4kNsgcYakh697nCNGpz8KAlK/46+JZ3sBIdNwVwA/xkl243KK69uS2pFtAIEuuJ6KWThhXxzezuKUJvNc1YHqM58lDNFiRGYLcv4Y/Y642g0VLW2tOYhcHwHaA2gJ0qts40wNuPLCdWWGVkdX/P05ZaK2eetjv24aDjTT4TEenHxm7Sbi++13IfsbjbCvE2aMBYm7zk8I8yoCdYjvoMy554u0eD+qomC/wnBi1jM6vJBDf15UMkv0jkzcBGZSkaWVSyKgsuVfTLFEkCLpxAIYcP7zHtCeN5XHL1au+Nw6FUFI2AMUlFgPDdfieCjfkTdadBZiwBP4/nIOqdxUQkdEtv4Be2UBsQyZ3xqbFTFTf/WxL1MqsF88zxUnXwyiXi33IjZKoMKoXQQGSe9tEZEXlCqPF5Lw3kdbnMzrTB7kNRZijH8CN1cuwnwaaJq5dhPg00GG8AVXccXedKQxzP2nmYofi0xCQ7mLia/AEG/uN6whdIlMPUOp9CEog2jZFRCv7HlpqaO5z6FOvXmwGGT03KSD8eQB+yVld6ZplcMCPcAiXpN6zpIpPlFcd0q6KJf+kZqPfzB+GngkVAAGLBFLuw0oq6BIrootcU7mn/KgnjnNvp8baOi2diGm+P5DhLidOtNY1c14oZgumAAr1tnGFzfyRB+hc0a5h+4VNRDqCKvcbw5kV8RM1v0jGnYoYv51faPX21Y0fRiNj/ZfAQV36yPJJWb4DfM52a7eJnVYyyb1W6ZoVQ3cUmIWlVaKEV9m/Ky5St1TCqQ2Icqnmrbhjq8NN6qCEEyw6Ffa0EySA7kviHLpZ9wPc5lkgWEBrliUs98pHa332BC6tL4ZZrmB6Y6WRyxcJfWT1GS2pHBbre98bbqc060Uc2hWSLwC/2UCJh1gLOOg+v5DbRlnC+iiiGCQa8J1/WPN9jBagOg569inag2uPe5U7WnLCisec/9kN7XqFn+Lr4OaQpWlbdPSMw3y7QMf9Bf+exl3LdOBdrAnkmbkByTW7fTptKrj7o3tL9Dm+K2R07Ssnmhxc0wid9cXFnHGDD5IZqmhQ7PwysK5CH3tPp4uYxJHKxZOcWsNEz4d0WP6w1Z9+JqkvCnK/mtl16HNN4PG3tZJpqQgFnlxva7Qzih+56IPmNDClfM/fjSBN50UhHaDvBz7DMDdhipN4xaKjFu03Ec6kJuypc+fHp6l2rOJijf02QNURdz7ZdeGJqrWIrlh2eMFIxa/hpuz/bTfwiSRBMf080YZp6wsi8hL6HJ/xSbu8QBhRhO6dcVcL8NJmvk9FBmBf0XfwPHqcINsLl8W1M5B0HjhC2L4WP5CO6kMUpaWbKHLCHVe8TcpEYSex3RIXSLy2TuBuFtukfXXzFi8ihi+NJsu2Dc1NanSDkAwDwFViKB8BLVO1/b4aREoPCe3NXBIo5W11s6ePO5U+5R/p8vmXy7d0sC0N/To89HY4Dc+NbiilKN31Ee82iZor4yxSldohXGZD3/sr9PLCB+F83IbIKRuOI5O1L3iLFIG8sA8mbk2xP7Tw84ogQDSA9W/16/7XVoNmVzyDIpkWfKLfJHpzVltXs/1Q6T8c5A2ePOaCq+h9Ss/0wEMBV/hJ/A1S+l/RzAQMrGBnjlqhumnJzqmfoLfEXWRBNqIzBFxG0v94ZIARIhDqfV38SNQFlLrJ7uOk9u5ync5I4OGkG45Cm84BJu6+Uclpy8OYIliplDWsLuRAZS0caH5uiIfWGFStx5Eevl9hBHNrkFur+AhqNRxc8g1g1uQ80vQ36HN8Vsjp2lpayyd/0UIdR9Zmgr2PzMowrbq8Idr3/SjubrxvdxOg88pmxQ1Hypepn65J4euYIZlchiLG2q2uK9aS8Kcr+ajrkbr+Zyc6m+bbTp742zAXdDleK8elRDbvlKxd63T8CgKgNj22dnnWCRgsMGd9dD7pazZfk+YGsG9QQmnZBo8U3X3NXi+vpH1vfrgJZdDnJFriXMIhVwSgeZWxl0U+7TWk6NlHeVPi4wzm4nIjHn6PTuJu71+Lp0MlWKI+1N3bXGp/xLxd59aJQAZvWV8AuTvQ73GnkwipAUgJc6shnuslaTDDGDh3pdQrUse/SnJrOfxaFQt8Ck8fEblSA5jRzHA9K45rUiNr9F3dB2of20X5qKWVCu0bmQ5WciaY9lkCSinqp2Ql/b7AMB0PuotleJGXvgVQM92HxwNjLxUBLEgs9owcTqamvPlLxHj0YN+3kG9L6c2G3HgdX/pfSRUWAAJAIUySXMlpNW92OsdWWMXXS9Gg5NjbkLDOewAuAJSM8sF8dGY4Q4d9YuUK26kAo5nnSnODNZ+u7ZzKPwwH2IE2AeGdxYCWOGmANZhAiBoPCQLuNLtoKONOjf/tqsn4qpqH4N4II1lORuPQLHX4YIhSjAAAAAAAAAAAAAAAAAAAAAA"></div>
+      </div>
+      <div class="meta"><span class="name">Threshold</span><span class="go">The Threshold case study →</span></div>
+      <p class="line">A clearer view of what moving could cost.</p>
+    </a>
+  </div>
+</template>
+</body>
+</html>
