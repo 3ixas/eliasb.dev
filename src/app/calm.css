@@ -776,6 +776,15 @@
   rotate: calc((1 - var(--k2v)) * -24deg);
   scale: calc(0.7 + 0.3 * var(--k2v));
 }
+/* Focused, the object's dark halo is drawn over its tile, so the white ring still stands out. */
+:root[data-v="1"] body .plate__pic .handle:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #111113;
+}
 /* Every object's tile sits clear of its field's edges. */
 :root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
   top: clamp(20px, var(--y, 14px), calc(100% - 82px));
@@ -821,10 +830,6 @@
 /* Words drawn for a full field's colour take the page's ink on a pale one. */
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic :is(.readout-mark, .jt) {
   color: inherit;
-}
-/* A control's focus ring inside a pale field takes the page's ink, which holds against the tint in both themes. */
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic .key--field:focus-visible {
-  outline-color: var(--ink);
 }
 /* BNP Paribas's paths take a deep green on the pale green (the canvas draws in its own colour). */
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--bnp :is(canvas, svg) {
