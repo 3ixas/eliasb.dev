@@ -114,4 +114,6 @@ My reading: the 12-run allowance is lifted; runs continue one at a time under th
 
 **Board 4 (Lead, 14 December 2026):** https://claude.ai/artifact/G6QiqQd8eu9UegdQ1fh9Pq (brief `briefs/board-4.md`; drawn by a fresh Opus agent in two passes, the second on the Lead's eight craft notes). Six objects, front, back and gesture, each on the ground (A) and on its pale field (B), light and dark: BNP's plotter sheet under a bulldog clip with a stamped routing slip; Joveen's 35 mm film on a lightbox; Optegra's trial lens over the print; Threshold's glass savings jar; Argus Risk's swing tags; Flowtime's wind-up timer. Every word on the objects is quoted from content; handwriting is stroke-drawn SVG (no unlicensed faces). Known gaps: print very small at 390; no drag-and-shuffle yet.
 
+**Board 4 answers (Elias):** objects "Build all six (Recommended)"; surface "A · On the ground (Recommended)". So the panels go and with them the full/pale field switch; each object carries its subject's colour in its own materials. Build order: BNP Paribas first (with the surface change), then one object per run.
+
 ## Routing
