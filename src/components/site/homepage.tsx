@@ -1,7 +1,6 @@
 import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { SheetRuler } from "@/components/site/sheet-parts";
-import { CalmAnchors } from "@/components/parts/calm-anchors";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock } from "@/components/site/off-the-clock";
 import { Opening } from "@/components/site/opening";
@@ -24,23 +23,20 @@ export function Homepage() {
       <main id="main-content" tabIndex={-1}>
         <Opening />
 
-        <WhereImHeaded calm="up" />
-
         <Work />
 
         <ThingsIMake />
 
-        <WhereImHeaded calm="down" />
+        <WhereImHeaded />
 
         <OffTheClock />
 
-        <Receipt calm="out" />
+        <Receipt />
 
-        <SayHello closing={<Receipt calm="in" />} />
+        <SayHello />
       </main>
       <ScrollAssembly />
       <SheetRuler />
-      <CalmAnchors />
     </div>
   );
 }
