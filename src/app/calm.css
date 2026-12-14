@@ -1517,6 +1517,17 @@
   content: none;
 }
 
+/* Say hello's address keeps the one underline every link has (its drawn cobalt rule was a second line under it), and
+   Copy keeps its own width. */
+:root[data-v="1"] body .say-hello__address {
+  background: none;
+}
+:root[data-v="1"] body .say-hello .copy-button {
+  justify-self: start;
+  width: auto;
+  flex: none;
+}
+
 /* Say hello on the same ground as the rest: no band, no hairline above. */
 :root[data-v="1"] body .say-hello {
   border-top: 0;

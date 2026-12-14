@@ -4,7 +4,7 @@
 
 **The field switch**, `?fields=pale|full|auto`, is carried the same way (`calm-fields`) and set before paint as `data-fields` on the root, only under the variant. `pale` (the default) tints each subject's field with its own colour: about 15% of it into the paper in light, a deep tint in dark. `full` keeps Take D's own fields. `auto` is pale in light and full in dark. Example: `/?v=1&fields=auto`.
 
-**One more switch:** `?arrive=0` paints the opening whole, without its word-by-word arrival (default: on).
+**One more switch:** under the variant the opening paints whole and only the pass swings in (`data-arrive="pass"`); `?arrive=1` shows the old word-by-word arrival, and `?arrive=0` turns the arrival off altogether. The baseline keeps its arrival.
 
 **Playwright default:** start the dev server with `NEXT_PUBLIC_CALM_V=1` and a page with no `?v` (and nothing stored) shows the variant.
 
@@ -39,3 +39,16 @@ The ground reads like the quiet sites: one reading size, two inks, space instead
 - **Things I make's other projects:** rows held by space, a small framed thumbnail, the name in ink, the line in grey, the year at the right; then "Everything I've built (6) →".
 - **Role story:** the same ground; its scenes are fields that follow the switch.
 - **Delight:** pointing at one field dims its neighbours in the same section a little, on hover-capable pointers and with motion only.
+
+## The quieting pass (run 9)
+
+Checkpoint 3 kept the direction and asked for less shouting. On top of the above:
+
+- **One focal point per field:** each field holds its object tile and one main thing. BNP Paribas: the paths and their small readout (the horizon's dots smaller, via `--dot-most` on the canvas). Joveen and Optegra: the one screen, rising, with room all round (the phone, the filmstrip's frames and the trial lens gone; Joveen's "−40%" stays as the field's small readout, since the page says it nowhere else). Threshold: the jar, naming £1,496 once and £2,500. Argus Risk: the three tickers at the interface step, centred, with New event and "Illustrative" (no dashboard, no rule, a stale tick in a hairline). Flowtime: the dial the slider drives, at about a quarter of the field's width. Fields are shorter (16:9.5, Things I make 16:8; on a phone 4:3, 4:2.7 and 4:2.5).
+- **Object tiles:** 56 px at 1440, 44 px on a phone (the button is the tile), a softer shadow, resting in the field's bottom right corner (BNP Paribas's stays between Today and Horizon).
+- **Figures as words:** on the homepage the calendars, clocks, laps and iris are gone; each comparison is its title in ink, then each side on its own line at the interface step, values weight 500 in the prose grey.
+- **One quiet control style:** Run again, New event, City / District / Place, the flag toggle and its path chips, Copy and the days: a 1 px hairline, 34 px tall with a 44 px tap area, the small radius, no fill; the chosen one takes an ink hairline (an outline over its border). The flag toggle is smaller and its track ink when on. Threshold's link reads in the interface face at the small step.
+- **Fewer things asking for attention:** 400 and 500 only on the ground (subject names keep theirs); every link a 1 px cobalt underline 4 px below; no cobalt line under the section glyphs; Say hello on the page's own ground with one underline under its address; the opening's pass about 70% of the column on a phone.
+- **One rhythm:** sections 120 apart at 1440 and 96 on a phone; subjects half that, less 4; a subject's own parts 20 to 28.
+- **Fixes:** the Role story's pass rail ends 72 px below the card on a phone, so its 3D card, which hangs further than the printed one, clears the first chapter; the pale Role story inks apply only to the three Role story fields, so a case study's own field keeps its ring colour.
+
