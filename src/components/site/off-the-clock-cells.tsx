@@ -89,7 +89,7 @@ export function BookCell({ reading, now }: { reading: ReadingSignal; now: Date }
     <MediaCell
       item="reading"
       href={reading.href}
-      cover={book.coverUrl ? <Image className="otc__cover-img" src={book.coverUrl} alt={copy.reading.coverAlt(book.title, book.author)} width={128} height={192} sizes="96px" /> : null}
+      cover={book.coverUrl ? <Image className="otc__cover-img" data-asm="picture" data-picture="" src={book.coverUrl} alt={copy.reading.coverAlt(book.title, book.author)} width={128} height={192} sizes="96px" /> : null}
       label={copy.reading.label}
       title={book.title}
       line={book.author}
@@ -109,7 +109,7 @@ export function FilmCell({ signal, now }: { signal: FilmSignal; now: Date }) {
     <MediaCell
       item="film"
       href={film.href}
-      cover={film.posterUrl ? <Image className="otc__cover-img" src={film.posterUrl} alt={copy.watched.posterAlt(film.title, film.year)} width={128} height={192} sizes="96px" /> : null}
+      cover={film.posterUrl ? <Image className="otc__cover-img" data-asm="picture" data-picture="" src={film.posterUrl} alt={copy.watched.posterAlt(film.title, film.year)} width={128} height={192} sizes="96px" /> : null}
       label={
         watched ? (
           <>

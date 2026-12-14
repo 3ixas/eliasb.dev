@@ -1,8 +1,10 @@
 /**
  * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md): the boot script sets `data-v` on the root for
- * `?v=1|2|3`. Under a variant only pictures assemble; everything else on the ground is still, in its end state.
+ * `?v=1|2|3`. Under a variant only pictures assemble; everything else on the ground is still, in its end state. A
+ * picture is a field, the pass, an object, or anything marked `data-picture` (Where I'm headed's strands, Off the clock's
+ * photos, covers, week, day and year).
  */
-const PICTURE = ".plate__pic, .field, .next-panel, .pass, .lanyard, .handle, .under";
+const PICTURE = ".plate__pic, .field, .next-panel, .pass, .lanyard, .handle, .under, [data-picture]";
 
 /** The variant showing, 0 for the baseline. */
 export function calmVariant(): number {
@@ -12,7 +14,5 @@ export function calmVariant(): number {
 
 /** Whether this element sits on the ground (outside every picture) while a calm variant shows: it stays still. */
 export function stillOnCalmGround(element: Element): boolean {
-  if (calmVariant() === 0 || element.closest(PICTURE)) return false;
-  // `?assemble=1`: Where I'm headed's strands and Off the clock assemble as they do on `main`.
-  return !("assemble" in document.documentElement.dataset && element.closest(".headed, #off-the-clock"));
+  return calmVariant() > 0 && !element.closest(PICTURE);
 }

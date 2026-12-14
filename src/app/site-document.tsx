@@ -44,9 +44,9 @@ const instrumentSans = Instrument_Sans({
 // Calm climb prototype: `?v=1|2|3` picks a variant, kept in sessionStorage so it follows the visitor between pages;
 // `?v=0` or nothing shows the baseline. NEXT_PUBLIC_CALM_V sets the default when no `?v` and nothing stored (Playwright).
 const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
-// Two checkpoint switches, carried the same way: `assemble=1` lets Where I'm headed and Off the clock assemble as on
-// `main` (default still), `arrive=0` paints the opening whole (default: its word-by-word arrival).
-const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(/^[1-3]$/.test(v))r.dataset.v=v;else delete r.dataset.v;if(k('assemble')==='1')r.dataset.assemble='';const a=k('arrive')!=='0';`;
+// One checkpoint switch, carried the same way: `arrive=0` paints the opening whole (default: its word-by-word arrival;
+// variant 1 paints it whole either way, in calm.css). Where I'm headed and Off the clock assemble under every variant.
+const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(/^[1-3]$/.test(v))r.dataset.v=v;else delete r.dataset.v;const a=k('arrive')!=='0';`;
 
 const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
 

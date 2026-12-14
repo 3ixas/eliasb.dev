@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { assemblyKind, assemblyProgress, smooth } from "@/components/parts/assembly";
+import { assemblyKind, assemblyProgress, leavingPresence, smooth } from "@/components/parts/assembly";
 import { breakpoints } from "@/components/site/breakpoints";
-import { stillOnCalmGround } from "@/components/parts/calm";
+import { calmVariant, stillOnCalmGround } from "@/components/parts/calm";
 import { readingIndex } from "@/components/site/use-section-in-view";
 
 /**
@@ -20,6 +20,11 @@ import { readingIndex } from "@/components/site/use-section-in-view";
  * In the same frame it marks the section heading being read with `data-here`, which draws its cobalt line, by the rule
  * the header's links use (`readingIndex`), so the two always agree.
  *
+ * Calm climb prototype: under a variant (`data-v`) assembly follows the scroll both ways. Every frame writes --a from the
+ * element's place on the screen, so scrolling back up takes it apart again; nothing is kept whole. Focus inside a picture
+ * still holds it whole while focus stays there, and an object stirs again each time its picture comes whole. Under
+ * variant 1 a picture also drifts apart as it leaves at the top (`leavingPresence`).
+ *
  * Without script, before it runs and with reduced motion, nothing is written: the stylesheets read --a as 1, the end
  * state, from the first frame. Should reduced motion come on mid-visit, everything still assembling finishes at once. Every position is read first and every value written after, once a frame, so the scroll
  * never forces layout element by element, and nothing measured is kept between frames, so a resize cannot leave a stale
@@ -31,6 +36,9 @@ const STIR_MS = 1800;
 export function ScrollAssembly() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Calm climb prototype: under a variant every assembly scrubs with the scroll, both ways.
+    const variant = calmVariant();
+    const scrubs = variant > 0;
     const phone = window.matchMedia(breakpoints.phone);
     let pending = reduced.matches
       ? []
@@ -59,7 +67,11 @@ export function ScrollAssembly() {
       const state = value < 1 ? "assembling" : "whole";
       if (item.element.dataset.asmState !== state) item.element.dataset.asmState = state;
       if (value === 1 && item.kind.picture) stir(item.element);
+      // Taken apart again (a variant), its object may stir once more when it next comes whole.
+      else if (value < 1 && "stir" in item.element.dataset) delete item.element.dataset.stir;
     };
+    // Whether focus sits inside: it holds a scrubbing picture whole.
+    const holdsFocus = (element: HTMLElement) => element.contains(document.activeElement);
 
     let queued = 0;
     const frame = () => {
@@ -70,14 +82,19 @@ export function ScrollAssembly() {
       const tops = headings.map((heading) => heading.getBoundingClientRect().top);
       const drifts = drifting.map((element) => element.getBoundingClientRect());
       const here = readingIndex(tops, screen);
-      pending.forEach((item, index) => write(item, assemblyProgress(boxes[index], item.kind, screen)));
+      pending.forEach((item, index) => {
+        let value = assemblyProgress(boxes[index], item.kind, screen);
+        if (scrubs && item.kind.picture && variant === 1) value = Math.min(value, leavingPresence(boxes[index], screen));
+        if (scrubs && holdsFocus(item.element)) value = 1;
+        write(item, value);
+      });
       drifting.forEach((element, index) => {
         const box = drifts[index];
         const p = Math.min(1, Math.max(0, (height - box.top) / (box.height + height))).toFixed(3);
         if (element.style.getPropertyValue("--p") !== p) element.style.setProperty("--p", p);
       });
-      // A thing that has assembled stays whole.
-      pending = pending.filter((item) => item.written < 1);
+      // A thing that has assembled stays whole, except under a variant, where it follows the scroll back.
+      if (!scrubs) pending = pending.filter((item) => item.written < 1);
       headings.forEach((heading, index) => heading.toggleAttribute("data-here", index === here));
     };
     let alive = true;
@@ -98,13 +115,15 @@ export function ScrollAssembly() {
         const item = pending.find((entry) => entry.element === element);
         if (item) write(item, 1);
       }
-      pending = pending.filter((item) => item.written < 1);
+      if (!scrubs) pending = pending.filter((item) => item.written < 1);
     };
 
     frame();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     document.addEventListener("focusin", finishFocused);
+    // Focus leaving lets a scrubbing picture follow the scroll again.
+    document.addEventListener("focusout", queue);
     reduced.addEventListener("change", finishAll);
     // Late faces move what follows them, so measure again once they are in.
     void document.fonts?.ready.then(queue);
@@ -116,6 +135,7 @@ export function ScrollAssembly() {
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
       document.removeEventListener("focusin", finishFocused);
+      document.removeEventListener("focusout", queue);
     };
   }, []);
 

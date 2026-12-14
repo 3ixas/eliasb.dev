@@ -79,7 +79,10 @@ export function TrainingCell({ now }: { now?: string }) {
   return (
     <>
       <figure className="otc__run" data-asm="0.55">
-        <ZoomableImage src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1025px) 480px, 78vw" />
+        {/* Calm climb prototype: the photo is the picture (`data-picture`), its caption on the ground. */}
+        <div className="otc__run-pic" data-asm="picture" data-picture="">
+          <ZoomableImage src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1025px) 480px, 78vw" />
+        </div>
         <figcaption>{photoCaption}</figcaption>
       </figure>
       <div className="otc__train" data-otc="training" data-asm="0.55">

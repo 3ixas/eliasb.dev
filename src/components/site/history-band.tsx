@@ -58,7 +58,7 @@ export function HistoryBand({ events, dates, source }: { events: readonly Histor
     <figure className="otc__hist" data-otc="history" data-asm="0.55" data-pictured={pictured ? "" : undefined}>
       {pictured && (
         /* One frame for every oddity, so turning moves nothing: the picture, or the year where an oddity has none. */
-        <div className="otc__hist-pic">
+        <div className="otc__hist-pic" data-asm="picture" data-picture="">
           {image ? (
             /* Keyed by its source, so turning to another oddity resets any open larger view. */
             <ZoomableImage key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1025px) 300px, (min-width: 721px) 40vw, 70vw" />

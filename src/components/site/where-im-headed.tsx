@@ -38,6 +38,8 @@ export function WhereImHeaded({
             const { link } = shownSource(bar.source);
             return (
               <li key={bar.label} id={strand(index)} style={{ "--i": index } as CSSProperties}>
+                {/* Calm climb prototype: under a variant the strand's line is the picture; its words stay on the ground. */}
+                <span className="headed__strand" data-asm="picture" data-picture="" aria-hidden="true" />
                 <h3>{bar.title}</h3>
                 <p>{bar.soFar.text}</p>
                 <Link className="headed__link" href={link.href}>

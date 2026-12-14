@@ -93,7 +93,7 @@
   font-size: var(--type-opening);
 }
 /* A row's meta reads at the interface step, in the prose ink. */
-:root[data-v] body .row .row__meta {
+:root[data-v] body:has(.opening) .row .row__meta {
   font-size: var(--type-ui);
   color: var(--prose);
 }
@@ -133,18 +133,21 @@
 
 /* ---- Inks ---- */
 
-:root[data-v] body :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+/* The three inks are the climb's pages' ground (the homepage and the Role story): the résumé's sheet and the case
+   studies' own pages keep their colours, which the shared prose ink broke in dark (run 3). */
+
+:root[data-v] body:has(.opening, #role-story-title) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
   color: var(--prose);
 }
-:root[data-v] body :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
-:root[data-v] body :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+:root[data-v] body:has(.opening, #role-story-title) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
+:root[data-v] body:has(.opening, #role-story-title) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
-:root[data-v] body :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+:root[data-v] body:has(.opening, #role-story-title) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
   color: var(--muted);
 }
-:root[data-v] body :is(.row__line) {
+:root[data-v] body:has(.opening, #role-story-title) :is(.row__line) {
   font-size: var(--type-prose);
 }
 
@@ -167,9 +170,11 @@
   background: transparent;
   color: var(--ink);
   box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+:root[data-v] .opening__actions .pill:not(:focus-visible) {
   outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   outline-offset: -1px;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   :root[data-v] .opening__actions .pill:hover {
@@ -323,6 +328,9 @@
 :root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
   box-shadow: none;
   border: 0;
+}
+/* The outline is the control's edge at rest; focus keeps the site's own ring (run 3 lost Threshold's). */
+:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key):not(:focus-visible) {
   outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   outline-offset: -1px;
 }
@@ -456,11 +464,6 @@
   }
   :root:is([data-v="2"], [data-v="3"]) .essay__scene--left {
     grid-column: 1 / 11;
-  }
-}
-@media (min-width: 721px) {
-  :root[data-v="1"] .headed__lead {
-    margin-bottom: 32px;
   }
 }
 
@@ -627,4 +630,261 @@
    sizes with the lead a step under its heading. */
 :root[data-v] body .headed__parts :is(p, .headed__link) {
   font-size: var(--type-prose);
+}
+
+/* ======== Round 2 shared base: the strands and Off the clock are pictures ======== */
+
+/* Each strand's line is its picture (`data-picture`, its own --a): it draws as it reaches the middle of the screen and
+   undraws on the way back; the strand's words stay still on the ground. */
+.headed__strand {
+  display: none;
+}
+:root[data-v] .headed__parts li::before {
+  content: none;
+}
+:root[data-v] .headed__parts li > .headed__strand {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  opacity: 1;
+  background: color-mix(in srgb, var(--c) calc(var(--a, 1) * 100%), var(--ink));
+  transform: scaleX(var(--a, 1));
+  transform-origin: 0 50%;
+}
+/* The photo's own frame takes the clip the figure used to. */
+:root[data-v] .otc__run-pic[data-asm-state="assembling"] .zoom {
+  clip-path: inset(calc((1 - var(--a, 1)) * 22%) calc((1 - var(--a, 1)) * 12%) 0 round 24px);
+}
+
+/* ======== Variant 1, Gallery: the work hangs on a quiet wall ======== */
+
+/* The wall: near-white in light (the paper), the page in dark. Every colour lives inside the pictures. */
+:root[data-v="1"] {
+  --wall: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-v="1"]:not([data-lights]):not([data-theme]) {
+    --wall: var(--page);
+  }
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]),
+:root[data-v="1"][data-theme="dark"] {
+  --wall: var(--page);
+}
+:root[data-v="1"] body {
+  background-color: var(--wall);
+}
+
+/* The header: no bar and no rule; the name top-left, the Eclipse top-right, the greeting left out. */
+:root[data-v="1"] .site-header::after {
+  content: none;
+}
+:root[data-v="1"] .site-header .greeting {
+  display: none;
+}
+/* Under 900 px the menu button says its name, "Menu", as a word. */
+@media (max-width: 899px) {
+  :root[data-v="1"][data-script] .menu-button {
+    width: auto;
+    padding: 0 12px;
+  }
+  :root[data-v="1"] .menu-button svg {
+    display: none;
+  }
+  :root[data-v="1"] .menu-button .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: nowrap;
+    font-size: var(--type-ui);
+    font-weight: 500;
+  }
+}
+/* From 1025 px the sections are a quiet column of words at the foot of the opening screen, on the frame's left line,
+   and "Say hello" moves to the top-right corner beside the Eclipse; the Work pill, which the column repeats, rests. */
+@media (min-width: 1025px) {
+  :root[data-v="1"] main {
+    position: relative;
+  }
+  :root[data-v="1"] .site-header .site-nav {
+    position: absolute;
+    left: max(var(--gutter), calc((100vw - 1216px) / 2));
+    top: calc(min(100svh, 964px) - 196px);
+  }
+  :root[data-v="1"] .site-header .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  :root[data-v="1"] body .site-header .site-nav a {
+    min-height: 32px;
+    margin-left: -10px;
+    padding: 0 10px;
+    font-size: var(--type-ui);
+  }
+  :root[data-v="1"] .site-header .site-nav__mark {
+    display: none;
+  }
+  :root[data-v="1"] .opening__actions .pill {
+    display: none;
+  }
+  :root[data-v="1"] .opening__actions .opening__hello {
+    position: absolute;
+    top: -56px;
+    right: calc(max(var(--gutter), calc((100% - 1216px) / 2)) + 56px);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--type-ui);
+  }
+  :root[data-v="1"] .opening__text {
+    align-self: start;
+    padding-top: 12vh;
+  }
+}
+
+/* Arrival: the pass swings in once on its lanyard and settles; the line paints whole. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"][data-arrive] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__pen, .opening__support, .opening__actions) {
+    animation: none;
+  }
+}
+
+/* Type: Instrument Sans for nearly everything; Newsreader for the opening line, the names and prose. */
+:root[data-v="1"] body .section-heading {
+  font-family: var(--sans);
+  font-size: var(--type-prose);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+:root[data-v="1"] body .plate__name {
+  font-size: var(--type-section);
+  line-height: 1.05;
+}
+:root[data-v="1"] body :is(.plate__line, .headed__lead, .essay__prose p) {
+  font-family: var(--serif);
+}
+
+/* Pictures are bare plates: no shadow, one small radius. */
+:root[data-v="1"] body :is(.plate__pic, .field, .next-panel, [data-picture]) {
+  border-radius: var(--r-small);
+  box-shadow: none;
+}
+
+/* Assembly: a plate gathers from a short distance as it reaches the middle of the screen and drifts apart as it
+   leaves (ScrollAssembly, both ways). Only the plate's own box moves; its scene reads --a as it always has. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] .plate__pic[data-asm] {
+    opacity: calc(0.25 + var(--a, 1) * 0.75);
+    translate: 0 calc((1 - var(--a, 1)) * 28px);
+    scale: calc(0.97 + var(--a, 1) * 0.03);
+  }
+}
+
+/* Composition: one picture to a screen, hung off-centre, its caption underneath on the picture's left line. Pictures
+   alternate between the right (columns 6 to 13) and the left (1 to 8); no words sit beside a picture. */
+@media (min-width: 1025px) {
+  :root[data-v="1"] .gallery .plate {
+    align-items: start;
+    row-gap: 28px;
+    margin-bottom: var(--section-gap);
+  }
+  :root[data-v="1"] .gallery .frame > .plate:last-child,
+  :root[data-v="1"] .gallery .frame > .hold:last-child .plate {
+    margin-bottom: 0;
+  }
+  :root[data-v="1"] .gallery .plate .plate__pic {
+    grid-row: 1;
+    align-self: start;
+  }
+  :root[data-v="1"] .gallery .plate .plate__text {
+    grid-row: 2;
+    align-self: start;
+    padding: 0;
+    gap: 10px;
+  }
+  :root[data-v="1"] .gallery :is(.plate--a, .plate--c, .plate--e) :is(.plate__pic, .plate__text) {
+    grid-column: 6 / 13;
+  }
+  :root[data-v="1"] .gallery :is(.plate--b, .plate--d, .plate--f) :is(.plate__pic, .plate__text) {
+    grid-column: 1 / 8;
+  }
+  :root[data-v="1"] .gallery :is(.plate--c, .plate--f) .plate__pic {
+    aspect-ratio: 16 / 10;
+  }
+  :root[data-v="1"] .gallery .plate .note {
+    grid-row: 3;
+    grid-column: auto;
+    margin: 0;
+  }
+  :root[data-v="1"] .gallery :is(.plate--a, .plate--c, .plate--e) .note {
+    grid-column: 6 / 11;
+  }
+  :root[data-v="1"] .gallery :is(.plate--b, .plate--d, .plate--f) .note {
+    grid-column: 1 / 6;
+  }
+}
+/* Captions: name, role and dates, the line, the figures, the story link, in that order. */
+:root[data-v="1"] .plate__text > .plate__name,
+:root[data-v="1"] .plate__text > :is(a, div):has(> .plate__name) {
+  order: 0;
+}
+:root[data-v="1"] .plate__text > .plate__meta {
+  order: 1;
+}
+:root[data-v="1"] .plate__text > .plate__line {
+  order: 2;
+}
+:root[data-v="1"] .plate__text > :is(.pics, .plate__unit) {
+  order: 3;
+}
+:root[data-v="1"] .plate__text > :is(.plate__links, .plate__link) {
+  order: 4;
+}
+:root[data-v="1"] .plate__line {
+  max-width: 34ch;
+}
+/* On a phone the name sits under its picture with the caption, not tucked into the picture's corner. */
+@media (max-width: 720px) {
+  :root[data-v="1"] .plate:not(.plate--a) .plate__name {
+    margin-top: 0;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Things I make's other projects: a plain index of words held by space, name in ink, line in the prose grey, year at
+   the right; no boxes, no rules, no thumbnails. */
+:root[data-v="1"] body .things__rows .row {
+  margin-inline: -14px;
+  padding: 12px 14px;
+  border: 0;
+  background-color: transparent;
+  border-radius: var(--r-small);
+}
+:root[data-v="1"] .things__rows .row__thumb {
+  display: none;
+}
+:root[data-v="1"] .things__rows {
+  gap: 0;
+  margin-top: -12px;
+}
+:root[data-v="1"] .things__all {
+  margin-top: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v="1"] body .things__rows .row:hover {
+    background-color: var(--tint);
+  }
+}
+
+/* Say hello: plain and large. */
+:root[data-v="1"] .say-hello__address {
+  font-family: var(--serif);
+  font-size: var(--type-heading);
+  line-height: 1.05;
 }

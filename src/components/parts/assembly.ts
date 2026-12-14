@@ -40,5 +40,13 @@ export function assemblyProgress(box: { top: number; height: number }, kind: Ass
   return clamp01((start - box.top) / (start - end));
 }
 
+/**
+ * Calm climb, variant 1 (Gallery): how present a picture still is as it leaves, 1 until its foot climbs past 45% of the
+ * screen, then down to 0 as its foot reaches the top, so it drifts apart on the way out and gathers again on the way back.
+ */
+export function leavingPresence(box: { top: number; height: number }, screen: Screen): number {
+  return clamp01((box.top + box.height) / (screen.height * 0.45));
+}
+
 /** The eased value the stylesheets read as --a: slow at both ends. */
 export const smooth = (value: number) => value * value * (3 - 2 * value);
