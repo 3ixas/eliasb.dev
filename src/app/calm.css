@@ -203,8 +203,9 @@
   text-decoration: none;
   border-radius: var(--r-small);
 }
-:root[data-v] .opening__to::after {
-  /* A 44 px tap area around words that are shorter than that. */
+:root[data-v] .opening__to::before {
+  /* A 44 px tap area around words that are shorter than that. It leads the link: an out-of-flow box adds a space to
+     the heading's name where it sits, and before the words that space joins the one already there. */
   content: "";
   position: absolute;
   inset: calc((44px - 1em) / -2) 0;
