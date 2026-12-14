@@ -173,8 +173,7 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 :root[data-v] .opening__actions .pill {
-  outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  outline-offset: -1px;
+  border: 1px solid var(--hair);
 }
 @media (hover: hover) and (pointer: fine) {
   :root[data-v] .opening__actions .pill:hover {
@@ -185,7 +184,7 @@
 
 /* ---- Links: ink words, a cobalt underline, an arrow ---- */
 
-:root[data-v] :is(.opening__hello, .plate__link, .text-link, .things__all, .say-hello__address) {
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .plate__link, .text-link, .things__all, .say-hello__address) {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--cobalt);
@@ -325,16 +324,11 @@
 :root[data-v] .section-heading__mark::after {
   border-radius: 0;
 }
+/* A control's edge at rest is the one hairline, as a border, so the outline stays the site's own focus ring (run 3 drew
+   the edge as an outline, which took Threshold's ring away). */
 :root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
   box-shadow: none;
-  border: 0;
-  outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  outline-offset: -1px;
-}
-/* The outline is the control's edge at rest; focus keeps the site's one ring (run 3 lost Threshold's). */
-:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key, .opening__actions .pill):focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
+  border: 1px solid var(--hair);
 }
 :root[data-v] body :is(.sockets i, .cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .say-hello__thing) {
   border: 1px solid var(--hair);
