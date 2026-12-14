@@ -1,5 +1,5 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./base.css";
 import "./tokens.css";
@@ -34,17 +34,6 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
-// Calm climb prototype, variant 2 (Working sheet): a third face, a mono, for its margin labels and the header's readout
-// only. One weight, latin, self-hosted at build like the others; not preloaded, so a page that does not set it (every
-// page outside variant 2) never fetches the file.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  style: "normal",
-  preload: false,
-  variable: "--font-mono",
-});
-
 // Boot script run synchronously in <head> before paint:
 // - Sets data-script so header links may wait behind Menu on phones (shell.css); without script they show.
 // - Restores remembered theme (elias-theme) and sets data-lights so the theme controller decides when the room changes.
@@ -52,12 +41,14 @@ const jetbrainsMono = JetBrains_Mono({
 //   the opening's arrival (opening.css), lifted after 3 s, once everything has played, or at the first key press.
 // - Creates <meta name="theme-color"> matching TOOLBAR_COLOUR (components/site/theme.ts; theme.spec.ts keeps them level)
 //   imperatively rather than in JSX so React does not recreate a hoisted meta whose content script has changed.
-// Calm climb prototype: `?v=1|2|3` picks a variant, kept in sessionStorage so it follows the visitor between pages;
-// `?v=0` or nothing shows the baseline. NEXT_PUBLIC_CALM_V sets the default when no `?v` and nothing stored (Playwright).
+// Calm climb prototype: `?v=1` picks the variant (Pale fields), kept in sessionStorage so it follows the visitor between
+// pages; `?v=0`, anything else or nothing shows the baseline. `?fields=pale|full|auto` picks its fields the same way
+// (`data-fields`, pale by default;
+// auto is pale in light and full in dark). NEXT_PUBLIC_CALM_V sets the default when no `?v` and nothing stored (Playwright).
 const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
-// One checkpoint switch, carried the same way: `arrive=0` paints the opening whole (default: its word-by-word arrival;
-// variant 1 paints it whole either way, in calm.css). Where I'm headed and Off the clock assemble under every variant.
-const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(/^[1-3]$/.test(v))r.dataset.v=v;else delete r.dataset.v;const a=k('arrive')!=='0';`;
+// One checkpoint switch, carried the same way: `arrive=0` paints the opening whole (default: its word-by-word arrival).
+// Where I'm headed and Off the clock assemble under every variant.
+const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};const f=k('fields');if(v==='1'){r.dataset.v=v;r.dataset.fields=f==='full'||f==='auto'?f:'pale';}else{delete r.dataset.v;delete r.dataset.fields;}const a=k('arrive')!=='0';`;
 
 const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
 
@@ -71,7 +62,7 @@ export function SiteDocument({ children }: Readonly<{ children: React.ReactNode 
       lang="en-GB"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      className={`${newsreader.variable} ${instrumentSans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: siteBootScript }} />

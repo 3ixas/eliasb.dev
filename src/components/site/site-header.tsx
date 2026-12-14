@@ -2,7 +2,6 @@ import Link from "next/link";
 import { EclipseToggle } from "@/components/site/eclipse-toggle";
 import { HeaderBar } from "@/components/site/header-bar";
 import { SectionLinks } from "@/components/site/section-links";
-import { SectionReadout } from "@/components/site/sheet-parts";
 import { sectionLinks } from "@/components/site/sections";
 import { SiteGreeting } from "@/components/site/site-greeting";
 import { profile } from "@/content/site";
@@ -24,19 +23,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       </a>
       <HeaderBar>
         <Link className="site-header__name" href="/" prefetch={home ? false : undefined}>
-          {/* Calm climb prototype, variant 3: the pass docked as the strip's mark, a still drawing (calm.css shows it). */}
-          <svg className="pass-mark" data-picture="" viewBox="0 0 20 30" width="20" height="30" aria-hidden="true" focusable="false">
-            <path d="M7 0 10 9 13 0" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <rect x="2.5" y="9" width="15" height="20" rx="2.5" fill="var(--paper)" stroke="currentColor" strokeWidth="1.4" />
-            <rect x="2.5" y="9" width="15" height="5" rx="2.5" fill="var(--cobalt)" />
-            <path d="M6 19.5h8M6 23h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          </svg>
           {profile.name}
         </Link>
-        {/* Calm climb prototype, variant 2: the title block's role and, on the homepage, its readout (calm.css shows them). */}
-        <span className="sheet-role">{profile.role}</span>
         <SiteGreeting />
-        {home && <SectionReadout />}
         <div className="site-header__tools">
           <SectionLinks
             home={home}

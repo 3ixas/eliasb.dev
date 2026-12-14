@@ -82,12 +82,12 @@ for (const slug of roleStorySlugs) {
     });
 
     test("the chapters are in order with their headings, set off-centre and alternating sides, with the scenes between them", async ({ page }) => {
-      const sections = essay(page).locator(":scope > section.essay__prose, :scope > .essay__block > section.essay__prose");
+      const sections = essay(page).locator(":scope > section.essay__prose");
       expect(await sections.evaluateAll((all) => all.map((section) => section.id))).toEqual(chapters);
       await expect(essay(page).locator("h2")).toHaveText(chapters.map((key) => roleStorySectionLabels[key]));
       await expect(page.getByRole("heading", { name: "Summary" })).toHaveCount(0);
       expect(await sections.evaluateAll((all) => all.map((section) => (section.classList.contains("essay__prose--l") ? "l" : "r")))).toEqual(["l", "r", "l", "r", "l"]);
-      await expect(essay(page).locator(":scope > .essay__scene, :scope > .essay__block > .essay__scene")).toHaveCount(slug === "bnp-paribas" ? 4 : 3);
+      await expect(essay(page).locator(":scope > .essay__scene")).toHaveCount(slug === "bnp-paribas" ? 4 : 3);
       // On a laptop and wider, the left prose starts left of the right prose; narrower, both take the column.
       await expect
         .poll(async () => {
@@ -448,7 +448,7 @@ for (const slug of roleStorySlugs) {
     test("it is in the server-rendered page: without script the chapters, the scenes and the objects are there, drawn whole", async ({ page }) => {
       await page.route("**/*.js", (route) => route.abort());
       await page.reload();
-      await expect(essay(page).locator(":scope > section.essay__prose, :scope > .essay__block > section.essay__prose")).toHaveCount(chapters.length);
+      await expect(essay(page).locator(":scope > section.essay__prose")).toHaveCount(chapters.length);
       await expect(essay(page).locator(".field").first()).toHaveCSS("opacity", "1");
       await expect(essay(page).locator(".handle")).toHaveCount(1);
       await expect(pass(page)).toHaveCount(1);

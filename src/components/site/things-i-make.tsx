@@ -130,7 +130,7 @@ export function ArgusPlate(show: PlateShow) {
   const entry = show.project;
   const shot = entry.screenshot!;
   return (
-    <article className="plate plate--e" data-asm="stage" id={entry.slug}>
+    <article className="plate plate--e" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--argus"
         under="argus"

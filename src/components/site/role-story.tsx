@@ -123,24 +123,6 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
   );
 }
 
-function Step({ story, step }: { story: RoleStory; step: Step }) {
-  return "chapter" in step ? <ChapterProse story={story} chapter={step.chapter} side={step.side} /> : <step.scene />;
-}
-
-/**
- * The steps in blocks: a chapter followed by a scene is one block, anything else a block of its own. The block is a box
- * only under the calm climb's variant 3 (calm.css); elsewhere it lays out as its children.
- */
-function blocks(steps: readonly Step[]): Step[][] {
-  const out: Step[][] = [];
-  steps.forEach((step, index) => {
-    const before = steps[index - 1];
-    if ("scene" in step && before && "chapter" in before && out.at(-1)?.length === 1) out.at(-1)!.push(step);
-    else out.push([step]);
-  });
-  return out;
-}
-
 /**
  * A Role story (GLOSSARY.md; DESIGN.md "Long-form pages"; Take D 7): "← Work", the employer's name, its meta line and
  * lede on the open ground beside that employer's hanging Staff pass; then the essay, the chapters' prose set off-centre
@@ -179,17 +161,8 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
           </PassLight>
         </header>
         <div className="essay">
-          {blocks(pages[story.slug]).map((block, index) =>
-            block.length === 1 ? (
-              <Step key={index} story={story} step={block[0]} />
-            ) : (
-              // Calm climb prototype, variant 3: a chapter and the scene after it are one block, the scene's stage.
-              <div key={index} className="essay__block" data-asm="stage">
-                {block.map((step, at) => (
-                  <Step key={at} story={story} step={step} />
-                ))}
-              </div>
-            ),
+          {pages[story.slug].map((step, index) =>
+            "chapter" in step ? <ChapterProse key={step.chapter} story={story} chapter={step.chapter} side={step.side} /> : <step.scene key={index} />,
           )}
         </div>
       </article>

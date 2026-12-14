@@ -1,6 +1,5 @@
 import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
-import { SheetRuler } from "@/components/site/sheet-parts";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock } from "@/components/site/off-the-clock";
 import { Opening } from "@/components/site/opening";
@@ -36,7 +35,6 @@ export function Homepage() {
         <SayHello />
       </main>
       <ScrollAssembly />
-      <SheetRuler />
     </div>
   );
 }

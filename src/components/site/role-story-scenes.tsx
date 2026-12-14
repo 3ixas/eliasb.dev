@@ -22,8 +22,7 @@ import { workPictures } from "@/content/stretch/work-pictures";
 /*
  * The Role stories' drawn scenes (DESIGN.md "Long-form pages"; Take D 7), from the prototypes (take-d/bnp.html,
  * stories/final/joveen.html and optegra.html): full-width or offset fields between the prose, each assembling as it
- * arrives (ScrollAssembly: --a on the field, `data-asm="picture"`; under the calm climb's variant 3 the field takes the
- * --a of its block, role-story.tsx), its caption beneath. One field on each page holds an
+ * arrives (ScrollAssembly: --a on the field, `data-asm="picture"`), its caption beneath. One field on each page holds an
  * object that turns it over (Turnable): BNP Paribas's data file, the seventh find, and Joveen's bag and Optegra's eye
  * chart, the pages' own, which the visit never counts. Every amount is the story's own (role-stories.ts). Styles are in
  * role-story.css.

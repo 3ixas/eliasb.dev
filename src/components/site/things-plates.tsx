@@ -73,7 +73,7 @@ export function ThresholdFrame({ className, id, children }: { className: string;
       const p = Number(drift);
       // District holds until the plate is halfway across: at 1440 px the picture comes whole near p 0.41, so an earlier
       // edge left District a few pixels of scroll.
-      // Past halfway the answer holds even as the picture drifts apart on its way out (calm climb, variant 1), so the jar
+      // Past halfway the answer holds even as the picture comes apart on the way back up (calm climb, a variant), so the jar
       // stays full while the picture leaves and as it gathers again on the way back.
       // Under a variant the answer comes a little sooner (0.45), so it shows for long enough before the picture leaves.
       const answer = calmVariant() > 0 ? 0.45 : 0.5;
@@ -93,7 +93,7 @@ export function ThresholdFrame({ className, id, children }: { className: string;
   };
   return (
     <StepContext value={{ step, press }}>
-      <article ref={plate} className={className} data-asm="stage" id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
+      <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
         {children}
       </article>
     </StepContext>
@@ -211,7 +211,7 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
   };
   return (
     <FocusContext value={{ focus, move }}>
-      <article ref={plate} className={className} data-asm="stage" id={id}>
+      <article ref={plate} className={className} id={id}>
         {children}
       </article>
     </FocusContext>
