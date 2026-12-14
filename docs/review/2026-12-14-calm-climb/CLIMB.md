@@ -65,6 +65,12 @@ Elias, by question dialog on the board: build all three ("Build all three (Recom
 
 Instrument change for round 2 (Lead): `[data-picture]` opt-in for added pictures, and **Assembly reverses** reported and held like a gate (scorecard README, "Freeze"). Baseline reads one-way: 33 / 0 and 17 / 0.
 
+## Direction for round 3 (Lead, 14 December 2026)
+
+Research: the seven quiet sites Elias chose (`docs/review/2026-12-13-calm-references/`: their screenshots, taste canvases and `qualities/studies.html`), read against Take D's baseline captures. No Mobbin or Taste library searches; round 2's gap was that it used them instead of these. Board, private to Elias: https://claude.ai/artifact/AiwAvBxJ9YBmFphFuQGx6X (full homepage sketches at 390 and 1440, light and dark, pale or full-colour fields, assembly scrubbed both ways, the site's own words, pictures and object drawings).
+
+- **Pale fields.** The ground talks like the quiet sites: one reading size, two inks (Jakub Krehel's grey sentence with the words that matter in ink, for the opening, the figures and Where I'm headed's statement), rows held by space (Raphael Salaja), a small mark beside BNP Paribas and one frame for photos and covers (Noé Chagué), a plain hand-on link under each subject (Gavin Nelson), still until touched (Timothy Maarv). Take D's things sit on top: each subject's picture is a pale field in its own colour with its brass object resting in a paper tile and its screen rising from the bottom edge (Atelier; objects as things you could pick up, Ilya Miskov). Section titles become a word beside its glyph; notes and strands lose their coloured rules for two inks and small drawings; day tiles become words with a dot. Header in flow, no line, scrolls away; the pass swings in. Nothing pins. Each field builds differently so the motif does not repeat: BNP Paribas draws its paths, Threshold fills its jar, Argus Risk deals its tickers, Joveen, Optegra and Flowtime raise their screens; all reverse on the way up.
+
 ## Checkpoints
 
 - **Checkpoint 1 (14 December 2026, Elias, on the preview at `390f17b`, by question dialog).** Asked: which variant to carry forward; strands and Off the clock still or assembling; the opening's word-by-word arrival; the header (scrolls away, or fixed and hiding as a Stillness waiver).
