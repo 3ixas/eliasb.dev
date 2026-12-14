@@ -404,29 +404,29 @@
 
 /* One grammar for a picture's words: name, line, one figure, link; the role and dates the pass already printed close
    the block, small and muted. */
-:root[data-v="2"] .plate__text > .plate__name {
+:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__name {
   order: 0;
 }
-:root[data-v="2"] .plate__text > .plate__line {
+:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__line {
   order: 1;
 }
-:root[data-v="2"] .plate__text > :is(.pics, .plate__unit) {
+:root:is([data-v="2"], [data-v="3"]) .plate__text > :is(.pics, .plate__unit) {
   order: 2;
 }
-:root[data-v="2"] .plate__text > .plate__links,
-:root[data-v="2"] .plate__text > .plate__link {
+:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__links,
+:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__link {
   order: 3;
 }
-:root[data-v="2"] .plate__text > .plate__meta {
+:root:is([data-v="2"], [data-v="3"]) .plate__text > .plate__meta {
   order: 4;
 }
 /* Figures speak on the same voice as the line: the serif, in the prose ink. */
-:root[data-v="2"] body :is(.iris-fig__v, .iris-fig__v *, .pics__one b) {
+:root:is([data-v="2"], [data-v="3"]) body :is(.iris-fig__v, .iris-fig__v *, .pics__one b) {
   font-family: var(--serif);
 }
 
 /* Small raised things in the one raised frame: the rows' thumbnails, Run again, the flag switch, the receipt's sockets. */
-:root[data-v="2"] body :is(.row__thumb, .plate__again, .flag-switch, .sockets i, .key) {
+:root:is([data-v="2"], [data-v="3"]) body :is(.row__thumb, .plate__again, .flag-switch, .sockets i, .key) {
   border: 0;
   outline: 0;
   box-shadow: var(--raised);
@@ -434,27 +434,27 @@
 
 /* Off the clock, still until touched: point at one picture and the other dims. */
 @media (hover: hover) and (pointer: fine) {
-  :root[data-v="2"] .otc:has(.otc__media:hover) .otc__media:not(:hover) {
+  :root:is([data-v="2"], [data-v="3"]) .otc:has(.otc__media:hover) .otc__media:not(:hover) {
     opacity: 0.45;
     transition: opacity 0.2s ease;
   }
 }
 
 /* The Role story: narrow prose, the figure wider on a pale plate, blocks closer together. */
-:root[data-v="2"] .essay__prose :is(p, li) {
+:root:is([data-v="2"], [data-v="3"]) .essay__prose :is(p, li) {
   max-width: 34em;
 }
-:root[data-v="2"] .essay .story-fig__mat {
+:root:is([data-v="2"], [data-v="3"]) .essay .story-fig__mat {
   background: var(--band);
 }
-:root[data-v="2"] {
+:root:is([data-v="2"], [data-v="3"]) {
   --inside-gap: clamp(20px, 2.2vw, 32px);
 }
 @media (min-width: 1025px) {
-  :root[data-v="2"] .essay__scene--right {
+  :root:is([data-v="2"], [data-v="3"]) .essay__scene--right {
     grid-column: 3 / 13;
   }
-  :root[data-v="2"] .essay__scene--left {
+  :root:is([data-v="2"], [data-v="3"]) .essay__scene--left {
     grid-column: 1 / 11;
   }
 }
@@ -510,6 +510,7 @@
 }
 :root:is([data-v="2"], [data-v="3"]) .things__rows {
   gap: 0;
+  margin-top: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   :root:is([data-v="2"], [data-v="3"]) body .things__rows .row:hover {
@@ -567,6 +568,10 @@
   :root[data-v="3"] .things .section-heading {
     margin-left: calc((100% + 24px) * 5 / 12);
   }
+  /* The header's words take the interface step, so the opening's screen holds four sizes with Where I'm headed in it. */
+  :root[data-v="3"] body .site-header :is(.site-nav a, .greeting__words, .greeting__words *) {
+    font-size: var(--type-ui);
+  }
   /* The opening keeps its height to its own words and pass, so Where I'm headed follows it as its next line. */
   :root[data-v="3"] .opening {
     min-height: min(calc(100svh - 64px), 640px);
@@ -597,4 +602,19 @@
   :root[data-v="3"] .otc__gh {
     grid-column: 9 / 13;
   }
+}
+
+/* ======== Variants 2 and 3: Off the clock, still until touched ======== */
+
+/* The week's dot sits on today until a day is pressed, then hops to the pressed day (Timothy Maarv). It stays in ink:
+   the frozen scorecard allows cobalt only inside links, buttons, switches and inputs, and a day is a radio. */
+:root:is([data-v="2"], [data-v="3"]) .otc__day[data-today][aria-checked="false"]::after {
+  content: none;
+}
+:root:is([data-v="2"], [data-v="3"]) .otc__day[aria-checked="true"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: currentColor;
 }
