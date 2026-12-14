@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Raphael Salaja (raphaelsalaja.com)</title>
+<!-- Fonts the items use. Both are open-licence faces from Google Fonts, not the source's own files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Roboto+Mono:wght@400&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-paper: #fafafa;
+    --taste-tint: #f0f0f0;
+    --taste-ink: #080808;
+    --taste-ink-prose: #141414;
+    --taste-ink-soft: #4f4f4f;
+    --taste-ink-faint: #727272;
+    --taste-line-faint: rgb(8 8 8 / .07);
+    --taste-line: rgb(8 8 8 / .12);
+    --taste-line-strong: rgb(8 8 8 / .24);
+    --taste-raised: 0 0 0 1px rgb(8 8 8 / .12), 0 1px 2px rgb(0 0 0 / .04), 0 4px 12px rgb(0 0 0 / .03);
+    --taste-mark: 0 1px 2px rgb(0 0 0 / .24), 0 0 0 .5px rgb(0 0 0 / .12);
+    --taste-focus: 0 0 0 1px rgb(8 8 8 / .3);
+    --taste-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --taste-mono: 'Roboto Mono', ui-monospace, monospace;
+    --taste-ease: cubic-bezier(.215, .61, .355, 1);
+    --taste-smooth: cubic-bezier(.19, 1, .22, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Raphael Salaja, the personal site at raphaelsalaja.com
+Source:   https://www.raphaelsalaja.com/ and one work page (/work/family-wallet), live, measured 14 Dec 2026 at 1440×900 and
+          390×844, light and dark, with extract-taste's measure.mjs and a computed-box probe. source.png is the reference: not
+          committed, remove it before sharing. The Layout piece is drawn at 50%; every other piece is at 1:1.
+          All copy outside Source and Application is invented. The row pill's spring is read from samples (≈).
+Feels:    white and even; one 14 px voice at two weights, near-black words over a dark grey; colour only in the work, on white
+Rules:    - Ink #080808 for names and titles, #141414 for prose, #4f4f4f for lines and dates: 66% of homepage words are the grey
+          - Allo 14 px for every word on the page, 400 and 500 (450 in articles); prose 14/24, rows 14/20; largest ÷ body = 1.0
+          - Sections 96 apart, 16 under their heading; rows 4 apart with 10 padding, so words sit 24 apart: the section gap is 4×
+          - Every line is 1px of ink at 7%, 12% or 24%: stage rings, card rings, underlines, dashes; nothing heavier on the page
+          - Coloured work sits on a stage in the page's own colour: 7% ring, radius 10, 0.6× as tall as wide, the object centred
+          - Hover answers in 220 ms ease-out-cubic: underline 24% to #4f4f4f; a preview rises 4 px from 0.96 after 80 ms
+Swaps:    Allo → Inter (Allo is a variable face whose licence was not checked; Inter keeps the optical size and the 450 weight)
+Avoid:    a second text size on the page, weights above 500, colour in the chrome, a frame darker than 7%, shadows on a stage
+-->
+
+<!-- Source: the first desktop screen, shown once, whole. -->
+<template id="source" data-name="Source · raphaelsalaja.com, first screen at 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; outline: 1px solid var(--taste-line); }
+    p { margin: 12px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source's first desktop screen: a centred 640 px column with a small name and role, five short paragraphs with inline brand marks and underlined links, then a Projects list of titles over grey lines" width="1440" height="900">
+    <p>raphaelsalaja.com, 1440 × 900, shown at 47%, captured 14 December 2026 · the reference only, never shipped</p>
+  </div>
+</template>
+
+<!-- Palette: one strip, each band as wide as its share; below, a key per colour: hex, role, where. -->
+<template id="palette" data-name="Palette · white, three near-blacks, the work's own colour" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--taste-line-faint); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 18px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 3.5px; margin-bottom: 8px; box-shadow: 0 0 0 1px var(--taste-line-faint); }
+    .role { color: var(--taste-ink-soft); }
+    h3 { font: 500 13px/18px var(--taste-sans); margin: 28px 0 10px; }
+    .dark { display: flex; height: 40px; border-radius: 10px; overflow: hidden; }
+    .dkeys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--taste-ink-soft); }
+    .note { margin-top: 18px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip" role="img" aria-label="Colour shares on the homepage at 1440: white ground almost everywhere, then the grey and ink of the words">
+      <span style="flex:84;background:#ffffff"></span>
+      <span style="flex:6;background:#4f4f4f"></span>
+      <span style="flex:2;background:#080808"></span>
+      <span style="flex:1.3;background:#141414"></span>
+      <span style="flex:2.4;background:#fafafa"></span>
+      <span style="flex:2;background:#f0f0f0"></span>
+      <span style="flex:1.2;background:#34c759"></span>
+      <span style="flex:1.1;background:#00754a"></span>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i><b>#ffffff</b><div class="role">ground · the page, and every stage the work sits on</div></div>
+      <div><i style="background:#4f4f4f"></i><b>#4f4f4f</b><div class="role">soft ink · lines, roles, dates: 66% of words (8.2:1)</div></div>
+      <div><i style="background:#080808"></i><b>#080808</b><div class="role">ink · names, headings, row titles: 21%</div></div>
+      <div><i style="background:#141414"></i><b>#141414</b><div class="role">prose · ink 80% toward the grey: 13%, all article text</div></div>
+      <div><i style="background:#fafafa"></i><b>#fafafa</b><div class="role">paper · the preview window, code, tooltips</div></div>
+      <div><i style="background:#f0f0f0"></i><b>#f0f0f0</b><div class="role">tint · the hover pill under a row, an action's fill</div></div>
+      <div><i style="background:#727272"></i><b>#727272</b><div class="role">faint ink · list bullets and numbers in articles</div></div>
+      <div><i style="background:#34c759"></i><b>#34c759</b><div class="role">the work · a demo's own colour, inside its stage only</div></div>
+      <div><i style="background:#00754a"></i><b>#00754a</b><div class="role">one button · the support card's, the only fill in the chrome</div></div>
+    </div>
+    <h3>Dark, following the system</h3>
+    <div class="dark" role="img" aria-label="The dark palette">
+      <span style="flex:84;background:#080808"></span><span style="flex:6;background:#bcbcbc"></span><span style="flex:2;background:#ffffff"></span><span style="flex:1.3;background:#f1f1f1"></span><span style="flex:2.4;background:#101010"></span><span style="flex:2;background:#1a1a1a"></span><span style="flex:1.2;background:#34c759"></span>
+    </div>
+    <div class="dkeys"><span>ground #080808</span><span>soft #bcbcbc</span><span>ink #ffffff</span><span>prose #f1f1f1</span><span>paper #101010</span><span>tint #1a1a1a</span><span>lines white at 7 / 12 / 24%</span><span>shadows ×3</span></div>
+    <p class="note">Brand marks in the prose carry their own colours at 14 px; nothing else in the chrome is coloured.</p>
+  </div>
+</template>
+
+<!-- Fonts: one specimen per family, set in the face. -->
+<template id="fonts" data-name="Fonts · Inter for Allo at 400, 450 and 500; Roboto Mono for code" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 28px; }
+    .head { display: flex; align-items: baseline; gap: 18px; }
+    .aa { font: 500 72px/1 var(--taste-sans); letter-spacing: -0.02em; }
+    .fam { font: 500 14px/20px var(--taste-sans); }
+    .fam span { display: block; font-weight: 400; color: var(--taste-ink-soft); }
+    .alpha { margin: 14px 0 0; font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-prose); overflow-wrap: anywhere; }
+    .w { display: grid; grid-template-columns: 52px 1fr; gap: 12px; margin-top: 8px; font: 14px/24px var(--taste-sans); }
+    .w b { font-weight: 400; color: var(--taste-ink-soft); }
+    .mono .aa { font: 400 44px/1 var(--taste-mono); }
+    .mono .alpha { font: 400 12px/24px var(--taste-mono); }
+  </style>
+  <div class="wrap">
+    <div>
+      <div class="head"><span class="aa">Aa</span><span class="fam">Inter, variable<span>stands in for Allo, the source's variable face (wght, opsz 14)</span></span></div>
+      <p class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp; ’ — €</p>
+      <div class="w"><b>400</b><span style="font-weight:400">rows, lines, the intro: everything on the homepage that is not a title</span></div>
+      <div class="w"><b>450</b><span style="font-weight:450">every word of an article, its date and caption</span></div>
+      <div class="w"><b>500</b><span style="font-weight:500">the name, section headings, an article's title and headings</span></div>
+    </div>
+    <div class="mono">
+      <div class="head"><span class="aa">Aa</span><span class="fam">Roboto Mono<span>code in prose, 12/24 on paper</span></span></div>
+      <p class="alpha">abcdefghijklmnopqrstuvwxyz 0123456789 {} =&gt; ()</p>
+    </div>
+  </div>
+</template>
+
+<!-- Type scale: every style in use, largest first, each with its job. -->
+<template id="type-scale" data-name="Type scale · one size on the page, weight and ink do the rest" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 270px; align-items: baseline; gap: 24px; padding: 9px 28px; }
+    .row:first-child { padding-top: 26px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .label b { display: block; font-weight: 500; color: var(--taste-ink); }
+    code { font: 400 12px/24px var(--taste-mono); padding: 1px 5px; border-radius: 6px; background: var(--taste-paper); box-shadow: inset 0 0 0 1px var(--taste-line-faint); }
+    .fig::before { content: "Figure 2"; color: var(--taste-ink-soft); margin-right: 8px; }
+  </style>
+  <div class="row"><span style="font: 600 16px/normal var(--taste-sans)">Tilde · €1,240</span><span class="label"><b>print inside a drawn object, not the page</b>object · 600 · 16/normal · the object's ink</span></div>
+  <div class="row"><span style="font: 500 14px/24px var(--taste-sans)">Mara Lind</span><span class="label"><b>the owner's name; an article's title and h2</b>name · 500 · 14/24 · ink</span></div>
+  <div class="row"><span style="font: 500 14px/20px var(--taste-sans)">Instruments</span><span class="label"><b>a section heading, the card's title</b>heading · 500 · 14/20 · ink</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans)">Halflight</span><span class="label"><b>a row's title</b>title · 400 · 14/20 · ink</span></div>
+  <div class="row"><span style="font: 400 14px/24px var(--taste-sans); color: var(--taste-ink)">I light small theatres in Porto.</span><span class="label"><b>the intro's first paragraph</b>lead · 400 · 14/24 · ink</span></div>
+  <div class="row"><span style="font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-prose)">Before that I toured with a dance company.</span><span class="label"><b>the intro's other paragraphs; links inherit it</b>prose · 400 · 14/24 · #141414</span></div>
+  <div class="row"><span style="font: 450 14px/24px var(--taste-sans); color: var(--taste-ink-prose)">The dimmer curve mattered more than the lamp.</span><span class="label"><b>an article's paragraphs, justified by tracking</b>article · 450 · 14/24 · #141414</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft)">A desk lamp that dims like dusk.</span><span class="label"><b>a row's line, the role under the name</b>line · 400 · 14/20 · soft ink</span></div>
+  <div class="row"><span style="font: 450 14px/20px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums">3 March 2026</span><span class="label"><b>an article's date</b>date · 450 · 14/20 · soft ink · tabular</span></div>
+  <div class="row"><span class="fig" style="font: 500 13px/20px var(--taste-sans)">Dimmer Curve</span><span class="label"><b>a figure's head; a tooltip is 13/18</b>figure · 500 · 13/20 · ink, number soft</span></div>
+  <div class="row"><span style="font: 450 12px/18px var(--taste-sans); color: var(--taste-ink-soft)">Each step halves the light, then holds.</span><span class="label"><b>the caption under a figure, centred</b>caption · 450 · 12/18 · soft ink</span></div>
+  <div class="row"><span style="font: 450 14px/24px var(--taste-sans); color: var(--taste-ink-prose)">set the <code>curve</code> once</span><span class="label"><b>code in prose</b>code · Roboto Mono 400 · 12/24 · paper, 7% ring</span></div>
+  <div class="row"><span style="font: 500 11px/20px var(--taste-sans)">warm · cool</span><span class="label"><b>labels drawn inside a figure</b>figure label · 500 · 11/20 · ink</span></div>
+</template>
+
+<!-- Spacing: the gaps between sections against the gaps inside them. -->
+<template id="spacing" data-name="Spacing · gaps between sections against gaps inside" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    h3 { margin: 0 0 14px; font: 500 13px/18px var(--taste-sans); }
+    .bar { display: grid; grid-template-columns: 172px 1fr; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar i { display: block; height: 12px; border-radius: 3.5px; background: var(--taste-tint); }
+    .bar span { color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-end; padding-top: 18px; }
+    .ratio div { background: var(--taste-ground); box-shadow: 0 0 0 1px var(--taste-line); border-radius: 6px; display: grid; place-items: end center; padding-bottom: 6px; width: 60px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio p { margin: 0 0 0 12px; color: var(--taste-ink-soft); max-width: 280px; }
+  </style>
+  <div class="wrap">
+    <div>
+      <h3>Between</h3>
+      <div class="bar"><span>106 · last row's words → heading</span><i style="width:106px"></i></div>
+      <div class="bar"><span>96 · section → section</span><i style="width:96px"></i></div>
+      <div class="bar"><span>96 · page top (64 on a phone)</span><i style="width:96px"></i></div>
+      <div class="bar"><span>48 · back link → article</span><i style="width:48px"></i></div>
+      <div class="bar"><span>40 · prose ↔ a stage, an h2</span><i style="width:40px"></i></div>
+      <div class="bar"><span>32 · title and date → lede</span><i style="width:32px"></i></div>
+    </div>
+    <div>
+      <h3>Inside</h3>
+      <div class="bar"><span>26 · heading → first row's words</span><i style="width:26px"></i></div>
+      <div class="bar"><span>24 · one row's words → the next</span><i style="width:24px"></i></div>
+      <div class="bar"><span>24 · name and role → intro</span><i style="width:24px"></i></div>
+      <div class="bar"><span>14 · paragraph → paragraph</span><i style="width:14px"></i></div>
+      <div class="bar"><span>12 · h2 → its paragraph</span><i style="width:12px"></i></div>
+      <div class="bar"><span>4 · name → role</span><i style="width:4px"></i></div>
+      <div class="bar"><span>0 · row title → its line</span><i style="width:0"></i></div>
+    </div>
+    <div class="ratio">
+      <div style="height:128px">96</div><div style="height:36px">24</div><div style="height:26px">16</div><div style="height:4px;padding-bottom:0"></div>
+      <p>A section is set off by four times the space between its rows and six times the gap under its heading; inside a row, nothing. The column is 640 wide, with 24 gutters on a phone.</p>
+    </div>
+  </div>
+</template>
+
+<!-- Lines: every line, border and shadow, with its weight and ink. -->
+<template id="lines" data-name="Lines · every border, underline and shadow" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 20px; }
+    .row { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 20px; }
+    .row > span { color: var(--taste-ink-soft); }
+    .stage { justify-self: start; width: 150px; height: 56px; border-radius: 10px; background: var(--taste-ground); box-shadow: 0 0 0 1px var(--taste-line-faint); }
+    .rule { justify-self: stretch; display: flex; align-items: center; gap: 16px; font: 500 14px/24px var(--taste-sans); }
+    .rule::after { content: ""; flex: 1; height: 1px; background: var(--taste-line-faint); }
+    .fig { justify-self: stretch; border-block: 1px solid var(--taste-line); padding: 8px 0; font: 500 13px/20px var(--taste-sans); }
+    .raised { justify-self: start; width: 150px; height: 56px; border-radius: 16px; background: var(--taste-ground); box-shadow: var(--taste-raised); }
+    .marks { display: flex; align-items: center; }
+    .mk { position: relative; width: 14px; height: 14px; border-radius: 3.5px; box-shadow: var(--taste-mark); display: inline-block; }
+    .mk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .18); }
+    .mk + .mk { margin-left: -9px; box-shadow: 0 0 0 1.5px var(--taste-ground), var(--taste-mark); }
+    .marks .mk:first-child { box-shadow: 0 0 0 1.5px var(--taste-ground), var(--taste-mark); z-index: 3; }
+    .marks .mk:nth-child(2) { z-index: 2; }
+    .under { font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-prose); text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 3px; }
+    .under.h { text-decoration-color: var(--taste-ink-soft); }
+    .dash { justify-self: stretch; border-top: 1px dashed var(--taste-line-strong); }
+    .focus { justify-self: start; font: 400 14px/20px var(--taste-sans); padding: 10px 12px; border-radius: 8px; outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); }
+  </style>
+  <div class="wrap">
+    <div class="row"><span>ring 1px ink 7% · the stage around a demo, a video (radius 12), code; also a preview image's top edge</span><div class="stage"></div></div>
+    <div class="row"><span>1px ink 7% · the rule that runs on from an article's h2</span><div class="rule">Wiring the dimmer</div></div>
+    <div class="row"><span>1px ink 12%, above and below · a figure's head and foot</span><div class="fig">Figure 3 &nbsp;Lamp states</div></div>
+    <div class="row"><span>ring 1px 12% · 0 1px 2px 4% · 0 4px 12px 3% (×3 in dark) · the card, the preview window, a tooltip</span><div class="raised"></div></div>
+    <div class="row"><span>0 1px 2px 24% · 0.5px ring 12% · inset 0.5px white 18% · a 14 px mark; stacked marks add a 1.5px ground ring</span><div class="marks"><i class="mk" style="background:#2b6be8"></i><i class="mk" style="background:#111"></i><i class="mk" style="background:#a78bfa"></i></div></div>
+    <div class="row"><span>underline 1px ink 24%, offset 3 · then #4f4f4f on hover, 220 ms</span><div><span class="under">Porto</span> &nbsp; <span class="under h">Porto</span></div></div>
+    <div class="row"><span>1px dashed ink 24% · the one divider, inside the card</span><div class="dash"></div></div>
+    <div class="row"><span>focus · 4px outline ink 8% plus a 1px ring at 30%, the element's own radius</span><span class="focus">Halflight</span></div>
+  </div>
+</template>
+
+<!-- Signature: a sentence of marks, one word's preview window open above it. -->
+<template id="signature" data-name="Signature · a sentence of marks, a word's site rising above it" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-prose); font: 400 14px/24px var(--taste-sans); }
+    .wrap { padding: 236px 40px 40px; }
+    p { margin: 0 0 12px; max-width: 640px; }
+    p:first-child { color: var(--taste-ink); }
+    a { color: inherit; text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 3px; transition: text-decoration-color 220ms ease; border-radius: 4px; }
+    a:hover { text-decoration-color: var(--taste-ink-soft); }
+    a:focus-visible { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); margin-inline: -2px; padding-inline: 2px; }
+    .co { position: relative; white-space: nowrap; }
+    .mk { position: relative; display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-radius: 3.5px; box-shadow: var(--taste-mark); overflow: hidden; }
+    .mk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .18); }
+    .mk svg { position: absolute; inset: 0; margin: auto; }
+    .pv { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 10px); width: 256px; border-radius: 10px; overflow: hidden; background: var(--taste-paper); box-shadow: var(--taste-raised); opacity: 0; translate: -50% 4px; scale: .96; transform-origin: center bottom; pointer-events: none; transition: opacity 220ms var(--taste-ease), translate 220ms var(--taste-ease), scale 220ms var(--taste-ease); }
+    .co:hover .pv, a:focus-visible .pv, .pv.open { opacity: 1; translate: -50% 0; scale: 1; transition-delay: 80ms; }
+    .bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
+    .lights { display: flex; gap: 4px; }
+    .lights i { width: 6px; height: 6px; border-radius: 50%; background: #ff5f57; }
+    .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+    .addr { flex: 1; height: 10px; margin-right: 34px; border-radius: 999px; background: var(--taste-line); }
+    .shot { position: relative; height: 160px; box-shadow: 0 -1px 0 var(--taste-line-faint); overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { .pv, a { transition: none; } }
+  </style>
+  <div class="wrap">
+    <p>I light small theatres in Porto.</p>
+    <p>These days I work at <a href="#signature"><span class="co"><span class="mk" style="background:#1d4ed8"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6 L4 1 L8 6 Z" fill="#fff"/></svg></span>Northlight<span class="pv open" aria-hidden="true"><span class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="addr"></span></span><span class="shot" style="display:block;background:linear-gradient(180deg,#0f1b3d 0%,#1d4ed8 70%,#f59e0b 130%)"><span style="position:absolute;left:18px;top:18px;width:96px;height:9px;border-radius:2px;background:rgb(255 255 255 / .92)"></span><span style="position:absolute;left:18px;top:32px;width:72px;height:9px;border-radius:2px;background:rgb(255 255 255 / .92)"></span><span style="position:absolute;left:18px;top:50px;width:110px;height:4px;border-radius:2px;background:rgb(255 255 255 / .5)"></span><span style="position:absolute;left:18px;top:66px;width:44px;height:14px;border-radius:7px;background:#f59e0b"></span><span style="position:absolute;right:-20px;bottom:-30px;width:150px;height:110px;border-radius:12px;background:rgb(255 255 255 / .12);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .2)"></span><span style="position:absolute;right:46px;top:24px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fde68a,#f59e0b)"></span></span></span></span></a>, where I spend most nights on the cue nobody notices.</p>
+    <p>Before that, I toured with <a href="#signature"><span class="co"><span class="mk" style="background:#111"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="3" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span>Corpo<span class="pv" aria-hidden="true"><span class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="addr"></span></span><span class="shot" style="display:block;background:linear-gradient(160deg,#18181b,#3f3f46)"><span style="position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(circle,#fafafa 0 30%,transparent 72%)"></span></span></span></span></a> and <a href="#signature"><span class="co"><span class="mk" style="background:#e11d48"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1" fill="#fff"/></svg></span>Ribalta<span class="pv" aria-hidden="true"><span class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="addr"></span></span><span class="shot" style="display:block;background:linear-gradient(180deg,#fff1f2,#fecdd3)"><span style="position:absolute;left:18px;top:20px;width:120px;height:10px;border-radius:2px;background:#9f1239"></span><span style="position:absolute;left:18px;bottom:0;right:18px;height:80px;border-radius:8px 8px 0 0;background:#e11d48"></span></span></span></span></a>.</p>
+  </div>
+</template>
+
+<!-- Stage: coloured work on a stage of the page's own colour, light and dark. -->
+<template id="stage" data-name="Stage · a coloured demo on the page's own white, and on its black" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .side { padding: 28px; }
+    .side.d { background: #080808; }
+    .st { display: grid; place-items: center; aspect-ratio: 10 / 6; border-radius: 10px; background: var(--taste-ground); box-shadow: 0 0 0 1px var(--taste-line-faint); }
+    .d .st { background: #080808; box-shadow: 0 0 0 1px rgb(255 255 255 / .07); }
+    .obj { width: 31%; aspect-ratio: 5 / 3; border-radius: 10px; background: #e2554a; position: relative; box-sizing: border-box; padding: 9px; color: #2a0d0a; font: 600 9px/1.2 var(--taste-sans); display: flex; flex-direction: column; justify-content: space-between; }
+    .obj i { width: 10px; height: 10px; border-radius: 3px; background: #2a0d0a; }
+    .obj b { font-weight: 600; }
+    .obj b span { display: block; font-weight: 500; color: rgb(255 255 255 / .72); }
+  </style>
+  <div class="wrap">
+    <div class="side"><div class="st"><div class="obj" role="img" aria-label="A coral transit card, 31% of the stage's width, centred"><i></i><b>Lina<span>14 rides</span></b></div></div></div>
+    <div class="side d"><div class="st"><div class="obj" role="img" aria-label="The same coral card on the dark stage, unchanged"><i></i><b>Lina<span>14 rides</span></b></div></div></div>
+  </div>
+</template>
+
+<!-- Layout: the homepage's rhythm at 50%. -->
+<template id="layout" data-name="Layout · one 640 px column centred in 1440, sections 96 apart, at 50%" data-w="720" data-h="470">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); overflow: hidden; font-family: var(--taste-sans); }
+    .page { position: absolute; left: 0; top: 0; width: 1440px; transform: scale(.5); transform-origin: 0 0; }
+    main { width: 640px; margin: 0 auto; padding: 96px 0 0; color: var(--taste-ink); font-size: 14px; }
+    h1 { margin: 0; font: 500 14px/24px var(--taste-sans); }
+    .role { margin: 4px 0 24px; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    p { margin: 0 0 12px; font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-prose); }
+    p:first-of-type { color: var(--taste-ink); }
+    u { text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 3px; }
+    .mk { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-radius: 3.5px; box-shadow: var(--taste-mark); }
+    section { margin-top: 96px; }
+    h2 { margin: 0; padding-bottom: 16px; font: 500 14px/20px var(--taste-sans); }
+    ul { list-style: none; margin: 0 -12px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    li { padding: 10px 12px; border-radius: 8px; font: 400 14px/20px var(--taste-sans); }
+    li span { display: block; color: var(--taste-ink-soft); }
+    li.h { background: var(--taste-tint); }
+    .edge { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #d4d4d4; }
+  </style>
+  <div class="page">
+    <i class="edge" style="left:398px" aria-hidden="true"></i><i class="edge" style="left:1042px" aria-hidden="true"></i>
+    <main>
+      <h1>Mara Lind</h1>
+      <div class="role">Lighting Designer</div>
+      <p>I light small theatres in Porto.</p>
+      <p>These days I work at <i class="mk" style="background:#1d4ed8"></i><u>Northlight</u>, where I spend most nights on the cue nobody notices but everyone feels.</p>
+      <p>Before that, I toured with <i class="mk" style="background:#111"></i><u>Corpo</u> and <i class="mk" style="background:#e11d48"></i><u>Ribalta</u>. You can find me on <i class="mk" style="background:#0f766e"></i><u>Field</u> and <i class="mk" style="background:#78350f"></i><u>Ledger</u>.</p>
+      <section>
+        <h2>Instruments</h2>
+        <ul>
+          <li>Halflight<span>A desk lamp that dims like dusk.</span></li>
+          <li class="h">Cue Sheet<span>Show cues you can read from the back row.</span></li>
+          <li>Gel Book<span>Every filter colour, side by side.</span></li>
+          <li>Followspot<span>A tiny tracker for one actor at a time.</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Notes</h2>
+        <ul>
+          <li>On Darkness<span>The blackout is a cue too.</span></li>
+          <li>Warm at Night<span>Why 2700 K still wins after ten.</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</template>
+
+<!-- List row: a title over its line; the shared pill on hover, the focus ring; light and dark. -->
+<template id="row" data-name="List row · a title over its line; rest, hover and focus, light and dark" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    .side { padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .side.d { background: #080808; }
+    a { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 8px; color: var(--taste-ink); text-decoration: none; font: 400 14px/20px var(--taste-sans); transition: background-color 220ms ease; }
+    a span { color: var(--taste-ink-soft); }
+    a:hover, a.h { background: var(--taste-tint); }
+    a:focus-visible, a.f { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); }
+    .d a { color: #fff; } .d a span { color: #bcbcbc; }
+    .d a:hover, .d a.h { background: #1a1a1a; }
+    .d a:focus-visible, .d a.f { outline-color: rgb(255 255 255 / .08); box-shadow: 0 0 0 1px rgb(255 255 255 / .3); }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="side">
+      <a href="#row">Halflight<span>A desk lamp that dims like dusk.</span></a>
+      <a href="#row" class="h">Cue Sheet<span>Show cues you can read from the back row.</span></a>
+      <a href="#row" class="f">Gel Book<span>Every filter colour, side by side.</span></a>
+    </div>
+    <div class="side d">
+      <a href="#row">Halflight<span>A desk lamp that dims like dusk.</span></a>
+      <a href="#row" class="h">Cue Sheet<span>Show cues you can read from the back row.</span></a>
+      <a href="#row" class="f">Gel Book<span>Every filter colour, side by side.</span></a>
+    </div>
+  </div>
+</template>
+
+<!-- Link and action: an inline link with its mark, stacked marks that spread, and the icon actions with a tooltip. -->
+<template id="links" data-name="Link and action · inline with a mark, stacked marks, icon actions; rest, hover, press and focus" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-prose); font: 400 14px/24px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 22px; }
+    .line { display: flex; gap: 28px; align-items: baseline; flex-wrap: wrap; }
+    a { color: inherit; text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 3px; transition: text-decoration-color 220ms ease; border-radius: 4px; }
+    a:hover, a.h { text-decoration-color: var(--taste-ink-soft); }
+    a:focus-visible, a.f { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); margin-inline: -2px; padding-inline: 2px; }
+    .co { white-space: nowrap; }
+    .mk { position: relative; display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-radius: 3.5px; box-shadow: var(--taste-mark); }
+    .mk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .18); }
+    .stack .mk { box-shadow: 0 0 0 1.5px var(--taste-ground), var(--taste-mark); }
+    .stack .mk + .mk { margin-left: -9px; transition: margin-left 300ms var(--taste-ease); }
+    .stack .mk:nth-child(1) { z-index: 3; } .stack .mk:nth-child(2) { z-index: 2; }
+    .stack:hover .mk + .mk, .stack.h .mk + .mk, a:focus-visible .stack .mk + .mk { margin-left: -3px; }
+    .acts { display: flex; gap: 2px; align-items: center; position: relative; padding-top: 34px; }
+    button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--taste-ink-soft); cursor: pointer; transition: color 220ms ease, background-color 220ms ease, scale 100ms var(--taste-ease); }
+    button:hover, button.h { color: var(--taste-ink); background: var(--taste-tint); }
+    button:active { scale: .97; }
+    button:focus-visible { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); }
+    .tip { position: absolute; left: -10px; top: 0; padding: 3px 8px; border-radius: 6px; background: var(--taste-paper); box-shadow: var(--taste-raised); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) { a, button, .stack .mk + .mk { transition: none; } button:active { scale: none; } }
+  </style>
+  <div class="wrap">
+    <div class="line">
+      <a href="#links"><span class="co"><span class="mk" style="background:#1d4ed8"></span>Northlight</span></a>
+      <a href="#links" class="h"><span class="co"><span class="mk" style="background:#1d4ed8"></span>Northlight</span></a>
+      <a href="#links" class="f"><span class="co"><span class="mk" style="background:#1d4ed8"></span>Northlight</span></a>
+    </div>
+    <div class="line">
+      <a href="#links"><span class="co"><span class="stack"><span class="mk" style="background:#0f766e"></span><span class="mk" style="background:#111"></span><span class="mk" style="background:#a78bfa"></span></span>Teatro Três</span></a>
+      <a href="#links"><span class="co"><span class="stack h"><span class="mk" style="background:#0f766e"></span><span class="mk" style="background:#111"></span><span class="mk" style="background:#a78bfa"></span></span>Teatro Três</span></a>
+    </div>
+    <div class="acts">
+      <span class="tip">Copy notes</span>
+      <button type="button" class="h" aria-label="Copy notes"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 1.5h5l3 3v9H4z"/><path d="M6 7.5h4M6 10h4"/></svg></button>
+      <button type="button" aria-label="Copy link"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6.5 8.5a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5l-.7.7"/><path d="M8.5 6.5a2.5 2.5 0 0 0-3.5 0l-2 2a2.5 2.5 0 0 0 3.5 3.5l.7-.7"/></svg></button>
+      <button type="button" aria-label="Source"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 4.5 2 7.5l3 3M10 4.5l3 3-3 3"/></svg></button>
+    </div>
+  </div>
+</template>
+
+<!-- Motion: the shared pill glides between rows; a word's preview rises after 80 ms. -->
+<template id="motion" data-name="Motion · the pill glides between rows; a preview rises after 80 ms" data-w="560" data-h="360">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .wrap { padding: 112px 32px 0; position: relative; }
+    .word { position: relative; display: inline-block; font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-prose); text-decoration: underline 1px var(--taste-line-strong); text-underline-offset: 3px; transition: text-decoration-color 220ms ease; }
+    .on .word { text-decoration-color: var(--taste-ink-soft); }
+    .pv { position: absolute; left: 50%; bottom: calc(100% + 10px); width: 160px; height: 76px; border-radius: 10px; background: var(--taste-paper); box-shadow: var(--taste-raised); overflow: hidden; opacity: 0; translate: -50% 4px; scale: .96; transform-origin: center bottom; transition: opacity 220ms var(--taste-ease), translate 220ms var(--taste-ease), scale 220ms var(--taste-ease); }
+    .on .pv { opacity: 1; translate: -50% 0; scale: 1; transition-delay: 80ms; }
+    .pv i { display: block; height: 14px; }
+    .pv b { display: block; height: 62px; background: linear-gradient(180deg, #0f1b3d, #1d4ed8); box-shadow: 0 -1px 0 var(--taste-line-faint); }
+    .list { position: relative; margin: 28px -12px 0; display: flex; flex-direction: column; gap: 4px; }
+    .pill { position: absolute; left: 0; right: 0; top: 0; height: 60px; border-radius: 8px; background: var(--taste-tint); opacity: 0; transition: transform 480ms var(--taste-smooth), opacity 600ms var(--taste-ease); }
+    .r { position: relative; padding: 10px 12px; font: 400 14px/20px var(--taste-sans); }
+    .r span { display: block; color: var(--taste-ink-soft); }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; border-radius: 4px; }
+    .pause:focus-visible { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); }
+    @media (prefers-reduced-motion: reduce) { .pv, .pill, .word { transition: none; } }
+  </style>
+  <div class="wrap">
+    <span class="word">Northlight<span class="pv" aria-hidden="true"><i></i><b></b></span></span>
+    <div class="list">
+      <span class="pill" aria-hidden="true"></span>
+      <div class="r">Halflight<span>A desk lamp that dims like dusk.</span></div>
+      <div class="r">Cue Sheet<span>Show cues you can read from the back row.</span></div>
+      <div class="r">Gel Book<span>Every filter colour, side by side.</span></div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const wrap = root.querySelector('.wrap'), pill = root.querySelector('.pill'), btn = root.querySelector('.pause')
+    const still = () => { wrap.classList.add('on'); pill.style.opacity = '1'; pill.style.transform = 'translateY(64px)' }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { still(); btn.hidden = true; return }
+    let paused = false, step = 0
+    const steps = [
+      () => { wrap.classList.add('on') },
+      () => { wrap.classList.remove('on'); pill.style.transform = 'translateY(0)'; pill.style.opacity = '1' },
+      () => { pill.style.transform = 'translateY(64px)' },
+      () => { pill.style.transform = 'translateY(128px)' },
+      () => { pill.style.opacity = '0' },
+      () => {},
+    ]
+    const tick = () => { if (paused) return; steps[step % steps.length](); step++ }
+    tick()
+    const id = setInterval(tick, 1000)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; if (paused) still() })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- Application: a part of eliasb.dev, the Flowtime case study's opening above its picture, built only from the values and rules above. -->
+<template id="application" data-name="Application · eliasb.dev, the Flowtime case study's opening on a stage" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 32px 24px 28px; }
+    .back { display: inline-block; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); text-decoration: none; border-radius: 4px; transition: color 100ms var(--taste-ease); }
+    .back:hover { color: var(--taste-ink-prose); }
+    .back:focus-visible, .act:focus-visible { outline: 4px solid rgb(8 8 8 / .08); box-shadow: var(--taste-focus); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-bottom: 20px; }
+    .id { display: flex; flex-direction: column; gap: 4px; }
+    h1 { margin: 0; font: 500 14px/24px var(--taste-sans); }
+    .meta { font: 450 14px/20px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .acts { display: flex; gap: 2px; }
+    .act { display: grid; place-items: center; height: 28px; padding: 0 8px; border-radius: 6px; font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); text-decoration: none; transition: color 220ms ease, background-color 220ms ease, scale 100ms var(--taste-ease); }
+    .act:hover { color: var(--taste-ink); background: var(--taste-tint); }
+    .act:active { scale: .97; }
+    .lede { margin: 12px 0 0; font: 450 14px/24px var(--taste-sans); color: var(--taste-ink-prose); }
+    .stage { display: grid; place-items: center; margin-top: 40px; aspect-ratio: 10 / 6; border-radius: 10px; background: var(--taste-ground); box-shadow: 0 0 0 1px var(--taste-line-faint); }
+    .stage img { display: block; width: 84%; height: auto; border-radius: 12px; }
+    .cap { margin: 0; padding: 12px 32px 0; text-align: center; font: 450 13px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .back, .act { transition: none; } .act:active { scale: none; } }
+  </style>
+  <div class="wrap">
+    <a class="back" href="#application">← Things I make</a>
+    <header>
+      <div class="id"><h1>Flowtime</h1><span class="meta">Offline-first interaction · 2026</span></div>
+      <div class="acts"><a class="act" href="#application">Live site ↗</a><a class="act" href="#application">Code ↗</a></div>
+    </header>
+    <p class="lede">A focus timer that counts up, sets breaks in proportion to your focus and keeps your history on your device.</p>
+    <div class="stage"><img alt="Flowtime's picture on its copper-brown field: the dial at 45 minutes of focus beside the slider for how long you focused, and Flowtime's 45-minute focus and 9-minute break above a Pomodoro's 25 and 5" width="1216" height="437" src="data:image/webp;base64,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"></div>
+    <p class="cap">Flowtime’s break is a fifth of your focus, rounded up to the minute. A Pomodoro is 25 and 5, however the work is going.</p>
+  </div>
+</template>
+</body>
+</html>
