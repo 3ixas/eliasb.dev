@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { assemblyProgress, smooth } from "@/components/parts/assembly";
+import { calmVariant } from "@/components/parts/calm";
 import { useHeld } from "@/components/parts/held-scene";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { breakpoints } from "@/components/site/breakpoints";
@@ -9,21 +10,21 @@ import { SIM, simulate, statsOf, type Simulation } from "@/components/site/simul
 import { simulationCopy as copy } from "@/content/stretch/simulation-copy";
 
 /** The most walks a run holds, and how long Run again takes to arrive. */
-const MOST = 1000;
+export const MOST = 1000;
 const AGAIN_MS = 1400;
 /** A new seed for each run Run again asks for, a prime step away from the last. */
-const NEXT_SEED = 7919;
-const grouped = new Intl.NumberFormat("en-GB");
+export const NEXT_SEED = 7919;
+export const grouped = new Intl.NumberFormat("en-GB");
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 let first: Simulation | undefined;
 /** The run the page opens with: the same thousand walks on the server and in every browser. */
-const opening = () => (first ??= simulate(SIM.seed, MOST));
+export const opening = () => (first ??= simulate(SIM.seed, MOST));
 
 type Stats = ReturnType<typeof statsOf>;
 /** Where Run again finds the engine: the canvas registers its run, the button calls it. */
 type Engine = { register: (again: (() => void) | null) => void; again: () => void };
-const EngineContext = createContext<Engine | null>(null);
+export const EngineContext = createContext<Engine | null>(null);
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */
 const never = () => () => {};
@@ -195,7 +196,7 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats:
   context.setLineDash([]);
 }
 
-const readout = (stats: Stats) => [grouped.format(stats.paths), copy.formatPrice(stats.change), copy.formatSpread(stats.spread)] as const;
+export const readout = (stats: Stats) => [grouped.format(stats.paths), copy.formatPrice(stats.change), copy.formatSpread(stats.spread)] as const;
 
 /**
  * The engine in BNP Paribas's picture (DESIGN.md "Pictures"; D4): the scroll runs it from ten walks to a thousand. Held
@@ -223,7 +224,8 @@ export function BnpSimulation({ description }: { description: string }) {
     const element = canvas.current;
     const picture = element?.closest<HTMLElement>("[data-asm]");
     const plate = element?.closest<HTMLElement>(".plate");
-    if (!element || !picture || !plate) return;
+    // Under the calm variant the plotter sheet runs the engine (plotter-sheet.tsx); this canvas is not shown.
+    if (!element || !picture || !plate || calmVariant() === 1) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia(breakpoints.phone);
     let run = opening();

@@ -9,6 +9,8 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
+import { BulldogClip, PlotterBack, PlotterDefs, SheetPaper } from "@/components/site/plotter-parts";
+import { PlotterSheet } from "@/components/site/plotter-sheet";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
@@ -87,10 +89,21 @@ function BnpPlate() {
                 <AssemblyCells />
                 <BnpSimulation description={bnp.simulation.description} />
                 <p className="readout-mark">{bnp.simulation.mark}</p>
+                {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
+                <PlotterDefs />
+                <PlotterSheet description={bnp.simulation.description} mark={bnp.simulation.mark}>
+                  <SheetPaper />
+                  <BulldogClip />
+                </PlotterSheet>
               </>
             }
             between={<Drawn part="bnp-turn" />}
-            back={<Drawn part="bnp" />}
+            back={
+              <>
+                <Drawn part="bnp" />
+                <PlotterBack />
+              </>
+            }
           />
           <div className="plate__text" data-asm="0.55">
             <Head slug={bnp.slug} />

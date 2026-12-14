@@ -1,0 +1,404 @@
+/*
+ * Calm climb, crafted objects: BNP Paribas's plotter sheet (src/components/site/plotter-parts.tsx, plotter-sheet.tsx).
+ * Only under the variant; elsewhere the sheet is not shown and the baseline is `main` exactly. The sheet is printed
+ * matter: its colours are the same in both themes, as the pass's are.
+ *
+ * Its build reads --a, scrubbed both ways: the sheet slides up (0 to 0.3), the clip drops on (0.25 to 0.45), the pen
+ * plots (0.4 to 0.85, in script) and the readout and stamp print last (0.85 to 1).
+ */
+
+.sheet,
+.pl-defs {
+  display: none;
+}
+.pl-defs {
+  position: absolute;
+}
+
+:root[data-v="1"] .pl-defs {
+  display: block;
+}
+
+/* ---- The picture: no panel; the sheet on the ground, its brass object beside it ---- */
+
+:root[data-v="1"] body .plate .plate__pic--bnp {
+  --s1: clamp(0, calc(var(--a, 1) / 0.3), 1);
+  --s2: clamp(0, calc((var(--a, 1) - 0.25) / 0.2), 1);
+  --s4: clamp(0, calc((var(--a, 1) - 0.85) / 0.15), 1);
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 0 calc(var(--tile-size) + 20px) 0 0;
+  perspective: 1800px;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate .plate__pic--bnp {
+    padding: 0 0 calc(var(--tile-size) + 14px);
+  }
+}
+:root[data-v="1"] body .plate__pic--bnp :is(.plate__sim, .readout, .readout-mark, .asm-cells, .flip-cells, .ud-bnp) {
+  display: none;
+}
+:root[data-v="1"] body .plate__pic--bnp > .turn__front {
+  display: block;
+  position: relative;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--rv, 0) * 180deg));
+  transform-origin: 50% 50%;
+  /* Past edge-on, the front is gone: its own layers would otherwise show through, mirrored. */
+  opacity: clamp(0, calc((0.5 - var(--rv, 0)) * 1000), 1);
+}
+/* The brass object rests on the ground at the sheet's lower right, and stays there while the sheet is turned. */
+:root[data-v="1"] body .plate__pic--bnp > .handle:is([aria-expanded]) {
+  top: calc(100% - var(--tile-size) - 2px);
+  left: calc(100% - var(--tile-size));
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--bnp > .handle:is([aria-expanded]) {
+    top: calc(100% - var(--tile-size));
+    left: calc(100% - var(--tile-size) - 6px);
+  }
+}
+
+/* ---- The sheet ---- */
+
+:root[data-v="1"] .sheet {
+  --paper-ink: #0b6a45;
+  --paper-deep: #08482f;
+  --rule: rgb(11 106 69 / 0.42);
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 297 / 210;
+  margin-top: clamp(14px, 3.4cqi, 26px);
+  color: var(--paper-ink);
+}
+:root[data-v="1"] .sheet--front {
+  opacity: clamp(0, calc(var(--s1) * 2.5), 1);
+  translate: 0 calc((1 - var(--s1)) * 64px);
+  rotate: calc((1 - var(--s1)) * 1.4deg);
+}
+:root[data-v="1"] .sheet__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.16)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 18px 22px rgb(40 30 10 / 0.13));
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .sheet__paper,
+:root[data-v="1"][data-theme="dark"] .sheet__paper {
+  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.5)) drop-shadow(0 20px 26px rgb(0 0 0 / 0.55));
+}
+/* The clip bites the top edge, a little right of centre, as a hand puts it on. */
+:root[data-v="1"] .sheet__clip {
+  position: absolute;
+  z-index: 3;
+  top: -7.4%;
+  left: 52%;
+  width: 22%;
+  overflow: visible;
+  translate: -50% calc((1 - var(--s2, 1)) * -34px);
+  rotate: calc(-1.2deg + (1 - var(--s2, 1)) * -9deg);
+  opacity: clamp(0, calc(var(--s2, 1) * 3), 1);
+}
+
+/* The print, set inside the grid's margin: the readout, the plot, its axis. Its background is the paper's, so its
+   words are measured against what they sit on. */
+:root[data-v="1"] .sheet__print {
+  position: absolute;
+  inset: 12% 5.2% 6.5% 5.2%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.6cqi, 12px);
+  font-family: var(--sans);
+  font-size: clamp(13px, 2.15cqi, 14px);
+  line-height: 1.2;
+}
+:root[data-v="1"] .sheet__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  opacity: var(--s4, 1);
+}
+:root[data-v="1"] .sheet__readout > div {
+  display: flex;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+:root[data-v="1"] .sheet__readout :is(dt, dd) {
+  margin: 0;
+  padding: 0.28em 0.6em 0.24em;
+  white-space: nowrap;
+}
+:root[data-v="1"] .sheet__readout dt {
+  border-right: 1px solid rgb(11 106 69 / 0.22);
+  background: rgb(0 150 94 / 0.08);
+  color: var(--paper-ink);
+}
+:root[data-v="1"] .sheet__readout dd {
+  color: #10241a;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Illustrative", stamped where the plot is empty (below Today, before the paths spread): a ruled box in uneven ink, a
+   little off square, pressed on after the print. */
+:root[data-v="1"] .sheet__stamp {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(30px, 8cqi, 46px);
+  left: 1.5%;
+  margin: 0;
+  padding: 0.34em 0.7em 0.3em;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  outline: 1px solid currentColor;
+  outline-offset: -5px;
+  background: #f7f5ee;
+  color: #0a6040;
+  font-size: clamp(13px, 2.2cqi, 15px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.3 0 0 0 2.05'/%3E%3C/filter%3E%3Crect width='220' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  opacity: var(--s4, 1);
+  scale: calc(1 + (1 - var(--s4, 1)) * 0.18);
+  rotate: -6deg;
+}
+
+:root[data-v="1"] .sheet__plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat;
+}
+:root[data-v="1"] .sheet__plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--paper-ink);
+}
+:root[data-v="1"] .sheet__price {
+  position: absolute;
+  top: var(--price-y, 50%);
+  right: 10%;
+  padding: 0 0.35em;
+  background: #f7f5ee;
+  color: var(--paper-deep);
+  font-weight: 500;
+  translate: 0 -135%;
+  opacity: var(--price, 1);
+}
+:root[data-v="1"] .sheet__axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-right: 7.5%;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.3em;
+  color: var(--paper-ink);
+  font-weight: 500;
+}
+
+/* The light: on a fine pointer with motion, a sheen follows the pointer over the paper and the clip. */
+:root[data-v="1"] .sheet__sheen {
+  position: absolute;
+  z-index: 4;
+  inset: -9% 0 0;
+  background: radial-gradient(circle at calc(var(--lx, 0.5) * 100%) calc(var(--ly, 0.3) * 100%), rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 34%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] [data-lit] .sheet__sheen {
+    opacity: 1;
+  }
+}
+
+/* ---- The back: the sheet turned over, the paths through the paper, the routing slip clipped on ---- */
+
+:root[data-v="1"] body .plate__pic--bnp > .under {
+  inset: 0 calc(var(--tile-size) + 20px) 0 0;
+  display: block;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  color: #10241a;
+  opacity: clamp(0, calc((var(--rv, 0) - 0.5) * 1000), 1);
+  backface-visibility: hidden;
+  transform: rotateY(calc((var(--rv, 0) - 1) * 180deg));
+}
+/* Take D's drawn back stands down for the sheet's own. */
+:root[data-v="1"] body .plate__pic--bnp > .under > :not(.sheet--back) {
+  display: none;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--bnp > .under {
+    inset: 0 0 calc(var(--tile-size) + 14px);
+  }
+}
+:root[data-v="1"] .sheet--back {
+  margin-top: clamp(14px, 3.4cqi, 26px);
+}
+:root[data-v="1"] .sheet__ghost {
+  position: absolute;
+  inset: 12% 5.2% 6.5%;
+  width: 89.6%;
+  height: 81.5%;
+  color: var(--paper-ink);
+  opacity: 0.22;
+  filter: blur(0.4px);
+}
+:root[data-v="1"] .slip {
+  position: absolute;
+  top: 6%;
+  left: 7%;
+  width: min(58%, 420px);
+  padding: clamp(18px, 4.4cqi, 30px) clamp(14px, 3cqi, 22px) clamp(16px, 3.6cqi, 26px);
+  background:
+    linear-gradient(#00965e, #00965e) 0 0 / 100% clamp(6px, 1.4cqi, 10px) no-repeat,
+    #eaf2ea;
+  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.16), 0 10px 18px -8px rgb(20 40 30 / 0.3);
+  rotate: 1.2deg;
+  font-family: var(--sans);
+  font-size: clamp(13px, 2.1cqi, 14px);
+  line-height: 1.25;
+}
+:root[data-v="1"] .slip__h {
+  margin: 0 0 0.6em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--paper-ink, #0b6a45);
+  font-family: var(--serif);
+  font-size: clamp(15px, 2.9cqi, 19px);
+  line-height: 1.2;
+  color: #0c1a14;
+}
+:root[data-v="1"] .slip__phases {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root[data-v="1"] .slip__phases li {
+  display: grid;
+  grid-template-columns: 1.4em 1fr auto;
+  align-items: center;
+  min-height: clamp(26px, 5.6cqi, 34px);
+  border-bottom: 1px solid rgb(11 106 69 / 0.3);
+}
+:root[data-v="1"] .slip__n {
+  color: #0b6a45;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-v="1"] .slip__box {
+  position: relative;
+  display: block;
+  width: clamp(34px, 7.4cqi, 48px);
+  height: clamp(22px, 4.8cqi, 30px);
+  border: 1px solid rgb(11 106 69 / 0.35);
+}
+:root[data-v="1"] .slip__ink {
+  position: absolute;
+  inset: -42% -14%;
+  color: #0b6e47;
+  opacity: var(--o);
+  translate: var(--x) var(--y);
+  rotate: var(--r);
+}
+:root[data-v="1"] .slip__stamp {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+:root[data-v="1"] .slip__labels {
+  display: grid;
+  gap: 0.2em;
+  margin: 0.8em 0 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+:root[data-v="1"] .slip__labels :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+}
+:root[data-v="1"] .slip__labels div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+}
+:root[data-v="1"] .slip__labels dt {
+  color: #0b6a45;
+  font-weight: 500;
+}
+:root[data-v="1"] .slip__labels dd {
+  margin: 0;
+  color: #1d2a24;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .slip {
+    top: 3%;
+    left: 3%;
+    width: 94%;
+    padding: 32px 12px 10px;
+    rotate: 0.8deg;
+  }
+  :root[data-v="1"] .slip__h {
+    margin-bottom: 0.3em;
+    padding-bottom: 0.3em;
+  }
+  :root[data-v="1"] .slip__phases li {
+    min-height: 24px;
+  }
+  :root[data-v="1"] .slip__box {
+    width: 32px;
+    height: 20px;
+  }
+  :root[data-v="1"] .slip__labels {
+    margin-top: 0.4em;
+    gap: 0;
+  }
+}
+:root[data-v="1"] .sheet--back .sheet__clip {
+  left: 30%;
+  --s2: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-v="1"] :is(.sheet--front, .sheet__readout, .sheet__stamp) {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+  :root[data-v="1"] .sheet--front {
+    rotate: none;
+  }
+  :root[data-v="1"] .sheet__clip {
+    opacity: 1;
+    translate: -50% 0;
+    rotate: -1.2deg;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-v="1"] .sheet__paper {
+    filter: none;
+  }
+  :root[data-v="1"] :is(.sheet__readout, .sheet__stamp, .sheet__axis, .sheet__price, .slip) {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
