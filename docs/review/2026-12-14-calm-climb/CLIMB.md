@@ -19,12 +19,32 @@ The six qualities and five exclusions in `DESIGN.md`; WCAG 2.2 AA, the 13 px flo
 
 ## Baseline
 
-Pending run 1.
+`src/` = `main` `45b6ea96`, `next dev`, measured on the frozen scorecard (`scorecard/README.md`, hashes there; results `scorecard/results/baseline/`; captures `shots/baseline/`).
+
+| Measure | home 390 | home 1440 | bnp 390 | bnp 1440 |
+|---|---|---|---|---|
+| Steps | unmet: 13 sizes across both pages, 7 on one screen | unmet: 18 sizes, 8 on one screen | unmet: 6 on one screen | unmet: 6 on one screen |
+| Cobalt | unmet: 12 light / 11 dark ("products of my own." ×4 words, flag chips, Off the clock dot, Say hello mark and glow) | unmet: 12 / 11 | unmet: 3 / 2 | unmet: 3 / 2 |
+| Inks | unmet: 4 inks (Work pill's light text), 98 job violations | unmet: 4, 103 | unmet: 2 inks (no mid tone), 5 | unmet: 2, 10 |
+| Heading gap | unmet: 29 under a 56 section gap | unmet: 51 under 120 (0.43) | unmet: 22 under 48 | met: 22 under 100.8 |
+| Inside gaps | unmet: section 56 / inside 96 = 0.58× | unmet: 120 / 121.5 = 0.99×; one section gap 276 | unmet: 0.55× | unmet: 0.74×; section gap 100.8, not 120 |
+| Edges | unmet: 8 borders, 9 shadows, 14 radii, 6/6 fields edged | unmet: 8 / 9 / 12, 6/6 | unmet: 2 / 7 / 8, 4/4 | unmet: 2 / 7 / 8, 4/4 |
+| Rules | met: 0 | met: 0 | unmet: 1 (the CPU/GPU underlines, `span.runs__p::after`) | unmet: 1 |
+| Stillness | unmet: 91 movers (header hide, 10 heading parts, plate words, notes, Where I'm headed, Off the clock, Say hello glows) | unmet: 82 | unmet: 30 | unmet: 32 |
+
+Every cell is the same in both themes except the cobalt and shadow counts noted. Report only: length 10.92 screens at 390, 9.89 at 1440 (9.09 reduced motion), Role story 7.29 / 6.47; left edges per screen, median / max, 4 / 14 and 7 / 19 on the homepage, 2 / 8 and 3 / 12 on the Role story. Script gates: no overflow, no console errors, nothing under 13 px, ground AA passes; one stuck-hidden text inside the Threshold picture ("£1,496" on the jar), pre-existing. GATES.md set: lint, tsc, `verify:copy`, `verify:craft`, `verify:type-scale` pass; Playwright 333/10/12 at `chromium-1440-light` and 300/10/45 at `chromium-390-dark`, every failure pre-existing (font-family name under `next dev`, the engine's 1,000-path count within 5 s, two dark contrast runs on `/things-i-make` pages).
+
+**Proof the scorecard discriminates:** the baseline fails every measure production is known to fail; a temporary heading-margin rule flipped Heading gap alone on the homepage at 1440 (51 → 27), then was reverted (`scorecard/README.md`).
+
+**Lead's corrections before the freeze** (run 1's agent chose strict readings that mis-scored three targets; I changed the instrument, re-ran the baseline, re-froze the hashes): a picture's field box is part of its picture, so it is not a Stillness mover (run 1 counted 11); runs of boxed chips, keys and day tiles are frames judged by Edges, not row rules; the Role story's next panel is a field like a picture (a block in Joveen's colour and ink), so its words are exempt and its own box must be bare. Run 1's uncorrected results are in `scorecard/results/baseline-run1-uncorrected/`.
+
+**Readings the targets imply, for Elias at the first checkpoint:** link text is in ink with cobalt as its underline (inks put links in ink, and cobalt text would be a fourth ink); the header's hide-and-return and Say hello's drifting glows are motion on the ground, so they stop unless he waives them; the prose step is 19 px at 390 too (the contract had 18).
 
 ## Rounds
 
 | # | Hypothesis | Result (agent-reported) | Seen by me | Spend | Kept |
 |---|---|---|---|---|---|
+| Run 1 | A ground-only scorecard from the taste probe can score the eight measures and tell the baseline from a fix. | Built `scorecard/` (scorecard, capture, gate list); baseline measured and captured; heading-gap flip proved and reverted; four targets flagged as hard as written. | Captures look right at both sizes and themes. Three of its four flags were scoring readings, not real conflicts; I corrected them (above). Radii at three is meetable if `50%`, `999px` and the 2 px line collapse. | Implementer: 258k tokens, 51 min, 5 scorecard runs, 2 capture runs, 3 Playwright invocations. Lead: 1 scorecard run. | Kept, frozen |
 
 ## Checkpoints
 

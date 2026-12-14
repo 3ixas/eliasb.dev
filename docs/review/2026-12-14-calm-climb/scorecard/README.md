@@ -37,13 +37,14 @@ The ground is everything outside pictures, the Staff pass and objects. In `page.
 |---|---|---|---|
 | `.plate__pic` | a homepage picture's field | `src/app/plates.css` (`.plate__pic`), markup in `src/components/site/work.tsx`, `things-i-make.tsx` | boundary: inside does not count; its own border, box-shadow, radius, motion and box do |
 | `.field` | a Role story scene's field | `src/app/role-story.css` (`.essay .field`), markup `src/components/site/role-story-scenes.tsx` | boundary, as above |
+| `.next-panel` | the Role story's next panel, a block in the next subject's own colour | `src/components/site/story-parts.tsx`, `src/app/story.css` | boundary, as above (added by the Lead after run 1) |
 | `.lanyard`, `.pass-rail` | the stage the Staff pass hangs in (card, lanyard, 3D canvas) | `src/app/pass.css` (`.lanyard`), `src/app/opening.css` / `story.css` (`.opening__rail`, `.story-open__rail`), `src/components/parts/lanyard/` | boundary: its own box counts, nothing in it |
 | `.pass` | the Staff pass, flat and 3D | `src/app/pass.css`, `src/components/parts/staff-pass.tsx` | exempt whole |
 | `.handle` | an object | `src/app/objects.css`, `src/components/parts/turnable.tsx` | exempt whole |
 | `.under` | a drawn back | `src/app/objects.css` | exempt whole |
 | `.say-hello__object` | Say hello's small drawn objects under Résumé, GitHub, LinkedIn | `src/app/say-hello.css`, `src/components/site/say-hello.tsx` | exempt whole |
 
-Only picture fields (`.plate__pic`, `.field`) carry the "own border and box-shadow none" check of Edges. Everything else is ground: the header, the opening's words, section headings and their drawn marks, plate words and their small figures (calendars, keys, the flag route), the notes, rows, Off the clock (photos, covers, the week), the receipt and its sockets, figcaptions, the certificate's paper mat, the next panel, Say hello.
+Only fields (`.plate__pic`, `.field`, `.next-panel`) carry the "own border and box-shadow none" check of Edges. Everything else is ground: the header, the opening's words, section headings and their drawn marks, plate words and their small figures (calendars, keys, the flag route), the notes, rows, Off the clock (photos, covers, the week), the receipt and its sockets, figcaptions, the certificate's paper mat, Say hello.
 
 ## The eight measures (met / unmet, with a number, per page × size × theme)
 
@@ -53,8 +54,8 @@ Only picture fields (`.plate__pic`, `.field`) carry the "own border and box-shad
 4. **Heading gap.** Section headings are visible ground `h2.section-heading` (homepage sections and Say hello; the Role story's chapters and Say hello). Content boxes are visible, non-fixed ground elements with their own text, replaced elements, painted backgrounds or borders, and boundary boxes as wholes. A heading's region is the content after it and before the next heading in document order. Heading gap = the top of the highest region box at or below the heading − the heading's bottom. Section gap = the next heading's top − the region's lowest bottom. Met when every heading gap ≤ 0.25 × the page's smallest section gap.
 5. **Inside gaps.** The region's boxes merged into vertical runs; the gaps between runs below the first content are the inside gaps (the heading gap is excluded). Met when the smallest section gap ≥ 2 × the largest inside gap on the page and, at 1440, every section gap is 120 ± 2.
 6. **Edges.** Visible ground elements and their pseudos: distinct border values (width style colour, sides merged) — at most one, a 1 px solid hairline; distinct box-shadows (focus rings excluded) — at most one; every picture field's own border and box-shadow none; distinct `border-radius` values — at most three, counting every element with a radius (`50%`, `999px` included; "painted" lists those on boxes that draw something, for information).
-7. **Rules.** No visible ground `hr`; no top or bottom border repeated on two or more siblings, checked at the element and up to two ancestors (so `li > a.row` borders count as a run of `li`). Strict: a boxed sibling (all four sides) counts too; "row rules proper" in the number excludes runs of boxes, for information.
-8. **Stillness.** Motion on. Every visible ground element in the viewport (the header wherever it is) and its pseudos: own `opacity`, `transform`, `clip-path`, `filter`, `translate`, `scale`, `rotate`, sampled at each scroll step on entry and once settled. A mover is any element with more than one state while in view. Met at 0. Movers are reported by part: header (hide-and-return), section headings, picture field boxes, the opening, then by section heading (Where I'm headed, Off the clock, ...). On load (unscored): what changed in the first screen in the first 3.2 s.
+7. **Rules.** No visible ground `hr`; no top or bottom border repeated on two or more siblings, checked at the element and up to two ancestors (so `li > a.row` borders count as a run of `li`). A run of fully boxed siblings (chips, keys, day tiles, sockets) is a run of frames, judged by Edges, not a row rule; it is reported as "with boxed runs" for information.
+8. **Stillness.** Motion on. Every visible ground element in the viewport (the header wherever it is) and its pseudos, field boxes excepted (a field is part of its picture, and pictures assemble): own `opacity`, `transform`, `clip-path`, `filter`, `translate`, `scale`, `rotate`, sampled at each scroll step on entry and once settled. A mover is any element with more than one state while in view. Met at 0. Movers are reported by part: header (hide-and-return), section headings, the opening, then by section heading (Where I'm headed, Off the clock, ...). On load (unscored): what changed in the first screen in the first 3.2 s.
 
 ## Report only
 
@@ -70,7 +71,7 @@ Only picture fields (`.plate__pic`, `.field`) carry the "own border and box-shad
 Where a definition was ambiguous on the real page, the strict reading:
 
 1. **Rail as boundary.** The Staff pass's stage (`.lanyard.pass-rail`) is treated like a field: its own box counts, its contents (card, lanyard, canvas) do not.
-2. **Say hello's drawings are objects.** DESIGN.md calls them small drawn objects, so `.say-hello__object` is exempt. Everything else drawn on the ground (section-heading marks, plate figures, receipt sockets, Off the clock photos, the certificate mat, the next panel) is ground.
+2. **Say hello's drawings are objects.** DESIGN.md calls them small drawn objects, so `.say-hello__object` is exempt. The next panel is a field (Lead, after run 1): a block in its subject's own colour with that subject's ink, like a picture field, so its own box counts (and must be bare) and its words do not. Everything else drawn on the ground (section-heading marks, plate figures, receipt sockets, Off the clock photos, the certificate mat) is ground.
 3. **Notes are ground.** The Ship it / Measure / Start-from notes sit beside their pictures, outside the field box, so they count.
 4. **Styles read at the reduced-motion end state.** "At rest" = the reduced-motion end state after a full scroll; motion-on styles are only used for Stillness and stuck-hidden.
 5. **Steps.** Prose = 19 must exist; each named step holds at most one size; anything outside the steps fails. Per-screen is checked per page; the union is per size and theme.
@@ -78,16 +79,16 @@ Where a definition was ambiguous on the real page, the strict reading:
 7. **Section gap** is the smallest gap between consecutive sections on the page (the strictest base for both ratios), measured from the last content box of a section (in document order, the receipt counts before Say hello) to the next heading's top. Say hello's heading counts as a section heading. The opening has no heading, so it is not a pair. At 1440 every section gap must be 120 ± 2.
 8. **Inside gaps** use merged vertical extents, so side-by-side blocks count as one run; the gap is between visible content (a field's box, a text line), not between the wrapping `article`s.
 9. **Edges** counts every radius, painted or not, and every box-shadow on the ground including those on photos and paper mats.
-10. **Rules** counts boxed siblings (the week's days, receipt sockets, keys, rows, chips) as repeated top/bottom borders.
-11. **Stillness** counts picture field boxes, pseudo-elements (the current-section line drawing in), Say hello's glows and the header bar; any state change in view, not only on entry.
+10. **Rules** does not count runs of boxed siblings (the week's days, receipt sockets, keys, rows, chips): a box is a frame, and Edges judges it (Lead, after run 1; run 1's strict reading counted them).
+11. **Stillness** counts pseudo-elements (the current-section line drawing in), Say hello's glows and the header bar; any state change in view, not only on entry. Field boxes are not sampled: a field fading or sliding in is its picture assembling (Lead, after run 1; run 1 counted 11 on the homepage).
 
 ## Baseline
 
-`results/baseline/scorecard.md` (table and detail), `results/baseline/results.json` (raw), captures in `../shots/baseline/`. Measured on `prototype/calm-climb` at `afb5bbc8` (= `main` `45b6ea96` plus the record), `next dev` with `BOARD_FIXTURES=1`, 14 December 2026. 0 of 8 met in six cases; 1 of 8 (Heading gap) on the Role story at 1440.
+`results/baseline/scorecard.md` (table and detail), `results/baseline/results.json` (raw), captures in `../shots/baseline/`. Measured on `prototype/calm-climb` (`src/` = `main` `45b6ea96`), `next dev` with `BOARD_FIXTURES=1`, 14 December 2026, after the Lead's three scoring corrections (next panel as a field, boxed runs out of Rules, field boxes out of Stillness). Homepage: 1 of 8 met (Rules) in all four cases. Role story: 0 of 8 at 390, 1 of 8 (Heading gap) at 1440. Run 1's uncorrected baseline is kept in `results/baseline-run1-uncorrected/`; the flip proof below was run before the corrections and touches none of the measures they changed.
 
 ## Proof it discriminates
 
-**It fails what production is known to fail.** Steps (13 sizes across both pages at 390, 19 at 1440; up to 8 sizes on one homepage screen at 1440), Cobalt ("products of my own." is four cobalt words that cannot be pressed, plus the flag-route chip border, the Off the clock dot, Say hello's envelope mark and glow), Heading gap (48 under a 120 section gap on the homepage at 1440, 0.4), Inside gaps (121.5 px between the Joveen and Optegra pictures against a 120 section gap, 0.99×; production's 100 is article to article, this is picture to picture), Edges (homepage ground at 1440: 8 borders, 9 shadows, 12 radii, all 6 picture fields carrying a box-shadow; the Role story: 2, 7, 8, all 3 fields), Stillness (the section headings assemble: 10 movers among the homepage's headings; 93 to 102 movers in all on the homepage). Inks fail too (four inks on the homepage, the fourth being the Work pill's light text; three on the Role story but 23 to 48 job violations, mostly muted nav links and cobalt link text). Rules fail on the strict reading (12 runs of boxed siblings on the homepage; one real rule run on the Role story, the two `span.runs__p::after` bottom borders); on the narrow reading the homepage has none.
+**It fails what production is known to fail.** Steps (13 sizes across both pages at 390, 19 at 1440; up to 8 sizes on one homepage screen at 1440), Cobalt ("products of my own." is four cobalt words that cannot be pressed, plus the flag-route chip border, the Off the clock dot, Say hello's envelope mark and glow), Heading gap (48 under a 120 section gap on the homepage at 1440, 0.4), Inside gaps (121.5 px between the Joveen and Optegra pictures against a 120 section gap, 0.99×; production's 100 is article to article, this is picture to picture), Edges (homepage ground at 1440: 8 borders, 9 shadows, 12 radii, all 6 picture fields carrying a box-shadow; the Role story: 2, 7, 8, all 3 fields), Stillness (the section headings assemble: 10 movers among the homepage's headings; 93 to 102 movers in all on the homepage). Inks fail too (four inks on the homepage, the fourth being the Work pill's light text; three on the Role story but 23 to 48 job violations, mostly muted nav links and cobalt link text). Rules: the homepage has no row rules (met); the Role story has one run, the two `span.runs__p::after` bottom borders under "CPU" and "GPU" (unmet).
 
 **One small change flips exactly one measure.** A temporary rule appended to `src/app/ground.css`:
 
@@ -125,12 +126,12 @@ A first flip attempt changed only the heading margins and left Off the clock at 
 
 ## Freeze
 
-Frozen 14 December 2026 after run 1. Later rounds run these files unchanged; a changed hash means a changed instrument, which needs the Lead.
+Frozen 14 December 2026 after run 1 and the Lead's corrections. Later rounds run these files unchanged; a changed hash means a changed instrument, which needs the Lead.
 
 | File | SHA-256 |
 |---|---|
-| `scorecard.mjs` | `07ee5d4b139acec54d1f58f7e902bad94a707c08731fe43a6e9b47bcde47ceb4` |
-| `page.js` | `b09b967a9ec2e08a5bb1d0230b55ac247aa2a5f0aa4ce53d407f539fa47dee04` |
+| `scorecard.mjs` | `5392c02b2a7822f4df7108ddba6151094e53fe9d6f0b23a60216c0feda75d42e` |
+| `page.js` | `889253ed35ffac1d8606d542f0c06b0dcf003a40100d706d4e66a6a6638ea8b8` |
 | `cdp.mjs` | `0b2b8910c36ebbfbff7c857ad7a4772e45c2c383a522f67e0ecb4ad490b22042` |
 | `capture.mjs` | `a10ff36716f012b269abaffef17088b541fe078414378106e3d354314964f8e6` |
 

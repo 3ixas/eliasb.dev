@@ -285,9 +285,9 @@ for (const [id, r] of Object.entries(raw)) {
   }
 
   // 7 Rules
-  // strict: any repeated top or bottom border counts, boxed chips included; "proper" = runs whose border is not a full box
+  // a row rule is a repeated top or bottom border that is not part of a full box (boxed chips and keys are frames, judged by Edges); boxed runs are reported for information
   const proper = su.rules.filter((x) => !x.box)
-  s.rules = { met: su.hrs.length === 0 && su.rules.length === 0, number: `${su.hrs.length + su.rules.length} (row rules proper ${su.hrs.length + proper.length})`, hrs: su.hrs, runs: su.rules }
+  s.rules = { met: su.hrs.length === 0 && proper.length === 0, number: `${su.hrs.length + proper.length} (with boxed runs ${su.hrs.length + su.rules.length})`, hrs: su.hrs, runs: su.rules }
 
   // 8 Stillness
   const byPart = {}

@@ -4,8 +4,8 @@
 ;(() => {
   // Inside these boxes nothing counts; the box itself does (its border, box-shadow, radius, motion, geometry).
   // Picture fields, and the Staff pass's rail (the stage its card, lanyard and 3D canvas hang in).
-  const FIELD = '.plate__pic, .field, .lanyard, .pass-rail'
-  const PICTURE = '.plate__pic, .field' // the fields whose own border and box-shadow must be none
+  const FIELD = '.plate__pic, .field, .next-panel, .lanyard, .pass-rail'
+  const PICTURE = '.plate__pic, .field, .next-panel' // the fields whose own border and box-shadow must be none (the next panel is a block in its subject's own colour, so a field)
   // These count nowhere, own box included: the pass itself, objects, drawn backs, Say hello's drawn objects.
   const WHOLE = '.pass, .handle, .under, .say-hello__object'
   const PRESS = 'a[href], button, [role="button"], [role="link"], [role="switch"], input, summary'
@@ -374,7 +374,8 @@
       const vh = innerHeight
       const res = {}
       for (const el of all()) {
-        if (exempt(el)) continue
+        // a field box is part of its picture, and pictures may assemble: boundaries are not sampled for Stillness
+        if (exempt(el) || isBoundary(el)) continue
         if (el instanceof SVGElement && el.tagName.toLowerCase() !== 'svg') continue
         const r = el.getBoundingClientRect()
         // the header is sampled wherever it is, so its hide-and-return shows even while it is out of view
