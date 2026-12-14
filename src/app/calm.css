@@ -1,7 +1,7 @@
 /*
  * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md). The boot script sets `data-v` on the root only
- * for `?v=1`, so `:root[data-v]` is the shared calm base and `:root[data-v="1"]` is Pale fields, with its fields'
- * switch in `data-fields`. Without `data-v` nothing here applies: the baseline is `main` exactly.
+ * for `?v=1`, so `:root[data-v]` is the shared calm base and `:root[data-v="1"]` is the variant: each subject's
+ * picture an object on the page's ground, with no panel. Without `data-v` nothing here applies: the baseline is `main` exactly.
  *
  * Everything here is ground: pictures, the Staff pass and objects keep their insides.
  */
@@ -751,7 +751,7 @@
   --k2v: clamp(0, calc((var(--a, 1) - 0.45) / 0.4), 1);
   --k3v: clamp(0, calc((var(--a, 1) - 0.7) / 0.3), 1);
 }
-/* The object rests in a paper tile and drops in with a small turn. */
+/* The object drops in with a small turn (its contact shadow, below, replaces round 3's paper tile). */
 :root[data-v="1"] body .plate__pic .handle::before {
   content: "";
   position: absolute;
@@ -808,13 +808,6 @@
 :root[data-v="1"] body .plate__pic--threshold[data-asm-state="assembling"] .plate__shot {
   visibility: visible;
 }
-/* BNP Paribas's paths draw across, Today to Horizon; its readout and chip settle last. */
-:root[data-v="1"] body .plate__pic--bnp[data-asm-state="assembling"] .plate__sim {
-  clip-path: inset(-4px calc((1 - var(--k1v)) * 100%) -4px -4px);
-}
-:root[data-v="1"] body .plate__pic--bnp[data-asm-state="assembling"] :is(.readout, .readout-mark) {
-  opacity: var(--k3v);
-}
 :root[data-v="1"] body .plate__pic--flowtime[data-asm-state="assembling"] .dial {
   opacity: var(--k1v);
   translate: 0 calc((1 - var(--k1v)) * 24px);
@@ -828,33 +821,26 @@
   transform: translateY(calc((1 - var(--kr)) * 140%)) rotate(calc((1 - var(--kr)) * -6deg));
 }
 
-/* ---- The field switch: pale tints (default), Take D's own fields (full), or pale in light and full in dark (auto) ---- */
+/* ---- On the ground: no panel. Each picture's one thing sits straight on the page, with its own contact shadow; with no
+   panel, the panel's pointer light goes too (an object carries its own, as BNP Paribas's sheet does) ---- */
 
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic {
+:root[data-v="1"] body .plate__pic {
   --air: none;
   --cast: rgb(0 0 0 / 0.18);
   --glow: rgb(255 255 255 / 0.35);
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
   color: var(--ink);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic::before {
-  background: var(--fc);
-  opacity: var(--t);
+:root[data-v="1"] body .plate__pic::before,
+:root[data-v="1"] body .plate__pic::after {
+  content: none;
 }
-:root[data-v="1"] .plate__pic--bnp { --fc: light-dark(#d6ebe1, #13281f); }
-:root[data-v="1"] .plate__pic--joveen { --fc: light-dark(#e2e2e5, #1e1e23); }
-:root[data-v="1"] .plate__pic--optegra { --fc: light-dark(#d3e4e5, #11292c); }
-:root[data-v="1"] .plate__pic--threshold { --fc: light-dark(#f0e1d2, #2c2219); }
-:root[data-v="1"] .plate__pic--argus { --fc: light-dark(#dce6fb, #141d33); }
-:root[data-v="1"] .plate__pic--flowtime { --fc: light-dark(#ebe2da, #231c17); }
 
-/* Words drawn for a full field's colour take the page's ink on a pale one. */
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic :is(.readout-mark, .jt) {
+/* Words drawn for a field's colour take the page's ink on the ground. */
+:root[data-v="1"] body .plate__pic :is(.readout-mark, .jt) {
   color: inherit;
-}
-/* BNP Paribas's paths take a deep green on the pale green (the canvas draws in its own colour). */
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--bnp :is(canvas, svg) {
-  color: light-dark(#0b6a45, #62d3a2);
 }
 
 /* ---- Where I'm headed: the statement in two inks, each strand a short drawn line ending in a dot ---- */
@@ -1037,22 +1023,22 @@
 
 /* ---- The Role story's scenes follow the field switch ---- */
 
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay :is(.field--bnp, .field--joveen, .field--optegra) {
+:root[data-v="1"] .essay :is(.field--bnp, .field--joveen, .field--optegra) {
   --fi: var(--ink);
   --fi2: var(--prose);
   --panel-ink: var(--ink);
   --solid: var(--ink);
   --soft: color-mix(in srgb, var(--ink) 62%, var(--field));
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay .field--bnp {
+:root[data-v="1"] .essay .field--bnp {
   --field: light-dark(#d6ebe1, #13281f);
   --hi: var(--ink);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay .field--joveen {
+:root[data-v="1"] .essay .field--joveen {
   --field: light-dark(#e2e2e5, #1e1e23);
   --hi: var(--cobalt);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay .field--optegra {
+:root[data-v="1"] .essay .field--optegra {
   --field: light-dark(#d3e4e5, #11292c);
   --hi: light-dark(#07535b, #7fe3d8);
 }
@@ -1187,10 +1173,10 @@
 
 /* ---- One focal point per field: the tile and one main thing, with generous margin ---- */
 
-/* The object tile: about 56 px at 1440 and 44 px on a phone, with a softer shadow. The button is the tile, so its tap
-   area is the tile's. */
+/* The brass object rests on the ground beside its picture's object, like a thing on the same desk: about 46 px at 1440
+   and 44 on a phone, with its own contact shadow and no tile. Its button is its tap area. */
 :root[data-v="1"] {
-  --tile-size: 56px;
+  --tile-size: 46px;
   --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px -6px rgb(0 0 0 / 0.18);
 }
 :root[data-v="1"][data-lights="on"]:not([data-theme="light"]),
@@ -1207,10 +1193,14 @@
   height: var(--tile-size);
 }
 :root[data-v="1"] body .plate__pic > .handle::before {
-  inset: 0;
+  inset: auto 8% -5px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0));
+  box-shadow: none;
 }
 :root[data-v="1"] body .plate__pic > .handle .handle__obj {
-  inset: calc(var(--tile-size) * 0.16);
+  inset: 0;
 }
 :root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
   top: clamp(16px, var(--y, 14px), calc(100% - var(--tile-size) - 16px));
@@ -1276,19 +1266,7 @@
   font-weight: 500;
   transform: none;
 }
-:root[data-v="1"]:is([data-fields="full"], [data-fields="auto"][data-lights="on"]:not([data-theme="light"]), [data-fields="auto"][data-theme="dark"]) body .plate__pic--joveen .jt {
-  color: #f4f4f2;
-}
 
-/* BNP Paribas: the paths and their small readout; the endpoints' dots at the horizon are small (the canvas reads
-   --dot-most). */
-:root[data-v="1"] body .plate__pic--bnp .plate__sim {
-  --dot-most: 1.2;
-}
-/* Its readout is small and unweighted beside the paths. */
-:root[data-v="1"] body .plate__pic--bnp .readout dd {
-  font-weight: 500;
-}
 /* A stale tick says so in a hairline, not a black pill. */
 :root[data-v="1"] body .plate__pic--argus [data-stale] .tag__age {
   background: none;
@@ -1296,10 +1274,11 @@
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
-/* Threshold: the jar, in the middle of its field, carrying the surplus and the goal. */
+/* Threshold: the jar, in the middle of its place, carrying the surplus and the goal, with its contact shadow. */
 :root[data-v="1"] body .plate__pic .jar {
   inset: 12% auto 10% calc(50% - 9%);
   width: 18%;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.12));
 }
 @media (max-width: 720px) {
   :root[data-v="1"] body .plate__pic .jar {
@@ -1476,9 +1455,6 @@
   background: none;
   color: inherit;
 }
-:root[data-v="1"]:is([data-fields="full"], [data-fields="auto"][data-lights="on"]:not([data-theme="light"]), [data-fields="auto"][data-theme="dark"]) body .plate__pic--argus .stream__src {
-  color: #060a14;
-}
 
 /* Threshold's link reads in the interface face at the small step, in grey. */
 :root[data-v="1"] body .link__url {
@@ -1557,23 +1533,6 @@
 
 /* ======== Pale fields, the last loud parts (run 10) ======== */
 
-/* ---- BNP Paribas: fainter walks, so the price and readout lead; "One price" on a backing in the field's colour; the
-   tile in the field's bottom right corner like every other, the plot ending short of it ---- */
-
-/* The canvas reads both: a registered colour resolves the field's light-dark() to the colour it paints. */
-@property --price-back {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--bnp canvas {
-  --walk-ink: 0.55;
-  --price-back: var(--fc);
-}
-:root[data-v="1"] body .plate__pic--bnp .plate__sim {
-  right: calc(var(--tile-size) + 24px);
-}
-
 /* ---- Joveen: the field's one caption, its page-load figure with its own label, set like BNP's readout ---- */
 
 :root[data-v="1"] body .plate__pic .jt {
@@ -1594,24 +1553,24 @@
 /* ---- Flowtime: in a pale field the dial has a light face (the page's ground), ink ticks, its focus arc in the
    subject's terracotta and a small shadow, so it no longer outweighs the words. Full fields keep the dark face. ---- */
 
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial {
+:root[data-v="1"] body .plate__pic--flowtime .dial {
   --dial-arc: light-dark(#b0623c, #e0a07c);
   filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.12));
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial__face {
+:root[data-v="1"] body .plate__pic--flowtime .dial__face {
   fill: var(--page);
   stroke: color-mix(in srgb, var(--ink) 14%, transparent);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial line {
+:root[data-v="1"] body .plate__pic--flowtime .dial line {
   stroke: color-mix(in srgb, var(--ink) 28%, transparent);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial :is(line.is-b, .dial__hand) {
+:root[data-v="1"] body .plate__pic--flowtime .dial :is(line.is-b, .dial__hand) {
   stroke: var(--ink);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial line.is-f {
+:root[data-v="1"] body .plate__pic--flowtime .dial line.is-f {
   stroke: var(--dial-arc);
 }
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--flowtime .dial__hub {
+:root[data-v="1"] body .plate__pic--flowtime .dial__hub {
   fill: var(--dial-arc);
   stroke: var(--page);
 }
