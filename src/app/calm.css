@@ -449,6 +449,9 @@
 }
 :root[data-v] .otc__day[aria-checked="true"]::after {
   content: "";
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 2.5px);
   width: 5px;
   height: 5px;
   border-radius: var(--r-pill);
@@ -772,9 +775,8 @@
 }
 :root[data-v="1"] body .plate__pic[data-asm-state="assembling"] > .handle {
   opacity: var(--k2v);
-  translate: 0 calc((1 - var(--k2v)) * -46px);
-  rotate: calc((1 - var(--k2v)) * -24deg);
-  scale: calc(0.7 + 0.3 * var(--k2v));
+  translate: 0 calc((1 - var(--k2v)) * -28px);
+  rotate: calc((1 - var(--k2v)) * -14deg);
 }
 /* Focused, the object's dark halo is drawn over its tile, so the white ring still stands out. */
 :root[data-v="1"] body .plate__pic .handle:focus-visible::after {
@@ -790,13 +792,52 @@
   top: clamp(20px, var(--y, 14px), calc(100% - 82px));
   left: clamp(20px, var(--x, calc(100% - 74px)), calc(100% - 82px));
 }
-/* The screen rises from the bottom edge, cropped by it. */
-:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] .plate__shot {
-  translate: 0 calc((1 - var(--k1v)) * 110%);
+/* One grammar for every field's build, so each frame on the way reads as a calm picture: the field itself stays put
+   at its own size (Take D's whole-picture clips, fades and turns are off), and the stand-ins Take D drew while a picture
+   came together (BNP's project cells, Joveen's loading skeleton, Optegra's fog, Threshold's slices and sun, Flowtime's
+   dark sweep) give way to the real parts arriving at their own size and place. */
+:root[data-v="1"] body .plate__pic {
+  container-type: inline-size;
 }
-/* BNP Paribas's readout and chip settle last. */
+:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] {
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] :is(.asm-cells, .jl, .opt-fog, .asm-sun, .thr-slices, .asm-sweep) {
+  display: none;
+}
+/* The screen rises from below the field's bottom edge, at its final size and inset, cropped by the edge (a field is
+   never taller than 90% of its width). */
+:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] .plate__shot {
+  visibility: visible;
+  translate: 0 calc((1 - var(--k1v)) * 90cqw);
+}
+:root[data-v="1"] body .plate__pic--argus[data-asm-state="assembling"] .plate__shot {
+  opacity: 1;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 30px));
+}
+:root[data-v="1"] body .plate__pic--threshold[data-asm-state="assembling"] .plate__shot {
+  visibility: visible;
+}
+/* BNP Paribas's paths draw across, Today to Horizon; its readout and chip settle last. */
+:root[data-v="1"] body .plate__pic--bnp[data-asm-state="assembling"] .plate__sim {
+  clip-path: inset(-4px calc((1 - var(--k1v)) * 100%) -4px -4px);
+}
 :root[data-v="1"] body .plate__pic--bnp[data-asm-state="assembling"] :is(.readout, .readout-mark) {
   opacity: var(--k3v);
+}
+/* Optegra's trial lens waits at its place on the screen and settles with the live parts. */
+:root[data-v="1"] body .plate__pic--optegra[data-asm-state="assembling"] .opt-lens {
+  opacity: var(--k3v);
+  transform: translate(var(--lens-x), var(--lens-y));
+}
+:root[data-v="1"] body .plate__pic--optegra[data-asm-state="assembling"] .opt-lens svg {
+  transform: rotate(-14deg);
+}
+:root[data-v="1"] body .plate__pic--flowtime[data-asm-state="assembling"] .dial {
+  opacity: var(--k1v);
+  translate: 0 calc((1 - var(--k1v)) * 24px);
 }
 
 /* Argus Risk's three tickers are dealt along the bottom, last. */
@@ -907,6 +948,7 @@
 /* ---- Off the clock: the days as words, the chosen one with an ink dot under it ---- */
 
 :root[data-v="1"] body .otc .otc__day.otc__day.otc__day {
+  position: relative;
   border: 0;
   background: none;
   min-height: 56px;
@@ -915,7 +957,7 @@
   background: none;
   outline: 0;
 }
-:root[data-v="1"] body .otc__day[aria-checked="true"]:focus-visible {
+:root[data-v="1"] body .otc .otc__day.otc__day:focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
@@ -994,6 +1036,11 @@
   display: none;
 }
 :root[data-v="1"] body .say-hello__thing .say-hello__word {
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
   text-decoration: underline;
   text-decoration-color: var(--cobalt);
   text-decoration-thickness: 1.5px;
@@ -1031,4 +1078,105 @@
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay .field--optegra {
   --field: light-dark(#d3e4e5, #11292c);
   --hi: light-dark(#07535b, #7fe3d8);
+}
+
+/* ---- Off the clock at 1440: the photo on the left; today's workout and the week, the two covers, then the GitHub year
+   and what I'm building now on the right, evenly spaced; history on its own row beneath the photo ---- */
+
+@media (min-width: 1025px) {
+  :root[data-v="1"] body .otc {
+    grid-template-rows: auto auto 1fr auto;
+  }
+  :root[data-v="1"] body .otc .otc__run {
+    grid-column: 1 / 6;
+    grid-row: 1 / 4;
+  }
+  :root[data-v="1"] body .otc .otc__train {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    padding-top: 0;
+  }
+  :root[data-v="1"] body .otc .otc__cover--reading {
+    grid-column: 7 / 10;
+    grid-row: 2;
+  }
+  :root[data-v="1"] body .otc .otc__cover--film {
+    grid-column: 10 / 13;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  :root[data-v="1"] body .otc .otc__gh {
+    grid-column: 7 / 13;
+    grid-row: 3;
+    align-self: start;
+  }
+  :root[data-v="1"] body .otc .otc__hist {
+    grid-column: 1 / 9;
+    grid-row: 4;
+  }
+}
+
+/* The covers share the run photo's frame: a paper well, a faint ring, one soft shadow. */
+:root[data-v="1"] body .otc .otc__cover-img {
+  margin: 5px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 5px var(--tile), 0 0 0 6px rgb(0 0 0 / 0.06), 0 12px 24px -12px rgb(0 0 0 / 0.4);
+}
+:root[data-v="1"] body .otc .otc__media {
+  align-items: center;
+}
+
+/* Fewer boxes: the history's date is words on the ground (still pressable, with the site's ring). */
+:root[data-v="1"] body .otc .leaf {
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The visit's receipt on its own quiet line under history, its sockets standing on the words' baseline. */
+:root[data-v="1"] body .receipt {
+  align-items: baseline;
+  margin-top: var(--inside-gap);
+}
+:root[data-v="1"] body .receipt .receipt__part {
+  align-items: baseline;
+}
+:root[data-v="1"] body .receipt .sockets {
+  align-self: baseline;
+}
+:root[data-v="1"] body .receipt .sockets i {
+  width: 20px;
+  height: 20px;
+  vertical-align: baseline;
+}
+
+/* ---- Threshold's notes at 1440: each on the top of its own note, the title sitting on its body ---- */
+
+@media (min-width: 1025px) {
+  :root[data-v="1"] body .note--d {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+}
+
+/* Threshold's jar on a phone names the monthly surplus once. */
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic .jar__fill:last-child s {
+    visibility: hidden;
+  }
+}
+
+/* ---- The pass hangs from above, with no rule across the column ---- */
+
+:root[data-v="1"] .pass-rail {
+  border-top: 0;
+}
+
+/* ---- Focus rings that hold 3:1 on every field ---- */
+
+/* New event keeps its own near-black ring and gains a second, in the page's ink, between it and the button, so one of
+   the two stands out on a pale field and a full one, in light and dark. */
+:root[data-v="1"] body .key--field:focus-visible {
+  box-shadow: 0 0 0 3px var(--ink);
 }
