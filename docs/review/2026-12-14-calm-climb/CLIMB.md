@@ -106,4 +106,10 @@ Elias, in his words: "This is much better. We're moving in the right direction, 
 
 My reading: the calm is settled; the target moves from quiet to crafted. The staff pass is the bar: every field must be an object made with that much detail and thought, not a tinted rectangle with a screenshot on it.
 
+**Allowance, in his words:** "We shouldn't look for capping the runs that we have. There is no cap for this; we continue going. We're in pursuit of greatness. This is as much your site as it is mine. We, not just I, but we need to make this the best site possible.  We shouldn't restrict ourselves and put it in a box and think, okay, put the end point here, we reach it and we're fine. The end point is to infinity. We need to keep going and keep pushing until this personal site is objectively the best in the world. That's what the basis is here. We're not trying to improve it slightly, we're trying to make it the best, number one"
+
+**Board first:** "Board first (Recommended)".
+
+My reading: the 12-run allowance is lifted; runs continue one at a time under the same 8 GB rules, each judged against the staff pass's craft as well as the scorecard. Round 4 starts with a board of the six fields as crafted objects for his approval; no build run before his yes.
+
 ## Routing
