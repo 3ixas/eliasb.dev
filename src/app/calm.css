@@ -790,6 +790,14 @@
   opacity: var(--k3v);
 }
 
+/* Argus Risk's three tickers are dealt along the bottom, last. */
+:root[data-v="1"] body .plate__pic--argus .stream__tags li {
+  --kr: clamp(0, calc((var(--a, 1) - 0.7 - var(--d, 0) * 0.08) / 0.14), 1);
+}
+:root[data-v="1"] body .plate__pic--argus[data-asm-state="assembling"] .stream__tags li {
+  transform: translateY(calc((1 - var(--kr)) * 140%)) rotate(calc((1 - var(--kr)) * -6deg));
+}
+
 /* ---- The field switch: pale tints (default), Take D's own fields (full), or pale in light and full in dark (auto) ---- */
 
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic {

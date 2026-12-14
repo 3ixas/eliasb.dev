@@ -1,6 +1,6 @@
 /**
  * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md): the boot script sets `data-v` on the root for
- * `?v=1|2|3`. Under a variant only pictures assemble; everything else on the ground is still, in its end state. A
+ * `?v=1`. Under a variant only pictures assemble; everything else on the ground is still, in its end state. A
  * picture is a field, the pass, an object, or anything marked `data-picture` (Where I'm headed's strands, Off the clock's
  * photos, covers, week, day and year).
  */
