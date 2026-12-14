@@ -58,6 +58,10 @@ Research: Mobbin sections (queries: personal portfolio hero; design studio selec
 
 Mobbin references cited: Tash https://mobbin.com/sites/sections/6cf6cc6f-dac2-49e8-88d5-fb0880b038a9 and .../5f712f89-caf4-4911-8029-016956b4d385; metic. .../b68d8301-34c1-4717-83f4-c670e388828f, .../613ca301-1276-4a89-ba1c-c68549f1240c, .../44b198b5-3566-4296-9d4c-abb6b93abc02; Trawelt .../f39cc6bc-f8ec-442b-a2f0-f608b07ac8d9; Varsity .../8c71292e-b18a-44c7-85ea-fc2d216fc3d0; Runway .../754769a3-efe7-48cb-98bb-547e66bfdfee; Vucko .../36788c35-ccf2-4dbc-9d78-c50f957db84a; Seasats .../8f592ead-9c02-4ba0-97f9-ee57bb1bd6a2.
 
+Elias, by question dialog on the board: build all three ("Build all three (Recommended)"); the Working sheet may use a third face, a mono ("Allow it in v2 (Recommended)").
+
+Instrument change for round 2 (Lead): `[data-picture]` opt-in for added pictures, and **Assembly reverses** reported and held like a gate (scorecard README, "Freeze"). Baseline reads one-way: 33 / 0 and 17 / 0.
+
 ## Checkpoints
 
 - **Checkpoint 1 (14 December 2026, Elias, on the preview at `390f17b`, by question dialog).** Asked: which variant to carry forward; strands and Off the clock still or assembling; the opening's word-by-word arrival; the header (scrolls away, or fixed and hiding as a Stillness waiver).

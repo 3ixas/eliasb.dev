@@ -98,6 +98,8 @@ await withPage(async (send, events, errors) => {
     record(await evaluate(send, '__sc.sample()'))
     opRecord(await evaluate(send, '__sc.textOpacity()'))
     const step = Math.round(vh / 3)
+    const asmDown = new Map() // y -> { path: --a }
+    const ys = []
     for (let y = step; y <= H + step; y += step) {
       await evaluate(send, `scrollTo(0, ${Math.min(y, H)})`)
       await sleep(70)
@@ -105,6 +107,8 @@ await withPage(async (send, events, errors) => {
       await sleep(650)
       record(await evaluate(send, '__sc.sample()'))
       opRecord(await evaluate(send, '__sc.textOpacity()'))
+      ys.push(Math.min(y, H))
+      asmDown.set(Math.min(y, H), await evaluate(send, '__sc.assembly()'))
       header.push(await evaluate(send, `(() => { const b = document.querySelector('.site-header__bar') || document.querySelector('header.site-header'); if (!b) return ''; const cs = getComputedStyle(b); return 'bar opacity ' + cs.opacity + ', transform ' + cs.transform })()`))
       if (y >= H) break
     }
@@ -113,6 +117,22 @@ await withPage(async (send, events, errors) => {
     await sleep(800)
     record(await evaluate(send, '__sc.sample()'))
     const headerAfterUp = await evaluate(send, `(() => { const b = document.querySelector('.site-header__bar') || document.querySelector('header.site-header'); if (!b) return ''; const cs = getComputedStyle(b); return 'bar opacity ' + cs.opacity + ', transform ' + cs.transform })()`)
+    // the way back up, at the same positions: does every assembly come apart again where it was apart on the way down?
+    const asmUp = new Map()
+    for (const y of [...ys].reverse()) {
+      await evaluate(send, `scrollTo(0, ${y})`)
+      await sleep(720)
+      asmUp.set(y, await evaluate(send, '__sc.assembly()'))
+    }
+    const asmPaths = new Set([...asmDown.values()].flatMap((m) => Object.keys(m)))
+    const assembly = [...asmPaths].map((p) => {
+      const down = ys.map((y) => asmDown.get(y)[p] ?? 1)
+      const up = ys.map((y) => asmUp.get(y)?.[p] ?? 1)
+      const moves = Math.max(...down) - Math.min(...down) > 0.2
+      const misses = ys.filter((y, i) => Math.abs(down[i] - up[i]) > 0.05).length
+      return { path: p, moves, reverses: moves && misses === 0, misses, minUp: Math.min(...up) }
+    })
+    const pictures = await evaluate(send, '__sc.pictures()')
     const Hmotion = await evaluate(send, 'document.documentElement.scrollHeight')
     const overflowMotion = await evaluate(send, '({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })')
     const moverPaths = [...series].filter(([, v]) => v.size > 1).map(([k]) => k)
@@ -128,6 +148,8 @@ await withPage(async (send, events, errors) => {
       static: st,
       length: { reducedScreens: Math.round((st.H / vh) * 100) / 100, motionScreens: Math.round((Hmotion / vh) * 100) / 100, reducedH: st.H, motionH: Hmotion },
       overflowMotion,
+      assembly,
+      pictures,
       movers: moverPaths.map((p) => ({ path: p, ...desc[p], states: series.get(p).size })),
       header: { steps: [...new Set(header)], afterUp: headerAfterUp },
       loadMoves: loadMoves.map((m) => ({ ...m, ...desc[m.path] })),
@@ -302,6 +324,11 @@ for (const [id, r] of Object.entries(raw)) {
     onLoad: Object.fromEntries(Object.entries(loadParts).map(([k, v]) => [k, { n: v.length, examples: v.slice(0, 6) }])),
   }
 
+  // Assembly reverses (Elias, checkpoint 1): reported beside the eight, held like a gate from round 2
+  const asm = r.assembly || []
+  const moving = asm.filter((a) => a.moves)
+  s.assembly = { met: moving.length > 0 && moving.every((a) => a.reverses), moving: moving.length, reversing: moving.filter((a) => a.reverses).length, oneWay: moving.filter((a) => !a.reverses).map((a) => `${a.path} (${a.misses} positions)`), pictures: r.pictures || [] }
+
   // Report-only
   const lefts = []
   for (let y = 0; y < r.static.H; y += vh) {
@@ -340,6 +367,7 @@ md += `\n## Report only\n\n| | ${ids.join(' | ')} |\n|---|${ids.map(() => '---')
 md += `| Length, motion (screens) | ${ids.map((i) => score[i].report.length.motionScreens).join(' | ')} |\n`
 md += `| Length, reduced (screens) | ${ids.map((i) => score[i].report.length.reducedScreens).join(' | ')} |\n`
 md += `| Left edges per screen, median / max | ${ids.map((i) => score[i].report.leftEdges.median + ' / ' + score[i].report.leftEdges.max).join(' | ')} |\n`
+md += `| Assembly reverses (moving / reversing) | ${ids.map((i) => (score[i].assembly.met ? 'met ' : 'NOT ') + score[i].assembly.moving + ' / ' + score[i].assembly.reversing).join(' | ')} |\n`
 md += `\n## Gates\n\n| | ${ids.join(' | ')} |\n|---|${ids.map(() => '---').join('|')}|\n`
 for (const gk of ['theme', 'overflow', 'consoleErrors', 'stuckHidden', 'under13', 'contrastAA']) md += `| ${gk} | ${ids.map((i) => { const x = score[i].gates[gk]; return (x.ok ? 'ok' : 'FAIL') + (x.n ? ' (' + x.n + ')' : x.errors?.length ? ' (' + x.errors.length + ')' : '') }).join(' | ')} |\n`
 md += '\n## Detail\n'
@@ -355,6 +383,7 @@ for (const i of ids) {
   md += `- **Edges**: borders ${s.edges.borders.map((b) => `${b.value} ×${b.n} [${b.sels.slice(0, 2).join(', ')}]`).join('; ') || 'none'}; shadows ${s.edges.shadows.map((b) => `${b.value} ×${b.n} [${b.sels.slice(0, 2).join(', ')}]`).join('; ') || 'none'}; radii ${s.edges.radii.map((b) => `${b.value} ×${b.n}`).join(', ') || 'none'} (painted: ${s.edges.radiiPainted.join(', ') || 'none'}); fields ${s.edges.fieldEdges.map((f) => `${f.sel}: border ${f.border}, shadow ${f.boxShadow.slice(0, 60)}`).join('; ')}\n`
   md += `- **Rules**: ${s.rules.hrs.length} hr; runs ${s.rules.runs.map((x) => `${x.parent} ${x.side} ×${x.siblings} (${x.rel}, ${x.value})`).join('; ') || 'none'}\n`
   md += `- **Stillness**: ${Object.entries(s.stillness.byPart).map(([k, v]) => `${k} ${v.n} [${v.examples.slice(0, 3).join(', ')}]`).join('; ') || 'none'}; header states while scrolling ${s.stillness.header.steps.length}, after scrolling up ${s.stillness.header.afterUp}\n`
+  md += `- **Assembly**: ${s.assembly.moving} moving, ${s.assembly.reversing} reversing${s.assembly.oneWay.length ? '; one way: ' + s.assembly.oneWay.slice(0, 6).join('; ') : ''}; data-picture: ${s.assembly.pictures.map((x) => x.sel.split('/').slice(-2).join('/') + ' (' + x.text + ' chars)').join(', ') || 'none'}\n`
   md += `- **On load (unscored)**: ${Object.entries(s.stillness.onLoad).map(([k, v]) => `${k} ${v.n} [${v.examples.slice(0, 3).join(', ')}]`).join('; ') || 'nothing'}\n`
   const gt = s.gates
   md += `- **Gates**: theme ${gt.theme.page}; overflow ${gt.overflow.scrollWidth}/${gt.overflow.clientWidth}; console ${gt.consoleErrors.errors.map((e) => e.level + ': ' + e.text.slice(0, 120)).join(' | ') || 'clean'} (${gt.consoleErrors.warnings} warnings); stuck ${gt.stuckHidden.examples.map((x) => x.sel).join(', ') || 'none'}; under 13 px ${gt.under13.examples.join('; ') || 'none'}; AA ${gt.contrastAA.fails.join('; ') || 'all pass'}\n`

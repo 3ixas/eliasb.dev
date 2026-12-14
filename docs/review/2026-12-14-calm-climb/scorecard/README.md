@@ -128,10 +128,15 @@ A first flip attempt changed only the heading margins and left Off the clock at 
 
 Frozen 14 December 2026 after run 1 and the Lead's corrections. Later rounds run these files unchanged; a changed hash means a changed instrument, which needs the Lead.
 
+Re-frozen 14 December 2026 before round 2, by the Lead, for Elias's checkpoint 1 move (assembly scrubs with scroll and reverses on the way up; the strands and Off the clock count as pictures):
+
+- `[data-picture]` joins the picture fields (`FIELD`, `PICTURE`): a picture a variant adds is exempt inside and must be bare at its own box, like any field. Each is listed in the detail with its text length, so a ground block marked as a picture shows.
+- **Assembly reverses**, reported beside the eight: every `[data-asm]` element's `--a` (as ScrollAssembly writes it; 1 when unwritten) is read at each scroll position on the way down and again at the same positions on the way up, after the same settle. An element *moves* when its `--a` spans more than 0.2 on the way down; it *reverses* when every position agrees within 0.05. Met when at least one moves and all that move reverse. So assembly must run through `[data-asm]` and `--a` (the canonical module), not a parallel mechanism. Baseline: home 1440 light 33 moving / 0 reversing; Role story 390 light 17 / 0 (`results/r2-probe-v0`).
+
 | File | SHA-256 |
 |---|---|
-| `scorecard.mjs` | `5392c02b2a7822f4df7108ddba6151094e53fe9d6f0b23a60216c0feda75d42e` |
-| `page.js` | `889253ed35ffac1d8606d542f0c06b0dcf003a40100d706d4e66a6a6638ea8b8` |
+| `scorecard.mjs` | `0f207e935a960299175a6b73b41f48702147d327dc44262b0136ae5c70f1cc07` |
+| `page.js` | `2c3986296761ec7067d542de8b66ceacc3d863f3afe88de4bc86b438c0299dce` |
 | `cdp.mjs` | `0b2b8910c36ebbfbff7c857ad7a4772e45c2c383a522f67e0ecb4ad490b22042` |
 | `capture.mjs` | `a10ff36716f012b269abaffef17088b541fe078414378106e3d354314964f8e6` |
 

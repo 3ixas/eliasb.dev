@@ -4,8 +4,8 @@
 ;(() => {
   // Inside these boxes nothing counts; the box itself does (its border, box-shadow, radius, motion, geometry).
   // Picture fields, and the Staff pass's rail (the stage its card, lanyard and 3D canvas hang in).
-  const FIELD = '.plate__pic, .field, .next-panel, .lanyard, .pass-rail'
-  const PICTURE = '.plate__pic, .field, .next-panel' // the fields whose own border and box-shadow must be none (the next panel is a block in its subject's own colour, so a field)
+  const FIELD = '.plate__pic, .field, .next-panel, .lanyard, .pass-rail, [data-picture]'
+  const PICTURE = '.plate__pic, .field, .next-panel, [data-picture]' // [data-picture] marks a picture a variant adds (the strands, Off the clock, a stage), reported by name and text length so it cannot hide ground; the fields whose own border and box-shadow must be none (the next panel is a block in its subject's own colour, so a field)
   // These count nowhere, own box included: the pass itself, objects, drawn backs, Say hello's drawn objects.
   const WHOLE = '.pass, .handle, .under, .say-hello__object'
   const PRESS = 'a[href], button, [role="button"], [role="link"], [role="switch"], input, summary'
@@ -414,6 +414,17 @@
       return out
     },
     // Effective opacity of every text element in the viewport (ground and exempt), for "nothing stuck hidden".
+    // Round 2 (Elias, checkpoint 1): assembly scrubs with scroll and reverses on the way up. Every [data-asm] element's --a
+    // as ScrollAssembly wrote it (1 when nothing is written), keyed by path, read at the same scroll positions down and up.
+    assembly: () => {
+      const out = {}
+      for (const el of document.querySelectorAll('[data-asm]')) {
+        const v = el.style.getPropertyValue('--a')
+        out[path(el)] = v === '' ? 1 : Math.round(parseFloat(v) * 1000) / 1000
+      }
+      return out
+    },
+    pictures: () => [...document.querySelectorAll('[data-picture]')].map((el) => ({ sel: path(el), text: (el.innerText || '').trim().length })),
     textOpacity: () => {
       const vh = innerHeight
       const res = {}
