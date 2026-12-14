@@ -9,6 +9,7 @@ import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unreal
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
+import { calmVariant } from "@/components/parts/calm";
 
 /*
  * Things I make's working parts (DESIGN.md "Pictures"; Take D 5): Threshold's link that builds a part at a time, Argus
@@ -74,8 +75,10 @@ export function ThresholdFrame({ className, id, children }: { className: string;
       // edge left District a few pixels of scroll.
       // Past halfway the answer holds even as the picture drifts apart on its way out (calm climb, variant 1), so the jar
       // stays full while the picture leaves and as it gathers again on the way back.
-      const whole = picture.dataset.asmState === "whole" || p >= 0.5;
-      setStep(!whole || p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
+      // Under a variant the answer comes a little sooner (0.45), so it shows for long enough before the picture leaves.
+      const answer = calmVariant() > 0 ? 0.45 : 0.5;
+      const whole = picture.dataset.asmState === "whole" || p >= answer;
+      setStep(!whole || p < 0.3 ? 0 : p < answer ? 1 : 2);
     };
     const watcher = new MutationObserver(read);
     watcher.observe(article, { attributes: true, attributeFilter: ["style"] });
