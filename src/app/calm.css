@@ -1681,3 +1681,27 @@
 :root[data-v="1"] .site-header__tools {
   flex-shrink: 0;
 }
+
+/* ---- Where I'm headed: a pressed end still lights its phrase and its noun in the strand's colour (the two-ink rule
+   had pinned both to their rest inks, so pressing changed nothing on the statement). The ground's ink rule for whatever
+   can be pressed is the strongest selector on the page, so the lit state, a moment's answer to a press, says so. */
+:root[data-v="1"] body :is(.headed__lead[data-lit="0"] [data-s="0"], .headed__lead[data-lit="1"] [data-s="1"], .headed__lead[data-lit="2"] [data-s="2"]),
+:root[data-v="1"] body :is(.headed__lead[data-lit="0"] [data-s="0"], .headed__lead[data-lit="1"] [data-s="1"], .headed__lead[data-lit="2"] [data-s="2"]) * {
+  color: var(--sc) !important;
+}
+
+/* ---- Off the clock in forced colours: the chosen day is filled in the system's highlight, apart from the rest, whose
+   hairlines are all the same there ---- */
+
+@media (forced-colors: active) {
+  :root[data-v="1"] body .otc .otc__day.otc__day.otc__day[aria-checked="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root[data-v="1"] body .otc__day[aria-checked="true"] :is(.otc__week-day, .otc__week-cue) {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+}
