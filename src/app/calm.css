@@ -1679,8 +1679,8 @@
   min-width: 0;
   white-space: normal;
 }
-:root[data-v="1"] .site-header__tools {
-  flex-shrink: 0;
+:root[data-v="1"] .greeting__words > span {
+  align-self: center;
 }
 
 /* ---- Where I'm headed: a pressed end still lights its phrase and its noun in the strand's colour (the two-ink rule
@@ -1705,4 +1705,24 @@
     forced-color-adjust: none;
     color: HighlightText;
   }
+}
+
+/* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its
+   input keeps its 44 px height for the tap) ---- */
+
+:root[data-v="1"] body .flow__range::-webkit-slider-runnable-track {
+  height: 4px;
+}
+:root[data-v="1"] body .flow__range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+:root[data-v="1"] body .flow__range::-moz-range-track {
+  height: 4px;
+}
+:root[data-v="1"] body .flow__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
 }
