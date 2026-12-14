@@ -510,7 +510,8 @@
 }
 :root:is([data-v="2"], [data-v="3"]) .things__rows {
   gap: 0;
-  margin-top: 0;
+  /* The first row's padding is its hover tint's room, not a gap: its words sit an inside gap under the picture. */
+  margin-top: -14px;
 }
 @media (hover: hover) and (pointer: fine) {
   :root:is([data-v="2"], [data-v="3"]) body .things__rows .row:hover {
