@@ -147,7 +147,9 @@ function paint(canvas: HTMLCanvasElement, run: Simulation, count: number, stats:
     for (const end of ends) counts[Math.min(bands - 1, Math.max(0, Math.floor(clamp01(end / SIM.height) * bands)))]++;
     const per = done > 300 ? 10 : done > 60 ? 2 : 1;
     const bandH = plotH / bands;
-    const radius = Math.max(1, Math.min(3, bandH / 2 - 1));
+    // A page may ask for smaller dots (`--dot-most`, the calm climb's quiet fields); otherwise up to 3 px.
+    const most = Number.parseFloat(style.getPropertyValue("--dot-most")) || 3;
+    const radius = Math.max(1, Math.min(most, bandH / 2 - 1));
     context.globalAlpha = 0.85;
     context.fillStyle = ink;
     counts.forEach((inBand, band) => {

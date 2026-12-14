@@ -152,12 +152,13 @@
   font-size: var(--type-prose);
 }
 
-/* Pressed and chosen states take an ink outline on a tint rather than an ink fill, so their words stay in the three inks. */
-:root[data-v] :is(.otc__day[aria-checked="true"], .key[aria-pressed="true"]) {
-  background: var(--tint);
+/* Pressed and chosen states take an ink hairline and no fill, so their words stay in the three inks. The hairline is an
+   outline over the control's own hairline border, so the page keeps one border value; focused, the focus ring takes it. */
+:root[data-v] :is(.otc__day[aria-checked="true"], .key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
+  background: none;
   color: var(--ink);
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
 }
 :root[data-v] .otc__day[aria-checked="true"] .otc__week-day {
   color: var(--muted);
@@ -442,20 +443,9 @@
 /* ======== Off the clock, still until touched ======== */
 
 
-/* The week's dot sits on today until a day is pressed, then hops to the pressed day (Timothy Maarv). It stays in ink:
-   the frozen scorecard allows cobalt only inside links, buttons, switches and inputs, and a day is a radio. */
-:root[data-v] .otc__day[data-today][aria-checked="false"]::after {
+/* The week's chosen day is marked by its ink hairline alone; today wears no dot of its own. */
+:root[data-v] .otc__day::after {
   content: none;
-}
-:root[data-v] .otc__day[aria-checked="true"]::after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: calc(50% - 2.5px);
-  width: 5px;
-  height: 5px;
-  border-radius: var(--r-pill);
-  background: currentColor;
 }
 
 /* Where I'm headed's strands speak on the prose step, their story links with them, so the lead's screen keeps four
@@ -827,14 +817,6 @@
 :root[data-v="1"] body .plate__pic--bnp[data-asm-state="assembling"] :is(.readout, .readout-mark) {
   opacity: var(--k3v);
 }
-/* Optegra's trial lens waits at its place on the screen and settles with the live parts. */
-:root[data-v="1"] body .plate__pic--optegra[data-asm-state="assembling"] .opt-lens {
-  opacity: var(--k3v);
-  transform: translate(var(--lens-x), var(--lens-y));
-}
-:root[data-v="1"] body .plate__pic--optegra[data-asm-state="assembling"] .opt-lens svg {
-  transform: rotate(-14deg);
-}
 :root[data-v="1"] body .plate__pic--flowtime[data-asm-state="assembling"] .dial {
   opacity: var(--k1v);
   translate: 0 calc((1 - var(--k1v)) * 24px);
@@ -945,17 +927,14 @@
   rotate: calc((1 - var(--a, 1)) * -3deg);
 }
 
-/* ---- Off the clock: the days as words, the chosen one with an ink dot under it ---- */
+/* ---- Off the clock: the days are the page's quiet controls, the chosen one in an ink hairline ---- */
 
 :root[data-v="1"] body .otc .otc__day.otc__day.otc__day {
   position: relative;
-  border: 0;
+  min-height: 52px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-small);
   background: none;
-  min-height: 56px;
-}
-:root[data-v="1"] body .otc .otc__day.otc__day[aria-checked="true"] {
-  background: none;
-  outline: 0;
 }
 :root[data-v="1"] body .otc .otc__day.otc__day:focus-visible {
   outline: 2px solid var(--cobalt);
@@ -1060,7 +1039,7 @@
 
 /* ---- The Role story's scenes follow the field switch ---- */
 
-:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay .field {
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) .essay :is(.field--bnp, .field--joveen, .field--optegra) {
   --fi: var(--ink);
   --fi2: var(--prose);
   --panel-ink: var(--ink);
@@ -1160,11 +1139,9 @@
   }
 }
 
-/* Threshold's jar on a phone names the monthly surplus once. */
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic .jar__fill:last-child s {
-    visibility: hidden;
-  }
+/* Threshold's jar names the monthly surplus once. */
+:root[data-v="1"] body .plate__pic .jar__fill:last-child s {
+  visibility: hidden;
 }
 
 /* ---- The pass hangs from above, with no rule across the column ---- */
@@ -1179,4 +1156,392 @@
    the two stands out on a pale field and a full one, in light and dark. */
 :root[data-v="1"] body .key--field:focus-visible {
   box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* ======== Pale fields, the quieting pass (run 9) ======== */
+
+/*
+ * Nothing on the page shouts: each field holds its object tile and one main thing, the figures read as words, every
+ * control is the same quiet hairline, the ground keeps to two weights, and cobalt is only links and focus.
+ */
+
+/* ---- One rhythm: sections apart, subjects apart, a subject's own parts close ---- */
+
+:root[data-v="1"] {
+  --subject-gap: calc(var(--section-gap) / 2 - 4px);
+  --inside-gap: clamp(20px, 2vw, 28px);
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] {
+    --section-gap: 96px;
+  }
+}
+:root[data-v="1"] body :is(.plate, .hold) {
+  row-gap: var(--inside-gap);
+  margin-bottom: var(--subject-gap);
+}
+:root[data-v="1"] body .things .plate--f {
+  margin-bottom: calc(var(--subject-gap) - 12px);
+}
+:root[data-v="1"] body .gallery .frame > :is(.plate, .hold):last-child {
+  margin-bottom: 0;
+}
+
+/* ---- One focal point per field: the tile and one main thing, with generous margin ---- */
+
+/* The object tile: about 56 px at 1440 and 44 px on a phone, with a softer shadow. The button is the tile, so its tap
+   area is the tile's. */
+:root[data-v="1"] {
+  --tile-size: 56px;
+  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px -6px rgb(0 0 0 / 0.18);
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]),
+:root[data-v="1"][data-theme="dark"] {
+  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -6px rgb(0 0 0 / 0.5);
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] {
+    --tile-size: 44px;
+  }
+}
+:root[data-v="1"] body .plate__pic > .handle {
+  width: var(--tile-size);
+  height: var(--tile-size);
+}
+:root[data-v="1"] body .plate__pic > .handle::before {
+  inset: 0;
+}
+:root[data-v="1"] body .plate__pic > .handle .handle__obj {
+  inset: calc(var(--tile-size) * 0.16);
+}
+:root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
+  top: clamp(16px, var(--y, 14px), calc(100% - var(--tile-size) - 16px));
+  left: clamp(16px, var(--x, calc(100% - 74px)), calc(100% - var(--tile-size) - 16px));
+}
+/* Every tile rests in its field's bottom right corner, clear of the one thing the field shows. */
+:root[data-v="1"] body .plate__pic:not(.plate__pic--bnp) > .handle:not([aria-expanded="true"]) {
+  --x: 100% !important;
+  --y: 100% !important;
+}
+
+/* Fields are shorter: each holds one thing. */
+:root[data-v="1"] body .plate .plate__pic {
+  aspect-ratio: 16 / 9.5;
+}
+:root[data-v="1"] body :is(.plate--d, .plate--e, .plate--f) .plate__pic {
+  aspect-ratio: 16 / 8;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate .plate__pic {
+    aspect-ratio: 4 / 3;
+  }
+  :root[data-v="1"] body :is(.plate--d, .plate--f) .plate__pic {
+    aspect-ratio: 4 / 2.7;
+  }
+  :root[data-v="1"] body .plate--e .plate__pic {
+    aspect-ratio: 4 / 2.5;
+  }
+}
+
+/* The one screen sits in the middle of its field with room all round, rising from the bottom edge as before. */
+:root[data-v="1"] body :is(.plate__pic--joveen, .plate__pic--optegra) .plate__shot:not(.plate__shot--phone) {
+  left: 13%;
+  right: auto;
+  top: 14%;
+  width: 74%;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 12px 28px -18px rgb(0 0 0 / 0.45);
+}
+@media (min-width: 721px) {
+  :root[data-v="1"] body :is(.plate__pic--joveen, .plate__pic--optegra) .plate__shot:not(.plate__shot--phone) {
+    left: 19%;
+    top: 12%;
+    width: 62%;
+  }
+}
+/* Drawn with no words, the phone, the filmstrip's frames, the trial lens and the calculator and dashboard screens go;
+   Joveen's page-load figure stays as the field's small readout, since the page says it nowhere else. */
+:root[data-v="1"] body :is(.plate__shot--phone, .jt__strip, .opt-lens, .opt-fog, .plate__pic--threshold .plate__shot, .plate__pic--argus .plate__shot, .plate__pic--flowtime .plate__shot) {
+  display: none;
+}
+:root[data-v="1"] body .plate__pic .jt {
+  inset: auto auto 6% 5%;
+  color: inherit;
+}
+:root[data-v="1"] body .plate__pic .jt::after {
+  content: none;
+}
+:root[data-v="1"] body .plate__pic .jt__v {
+  position: static;
+  display: block;
+  font-weight: 500;
+  transform: none;
+}
+:root[data-v="1"]:is([data-fields="full"], [data-fields="auto"][data-lights="on"]:not([data-theme="light"]), [data-fields="auto"][data-theme="dark"]) body .plate__pic--joveen .jt {
+  color: #f4f4f2;
+}
+
+/* BNP Paribas: the paths and their small readout; the endpoints' dots at the horizon are small (the canvas reads
+   --dot-most). */
+:root[data-v="1"] body .plate__pic--bnp .plate__sim {
+  --dot-most: 1.2;
+}
+/* Its readout is small and unweighted beside the paths. */
+:root[data-v="1"] body .plate__pic--bnp .readout dd {
+  font-weight: 500;
+}
+/* A stale tick says so in a hairline, not a black pill. */
+:root[data-v="1"] body .plate__pic--argus [data-stale] .tag__age {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Threshold: the jar, in the middle of its field, carrying the surplus and the goal. */
+:root[data-v="1"] body .plate__pic .jar {
+  inset: 12% auto 10% calc(50% - 9%);
+  width: 18%;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic .jar {
+    inset: 10% auto 8% calc(50% - 13%);
+    width: 26%;
+  }
+}
+
+/* Argus Risk: the three tickers at the interface step, dealt across the field, with New event and its mark under them.
+   No dashboard and no rule above them. */
+:root[data-v="1"] body .plate__pic--argus .stream {
+  inset: 0 6%;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 14px;
+}
+:root[data-v="1"] body .plate__pic--argus .stream::before,
+:root[data-v="1"] body .plate__pic--argus .tick::before,
+:root[data-v="1"] body .plate__pic--argus .tick::after {
+  content: none;
+}
+:root[data-v="1"] body .plate__pic--argus .stream__tags {
+  grid-area: 1 / 1;
+  justify-content: flex-start;
+  gap: 10px;
+}
+:root[data-v="1"] body .plate__pic--argus .stream__tags li {
+  flex: 0 1 150px;
+  min-width: 0;
+  margin-top: 0;
+}
+:root[data-v="1"] body .plate__pic--argus .tick {
+  width: auto;
+  box-shadow: 0 0 0 1px rgb(6 10 20 / 0.12), 0 4px 10px -6px rgb(6 10 30 / 0.4);
+}
+:root[data-v="1"] body .plate__pic--argus .tick b {
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+:root[data-v="1"] body .plate__pic--argus :is(.tag__sym, .tag__age) {
+  font-weight: 500;
+}
+:root[data-v="1"] body .plate__pic--argus .stream__src {
+  grid-area: 2 / 1;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-top: 0;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--argus .stream {
+    inset: 0 5%;
+    gap: 10px;
+  }
+  :root[data-v="1"] body .plate__pic--argus .stream__tags {
+    gap: 6px;
+  }
+  :root[data-v="1"] body .plate__pic--argus .stream__tags li {
+    flex: 1 1 0;
+  }
+  :root[data-v="1"] body .plate__pic--argus .tick {
+    padding: 6px 7px;
+  }
+}
+
+/* Flowtime: the dial the focus slider drives, at a modest size in the middle of its field. */
+:root[data-v="1"] body .plate__pic--flowtime .dial {
+  inset: 0;
+  width: 26cqw;
+  height: 26cqw;
+  max-width: 64%;
+  margin: auto;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--flowtime .dial {
+    width: 32cqw;
+    height: 32cqw;
+  }
+}
+
+/* ---- The figures read as words: the title in ink, then each side on its own line ---- */
+
+:root[data-v="1"] body:has(.opening) :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
+  display: none;
+}
+:root[data-v="1"] body:has(.opening) .pics__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+:root[data-v="1"] body:has(.opening) .pics__one {
+  display: block;
+}
+:root[data-v="1"] body:has(.opening) :is(.pics__one, .iris-fig__v) :is(span, b) {
+  color: var(--prose);
+  font-family: var(--sans);
+  font-size: var(--type-ui);
+  font-weight: 400;
+  line-height: 1.45;
+}
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.iris-fig__v span, .route-chip) {
+  color: var(--prose);
+}
+:root[data-v="1"] body:has(.opening) :is(.pics__one, .iris-fig__v) b {
+  font-weight: 500;
+}
+:root[data-v="1"] body:has(.opening) .iris-fig {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root[data-v="1"] body:has(.opening) .iris-fig .unit-block__title {
+  margin-bottom: 0;
+}
+:root[data-v="1"] body:has(.opening) .unit-block__title {
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+:root[data-v="1"] body:has(.opening) .pics {
+  gap: 14px;
+}
+
+/* ---- One quiet control style: a hairline at the interface step, 34 px tall, a 44 px tap area ---- */
+
+:root[data-v="1"] body :is(.plate__again, .key, .copy-button, .flag-switch, .route-chip) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-small);
+  background: none;
+  color: var(--ink);
+  font: 500 var(--type-ui) / 1.2 var(--sans);
+  box-shadow: none;
+}
+:root[data-v="1"] body :is(.plate__again, .key, .copy-button, .flag-switch)::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+:root[data-v="1"] body .copy-button[data-copied] {
+  background: none;
+  color: var(--ink);
+}
+/* The flag toggle shrinks to the controls' height; on, its track is ink, not cobalt. */
+:root[data-v="1"] body .flag-switch {
+  padding-left: 8px;
+}
+:root[data-v="1"] body .flag-switch__track {
+  width: 28px;
+  height: 16px;
+  background: color-mix(in srgb, var(--ink) 38%, var(--page));
+}
+:root[data-v="1"] body .flag-switch__knob {
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+}
+:root[data-v="1"] body .flag-switch[aria-checked="true"] .flag-switch__track {
+  background: var(--ink);
+}
+:root[data-v="1"] body .flag-switch[aria-checked="true"] .flag-switch__knob {
+  transform: translateX(12px);
+}
+/* New event sits on its field: the same hairline, in the field's own ink. */
+:root[data-v="1"] body .key--field {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: none;
+  color: inherit;
+}
+:root[data-v="1"]:is([data-fields="full"], [data-fields="auto"][data-lights="on"]:not([data-theme="light"]), [data-fields="auto"][data-theme="dark"]) body .plate__pic--argus .stream__src {
+  color: #060a14;
+}
+
+/* Threshold's link reads in the interface face at the small step, in grey. */
+:root[data-v="1"] body .link__url {
+  font-family: var(--sans);
+  font-size: var(--type-small);
+}
+
+/* ---- Fewer things asking for attention ---- */
+
+/* Two weights on the ground, 400 and 500; subject names keep theirs. */
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(b, strong, .flow__label, .otc__k, .otc__week-day, .otc__media span, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
+  font-weight: 500;
+}
+
+/* Links: a 1 px cobalt underline, 4 px under the words. Story links at the interface step. */
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .opening__to, .opening__actions .pill, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .opening__to, .opening__actions .pill, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link):hover {
+    text-decoration-thickness: 2px;
+  }
+}
+:root[data-v="1"] body .plate__link {
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+
+/* Section glyphs: no cobalt line under them. */
+:root[data-v="1"] .section-heading__mark::after {
+  content: none;
+}
+
+/* Say hello on the same ground as the rest: no band, no hairline above. */
+:root[data-v="1"] body .say-hello {
+  border-top: 0;
+  background: none;
+}
+
+/* The pass on a phone: about 70% of the column, still hanging, still swinging in. */
+@media (max-width: 720px) {
+  :root[data-v="1"] .opening__rail .pass {
+    --card: min(264px, calc((100vw - 80px) * 0.7));
+  }
+  :root[data-v="1"] .opening__rail {
+    min-height: 300px;
+  }
+}
+
+/* The opening paints whole: only the pass swings in (`data-arrive="pass"`; `?arrive=1` shows the old arrival). */
+:root[data-v="1"][data-arrive="pass"] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__pen, .opening__support, .opening__actions) {
+  animation: none;
+}
+
+/* The Role story's pass on a phone: its 3D card hangs further than the printed one it measures (it bleeds below the
+   rail), so the first chapter keeps clear of it; the rail ends with room under the card. */
+@media (max-width: 719.98px) {
+  :root[data-v="1"] .story-open__rail.pass-rail {
+    padding-bottom: 72px;
+  }
 }
