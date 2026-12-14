@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Timothy Maarv (timothymaarv.me)</title>
+<!-- Fonts the items use. Inter stands in for Diatype, which is a licensed face; it is loaded from Google Fonts, not the source. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. The source is dark by default, so the canvas is too. */
+  :root { --canvas: #141414; --canvas-ink: #8a8a8a; --canvas-ink-strong: #ededed; --canvas-panel: rgba(28,28,28,.92); --canvas-line: rgba(255,255,255,.1); }
+  /* The taste's values, named by role. Dark is the default; light follows the switch. Pieces use these. */
+  :root {
+    --taste-room: #050505;
+    --taste-ground: #121212;
+    --taste-edge: #262626;
+    --taste-tile: #2b2b2b;
+    --taste-ink: #ffffff;
+    --taste-ink-soft: #bfbfbf;
+    --taste-ink-faint: #a3a3a3;
+    --taste-accent: #5ffb00;
+    --taste-on-accent: #0a0a0a;
+    --taste-room-light: #f7f7f7;
+    --taste-ground-light: #ffffff;
+    --taste-edge-light: #ebebeb;
+    --taste-ink-light: #171717;
+    --taste-ink-soft-light: #5c5c5c;
+    --taste-ink-faint-light: #7b7b7b;
+    --taste-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --taste-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    --taste-ease: cubic-bezier(.2, .8, .2, 1);
+    --taste-roll: cubic-bezier(.65, 0, 0, 1);
+    --taste-spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Timothy Maarv, the personal site at timothymaarv.me
+Source:   https://timothymaarv.me/ (live, measured 14 Dec 2026 at 1440×900 and 390×844, dark and light, with extract-taste's
+          measure.mjs, a computed-box probe and the site's own stylesheet). source.png is the reference: not committed, remove it
+          before sharing. The Layout piece is drawn at 50% and the large switch in Signature at 3×; every other piece is at 1:1.
+          All copy outside Source and Application is invented.
+Feels:    a dark sheet in a darker room; two sizes and three greys; all the character waits under the pointer
+Rules:    - Ink #fff / #bfbfbf / #a3a3a3 on a #121212 sheet in a #050505 room: 72% of the words are #bfbfbf, 17% white
+          - Diatype 400/500 at 15/24 for prose, 14/14 and 15/15 for labels: 5 styles in 2 sizes; 500 marks only a name and one phrase
+          - Words in a column ≈ 39% of the sheet; pictures 1.45× wider, 3 square tiles 12 apart and 40 between rows
+          - Sections 64 and 96 apart, 20 from the tabs to the tiles, 40 from name to prose: section gap ≥ 3.2× the heading gap
+          - One line: the sheet's 1px #262626 edges; no borders or underlines on words; depth only on the switch (a 6-layer shadow)
+          - One accent #5ffb00, only under a press or pointer: a pill grows from the pointer in 260 ms, a dot hops in 300 ms
+Swaps:    Diatype → Inter (Diatype is a licensed Dinamo face); the source's mono is the system ui-monospace, kept
+Avoid:    sizes above 15, a second accent, colour at rest, borders or underlines on words, shadows on anything but the one object
+-->
+
+<!-- Source: the first desktop screen, shown once, whole. -->
+<template id="source" data-name="Source · timothymaarv.me, first screen at 1440×900, dark" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-room); color: var(--taste-ink-faint); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; outline: 1px solid var(--taste-edge); }
+    p { margin: 12px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source's first desktop screen in its default dark theme: a narrow column with a small name and role, a light switch at the right, three grey paragraphs, two tabs with a green dot, then three square video tiles" width="1440" height="900">
+    <p>timothymaarv.me at 1440 × 900, dark (the default in a fresh browser), captured 14 December 2026. Reference only, not committed.</p>
+  </div>
+</template>
+
+<!-- Palette -->
+<template id="palette" data-name="Palette · a dark sheet in a darker room, three greys, one green" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 104px; border-radius: 6px; overflow: hidden; outline: 1px solid var(--taste-edge); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 18px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid var(--taste-edge); }
+    .role { color: var(--taste-ink-faint); }
+    h3 { font: 500 14px/14px var(--taste-sans); margin: 32px 0 12px; }
+    .light { display: flex; height: 44px; border-radius: 6px; overflow: hidden; }
+    .lkeys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 16px; margin-top: 12px; color: var(--taste-ink-faint); }
+    .lkeys b { font-weight: 400; color: var(--taste-ink-soft); }
+    .note { margin-top: 20px; color: var(--taste-ink-faint); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:6.5;background:#050505"></div><div style="flex:55;background:#121212"></div><div style="flex:37;background:#2b2b2b"></div><div style="flex:.9;background:#bfbfbf"></div><div style="flex:.25;background:#ffffff"></div><div style="flex:.2;background:#a3a3a3"></div><div style="flex:.15;background:#5ffb00"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#050505"></i>#050505<div class="role">room · outside the sheet, 6.5% of the page</div></div>
+      <div><i style="background:#121212"></i>#121212<div class="role">sheet · the page itself, 55%</div></div>
+      <div><i style="background:#2b2b2b"></i>#2b2b2b<div class="role">tile · under every picture, 37%</div></div>
+      <div><i style="background:#bfbfbf"></i>#bfbfbf<div class="role">prose · 72% of words · 10.2:1</div></div>
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">ink · name, links, chosen tab, one phrase · 17%</div></div>
+      <div><i style="background:#a3a3a3"></i>#a3a3a3<div class="role">faint · role, other tab, footer · 11% · 7.4:1</div></div>
+      <div><i style="background:#262626"></i>#262626<div class="role">edge · the sheet's two side lines, the only border</div></div>
+      <div><i style="background:#5ffb00"></i>#5ffb00<div class="role">accent · tab dot, pointer pills, focus, selection</div></div>
+      <div><i style="background:#0a0a0a"></i>#0a0a0a<div class="role">on accent · words inside a green pill · 14.4:1</div></div>
+    </div>
+    <h3>Light, after the switch: room, sheet, edge and tile, faint, prose, ink</h3>
+    <div class="light"><div style="flex:6.5;background:#f7f7f7"></div><div style="flex:55;background:#ffffff"></div><div style="flex:4;background:#ebebeb"></div><div style="flex:30;background:#ebebeb"></div><div style="flex:1;background:#7b7b7b"></div><div style="flex:2;background:#5c5c5c"></div><div style="flex:1;background:#171717"></div></div>
+    <div class="lkeys"><span><b>#f7f7f7</b> room</span><span><b>#ffffff</b> sheet</span><span><b>#ebebeb</b> edge, tile</span><span><b>#171717</b> ink · 17.9:1</span><span><b>#5c5c5c</b> prose · 6.7:1</span><span><b>#7b7b7b</b> faint · 4.2:1</span><span><b>#5ffb00</b> same green · 1.4:1</span></div>
+    <div class="note">Area shares from the page's boxes at 1440 (2,033 px tall); word shares by characters on the page. The tiles' videos carry their own colours and are left out. Light keeps every share; the green stays the same and loses its contrast.</div>
+  </div>
+</template>
+
+<!-- Fonts -->
+<template id="fonts" data-name="Fonts · one grotesk at two weights, the system mono for captions" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 112px; line-height: .8; font-weight: 400; letter-spacing: -0.02em; }
+    .set { font-size: 15px; line-height: 24px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 24px; }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; font-size: 22px; }
+    .weights div + div { box-shadow: 0 -1px 0 var(--taste-edge); }
+    .weights span { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); }
+    .mono { grid-column: 1 / -1; margin-top: 16px; padding-top: 16px; box-shadow: 0 -1px 0 var(--taste-edge); font: 400 11px/16px var(--taste-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--taste-ink-faint); display: flex; justify-content: space-between; }
+    .name { grid-column: 1 / -1; margin-top: 14px; font-size: 13px; line-height: 20px; color: var(--taste-ink-faint); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 → ↗</div>
+    <div class="weights">
+      <div style="font-weight:400">Regular 400 <span>prose, tabs, links, the role line</span></div>
+      <div style="font-weight:500">Medium 500 <span>the name, one phrase, a project's name</span></div>
+    </div>
+    <div class="mono"><span>ui-monospace 400 · 11/16 · +0.06em</span><span>viewer caption · 1 / 12</span></div>
+    <div class="name">Inter, standing in for Diatype (Dinamo, licensed). The site loads Diatype 100–700 and Lay Grotesk, and renders only Diatype 400 and 500.</div>
+  </div>
+</template>
+
+<!-- Type scale -->
+<template id="type-scale" data-name="Type scale · nothing above 15, five styles at rest" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px 32px; }
+    .row { display: grid; grid-template-columns: 1fr 236px; gap: 20px; align-items: baseline; padding: 14px 0; }
+    .row + .row { box-shadow: 0 -1px 0 var(--taste-edge); }
+    .lab { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); }
+    .lab b { font-weight: 500; color: var(--taste-ink-soft); }
+    .rest { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); margin: 0 0 6px; }
+    .more { margin-top: 18px; }
+  </style>
+  <div class="wrap">
+    <p class="rest">On the homepage at rest: five styles in two sizes. The rest appear only in the second tab or the viewer.</p>
+    <div class="row"><div style="font:400 15px/24px var(--taste-sans);color:#bfbfbf">I keep a small notebook of interfaces that behaved better than they had to.</div><div class="lab"><b>Prose</b> · 400 · 15/24 · 0 · #bfbfbf<br>three paragraphs, 72% of words</div></div>
+    <div class="row"><div style="font:500 15px/24px var(--taste-sans);color:#fff">a door that holds itself open</div><div class="lab"><b>Phrase</b> · 500 · 15/24 · 0 · #fff<br>one phrase in the prose, the only bold</div></div>
+    <div class="row"><div style="font:400 15px/24px var(--taste-sans);color:#fff">post@orenhale.studio</div><div class="lab"><b>Link in prose</b> · 400 · 15/24 · #fff<br>the handle and the email, no underline</div></div>
+    <div class="row"><div style="font:400 15px/15px var(--taste-sans)"><span style="color:#fff">Sketches</span>&emsp;<span style="color:#a3a3a3">Shipped</span></div><div class="lab"><b>Tab</b> · 400 · 15/15 · #fff chosen, #a3a3a3 not<br>two tabs above the pictures</div></div>
+    <div class="row"><div style="font:400 15px/15px var(--taste-sans);color:#a3a3a3">are.na ↗&emsp;mastodon ↗</div><div class="lab"><b>Footer link</b> · 400 · 15/15 · #a3a3a3 → #fff<br>four links, 24 apart</div></div>
+    <div class="row"><div style="font:500 14px/14px var(--taste-sans);color:#fff">orenhale</div><div class="lab"><b>Name</b> · 500 · 14/14 · #fff<br>top left, lowercase</div></div>
+    <div class="row"><div style="font:400 14px/14px var(--taste-sans);color:#a3a3a3">Type &amp; Interface</div><div class="lab"><b>Role</b> · 400 · 14/14 · #a3a3a3<br>8 under the name</div></div>
+    <div class="row more"><div style="font:500 14px/14px var(--taste-sans);color:#fff">Tidewater timetable ↗</div><div class="lab"><b>Project name</b> · 500 · 14/14 · #fff<br>second tab only, 16 under its picture</div></div>
+    <div class="row"><div style="font:400 13px/20px var(--taste-sans);color:#a3a3a3">A ferry timetable that folds to the next sailing.</div><div class="lab"><b>Project line</b> · 400 · 13/20 · #a3a3a3<br>second tab only, 4 under the name</div></div>
+    <div class="row"><div style="font:400 11px/16px var(--taste-mono);letter-spacing:.06em;text-transform:uppercase;color:#a3a3a3">Folding timetable<br>3 / 12</div><div class="lab"><b>Viewer caption</b> · mono 400 · 11/16 · +0.06em · caps<br>title and count in the open viewer</div></div>
+    <div class="row"><div style="font:400 9px/9px var(--taste-mono);letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255 / .32)">constructing&emsp;04</div><div class="lab"><b>Placeholder note</b> · mono 400 · 9 · +0.12em · caps · white 32%<br>while a tile's video loads; under 13</div></div>
+  </div>
+</template>
+
+<!-- Spacing -->
+<template id="spacing" data-name="Spacing · gaps between sections against gaps inside" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 28px 32px; }
+    h3 { font: 500 14px/14px var(--taste-sans); margin: 0 0 14px; }
+    h3 + .g { margin-top: 0; }
+    .g { display: grid; grid-template-columns: 196px 1fr 44px; gap: 14px; align-items: center; padding: 5px 0; }
+    .g span { color: var(--taste-ink-faint); }
+    .bar { height: 10px; border-radius: 2px; background: var(--taste-ink-soft); }
+    .in .bar { background: var(--taste-tile); box-shadow: inset 0 0 0 1px #3a3a3a; }
+    .n { text-align: right; font-variant-numeric: tabular-nums; }
+    .sec { margin-top: 24px; }
+    .ratio { margin-top: 24px; padding-top: 16px; box-shadow: 0 -1px 0 var(--taste-edge); color: var(--taste-ink-soft); }
+    .ratio b { font-weight: 500; color: var(--taste-ink); }
+  </style>
+  <div class="wrap">
+    <h3>Between</h3>
+    <div class="g"><span>pictures to the footer links</span><div class="bar" style="width:100%"></div><div class="n">96</div></div>
+    <div class="g"><span>prose to the tabs</span><div class="bar" style="width:66.7%"></div><div class="n">64</div></div>
+    <div class="g"><span>the sheet's inner padding</span><div class="bar" style="width:66.7%"></div><div class="n">64</div></div>
+    <div class="g"><span>the room around the sheet</span><div class="bar" style="width:50%"></div><div class="n">48</div></div>
+    <h3 class="sec">Inside</h3>
+    <div class="g in"><span>name and role to the prose</span><div class="bar" style="width:41.7%"></div><div class="n">40</div></div>
+    <div class="g in"><span>one row of tiles to the next</span><div class="bar" style="width:41.7%"></div><div class="n">40</div></div>
+    <div class="g in"><span>paragraph to paragraph</span><div class="bar" style="width:25%"></div><div class="n">24</div></div>
+    <div class="g in"><span>between footer links</span><div class="bar" style="width:25%"></div><div class="n">24</div></div>
+    <div class="g in"><span>tabs to the first tile</span><div class="bar" style="width:20.8%"></div><div class="n">20</div></div>
+    <div class="g in"><span>picture to its name (second tab)</span><div class="bar" style="width:16.7%"></div><div class="n">16</div></div>
+    <div class="g in"><span>tile to tile, across</span><div class="bar" style="width:12.5%"></div><div class="n">12</div></div>
+    <div class="g in"><span>name to role</span><div class="bar" style="width:8.3%"></div><div class="n">8</div></div>
+    <div class="ratio"><b>Prose to tabs 64 : tabs to tiles 20 = 3.2.</b> Pictures to footer 96 : 20 = 4.8. Section : row of tiles = 64 : 40 = 1.6. Rows : across = 40 : 12 = 3.3, so tiles read as rows. On a phone every gap holds except the sheet padding (24), the room (8) and the tiles (32 down, 8 across).</div>
+  </div>
+</template>
+
+<!-- Lines -->
+<template id="lines" data-name="Lines · every line, edge, ring and shadow" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-room); color: var(--taste-ink); font: 400 13px/20px var(--taste-sans); }
+    .wrap { padding: 24px; display: grid; gap: 12px; }
+    .item { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; background: var(--taste-ground); border-radius: 6px; padding: 16px 18px; }
+    .lab { color: var(--taste-ink-faint); }
+    .lab b { display: block; font-weight: 500; color: var(--taste-ink); }
+    .demo { height: 64px; position: relative; }
+    .edge { position: absolute; inset: 0; background: var(--taste-room); }
+    .edge::before { content: ""; position: absolute; top: 0; bottom: 0; left: 36px; right: 36px; background: var(--taste-ground); border-inline: 1px solid var(--taste-edge); }
+    .edge.l { background: #f7f7f7; } .edge.l::before { background: #fff; border-color: #ebebeb; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 64px; }
+    .grid { position: absolute; inset: 0; background: var(--taste-room); background-image: linear-gradient(90deg, #0d1209 1px, transparent 1px), linear-gradient(#0d1209 1px, transparent 1px); background-size: 30px 30px; opacity: .7; -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); border-radius: 4px; }
+    .ring { display: inline-block; margin: 20px 0 0 8px; font: 400 15px/24px var(--taste-sans); color: #fff; outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .dash { position: absolute; inset: 6px 0; border-radius: 6px; background: var(--taste-tile); overflow: hidden; }
+    .dash i { position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 6px, transparent 6px 11px); }
+    .dash i.v { top: 0; bottom: 0; left: auto; right: auto; width: 1px; height: auto; background: repeating-linear-gradient(180deg, rgb(255 255 255 / .18) 0 6px, transparent 6px 11px); }
+    .tile { position: absolute; inset: 6px 120px 6px 0; border-radius: 6px; background: var(--taste-tile); }
+    .chip { position: absolute; top: 12px; left: 150px; width: 34px; height: 40px; border-radius: 4.5px; background: linear-gradient(118deg, #ffffff10 0%, transparent 45%), linear-gradient(180deg, #242424, #181818); box-shadow: inset 0 1px .5px #ffffff1a, inset 0 1px 2px #ffffff30, inset 0 -1px 0 #00000080, 0 12px 12px -9px #00000070, 0 24px 24px -14px #00000060, 0 0 8px #00000060; }
+  </style>
+  <div class="wrap">
+    <div class="item"><div class="lab"><b>The sheet's edges</b>1px #262626 on #121212, both sides only (light #ebebeb on #fff): the one border on the page</div><div class="pair"><div class="demo"><div class="edge"></div></div><div class="demo"><div class="edge l"></div></div></div></div>
+    <div class="item"><div class="lab"><b>The room's grid</b>≈ 30 px cells of a faint green ≈ #0d1209 at 70%, faded out 72 px from each side; only in the room, hidden under 768</div><div class="demo"><div class="grid"></div></div></div>
+    <div class="item"><div class="lab"><b>Pictures</b>a #2b2b2b tile at radius 6: no border, no shadow, no ring</div><div class="demo"><div class="tile"></div></div></div>
+    <div class="item"><div class="lab"><b>Focus</b>2px solid #5ffb00, offset 4, radius 2, on every link, tab and button</div><div class="demo"><span class="ring">post@orenhale.studio</span></div></div>
+    <div class="item"><div class="lab"><b>Placeholder lines</b>1px dashes, 6 on and 5 off, white at 18%, drawn across a tile while it loads</div><div class="demo"><div class="dash"><i style="top:33%"></i><i style="top:66%"></i><i class="v" style="left:25%"></i><i class="v" style="left:50%"></i><i class="v" style="left:75%"></i></div></div></div>
+    <div class="item"><div class="lab"><b>The only shadows</b>the switch's shell: three inner bevels, then 0 12 12 −9 at 44%, 0 24 24 −14 at 38%, 0 0 8 at 38%; seven recipes, all on that one object</div><div class="demo"><div class="chip"></div></div></div>
+    <div class="item"><div class="lab"><b>Underlines</b>none on words at rest; the handle and the email are white, not underlined</div><div class="demo" style="font:400 15px/64px var(--taste-sans);color:#bfbfbf">write to <span style="color:#fff">post@orenhale.studio</span></div></div>
+  </div>
+</template>
+
+<!-- Signature: the light switch -->
+<template id="signature" data-name="Signature · the light switch, which turns the page's lights on" data-w="720">
+  <style>
+    :host { display: block; --room: #050505; --bg: #121212; --edge: #262626; --ink: #fff; --soft: #bfbfbf; --faint: #a3a3a3;
+      --ls-tilt: -28deg; --ls-press: 0deg; --ls-shell: linear-gradient(180deg, #242424, #181818); --ls-sheen: #ffffff10;
+      --ls-shell-shadow: inset 0 1px .5px #ffffff1a, inset 0 1px 2px #ffffff30, inset 0 -1px 0 #00000080, 0 12px 12px -9px #00000070, 0 24px 24px -14px #00000060, 0 0 8px #00000060;
+      --ls-bevel-hi: #ffffff0a; --ls-bevel-lo: #00000040; --ls-well-bg: #0a0a0a; --ls-well-shadow: 0 .5px 0 #ffffff40, inset 0 2px 6px #000000e6, inset 0 -.5px 0 #ffffff12;
+      --ls-face-a: #2c2c2c; --ls-face-b: #1a1a1a; --ls-face-shadow: inset 0 .5px 0 #fff3, inset 0 1px 1.5px #ffffff26, inset 0 -.5px 0 #0009;
+      --ls-top: #3f3f3f; --ls-bottom: #0c0c0c; --ls-side: #171717; --ls-hole-shadow: 0 .5px 0 #ffffff26, inset 0 .5px 1.5px #000000c0;
+      --ls-screw-a: #3a3a3a; --ls-screw-b: #161616; --ls-screw-shadow: inset 0 .5px 0 #ffffff40, 0 1px 1px #000000b3; --ls-screw-slot: #000000e6; --ls-cast: #000000b3;
+      background: var(--room); color: var(--ink); font-family: var(--taste-sans); }
+    :host(.light) { --room: #f7f7f7; --bg: #fff; --edge: #ebebeb; --ink: #171717; --soft: #5c5c5c; --faint: #7b7b7b;
+      --ls-tilt: 26deg; --ls-shell: linear-gradient(180deg, #faf8f2, #e8e4d8); --ls-sheen: #fff6;
+      --ls-shell-shadow: inset 0 1px 0 #fff, inset 0 1px 2px #ffffffb3, inset 0 -1px 0 #00000024, 0 12px 12px -9px #00000045, 0 24px 24px -14px #00000030, 0 0 8px #0000001a;
+      --ls-bevel-hi: #ffffff80; --ls-bevel-lo: #00000012; --ls-well-bg: #1a1813; --ls-well-shadow: 0 .5px 0 #fffc, inset 0 2px 6px #000000f2, inset 0 -.5px 0 #ffffff1f;
+      --ls-face-a: #fdfcf8; --ls-face-b: #e3ded1; --ls-face-shadow: inset 0 .5px 0 #fff, inset 0 1px 1.5px #fffc, inset 0 -.5px 0 #0000002e;
+      --ls-top: #fff; --ls-bottom: #b3ac9c; --ls-side: #d4cfc1; --ls-hole-shadow: 0 .5px 0 #fffc, inset 0 .5px 1.5px #00000059;
+      --ls-screw-a: #f4f2ec; --ls-screw-b: #b5b1a6; --ls-screw-shadow: inset 0 .5px 0 #fff, 0 1px 1px #00000040; --ls-screw-slot: #00000080; --ls-cast: #0000004d; }
+    :host(.light) .light-switch:active { --ls-press: -10deg; }
+    .sheet { margin: 0 32px; background: var(--bg); border-inline: 1px solid var(--edge); padding: 48px 64px 52px; display: grid; grid-template-columns: 1fr 188px; gap: 40px; align-items: center; }
+    .intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .name { font: 500 14px/14px var(--taste-sans); margin: 0; }
+    .role { font: 400 14px/14px var(--taste-sans); color: var(--faint); margin: 8px 0 0; }
+    .p { font: 400 15px/24px var(--taste-sans); color: var(--soft); margin: 40px 0 0; }
+    .p b { font-weight: 500; color: var(--ink); }
+    .big { display: grid; place-items: center; height: 228px; }
+    .big .light-switch { transform: scale(3); }
+    .light-switch { --ls-plate-w: 34px; --ls-plate-h: 54px; --ls-screw-y: 13.5px; --ls-well-w: 6.5px; --ls-well-h: 13px; --ls-tip-w: 9px; --ls-tip-h: 5px; --ls-depth: 12px; --ls-recess: 3px; --ls-base-pct: 58%;
+      position: relative; display: block; padding: 4px; margin: -4px; border: 0; background: none; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+    .light-switch:active { --ls-press: 10deg; --ls-scale: .97; }
+    .ls-plate { position: relative; display: block; width: var(--ls-plate-w); height: var(--ls-plate-h); border-radius: 4.5px; background: linear-gradient(118deg, var(--ls-sheen) 0%, transparent 45%), var(--ls-shell); box-shadow: var(--ls-shell-shadow); transform-origin: 50% var(--ls-screw-y); transform: scale(var(--ls-scale, 1)); transition: box-shadow .15s, transform .18s cubic-bezier(.34, 1.4, .64, 1); }
+    .ls-plate::after { content: ""; position: absolute; inset: 3px; border-radius: 2.5px; box-shadow: inset 0 .5px 0 var(--ls-bevel-lo), inset 0 -.5px 0 var(--ls-bevel-hi); pointer-events: none; }
+    .light-switch:focus-visible { outline: none; }
+    .light-switch:focus-visible .ls-plate { box-shadow: var(--ls-shell-shadow), 0 0 0 2px var(--bg), 0 0 0 3.5px var(--taste-accent); }
+    .hole { position: absolute; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ls-well-bg); box-shadow: var(--ls-hole-shadow); }
+    .hole.t { top: calc(var(--ls-screw-y) - 2.5px); } .hole.b { bottom: calc(var(--ls-screw-y) - 2.5px); }
+    .screw { position: absolute; inset: .5px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, var(--ls-screw-a), var(--ls-screw-b) 78%); box-shadow: var(--ls-screw-shadow); }
+    .screw::before { content: ""; position: absolute; top: 50%; left: .5px; right: .5px; height: 1px; margin-top: -.5px; border-radius: 1px; background: var(--ls-screw-slot); }
+    .hole.t .screw::before { transform: rotate(-32deg); } .hole.b .screw::before { transform: rotate(14deg); }
+    .well { position: absolute; top: 50%; left: 50%; width: var(--ls-well-w); height: var(--ls-well-h); margin: calc(var(--ls-well-h) / -2) 0 0 calc(var(--ls-well-w) / -2); border-radius: 1px; background: var(--ls-well-bg); box-shadow: var(--ls-well-shadow); perspective: 90px; }
+    .cast { position: absolute; top: 50%; left: 50%; width: 13px; height: 9px; margin: -4.5px 0 0 -6.5px; border-radius: 50%; background: var(--ls-cast); filter: blur(2.5px); opacity: calc(.5 + var(--ls-tilt) / 28deg * .3); transform: translateY(calc(3px + var(--ls-tilt) / 28deg * 5px)) scaleY(calc(1 + var(--ls-tilt) / 28deg * .35)); transition: transform .16s cubic-bezier(.34, 1.4, .64, 1), opacity .16s; pointer-events: none; }
+    .pivot { position: absolute; top: 50%; left: 50%; width: var(--ls-tip-w); height: var(--ls-tip-h); margin: calc(var(--ls-tip-h) / -2) 0 0 calc(var(--ls-tip-w) / -2); transform-style: preserve-3d; transform: translateZ(calc(var(--ls-recess) * -1)) rotateX(calc(var(--ls-tilt) + var(--ls-press))); transition: transform .16s var(--taste-spring); }
+    .pivot > span { position: absolute; backface-visibility: visible; }
+    .face { inset: 0; border-radius: 2px 2px 1.5px 1.5px; background: linear-gradient(118deg, var(--ls-sheen) 0%, transparent 55%), linear-gradient(180deg, var(--ls-face-a), var(--ls-face-b)); box-shadow: var(--ls-face-shadow); transform: translateZ(var(--ls-depth)); }
+    .top { top: 0; left: 0; right: 0; height: var(--ls-depth); background: linear-gradient(180deg, var(--ls-face-a) 0%, var(--ls-top) 60%); clip-path: polygon(calc(50% - var(--ls-base-pct) / 2) 0, calc(50% + var(--ls-base-pct) / 2) 0, 100% 100%, 0 100%); transform-origin: 50% 0; transform: rotateX(90deg); }
+    .bottom { bottom: 0; left: 0; right: 0; height: var(--ls-depth); background: linear-gradient(0deg, var(--ls-face-b) 0%, var(--ls-bottom) 60%); clip-path: polygon(0 0, 100% 0, calc(50% + var(--ls-base-pct) / 2) 100%, calc(50% - var(--ls-base-pct) / 2) 100%); transform-origin: 50% 100%; transform: rotateX(-90deg); }
+    .side { top: 0; bottom: 0; width: var(--ls-depth); background: var(--ls-side); }
+    .side.l { left: 0; transform-origin: 0 50%; transform: rotateY(-90deg) rotateY(-12deg); }
+    .side.r { right: 0; transform-origin: 100% 50%; transform: rotateY(90deg) rotateY(12deg); }
+    @media (prefers-reduced-motion: reduce) { .ls-plate, .pivot, .cast { transition: none; } }
+  </style>
+  <div class="sheet">
+    <div>
+      <div class="intro">
+        <div><p class="name">orenhale</p><p class="role">Type &amp; Interface</p></div>
+        <button class="light-switch" type="button" role="switch" aria-checked="false" aria-label="Lights">
+          <span class="ls-plate"><span class="hole t"><span class="screw"></span></span><span class="well"><span class="cast"></span><span class="pivot"><span class="top"></span><span class="bottom"></span><span class="side l"></span><span class="side r"></span><span class="face"></span></span></span><span class="hole b"><span class="screw"></span></span></span>
+        </button>
+      </div>
+      <p class="p">Press the switch. The page changes in one frame, while the paddle overshoots and settles in 160 ms, <b>the way a real one clicks.</b></p>
+    </div>
+    <div class="big" aria-hidden="true">
+      <span class="light-switch" tabindex="-1"><span class="ls-plate"><span class="hole t"><span class="screw"></span></span><span class="well"><span class="cast"></span><span class="pivot"><span class="top"></span><span class="bottom"></span><span class="side l"></span><span class="side r"></span><span class="face"></span></span></span><span class="hole b"><span class="screw"></span></span></span></span>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const host = root.host, btn = root.querySelector('button.light-switch'), big = root.querySelector('.big .light-switch')
+    const flip = () => { const on = !host.classList.contains('light'); host.classList.toggle('light', on); btn.setAttribute('aria-checked', String(on)) }
+    btn.addEventListener('click', flip)
+    big.addEventListener('click', flip)
+  })
+</script>
+
+<!-- Layout -->
+<template id="layout" data-name="Layout · a sheet in a dark room, words narrow, pictures 1.45× wider, at 50%" data-w="720" data-h="600">
+  <style>
+    :host { display: block; height: 100%; position: relative; overflow: hidden; background: var(--taste-room); font-family: var(--taste-sans); }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(90deg, #0d1209 1px, transparent 1px), linear-gradient(#0d1209 1px, transparent 1px); background-size: 15px 15px; opacity: .7; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 23px, transparent 24px, transparent calc(100% - 24px), #000 calc(100% - 23px)); mask-image: linear-gradient(90deg, #000 0, #000 23px, transparent 24px, transparent calc(100% - 24px), #000 calc(100% - 23px)); }
+    .sheet { position: absolute; top: 0; bottom: 0; left: 23.5px; right: 23.5px; background: var(--taste-ground); border-inline: 1px solid var(--taste-edge); }
+    .col { position: absolute; top: 44px; left: 50%; width: 261px; margin-left: -130.5px; }
+    .name { font: 500 7px/7px var(--taste-sans); color: #fff; margin: 0; }
+    .role { font: 400 7px/7px var(--taste-sans); color: #a3a3a3; margin: 4px 0 0; }
+    .sw { position: absolute; right: 0; top: -4px; width: 17px; height: 27px; border-radius: 2.25px; background: linear-gradient(180deg, #242424, #181818); box-shadow: 0 6px 6px -4px #00000070, 0 0 4px #00000060; }
+    .lines { margin-top: 25px; display: grid; gap: 8px; }
+    .lines i { display: block; height: 4px; border-radius: 2px; background: #bfbfbf; opacity: .55; }
+    .lines i.gap { height: 4px; background: none; }
+    .tabs { margin-top: 32px; display: flex; gap: 8px; align-items: center; font: 400 7.5px/7.5px var(--taste-sans); color: #a3a3a3; margin-left: -7px; }
+    .tabs .on { color: #fff; display: flex; align-items: center; gap: 3px; }
+    .tabs .on::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--taste-accent); }
+    .gal { position: absolute; top: 247px; left: 50%; width: 471.5px; margin-left: -235.75px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 6px; }
+    .gal i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--taste-tile); overflow: hidden; position: relative; }
+    .gal i::after { content: ""; position: absolute; inset: 14% 12% 0; border-radius: 3px 3px 0 0; background: #181818; }
+    .gal i:nth-child(2) { background: #0f3d34; } .gal i:nth-child(2)::after { inset: 10%; background: #12483e; border-radius: 3px; }
+    .gal i:nth-child(4)::after, .gal i:nth-child(6)::after { background: #f2f2f2; }
+  </style>
+  <div class="grid"></div>
+  <div class="sheet"></div>
+  <div class="col">
+    <p class="name">orenhale</p><p class="role">Type &amp; Interface</p><span class="sw"></span>
+    <div class="lines"><i style="width:100%"></i><i style="width:84%"></i><i class="gap"></i><i style="width:98%"></i><i style="width:96%"></i><i style="width:90%"></i><i class="gap"></i><i style="width:80%"></i><i style="width:36%"></i></div>
+    <div class="tabs"><span class="on">Sketches</span><span>Shipped</span></div>
+  </div>
+  <div class="gal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</template>
+
+<!-- Copy control -->
+<template id="copy" data-name="Copy control · the address rolls to a hint, then to copied; rest, hover, copied, focus" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 15px/24px var(--taste-sans); }
+    .wrap { padding: 32px 36px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+    .cell { display: grid; gap: 14px; }
+    .k { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); }
+    .magnet { position: relative; isolation: isolate; display: inline-block; margin: -4px -10px; padding: 4px 10px; border-radius: 999px; justify-self: start; --ox: 20%; }
+    .magnet::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--taste-accent); transform-origin: var(--ox) 50%; transform: scale(0); transition: transform .26s var(--taste-ease); }
+    .magnet.on::before { transform: scale(1); }
+    .copy { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--taste-ink); cursor: pointer; transition: color .15s; }
+    .magnet.on .copy { color: var(--taste-on-accent); }
+    .copy:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .rollwrap { display: flex; flex-direction: column; height: 24px; overflow: hidden; }
+    .roll { white-space: nowrap; transition: transform .45s var(--taste-roll); }
+    .icon { position: relative; display: flex; flex-direction: column; width: 14px; height: 14px; overflow: hidden; flex-shrink: 0; }
+    .icon svg { flex-shrink: 0; width: 14px; height: 14px; transition: transform .28s var(--taste-roll); }
+    .check path { stroke-dasharray: 20; stroke-dashoffset: 20; }
+    .s1 .roll, .copy:focus-visible .roll, .magnet.on:not(.s2) .roll { transform: translateY(-100%); }
+    .s2 .roll { transform: translateY(-200%); }
+    .s2 svg { transform: translateY(-100%); }
+    .s2 .check path { animation: draw .18s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+    .shake { animation: shake .4s cubic-bezier(.36, .07, .19, .97); }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-3px); } 40%, 60% { transform: translateX(3px); } }
+    .ring { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .live { grid-column: 1 / -1; padding-top: 20px; box-shadow: 0 -1px 0 var(--taste-edge); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .roll, .icon svg, .magnet::before, .copy { transition: none; } .check path { stroke-dashoffset: 0; animation: none; } .shake { animation: none; } }
+  </style>
+  <div class="wrap">
+    <div class="cell"><span class="k">Rest</span><span class="magnet"><span class="copy"><span class="rollwrap"><span class="roll">post@orenhale.studio</span><span class="roll">click to copy email</span><span class="roll">copied to clipboard</span></span><span class="icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M9.5 4.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg><svg class="check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7.5l3 3 6-7"/></svg></span></span></span></div>
+    <div class="cell"><span class="k">Pointer over: a green pill grows from where it came in; the words roll up</span><span class="magnet on s1"><span class="copy"><span class="rollwrap"><span class="roll">post@orenhale.studio</span><span class="roll">click to copy email</span><span class="roll">copied to clipboard</span></span><span class="icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M9.5 4.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg><svg class="check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7.5l3 3 6-7"/></svg></span></span></span></div>
+    <div class="cell"><span class="k">Pressed: they roll again and a check draws itself</span><span class="magnet on s2"><span class="copy"><span class="rollwrap"><span class="roll">post@orenhale.studio</span><span class="roll">click to copy email</span><span class="roll">copied to clipboard</span></span><span class="icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M9.5 4.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg><svg class="check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7.5l3 3 6-7"/></svg></span></span></span></div>
+    <div class="cell"><span class="k">Keyboard focus: the hint, with the green ring</span><span class="magnet s1"><span class="copy ring"><span class="rollwrap"><span class="roll">post@orenhale.studio</span><span class="roll">click to copy email</span><span class="roll">copied to clipboard</span></span><span class="icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M9.5 4.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg><svg class="check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7.5l3 3 6-7"/></svg></span></span></span></div>
+    <div class="live">Try it: write to <span class="magnet" data-live><button class="copy" type="button" aria-label="post@orenhale.studio, copy"><span class="rollwrap" aria-hidden="true"><span class="roll">post@orenhale.studio</span><span class="roll">click to copy email</span><span class="roll">copied to clipboard</span></span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M9.5 4.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg><svg class="check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7.5l3 3 6-7"/></svg></span></button></span></div>
+  </div>
+</template>
+<script>
+  taste.setup('copy', (root) => {
+    const m = root.querySelector('[data-live]'), b = m.querySelector('button')
+    const enter = (e) => { const r = m.getBoundingClientRect(); m.style.setProperty('--ox', ((e.clientX - r.left) / r.width * 100) + '%'); m.classList.add('on') }
+    const leave = () => { m.classList.remove('on', 's2'); b.setAttribute('aria-label', 'post@orenhale.studio, copy') }
+    m.addEventListener('pointerenter', enter); m.addEventListener('pointerleave', leave)
+    b.addEventListener('click', () => { m.classList.add('s2'); b.setAttribute('aria-label', 'post@orenhale.studio, copied to clipboard') })
+    b.addEventListener('blur', () => { if (!m.matches(':hover')) leave() })
+  })
+</script>
+
+<!-- Link -->
+<template id="link" data-name="Link · a green pill grows from the pointer and leans toward it; rest, entering, over, footer" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 15px/24px var(--taste-sans); }
+    .wrap { padding: 32px 36px 30px; display: grid; gap: 22px; }
+    .row { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; }
+    .k { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); }
+    .magnet { position: relative; isolation: isolate; display: inline-block; margin: -4px -10px; padding: 4px 10px; border-radius: 999px; --ox: 50%; --oy: 50%; }
+    .magnet::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--taste-accent); transform-origin: var(--ox) var(--oy); transform: scale(0); transition: transform .26s var(--taste-ease); }
+    .magnet.on::before { transform: scale(1); }
+    .magnet.half::before { transform: scale(.45); transition: none; }
+    .magnet a { color: var(--taste-ink); text-decoration: none; transition: color .15s; }
+    .magnet.on a { color: var(--taste-on-accent); }
+    .magnet a:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .foot { display: flex; gap: 24px; font: 400 15px/15px var(--taste-sans); }
+    .foot a { display: inline-flex; align-items: center; gap: 4px; color: var(--taste-ink-faint); text-decoration: none; transition: color .15s; }
+    .foot a:hover, .foot a.hov { color: var(--taste-ink); }
+    .foot a:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { .magnet::before, .magnet a, .foot a { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="row"><span class="k">Rest</span><span>find me as <span class="magnet"><a href="#" tabindex="-1">@orenhale</a></span> most days</span></div>
+    <div class="row"><span class="k">60 ms in, from the left</span><span>find me as <span class="magnet half" style="--ox:14%"><a href="#" tabindex="-1">@orenhale</a></span> most days</span></div>
+    <div class="row"><span class="k">Over, 260 ms</span><span>find me as <span class="magnet on" style="--ox:14%;transform:translateX(-4px)"><a href="#" tabindex="-1">@orenhale</a></span> most days</span></div>
+    <div class="row"><span class="k">Try it</span><span>or as <span class="magnet" data-live><a href="#" onclick="return false">@orenhale.studio</a></span> elsewhere</span></div>
+    <div class="row"><span class="k">Footer, rest and over</span><span class="foot"><a href="#" onclick="return false">are.na <span aria-hidden="true">↗</span></a><a class="hov" href="#" onclick="return false">mastodon <span aria-hidden="true">↗</span></a></span></div>
+  </div>
+</template>
+<script>
+  taste.setup('link', (root) => {
+    const m = root.querySelector('[data-live]')
+    const at = (e) => { const r = m.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; m.style.setProperty('--ox', x * 100 + '%'); m.style.setProperty('--oy', y * 100 + '%'); return [x, y] }
+    m.addEventListener('pointerenter', (e) => { at(e); m.classList.add('on') })
+    m.addEventListener('pointermove', (e) => { const [x] = at(e); m.style.transform = `translateX(${((x - .5) * 6).toFixed(2)}px)` })
+    m.addEventListener('pointerleave', () => { m.classList.remove('on'); m.style.transform = '' })
+  })
+</script>
+
+<!-- Tabs -->
+<template id="tabs" data-name="Tabs · a green dot hops to the chosen tab; rest, over, chosen, focus" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 15px/15px var(--taste-sans); }
+    .wrap { padding: 32px 36px 32px 50px; display: grid; gap: 30px; }
+    .row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; }
+    .k { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); }
+    .tabs { position: relative; display: flex; align-items: center; gap: 16px; margin-left: -14px; }
+    .tab { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--taste-ink-faint); cursor: pointer; transition: color .15s; }
+    .tab::after { content: ""; position: absolute; inset: -13px -8px; }
+    .tab:hover, .tab.hov { color: var(--taste-ink); }
+    .tab[aria-selected="true"] { color: var(--taste-ink); }
+    .tab:focus-visible, .tab.ring { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .slot { width: 8px; height: 8px; flex-shrink: 0; }
+    .dot { position: absolute; top: 0; left: 0; width: 8px; height: 8px; pointer-events: none; }
+    .dot i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--taste-accent); }
+    @media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="row"><span class="k">Rest</span><div class="tabs"><span class="tab" aria-selected="true"><span class="slot"></span>Sketches</span><span class="tab"><span class="slot"></span>Shipped</span><span class="dot" style="transform:translate(0,3.5px)"><i></i></span></div></div>
+    <div class="row"><span class="k">Over the other, 150 ms</span><div class="tabs"><span class="tab" aria-selected="true"><span class="slot"></span>Sketches</span><span class="tab hov"><span class="slot"></span>Shipped</span><span class="dot" style="transform:translate(0,3.5px)"><i></i></span></div></div>
+    <div class="row"><span class="k">Mid-hop, 100 ms</span><div class="tabs"><span class="tab"><span class="slot"></span>Sketches</span><span class="tab" aria-selected="true"><span class="slot"></span>Shipped</span><span class="dot" style="transform:translate(58px,-17.5px)"><i></i></span></div></div>
+    <div class="row"><span class="k">Keyboard focus</span><div class="tabs"><span class="tab"><span class="slot"></span>Sketches</span><span class="tab ring" aria-selected="true"><span class="slot"></span>Shipped</span><span class="dot" data-at="1"><i></i></span></div></div>
+    <div class="row"><span class="k">Try it</span><div class="tabs" role="tablist" aria-label="Collections" data-live><button class="tab" role="tab" type="button" aria-selected="true"><span class="slot"></span>Sketches</button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><span class="slot"></span>Shipped</button><span class="dot"><i></i></span></div></div>
+  </div>
+</template>
+<script>
+  taste.setup('tabs', (root) => {
+    const place = (tabs, i) => { const s = tabs.querySelectorAll('.slot')[i]; const t = tabs.getBoundingClientRect(), r = s.getBoundingClientRect(); const z = t.width / tabs.offsetWidth || 1; return (r.left - t.left) / z }
+    root.querySelectorAll('.dot[data-at]').forEach((d) => { d.style.transform = `translate(${place(d.parentElement, +d.dataset.at)}px,3.5px)` })
+    const live = root.querySelector('[data-live]'), tabs = [...live.querySelectorAll('.tab')], dot = live.querySelector('.dot'), inner = dot.querySelector('i')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let at = 0; dot.style.transform = 'translate(0,3.5px)'
+    const go = (i) => {
+      if (i === at) return
+      const from = place(live, at), to = place(live, i); at = i
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1 })
+      dot.style.transform = `translate(${to}px,3.5px)`
+      if (still) return
+      dot.animate([{ transform: `translate(${from}px,3.5px)` }, { transform: `translate(${to}px,3.5px)` }], { duration: 300, easing: 'cubic-bezier(.3, .7, .3, 1)' })
+      inner.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-21px)', offset: .33 }, { transform: 'translateY(0)' }], { duration: 300, easing: 'ease-in-out' })
+    }
+    tabs.forEach((t, i) => { t.addEventListener('click', () => go(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + 1) % 2; go(n); tabs[n].focus() } }) })
+  })
+</script>
+
+<!-- Card: gallery tile -->
+<template id="tile" data-name="Card · square picture tiles, constructing then loaded; over one, the other dims to half" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 306px 306px; gap: 12px; }
+    .item { transition: opacity .32s var(--taste-ease); }
+    .wrap:has(.item:hover) .item:not(:hover), .wrap.dim .item:not(.over) { opacity: .5; }
+    button.open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+    button.open:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; }
+    .t { position: relative; aspect-ratio: 1; border-radius: 6px; background: var(--taste-tile); overflow: hidden; }
+    .media { position: absolute; inset: 0; opacity: 0; transition: opacity .32s ease-out .12s; }
+    .loaded .media { opacity: 1; }
+    .a .media { background: #9a9a9a; }
+    .a .screen { position: absolute; left: 30px; right: 30px; top: 34px; bottom: 0; border-radius: 12px 12px 0 0; background: #171717; padding: 16px; }
+    .a .chip { display: inline-block; font: 500 11px/24px var(--taste-sans); color: #e5e5e5; background: #262626; border-radius: 8px; padding: 0 10px; }
+    .a p { font: 400 11px/17px var(--taste-sans); color: #f0f0f0; margin: 22px 0 0; }
+    .b .media { background: #0f3d34; }
+    .b .card { position: absolute; inset: 26px; border-radius: 10px; background: #12483e; padding: 20px; color: #e8f3ef; font: 500 11px/16px var(--taste-sans); }
+    .b .card span { display: block; font-weight: 400; color: #a6c9bf; margin-top: 6px; }
+    .b .faces { display: grid; grid-template-columns: repeat(3, 40px); gap: 18px; margin-top: 26px; justify-content: center; }
+    .b .faces i { height: 46px; border-radius: 3px; background: linear-gradient(180deg, #d9c3a5 0 42%, #2f2a26 42%); }
+    .b .faces i:nth-child(2) { background: linear-gradient(180deg, #8a6a52 0 42%, #1d1d1d 42%); }
+    .b .faces i:nth-child(3) { background: linear-gradient(180deg, #b48a6c 0 42%, #e8e2d8 42%); }
+    .b .pill { display: block; width: 128px; margin: 26px auto 0; text-align: center; font: 400 10px/22px var(--taste-sans); color: #0f3d34; background: #dfeee9; border-radius: 999px; }
+    .scaf { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: radial-gradient(75% 75%, #000 40%, transparent 100%); mask-image: radial-gradient(75% 75%, #000 40%, transparent 100%); }
+    .scaf i { position: absolute; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 6px, transparent 6px 11px); height: 1px; left: 0; right: 0; transform-origin: 0 50%; transform: scaleX(0); transition: transform .52s var(--taste-ease); transition-delay: calc(var(--n) * 45ms); }
+    .scaf i.v { background: repeating-linear-gradient(180deg, rgb(255 255 255 / .18) 0 6px, transparent 6px 11px); width: 1px; height: auto; top: 0; bottom: 0; right: auto; transform-origin: 50% 0; transform: scaleY(0); }
+    .drawn .scaf i { transform: none; }
+    .loaded .scaf i { transform: scaleX(0); transition: transform .34s cubic-bezier(.4, 0, .6, 1); transition-delay: calc((8 - var(--n)) * 30ms); }
+    .loaded .scaf i.v { transform: scaleY(0); }
+    .note { position: absolute; top: 10px; font: 400 9px/9px var(--taste-mono); letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .32); opacity: 0; transition: opacity .2s ease-out .36s; }
+    .drawn .note { opacity: 1; } .loaded .note { opacity: 0; transition: opacity .16s ease-out; }
+    .note.l { left: 12px; } .note.r { right: 12px; }
+    .cur { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--taste-accent); display: grid; place-items: center; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.2); transition: opacity .15s, transform .4s cubic-bezier(.75, 0, .25, 1); }
+    .dim .cur { opacity: 1; transform: translate(-50%, -50%); }
+    .pause { position: absolute; right: 12px; bottom: 8px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-faint); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; border-radius: 2px; }
+    :host { position: relative; }
+    @media (prefers-reduced-motion: reduce) { .item, .media, .scaf i, .note, .cur { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="item a"><button class="open" type="button" aria-label="Folding timetable"><div class="t"><div class="media"><div class="screen"><span class="chip">Next sailing</span><p>The 17:40 leaves from berth 2. The one after waits for the late train.</p></div></div><div class="scaf"><i style="top:33.3%;--n:0"></i><i style="top:66.6%;--n:1"></i><i class="v" style="left:33.3%;--n:2"></i><i class="v" style="left:66.6%;--n:3"></i><i style="top:50%;--n:4"></i><i class="v" style="left:50%;--n:5"></i></div><span class="note l">constructing</span><span class="note r">01</span></div></button></div>
+    <div class="item b"><button class="open" type="button" aria-label="Guest list"><div class="t"><div class="media"><div class="card">Who is coming<span>Three replies, one maybe.</span><div class="faces"><i></i><i></i><i></i></div><span class="pill">Adding a guest</span></div></div><div class="scaf"><i style="top:33.3%;--n:0"></i><i style="top:66.6%;--n:1"></i><i class="v" style="left:33.3%;--n:2"></i><i class="v" style="left:66.6%;--n:3"></i><i style="top:50%;--n:4"></i><i class="v" style="left:50%;--n:5"></i></div><span class="note l">constructing</span><span class="note r">02</span></div></button></div>
+    <span class="cur" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#171717" stroke-width="1.3"><path d="M1 7s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z"/><circle cx="7" cy="7" r="1.8"/></svg></span>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('tile', (root) => {
+    const wrap = root.querySelector('.wrap'), items = [...root.querySelectorAll('.item')], cur = root.querySelector('.cur'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach((i) => i.classList.add('loaded')); btn.hidden = true; return }
+    let paused = false, timers = []
+    const later = (f, ms) => timers.push(setTimeout(f, ms))
+    const run = () => {
+      if (paused) return
+      wrap.classList.remove('dim'); items.forEach((i) => i.classList.remove('drawn', 'loaded', 'over'))
+      later(() => items.forEach((i, k) => later(() => i.classList.add('drawn'), k * 60)), 60)
+      later(() => items.forEach((i, k) => later(() => i.classList.add('loaded'), k * 160)), 1500)
+      later(() => { items[1].classList.add('over'); cur.style.left = (28 + 306 + 12 + 170) + 'px'; cur.style.top = (28 + 140) + 'px'; wrap.classList.add('dim') }, 3000)
+      later(() => { wrap.classList.remove('dim'); items[1].classList.remove('over') }, 4600)
+    }
+    run(); const id = setInterval(run, 6200)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; if (paused) { timers.forEach(clearTimeout); timers = []; wrap.classList.remove('dim'); items.forEach((i) => i.classList.add('drawn', 'loaded')) } })
+    return () => { clearInterval(id); timers.forEach(clearTimeout) }
+  })
+</script>
+
+<!-- Motion -->
+<template id="motion" data-name="Motion · blocks rise 8 px, 70 ms apart, once; one phrase carries a colour beam" data-w="560" data-h="330">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .col { padding: 36px 44px; }
+    .s { opacity: .01; transform: translateY(8px); }
+    .on .s { animation: enter .4s var(--taste-ease) both; animation-delay: calc(var(--i) * 70ms); }
+    @keyframes enter { from { opacity: .01; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .name { font: 500 14px/14px var(--taste-sans); margin: 0; }
+    .role { font: 400 14px/14px var(--taste-sans); color: var(--taste-ink-faint); margin: 8px 0 0; }
+    .p { font: 400 15px/24px var(--taste-sans); color: var(--taste-ink-soft); margin: 40px 0 0; }
+    .w { font-weight: 500; color: var(--taste-ink); }
+    @property --beam { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+    .beam .w { --beam: 0%; animation: beam 1.9s cubic-bezier(.45, 0, .25, 1) infinite; background-image: linear-gradient(90deg, #fff calc(var(--beam) - 45%), #3b82f6 calc(var(--beam) - 36%), #8b5cf6 calc(var(--beam) - 24%), #ec4899 calc(var(--beam) - 14%), #f97316 calc(var(--beam) - 6%), #fff var(--beam)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    @keyframes beam { 0% { --beam: 0%; } 78%, 100% { --beam: 145%; } }
+    .tiles { display: flex; gap: 8px; margin-top: 28px; }
+    .tiles i { width: 60px; height: 60px; border-radius: 6px; background: var(--taste-tile); }
+    .on .tiles i { animation: enter .4s var(--taste-ease) both; animation-delay: calc(280ms + var(--n) * 40ms); }
+    .tiles i { opacity: .01; }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-faint); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { .s, .tiles i { opacity: 1; transform: none; animation: none !important; } .beam .w { animation: none; background-image: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f97316); } }
+  </style>
+  <div class="col">
+    <p class="name s" style="--i:1">orenhale</p>
+    <p class="role s" style="--i:2">Type &amp; Interface</p>
+    <p class="p s" style="--i:3">Most of my week goes on timetables and forms, and on finding <span class="w">small reasons to smile at them.</span></p>
+    <div class="tiles"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const col = root.querySelector('.col'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { col.classList.add('on', 'beam'); btn.hidden = true; return }
+    let paused = false, t
+    const run = () => { if (paused) return; col.classList.remove('on', 'beam'); void col.offsetWidth; col.classList.add('on'); t = setTimeout(() => col.classList.add('beam'), 1400) }
+    run(); const id = setInterval(run, 5600)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; if (paused) { clearTimeout(t); col.classList.remove('beam') } })
+    return () => { clearInterval(id); clearTimeout(t) }
+  })
+</script>
+
+<!-- Application: eliasb.dev, Off the clock's training week and the book -->
+<template id="application" data-name="Application · eliasb.dev, Off the clock's training week and the book" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 48px 59px 52px; }
+    [data-animate] { animation: enter .4s var(--taste-ease) both; animation-delay: calc(var(--stagger) * 70ms); }
+    @keyframes enter { from { opacity: .01; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    h3 { font: 500 14px/14px var(--taste-sans); margin: 0; }
+    .session { font: 400 14px/14px var(--taste-sans); color: var(--taste-ink-faint); margin: 8px 0 0; min-height: 14px; }
+    .week { position: relative; display: flex; gap: 16px; margin: 40px 0 0 -14px; padding: 0; list-style: none; }
+    .day { position: relative; display: grid; grid-template-columns: 8px auto; column-gap: 6px; row-gap: 8px; padding: 0; border: 0; background: none; font: 400 15px/15px var(--taste-sans); color: var(--taste-ink-faint); cursor: pointer; text-align: left; transition: color .15s; -webkit-tap-highlight-color: transparent; }
+    .day::after { content: ""; position: absolute; inset: -13px -8px; }
+    .day .d { grid-column: 2; display: inline-block; transition: transform .18s cubic-bezier(.34, 1.4, .64, 1); }
+    .day .c { grid-column: 2; font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); margin-top: -4px; }
+    .day:active .d { transform: scale(.97); }
+    .day[aria-checked="true"] { color: var(--taste-ink); }
+    .day.today .d { font-weight: 500; }
+    .day:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .dot { position: absolute; top: 0; left: 0; width: 8px; height: 8px; pointer-events: none; }
+    .dot i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--taste-accent); }
+    .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 12px; margin-top: 64px; }
+    .pic { transition: opacity .32s var(--taste-ease); }
+    .pics:has(.pic:hover) .pic:not(:hover) { opacity: .5; }
+    .tile { position: relative; aspect-ratio: 1; border-radius: 6px; background: var(--taste-tile); overflow: hidden; }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    .book { position: absolute; left: 50%; top: 50%; width: 128px; height: 188px; margin: -100px 0 0 -64px; border-radius: 2px 4.5px 4.5px 2px; background: linear-gradient(118deg, #ffffff10 0%, transparent 45%), linear-gradient(180deg, #2c2c2c, #1a1a1a); box-shadow: inset 0 1px .5px #ffffff1a, inset 0 1px 2px #ffffff30, inset 0 -1px 0 #00000080, 0 12px 12px -9px #00000070, 0 24px 24px -14px #00000060, 0 0 8px #00000060; }
+    .book::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, #0c0c0c, #242424 70%, #171717); }
+    .book::after { content: ""; position: absolute; right: -4px; top: 3px; bottom: 3px; width: 4px; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(180deg, #d4cfc1 0 1px, #b3ac9c 1px 2px); }
+    .book span { position: absolute; left: 22px; right: 12px; top: 28px; font: 500 13px/16px var(--taste-sans); color: #bfbfbf; }
+    .book span::after { content: ""; display: block; width: 24px; height: 1px; margin-top: 14px; background: #3f3f3f; }
+    .cap { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); margin: 16px 0 0; }
+    .head { display: inline-flex; align-items: center; gap: 4px; margin-top: 16px; font: 500 14px/14px var(--taste-sans); color: var(--taste-ink); text-decoration: none; }
+    .head:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 4px; border-radius: 2px; }
+    .line { font: 400 13px/20px var(--taste-sans); color: var(--taste-ink-faint); margin: 4px 0 0; }
+    @media (prefers-reduced-motion: reduce) { [data-animate] { animation: none; } .day, .day .d, .pic { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div data-animate style="--stagger:1"><h3 data-k>Today’s workout</h3><p class="session" data-s>Upper body gym</p></div>
+    <div class="week" role="radiogroup" aria-label="My training week" data-animate style="--stagger:2" data-week></div>
+    <div class="pics" data-animate style="--stagger:3">
+      <figure class="pic" style="margin:0"><div class="tile"><img src="data:image/webp;base64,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" alt="Elias mid-run on a rainy street in central London" width="360" height="480"></div><figcaption class="cap">Out on a run, central London.</figcaption></figure>
+      <div class="pic"><div class="tile" role="img" aria-label="Cover of A Game of Thrones by George R.R. Martin"><div class="book" aria-hidden="true"><span>A Game of Thrones</span></div></div><a class="head" href="#" onclick="return false">A Game of Thrones <span aria-hidden="true">↗</span></a><p class="line">Now reading · George R.R. Martin</p></div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const days = [['Mon', 'Monday', 'Upper', 'Upper body gym'], ['Tue', 'Tuesday', 'Lower', 'Lower body gym'], ['Wed', 'Wednesday', 'Zone 2', 'Zone 2, assault bike'], ['Thu', 'Thursday', 'Upper', 'Upper body gym'], ['Fri', 'Friday', 'Lower', 'Lower body gym'], ['Sat', 'Saturday', 'Rope', 'Skipping rope intervals'], ['Sun', 'Sunday', 'Bike', 'Assault bike intervals']]
+    const short = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/London' }).format(new Date())
+    const today = Math.max(0, days.findIndex((d) => d[0] === short))
+    const week = root.querySelector('[data-week]'), k = root.querySelector('[data-k]'), s = root.querySelector('[data-s]')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const tiles = days.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'day' + (i === today ? ' today' : ''); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', `${d[1]}: ${d[3]}`); b.innerHTML = `<span class="d" aria-hidden="true">${d[0]}</span><span class="c" aria-hidden="true">${d[2]}</span>`; week.append(b); return b })
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.innerHTML = '<i></i>'; week.append(dot)
+    const inner = dot.firstChild
+    const x = (i) => { const w = week.getBoundingClientRect(), r = tiles[i].getBoundingClientRect(); const z = w.width / week.offsetWidth || 1; return (r.left - w.left) / z }
+    let at = null
+    const choose = (i, focus) => {
+      const from = at === null ? null : x(at), to = x(i)
+      at = i
+      tiles.forEach((t, j) => { t.setAttribute('aria-checked', String(j === i)); t.tabIndex = j === i ? 0 : -1 })
+      k.textContent = i === today ? 'Today’s workout' : `${days[i][1]}’s workout`; s.textContent = days[i][3]
+      dot.style.transform = `translate(${to}px,3.5px)`
+      if (focus) tiles[i].focus()
+      if (from === null || still || from === to) return
+      dot.animate([{ transform: `translate(${from}px,3.5px)` }, { transform: `translate(${to}px,3.5px)` }], { duration: 300, easing: 'cubic-bezier(.3, .7, .3, 1)' })
+      inner.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-21px)', offset: .33 }, { transform: 'translateY(0)' }], { duration: 300, easing: 'ease-in-out' })
+    }
+    const step = { ArrowRight: (a) => (a + 1) % 7, ArrowDown: (a) => (a + 1) % 7, ArrowLeft: (a) => (a + 6) % 7, ArrowUp: (a) => (a + 6) % 7, Home: () => 0, End: () => 6 }
+    tiles.forEach((t, i) => { t.addEventListener('click', () => choose(i)); t.addEventListener('keydown', (e) => { const f = step[e.key]; if (!f) return; e.preventDefault(); choose(f(i), true) }) })
+    requestAnimationFrame(() => choose(today))
+  })
+</script>
+
+</body>
+</html>
