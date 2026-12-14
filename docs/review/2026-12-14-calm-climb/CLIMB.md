@@ -50,4 +50,10 @@ Every cell is the same in both themes except the cobalt and shadow counts noted.
 
 ## Checkpoints
 
+- **Checkpoint 1 (14 December 2026, Elias, on the preview at `390f17b`, by question dialog).** Asked: which variant to carry forward; strands and Off the clock still or assembling; the opening's word-by-word arrival; the header (scrolls away, or fixed and hiding as a Stillness waiver).
+  - Variants, his words: "I'm not happy with the current options because they all look and feel roughly the same, and I can't see a meaningful difference between them. The goal is to combine the distinctive identity of the Take D / Pictures and Passes design with the calm, refined polish of quiet, editorial portfolio websites. Don't reproduce that style exactly, as that would remove what makes Take D unique. For the next hill climb, research Mobbin in depth and use what you find to develop the three variations further. The standards are as high as possible. Aim to create the best portfolio site ever made."
+  - Assembly, his words: "Ensure the assembly occurs both when scrolling down and in reverse when scrolling up. This is a key aspect of the take D design. The amount of assembly, its extent and the specific details can be adjusted."
+  - Arrival on load: "Not sure, take this into the next round". Header: "Not sure, take this into the next round".
+  - My reading: none of the three is kept as a pick; all three were values on one layout, and the next three must differ in kind, not degree. The Lead sets each direction from Mobbin research (visual direction is the Lead's job; run 2 and 3 left concrete design choices to the implementer). Stillness moves, by Elias: assembly is scroll-scrubbed and reverses on the way up, and the strands and Off the clock assemble (the deferred question in the calm resolution, answered: they count as pictures for Stillness); how much assembles is open. Still on the ground: words, headings, rows and controls. Arrival and header go to checkpoint 2 as switches.
+
 ## Routing
