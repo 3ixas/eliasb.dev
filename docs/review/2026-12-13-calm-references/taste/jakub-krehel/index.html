@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Jakub Krehel (jakub.kr)</title>
+<!-- Fonts the items use: Inter, an open-licence face from Google Fonts, not the source's own files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..500&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #fcfcfc;
+    --taste-ink: #202020;
+    --taste-ink-soft: #6f6f6f;
+    --taste-ink-label: #838383;
+    --taste-ink-faint: #8d8d8d;
+    --taste-line: #e8e8e8;
+    --taste-underline: #bbbbbb;
+    --taste-underline-quiet: #d9d9d9;
+    --taste-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --taste-medium: 450;
+    --taste-ease: ease;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Jakub Krehel, the personal site at jakub.kr
+Source:   https://jakub.kr/ (live, measured 14 Dec 2026 at 1440×900 and 390×844, light and dark, with extract-taste's
+          measure.mjs, a computed-box probe and the site's own stylesheet). source.png is the reference: not committed, remove it before sharing.
+          The Layout piece is drawn at 50%; every other piece is at 1:1. All copy outside Source and Application is invented.
+Feels:    near-white and still; one column of rows with ink names and grey labels; character kept to small pixel marks
+Rules:    - Ink #202020 for every name and link (69% of the words); #6f6f6f for the opening's prose, #838383 for headings and labels
+          - Inter 400 and 450 only, two sizes: 24/33 for the opening sentence, 18/29.25 for every other word; ss03 on
+          - Sections 96 apart, 12 from heading to rows, rows 37 tall with no gap: the section gap is 8× the heading gap
+          - One border (1px #e8e8e8 under the field), no radius, no shadow; links underline 1px #bbb or #d9d9d9, offset 3
+          - A row is name left, label right in #838383; hover is instant: label to ink, name underlined #6f6f6f, a mark in the gutter
+          - Blocks rise 8 px out of an 8 px blur over 900 ms, 100 ms apart; identities are pixel marks at 0.85em, never framed
+Swaps:    none (Inter is OFL; the source sets Inter Variable at 450 with ss03, which Google's Inter may render without ss03 ≈)
+Avoid:    a third size, weights above 450 on screen, rules between rows, a radius or shadow on anything, colour on words
+-->
+
+<script>
+  /* Pixel marks: '#' full ink, '+' 58%, '.' 25%, drawn on a grid with crisp edges (the source's mark style, original shapes). */
+  window.pixelMark = (rows, cell = 1) => {
+    const ops = { '#': 1, '+': 0.58, '.': 0.25 }
+    const w = Math.max(...rows.map((r) => r.length)), h = rows.length
+    let d = { '#': '', '+': '', '.': '' }
+    rows.forEach((r, y) => [...r].forEach((c, x) => { if (ops[c]) d[c] += `M${x} ${y}h1v1H${x}z` }))
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w * cell}" height="${h * cell}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">` +
+      Object.entries(d).filter(([, p]) => p).map(([c, p]) => `<path d="${p}" fill-opacity="${ops[c]}"/>`).join('') + '</svg>'
+  }
+  window.MONOGRAM = [
+    '###+     +###  +###+       ',
+    '####+   +####  #####       ',
+    '#####+ +#####  #####       ',
+    '####+###+####  #####       ',
+    '####.###.####  #####       ',
+    '#### +#+ ####  #####       ',
+    '####  #  ####  #####       ',
+    '####  .  ####  #####       ',
+    '####     ####  #####       ',
+    '####     ####  #####       ',
+    '####     ####  #####      .',
+    '####     ####  #####.....+#',
+    '####     ####  ############',
+    '+##+     +##+  +##########+',
+  ]
+  window.SUN = [
+    '   ##   ',
+    ' . ## . ',
+    '  +##+  ',
+    '########',
+    '########',
+    '  +##+  ',
+    ' . ## . ',
+    '   ##   ',
+  ]
+  window.LEAF = [
+    '    .+##',
+    '  .####+',
+    ' +#####.',
+    '.#####+ ',
+    '+####+  ',
+    '###+.   ',
+    '#+.     ',
+    '#       ',
+  ]
+</script>
+
+<!-- Source: the first desktop screen, shown once, whole. -->
+<template id="source" data-name="Source · jakub.kr, first screen at 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-label); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; outline: 1px solid var(--taste-line); }
+    p { margin: 12px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source's first desktop screen: a centred column with a small pixel mark, a two-tone opening sentence, a row of underlined links, and a list of project rows with grey labels on the right" width="1440" height="900">
+    <p>jakub.kr, 1440 × 900, shown at 47%, captured 14 December 2026 · the reference only, never shipped</p>
+  </div>
+</template>
+
+<!-- Palette: one strip, each band as wide as its share; below, a key per colour: hex, role, where. -->
+<template id="palette" data-name="Palette · near-white, one ink, two greys, pale lines" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 12px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 18px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 5px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+    h3 { font: 500 13px/18px var(--taste-sans); margin: 28px 0 10px; }
+    .dark { display: flex; height: 40px; border-radius: 10px; overflow: hidden; }
+    .dkeys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--taste-ink-soft); }
+    .note { margin-top: 18px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:90;background:#fcfcfc"></div><div style="flex:3.4;background:#202020"></div><div style="flex:1.1;background:#838383"></div><div style="flex:.45;background:#6f6f6f"></div><div style="flex:.5;background:#bbbbbb"></div><div style="flex:.25;background:#d9d9d9"></div><div style="flex:.35;background:#e8e8e8"></div><div style="flex:.15;background:#8d8d8d"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fcfcfc"></i>#fcfcfc<div class="role">ground · the page, about 97% of every screen</div></div>
+      <div><i style="background:#202020"></i>#202020<div class="role">ink · names, links, row titles · 69% of words</div></div>
+      <div><i style="background:#838383"></i>#838383<div class="role">ink, label · headings, row labels, caption, footer · 22%</div></div>
+      <div><i style="background:#6f6f6f"></i>#6f6f6f<div class="role">ink, soft · the opening's prose · 8%; hover underlines, focus</div></div>
+      <div><i style="background:#8d8d8d"></i>#8d8d8d<div class="role">ink, faint · the field's placeholder</div></div>
+      <div><i style="background:#bbbbbb"></i>#bbbbbb<div class="role">underline · the opening's links at rest</div></div>
+      <div><i style="background:#d9d9d9"></i>#d9d9d9<div class="role">underline, quiet · the grey footer link</div></div>
+      <div><i style="background:#e8e8e8"></i>#e8e8e8<div class="role">line · the field's 1px rule, the only border</div></div>
+      <div><i style="background:#fb2c36"></i>#fb2c36 · #bf000f<div class="role">a seasonal hat on the mark, December only</div></div>
+    </div>
+    <h3>Dark, measured live (follows the system): ground, line, label, soft, ink</h3>
+    <div class="dark"><div style="flex:88;background:#0a0a0a"></div><div style="flex:2;background:#222222"></div><div style="flex:3;background:#727272"></div><div style="flex:2;background:#acacac"></div><div style="flex:5;background:#e4e4e4"></div></div>
+    <div class="dkeys"><span>#0a0a0a</span><span>#222222</span><span>#727272</span><span>#acacac</span><span>#e4e4e4</span><span>underlines #585858 · #323232</span><span>placeholder #656565</span></div>
+    <div class="note">Shares by area from the rendered screens; word shares by characters (608 visible characters). The two greys are 1.33:1 apart; the label grey is 3.7:1 on the ground.</div>
+  </div>
+</template>
+
+<!-- Fonts: a specimen per family, set in the face, with each weight in use and what it is for. -->
+<template id="fonts" data-name="Fonts · Inter at 400 and 450" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 112px; line-height: .8; font-weight: 450; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; font-size: 18px; line-height: 29.25px; }
+    .weights span { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-label); white-space: nowrap; }
+    .name { grid-column: 1 / -1; margin-top: 6px; font-size: 13px; color: var(--taste-ink-label); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 “quoted”, 4,000</div>
+    <div class="weights">
+      <div style="font-weight:450">A lamp that dims with the evening <span>450 · names, links, row titles, headings</span></div>
+      <div style="font-weight:400;color:var(--taste-ink-label)">A lamp that dims with the evening <span>400 · prose, row labels, captions</span></div>
+    </div>
+    <div class="name">Inter, variable, at 400 and 450 (between regular and medium); tabular figures on labels; stylistic set 03</div>
+  </div>
+</template>
+
+<!-- Type scale: every style in use, largest first, at real size, labelled, with its job. -->
+<template id="type-scale" data-name="Type scale · seven styles in two sizes" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .row { display: grid; grid-template-columns: 1fr 250px; align-items: baseline; gap: 24px; padding: 10px 28px; }
+    .row:first-child { padding-top: 26px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-label); font-variant-numeric: tabular-nums; }
+    .label b { display: block; font-weight: 500; color: var(--taste-ink); }
+    .b { font: 400 18px/29.25px var(--taste-sans); }
+    .u { text-decoration: underline 1px var(--taste-underline-quiet); text-underline-offset: 3px; }
+  </style>
+  <div class="row"><span style="font: 450 24px/33px var(--taste-sans)">Mara Lind, lighting designer</span><span class="label"><b>names inside the opening sentence</b>opening, name · 450 · 24/33 · ink</span></div>
+  <div class="row"><span style="font: 400 24px/33px var(--taste-sans); color: var(--taste-ink-soft)">making rooms easier to read at night.</span><span class="label"><b>the opening sentence around them</b>opening · 400 · 24/33 · soft ink</span></div>
+  <div class="row"><span class="b" style="font-weight:450">Halflight</span><span class="label"><b>a row's title, every link</b>title · 450 · 18/29.25 · ink</span></div>
+  <div class="row"><span class="b" style="font-weight:450;color:var(--taste-ink-label)">Lamps</span><span class="label"><b>a section heading (h2)</b>heading · 450 · 18/29.25 · label ink</span></div>
+  <div class="row"><span class="b" style="color:var(--taste-ink-label);font-variant-numeric:tabular-nums">Desk lamp · 06</span><span class="label"><b>a row's label or number, right</b>label · 400 · 18/29.25 · label ink · tabular</span></div>
+  <div class="row"><span class="b" style="color:var(--taste-ink-label)">2,100 readers · <span class="u">feed.xml</span></span><span class="label"><b>a caption; the footer's one link</b>caption · 400 · 18/29.25 · label ink</span></div>
+  <div class="row"><span class="b" style="color:var(--taste-ink-faint)">name@studio.com…</span><span class="label"><b>the field's placeholder</b>placeholder · 400 · 18/29.25 · faint ink</span></div>
+</template>
+
+<!-- Spacing: the gaps between sections against the gaps inside them. -->
+<template id="spacing" data-name="Spacing · gaps between sections against gaps inside" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    h3 { margin: 0 0 14px; font: 500 13px/18px var(--taste-sans); }
+    .bar { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar i { display: block; height: 12px; border-radius: 3px; background: var(--taste-line); }
+    .bar span { color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-end; padding-top: 18px; }
+    .ratio div { background: var(--taste-line); border-radius: 4px; display: grid; place-items: end center; padding-bottom: 6px; width: 64px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ratio p { margin: 0 0 0 12px; color: var(--taste-ink-soft); max-width: 280px; }
+  </style>
+  <div class="wrap">
+    <div>
+      <h3>Between</h3>
+      <div class="bar"><span>128 · page top and foot (64 on a phone)</span><i style="width:128px"></i></div>
+      <div class="bar"><span>96 · section → section</span><i style="width:96px"></i></div>
+      <div class="bar"><span>96 · last section → footer</span><i style="width:96px"></i></div>
+      <div class="bar"><span>32 · mark → opening</span><i style="width:32px"></i></div>
+      <div class="bar"><span>24 · gutter on a phone</span><i style="width:24px"></i></div>
+      <div class="bar"><span>22 · opening → links</span><i style="width:22px"></i></div>
+    </div>
+    <div>
+      <h3>Inside</h3>
+      <div class="bar"><span>20 · link → link</span><i style="width:20px"></i></div>
+      <div class="bar"><span>16 · name ↔ label, at least</span><i style="width:16px"></i></div>
+      <div class="bar"><span>12 · heading → rows</span><i style="width:12px"></i></div>
+      <div class="bar"><span>12 · field → caption</span><i style="width:12px"></i></div>
+      <div class="bar"><span>8 · row → row (4 + 4 padding)</span><i style="width:8px"></i></div>
+      <div class="bar"><span>5 · mark → word (0.2em)</span><i style="width:5px"></i></div>
+    </div>
+    <div class="ratio">
+      <div style="height:144px">96</div><div style="height:28px">12</div><div style="height:22px">8</div>
+      <p>A section is set off by 8 times the gap under its heading and 12 times the space between two rows. Rows stack every 37.25 px with nothing between them. The column is 644 wide; only the page's top and foot halve on a phone.</p>
+    </div>
+  </div>
+</template>
+
+<!-- Lines: every line, border and shadow, with its weight and ink. -->
+<template id="lines" data-name="Lines · one border, three underlines, one ring, no shadow" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); font-feature-settings: "ss03"; }
+    .wrap { padding: 28px; display: grid; gap: 22px; }
+    .row { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 20px; }
+    .row > span { color: var(--taste-ink-soft); }
+    .field { justify-self: stretch; height: 40px; border-bottom: 1px solid var(--taste-line); }
+    .field.f { border-bottom-color: var(--taste-ink-soft); }
+    .t { font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink); text-underline-offset: 3px; }
+    .a { text-decoration: underline var(--taste-underline); }
+    .h { text-decoration: underline var(--taste-ink-soft); }
+    .q { font-weight: 400; color: var(--taste-ink-label); text-decoration: underline var(--taste-underline-quiet); }
+    .focus { justify-self: start; font: 450 18px/29.25px var(--taste-sans); border-radius: 4px; outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; }
+    .none { justify-self: start; color: var(--taste-ink-soft); font: 400 18px/29.25px var(--taste-sans); }
+  </style>
+  <div class="wrap">
+    <div class="row"><span>1px solid #e8e8e8 · under the field, the only border on the page; #6f6f6f while focused, 200 ms</span><div><div class="field"></div><div class="field f" style="margin-top:10px"></div></div></div>
+    <div class="row"><span>underline 1px #bbb, offset 3 · the opening's links at rest; #6f6f6f under the pointer, at once</span><div><span class="t a">Studio</span> &nbsp; <span class="t h">Studio</span></div></div>
+    <div class="row"><span>underline none → 1px #6f6f6f · row titles and names in the sentence, shown only under the pointer</span><div><span class="t">Halflight</span> &nbsp; <span class="t h">Halflight</span></div></div>
+    <div class="row"><span>underline 1px #d9d9d9, offset 3 · the grey footer link; ink and #6f6f6f, 200 ms ease</span><div><span class="t q">feed.xml</span></div></div>
+    <div class="row"><span>2px #6f6f6f, offset 2, radius 4 · focus, the only rounded corner anywhere</span><span class="focus">Halflight</span></div>
+    <div class="row"><span>none · no shadows, no radii at rest, no rules between rows or sections</span><span class="none">space does it</span></div>
+  </div>
+</template>
+
+<!-- Signature: the opening, a pixel mark over a two-tone sentence with a small pixel identity inside it, then the links. -->
+<template id="signature" data-name="Signature · the opening: pixel mark, two-tone sentence, links" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .wrap { padding: 40px 38px 44px; }
+    .mark { display: block; width: fit-content; margin: 0 0 32px -2px; padding: 0; border: 0; background: none; color: var(--taste-ink); cursor: pointer; }
+    .mark svg { display: block; height: 48px; width: auto; overflow: visible; }
+    .mark:hover svg, .mark:focus-visible svg { animation: glitch .8s step-end 1; }
+    .mark:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 4px; }
+    p { margin: 0; font: 400 24px/33px var(--taste-sans); color: var(--taste-ink-soft); text-wrap: pretty; max-width: 644px; }
+    p b, p a { font-weight: 450; color: var(--taste-ink); }
+    p a { text-decoration: underline transparent; text-underline-offset: 3px; }
+    p a:hover { text-decoration-color: var(--taste-ink-soft); }
+    p a:focus-visible, ul a:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 4px; }
+    .glyph { display: inline-block; width: .85em; height: .85em; margin: 0 .2em .15em 0; vertical-align: middle; }
+    .glyph svg { width: 100%; height: 100%; display: block; }
+    ul { margin: 22px 0 -2px; padding: 0; list-style: none; }
+    li { display: inline-block; margin-right: 20px; padding: 2px 0; }
+    ul a { font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink); text-decoration: underline var(--taste-underline); text-underline-offset: 3px; }
+    ul a:hover { text-decoration-color: var(--taste-ink-soft); }
+    @keyframes glitch { 0% { transform: translateX(4px) } 15% { transform: translateX(-2px) } 27% { transform: translateX(1px) } 40% { transform: none } 52% { transform: translateX(-3px) } 65% { transform: translateX(2px) } 78% { transform: translateX(-1px) } 90%, 100% { transform: none } }
+    @media (prefers-reduced-motion: reduce) { .mark:hover svg, .mark:focus-visible svg { animation: none; } }
+  </style>
+  <div class="wrap">
+    <button class="mark" type="button" aria-label="Mara Lind"></button>
+    <p>Hi, I’m <b>Mara</b>, a <b>lighting designer</b> at <a href="#signature"><span class="glyph" data-glyph="sun"></span>Halde</a>, making rooms <b>easier to read at night</b>.</p>
+    <ul><li><a href="#signature">Email</a></li><li><a href="#signature">Instagram</a></li><li><a href="#signature">Are.na</a></li><li><a href="#signature"><span class="glyph" data-glyph="leaf" style="width:14px;height:14px;margin:0 4px 2px 0"></span>Journal</a></li></ul>
+  </div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    root.querySelector('.mark').innerHTML = pixelMark(MONOGRAM)
+    root.querySelector('[data-glyph="sun"]').innerHTML = pixelMark(SUN)
+    root.querySelector('[data-glyph="leaf"]').innerHTML = pixelMark(LEAF)
+  })
+</script>
+
+<!-- Layout: the page, a 644 px column centred in 1440, at 50%. -->
+<template id="layout" data-name="Layout · one 644 px column centred in 1440, sections 96 apart, at 50%" data-w="720" data-h="470">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); overflow: hidden; font-family: var(--taste-sans); }
+    .page { position: absolute; left: 0; top: 0; width: 1440px; transform: scale(.5); transform-origin: 0 0; }
+    main { width: 644px; margin: 0 auto; padding: 128px 0 0; color: var(--taste-ink); }
+    .m { display: block; height: 48px; width: 84px; margin-bottom: 32px; color: var(--taste-ink); }
+    .m svg { height: 48px; width: auto; display: block; }
+    p { margin: 0; font: 400 24px/33px var(--taste-sans); color: var(--taste-ink-soft); }
+    p b { font-weight: 450; color: var(--taste-ink); }
+    .links { margin-top: 22px; display: flex; gap: 20px; font: 450 18px/29.25px var(--taste-sans); }
+    .links span { text-decoration: underline var(--taste-underline); text-underline-offset: 3px; }
+    section { margin-top: 96px; }
+    h2 { margin: 0 0 12px; font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); }
+    .r { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font: 450 18px/29.25px var(--taste-sans); }
+    .r span { font-weight: 400; color: var(--taste-ink-label); font-variant-numeric: tabular-nums; }
+    .edge { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #d4d4d4; }
+  </style>
+  <div class="page">
+    <i class="edge" style="left:398px" aria-hidden="true"></i><i class="edge" style="left:1042px" aria-hidden="true"></i>
+    <main>
+      <span class="m"></span>
+      <p>Hi, I’m <b>Mara</b>, a <b>lighting designer</b> at <b>Halde</b>, making rooms <b>easier to read at night</b>.</p>
+      <div class="links"><span>Email</span><span>Instagram</span><span>Are.na</span><span>Journal</span></div>
+      <section>
+        <h2>Lamps</h2>
+        <div class="r">Halflight<span>Desk lamp</span></div>
+        <div class="r">Tidewater<span>Floor lamp</span></div>
+        <div class="r">Ember<span>Pendant</span></div>
+        <div class="r">North Room<span>Installation</span></div>
+        <div class="r">Lumen Kit<span>Open source</span></div>
+      </section>
+      <section>
+        <h2>Journal</h2>
+        <div class="r">Warm light after nine<span>06</span></div>
+        <div class="r">Why stairs need a glow<span>05</span></div>
+        <div class="r">Reading a room by its shadows<span>04</span></div>
+        <div class="r">The colour of a candle<span>03</span></div>
+      </section>
+    </main>
+  </div>
+</template>
+<script>
+  taste.setup('layout', (root) => { root.querySelector('.m').innerHTML = pixelMark(MONOGRAM) })
+</script>
+
+<!-- List row: title left, label right; rest, hover and focus in light, rest and hover in dark. -->
+<template id="row" data-name="List row · title and label; rest, hover and focus, light and dark" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .half { padding: 22px 36px 22px 52px; background: var(--g); color: var(--ink); }
+    .light { --g: #fcfcfc; --ink: #202020; --soft: #6f6f6f; --label: #838383; }
+    .dark { --g: #0a0a0a; --ink: #e4e4e4; --soft: #acacac; --label: #727272; }
+    h2 { margin: 0 0 12px; font: 450 18px/29.25px var(--taste-sans); color: var(--label); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 4px 0; color: inherit; text-decoration: none; }
+    .t { font: 450 18px/29.25px var(--taste-sans); color: var(--ink); text-decoration: underline transparent; text-underline-offset: 3px; }
+    .l { font: 400 18px/29.25px var(--taste-sans); color: var(--label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .out { position: absolute; top: 9px; left: -22px; width: 18px; height: 18px; color: var(--soft); opacity: 0; }
+    a:hover .t, a.is-hover .t { text-decoration-color: var(--soft); }
+    a:hover .l, a.is-hover .l { color: var(--ink); }
+    a:hover .out, a.is-hover .out, a:focus-visible .out, a.is-focus .out { opacity: 1; }
+    a:focus-visible, a.is-focus { outline: 2px solid var(--soft); outline-offset: 2px; border-radius: 4px; }
+    .note { margin: 10px 0 0; font: 400 12px/16px var(--taste-sans); color: var(--label); }
+  </style>
+  <div class="half light">
+    <h2>Lamps</h2>
+    <ul>
+      <li><a href="#row"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="t">Halflight</span><span class="l">Desk lamp</span></a></li>
+      <li><a href="#row" class="is-hover"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="t">Tidewater</span><span class="l">Floor lamp</span></a></li>
+      <li><a href="#row" class="is-focus"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="t">Ember</span><span class="l">Pendant</span></a></li>
+    </ul>
+    <p class="note">rest · pointer · focus</p>
+  </div>
+  <div class="half dark">
+    <h2>Journal</h2>
+    <ul>
+      <li><a href="#row"><span class="t">Warm light after nine</span><span class="l">06</span></a></li>
+      <li><a href="#row" class="is-hover"><span class="t">Why stairs need a glow</span><span class="l">05</span></a></li>
+    </ul>
+  </div>
+</template>
+
+<!-- Link: the three underline grammars, rest, hover and focus. -->
+<template id="links" data-name="Link · in the opening, in the sentence and in grey, rest, hover and focus" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .wrap { padding: 28px; display: grid; gap: 20px; }
+    .set { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+    .k { flex: 0 0 100%; font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-label); }
+    a { font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink); text-underline-offset: 3px; border-radius: 4px; }
+    a:focus-visible, a.is-focus { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; }
+    .a { text-decoration: underline var(--taste-underline); }
+    .a:hover, .a.is-hover { text-decoration-color: var(--taste-ink-soft); }
+    .s { text-decoration: underline transparent; }
+    .s:hover, .s.is-hover { text-decoration-color: var(--taste-ink-soft); }
+    .q { font-weight: 400; color: var(--taste-ink-label); text-decoration: underline var(--taste-underline-quiet); transition: color 200ms var(--taste-ease), text-decoration-color 200ms var(--taste-ease); }
+    .q:hover, .q.is-hover { color: var(--taste-ink); text-decoration-color: var(--taste-ink-soft); }
+    p { margin: 0; font: 400 24px/33px var(--taste-sans); color: var(--taste-ink-soft); }
+    p a { font-size: 24px; line-height: 33px; }
+    @media (prefers-reduced-motion: reduce) { .q { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="set"><span class="k">in the opening · rest, pointer, focus</span><a class="a" href="#links">Email</a><a class="a is-hover" href="#links">Instagram</a><a class="a is-focus" href="#links">Are.na</a></div>
+    <div class="set"><span class="k">in the sentence · rest, pointer</span><p>work at <a class="s" href="#links">Halde</a>, then <a class="s is-hover" href="#links">Halde</a></p></div>
+    <div class="set"><span class="k">in grey, at the foot · rest, pointer</span><a class="q" href="#links">feed.xml</a><a class="q is-hover" href="#links">feed.xml</a></div>
+  </div>
+</template>
+
+<!-- Input: the field as a single rule, with a text button; rest, typing focus and the button's hover. -->
+<template id="field" data-name="Input · a field on one rule with a text button, rest and focus" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .wrap { padding: 28px; display: grid; gap: 26px; }
+    h2 { margin: 0 0 12px; font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); }
+    form { display: flex; align-items: center; gap: 24px; border-bottom: 1px solid var(--taste-line); transition: border-color 200ms var(--taste-ease); }
+    form:focus-within, form.is-focus { border-bottom-color: var(--taste-ink-soft); }
+    label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: none; outline: none; font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink); }
+    input::placeholder { color: var(--taste-ink-faint); }
+    button { flex: none; padding: 8px 0; border: 0; background: none; cursor: pointer; font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink); text-decoration: underline transparent; text-underline-offset: 3px; }
+    button:hover, button.is-hover { text-decoration-color: var(--taste-ink-soft); }
+    button:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 4px; }
+    .cap { margin: 12px 0 0; font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { form { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div>
+      <h2>Letters</h2>
+      <form onsubmit="return false"><label for="f1">Email address</label><input id="f1" type="email" placeholder="name@studio.com…"><button type="submit">Join</button></form>
+      <p class="cap">2,100 readers</p>
+    </div>
+    <div>
+      <form class="is-focus" onsubmit="return false"><label for="f2">Email address</label><input id="f2" type="email" value="ines@north.rooms"><button type="submit" class="is-hover">Join</button></form>
+    </div>
+  </div>
+</template>
+
+<!-- Motion: the arrival, blocks rising out of a blur, 100 ms per step, the links 30 ms apart. -->
+<template id="motion" data-name="Motion · blocks rise 8 px out of an 8 px blur, 100 ms apart, once" data-w="520" data-h="330">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); font-feature-settings: "ss03"; }
+    .col { padding: 30px 36px; }
+    .s { animation: enter 900ms ease backwards; animation-delay: calc(var(--d) * 1ms); }
+    .col:not(.on) .s { animation: none; opacity: 0; }
+    .m { display: block; width: 63px; height: 36px; margin-bottom: 20px; }
+    .m svg { width: 63px; height: 36px; display: block; }
+    p { margin: 0; font: 400 18px/26px var(--taste-sans); color: var(--taste-ink-soft); }
+    p b { font-weight: 450; color: var(--taste-ink); }
+    .links { margin-top: 12px; }
+    .links span { display: inline-block; margin-right: 14px; font: 450 15px/24px var(--taste-sans); text-decoration: underline var(--taste-underline); text-underline-offset: 3px; }
+    h2 { margin: 30px 0 6px; font: 450 15px/24px var(--taste-sans); color: var(--taste-ink-label); }
+    .r { display: flex; justify-content: space-between; font: 450 15px/26px var(--taste-sans); }
+    .r i { font-style: normal; font-weight: 400; color: var(--taste-ink-label); }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-label); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 4px; }
+    @keyframes enter { 0% { opacity: 0; filter: blur(8px); transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) { .s, .col:not(.on) .s { animation: none; opacity: 1; } }
+  </style>
+  <div class="col on">
+    <span class="m s" style="--d:0"></span>
+    <p class="s" style="--d:200">Hi, I’m <b>Mara</b>, a <b>lighting designer</b> at <b>Halde</b>.</p>
+    <div class="links"><span class="s" style="--d:300">Email</span><span class="s" style="--d:330">Instagram</span><span class="s" style="--d:360">Are.na</span><span class="s" style="--d:390">Journal</span></div>
+    <div class="s" style="--d:500"><h2>Lamps</h2><div class="r">Halflight<i>Desk lamp</i></div><div class="r">Tidewater<i>Floor lamp</i></div></div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const col = root.querySelector('.col'), btn = root.querySelector('.pause')
+    root.querySelector('.m').innerHTML = pixelMark(MONOGRAM)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    let paused = false
+    const run = () => { if (paused) return; col.classList.remove('on'); requestAnimationFrame(() => requestAnimationFrame(() => col.classList.add('on'))) }
+    const id = setInterval(run, 3600)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; if (paused) col.classList.add('on') })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- Application: a part of eliasb.dev, Things I make's other three projects and the archive link, built only from the values and rules above. -->
+<template id="application" data-name="Application · eliasb.dev, Things I make's rows and the archive link" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); font-feature-settings: "ss03"; }
+    .wrap { padding: 36px 24px 40px 48px; }
+    h2 { margin: 0 0 12px; font: 450 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a.row { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 4px 0; color: inherit; text-decoration: none; }
+    .what { font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-soft); text-wrap: pretty; }
+    .name { font-weight: 450; color: var(--taste-ink); text-decoration: underline transparent; text-underline-offset: 3px; margin-right: .3em; }
+    .pic { display: inline-block; width: 24px; height: 16px; margin: 0 .2em .15em 0; vertical-align: middle; image-rendering: pixelated; }
+    .year { font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .out { position: absolute; top: 9px; left: -22px; width: 18px; height: 18px; color: var(--taste-ink-soft); opacity: 0; }
+    a.row:hover .name { text-decoration-color: var(--taste-ink-soft); }
+    a.row:hover .year { color: var(--taste-ink); }
+    a.row:hover .out, a.row:focus-visible .out { opacity: 1; }
+    a:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .all { display: inline-block; margin-top: 12px; font: 400 18px/29.25px var(--taste-sans); color: var(--taste-ink-label); text-decoration: underline var(--taste-underline-quiet); text-underline-offset: 3px; transition: color 200ms var(--taste-ease), text-decoration-color 200ms var(--taste-ease); }
+    .arr { display: inline-block; margin-left: .25em; text-decoration: none; }
+    .all:hover { color: var(--taste-ink); text-decoration-color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .all { transition: none; } }
+  </style>
+  <div class="wrap">
+    <h2>Things I make</h2>
+    <ul>
+      <li><a class="row" href="#application"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="what"><span class="name"><img class="pic" alt="" width="24" height="16" src="data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAADQCACdASowACAAPiUMhEIhhqt+BgCRLGAY/myBlFf7RekBc1ayBmAL3+dE8k7/FrJ//CMHey//s742zgYsWwVkAVFao6QtGF/4bhJwSUqYAP7//uQiJhENbpPku5d4/Jngjf7z7dZRw/kV+SuRlg/P7FWVqSbxP7lL1IIfjivQ0/Mkb/36aoi15fNH3quT9JrmK8ebjlv/2jVI0Ic9qpWaB/YgFt9YJaganTXwrRgsFQjHPn//QUOUVfyzZ6v7Pq0DKNMJxdbyjUz/y0LThfoCIpF+/HfbB0McNPOdemWqEg4UHoh/vWcFX31lZvqq/8jnvVbKLff0qus894l4aptqCfmuCRI2owXHobyfmWm/sjv+8h0aYyAeGb7/4xfYaL0P1H9Nh/1P/THkpr3J//DVRZfmvZ/PCCMzHsSiSEfIZGQjHaOo1m7+NaVGKxbz7P8BGJ13LvTkH3xfFsyGUTZk5qK8o6vatrNv9SqpxvODY5oazh6UbvrfuMyI3UR9IMCrPpcTAAA=">Home Secretary</span>A household coordination prototype, built for coursework.</span><span class="year">2026</span><span class="sr"> opens github.com in a new tab</span></a></li>
+      <li><a class="row" href="#application"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="what"><span class="name"><img class="pic" alt="" width="24" height="16" src="data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAACQCACdASowACAAPikQhkIhoQqrAAwBQlnAIDLSK7+z+Jaue5r4wLfHzlfRfTAdRAeSwg0O0gZ742yVnC7ZEP6a+vqE/jxXQnGKKV33YAD+//5KKRYMzF8uvS6//18LzuD/xmGNP4uBHfm2nuU0f+NgugZW67QaRT4Hg2vH5/+PjLpRLjpYyN8t4MvWDf+vTmDz/vQ8hP/egdyiHG73+e62nEEPLd27aZSROLrgbKb/8+PAMSRlFSn24M1gGnWdaBkrggoSMAtfDaFJ11inL/9oXm3aiZqFtdqfxuqKiMW6RtimgYl6i+Lov/NMSHIyLnW+MgNV50gCbz79sUIwXPLItx6mbYZQeSUijY7nB3//fJ/3WDfCRix1NHVQ7axk6RJ98NTt7SOfwu+pz9VrjK6Y4tYq2s3PqEg924yjN7FXOpQZlacheItQ2vk1gr6Tb9gT/dh3K5es0uHl86WdyII9jT3gAVPGPnyP4mbwbdp5FL3Pm/RUsfEbRhhvvYiHrzmTPWEa+/+//P7dhge9+QYIsGwc/3RcWGNjSioHjaIGDAbI/5cXU+KO/7hGJdxYp7aBGAIKAAA=">Risk Event Tracker</span>A tested C# Web API for managing risk events.</span><span class="year">2025</span><span class="sr"> opens github.com in a new tab</span></a></li>
+      <li><a class="row" href="#application"><svg class="out" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M7 5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span class="what"><span class="name"><img class="pic" alt="" width="24" height="16" src="data:image/webp;base64,UklGRuACAABXRUJQVlA4INQCAAAQDwCdASowACAAPikSh0KhoQlazAwBQljALEey7c3m/GpO99AIRNjU/zDn0fMh9h9lzj39Cw0Dy1I4bUk/4j0qf9L7APbX9C/8P3DP1f/yf5nfEB0GbApSk/3ooRL0S8+K/1c4k8WvfVAAc1l4S6RLJ4teB8xcZeDl7TdnBNB9NgAA/v/+ugAPZrD6V/1gn60m6TQn53ppToPkz+WDF9sOn+lgL7yyMg/6aYZ1+fK1hB/isDRr/8YejZ8CZkocG9313ov7VZcN6IZ/uqX19L9NeVal8NRxHDsqMR345iS/t7z26QedyseBS/k5f8qWvPbM1mAv6gZf7sW0582OxJaarwD8qss2N1q7voJ52vWQ6y7lHKnhq1GO8Y95y0spVORiEkcQnKzEuGtHKA4iSHTwEFZXRQlIuhCBaNCTyqvPkvQ1pitdnoKxOgA8jW2K/R7GXH6fqDv7VpZcYaqTEDhM8n9qcFKT97/d+/y5Nv0nlmWDnxI3WQ93Ry/pOFAk8xxsU6qcqlw/nQ/DX2h2elVejXs3G/KfjrY5ggMAB8W6Z+h6gP4+89VGonlI3YyUH/uPWAaINH2qGGush+GYxfgkQY+plT83H1EURPwq+hmqPpINafiWjPfz9NhzpyeU4otMFfr+k/XVYZ+PJ3C9pkMd45yD7Z+UCo8LNEYXQiyfXfB1NguiXGrc/Kpzz54tPrzkRuSF0pTl1dSAwvO+EKgRrWdE746X61eeojpVXj5T+P4nlV+AvMT0brGV9mAI824w4eewgpi0Z7G/Jdo/atOSWVY4OUeby3YL9UwDu0gojL+A81GLv4he/YfsHXKP4TSOZvLmqZHfve71tgYoAlkr2H6+1yc6eqBEQTPn/kWFRA/hiJbebAui+5wFX881Gawh/AuJvd2BvXi4nJW7EQG5Thpf8D6D/FhIzbzSJKBryByqtjSdVvaw+x8HfTXKWP6AAAAA">Ask Professor Past</span>History you can talk to. Version 1; I’m rebuilding it.</span><span class="year">2025</span><span class="sr"> opens github.com in a new tab</span></a></li>
+    </ul>
+    <a class="all" href="#application">Everything I’ve built (6)<span class="arr" aria-hidden="true"> →</span></a>
+  </div>
+</template>
+</body>
+</html>
