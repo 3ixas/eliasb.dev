@@ -397,3 +397,62 @@
     font-size: var(--step-a);
   }
 }
+
+/* ======== Variant 2, A middle step: variant 1 plus a regrouping inside sections ======== */
+
+/* One grammar for a picture's words: name, line, one figure, link; the role and dates the pass already printed close
+   the block, small and muted. */
+:root[data-v="2"] .plate__text > .plate__name {
+  order: 0;
+}
+:root[data-v="2"] .plate__text > .plate__line {
+  order: 1;
+}
+:root[data-v="2"] .plate__text > :is(.pics, .plate__unit) {
+  order: 2;
+}
+:root[data-v="2"] .plate__text > .plate__links,
+:root[data-v="2"] .plate__text > .plate__link {
+  order: 3;
+}
+:root[data-v="2"] .plate__text > .plate__meta {
+  order: 4;
+}
+/* Figures speak on the same voice as the line: the serif, in the prose ink. */
+:root[data-v="2"] body :is(.iris-fig__v, .iris-fig__v *, .pics__one b) {
+  font-family: var(--serif);
+}
+
+/* Small raised things in the one raised frame: the rows' thumbnails, Run again, the flag switch, the receipt's sockets. */
+:root[data-v="2"] body :is(.row__thumb, .plate__again, .flag-switch, .sockets i, .key) {
+  border: 0;
+  outline: 0;
+  box-shadow: var(--raised);
+}
+
+/* Off the clock, still until touched: point at one picture and the other dims. */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v="2"] .otc:has(.otc__media:hover) .otc__media:not(:hover) {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* The Role story: narrow prose, the figure wider on a pale plate, blocks closer together. */
+:root[data-v="2"] .essay__prose :is(p, li) {
+  max-width: 34em;
+}
+:root[data-v="2"] .essay .story-fig__mat {
+  background: var(--band);
+}
+:root[data-v="2"] {
+  --inside-gap: clamp(20px, 2.2vw, 32px);
+}
+@media (min-width: 1025px) {
+  :root[data-v="2"] .essay__scene--right {
+    grid-column: 3 / 13;
+  }
+  :root[data-v="2"] .essay__scene--left {
+    grid-column: 1 / 11;
+  }
+}
