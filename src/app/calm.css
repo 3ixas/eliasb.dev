@@ -1378,6 +1378,13 @@
   }
 }
 
+/* The opening keeps the first screen to itself under the slimmer strip, as it does under the header's 68 px. */
+@media (min-width: 1025px) {
+  :root[data-v="3"] .opening {
+    min-height: min(calc(100svh - var(--strip)), 900px);
+  }
+}
+
 /* ---- Arrival: none; the pass already hangs and the line is whole ---- */
 
 @media (prefers-reduced-motion: no-preference) {
