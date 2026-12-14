@@ -72,7 +72,10 @@ export function ThresholdFrame({ className, id, children }: { className: string;
       const p = Number(drift);
       // District holds until the plate is halfway across: at 1440 px the picture comes whole near p 0.41, so an earlier
       // edge left District a few pixels of scroll.
-      setStep(picture.dataset.asmState !== "whole" ? 0 : p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
+      // Past halfway the answer holds even as the picture drifts apart on its way out (calm climb, variant 1), so the jar
+      // stays full while the picture leaves and as it gathers again on the way back.
+      const whole = picture.dataset.asmState === "whole" || p >= 0.5;
+      setStep(!whole || p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
     };
     const watcher = new MutationObserver(read);
     watcher.observe(article, { attributes: true, attributeFilter: ["style"] });

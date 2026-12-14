@@ -98,10 +98,10 @@
   color: var(--prose);
 }
 /* Off the clock's fact is prose; the receipt's parts are labels. */
-:root[data-v] body #off-the-clock .otc__hist-now .otc__fact {
+:root[data-v] body:has(.opening) #off-the-clock .otc__hist-now .otc__fact {
   color: var(--prose);
 }
-:root[data-v] body .receipt > .receipt__part {
+:root[data-v] body:has(.opening) .receipt > .receipt__part {
   color: var(--muted);
 }
 :root[data-v] :is(.story-open__title) {
@@ -136,18 +136,18 @@
 /* The three inks are the climb's pages' ground (the homepage and the Role story): the résumé's sheet and the case
    studies' own pages keep their colours, which the shared prose ink broke in dark (run 3). */
 
-:root[data-v] body:has(.opening, #role-story-title) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
   color: var(--prose);
 }
-:root[data-v] body:has(.opening, #role-story-title) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
-:root[data-v] body:has(.opening, #role-story-title) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
-:root[data-v] body:has(.opening, #role-story-title) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
   color: var(--muted);
 }
-:root[data-v] body:has(.opening, #role-story-title) :is(.row__line) {
+:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.row__line) {
   font-size: var(--type-prose);
 }
 
@@ -172,7 +172,7 @@
   box-shadow: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-:root[data-v] .opening__actions .pill:not(:focus-visible) {
+:root[data-v] .opening__actions .pill {
   outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   outline-offset: -1px;
 }
@@ -328,11 +328,13 @@
 :root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
   box-shadow: none;
   border: 0;
-}
-/* The outline is the control's edge at rest; focus keeps the site's own ring (run 3 lost Threshold's). */
-:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key):not(:focus-visible) {
   outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   outline-offset: -1px;
+}
+/* The outline is the control's edge at rest; focus keeps the site's one ring (run 3 lost Threshold's). */
+:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key, .opening__actions .pill):focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
 }
 :root[data-v] body :is(.sockets i, .cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .say-hello__thing) {
   border: 1px solid var(--hair);
@@ -937,5 +939,13 @@
   }
   :root[data-v="1"] .essay__scene--left {
     grid-column: 1 / 8;
+  }
+}
+
+/* Threshold's jar fills a little quicker under a variant: assembly now follows the scroll both ways, so the answer has
+   less scroll to be seen in before the picture drifts on. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v] .plate--d[data-step="2"] .jar__fill {
+    transition-delay: calc(0.1s + var(--k) * 0.15s);
   }
 }
