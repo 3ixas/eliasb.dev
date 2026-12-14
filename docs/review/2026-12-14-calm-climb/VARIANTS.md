@@ -6,7 +6,7 @@
 
 **Playwright default:** start the dev server with `NEXT_PUBLIC_CALM_V=<n>` and a page with no `?v` (and nothing stored) shows variant n.
 
-**Where the variants live:** `src/app/calm.css`. `:root[data-v]` is the shared calm base (variant 1); `:root[data-v="2"]` adds variant 2. Variant 2's rules are written `:root:is([data-v="2"], [data-v="3"])`, so variant 3 carries them; `:root[data-v="3"]` adds its own. Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture, so ground parts sit at their end state from the first frame. The opening's two links render beside the baseline's spans (`src/components/site/opening.tsx`); `.calm-on` / `.calm-off` show one, decided before paint.
+**Where the variants live:** `src/app/calm.css`. `:root[data-v]` is the shared calm base; `:root[data-v="1"]` is Gallery, `:root[data-v="2"]` the Working sheet, `:root[data-v="3"]` round 1's open composition (with round 1's middle-step rules). Stillness is in script: `src/components/parts/calm.ts` (`stillOnCalmGround`) keeps `ScrollAssembly` and `OnView` from arming anything outside a picture, so ground parts sit at their end state from the first frame. The opening's two links render beside the baseline's spans (`src/components/site/opening.tsx`); `.calm-on` / `.calm-off` show one, decided before paint.
 
 ## 1. Tune and trim (the shared base)
 
@@ -23,13 +23,21 @@
 - Stillness: only pictures assemble; the header stays put; the current-section line lights in place; Say hello's glows are left out.
 - Canvas details: Noé Chagué's three greys with one job each, and its heading 12 px above its content (every section heading); Atelier's bare field (every picture field and the next panel: no border, no shadow); Jakub Krehel's row grammar for Things I make's other projects (name in ink, line in the prose grey, no rules).
 
-## 2. A middle step (variant 1 plus)
+## 2. Working sheet (round 2, run 5)
 
-- A picture's words follow one grammar: name, line, figure, link, then role and dates (Noé Chagué's one voice; figures on the serif).
-- Small raised things in the raised frame: the rows' thumbnails, Run again, the flag switch, the receipt's sockets, the keys.
-- Off the clock: pointing at one picture dims the other, and the week's dot sits on today until a day is pressed, then hops to it (Timothy Maarv's still-until-touched). The dot stays in ink: the frozen scorecard allows cobalt only in links, buttons, switches and inputs, and a day is a radio.
-- Things I make's rows held by space (Jakub Krehel): no box, no rules, the framed thumbnail the one raised thing, name in ink, line in the prose grey, year at the right; the hover tint stays.
-- The Role story: prose held to 34em, the scenes wider (columns 3 to 13 and 1 to 11), blocks closer together (inside gap 20 to 32), and the certificate on a pale plate (Gavin Nelson).
+Replaces round 1's "A middle step". Its old rules now read `:root[data-v="3"]`, so variant 3 is unchanged until round 2 replaces it; Off the clock's dot hop and still-until-touched stay on both.
+
+- **Grid:** the frame's 12 columns (4 on a phone) as vertical hairlines in `--hair`, drawn once as a fixed layer behind everything (`body::before`), under the pictures; nothing horizontal. Gone under forced colours.
+- **Margin:** a ruler of ticks in the right margin, an ink line filling to the place read (`.sheet-ruler`, `data-picture`, `aria-hidden`; a CSS scroll-driven animation, no script). Every section heading is its margin label: JetBrains Mono at 13 px, top-left of the section, the drawn mark hidden.
+- **Type:** a third face, JetBrains Mono 400, latin (`next/font/google` in `site-document.tsx`, `preload: false`, so only variant 2 fetches it), for the labels, the readout and the rows' years. Names, the Where I'm headed lead, Say hello's address and the figures on the second step in Newsreader; prose 19; the interface 15; labels 13.
+- **Figures:** each comparison's title in the sans, then before → after in Newsreader at the second step, its "Usually" / "Before" words small above each value; the small drawings (calendars, clocks, laps, the iris) step out. The arrow is drawn by CSS with empty alternative text.
+- **Composition (from 1025 px):** a picture on 7 columns, its words on the other 5, alternating sides (words 1–5 and picture 6–12, then picture 1–7 and words 8–12); notes under the words. A phone: pictures on all four columns, the words on the first line.
+- **Ground:** warm drafting paper, `#f5f1e6` / `#1a1815`, the page inside the site (the root `--page` token is unchanged).
+- **Title block:** in flow at the top and scrolling away: the name, "Software Engineer" (`profile.role`), "Kettle's on." and the readout (`SectionReadout`, `sheet-parts.tsx`: the section being read by its menu name, with its place as numerals, `1/5 Work`, `aria-hidden` since the links say it), then the links and the Eclipse; under 900 px the menu button reads "Menu". On a phone, name and menu, then the greeting and readout. The pass's lanyard is cut at the opening's top so it hangs from the block.
+- **Arrival:** the column lines draw down once (0.4 s, `scale`) on a fresh visit; no word-by-word arrival. Nothing draws with reduced motion.
+- **Assembly:** each picture's field slides up its column lines into place as it reaches the middle of the screen and back down on the way up (`translate` and `opacity` from `--a`).
+- **Things I make's rows:** grid entries, name on 1–3, line on 4–10, year in the mono at the right; no box, rule or thumbnail.
+- **Role story:** prose on 6 columns (1–6 or 7–12), scenes on 7 (6–12 or 1–7), chapter headings as margin labels.
 
 ## 3. Open composition (variant 2 plus)
 

@@ -1481,3 +1481,7 @@
     grid-column: 1 / 8;
   }
 }
+/* Optegra's figures are prose at the second step, not labels. */
+:root[data-v="2"] body:has(.opening) .plate .iris-fig__v span {
+  color: var(--prose);
+}
