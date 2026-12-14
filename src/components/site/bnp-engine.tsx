@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { assemblyProgress, smooth } from "@/components/parts/assembly";
-import { calmVariant } from "@/components/parts/calm";
+import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { useHeld } from "@/components/parts/held-scene";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { breakpoints } from "@/components/site/breakpoints";
@@ -214,6 +214,7 @@ export function BnpSimulation({ description }: { description: string }) {
   const drive = useRef<() => void>(() => {});
   const [said, setSaid] = useState("");
   const [paths, price, spread] = readout(statsOf(opening(), MOST));
+  const variant = useCalmVariant();
 
   useHeld((next) => {
     held.current = next;
@@ -344,6 +345,8 @@ export function BnpSimulation({ description }: { description: string }) {
     };
   }, [engine]);
 
+  // Under the calm variant the plotter sheet is the one engine: this one leaves the page, its live region with it.
+  if (variant === 1) return null;
   return (
     <>
       <div className="plate__sim">

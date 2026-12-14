@@ -1,0 +1,63 @@
+/*
+ * Calm climb, crafted objects: how a crafted object sits in its picture (`.plate__pic--crafted`: BNP Paribas's plotter
+ * sheet, plotter.css; Joveen's lightbox, lightbox.css). Only under the variant; elsewhere the baseline is `main` exactly.
+ * No panel: the object rests on the ground with its brass object beside its lower right corner, inside the column, at
+ * every width (on a phone, out from the corner, below and beside it, so the object keeps its width). Pressed, the object
+ * turns over about its middle and its own back covers Take D's drawn one completely.
+ */
+
+:root[data-v="1"] body .plate .plate__pic--crafted {
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 0 calc(var(--tile-size) + 20px) 0 0;
+  perspective: 1800px;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate .plate__pic--crafted {
+    padding: 0 calc(var(--tile-size) * 0.75) calc(var(--tile-size) * 0.5) 0;
+  }
+}
+:root[data-v="1"] body .plate__pic--crafted > .turn__front {
+  display: block;
+  position: relative;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--rv, 0) * 180deg));
+  transform-origin: 50% 50%;
+  /* Past edge-on, the front is gone: its own layers would otherwise show through, mirrored. */
+  opacity: clamp(0, calc((0.5 - var(--rv, 0)) * 1000), 1);
+}
+/* The brass object rests on the ground at the object's lower right, and stays there while the object is turned. */
+:root[data-v="1"] body .plate__pic--crafted > .handle:is([aria-expanded]) {
+  top: calc(100% - var(--tile-size) - 2px);
+  left: calc(100% - var(--tile-size));
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--crafted > .handle:is([aria-expanded]) {
+    top: calc(100% - var(--tile-size));
+  }
+}
+
+/* ---- The back: the object's own, turned in as the front turns away ---- */
+
+:root[data-v="1"] body .plate__pic--crafted > .under {
+  inset: 0 calc(var(--tile-size) + 20px) 0 0;
+  display: block;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  clip-path: none;
+  color: #10241a;
+  opacity: clamp(0, calc((var(--rv, 0) - 0.5) * 1000), 1);
+  backface-visibility: hidden;
+  transform: rotateY(calc((var(--rv, 0) - 1) * 180deg));
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--crafted > .under {
+    inset: 0 calc(var(--tile-size) * 0.75) calc(var(--tile-size) * 0.5) 0;
+  }
+}
+/* Take D's drawn back stands down for the object's own. */
+:root[data-v="1"] body .plate__pic--crafted > .under > :not(.sheet--back, .lb--back) {
+  display: none;
+}

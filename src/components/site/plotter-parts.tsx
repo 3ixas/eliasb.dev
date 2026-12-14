@@ -111,23 +111,24 @@ export function SheetPaper({ reverse = false }: { reverse?: boolean }) {
   );
 }
 
-const WIRES = [
-  "M-29.4 -6 C-29 -11.5 -24.5 -18.4 -18 -19.6 Q0 -21.6 18 -19.6 C24.5 -18.4 29 -11.5 29.4 -6",
-  "M-26.6 -6 C-26.2 -10.2 -22.4 -15.6 -16.8 -16.8 Q0 -18.6 16.8 -16.8 C22.4 -15.6 26.2 -10.2 26.6 -6",
-];
+/** The top handle, folded back flat over the body: a wire loop from the hinge's ends to just short of the lip. */
+const WIRE = "M-30.2 -6.2C-30.2 -1.6 -29.6 5.4 -27.8 8.2Q0 9.9 27.8 8.2C29.6 5.4 30.2 -1.6 30.2 -6.2";
+/** The lower handle, folded back under the paper: only its loop shows past the hinge, edge-on. */
+const UNDER = "M-30.4 -9.4Q-29.8 -11.6 -26 -11.9Q0 -12.7 26 -11.9Q29.8 -11.6 30.4 -9.4";
 
 /**
  * A 51 mm bulldog clip seen from above, lying on the sheet: the black spring-steel body with its folded lip biting the
- * paper, the rolled hinge, and the two flat wire handles folded back, their loops lying out past the hinge.
+ * paper, the rolled hinge, and the two flat wire handles folded back, one lying over the body and the other under the
+ * paper, its loop seen edge-on past the hinge: thin steel, each with one bright line where it catches the light.
  */
 export function BulldogClip() {
   return (
     <svg className="sheet__clip" viewBox="-38 -25 76 47" aria-hidden="true" focusable="false">
-      {/* Contact shadows: the body's on the paper, the wires' beyond the sheet's edge. */}
+      {/* The body's contact shadow on the paper. */}
       <path d="M-33 -4H33L31.4 17Q0 19.6 -31.4 17Z" fill="#000" opacity=".34" filter="url(#pl-soft)" transform="translate(1 2.6)" />
-      {WIRES.map((d) => (
-        <path key={d} d={d} fill="none" stroke="#000" strokeWidth="1.8" opacity=".24" filter="url(#pl-soft)" transform="translate(.9 1.8)" />
-      ))}
+      <path d={UNDER} fill="none" stroke="#000" strokeWidth=".9" opacity=".3" filter="url(#pl-soft)" transform="translate(.4 1.2)" />
+      <path d={UNDER} fill="none" stroke="#55575d" strokeWidth=".95" strokeLinecap="round" />
+      <path d={UNDER} fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth=".26" strokeLinecap="round" transform="translate(0 -.2)" />
       <path d="M-33 -5H33L31.4 13.4Q0 15.8 -31.4 13.4Z" fill="url(#pl-body)" />
       <path d="M-33 -5H33L31.4 13.4Q0 15.8 -31.4 13.4Z" filter="url(#pl-grain)" opacity=".25" />
       {/* The body's spine: one ridge catching the light, its shadow under it. */}
@@ -140,15 +141,12 @@ export function BulldogClip() {
       {/* The rolled hinge. */}
       <rect x="-34.4" y="-9.6" width="68.8" height="7.4" rx="3.7" fill="url(#pl-roll)" />
       <path d="M-32 -8H32" stroke="#fff" strokeOpacity=".45" strokeWidth=".55" />
-      {WIRES.map((d) => (
-        <g key={d}>
-          <path d={d} fill="none" stroke="#4a4c52" strokeWidth="2.1" strokeLinecap="round" />
-          <path d={d} fill="none" stroke="url(#pl-steel)" strokeWidth="1.35" strokeLinecap="round" />
-          <path d={d} fill="none" stroke="#fff" strokeOpacity=".8" strokeWidth=".32" transform="translate(-.2 -.25)" />
-        </g>
-      ))}
-      {[-29.4, -26.6, 26.6, 29.4].map((x) => (
-        <ellipse key={x} cx={x} cy="-6" rx="1.4" ry="1.1" fill="#121316" />
+      {/* The top handle lying flat on the body: its shadow on the steel, the wire, and its one specular line. */}
+      <path d={WIRE} fill="none" stroke="#000" strokeOpacity=".7" strokeWidth=".9" transform="translate(.3 .8)" />
+      <path d={WIRE} fill="none" stroke="url(#pl-steel)" strokeWidth=".95" strokeLinecap="round" />
+      <path d={WIRE} fill="none" stroke="#fff" strokeOpacity=".95" strokeWidth=".24" strokeLinecap="round" transform="translate(-.12 -.18)" />
+      {[-30.2, 30.2].map((x) => (
+        <ellipse key={x} cx={x} cy="-6" rx="1.1" ry=".9" fill="#121316" />
       ))}
     </svg>
   );

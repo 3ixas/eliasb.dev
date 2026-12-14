@@ -78,7 +78,7 @@ function BnpPlate() {
       <HeldScene>
         <article className="plate plate--a" id={bnp.slug}>
           <Turnable
-            className="plate__pic plate__pic--bnp"
+            className="plate__pic plate__pic--bnp plate__pic--crafted"
             under="bnp"
             object={workObjects["bnp-paribas"].find}
             names={objectNames(workObjects["bnp-paribas"].subject)}

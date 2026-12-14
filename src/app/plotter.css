@@ -19,44 +19,15 @@
   display: block;
 }
 
-/* ---- The picture: no panel; the sheet on the ground, its brass object beside it ---- */
+/* ---- The picture's build: --a, scrubbed both ways (its place on the ground is crafted.css's) ---- */
 
 :root[data-v="1"] body .plate .plate__pic--bnp {
   --s1: clamp(0, calc(var(--a, 1) / 0.3), 1);
   --s2: clamp(0, calc((var(--a, 1) - 0.25) / 0.2), 1);
   --s4: clamp(0, calc((var(--a, 1) - 0.85) / 0.15), 1);
-  aspect-ratio: auto;
-  overflow: visible;
-  padding: 0 calc(var(--tile-size) + 20px) 0 0;
-  perspective: 1800px;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate .plate__pic--bnp {
-    padding: 0 0 calc(var(--tile-size) + 14px);
-  }
 }
 :root[data-v="1"] body .plate__pic--bnp :is(.plate__sim, .readout, .readout-mark, .asm-cells, .flip-cells, .ud-bnp) {
   display: none;
-}
-:root[data-v="1"] body .plate__pic--bnp > .turn__front {
-  display: block;
-  position: relative;
-  backface-visibility: hidden;
-  transform: rotateY(calc(var(--rv, 0) * 180deg));
-  transform-origin: 50% 50%;
-  /* Past edge-on, the front is gone: its own layers would otherwise show through, mirrored. */
-  opacity: clamp(0, calc((0.5 - var(--rv, 0)) * 1000), 1);
-}
-/* The brass object rests on the ground at the sheet's lower right, and stays there while the sheet is turned. */
-:root[data-v="1"] body .plate__pic--bnp > .handle:is([aria-expanded]) {
-  top: calc(100% - var(--tile-size) - 2px);
-  left: calc(100% - var(--tile-size));
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic--bnp > .handle:is([aria-expanded]) {
-    top: calc(100% - var(--tile-size));
-    left: calc(100% - var(--tile-size) - 6px);
-  }
 }
 
 /* ---- The sheet ---- */
@@ -144,6 +115,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* While Run again plots, the last run's figures are gone: each value is an empty ruled blank until the new run prints. */
+:root[data-v="1"] .sheet[data-plotting] .sheet__readout dd {
+  background: linear-gradient(rgb(11 106 69 / 0.4), rgb(11 106 69 / 0.4)) 0.6em 72% / calc(100% - 1.2em) 1px no-repeat;
+  color: transparent;
+}
+
 /* "Illustrative", stamped where the plot is empty (below Today, before the paths spread): a ruled box in uneven ink, a
    little off square, pressed on after the print. */
 :root[data-v="1"] .sheet__stamp {
@@ -224,27 +201,6 @@
 
 /* ---- The back: the sheet turned over, the paths through the paper, the routing slip clipped on ---- */
 
-:root[data-v="1"] body .plate__pic--bnp > .under {
-  inset: 0 calc(var(--tile-size) + 20px) 0 0;
-  display: block;
-  padding: 0;
-  overflow: visible;
-  border-radius: 0;
-  background: none;
-  color: #10241a;
-  opacity: clamp(0, calc((var(--rv, 0) - 0.5) * 1000), 1);
-  backface-visibility: hidden;
-  transform: rotateY(calc((var(--rv, 0) - 1) * 180deg));
-}
-/* Take D's drawn back stands down for the sheet's own. */
-:root[data-v="1"] body .plate__pic--bnp > .under > :not(.sheet--back) {
-  display: none;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic--bnp > .under {
-    inset: 0 0 calc(var(--tile-size) + 14px);
-  }
-}
 :root[data-v="1"] .sheet--back {
   margin-top: clamp(14px, 3.4cqi, 26px);
 }
@@ -350,26 +306,35 @@
 }
 @media (max-width: 720px) {
   :root[data-v="1"] .slip {
-    top: 3%;
+    top: 1%;
     left: 3%;
     width: 94%;
-    padding: 32px 12px 10px;
+    padding: 22px 10px 8px;
     rotate: 0.8deg;
+    line-height: 1.12;
   }
   :root[data-v="1"] .slip__h {
     margin-bottom: 0.3em;
     padding-bottom: 0.3em;
   }
+  /* On a phone the five phases take two columns, so the slip stays on the sheet. */
+  :root[data-v="1"] .slip__phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+  }
   :root[data-v="1"] .slip__phases li {
-    min-height: 24px;
+    min-height: 21px;
   }
   :root[data-v="1"] .slip__box {
-    width: 32px;
-    height: 20px;
+    width: 26px;
+    height: 16px;
   }
   :root[data-v="1"] .slip__labels {
     margin-top: 0.4em;
     gap: 0;
+  }
+  :root[data-v="1"] .sheet__readout :is(dt, dd) {
+    padding-inline: 0.42em;
   }
 }
 :root[data-v="1"] .sheet--back .sheet__clip {

@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { assemblyProgress, smooth } from "@/components/parts/assembly";
-import { calmVariant } from "@/components/parts/calm";
+import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { breakpoints } from "@/components/site/breakpoints";
 import { EngineContext, MOST, NEXT_SEED, grouped, opening, readout } from "@/components/site/bnp-engine";
@@ -138,7 +138,7 @@ function plot(canvas: HTMLCanvasElement, run: Simulation, stats: Stats, p: numbe
  * bulldog clip, its readout a small ruled table printed on the sheet and "Illustrative" stamped on it. The sheet slides
  * up, the clip drops on, the pen plots as --a rises (scrolling up un-draws it) and the readout and stamp print last;
  * Run again plots a new run a pen line at a time and prints its own figures. With reduced motion the sheet is whole.
- * Runs only under the variant: there BnpSimulation stands down and this registers Run again instead.
+ * Runs only under the variant: there BnpSimulation leaves the page and this, the one engine, registers Run again.
  */
 export function PlotterSheet({ description, mark, children }: { description: string; mark: string; children: ReactNode }) {
   const engine = useContext(EngineContext);
@@ -147,6 +147,7 @@ export function PlotterSheet({ description, mark, children }: { description: str
   const values = useRef<(HTMLElement | null)[]>([]);
   const [said, setSaid] = useState("");
   const [paths, price, spread] = readout(statsOf(opening(), MOST));
+  const variant = useCalmVariant();
 
   useEffect(() => {
     const element = canvas.current;
@@ -154,6 +155,7 @@ export function PlotterSheet({ description, mark, children }: { description: str
     const picture = paper?.closest<HTMLElement>("[data-asm]");
     if (!element || !paper || !picture || calmVariant() !== 1) return;
     const ghost = picture.querySelector<HTMLCanvasElement>(".sheet__ghost");
+    const table = paper.querySelector(".sheet__readout");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia(breakpoints.phone);
     let run = opening();
@@ -214,7 +216,9 @@ export function PlotterSheet({ description, mark, children }: { description: str
       };
       cancelAnimationFrame(playing);
       if (reduced.matches) return settle();
+      // The last run's figures leave the readout while the new run plots; its own print when it lands.
       paper.setAttribute("data-plotting", "");
+      table?.setAttribute("aria-busy", "true");
       let start = -1;
       const step = (now: number) => {
         if (!alive) return;
@@ -224,6 +228,7 @@ export function PlotterSheet({ description, mark, children }: { description: str
         if (t < 1) playing = requestAnimationFrame(step);
         else {
           paper.removeAttribute("data-plotting");
+          table?.removeAttribute("aria-busy");
           settle();
         }
       };
@@ -243,7 +248,9 @@ export function PlotterSheet({ description, mark, children }: { description: str
       cancelAnimationFrame(playing);
       playing = 0;
       paper.removeAttribute("data-plotting");
+      table?.removeAttribute("aria-busy");
       draw(1, true);
+      printed();
     };
     reduced.addEventListener("change", still);
     window.addEventListener("scroll", queue, { passive: true });
@@ -262,6 +269,8 @@ export function PlotterSheet({ description, mark, children }: { description: str
     };
   }, [engine]);
 
+  // Outside the variant the canvas engine runs, and the sheet leaves the page.
+  if (variant === 0) return null;
   return (
     <div ref={sheet} className="sheet sheet--front">
       {children}
