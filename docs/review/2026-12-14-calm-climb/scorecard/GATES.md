@@ -31,4 +31,23 @@ Left out of the per-round list (too slow on this laptop, or untouched by design 
 
 ## Baseline (run 1, `prototype/calm-climb` before any design change)
 
-Pending.
+Against `next dev` (`BOARD_FIXTURES=1`) on this laptop, 14 December 2026.
+
+| Gate | Result | Time |
+|---|---|---|
+| `pnpm lint` | pass | 8 s |
+| `pnpm exec tsc --noEmit` | pass | 5 s |
+| `pnpm verify:copy` | pass | 1 s |
+| `pnpm verify:craft` | pass | under 1 s |
+| `pnpm verify:type-scale` | pass (19 type tokens) | 1 s |
+| Playwright, `chromium-1440-light` | 333 passed, 10 failed, 12 skipped | 8.9 min |
+| Playwright, `chromium-390-dark` | 300 passed, 10 failed, 45 skipped | 7.7 min |
+
+The 1440 failures, all pre-existing and baseline:
+
+- Seven are the font-family name under `next dev`: the computed family reads `newsreader, "newsreader Fallback", …` and the specs expect `/^Newsreader/` (`opening.spec.ts:27`, `role-story.spec.ts:100` ×3, `say-hello.spec.ts:43`, `type.spec.ts:23`, `type.spec.ts:111`). Very likely dev-only (the production build names the face); confirm in CI before reading one as a regression.
+- Three are the BNP Paribas engine's count under `next dev`: "This visit: 1,000 paths priced" not reached in 5 s (`work.spec.ts:95`, `:194`, `:203`).
+
+The 390-dark failures, also baseline: the same eight (font-family name ×6 there: `opening.spec.ts:27`, `role-story.spec.ts:100` ×3, `say-hello.spec.ts:43`; the engine count ×3: `work.spec.ts:95`, `:194`, `:203`; the `type.spec.ts` pair is skipped at 390), plus two contrast runs off the climb's pages, `contrast.spec.ts:24` on `/things-i-make` and `/things-i-make/flowtime` (a text run under AA in dark at 390; not investigated in run 1).
+
+A round passes this list when it adds no failure to these. The whole list takes about 9 minutes per project against `next dev`; it stays the per-round list because each round can afford two such runs, but run it once per round, after the scorecard, not per variant.

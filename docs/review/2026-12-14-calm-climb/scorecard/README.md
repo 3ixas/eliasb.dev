@@ -116,6 +116,13 @@ The Role story (untouched by the rule) read the same in both runs. Stillness's c
 
 A first flip attempt changed only the heading margins and left Off the clock at 48 (its `.otc` top margin collapses with the heading's), so Heading gap stayed unmet: the measure follows the real geometry, not the rule.
 
+## Targets that may not be meetable as written (for the Lead, not decided here)
+
+1. **Inks vs cobalt links.** Link text must be the darkest ink, and a cobalt text colour is one of the three inks. Cobalt's contrast with the page is 6.29:1 light / 7.81:1 dark against the ink's 14.09 / 12.29, so it is never the darkest. Say hello is a cobalt link by DESIGN.md, and the agreed opening links make "products of my own." a cobalt link: both are job violations under the rule as written. Any filled control with light text (the Work pill) or a dark panel (the Role story's next panel, `#f4f4f2` text) adds an ink too.
+2. **Radii ≤ 3, counting everything.** The field's 28 px radius is fixed by DESIGN.md and counts (the field box is the boundary); the current-section line (allowed as cobalt) carries a 2 px radius; pills use 999px and round controls 50%. Meetable only if those collapse to three values (for example 50% → 999px, the line square).
+3. **Stillness and assembling pictures.** The field box is ground, so a picture whose field fades or slides in is a mover (11 on the homepage are field boxes or their `::before`). Pictures can still assemble inside a still field. The header's hide-and-return is a mover by definition.
+4. **Rules, strict reading.** Boxed siblings (the week's days, receipt sockets, keys, rows, route chips) count as repeated top/bottom borders, so any row of bordered controls fails Rules. The narrow reading ("row rules proper") is 0 on the homepage and 1 on the Role story.
+
 ## Freeze
 
 Frozen 14 December 2026 after run 1. Later rounds run these files unchanged; a changed hash means a changed instrument, which needs the Lead.
