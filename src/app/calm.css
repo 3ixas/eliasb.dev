@@ -672,8 +672,13 @@
 :root[data-v="1"][data-theme="dark"] {
   --wall: var(--page);
 }
+:root[data-v="1"],
 :root[data-v="1"] body {
   background-color: var(--wall);
+}
+/* Inside the site the wall is the page, so whatever is drawn in the page's colour (a tab, a cut-out) matches it. */
+:root[data-v="1"] [data-site] {
+  --page: var(--wall);
 }
 
 /* The header: no bar and no rule; the name top-left, the Eclipse top-right, the greeting left out. */
@@ -786,16 +791,11 @@
 }
 
 /* Composition: one picture to a screen, hung off-centre, its caption underneath on the picture's left line. Pictures
-   alternate between the right (columns 6 to 13) and the left (1 to 8); no words sit beside a picture. */
+   alternate between the right (columns 7 to 13) and the left (1 to 7); no words sit beside a picture. */
 @media (min-width: 1025px) {
   :root[data-v="1"] .gallery .plate {
     align-items: start;
-    row-gap: 28px;
-    margin-bottom: var(--section-gap);
-  }
-  :root[data-v="1"] .gallery .frame > .plate:last-child,
-  :root[data-v="1"] .gallery .frame > .hold:last-child .plate {
-    margin-bottom: 0;
+    row-gap: 24px;
   }
   :root[data-v="1"] .gallery .plate .plate__pic {
     grid-row: 1;
@@ -808,27 +808,32 @@
     gap: 10px;
   }
   :root[data-v="1"] .gallery :is(.plate--a, .plate--c, .plate--e) :is(.plate__pic, .plate__text) {
-    grid-column: 6 / 13;
+    grid-column: 7 / 13;
   }
   :root[data-v="1"] .gallery :is(.plate--b, .plate--d, .plate--f) :is(.plate__pic, .plate__text) {
-    grid-column: 1 / 8;
+    grid-column: 1 / 7;
   }
+
   :root[data-v="1"] .gallery :is(.plate--c, .plate--f) .plate__pic {
     aspect-ratio: 16 / 10;
   }
+  /* A habit's note rests on the open wall across from its caption, never beside the picture. */
   :root[data-v="1"] .gallery .plate .note {
-    grid-row: 3;
-    grid-column: auto;
+    grid-row: 2;
+    align-self: end;
     margin: 0;
   }
   :root[data-v="1"] .gallery :is(.plate--a, .plate--c, .plate--e) .note {
-    grid-column: 6 / 11;
+    grid-column: 2 / 6;
   }
   :root[data-v="1"] .gallery :is(.plate--b, .plate--d, .plate--f) .note {
-    grid-column: 1 / 6;
+    grid-column: 8 / 12;
   }
 }
 /* Captions: name, role and dates, the line, the figures, the story link, in that order. */
+:root[data-v="1"] .plate__text > * {
+  order: 3;
+}
 :root[data-v="1"] .plate__text > .plate__name,
 :root[data-v="1"] .plate__text > :is(a, div):has(> .plate__name) {
   order: 0;
@@ -869,6 +874,27 @@
 :root[data-v="1"] .things__rows .row__thumb {
   display: none;
 }
+:root[data-v="1"] body .things__rows .row {
+  grid-template-columns: minmax(0, 3.6fr) minmax(0, 7fr) 5em;
+}
+@media (max-width: 1024px) {
+  :root[data-v="1"] body .things__rows .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :root[data-v="1"] .things__rows .row__name {
+    grid-area: 1 / 1;
+  }
+  :root[data-v="1"] .things__rows .row__meta {
+    grid-area: 1 / 2;
+  }
+  :root[data-v="1"] .things__rows .row__line {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+/* Things I make's heading on the frame's left line, like every section's. */
+:root[data-v="1"] .things .section-heading {
+  margin-left: 0;
+}
 :root[data-v="1"] .things__rows {
   gap: 0;
   margin-top: -12px;
@@ -887,4 +913,15 @@
   font-family: var(--serif);
   font-size: var(--type-heading);
   line-height: 1.05;
+}
+:root[data-v="1"] .say-hello {
+  border-top: 0;
+  background-color: transparent;
+}
+/* Narrower, every picture and its caption hang on the frame's left line. */
+@media (max-width: 1024px) {
+  :root[data-v="1"] .gallery .plate :is(.plate__pic, .plate__text) {
+    margin-inline: 0;
+    padding-left: 0;
+  }
 }
