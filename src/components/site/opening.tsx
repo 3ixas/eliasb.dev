@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import { CalmLink } from "@/components/parts/calm-link";
 import { PassLight } from "@/components/parts/pass-light";
 import { StaffPass } from "@/components/parts/staff-pass";
 import { opening, type Run } from "@/content/stretch/opening";
@@ -23,7 +24,7 @@ function Line({ runs }: { runs: readonly Run[] }) {
       ),
     );
   // Calm climb prototype: under a variant (`data-v`) the two marked phrases are links, to Work's BNP Paribas and to
-  // Things I make; the baseline keeps the plain spans. Both are drawn and calm.css shows one, decided before paint.
+  // Things I make; the baseline keeps them plain. Each is drawn once (CalmLink), so the heading's text is the sentence.
   return runs.map((run, index) => {
     if (run.mark === "employer") {
       const inner = (
@@ -35,23 +36,17 @@ function Line({ runs }: { runs: readonly Run[] }) {
         </>
       );
       return (
-        <Fragment key={index}>
-          <span className="opening__employer calm-off">{inner}</span>
-          <a className="opening__employer opening__to calm-on" href="#bnp-paribas">
-            {inner}
-          </a>
-        </Fragment>
+        <CalmLink key={index} className="opening__employer opening__to" href="#bnp-paribas">
+          {inner}
+        </CalmLink>
       );
     }
     if (run.mark === "emphasis") {
       const inner = words(run.text);
       return (
-        <Fragment key={index}>
-          <span className="opening__own calm-off">{inner}</span>
-          <a className="opening__own opening__to calm-on" href="#things-i-make">
-            {inner}
-          </a>
-        </Fragment>
+        <CalmLink key={index} className="opening__own opening__to" href="#things-i-make">
+          {inner}
+        </CalmLink>
       );
     }
     return <Fragment key={index}>{words(run.text)}</Fragment>;

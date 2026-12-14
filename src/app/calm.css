@@ -6,12 +6,9 @@
  * Everything here is ground: pictures, the Staff pass and objects keep their insides.
  */
 
-/* ---- The switch's markup: the opening's two phrases are links only under a variant ---- */
+/* ---- The switch's markup: words only a variant shows (the opening's two phrases become links in CalmLink) ---- */
 
 .calm-on {
-  display: none;
-}
-:root[data-v] .calm-off {
   display: none;
 }
 :root[data-v] .calm-on {
