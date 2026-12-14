@@ -916,9 +916,6 @@
   :root[data-v="1"] body .things .plate--f {
     margin-bottom: 20px;
   }
-  :root[data-v="1"] body .say-hello__things {
-    margin-top: 0;
-  }
 }
 :root[data-v="1"] body .things__rows .row {
   grid-template-columns: 56px minmax(0, 3.6fr) minmax(0, 7fr) 5em;
@@ -961,6 +958,11 @@
 :root[data-v="1"] body .say-hello__things {
   gap: 8px 28px;
   margin: 18px 0 0;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .say-hello__things {
+    margin-top: 0;
+  }
 }
 :root[data-v="1"] body .say-hello__things .say-hello__thing {
   display: inline-flex;
