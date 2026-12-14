@@ -20,7 +20,7 @@ Run 9 quieted the page and met every measure. This run finishes that pass before
 | Threshold notes, 390 (`home-390-light/reduced-05`) | A large gap after "Write it down first." before Argus Risk; the pencil floats at the right edge of the heading. | Use the one rhythm (space between subjects, not more). Put the pencil where Threshold's other object marks sit, or at the heading's start, at the tile size. |
 | Off the clock, GitHub (`home-1440-light/reduced-07`) | "●What I'm building now" runs straight into "Live from GitHub"; the dot touches the words. | Space them as the other Off the clock labels are spaced (label, then source in grey, with a gap or on its own line). |
 | Role story pass, 390 | Still 256 px. | About 70% of the column width, as run 9's brief asked. |
-| Habits, "Zone 2" | Wraps to three lines. | One line, or two at most, at 390 and 1440, without shrinking it below the small step. |
+| Off the clock workout, "Zone 2" (`src/content/stretch/off-the-clock.ts`) | Wraps to three lines. | One line, or two at most, at 390 and 1440, without shrinking it below the small step. |
 
 Then look at every 390 frame again, light and dark, and the 1440 light frames, with the same question as run 9: is anything bigger, darker, bolder or busier than the words it serves? Fix what is. Check mid-build (motion) frames in dark too; run 8 only checked light.
 
