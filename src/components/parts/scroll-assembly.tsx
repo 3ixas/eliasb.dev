@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { assemblyKind, assemblyProgress, smooth } from "@/components/parts/assembly";
 import { breakpoints } from "@/components/site/breakpoints";
+import { stillOnCalmGround } from "@/components/parts/calm";
 import { readingIndex } from "@/components/site/use-section-in-view";
 
 /**
@@ -33,7 +34,7 @@ export function ScrollAssembly() {
     const phone = window.matchMedia(breakpoints.phone);
     let pending = reduced.matches
       ? []
-      : [...document.querySelectorAll<HTMLElement>("[data-asm]")].map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
+      : [...document.querySelectorAll<HTMLElement>("[data-asm]")].filter((element) => !stillOnCalmGround(element)).map((element) => ({ element, kind: assemblyKind(element.dataset.asm), written: -1 }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
     let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
 

@@ -9,6 +9,7 @@ import "./shell.css";
 import "./parts.css";
 import "./ground.css";
 import "./say-hello.css";
+import "./calm.css";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
 // Passes and panels (docs/design/DESIGN.md "Type"): Newsreader for headings, figures and prose, with its
@@ -40,7 +41,12 @@ const instrumentSans = Instrument_Sans({
 //   the opening's arrival (opening.css), lifted after 3 s, once everything has played, or at the first key press.
 // - Creates <meta name="theme-color"> matching TOOLBAR_COLOUR (components/site/theme.ts; theme.spec.ts keeps them level)
 //   imperatively rather than in JSX so React does not recreate a hoisted meta whose content script has changed.
-const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
+// Calm climb prototype: `?v=1|2|3` picks a variant, kept in sessionStorage so it follows the visitor between pages;
+// `?v=0` or nothing shows the baseline. NEXT_PUBLIC_CALM_V sets the default when no `?v` and nothing stored (Playwright).
+const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
+const calmScript = `let v=new URLSearchParams(location.search).get('v');try{if(v===null)v=sessionStorage.getItem('calm-v');else sessionStorage.setItem('calm-v',v);}catch(_){}if(v===null)v=${calmDefault};if(/^[1-3]$/.test(v))r.dataset.v=v;else delete r.dataset.v;`;
+
+const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
 
 /**
  * The document every page is drawn in: the shared stylesheets, the two faces and the theme boot script. The root layout

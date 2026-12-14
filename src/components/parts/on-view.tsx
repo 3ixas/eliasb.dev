@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { stillOnCalmGround } from "@/components/parts/calm";
 
 type Arrival = {
   /** Sets the start state. */
@@ -22,7 +23,7 @@ function useFirstSight(ref: RefObject<HTMLElement | null>, arrival: Arrival) {
   const actions = useRef(arrival);
   useEffect(() => {
     const element = ref.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches || stillOnCalmGround(element)) return;
     if (element.getBoundingClientRect().top < window.innerHeight * 0.85) return;
     // Read once: the arrival is fixed for the element's life.
     const { arm, release, finish } = actions.current;

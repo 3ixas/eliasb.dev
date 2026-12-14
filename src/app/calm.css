@@ -1,0 +1,341 @@
+/*
+ * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md). The boot script sets `data-v` on the root only
+ * for `?v=1|2|3`, so `:root[data-v]` is the shared calm base (variant 1, Tune and trim) and `[data-v="2"]` adds
+ * variant 2's regrouping. Without `data-v` nothing here applies: the baseline is `main` exactly.
+ *
+ * Everything here is ground: pictures, the Staff pass and objects keep their insides.
+ */
+
+/* ---- The switch's markup: the opening's two phrases are links only under a variant ---- */
+
+.calm-on {
+  display: none;
+}
+:root[data-v] .calm-off {
+  display: none;
+}
+:root[data-v] .calm-on {
+  display: inline;
+}
+
+/* ---- Tokens: five steps, three inks, one hairline, one raised frame, three radii ---- */
+
+:root[data-v] {
+  /* Steps. Title and section heading above prose; prose 19 at every width; one interface size; one small size. */
+  --step-a: clamp(40px, 2.2vw + 26px, 58px);
+  --step-b: clamp(28px, 1.6vw + 21.76px, 44px);
+  --step-prose: 19px;
+  --step-ui: 15px;
+  --step-small: 13px;
+
+  --type-heading: var(--step-a);
+  --type-title: var(--step-a);
+  --type-employer: var(--step-a);
+  --type-opening: var(--step-b);
+  --type-section: var(--step-b);
+  --type-panel: var(--step-b);
+  --type-figure: var(--step-b);
+  --type-prose: var(--step-prose);
+  --type-lede: var(--step-prose);
+  --type-lead: var(--step-prose);
+  --type-quote: var(--step-prose);
+  --type-row: var(--step-prose);
+  --type-hello: var(--step-prose);
+  --type-name: var(--step-prose);
+  --type-link: var(--step-prose);
+  --type-body: var(--step-ui);
+  --type-ui: var(--step-ui);
+  --type-small: var(--step-small);
+  --type-label: var(--step-small);
+
+  /* Inks: names and links in --ink, prose in --prose, labels in --muted. */
+  --prose: #3b3a37;
+
+  /* Edges: one raised frame (hairline, then one soft shadow), three radii. */
+  --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(20 20 22 / 0.45);
+  --r-small: 12px;
+  --r-pill: 999px;
+
+  /* Gaps: 120 between sections at 1440, a quarter or less under a heading, half or less inside. */
+  --section-gap: clamp(80px, 8.5vw, 120px);
+  --heading-gap: 12px;
+  --inside-gap: clamp(24px, 2.8vw, 40px);
+}
+
+@media (max-width: 720px) {
+  :root[data-v] {
+    --type-prose: var(--step-prose);
+    --section-gap: 80px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-v]:not([data-lights]):not([data-theme]) {
+    --prose: #cfcec8;
+    --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+  }
+}
+:root[data-v][data-lights="on"]:not([data-theme="light"]),
+:root[data-v][data-theme="dark"] {
+  --prose: #cfcec8;
+  --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+}
+
+/* ---- Steps: sizes not set from tokens ---- */
+
+:root[data-v] .plate__name {
+  font-size: var(--step-a);
+}
+:root[data-v] .headed__lead {
+  font-size: var(--step-b);
+}
+:root[data-v] .say-hello__address {
+  font-size: var(--step-b);
+}
+:root[data-v] :is(.story-open__title) {
+  font-size: var(--step-a);
+}
+:root[data-v] body :where(.plate__line b, .pics__one *, .say-hello__arrow, .cal, .cal *, .row__line) {
+  font-size: inherit;
+}
+:root[data-v] body :is(.iris-fig__v b, .otc__session, .otc__session *) {
+  font-size: var(--step-b);
+}
+:root[data-v] body :is(.pics__one, .unit-block__title) {
+  font-size: var(--step-ui);
+}
+:root[data-v] body :is(.row__name, .things__all, .say-hello__word) {
+  font-size: var(--step-prose);
+}
+:root[data-v] body :is(.route-chip, .otc__week-day, .otc__week-cue, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
+  font-size: var(--step-small);
+}
+
+/* ---- Inks ---- */
+
+:root[data-v] body :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+  color: var(--prose);
+}
+:root[data-v] body :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], [role="radio"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
+:root[data-v] body :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], [role="radio"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+  color: var(--ink);
+}
+/* Labels and dates: the small step, in muted. */
+:root[data-v] body :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k, .essay__scene > figcaption, .story-fig > figcaption, figcaption .otc__k):not(.plate__pic *, .field *) {
+  color: var(--muted);
+}
+
+/* Pressed and chosen states take an ink outline on a tint rather than an ink fill, so their words stay in the three inks. */
+:root[data-v] :is(.otc__day[aria-checked="true"], .key[aria-pressed="true"]) {
+  background: var(--tint);
+  color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+:root[data-v] .otc__day[aria-checked="true"] .otc__week-day {
+  color: var(--ink);
+}
+:root[data-v] .otc__day[aria-checked="true"] .otc__week-cue {
+  color: var(--muted);
+}
+
+/* The Work pill: DESIGN's button, outlined, filling with ink under the pointer. */
+:root[data-v] .opening__actions .pill {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: -1px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v] .opening__actions .pill:hover {
+    background: var(--ink);
+    color: var(--page);
+  }
+}
+
+/* ---- Links: ink words, a cobalt underline, an arrow ---- */
+
+:root[data-v] :is(.opening__hello, .plate__link, .text-link, .things__all, .say-hello__address) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v] :is(.opening__hello, .plate__link, .text-link, .things__all):hover {
+    text-decoration-thickness: 2.5px;
+  }
+}
+
+/* The opening's two links: each keeps its own line, BNP Paribas the green pen, "products of my own." a cobalt one. */
+:root[data-v] .opening__to {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-small);
+}
+:root[data-v] .opening__to::after {
+  /* A 44 px tap area around words that are shorter than that. */
+  content: "";
+  position: absolute;
+  inset: calc((44px - 1em) / -2) 0;
+  min-height: 44px;
+}
+:root[data-v] .opening__own.opening__to {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v] .opening__own.opening__to:hover {
+    text-decoration-thickness: 0.12em;
+  }
+  :root[data-v] .opening__employer.opening__to:hover .opening__pen {
+    height: 0.28em;
+  }
+}
+
+/* ---- Cobalt only on what can be pressed ---- */
+
+:root[data-v] .route-chip {
+  border-color: var(--hair);
+}
+:root[data-v] .otc__dot {
+  background: var(--ink);
+}
+:root[data-v] .mark--envelope :is(rect, path) {
+  stroke: var(--ink);
+}
+/* Say hello's drifting glows (cobalt, and moving on their own) are left out: the ground is bare. */
+:root[data-v] .say-hello__air {
+  display: none;
+}
+
+/* ---- Heading gap and inside gaps ---- */
+
+:root[data-v] body :is(.gallery, .headed, #off-the-clock, .things, #work, #things-i-make) .section-heading,
+:root[data-v] .headed .section-heading,
+:root[data-v] .essay .section-heading,
+:root[data-v] .say-hello .section-heading {
+  margin-bottom: var(--heading-gap);
+}
+:root[data-v] :is(.plate, .hold) {
+  margin-bottom: var(--inside-gap);
+}
+:root[data-v] .gallery .frame > :is(.plate, .hold):last-child {
+  margin-bottom: 0;
+}
+:root[data-v] .things .section-heading {
+  margin-top: 0;
+}
+:root[data-v] .headed__lead {
+  margin-bottom: var(--inside-gap);
+}
+:root[data-v] .otc {
+  margin-top: 0;
+  row-gap: var(--inside-gap);
+}
+:root[data-v] .receipt {
+  padding-bottom: 0;
+}
+/* Say hello's band starts part of the way down the section gap; its heading sits a full gap below what came before. */
+:root[data-v] .say-hello {
+  margin-top: calc(var(--section-gap) * 0.4);
+  padding-top: calc(var(--section-gap) * 0.6);
+}
+/* The Role story: chapters a section gap apart, a chapter's prose and its scene an inside gap apart. */
+:root[data-v] .essay {
+  row-gap: var(--inside-gap);
+  padding-bottom: 0;
+}
+:root[data-v] .essay > .essay__prose:not(:first-child) {
+  margin-top: calc(var(--section-gap) - var(--inside-gap));
+}
+:root[data-v] .story-next {
+  margin-top: var(--inside-gap);
+}
+
+/* ---- Edges: one hairline, one raised frame, bare fields, three radii ---- */
+
+:root[data-v] :is(.plate__pic, .field, .next-panel) {
+  box-shadow: none;
+  border: 0;
+}
+:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .sockets i, .cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .row__thumb, .say-hello__thing, .leaf, .otc__media, .otc__cover-img, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
+  border-radius: var(--r-small);
+}
+:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .otc__day::after, .otc__dot, .sockets i, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
+  border-radius: var(--r-pill);
+}
+:root[data-v] .otc__day::after {
+  border-radius: var(--r-pill);
+}
+:root[data-v] .section-heading__mark::after {
+  border-radius: 0;
+}
+:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
+  box-shadow: none;
+  border: 0;
+  outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: -1px;
+}
+:root[data-v] body :is(.sockets i, .cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .say-hello__thing) {
+  border: 1px solid var(--hair);
+  box-shadow: none;
+}
+:root[data-v] body :is(.otc__cover-img, .zoom > img, .zoom, .leaf, .story-fig__mat, .surface, .panel, .otc__media) {
+  box-shadow: none;
+}
+:root[data-v] .story-fig__mat::after,
+:root[data-v] .surface::after {
+  box-shadow: none;
+}
+:root[data-v] body :is(.runs, .skip, .ph) {
+  border-radius: var(--r-small);
+}
+:root[data-v] .menu-button {
+  border-radius: var(--r-pill);
+}
+:root[data-v] .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
+  box-shadow: var(--raised);
+}
+
+/* ---- Rules: no row rules ---- */
+
+:root[data-v] .essay .runs__p::after {
+  border-bottom: 0;
+  display: none;
+}
+
+/* ---- Stillness: only pictures assemble on scroll ---- */
+
+/* The header stays where it is, whole. */
+:root[data-v] .site-header .site-header__bar,
+:root[data-v] .site-header[data-away] .site-header__bar,
+:root[data-v][data-held] .site-header__bar {
+  transform: none;
+  transition: none;
+}
+:root[data-v] .site-header[data-scrolled] .greeting {
+  opacity: 1;
+  visibility: visible;
+}
+/* The current-section line lights rather than draws. */
+:root[data-v] .section-heading__mark::after {
+  transform: none;
+  transition: none;
+  background: transparent;
+}
+:root[data-v] .section-heading[data-here] .section-heading__mark::after {
+  background: var(--cobalt);
+}
+
+/* On a phone the picture's name tucks into its corner on a page-coloured tab: the small radius, all round. */
+:root[data-v] .plate__name {
+  border-radius: var(--r-small);
+}

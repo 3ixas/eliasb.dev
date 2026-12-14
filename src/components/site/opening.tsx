@@ -22,17 +22,38 @@ function Line({ runs }: { runs: readonly Run[] }) {
         </span>
       ),
     );
+  // Calm climb prototype: under a variant (`data-v`) the two marked phrases are links, to Work's BNP Paribas and to
+  // Things I make; the baseline keeps the plain spans. Both are drawn and calm.css shows one, decided before paint.
   return runs.map((run, index) => {
-    if (run.mark === "employer")
-      return (
-        // The pen leads the run: an out-of-flow box adds a space to the heading's name where it sits, and before the name
-        // that space joins the one already there.
-        <span key={index} className="opening__employer">
+    if (run.mark === "employer") {
+      const inner = (
+        <>
+          {/* The pen leads the run: an out-of-flow box adds a space to the heading's name where it sits, and before the
+              name that space joins the one already there. */}
           <span className="opening__pen" aria-hidden="true" />
           {words(run.text)}
-        </span>
+        </>
       );
-    if (run.mark === "emphasis") return <span key={index} className="opening__own">{words(run.text)}</span>;
+      return (
+        <Fragment key={index}>
+          <span className="opening__employer calm-off">{inner}</span>
+          <a className="opening__employer opening__to calm-on" href="#bnp-paribas">
+            {inner}
+          </a>
+        </Fragment>
+      );
+    }
+    if (run.mark === "emphasis") {
+      const inner = words(run.text);
+      return (
+        <Fragment key={index}>
+          <span className="opening__own calm-off">{inner}</span>
+          <a className="opening__own opening__to calm-on" href="#things-i-make">
+            {inner}
+          </a>
+        </Fragment>
+      );
+    }
     return <Fragment key={index}>{words(run.text)}</Fragment>;
   });
 }
