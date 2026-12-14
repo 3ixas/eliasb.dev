@@ -459,3 +459,8 @@
     grid-column: 1 / 11;
   }
 }
+@media (min-width: 721px) {
+  :root[data-v="1"] .headed__lead {
+    margin-bottom: 32px;
+  }
+}
