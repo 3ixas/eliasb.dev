@@ -822,6 +822,10 @@
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic :is(.readout-mark, .jt) {
   color: inherit;
 }
+/* A control's focus ring inside a pale field takes the page's ink, which holds against the tint in both themes. */
+:root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic .key--field:focus-visible {
+  outline-color: var(--ink);
+}
 /* BNP Paribas's paths take a deep green on the pale green (the canvas draws in its own colour). */
 :root[data-v="1"]:is([data-fields="pale"], [data-fields="auto"]:not([data-lights="on"]:not([data-theme="light"])):not([data-theme="dark"])) body .plate__pic--bnp :is(canvas, svg) {
   color: light-dark(#0b6a45, #62d3a2);
