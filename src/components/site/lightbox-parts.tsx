@@ -30,6 +30,31 @@ const r2 = (value: number) => Math.round(value * 100) / 100;
 /** The cord, from the lightbox's right side round to its plug on the ground. */
 const CORD = `M${BOX.w} 24C${BOX.w + 14} 24 ${BOX.w + 18} 46 ${BOX.w + 14} 80S${BOX.w + 2} 132 ${BOX.w + 7} 140`;
 
+/** Edge print's digits, drawn as strokes in a 4 × 6 cell: film's own plain figures, not set type. */
+const DIGITS = [
+  "M.5 0H3.5V6H.5Z",
+  "M1.2 1L2.4 0V6",
+  "M.5 0H3.5V3H.5V6H3.5",
+  "M.5 0H3.5V6H.5M.8 3H3.5",
+  "M.5 0V3.4H3.5M3 0V6",
+  "M3.5 0H.5V3H3.5V6H.5",
+  "M3.5 0H.5V6H3.5V3H.5",
+  "M.5 0H3.5L1.5 6",
+  "M.5 0H3.5V6H.5ZM.5 3H3.5",
+  "M3.5 3H.5V0H3.5V6H.5",
+];
+
+/** A frame's number in the film's edge print, `x` its left and `y` its top, 1.5 mm tall. */
+function EdgeNumber({ n, x, y }: { n: number; x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(.25)`} fill="none" stroke="#e2a33f" strokeWidth="1.1" strokeLinejoin="round">
+      {[...String(n)].map((digit, index) => (
+        <path key={index} d={DIGITS[Number(digit)]} transform={`translate(${index * 5.4} 0)`} />
+      ))}
+    </g>
+  );
+}
+
 /** How much of the page a frame has drawn, top down, and what still shows as skeleton under it. */
 function Frame({ k, x, y }: { k: number; x: number; y: number }) {
   const shown = k <= 3 ? 0 : k === 4 ? 0.3 : k === 5 ? 0.66 : 1;
@@ -88,9 +113,7 @@ function Strip({ from, x, y, r }: (typeof STRIPS)[number]) {
             const fx = 4 + j * STRIP.pitch;
             return (
               <g key={j}>
-                <text x={fx + 13} y={H - 0.55} fontSize="1.55" fontWeight="700">
-                  {from + j}
-                </text>
+                <EdgeNumber n={from + j} x={fx + 13} y={H - 1.95} />
                 <path d={`M${fx + 17.4} ${H - 1.6}l1.3 .55l-1.3 .55z`} />
                 <path d={`M${fx + 24} ${H - 1.65}h.4v1.1h-.4zM${fx + 25} ${H - 1.65}h.8v1.1h-.8zM${fx + 26.4} ${H - 1.65}h.4v1.1h-.4zM${fx + 27.4} ${H - 1.65}h.4v1.1h-.4z`} opacity=".8" />
               </g>
