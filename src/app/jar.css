@@ -36,6 +36,9 @@
   --answers-y: 0px;
   --answers-tall: var(--tall);
   --answers-rest: center;
+  /* The notebook behind it, and where that starts. */
+  --sheet: min(584px, 100%);
+  --sheet-at: max(0px, calc(var(--stands-at) - var(--sheet) / 2));
   --room: 0px;
   height: calc(var(--tall) + var(--below) + var(--room));
   padding: 0;
@@ -95,11 +98,17 @@
 }
 /* Its back is a notebook, wider than the jar, that turns about the jar's own middle. */
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .under {
-  --sheet: min(584px, 100%);
-  left: max(0px, calc(var(--stands-at) - var(--sheet) / 2));
+  left: var(--sheet-at);
   width: var(--sheet);
   container-type: inline-size;
   transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+}
+/* Beside Threshold's notes it keeps to the five columns before them. */
+@media (min-width: 1025px) {
+  :root[data-v="1"] body .things .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --sheet: min(584px, 40%);
+    --sheet-at: 0px;
+  }
 }
 /* Pressed, the jar itself turns over; its button is the same press for the keyboard, ringed round the jar. */
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle:is([aria-expanded]) {
@@ -109,6 +118,10 @@
   height: var(--tall);
   border-radius: 12px;
   pointer-events: none;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle[aria-expanded="true"] {
+  left: var(--sheet-at) !important;
+  width: var(--sheet);
 }
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle::before,
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle::after,
