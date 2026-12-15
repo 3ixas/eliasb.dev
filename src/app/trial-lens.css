@@ -215,7 +215,7 @@
 :root[data-v="1"] .tl__grip:focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
-  box-shadow: 0 0 0 8px var(--page);
+  box-shadow: 0 0 0 6px var(--page);
 }
 
 /* ---- The back: the print turned over, its reverse printed with the results ---- */
@@ -352,6 +352,13 @@
   }
   :root[data-v="1"] .rev__change p {
     gap: 0.4em;
+  }
+}
+
+/* The narrowest phones have room for the results alone: the labels go, as Take D's backs drop theirs on a phone. */
+@media (max-width: 360px) {
+  :root[data-v="1"] .rev__labels {
+    display: none;
   }
 }
 
