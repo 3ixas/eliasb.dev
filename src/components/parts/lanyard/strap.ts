@@ -78,8 +78,11 @@ export class Strap {
   /** The pass's width against the scene's unit: a smaller pass has a narrower strap. */
   scale = 1;
 
-  /** `layer` sets the two plies a hair apart in depth where they meet at the crimp, so they never show through each other. */
-  constructor(material: MeshPhysicalMaterial, private readonly layer: number) {
+  /**
+   * `layer` sets the two plies a hair apart in depth where they meet at the crimp, so they never show through each other.
+   * `sided` winds each face to look the way its normal does, so the strap is lit alike from behind; `main`'s goes dark.
+   */
+  constructor(material: MeshPhysicalMaterial, private readonly layer: number, sided = false) {
     const index: number[] = [];
     for (let i = 0; i < SAMPLES - 1; i++) {
       for (let face = 0; face < FACES; face++) {
@@ -87,7 +90,8 @@ export class Strap {
         const b = vertex(i, face, 1);
         const c = vertex(i + 1, face, 0);
         const d = vertex(i + 1, face, 1);
-        index.push(a, b, c, b, d, c);
+        if (sided && face % 2 === 1) index.push(a, c, b, b, c, d);
+        else index.push(a, b, c, b, d, c);
       }
     }
     this.geometry.setIndex(index);

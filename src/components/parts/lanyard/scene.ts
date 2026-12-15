@@ -189,7 +189,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   caster.castShadow = true;
   caster.shadow.mapSize.set(LOOK.shadowMap, LOOK.shadowMap);
   caster.shadow.radius = LOOK.blur;
-  caster.shadow.blurSamples = LOOK.blurSamples;
+  caster.shadow.blurSamples = roams ? 32 : LOOK.blurSamples;
   // Without a little bias the wall shadows itself in a fine grain where the light meets it this squarely.
   caster.shadow.bias = LOOK.casterBias;
   scene.add(key, key.target, caster, caster.target, new AmbientLight(0xffffff, LOOK.ambient));
@@ -261,7 +261,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
       fabric.emissiveMap = fabric.map;
       return fabric;
     };
-    hanging = await HangingPass.paint(element, { edge, metal, rivet, look, environment, anisotropy, foil: foilImage, fabric: dyed });
+    hanging = await HangingPass.paint(element, { edge, metal, rivet, look, environment, anisotropy, foil: foilImage, fabric: dyed, roams });
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -433,7 +433,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     // ring and the hit targets follow the card.
     const centre = pass.lanyard.cardCentre();
     const away = Math.max(0.02, centre.z + LOOK.wall);
-    caster.shadow.radius = (LOOK.blur + LOOK.soften * (away - LOOK.wall)) * (texelsPerCard / 100);
+    caster.shadow.radius = (LOOK.blur + LOOK.soften * (roams ? 0.5 : 1) * (away - LOOK.wall)) * (texelsPerCard / 100);
     shadow.opacity = shadowBase * Math.min(1.15, Math.sqrt(LOOK.wall / away));
     if (roams) wallBehind();
     else follow(centre);

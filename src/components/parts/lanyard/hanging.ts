@@ -20,6 +20,8 @@ export type Shared = {
   rivet: Material;
   environment: Texture;
   anisotropy: number;
+  /** The calm variant's pass: it roams, and its strap is lit alike from both sides. */
+  roams: boolean;
   /** The generated hologram foil texture when any pass in the stage carries a hologram (#486). */
   foil: HTMLImageElement | null;
   /** The strap's fabric, dyed the pass's lanyard colour. */
@@ -81,7 +83,7 @@ export class HangingPass {
     this.clip = clipModel(shared.metal, shared.rivet);
     this.clip.matrixAutoUpdate = false;
     const fabric = shared.fabric(getComputedStyle(pass).getPropertyValue("--lanyard").trim() || "#0b6b47");
-    this.plies = [new Strap(fabric, -0.6), new Strap(fabric, 0.6)];
+    this.plies = [new Strap(fabric, -0.6, shared.roams), new Strap(fabric, 0.6, shared.roams)];
     this.holo = print.holo ? holoDisc(print.holo, this.aspect, shared) : null;
     if (this.holo) this.card.add(this.holo);
   }
