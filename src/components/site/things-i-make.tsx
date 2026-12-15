@@ -9,14 +9,15 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
-import { GlassJar, NotebookBack } from "@/components/site/savings-jar-parts";
+import { NotebookBack } from "@/components/site/savings-jar-parts";
+import { jarArt } from "@/components/site/jar-layers";
 import { SteelRail, SwingDefs, TagCard, TagString, WiringCard } from "@/components/site/swing-tags-parts";
 import { timerArt } from "@/components/site/timer-layers";
 import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
-import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusSlider, LinkKeys, ThresholdFrame, ThresholdShots } from "@/components/site/things-plates";
+import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusSlider, LinkKeys, ThresholdAnswer, ThresholdFrame, ThresholdJar, ThresholdShots } from "@/components/site/things-plates";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink, thingsPictures } from "@/content/stretch/things-pictures";
@@ -88,6 +89,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
         className="plate__pic plate__pic--threshold plate__pic--crafted"
         under="threshold"
         object="key"
+        engine
         names={objectNames(entry.name)}
         ms={1150}
         handle={{ "--x": "calc(4% - 4px)", "--y": "calc(100% - 72px)", "--r": "-32deg" } as CSSProperties}
@@ -104,9 +106,10 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
             <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" eager={show.eager} />
             <SavingsJar named />
             {/* Under the calm variant the picture is the glass jar, and the screens and the drawn jar are not shown. */}
-            <GlassJar />
+            <ThresholdJar art={jarArt} newTab={siteCopy.newTab(host)} />
           </>
         }
+        between={<ThresholdAnswer />}
         back={
           <>
             <Drawn part="threshold" />

@@ -1,297 +1,598 @@
 /*
- * Calm climb, crafted objects: Threshold's savings jar (src/components/site/savings-jar-parts.tsx). Only under the
- * variant; elsewhere it is not shown and the baseline is `main` exactly. Its place on the ground is crafted.css's.
- * Paper, copper and kraft keep their colours in both themes; the glass takes the light of the page it stands on.
+ * Calm climb, crafted objects: Threshold's savings jar (src/components/site/glass-jar.tsx, its layers in jar-layers.tsx),
+ * its answer beside it (jar-answer.tsx) and its back (savings-jar-parts.tsx). Only under the variant; elsewhere it is not
+ * shown and the baseline is `main` exactly. Paper, copper and kraft keep their colours in both themes; the glass takes the
+ * light of the page it stands on.
  *
- * Its build reads --a, scrubbed both ways, its three steps an even third of the scroll each: the empty jar settles (0 to
- * 0.08), the notes drop in one after another, each landing with a small bounce (from 0.05, 0.17 and 0.65, over 0.13; the
- * second lands a third of the way through the scroll, at 0.26, and the third two thirds through, at 0.74), then the lid
- * comes down and turns a quarter on its thread (0.79 to 0.9), the label is pressed on (0.87 to 0.94) and its name is
- * written (0.9 to 0.98), and the tag swings in (0.91 to 1). ThresholdFrame reads the same landings, so each part of the
- * link comes with its note. With reduced motion, or no script, it is whole.
+ * Everything here is the jar whole, shut and still: the assembly engine (glass-jar-build.ts) moves the parts with
+ * animations of their own, and no value here changes as the page scrolls.
  *
- * Once a choice is pressed the notes are the visitor's, wherever the jar is on the screen: each runs in or out on its own
- * time, through the same fall, while the lid lifts clear (`data-moving`) and goes back on.
- *
- * --u is one of the jar's millimetres: it is 100 × 172, and everything beside it is placed from it.
+ * --u is one of the jar's millimetres: it stands in 100 x 164 of them, and everything it lets go of is placed from it.
  */
 
-@property --in {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-@property --lift {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-.tj {
+:is(.gj, .ja__ride, .tj) {
   display: none;
 }
 
-:root[data-v="1"] body .plate__pic--threshold :is(.plate__shot, .asm-sun, .thr-slices, .jar) {
+:root[data-v="1"] body .plate__pic--threshold :is(.plate__shot, .asm-sun, .thr-slices, .jar),
+:root[data-v="1"] body .plate--d .link__bar {
   display: none;
 }
-
 :root[data-v="1"] .tj {
-  position: relative;
   display: block;
-  aspect-ratio: 640 / 436;
-  container-type: inline-size;
 }
-:root[data-v="1"] .tj--front {
+
+/* ---- Its row: under its words, to the left as the timer is to the right, with room to rise more slowly than the page ---- */
+
+:root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+  --u: min(2.42px, 0.285vh);
+  --wide: calc(100 * var(--u));
+  --tall: calc(164 * var(--u));
+  /* Where the jar's middle stands across its row, and where its answer starts. */
+  --stands-at: 24%;
+  --answers-at: 52%;
+  /* What stands under the jar rather than beside it. */
+  --below: 0px;
+  --room: 0px;
+  height: calc(var(--tall) + var(--below) + var(--room));
+  padding: 0;
+  perspective: none;
+  /* Where everything goes as it opens, in the jar's millimetres (glass-jar-build.ts). */
+  --open-x: 0;
+  --open-y: 0;
+  --open-scale: 0.86;
+  --lid-x: -76;
+  --lid-y: -30;
+  --lid-turn: -16;
+  --seal-x: -82;
+  --seal-y: 24;
+  --roll: -3;
+  --label-x: 262;
+  --label-y: 60;
+  --label-turn: -2;
+  --label-scale: 1;
+  --twine-x: 0;
+  --twine-y: 74;
+  --air-x: 102;
+  --air-y: 52;
+  --air-dx: 95;
+  --air-dy: -11;
+  --air-scale: 0.86;
+  --air-fan: 5;
+  --air-most: 3;
+}
+:root[data-v="1"] body .things .plate--d .plate__text {
+  padding-top: 0;
+}
+:root[data-v="1"] body .things .plate--d .plate__pic--threshold {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --room: 88vh;
+  }
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > :is(.turn__front, .under) {
+  position: absolute;
+  inset: 0 auto auto calc(var(--stands-at) - var(--wide) / 2);
+  width: var(--wide);
+  height: var(--tall);
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .turn__front {
+  cursor: pointer;
+  transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
+}
+/* Flat until it turns: the jar's own depth is drawn without perspective. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold:not([data-open]) > .turn__front {
+  transform: none;
+  backface-visibility: visible;
+}
+/* Its back is a notebook, wider than the jar, that turns about the jar's own middle. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .under {
+  --sheet: min(584px, 100%);
+  left: max(0px, calc(var(--stands-at) - var(--sheet) / 2));
+  width: var(--sheet);
+  container-type: inline-size;
+  transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+}
+/* Pressed, the jar itself turns over; its button is the same press for the keyboard, ringed round the jar. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle:is([aria-expanded]) {
+  top: 0;
+  left: calc(var(--stands-at) - var(--wide) / 2) !important;
+  width: var(--wide);
+  height: var(--tall);
+  border-radius: 12px;
+  pointer-events: none;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle::before,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle::after,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > .handle .handle__obj {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --u: min(2px, 0.26vh);
+    --air-dx: 84;
+    --air-scale: 0.78;
+    --label-x: 200;
+  }
+}
+@media (max-width: 1024px) {
+  :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --stands-at: 22%;
+    --answers-at: 56%;
+    --lid-x: -56;
+    --lid-y: -52;
+    --seal-x: -64;
+    --seal-y: 6;
+    --air-x: 92;
+    --air-dx: 54;
+    --label-x: 160;
+    --label-scale: 0.8;
+  }
+}
+/* On a phone its answer stands under it, and its notes come out down its side, which is the way there is room. */
+@media (max-width: 720px) {
+  :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --u: min(1.62px, 0.44vw, 0.24vh);
+    --stands-at: 27%;
+    --below: 244px;
+    margin: 20px 0 0;
+    --open-y: 14;
+    --open-scale: 0.82;
+    --lid-x: 0;
+    --lid-y: -76;
+    --lid-turn: -7;
+    --seal-x: 2;
+    --seal-y: -44;
+    --roll: -2;
+    --label-x: 8;
+    --label-y: 117;
+    --label-scale: 0.9;
+    --twine-y: 76;
+    --air-x: 92;
+    --air-y: -46;
+    --air-dx: 5;
+    --air-dy: 43;
+    --air-scale: 0.74;
+    --air-fan: 4;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --room: 70vh;
+  }
+}
+
+/* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run. */
+@media (min-width: 721px) {
+  :root[data-v="1"] body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --stands-at: 24%;
+    --answers-at: 56%;
+    --air-x: 92;
+    --air-dx: 50;
+    --air-scale: 0.74;
+    --label-x: 150;
+    --label-scale: 0.8;
+    --open-scale: 0.74;
+    --lid-x: -50;
+    --lid-y: -56;
+    --seal-x: -58;
+    --seal-y: 4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root[data-v="1"] body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --room: 44vh;
+  }
+}
+
+/* ---- The layers ---- */
+
+:root[data-v="1"] .gj {
   --g-deep: light-dark(#17483a, #7fb7a0);
   --g-mid: light-dark(#4f8b76, #3f7a66);
   --g-lit: light-dark(#f2fffa, #d4f3e6);
-  --l1: clamp(0, calc(var(--a, 1) / 0.08), 1);
-  --l2: clamp(0, calc((var(--a, 1) - 0.79) / 0.11), 1);
-  --l3: clamp(0, calc((var(--a, 1) - 0.87) / 0.07), 1);
-  --l4: clamp(0, calc((var(--a, 1) - 0.9) / 0.08), 1);
-  --l5: clamp(0, calc((var(--a, 1) - 0.91) / 0.09), 1);
-}
-:root[data-v="1"] .tj--front > * {
-  --u: 0.376cqi;
-  --left: 20cqi;
-  --tag-w: max(62 * var(--u), 138px);
-  --tag-h: max(50 * var(--u), 114px);
-  /* The tag stands on the ground beside the jar, leaning on it; its hole is at its top middle. */
-  --tag-x: min(101 * var(--u), 100cqi - var(--left) - var(--tag-w));
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] .tj {
-    aspect-ratio: 1 / 0.93;
-  }
-  :root[data-v="1"] .tj--front > * {
-    --u: 0.52cqi;
-    --left: 0cqi;
-  }
-}
-:root[data-v="1"] .tj__stand {
-  position: absolute;
-  bottom: calc(2 * var(--u));
-  left: var(--left);
-  width: calc(100 * var(--u));
-  height: calc(172 * var(--u));
-}
-:root[data-v="1"] .tj__art {
+  --g-body: light-dark(rgb(236 246 241 / 0.42), rgb(160 205 188 / 0.08));
   position: absolute;
   inset: 0;
+  display: block;
+}
+:root[data-v="1"] .gj :is(.gj__stage, .gj__art, .gj__glass, .gj__bent, .gj__label, .gj__hang, .gj__lid, .gj__hop, .gj__film) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The stage steps back, and the glass rolls, about the foot it stands on. */
+:root[data-v="1"] .gj :is(.gj__stage, .gj__glass) {
+  transform-origin: 50% calc(158 * var(--u));
+}
+:root[data-v="1"] .gj__label {
+  transform-origin: 50% calc(79.6 * var(--u));
+}
+:root[data-v="1"] .gj__hang {
+  transform-origin: calc(51 * var(--u)) calc(36 * var(--u));
+}
+:root[data-v="1"] .gj :is(.gj__lid, .gj__hop) {
+  transform-origin: 50% calc(18 * var(--u));
+}
+:root[data-v="1"] .gj__p {
+  position: absolute;
+}
+:root[data-v="1"] .gj svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-
-/* ---- The glass ---- */
-
-:root[data-v="1"] .tj__settle {
-  opacity: clamp(0, calc(var(--l1) * 2.5), 1);
-  transform: translateY(calc((1 - var(--l1)) * 20px));
+:root[data-v="1"] .gj .gj__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
-:root[data-v="1"] .tj__body {
-  fill: light-dark(rgb(236 246 241 / 0.5), rgb(160 205 188 / 0.09));
+/* Drawn once, at their full size, and only moved from then on. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] .gj :is(.gj__stage, .gj__p[data-part], .gj__note, .gj__leaf, .gj__label, .gj__lid, .gj__hang, .gj__spin) {
+    will-change: transform;
+  }
 }
-:root[data-v="1"] .tj__line {
-  stroke: light-dark(rgb(23 72 58 / 0.4), rgb(190 232 215 / 0.45));
-}
-:root[data-v="1"] .tj__edge {
-  stroke: light-dark(rgb(16 52 41 / 0.72), rgb(170 222 201 / 0.75));
-}
-:root[data-v="1"] .tj__label-far {
-  opacity: calc(var(--l3) * 0.42);
-}
-:root[data-v="1"] .tj__mirror {
-  opacity: calc(var(--l3) * 0.34);
-}
-:root[data-v="1"] .tj__under {
-  opacity: 0.62;
-}
-:root[data-v="1"] .tj__cast {
-  fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
-}
-:root[data-v="1"] .tj__contact {
-  fill: light-dark(rgb(22 30 20), #000);
-  opacity: 0.5;
-}
-:root[data-v="1"] .tj__caustic {
-  fill: light-dark(rgb(255 255 250 / 0.8), rgb(190 232 215 / 0.14));
+:root[data-v="1"] .gj__edge {
+  stroke: var(--g-deep);
 }
 
-/* ---- The notes: --in, 0 above the mouth to 1 at rest, from the scroll or from a pressed choice. They fall faster and faster, opening flat as they go (--f), then
-   bounce once (--b) ---- */
-
-:root[data-v="1"] .tj__note {
-  --from: 0.05;
-  --in: clamp(0, calc((var(--a, 1) - var(--from)) / 0.13), 1);
-  --f: clamp(0, calc(var(--in) / 0.68), 1);
-  --b: clamp(0, calc((var(--in) - 0.68) / 0.32), 1);
-  --hop: calc(4 * var(--b) * (1 - var(--b)));
-  opacity: clamp(0, min(var(--in) * 8, var(--l1) * 2.5), 1);
-  transform: translate(calc(var(--nx) * 1px), calc((-2 + (var(--ny) + 2) * var(--f) * var(--f) - var(--hop) * 3.4) * 1px))
-    rotate(calc(var(--nr) + (1 - var(--f) * var(--f) * var(--f)) * 76deg - var(--hop) * 2.4deg));
+/* The notes: folded in half with the lower leaf behind, and in the air the lower one swung down. */
+:root[data-v="1"] .gj__note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(28 * var(--u));
+  transform-origin: 50% 0;
 }
-/* Each of the other two lands (0.68 of its fall) as its step comes. */
-:root[data-v="1"] .tj__note[data-note="1"] {
-  --from: 0.171;
-}
-:root[data-v="1"] .tj__note[data-note="2"] {
-  --from: 0.652;
-}
-:root[data-v="1"] .plate--d[data-pressed] .tj__note {
-  --in: 1;
-}
-:root[data-v="1"] .plate--d[data-pressed][data-step="0"] .tj__note:not([data-note="0"]),
-:root[data-v="1"] .plate--d[data-pressed][data-step="1"] .tj__note[data-note="2"] {
-  --in: 0;
-}
-/* ---- The lid: it comes down onto the mouth, then turns a quarter on the thread, sinking as it goes. Each knurl's place
-   is its angle round the side. Lifted for a note, it moves clear to the left. ---- */
-
-:root[data-v="1"] .tj__lid {
-  --down: clamp(0, calc(var(--l2) / 0.5), 1);
-  --screw: clamp(0, calc((var(--l2) - 0.5) / 0.5), 1);
-  opacity: clamp(0, calc(var(--l2) * 6), 1);
-  transform-origin: 50px 16px;
-  transform: translate(calc(var(--lift) * -47px), calc((1 - var(--down)) * -30px + (1 - var(--screw)) * -3.6px + var(--lift) * -13px))
-    rotate(calc(var(--lift) * -15deg + (1 - var(--down)) * -5deg));
-}
-:root[data-v="1"] .tj__knurl {
-  --at: calc(var(--t) + var(--screw) * 90deg);
-  opacity: clamp(0, calc(cos(var(--at)) * 6), 1);
-  transform: translate(calc(50px + sin(var(--at)) * 34.9px), calc(cos(var(--at)) * 4.4px)) scaleX(max(0.16, cos(var(--at))));
-}
-
-/* ---- The label is pressed on from in front, then its name is written a letter at a time ---- */
-
-:root[data-v="1"] .tj__label {
-  opacity: clamp(0, calc(var(--l3) * 3), 1);
-  transform-origin: 50px 68px;
-  transform: translateY(calc((1 - var(--l3)) * 9px)) rotate(calc((1 - var(--l3)) * -5deg)) scale(calc(1 + (1 - var(--l3)) * 0.14));
-}
-:root[data-v="1"] .tj__name path {
-  --lg: clamp(0, calc((var(--l4) - var(--g) * 0.78) / 0.22), 1);
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: calc(1 - var(--lg));
-  opacity: clamp(0, calc(var(--lg) * 40), 1);
-}
-:root[data-v="1"] .tj__twine {
-  opacity: var(--l3);
-}
-
-/* ---- The tag on its string ---- */
-
-:root[data-v="1"] .tj__hang {
+:root[data-v="1"] .gj :is(.gj__lands, .gj__leaf) {
   position: absolute;
   inset: 0;
-  opacity: clamp(0, calc(var(--l5) * 4), 1);
 }
-:root[data-v="1"] .tj__string {
-  position: absolute;
-  left: calc(var(--left) + 82 * var(--u));
-  bottom: calc(8 * var(--u) + var(--tag-h) - 13px);
-  width: calc(var(--tag-x) + var(--tag-w) / 2 - 82 * var(--u));
-  height: calc((172 - 31 - 6) * var(--u) - var(--tag-h) + 13px);
-  overflow: visible;
+:root[data-v="1"] .gj :is(.gj__leaf, .gj__strip) svg {
+  overflow: hidden;
+}
+:root[data-v="1"] .gj .gj__leaf--low {
+  top: 100%;
+  bottom: -100%;
+  transform-origin: 50% 0;
+  transform: scaleY(-1);
+}
+:root[data-v="1"] .gj__sum path {
   fill: none;
 }
-:root[data-v="1"] .tj__string path {
+:root[data-v="1"] .gj__note[data-of="saved"] .gj__sum {
+  stroke: #54290a;
+}
+:root[data-v="1"] .gj__note[data-of="month"] .gj__sum {
+  stroke: #17361f;
+}
+
+/* What the glass bends of the notes: a bright sliver up each side, and their colours run together in the base. */
+:root[data-v="1"] .gj__bent i {
+  position: absolute;
+  bottom: calc((164 - 147.5) * var(--u));
+  left: calc(8.6 * var(--u));
+  width: calc(3.4 * var(--u));
+  height: calc(66 * var(--u));
+  border-radius: 40% / 8%;
+  background: linear-gradient(90deg, rgb(34 72 44 / 0.5), rgb(203 222 186 / 0.85) 45%, rgb(34 72 44 / 0.25));
+  opacity: 0.6;
+  transform: scaleY(var(--full, 1));
+  transform-origin: 50% 100%;
+}
+:root[data-v="1"] .gj__bent i:nth-child(2) {
+  right: calc(8.6 * var(--u));
+  left: auto;
+  transform: scale(-1, var(--full, 1));
+}
+:root[data-v="1"] .gj__bent i:nth-child(3) {
+  bottom: calc((164 - 155) * var(--u));
+  left: calc(16 * var(--u));
+  width: calc(68 * var(--u));
+  height: calc(5 * var(--u));
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgb(138 90 44 / 0), rgb(214 170 118 / 0.8) 30%, rgb(170 198 150 / 0.7) 64%, rgb(34 72 44 / 0));
+  transform: none;
+}
+
+/* The lid: its top is turned, so its light lies in rays from the middle and stays where it is as the lid goes round. */
+:root[data-v="1"] .gj__crown {
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgb(255 238 214 / 0) 0deg,
+    rgb(74 36 10 / 0.3) 52deg,
+    rgb(255 238 214 / 0.16) 104deg,
+    rgb(74 36 10 / 0.3) 150deg,
+    rgb(255 240 220 / 0.42) 205deg,
+    rgb(74 36 10 / 0.24) 250deg,
+    rgb(255 244 228 / 0.72) 296deg,
+    rgb(74 36 10 / 0.12) 330deg,
+    rgb(255 238 214 / 0) 360deg
+  );
+}
+:root[data-v="1"] .gj__spin {
+  width: 100%;
+  height: 100%;
+}
+:root[data-v="1"] .gj .gj__frame[data-part] {
+  will-change: opacity;
+}
+:root[data-v="1"] .gj__frame:not(:first-child) {
+  opacity: 0;
+}
+/* Under the hand, the knurls are the hand's. */
+:root[data-v="1"] .gj__film[data-film="hand"],
+:root[data-v="1"] .gj[data-hand] .gj__film[data-film="scroll"] {
+  visibility: hidden;
+}
+:root[data-v="1"] .gj[data-hand] .gj__film[data-film="hand"] {
+  visibility: visible;
+}
+:root[data-v="1"] .gj[data-lid="up"] .gj__hop {
+  transform: translate(calc(-12 * var(--u)), calc(-36 * var(--u))) rotate(-10deg);
+}
+/* There is nothing more to save for: the lid leans off the mouth. */
+:root[data-v="1"] .gj[data-lid="off"] .gj__hop {
+  transform: translate(calc(-30 * var(--u)), calc(2 * var(--u))) rotate(-27deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] .gj__hop {
+    transition: transform 0.34s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+}
+:root[data-v="1"] .gj__grip {
+  position: absolute;
+  top: calc(0.2 * var(--u));
+  left: calc(11 * var(--u));
+  width: calc(78 * var(--u));
+  height: calc(37 * var(--u));
+  border-radius: calc(38 * var(--u)) / calc(11 * var(--u));
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:root[data-v="1"] .gj__grip[data-held] {
+  cursor: grabbing;
+}
+
+/* ---- The tag on its string: it hangs from where it is tied and grows down ---- */
+
+:root[data-v="1"] .gj__string {
+  position: absolute;
+  top: calc(40 * var(--u));
+  left: calc(82 * var(--u));
+  width: calc(12 * var(--u) + 69px) !important;
+  height: calc(20 * var(--u)) !important;
+  fill: none;
+}
+:root[data-v="1"] .gj__string path {
   stroke: #a3824f;
   stroke-width: 2.4px;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-:root[data-v="1"] .tj__string path + path {
+:root[data-v="1"] .gj__string path + path {
   stroke: #6b4c25;
   stroke-width: 2px;
   stroke-dasharray: 1 2.4;
   stroke-linecap: butt;
 }
-:root[data-v="1"] .tj__tag {
+:root[data-v="1"] .gj__tag {
   position: absolute;
-  bottom: calc(8 * var(--u));
-  left: calc(var(--left) + var(--tag-x));
-  box-sizing: border-box;
-  width: var(--tag-w);
-  height: var(--tag-h);
-  padding: 23px 0 0 max(14px, 6.4 * var(--u));
+  top: calc(60 * var(--u) - 13px);
+  left: calc(94 * var(--u));
+  width: 138px;
   transform-origin: 50% 13px;
-  rotate: calc(-3deg + (1 - var(--l5)) * 24deg);
-  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.35)) drop-shadow(1px 2px 1.5px rgb(30 20 5 / 0.2)) drop-shadow(3px 7px 7px rgb(30 20 5 / 0.22));
+}
+:root[data-v="1"] .gj__tag a {
+  position: relative;
+  display: block;
+  padding: 25px 11px 12px 14px;
+  rotate: -3deg;
   color: #2a1a0c;
   font-family: var(--sans);
-  font-size: max(13px, 5.6 * var(--u));
-  line-height: 1.24;
+  font-size: 13px;
+  line-height: 1.26;
+  text-decoration: none;
+  pointer-events: auto;
 }
-:root[data-v="1"] .tj__stock {
+:root[data-v="1"] .gj__tag b {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+:root[data-v="1"] .gj__link {
+  display: block;
+  text-decoration: underline;
+  text-decoration-color: rgb(42 26 12 / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+:root[data-v="1"] .gj__tag a:hover .gj__link {
+  text-decoration-color: currentcolor;
+}
+:root[data-v="1"] .gj__stock {
   position: absolute;
   inset: 0;
   z-index: -1;
-  width: 100%;
-  height: 100%;
-  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.35)) drop-shadow(1px 2px 1.5px rgb(30 20 5 / 0.2)) drop-shadow(3px 7px 7px rgb(30 20 5 / 0.22));
 }
-:root[data-v="1"] .tj__hole {
+:root[data-v="1"] .gj__stock::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 18% 6%, rgb(255 246 226 / 0.55), rgb(255 246 226 / 0)),
+    repeating-linear-gradient(93deg, rgb(110 72 30 / 0.07) 0 1px, transparent 1px 4px),
+    #d9b988;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+  content: "";
+}
+:root[data-v="1"] .gj__hole {
   position: absolute;
   top: 7px;
   left: calc(50% - 6px);
+  box-sizing: border-box;
   width: 12px;
   height: 12px;
   border: 3px solid #b48a55;
   border-radius: 50%;
   background: var(--page);
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(70 42 14 / 0.6);
-  box-sizing: border-box;
 }
-:root[data-v="1"] .tj__tag p {
+
+/* ---- The ground under it: glass casts a thin shadow with the light it gathers in the middle of it ---- */
+
+:root[data-v="1"] .gj__stands,
+:root[data-v="1"] .gj__floats {
+  position: absolute;
+  top: calc(146 * var(--u));
+  left: calc(0 * var(--u));
+  width: calc(124 * var(--u));
+  height: calc(24 * var(--u));
+  pointer-events: none;
+}
+:root[data-v="1"] .gj__stands {
+  background:
+    radial-gradient(34% 20% at 46% 58%, light-dark(rgb(255 255 248 / 0.75), rgb(190 232 215 / 0.16)), transparent),
+    radial-gradient(36% 28% at 40% 50%, light-dark(rgb(22 30 20 / 0.5), rgb(0 0 0 / 0.75)), transparent),
+    radial-gradient(50% 50% at 50% 54%, light-dark(rgb(22 30 20 / 0.24), rgb(0 0 0 / 0.5)), transparent);
+}
+:root[data-v="1"] .gj__floats {
+  opacity: 0;
+  left: calc(-12 * var(--u));
+  width: calc(150 * var(--u));
+  background: radial-gradient(50% 50% at 50% 60%, light-dark(rgb(22 30 20 / 0.12), rgb(0 0 0 / 0.3)), transparent);
+}
+
+/* ---- Its answer ---- */
+
+:root[data-v="1"] .ja__ride {
+  position: absolute;
+  top: 0;
+  left: var(--answers-at);
+  display: flex;
+  align-items: center;
+  width: min(430px, 100% - var(--answers-at));
+  height: var(--tall);
+}
+:root[data-v="1"] .plate__pic[data-open] .ja__ride {
+  opacity: calc(1 - var(--rv, 0) * 1.6);
+}
+:root[data-v="1"] .ja {
+  width: 100%;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+:root[data-v="1"] .ja :is(p, fieldset) {
   margin: 0;
+  padding: 0;
+  border: 0;
 }
-:root[data-v="1"] .tj__tag p > span {
-  display: block;
+:root[data-v="1"] .ja__where {
+  color: var(--muted);
+  font-size: 15px;
 }
-:root[data-v="1"] .tj__part {
+:root[data-v="1"] .ja__where b {
+  margin-left: 0.4em;
+  color: var(--ink);
   font-weight: 500;
 }
-:root[data-v="1"] .plate--d[data-pressed][data-step="0"] .tj__part:not([data-part="0"]),
-:root[data-v="1"] .plate--d[data-pressed][data-step="1"] .tj__part[data-part="2"] {
+:root[data-v="1"] .ja__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  min-width: 0;
+  margin: 6px 0 0 -10px !important;
+}
+:root[data-v="1"] .ja__type {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+:root[data-v="1"] .ja__type input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
+  cursor: pointer;
 }
-
-/* ---- With motion: a pressed choice lifts the lid, drops its note or takes it back out, and writes its part ---- */
-
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] .plate--d[data-pressed] .tj__note {
-    transition: --in 0.72s linear calc(0.16s + var(--k) * 0.12s);
-  }
-  :root[data-v="1"] .plate--d[data-pressed][data-step="0"] .tj__note:not([data-note="0"]),
-  :root[data-v="1"] .plate--d[data-pressed][data-step="1"] .tj__note[data-note="2"] {
-    transition: --in 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) calc(0.16s + (2 - var(--k)) * 0.1s);
-  }
-  :root[data-v="1"] .tj__lid {
-    transition: --lift 0.25s var(--out);
-  }
-  :root[data-v="1"] .plate--d[data-moving] .tj__lid {
-    --lift: 1;
-  }
-  :root[data-v="1"] .plate--d[data-pressed] .tj__part {
-    transition: opacity 0.2s ease 0.3s;
-  }
+:root[data-v="1"] .ja__type span {
+  padding: 3px 0;
+  border-bottom: 2px solid transparent;
 }
-
-/* ---- The light: on a fine pointer with motion, one highlight slides over the glass, the lid and the label ---- */
-
-:root[data-v="1"] :is(.tj__sheen, .tj__gleam) {
-  --at: clamp(11, calc(var(--lx, 0.4) * 292 - 66), 89);
-  transform: translateX(calc(var(--at) * 1px));
-  opacity: 0;
-  transition: opacity 0.25s ease;
+:root[data-v="1"] .ja__type:hover span {
+  color: var(--ink);
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] [data-lit] :is(.tj__sheen, .tj__gleam) {
-    opacity: 1;
+:root[data-v="1"] .ja__type input:checked + span {
+  border-color: #b4703a;
+  color: var(--ink);
+  font-weight: 500;
+}
+:root[data-v="1"] .ja__type input:focus-visible + span {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+:root[data-v="1"] .ja__big {
+  margin-top: 22px !important;
+  font-size: 18px;
+  line-height: 1.35;
+}
+:root[data-v="1"] .ja__big b {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.9vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+:root[data-v="1"] .ja__big b::first-letter {
+  text-transform: uppercase;
+}
+:root[data-v="1"] .ja__line {
+  margin-top: 14px !important;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+:root[data-v="1"] .ja__line span {
+  display: block;
+}
+:root[data-v="1"] .ja__line b {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .ja__ride {
+    top: calc(var(--tall) + 16px);
+    left: 0;
+    align-items: flex-start;
+    width: 100%;
+    height: calc(var(--below) - 16px);
   }
-  :root[data-v="1"] [data-lit] .tj__gleam--paper {
-    opacity: 0.6;
+  :root[data-v="1"] .ja__big {
+    margin-top: 10px !important;
+  }
+  :root[data-v="1"] .ja__line {
+    margin-top: 8px !important;
   }
 }
 
@@ -302,10 +603,10 @@
   --wire: clamp(17px, 4.4cqi, 28px);
   --rule: clamp(17px, 3cqi, 20px);
   position: absolute;
-  top: 1%;
-  left: 6%;
+  top: 0;
+  left: 0;
   display: grid;
-  width: 86%;
+  width: 100%;
   min-height: 97%;
   rotate: -1.2deg;
 }
@@ -401,18 +702,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] .tj--front {
-    --a: 1;
-  }
-  :root[data-v="1"] :is(.tj__sheen, .tj__gleam) {
-    display: none;
-  }
-}
-
 /* The jar keeps its drawing, as a picture of a thing; the page and the tag take the system's colours. */
 @media (forced-colors: active) {
-  :root[data-v="1"] .tj__art {
+  :root[data-v="1"] .gj :is(.gj__art, .gj__art *, .gj__stands, .gj__floats) {
     forced-color-adjust: none;
   }
   :root[data-v="1"] .nb__page {
@@ -422,12 +714,15 @@
   :root[data-v="1"] .nb__row svg {
     stroke: CanvasText;
   }
-  :root[data-v="1"] .tj__tag {
-    border: 1px solid CanvasText;
+  :root[data-v="1"] .gj__tag a {
+    border: 1px solid LinkText;
     background: Canvas;
-    color: CanvasText;
+    color: LinkText;
   }
-  :root[data-v="1"] .tj__stock {
+  :root[data-v="1"] .gj__stock {
     display: none;
+  }
+  :root[data-v="1"] .ja__type input:checked + span {
+    border-color: Highlight;
   }
 }

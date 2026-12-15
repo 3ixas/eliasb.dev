@@ -3,16 +3,19 @@
 import Image from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useArgusPrices } from "@/components/site/argus-prices";
+import { GlassJar } from "@/components/site/glass-jar";
+import { JarAnswer } from "@/components/site/jar-answer";
+import type { JarArt } from "@/components/site/jar-layers";
 import { PriceTick } from "@/components/site/price-tick";
 import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
 import { WindUpTimer } from "@/components/site/wind-up-timer";
+import { useJar } from "@/components/site/use-jar";
 import { useTimer } from "@/components/site/use-timer";
 import { FocusDial } from "@/components/site/work-dials";
 import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
-import { smooth } from "@/components/parts/assembly";
 import { calmVariant } from "@/components/parts/calm";
 
 /*
@@ -48,41 +51,33 @@ function useWrites(plate: RefObject<HTMLElement | null>, selector: string, read:
 
 type Steps = { step: number; press: (step: number) => void };
 const StepContext = createContext<Steps | null>(null);
+const JarContext = createContext<ReturnType<typeof useJar> | null>(null);
 /** The link's steps, each adding its part: City, District and Place. */
 const steps = [thresholdLinkCopy.city, thresholdLinkCopy.district, thresholdLinkCopy.place];
 const LAST_STEP = steps.length - 1;
-/**
- * Where in the calm variant's build (--a) the second and the third note land in the glass jar (jar.css): a third and two
- * thirds of the way through its scroll, so City, District and Place each hold for the same stretch of it.
- */
-const LANDINGS = [smooth(1 / 3), smooth(2 / 3)];
-/** How long the jar's lid stays off for a pressed choice's notes, in ms (jar.css). */
-const LID_OFF = 900;
-
 /**
  * Threshold's plate: it carries the link's step (`data-step`, 0 to 2), which its stylesheet reads to show each part of
  * the link, the screenshot that step opens on and, at the answer, the jar filling. The scroll leads, as the prototype's
  * does: once the picture is whole, each part comes as the plate crosses the screen, until a key is pressed; then the keys
  * are the visitor's.
+ *
+ * Under the calm variant the picture is a savings jar that answers (glass-jar.tsx), and the jar is what is shared: the
+ * lid, the property types and the tag all work the same one (use-jar.ts).
  */
 export function ThresholdFrame({ className, id, children }: { className: string; id: string; children: ReactNode }) {
   const plate = useRef<HTMLElement>(null);
   const [step, setStep] = useState(LAST_STEP);
   const [pressedOnce, setPressedOnce] = useState(false);
   const pressed = useRef(false);
+  const jar = useJar();
   useEffect(() => {
     const article = plate.current;
     const picture = article?.querySelector<HTMLElement>(".plate__pic");
-    if (!article || !picture) return;
+    if (!article || !picture || calmVariant() > 0) return;
     // ScrollAssembly writes the picture's state and, as the plate drifts (data-drift), its --p. With reduced motion it
     // writes neither, and the link stays whole.
     const read = () => {
       if (pressed.current || !picture.dataset.asmState) return;
-      // Under a variant each part of the link comes as its note lands in the jar, and goes as it leaves.
-      if (calmVariant() > 0) {
-        const a = Number(picture.style.getPropertyValue("--a") || 1);
-        return setStep(LANDINGS.filter((landed) => a >= landed).length);
-      }
       const drift = article.style.getPropertyValue("--p");
       // No drift is reduced motion, switched on mid-visit too: the picture rests at its answer.
       if (!drift) return setStep(LAST_STEP);
@@ -94,28 +89,44 @@ export function ThresholdFrame({ className, id, children }: { className: string;
     };
     const watcher = new MutationObserver(read);
     watcher.observe(article, { attributes: true, attributeFilter: ["style"] });
-    watcher.observe(picture, { attributes: true, attributeFilter: calmVariant() > 0 ? ["data-asm-state", "style"] : ["data-asm-state"] });
+    watcher.observe(picture, { attributes: true, attributeFilter: ["data-asm-state"] });
     read();
     return () => watcher.disconnect();
   }, []);
-  const [moving, setMoving] = useState(false);
-  const lid = useRef(0);
-  useEffect(() => () => window.clearTimeout(lid.current), []);
   const press = (next: number) => {
     pressed.current = true;
     setPressedOnce(true);
     setStep(next);
-    if (next === step) return;
-    setMoving(true);
-    window.clearTimeout(lid.current);
-    lid.current = window.setTimeout(() => setMoving(false), LID_OFF);
   };
   return (
     <StepContext value={{ step, press }}>
-      <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined} data-moving={moving ? "" : undefined}>
-        {children}
-      </article>
+      <JarContext value={jar}>
+        <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
+          {children}
+          <span className="sr-only" role="status">
+            {jar.said}
+          </span>
+        </article>
+      </JarContext>
     </StepContext>
+  );
+}
+
+/** The savings jar in the picture, under the calm variant, drawn from `art`. */
+export function ThresholdJar({ art, newTab }: { art: JarArt; newTab: string }) {
+  const state = useContext(JarContext);
+  return state && <GlassJar jar={state.jar} reading={state.reading} counted={state.counted} put={state.put} art={art} newTab={newTab} />;
+}
+
+/** What the jar answers, and the property type it answers for, beside it in its row. */
+export function ThresholdAnswer() {
+  const state = useContext(JarContext);
+  return (
+    state && (
+      <div className="ja__ride" data-part="ride">
+        <JarAnswer jar={state.jar} reading={state.reading} put={state.put} />
+      </div>
+    )
   );
 }
 
