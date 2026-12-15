@@ -1,70 +1,352 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import type { Assembly } from "@/components/parts/assembly-engine";
+import { calmVariant, useCalmVariant } from "@/components/parts/calm";
+import { drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
+import { buildLens } from "@/components/site/trial-lens-build";
+import { flip, focusAt, lensStart, letGo, letSwing, moveTo, PRINT, put, REST, resting, setStop, step, STOPS, swingTo, take, type Lens, type Reach, type Stop } from "@/components/site/trial-lens-state";
 
-/** The ground the object takes, its lens's resting place (trial-lens.css's --x and --y) and how far it can go, in mm. */
-const WIDTH = 126;
-const REST = { x: 44.5, y: 40.2 };
-const REACH = { x: [17, 100], y: [14, 76] } as const;
-/** How far an arrow key moves it, and with Shift. */
+/** A press that moves less than this, in px, is a press. */
+const PRESS = 5;
+/** How far back the lever's speed is taken from, in ms. */
+const SPEED_MS = 80;
+/** How far an arrow key moves the glass, in mm, and with Shift. */
 const STEP = 2;
 const STRIDE = 8;
 const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-const within = (value: number, [least, most]: readonly [number, number]) => Math.min(most, Math.max(least, value));
+const SENT: Record<string, Stop> = { ArrowLeft: "before", ArrowDown: "before", Home: "before", PageDown: "before", ArrowRight: "after", ArrowUp: "after", End: "after", PageUp: "after" };
+/** The print's canvas reaches this far past it, in mm, for its corners as it lies turned. */
+const ROOM = 2;
+const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const modified = (event: KeyboardEvent) => event.altKey || event.ctrlKey || event.metaKey;
+const placed = ({ x, y }: { x: number; y: number }) => `translate(${((x / PRINT.wide) * 100).toFixed(3)}cqi, ${((y / PRINT.wide) * 100).toFixed(3)}cqi)`;
+
+export type LensArt = { shades: ReactNode; below: ReactNode; second: ReactNode; light: ReactNode; above: ReactNode };
+type Rates = Record<Stop, { rate: number; words: string }>;
 
 /**
- * Optegra's trial lens over its print (calm climb, crafted objects): the print is sharp where the glass is. The lens
- * follows a drag, by mouse, pen or finger (a finger that starts up or down scrolls the page instead; one that starts
- * sideways holds the lens), and the arrow keys once it has focus (Shift for longer steps); its place is two numbers on the object, --x and --y, which the stylesheet reads for the lens and for what shows through it. The
- * print and the lens are the server's drawing (trial-lens-parts.tsx); this only moves one over the other.
+ * Optegra's trial lens over its print (calm climb, crafted objects): the print lies out of focus, and the page shows
+ * through the glass larger, bent at its edge. The lens comes together as the page scrolls (trial-lens-build.ts); then the
+ * glass slides anywhere on the print, under a hand or the arrow keys, and its lever swings between the two rates, the
+ * page soft under it at the first and sharp at the second. A finger that sets off up or down scrolls the page instead,
+ * and a press on the print is the picture's, which turns over.
+ *
+ * The print is painted once, and the page twice, soft and sharp (lens-ink.ts). Moving the glass writes one transform and
+ * draws what it passes over; the lever turns its own parts and cross-fades the two.
  */
-export function TrialLens({ name, describedBy, print, children }: { name: string; describedBy: string; print: ReactNode; children: ReactNode }) {
+export function TrialLens({ photo, described, subject, name, rates, lever, glass, art }: { photo: string; described: string; subject: string; name: string; rates: Rates; lever: { swing: number; after: number }; glass: number; art: LensArt }) {
   const object = useRef<HTMLDivElement>(null);
-  const place = useRef(REST);
-  const held = useRef<{ x: number; y: number; scale: number; from: { x: number; y: number } } | null>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+  const build = useRef<Assembly | null>(null);
+  const lens = useRef<Lens>(lensStart);
+  const reach = useRef<Reach>({ x: [0, PRINT.wide], y: [0, PRINT.high] });
+  const [stop, shown] = useState<Stop>("after");
+  /** Shows the lens where it is, and moves it on until it is at rest. */
+  const go = useRef<() => void>(() => {});
+  const variant = useCalmVariant();
 
-  const move = (x: number, y: number) => {
-    place.current = { x: within(x, REACH.x), y: within(y, REACH.y) };
-    object.current?.style.setProperty("--x", place.current.x.toFixed(2));
-    object.current?.style.setProperty("--y", place.current.y.toFixed(2));
+  useEffect(() => {
+    const here = object.current;
+    const row = here?.closest<HTMLElement>("[data-engine]");
+    if (!here || !row || calmVariant() === 0) return;
+    const one = <T extends HTMLElement>(name: string) => here.querySelector<T>(name)!;
+    const place = one(".tl__place");
+    const grip = one(".tl__grip");
+    const print = one<HTMLCanvasElement>(".tl__print");
+    const pages = { soft: one<HTMLCanvasElement>("[data-soft]"), sharp: one<HTMLCanvasElement>("[data-sharp]") };
+    const swings = [...here.querySelectorAll<HTMLElement>("[data-swing]")];
+    const still = one("[data-still]");
+    let alive = true;
+    let moving = 0;
+    let last = 0;
+    let laidAt = "";
+    let image: HTMLImageElement | null = null;
+    let source: Source | null = null;
+    let ground: Ground = { page: "#fff", dark: false };
+    let progress = 0;
+    /** What each page was last drawn for, so a still one is not drawn again. */
+    const drawn = { soft: "", sharp: "" };
+    /** What the build was laid for: it opens from where the glass lies, and swings only if it is at After. */
+    let laidFor = "";
+
+    const show = () => {
+      const { x, y, swing } = lens.current;
+      place.style.transform = placed(lens.current);
+      const turn = lever.after + (swing - STOPS.after) * lever.swing;
+      for (const part of swings) part.style.transform = `rotate(${turn.toFixed(2)}deg)`;
+      still.style.transform = `rotate(${(-turn).toFixed(2)}deg)`;
+      const focus = focusAt(swing);
+      pages.sharp.style.opacity = focus.toFixed(3);
+      if (!source) return;
+      const now = `${x.toFixed(3)} ${y.toFixed(3)}`;
+      for (const which of ["soft", "sharp"] as const) {
+        // The soft page is under the sharp one, so it is needed only while that is not whole; but the build shows both.
+        if (drawn[which] === now || (which === "soft" ? focus === 1 && !resting(lens.current) : focus === 0)) continue;
+        drawn[which] = now;
+        drawGlass(pages[which], source, which, (glass * grip.offsetWidth) / 200 / (here.offsetWidth / PRINT.wide), x, y, ground);
+      }
+    };
+
+    /** The build again for where the glass lies now, once the lens is whole and nothing would be seen to jump. */
+    const lay = (always = false) => {
+      const { to, stop: at } = lens.current;
+      const wanted = `${to.x} ${to.y} ${at}`;
+      if (!always && (laidFor === wanted || progress < 0.999)) return;
+      laidFor = wanted;
+      const style = getComputedStyle(here);
+      const number = (name: string) => Number(style.getPropertyValue(name));
+      const mm = here.offsetWidth / PRINT.wide;
+      build.current?.stop();
+      build.current = buildLens(
+        row,
+        {
+          unit: grip.offsetWidth / 200,
+          along: number("--along"),
+          scale: number("--open-scale"),
+          spread: number("--open-spread"),
+          off: { x: (PRINT.wide * number("--open-x") - to.x) * mm, y: (PRINT.high * number("--open-y") - to.y) * mm },
+          stop: at ?? "after",
+          swing: lever.swing,
+        },
+        (come) => {
+          progress = come;
+          // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
+          mark.current?.style.setProperty("--a", come.toFixed(3));
+          if (resting(lens.current)) lay();
+        },
+      );
+    };
+
+    const tick = (now: number) => {
+      if (!alive) return;
+      lens.current = step(lens.current, Math.min(0.04, last ? (now - last) / 1000 : 1 / 60));
+      last = now;
+      moving = resting(lens.current) ? 0 : requestAnimationFrame(tick);
+      show();
+      if (!moving && !lens.current.held) lay();
+    };
+    go.current = () => {
+      if (stillness()) lens.current = put(lens.current);
+      if (lens.current.stop) shown(lens.current.stop);
+      show();
+      if (moving || resting(lens.current)) return;
+      last = 0;
+      moving = requestAnimationFrame(tick);
+    };
+
+    /** Everything at this size and in this light: how far the glass goes, the print, and what the glass looks at. */
+    const fit = () => {
+      const root = document.documentElement;
+      const page = getComputedStyle(document.body).backgroundColor;
+      const dark = getComputedStyle(here).colorScheme.startsWith("dark") || getComputedStyle(root).colorScheme === "dark";
+      const size = `${here.offsetWidth}:${root.clientWidth}:${window.devicePixelRatio}`;
+      const key = `${size}:${page}:${image ? 1 : 0}`;
+      if (key === laidAt) return;
+      const sized = !laidAt.startsWith(`${size}:`);
+      laidAt = key;
+      ground = { page, dark };
+      const mm = here.offsetWidth / PRINT.wide;
+      if (sized) {
+        const radius = grip.offsetWidth / 2;
+        const left = here.getBoundingClientRect().left;
+        // Out past the print's edge, as far as the glass's own middle, but never off the screen.
+        reach.current = { x: [Math.max(2, (radius - left + 4) / mm), Math.min(PRINT.wide - 2, (root.clientWidth - left - radius - 4) / mm)], y: [3, PRINT.high - 3] };
+        lens.current = put({ ...moveTo(lens.current, lens.current.to.x, lens.current.to.y, reach.current), stop: lens.current.stop ?? "after" });
+        lay(true);
+      }
+      show();
+      if (!image) return;
+      const picture = image;
+      const scale = mm * Math.min(2, window.devicePixelRatio);
+      const jobs = [
+        () => paintPrint(print, picture, scale, ROOM),
+        () => {
+          source = paintSource(picture, scale * LARGER, ground);
+        },
+        () => {
+          const across = Math.round(((glass * grip.offsetWidth) / 100) * Math.min(2, window.devicePixelRatio));
+          for (const which of ["soft", "sharp"] as const) {
+            pages[which].width = pages[which].height = across;
+            drawn[which] = "";
+          }
+          show();
+        },
+      ];
+      const next = () => {
+        if (!alive || laidAt !== key) return;
+        jobs.shift()?.();
+        if (jobs.length) requestAnimationFrame(next);
+      };
+      next();
+    };
+    fit();
+    // The page's screenshot is asked for a screen or two before the print is reached.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        const asked = new Image();
+        asked.src = photo;
+        asked.decode().then(
+          () => {
+            if (!alive) return;
+            image = asked;
+            fit();
+          },
+          () => {},
+        );
+      },
+      { rootMargin: "250% 0px" },
+    );
+    near.observe(here);
+    const resized = new ResizeObserver(fit);
+    resized.observe(here);
+    resized.observe(document.documentElement);
+    // The ground past the print's edge is the page's own, in either light.
+    const relit = new MutationObserver(() => requestAnimationFrame(fit));
+    relit.observe(document.documentElement, { attributeFilter: ["data-theme", "data-lights"] });
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    scheme.addEventListener("change", fit);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(moving);
+      near.disconnect();
+      resized.disconnect();
+      relit.disconnect();
+      scheme.removeEventListener("change", fit);
+      go.current = () => {};
+      build.current?.stop();
+      build.current = null;
+    };
+  }, [photo, glass, lever.swing, lever.after]);
+
+  /* ---- The hand: on the glass, which slides, or on the lever, which swings ---- */
+
+  const gripped = useRef<{ x: number; y: number; on: "glass" | "lever"; from: number; at: { x: number; y: number }; pulling: boolean; trail: { swing: number; t: number }[] } | null>(null);
+  /** Where a point stands round the lens, in swings of the lever. */
+  const round = (event: PointerEvent) => {
+    const { left, top, width } = object.current!.querySelector(".tl__grip")!.getBoundingClientRect();
+    return (Math.atan2(event.clientX - left - width / 2, top + width / 2 - event.clientY) * 180) / Math.PI / lever.swing;
   };
-
-  const lift = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0 || !object.current) return;
-    const scale = WIDTH / object.current.getBoundingClientRect().width;
-    held.current = { x: place.current.x - event.clientX * scale, y: place.current.y - event.clientY * scale, scale, from: place.current };
+  const hold = (event: PointerEvent<HTMLElement>) => {
+    if (event.button !== 0) return;
+    const on = event.currentTarget.classList.contains("tl__tab") ? "lever" : "glass";
+    gripped.current = { x: event.clientX, y: event.clientY, on, from: round(event), at: { x: lens.current.x, y: lens.current.y }, pulling: false, trail: [] };
     event.currentTarget.setPointerCapture(event.pointerId);
-    event.currentTarget.setAttribute("data-held", "");
   };
-  const drag = (event: PointerEvent<HTMLDivElement>) => {
-    if (held.current) move(held.current.x + event.clientX * held.current.scale, held.current.y + event.clientY * held.current.scale);
+  const drag = (event: PointerEvent<HTMLElement>) => {
+    const grip = gripped.current;
+    if (!grip) return;
+    const across = event.clientX - grip.x;
+    const down = event.clientY - grip.y;
+    if (!grip.pulling) {
+      if (Math.hypot(across, down) < PRESS) return;
+      // A finger that sets off up or down has the page (touch-action: pan-y); its first move still comes here.
+      if (event.pointerType !== "mouse" && Math.abs(down) >= Math.abs(across)) {
+        gripped.current = null;
+        return;
+      }
+      grip.pulling = true;
+      build.current?.hold();
+      object.current!.setAttribute("data-held", grip.on);
+      if (grip.on === "glass") lens.current = take(lens.current);
+      else grip.from -= lens.current.swing;
+    }
+    if (grip.on === "glass") {
+      const mm = object.current!.offsetWidth / PRINT.wide;
+      lens.current = moveTo(lens.current, grip.at.x + across / mm, grip.at.y + down / mm, reach.current);
+    } else {
+      lens.current = swingTo(lens.current, round(event) - grip.from);
+      grip.trail = [...grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS), { swing: lens.current.swing, t: event.timeStamp }];
+    }
+    go.current();
   };
-  // The browser took the finger to scroll the page (touch-action: pan-y): the lens goes back where it lay.
-  const yieldToScroll = (event: PointerEvent<HTMLDivElement>) => {
-    if (held.current) move(held.current.from.x, held.current.from.y);
-    rest(event);
+  const drop = (event: PointerEvent<HTMLElement>) => {
+    const grip = gripped.current;
+    gripped.current = null;
+    object.current!.removeAttribute("data-held");
+    if (!grip) return;
+    if (grip.on === "glass") {
+      if (!grip.pulling) return;
+      lens.current = letGo(lens.current, reach.current);
+    } else if (grip.pulling) {
+      const [first] = grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS);
+      const span = first ? (event.timeStamp - first.t) / 1000 : 0;
+      lens.current = letSwing(lens.current, span > 0.008 ? (lens.current.swing - first.swing) / span : 0);
+      // A press on the lever is enough to throw it over; one that became a scroll is not.
+    } else if (event.type === "pointerup") lens.current = flip(lens.current);
+    else return;
+    build.current?.letGo();
+    go.current();
   };
-  const rest = (event: PointerEvent<HTMLDivElement>) => {
-    held.current = null;
-    event.currentTarget.removeAttribute("data-held");
-  };
+  // The glass and the lever are worked, not pressed: only the print turns the picture over.
+  const keep = (event: MouseEvent) => event.stopPropagation();
   const nudge = (event: KeyboardEvent) => {
     const arrow = ARROWS[event.key];
-    if (!arrow || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!arrow || modified(event)) return;
     event.preventDefault();
     const by = event.shiftKey ? STRIDE : STEP;
-    move(place.current.x + arrow[0] * by, place.current.y + arrow[1] * by);
+    const { to } = lens.current;
+    lens.current = moveTo(lens.current, to.x + arrow[0] * by, to.y + arrow[1] * by, reach.current);
+    go.current();
+  };
+  const send = (event: KeyboardEvent) => {
+    const over = event.key === " " || event.key === "Enter";
+    const to = SENT[event.key];
+    if ((!to && !over) || modified(event)) return;
+    event.preventDefault();
+    lens.current = over ? flip(lens.current) : setStop(lens.current, to);
+    go.current();
   };
 
+  // Outside the variant Optegra's screen shows, and the lens leaves the page.
+  if (variant === 0) return null;
+  const hand = { onPointerDown: hold, onPointerMove: drag, onPointerUp: drop, onPointerCancel: drop, onClick: keep };
   return (
     <div ref={object} className="tl tl--front">
-      {print}
-      <div className="tl__lens" onPointerDown={lift} onPointerMove={drag} onPointerUp={rest} onPointerCancel={yieldToScroll}>
-        {children}
-        <span className="tl__sheen" aria-hidden="true" />
-        <span className="tl__tab" aria-hidden="true" />
-        <button type="button" className="tl__grip" aria-label={name} aria-describedby={describedBy} aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" onKeyDown={nudge} />
+      <div className="tl__paper" id="optegra-print" role="img" aria-label={described}>
+        <canvas className="tl__print" aria-hidden="true" />
       </div>
+      <div className="tl__place" style={{ transform: placed(REST) }}>
+        <div aria-hidden="true">
+          <div className="tl__shades">{art.shades}</div>
+          <div className="tl__lift">
+            <div className="tl__stage" data-part="turn">
+              {art.below}
+              {art.second}
+              <div className="tl__p" data-part="second">
+                <div className="tl__f tl__page">
+                  <div data-part="takes">
+                    <canvas data-soft="" />
+                    <div data-part="focus">
+                      <canvas data-sharp="" />
+                    </div>
+                    {art.light}
+                  </div>
+                </div>
+              </div>
+              {art.above}
+            </div>
+          </div>
+        </div>
+        <button type="button" className="tl__grip" aria-label={subject} aria-describedby="optegra-print" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" {...hand} onKeyDown={nudge} />
+        <div className="tl__reach" data-swing="" style={{ transform: `rotate(${lever.after}deg)` }}>
+          <div
+            className="tl__tab"
+            role="slider"
+            tabIndex={0}
+            aria-label={name}
+            aria-valuemin={rates.before.rate}
+            aria-valuemax={rates.after.rate}
+            aria-valuenow={rates[stop].rate}
+            aria-valuetext={rates[stop].words}
+            {...hand}
+            onKeyDown={send}
+          />
+        </div>
+      </div>
+      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

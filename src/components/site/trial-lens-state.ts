@@ -32,7 +32,7 @@ export type Lens = {
 };
 
 /** At rest over the page's own headline, in focus. */
-export const REST = { x: 37.5, y: 35.5 } as const;
+export const REST = { x: 34, y: 36.2 } as const;
 export const lensStart: Lens = { ...REST, vx: 0, vy: 0, to: REST, held: false, swing: STOPS.after, turning: 0, stop: "after" };
 
 /** A hand's glass keeps close behind it; let go, it takes a moment more to lie still. Neither passes its place. */

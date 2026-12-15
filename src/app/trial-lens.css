@@ -1,221 +1,346 @@
 /*
- * Calm climb, crafted objects: Optegra's trial lens over its print (src/components/site/trial-lens-parts.tsx,
- * trial-lens.tsx, engraved.tsx). Only under the variant; elsewhere it is not shown and the baseline is `main` exactly.
- * Its place on the ground is crafted.css's. Paper and metal: its colours are the same in both themes.
+ * Calm climb, crafted objects: Optegra's trial lens over its print (src/components/site/trial-lens.tsx, its drawn parts in
+ * trial-lens-parts.tsx and its ink in lens-ink.ts). Only under the variant; elsewhere it is not shown and the baseline is
+ * `main` exactly. Its place on the ground is crafted.css's. Paper, metal and glass: its colours are the same in both themes.
  *
- * Its build reads --a, scrubbed both ways: the print slides into place (0 to 0.32), the lens drops onto it from slightly
- * above, its shadow tightening (0.28 to 0.56), the print comes into focus under the glass (0.54 to 0.76), and the
- * engraving is cut last: the ticks round the rim (0.74 to 0.92), then the words (0.84 to 1). With reduced motion, or no
- * script, it is whole.
- *
- * Lengths are the object's own millimetres: it is 126 × 88, its lens 38 across at (--x, --y).
+ * Everything here is the lens whole, lying on its print in focus: the assembly engine (trial-lens-build.ts) moves its
+ * elements with animations of their own, and no value here changes as the page scrolls or the glass moves. The print is
+ * the object's whole box; the lens's sizes are its own units (--u), 100 to its outer radius.
  */
 
-/* The lens lifts a little while it is held, and is set down again. */
-@property --held {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-.tl {
+:is(.tl, .tl__defs) {
   display: none;
 }
-
 :root[data-v="1"] body .plate__pic--optegra :is(.plate__shot, .opt-fog, .opt-lens, .lids) {
   display: none;
 }
 
-:root[data-v="1"] .tl {
-  position: relative;
-  /* The print's left edge keeps the column's line; its turn needs the room at the right. */
-  left: -5.2%;
-  display: block;
-  aspect-ratio: 126 / 88;
+/* ---- Its place: at the left, seven columns and a little past the text's edge, with its words at the right ---- */
+
+:root[data-v="1"] body .gallery .plate--c {
+  margin-top: 148px;
 }
-:root[data-v="1"] .tl--front {
-  --x: 44.5;
-  --y: 40.2;
-  --l1: clamp(0, calc(var(--a, 1) / 0.32), 1);
-  --l2: clamp(0, calc((var(--a, 1) - 0.28) / 0.28), 1);
-  --l3: clamp(0, calc((var(--a, 1) - 0.54) / 0.22), 1);
-  --l4: clamp(0, calc((var(--a, 1) - 0.74) / 0.18), 1);
-  --l5: clamp(0, calc((var(--a, 1) - 0.84) / 0.16), 1);
+@media (max-width: 720px) {
+  :root[data-v="1"] body .gallery .plate--c {
+    margin-top: 92px;
+  }
+}
+@media (min-width: 1025px) {
+  :root[data-v="1"] body .gallery .plate--c {
+    grid-template-rows: auto 1fr;
+  }
+  :root[data-v="1"] body .gallery .plate--c .plate__pic {
+    grid-column: 1 / 8;
+    grid-row: 1 / 3;
+  }
+  :root[data-v="1"] body .gallery .plate--c :is(.plate__text, .note) {
+    grid-column: 8 / 13;
+    padding-left: clamp(28px, 4vw, 64px);
+  }
+  :root[data-v="1"] body .gallery .plate--c .note {
+    grid-row: 2;
+    align-self: start;
+    margin-top: 20px;
+  }
+}
+:root[data-v="1"] body .plate .plate__pic--crafted.plate__pic--optegra {
+  container-type: normal;
+  padding: 0;
+  perspective: none;
+}
+@media (min-width: 1025px) {
+  :root[data-v="1"] body .plate .plate__pic--crafted.plate__pic--optegra {
+    margin-left: -24px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  :root[data-v="1"] body .gallery .plate .plate__pic--crafted.plate__pic--optegra {
+    width: min(88%, 92vh);
+  }
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .under {
+  inset: 0;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .turn__front {
+  cursor: pointer;
+  transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
+}
+/* Flat until it turns: the lens's own depth is drawn without perspective. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra:not([data-open]) > .turn__front {
+  transform: none;
+  backface-visibility: visible;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .under {
+  transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+}
+/* Pressed, the print itself turns over; its button is the same press for the keyboard, ringed round the print. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .handle:is([aria-expanded]) {
+  inset: 0;
+  left: 0 !important;
+  width: auto;
+  height: auto;
+  border-radius: 3px;
+  transform: rotate(-1.6deg);
+  pointer-events: none;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .handle::before,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .handle::after,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .handle .handle__obj {
+  display: none;
 }
 
 /* ---- The print ---- */
 
-:root[data-v="1"] :is(.tl__print, .tl__art) {
+:root[data-v="1"] .tl {
+  position: relative;
+  display: block;
+  aspect-ratio: 110 / 72.5;
+  container-type: inline-size;
+}
+:root[data-v="1"] .tl--front {
+  /* The lens's unit, the line it opens along, and how it stands open: its size, its reach along that line, and where its
+     middle is on the print. */
+  --u: 0.218cqi;
+  --along: -27;
+  --across: 63deg;
+  --open-scale: 0.8;
+  --open-spread: 1;
+  --open-x: 0.49;
+  --open-y: 0.47;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .tl--front {
+    --u: 0.3cqi;
+    --along: -38;
+    --across: 52deg;
+    --open-scale: 0.66;
+    --open-spread: 0.82;
+    --open-y: 0.44;
+  }
+}
+/* Its sheet, its turn and its shadow are there from the first, before the photograph is. */
+:root[data-v="1"] .tl__paper {
   position: absolute;
   inset: 0;
+}
+:root[data-v="1"] .tl__paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  rotate: -1.6deg;
+  background: #fbfaf6;
+  box-shadow:
+    0 0.5px 1px light-dark(rgb(30 22 8 / 0.34), rgb(0 0 0 / 0.5)),
+    2px 4px 6px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)),
+    7px 18px 30px light-dark(rgb(30 22 8 / 0.2), rgb(0 0 0 / 0.6));
+}
+:root[data-v="1"] .tl__print {
+  position: absolute;
+  top: calc(-2 / 72.5 * 100%);
+  left: calc(-2 / 110 * 100%);
+  width: calc(114 / 110 * 100%);
+  height: calc(76.5 / 72.5 * 100%);
+}
+
+/* ---- The lens: each element a group in one space, each of its faces at its own height ---- */
+
+:root[data-v="1"] .tl :is(.tl__place, .tl__shades, .tl__lift, .tl__reach) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+:root[data-v="1"] .tl :is(.tl__stage, .tl__p) {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+/* Drawn once, at full size, and only moved from then on. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] .tl :is(.tl__place, .tl__stage, .tl__p, .tl__shade) {
+    will-change: transform;
+  }
+}
+:root[data-v="1"] .tl__f {
+  position: absolute;
+  top: calc(var(--r) * -1 * var(--u));
+  left: calc(var(--r) * -1 * var(--u));
+  width: calc(var(--r) * 2 * var(--u));
+  height: calc(var(--r) * 2 * var(--u));
+  transform: translateZ(calc(var(--z) * var(--u)));
+  pointer-events: none;
+}
+:root[data-v="1"] .tl .tl__f svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-:root[data-v="1"] .tl__print {
-  opacity: clamp(0, calc(var(--l1) * 2.5), 1);
-  translate: calc((1 - var(--l1)) * -22px) calc((1 - var(--l1)) * 52px);
-  rotate: calc((1 - var(--l1)) * -3deg);
+:root[data-v="1"] .tl__defs {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
 }
-:root[data-v="1"] .tl__cast {
-  fill: rgb(40 30 10);
-  opacity: 0.24;
+/* A cap lies along the axis the lens leans about, so its light runs the length of what is seen of it. */
+:root[data-v="1"] .tl .tl__cap {
+  transform: translateZ(calc(var(--z) * var(--u))) rotate(var(--across));
 }
-:root[data-v="1"] .tl__edge {
-  fill: #000;
-  opacity: 0.3;
+:root[data-v="1"] .tl__cut {
+  fill: none;
+  stroke: #000;
+  stroke-opacity: 0.62;
+  stroke-width: 1.5;
 }
-
-/* ---- The lens: --up is how far it is above the print, 0 when it lies on it ---- */
-
-:root[data-v="1"] .tl__lens {
-  --up: calc(1 - var(--l2) + var(--held));
+/* What turns, turns about the lens's middle. */
+:root[data-v="1"] .tl .tl__turns {
   position: absolute;
   inset: 0;
-  translate: calc(var(--x) / 126 * 100%) calc((var(--y) - var(--up) * 11) / 88 * 100%);
-  scale: calc(1 + var(--up) * 0.07);
+}
+:root[data-v="1"] .tl__p > .tl__turns,
+:root[data-v="1"] .tl__p > .tl__turns > .tl__turns {
+  inset: auto;
+  width: 0;
+  height: 0;
   transform-origin: 0 0;
-  opacity: clamp(0, calc(var(--l2) * 3), 1);
-  pointer-events: none;
-  user-select: none;
+  transform-style: preserve-3d;
 }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] .tl__lens {
-    transition: --held 0.2s ease-out;
-  }
-  :root[data-v="1"] .tl__lens[data-held] {
-    --held: 0.14;
-  }
-}
-:root[data-v="1"] .tl__shadow--far {
-  opacity: calc(0.16 + clamp(0, var(--up), 1) * 0.12);
-  transform: translate(calc(1px + var(--up) * 3px), calc(2.6px + var(--up) * 12px));
-}
-:root[data-v="1"] .tl__shadow--near {
-  opacity: calc((1 - clamp(0, var(--up) * 1.6, 1)) * 0.46);
-  transform: translate(calc(0.5px + var(--up) * 2px), calc(1.1px + var(--up) * 9px));
-}
-
-/* Through the glass: the print itself, where it lies under the lens, coming into focus. */
-:root[data-v="1"] .tl__ground {
-  fill: var(--page);
-}
-:root[data-v="1"] .tl__through {
-  transform: translate(calc(var(--x) * -1px), calc(var(--y) * -1px));
-}
-:root[data-v="1"] .tl__focused {
-  opacity: var(--l3);
-}
-:root[data-v="1"] .tl__unfocused {
-  opacity: clamp(0, calc((1 - var(--l3)) * 1000), 1);
-}
-
-/* The rim's turned metal: light and dark in bands round it, as a lathe leaves it, swinging a little with the light. */
-:root[data-v="1"] :is(.tl__metal, .tl__sheen, .tl__grip) {
+:root[data-v="1"] .tl__half {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(38 / 126 * 100%);
-  aspect-ratio: 1;
-  margin: 0;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+}
+:root[data-v="1"] .tl__half > .tl__turns {
+  inset: 0 auto 0 0;
+  width: 200%;
+}
+/* The plate's turned steel: light and dark in bands round it, as a lathe leaves it. */
+:root[data-v="1"] .tl__plate {
   border-radius: 50%;
-  transform: translate(-50%, -50%);
+  background: conic-gradient(from -52deg, #fdfdfb 0deg, #d3d5d8 26deg, #b7babe 62deg, #e2e3e4 96deg, #c0c3c7 128deg, #a9acb1 158deg, #ebecec 190deg, #cccfd2 222deg, #b3b6bb 262deg, #d9dbdd 304deg, #fdfdfb 360deg);
+  mask: radial-gradient(closest-side, transparent 77.8%, #000 78.3%);
 }
-:root[data-v="1"] .tl__metal {
-  background: conic-gradient(
-    from calc(-52deg + (var(--lx, 0.5) - 0.5) * 80deg),
-    #fdfdfb 0deg,
-    #c9cbce 26deg,
-    #a9acb0 62deg,
-    #dadbdc 96deg,
-    #b3b6ba 128deg,
-    #94979c 158deg,
-    #e6e7e7 190deg,
-    #bfc1c5 222deg,
-    #a2a5aa 262deg,
-    #cfd1d3 304deg,
-    #fdfdfb 360deg
-  );
-  mask: radial-gradient(closest-side, transparent 85.5%, #000 86%);
-}
-
-/* ---- The engraving: cut last, the ticks clockwise from the top, then the words a letter at a time ---- */
-
-:root[data-v="1"] .tl__cutting {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: calc(1 - var(--l4));
+:root[data-v="1"] .tl__lit {
+  fill: none;
+  stroke: #007f8a;
+  stroke-width: 1.9;
 }
 :root[data-v="1"] .engraved {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:root[data-v="1"] .engraved > g {
-  opacity: clamp(0, calc((var(--l5) - var(--g) * 0.85) / 0.15), 1);
-}
 :root[data-v="1"] .engraved__cut {
   stroke: #1d2124;
   stroke-width: 1.25;
-}
-:root[data-v="1"] .engraved--teal .engraved__cut {
-  stroke: #07535b;
-  stroke-width: 1.5;
 }
 :root[data-v="1"] .engraved__lip {
   stroke: #fff;
   stroke-opacity: 0.75;
   stroke-width: 1.1;
 }
-
-/* ---- The light ---- */
-
-:root[data-v="1"] .tl__arc {
-  stroke-opacity: 0.62;
-  filter: blur(0.35px);
+/* The page in the glass: soft, and sharp over it. */
+:root[data-v="1"] .tl__page {
+  --r: 73;
+  --z: -9;
+  overflow: hidden;
+  border-radius: 50%;
 }
-/* On a fine pointer with motion, a sheen follows the pointer across the glass and the metal. */
-:root[data-v="1"] .tl__sheen {
-  --sx: calc(50% + (var(--lx, 0.5) * 138 - var(--x)) / 38 * 100%);
-  --sy: calc(50% + (var(--ly, 0.5) * 88 - var(--y)) / 38 * 100%);
-  background: radial-gradient(circle at var(--sx) var(--sy), rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.16) 34%, rgb(255 255 255 / 0) 72%);
-  mix-blend-mode: soft-light;
+:root[data-v="1"] .tl__page :is(div, canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Its shadows on the print: one to each element while they are apart, and the whole lens's once it lies there ---- */
+
+:root[data-v="1"] .tl__shade {
+  --s: 118;
+  --in: 62%;
+  position: absolute;
+  top: calc(var(--s) * -1 * var(--u));
+  left: calc(var(--s) * -1 * var(--u));
+  width: calc(var(--s) * 2 * var(--u));
+  height: calc(var(--s) * 2 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(16 14 20 / 0.12) calc(var(--in) - 16%), rgb(16 14 20 / 0.95) calc(var(--in) + 8%), rgb(16 14 20 / 0.9) 78%, transparent);
   opacity: 0;
-  transition: opacity 0.25s ease;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] [data-lit] .tl__sheen {
-    opacity: 1;
-  }
+:root[data-v="1"] :is(.tl__shade--first, .tl__shade--second) {
+  --s: 102;
+  background: radial-gradient(closest-side, rgb(16 30 30 / 0.45) 60%, rgb(16 30 30 / 0.95) 78%, transparent);
+}
+:root[data-v="1"] .tl__shade--spacer {
+  --s: 100;
+  --in: 72%;
+}
+:root[data-v="1"] .tl__shade--holds {
+  --s: 92;
+  --in: 70%;
+}
+:root[data-v="1"] .tl__lies {
+  position: absolute;
+  top: calc(-100 * var(--u));
+  left: calc(-104 * var(--u));
+  width: calc(232 * var(--u));
+  height: calc(240 * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(16 12 8 / 0.8) 86%, transparent 97%) 14% 0% / 92% 89% no-repeat,
+    radial-gradient(closest-side, rgb(20 14 8 / 0.52) 62%, transparent);
+}
+/* Held, it comes up off the print a hair, and is set down again. */
+:root[data-v="1"] .tl__lift {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-v="1"] .tl__shades {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-v="1"] .tl[data-held="glass"] .tl__lift {
+  transform: translateY(-3px) scale(1.018);
+}
+:root[data-v="1"] .tl[data-held="glass"] .tl__shades {
+  transform: translate(2px, 6px) scale(1.02);
 }
 
-/* ---- Holding it: the ring and its tab drag, the ring takes focus ---- */
+/* ---- The hand: the glass slides, the lever swings ---- */
 
-:root[data-v="1"] .tl__grip {
+:root[data-v="1"] :is(.tl__grip, .tl__tab) {
+  position: absolute;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
-}
-:root[data-v="1"] .tl__tab {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(33 / 126 * 100%);
-  height: calc(13 / 88 * 100%);
-  transform-origin: 0 50%;
-  transform: translateY(-50%) rotate(-7deg);
-}
-:root[data-v="1"] :is(.tl__grip, .tl__tab) {
-  pointer-events: auto;
-  /* A finger moving up or down scrolls the page; one that sets off sideways drags the lens, then anywhere. */
+  /* A finger moving up or down scrolls the page; one that sets off sideways has the lens or its lever, then anywhere. */
   touch-action: pan-y;
   cursor: grab;
 }
-:root[data-v="1"] .tl__lens[data-held] :is(.tl__grip, .tl__tab) {
+:root[data-v="1"] .tl__grip {
+  top: calc(-100 * var(--u));
+  left: calc(-100 * var(--u));
+  width: calc(200 * var(--u));
+  height: calc(200 * var(--u));
+  border-radius: 50%;
+}
+:root[data-v="1"] .tl__tab {
+  top: calc(-150 * var(--u));
+  left: calc(-25 * var(--u));
+  width: calc(50 * var(--u));
+  height: calc(54 * var(--u));
+  border-radius: calc(12 * var(--u));
+}
+:root[data-v="1"] .tl[data-held] :is(.tl__grip, .tl__tab) {
   cursor: grabbing;
 }
-/* It lies on a picture's light and dark, so the one cobalt ring sits in a band of the page's own ground, which it holds
+/* They lie on a picture's light and dark, so the one cobalt ring sits in a band of the page's own ground, which it holds
    3:1 against in both themes. */
-:root[data-v="1"] .tl__grip:focus-visible {
+:root[data-v="1"] :is(.tl__grip, .tl__tab):focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--page);
@@ -228,11 +353,8 @@
 }
 :root[data-v="1"] .rev {
   position: absolute;
-  top: 9.1%;
-  right: 6.35%;
-  width: 87.3%;
-  height: 82.4%;
-  rotate: 2deg;
+  inset: 0;
+  rotate: 1.6deg;
 }
 /* The stock's back: a cooler white than its face, with the maker's faint diagonal bands and no words. */
 :root[data-v="1"] .rev__print {
@@ -337,9 +459,6 @@
 /* On a phone the print fills the object's width, so its words keep their size. */
 @media (max-width: 720px) {
   :root[data-v="1"] .rev {
-    inset: -2% auto auto 0;
-    width: 98%;
-    height: 101%;
     rotate: 0.8deg;
   }
   :root[data-v="1"] .rev__print {
@@ -384,24 +503,17 @@
   }
 }
 
-/* ---- The ground in the dark: deeper shadows ---- */
-
-:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .tl__cast,
-:root[data-v="1"][data-theme="dark"] .tl__cast {
-  fill: #000;
-  opacity: 0.6;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] .tl--front {
-    --a: 1;
-  }
-  :root[data-v="1"] .tl__sheen {
-    display: none;
+  :root[data-v="1"] :is(.tl__lift, .tl__shades) {
+    transition: none;
   }
 }
 
 @media (forced-colors: active) {
+  /* A picture: paper, metal and glass keep their own colours. */
+  :root[data-v="1"] .tl--front {
+    forced-color-adjust: none;
+  }
   :root[data-v="1"] .rev__print {
     background: Canvas;
     color: CanvasText;

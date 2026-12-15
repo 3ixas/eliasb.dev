@@ -14,7 +14,7 @@ import { PlotterSheet } from "@/components/site/plotter-sheet";
 import { Lightbox } from "@/components/site/lightbox";
 import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { TrialLens } from "@/components/site/trial-lens";
-import { PhotoPrint, PhotoPrintBack, TrialLensArt } from "@/components/site/trial-lens-parts";
+import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-lens-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
@@ -247,17 +247,38 @@ function JoveenPlate() {
 
 /* ---- Optegra ---- */
 
-/** The id of the pass rate's figure, whose description the trial lens is described by: its rim carries the same two rates. */
-const VITALS = "optegra-vitals";
+/** The lever's two stops, as it speaks them: the words the pass rate's figure has. */
+const lensRates = {
+  before: { rate: optegra.vitals.rate.before, words: optegra.vitals.before },
+  after: { rate: optegra.vitals.rate.after, words: `${optegra.vitals.after.name} ${optegra.vitals.after.value}` },
+};
 
 function OptegraPlate() {
   const [home] = screens(optegra.slug);
   const { vitals } = optegra;
   return (
     <article className="plate plate--c" id={optegra.slug}>
+      {/* The words come first: under the calm variant they stand at the picture's right, and are still read before it. */}
+      <div className="plate__text" data-asm="0.55">
+        <Head slug={optegra.slug} />
+        <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
+          <Iris was={vitals.rate.before} now={vitals.rate.after} />
+          <div aria-hidden="true">
+            <p className="unit-block__title">{vitals.title}</p>
+            <p className="iris-fig__v">
+              <span>{vitals.before}</span>
+              <span>
+                {vitals.after.name} <b>{vitals.after.value}</b>
+              </span>
+            </p>
+          </div>
+        </div>
+        <StoryLink slug={optegra.slug} at={3} />
+      </div>
       <Turnable
         className="plate__pic plate__pic--optegra plate__pic--crafted"
         under="optegra"
+        engine
         object={workObjects.optegra.find}
         names={objectNames(workObjects.optegra.subject)}
         ms={950}
@@ -274,9 +295,7 @@ function OptegraPlate() {
                 <Lens />
               </span>
               {/* Under the calm variant the picture is the trial lens over its print, and the screen above is not shown. */}
-              <TrialLens name={vitals.title} describedBy={VITALS} print={<PhotoPrint />}>
-                <TrialLensArt />
-              </TrialLens>
+              <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} art={lensArt} />
             </>
           )
         }
@@ -288,22 +307,6 @@ function OptegraPlate() {
           </>
         }
       />
-      <div className="plate__text" data-asm="0.55">
-        <Head slug={optegra.slug} />
-        <div className="plate__unit iris-fig" id={VITALS} style={order(2)} role="img" aria-label={vitals.description}>
-          <Iris was={vitals.rate.before} now={vitals.rate.after} />
-          <div aria-hidden="true">
-            <p className="unit-block__title">{vitals.title}</p>
-            <p className="iris-fig__v">
-              <span>{vitals.before}</span>
-              <span>
-                {vitals.after.name} <b>{vitals.after.value}</b>
-              </span>
-            </p>
-          </div>
-        </div>
-        <StoryLink slug={optegra.slug} at={3} />
-      </div>
       <MeasureNote />
     </article>
   );
