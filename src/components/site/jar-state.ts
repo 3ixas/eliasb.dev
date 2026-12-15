@@ -8,8 +8,8 @@ import { calculatorDistricts, pounds, propertyTypes, thresholdAnswer, thresholdS
 
 export type Jar = Scenario;
 
-/** The site's own scenario, which the jar stands at until it is touched. */
-export const jarStart: Jar = thresholdScenario;
+/** Where the jar stands until it is touched: the site's own scenario, a borough along from the case study's and the Résumé's. */
+export const jarStart: Jar = { ...thresholdScenario, district: "lambeth" };
 
 const count = calculatorDistricts.length;
 

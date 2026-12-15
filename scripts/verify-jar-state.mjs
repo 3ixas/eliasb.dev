@@ -1,14 +1,18 @@
 import assert from "node:assert/strict";
 import { choose, districtAt, handfuls, jarStart, pile, read, restore, save, turnTo } from "../src/components/site/jar-state.ts";
-import { calculatorDistricts, propertyTypes, thresholdAnswer } from "../src/content/stretch/threshold-calculator.ts";
+import { answerSaid } from "../src/content/stretch/threshold-answer.ts";
+import { calculatorDistricts, propertyTypes, thresholdAnswer, thresholdScenario } from "../src/content/stretch/threshold-calculator.ts";
 import { thresholdCities } from "../src/content/stretch/threshold-link.ts";
 
 // Threshold's savings jar (src/components/site/jar-state.ts), on the product's own calculation.
 const amounts = (jar) => read(jar).notes.map(({ amount }) => amount);
 
-// It stands at the site's own answer: £2,500, then £1,496 a month. Two of those are 25p short of what is still needed, so
-// the product says three.
-assert.deepEqual(amounts(jarStart), ["£2,500", "£1,496", "£1,496", "£1,496"]);
+// It stands at a room in Lambeth on the site's own scenario: £2,500, then £1,564 a month, twice.
+assert.deepEqual({ ...jarStart, district: "hackney" }, thresholdScenario);
+assert.equal(answerSaid(read(jarStart).answer), "Two months until you can move in. £2,553 still needed upfront, £1,564 monthly surplus.");
+assert.deepEqual(amounts(jarStart), ["£2,500", "£1,564", "£1,564"]);
+// Hackney's two of £1,496 are 25p short of what is still needed, so there the product says three.
+assert.deepEqual(amounts(thresholdScenario), ["£2,500", "£1,496", "£1,496", "£1,496"]);
 assert.equal(read(jarStart).lid, "on");
 
 // The lid's places are the link's districts, in the product's order, and it goes round.
