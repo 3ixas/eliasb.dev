@@ -82,9 +82,24 @@ export const dateEnds = (dates: string): readonly [string, string] => {
   return [from, to];
 };
 
-/** What a pass's back holds, for assistive technology (its description): from its dates, and how many things are found. */
-export const passBackNote = (from: string, to: string, found: number | string) =>
-  `On its back: a hole punched for each month, ${from} to ${to}, and sockets for the ${findCount} things to find on this site, ${found} found.`;
+/**
+ * What a pass's back holds, for assistive technology (its description): from its dates, and how many things are found.
+ * The calm climb's back is the punch card alone, so its description says nothing of finds.
+ */
+export const passBackNote = (from: string, to: string, found?: number | string) =>
+  `On its back: a hole punched for each month, ${from} to ${to}${found === undefined ? "." : `, and sockets for the ${findCount} things to find on this site, ${found} found.`}`;
+
+/** The years a role spans, each with which of its twelve months were worked: a pass's punch card, a row a year. */
+export function punchedYears(first: number, last: number): { year: number; worked: boolean[] }[] {
+  const start = Math.floor(first / 12);
+  return Array.from({ length: Math.max(1, Math.floor(last / 12) - start + 1) }, (_, row) => ({
+    year: start + row,
+    worked: Array.from({ length: 12 }, (_, month) => {
+      const at = (start + row) * 12 + month;
+      return at >= first && at <= last;
+    }),
+  }));
+}
 
 /** Only a current pass shows a status; a returned one has the "Returned" stamp, and its dates line already says when it ended. */
 export const currentPassStatus = "Valid · present";

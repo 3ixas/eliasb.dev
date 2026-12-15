@@ -576,3 +576,29 @@
 :root[data-v="1"][data-head="b"]:has([data-site]) {
   scroll-padding-top: 64px;
 }
+
+/* ======== The pass's back: a punch card (parts/pass-back.tsx), its words set over the drawn holes ======== */
+
+.pass__punch :is(b, em) {
+  position: absolute;
+  color: #4b4a46;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+.pass__punch em {
+  left: 1.15em;
+  color: #141416;
+  font-variant-numeric: tabular-nums;
+  translate: 0 -50%;
+}
+.pass__punch :is(b, em) > span {
+  display: block;
+  font-size: max(13px, 0.74em);
+}
+.pass__span.pass__span--foot {
+  top: auto;
+  bottom: 0.82em;
+}
