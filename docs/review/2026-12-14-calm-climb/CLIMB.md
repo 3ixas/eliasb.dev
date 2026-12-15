@@ -174,4 +174,12 @@ The quickness is separate: `assembly.ts` fits each whole build into about 60% of
 
 **Plan (Lead, 15 December 2026), private to Elias:** https://claude.ai/artifact/FupkLC3KcX4aodxWbQcapk (source `plan-7/index.html`, research `plan-7/research.md`). One idea: the visitor takes the staff pass off its lanyard and taps it into the work, and each object then does its real job. Waiting for his answers on the idea, drawn or 3D, and the header. No build run before them.
 
+**His answers (15 December 2026):**
+- Pass as the site's idea: "The tap-in with the pass is a cool idea, kind of, but to me that means on mobile I don't even know how that would work. On desktop would the lanyard just keep growing and growing and growing the further you scroll down? I don't really get how that would work in practicality. Not too sure on that one". The Lead withdrew it: the pass would have to be carried down several screens, and on a phone it would end up as a button.
+- Its replacement: "Yes, everything works (Recommended)". **Every object works when you touch it directly**, the same on phone and desktop. The pass is one of the objects: free to drag, springing back to its lanyard. The brass icons and the empty circles go, which changes the gates' "finds and the receipt" line by his approval.
+- Timer: "Build both, then choose (Recommended)" (drawn and 3D).
+- Comment 6, corrected: "Oh right, that is just wrong terminology from myself there. When I said the header I didn't mean the header of the website. I meant header as in the headings. The headings where we've got "Work", "Things I Make", "Where I'm Headed", and "Say Hello", they go missing a little bit. I don't want them to be massive things but they do go missing a little bit as I'm scrolling through". So the top bar still scrolls away, and the section headings step up.
+
+**Round 5 order:** run 17 puts right what is broken; run 18 rewires assembly and builds the timer twice. The brass icons leave object by object, as each one gains its own touch, because today they are the only way to the drawn backs.
+
 ## Routing
