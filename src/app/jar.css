@@ -33,6 +33,9 @@
   --answers-at: 52%;
   /* What stands under the jar rather than beside it. */
   --below: 0px;
+  --answers-y: 0px;
+  --answers-tall: var(--tall);
+  --answers-rest: center;
   --room: 0px;
   height: calc(var(--tall) + var(--below) + var(--room));
   padding: 0;
@@ -111,6 +114,12 @@
   display: none;
 }
 
+/* Whole from the start it has no room to ride down, and Threshold's notes stand beside its lid: its answer keeps to its foot. */
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce), (min-width: 1025px) and (scripting: none) {
+  :root[data-v="1"] body .things .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --answers-rest: end;
+  }
+}
 @media (max-width: 1200px) {
   :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
     --u: min(2px, 0.26vh);
@@ -122,7 +131,7 @@
 @media (max-width: 1024px) {
   :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
     --stands-at: 22%;
-    --answers-at: 56%;
+    --answers-at: 58%;
     --lid-x: -56;
     --lid-y: -52;
     --seal-x: -64;
@@ -139,6 +148,10 @@
     --u: min(1.62px, 0.44vw, 0.24vh);
     --stands-at: 27%;
     --below: 244px;
+    --answers-at: 0%;
+    --answers-y: calc(var(--tall) + 16px);
+    --answers-tall: calc(var(--below) - 16px);
+    --answers-rest: start;
     margin: 20px 0 0;
     --open-y: 14;
     --open-scale: 0.82;
@@ -169,8 +182,8 @@
 /* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run. */
 @media (min-width: 721px) {
   :root[data-v="1"] body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
-    --stands-at: 24%;
-    --answers-at: 56%;
+    --stands-at: 17%;
+    --answers-at: 57%;
     --air-x: 92;
     --air-dx: 50;
     --air-scale: 0.74;
@@ -181,6 +194,16 @@
     --lid-y: -56;
     --seal-x: -58;
     --seal-y: 4;
+  }
+}
+@media (min-width: 721px) and (max-width: 1280px) {
+  :root[data-v="1"] body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
+    --below: 244px;
+    --answers-at: 0%;
+    --answers-y: calc(var(--tall) + 16px);
+    --answers-tall: calc(var(--below) - 16px);
+    --answers-rest: start;
+    --stands-at: 24%;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
@@ -478,12 +501,12 @@
 
 :root[data-v="1"] .ja__ride {
   position: absolute;
-  top: 0;
+  top: var(--answers-y);
   left: var(--answers-at);
   display: flex;
-  align-items: center;
+  align-items: var(--answers-rest);
   width: min(430px, 100% - var(--answers-at));
-  height: var(--tall);
+  height: var(--answers-tall);
 }
 :root[data-v="1"] .plate__pic[data-open] .ja__ride {
   opacity: calc(1 - var(--rv, 0) * 1.6);
@@ -510,18 +533,18 @@
 :root[data-v="1"] .ja__types {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2px;
   min-width: 0;
-  margin: 6px 0 0 -10px !important;
+  margin: 6px 0 0 -9px !important;
 }
 :root[data-v="1"] .ja__type {
   position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 9px;
   color: var(--muted);
   font-size: 15px;
+  white-space: nowrap;
   cursor: pointer;
 }
 :root[data-v="1"] .ja__type input {
@@ -581,13 +604,6 @@
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 720px) {
-  :root[data-v="1"] .ja__ride {
-    top: calc(var(--tall) + 16px);
-    left: 0;
-    align-items: flex-start;
-    width: 100%;
-    height: calc(var(--below) - 16px);
-  }
   :root[data-v="1"] .ja__big {
     margin-top: 10px !important;
   }
