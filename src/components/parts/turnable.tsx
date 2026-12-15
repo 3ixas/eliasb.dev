@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ObjectArt, type ObjectKind } from "@/components/parts/object-art";
+import { calmVariant } from "@/components/parts/calm";
 import { find } from "@/components/parts/visit";
 import { finds, foundLine } from "@/content/stretch/finds";
 import type { ObjectNames } from "@/content/stretch/role-story-scenes";
@@ -41,6 +42,7 @@ export function Turnable({
   front,
   between,
   back,
+  engine = false,
 }: {
   className: string;
   /** Which picture this is: its stylesheet's turn reads `data-under`. */
@@ -55,6 +57,11 @@ export function Turnable({
   /** Drawn layers the turn passes through (the chip's flipping cells, the eye's lids), never inert. */
   between?: ReactNode;
   back: ReactNode;
+  /**
+   * Calm climb: the picture's object builds on the assembly engine (assembly-engine.ts) and turns over by a plain press on
+   * itself, its button kept for the keyboard and assistive technology. Elsewhere it is like any other.
+   */
+  engine?: boolean;
 }) {
   const picture = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -158,6 +165,8 @@ export function Turnable({
     if (!box || !object_) return;
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // An engine's object is pressed itself, and nothing inside it is restyled as the pointer passes.
+    if (engine && calmVariant() > 0) return () => state.stop();
     // Only a closed picture peeks: a turn back that is still under way (the object slides out from under the pointer as it
     // closes) runs to its end at its own pace.
     const peeking = (event: PointerEvent) =>
@@ -187,21 +196,22 @@ export function Turnable({
       box.removeEventListener("pointermove", light);
       box.removeEventListener("pointerleave", dark);
     };
-  }, [go]);
+  }, [go, engine]);
 
+  const ride = engine ? "ride" : undefined;
   return (
-    <div ref={picture} className={className} data-asm="picture" data-drift="" data-under={under}>
-      <div className="turn__front" inert={open}>
+    <div ref={picture} className={className} data-asm="picture" data-drift="" data-under={under} data-engine={engine ? "" : undefined}>
+      <div className="turn__front" data-part={ride} inert={open} onClick={engine ? () => calmVariant() > 0 && turnTo(true) : undefined}>
         {front}
       </div>
       {between}
-      <button ref={button} type="button" className="handle" data-obj={object} aria-expanded={open} aria-controls={backId} style={handle} onClick={() => turnTo(!open)}>
+      <button ref={button} type="button" className="handle" data-part={ride} data-obj={object} aria-expanded={open} aria-controls={backId} style={handle} onClick={() => turnTo(!open)}>
         <span className="handle__obj">
           <ObjectArt kind={object} />
         </span>
         <span className="sr-only">{open ? names.back : names.look}</span>
       </button>
-      <div ref={backBox} className="under" id={backId} inert={!open}>
+      <div ref={backBox} className="under" data-part={ride} id={backId} inert={!open}>
         {back}
       </div>
       <span className="sr-only" role="status">

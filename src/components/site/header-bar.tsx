@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { calmVariant } from "@/components/parts/calm";
 
 /** How far the page may scroll, in px, before the header's parts take their pills. */
 const SCROLLED = 2;
@@ -43,6 +44,8 @@ export function HeaderBar({ children }: { children: ReactNode }) {
       else if (run < -TURN) away = false;
       header.toggleAttribute("data-scrolled", y > SCROLLED);
       header.toggleAttribute("data-away", away);
+      // Calm climb: in the variant the bar scrolls away with the page, so there is nothing to show how far the page has got.
+      if (y > height && calmVariant() > 0) return;
       element.style.setProperty("--sp", Math.min(1, Math.max(0, y / Math.max(1, room))).toFixed(3));
     };
     const queue = () => {

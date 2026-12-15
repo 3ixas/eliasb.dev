@@ -38,18 +38,22 @@ export function ScrollAssembly() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Calm climb prototype: under a variant every assembly scrubs with the scroll, both ways.
     const scrubs = calmVariant() > 0;
+    // An object on the assembly engine (assembly-engine.ts) builds itself; its own mark is never ours to write.
+    const engines = (element: HTMLElement) => element.dataset.asm === "engine" || (scrubs && "engine" in element.dataset);
+    // Under the variant a plate shows its crafted object, which does not drift: --p would restyle all of it for nothing.
+    const driftless = (element: HTMLElement) => scrubs && element.closest(".plate") !== null;
     const phone = window.matchMedia(breakpoints.phone);
     let pending = reduced.matches
       ? []
       : [...document.querySelectorAll<HTMLElement>("[data-asm]")]
-          .filter((element) => !stillOnCalmGround(element))
+          .filter((element) => !stillOnCalmGround(element) && !engines(element))
           .map((element) => ({
             element,
             kind: assemblyKind(element.dataset.asm),
             written: -1,
           }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
-    let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")];
+    let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")].filter((element) => !driftless(element));
 
     const stirs = new Set<number>();
     let stirFree = 0;
@@ -122,6 +126,14 @@ export function ScrollAssembly() {
       if (!scrubs) pending = pending.filter((item) => item.written < 1);
     };
 
+    // Pointed at, a picture's neighbours in its section dim a little (calm.css).
+    const pictures = scrubs ? [...document.querySelectorAll<HTMLElement>(".gallery .plate__pic")] : [];
+    const dim = (event: PointerEvent) => {
+      const under = event.target instanceof Element ? event.target.closest(".gallery .plate__pic") : null;
+      pictures.forEach((picture) => picture.toggleAttribute("data-dim", under !== null && picture !== under && picture.closest(".gallery") === under.closest(".gallery")));
+    };
+    if (pictures.length) document.addEventListener("pointerover", dim, { passive: true });
+
     frame();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
@@ -136,6 +148,7 @@ export function ScrollAssembly() {
       reduced.removeEventListener("change", finishAll);
       cancelAnimationFrame(queued);
       stirs.forEach((timer) => window.clearTimeout(timer));
+      document.removeEventListener("pointerover", dim);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
       document.removeEventListener("focusin", finishFocused);

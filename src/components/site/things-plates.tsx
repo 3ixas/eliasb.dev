@@ -6,7 +6,7 @@ import { useArgusPrices } from "@/components/site/argus-prices";
 import { PriceTick } from "@/components/site/price-tick";
 import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
 import { WindUpTimer } from "@/components/site/wind-up-timer";
-import type { TimerArt } from "@/components/site/wind-up-timer-parts";
+import { useTimer } from "@/components/site/use-timer";
 import { FocusDial } from "@/components/site/work-dials";
 import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
@@ -208,32 +208,38 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
 
 /* ---- Flowtime: the break follows the focus ---- */
 
-type Focus = { focus: number; moved: boolean; move: (minutes: number) => void };
+type Focus = ReturnType<typeof useTimer> & { focus: number; move: (minutes: number) => void };
 const FocusContext = createContext<Focus | null>(null);
 const { session } = thingsPictures.flowtime;
 
 /**
  * Flowtime's plate: its dial and its slider share the minutes of focus. The scroll counts them up to the 38-minute
- * session as the words arrive; once the slider is moved by hand, it is the visitor's.
+ * session as the words arrive; once the slider is moved by hand, it is the visitor's. Under the calm variant they share a
+ * timer that runs (use-timer.ts): wound by the slider, the dial or the knob, and let go.
  */
 export function FlowtimeFrame({ className, id, children }: { className: string; id: string; children: ReactNode }) {
   const plate = useRef<HTMLElement>(null);
-  const [focus, setFocus] = useState<number>(session);
+  const [counted, setCounted] = useState<number>(session);
   const [moved, setMoved] = useState(false);
+  const clock = useTimer(session);
   useWrites(plate, ".plate__text", (text) => {
     // Before ScrollAssembly has written anything, the minutes stay at the session.
     if (moved || reduced() || !text.dataset.asmState) return;
     const a = text.dataset.asmState === "whole" ? 1 : Number(text.style.getPropertyValue("--a") || 0);
-    setFocus(Math.round(focusRange.min + (session - focusRange.min) * clamp01((a - 0.25) / 0.65)));
+    setCounted(Math.round(focusRange.min + (session - focusRange.min) * clamp01((a - 0.25) / 0.65)));
   });
   const move = (minutes: number) => {
+    if (calmVariant() > 0) return clock.wind(minutes, "focus");
     setMoved(true);
-    setFocus(minutes);
+    setCounted(minutes);
   };
   return (
-    <FocusContext value={{ focus, moved, move }}>
+    <FocusContext value={{ ...clock, focus: clock.live ? clock.timer.focus : counted, move }}>
       <article ref={plate} className={className} id={id}>
         {children}
+        <span className="sr-only" role="status">
+          {clock.said}
+        </span>
       </article>
     </FocusContext>
   );
@@ -243,14 +249,13 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
  * The dial in the picture, at the plate's minutes. Under the calm variant the same minutes are wound on a desk timer
  * (wind-up-timer.tsx), drawn from `art`, and the dial is not shown.
  */
-export function FlowtimeDial({ art }: { art: TimerArt }) {
+export function FlowtimeDial({ art }: { art: ReactNode }) {
   const state = useContext(FocusContext);
   const focus = state?.focus ?? session;
-  const rest = breakMinutes(focus);
   return (
     <>
-      <FocusDial focus={focus} rest={rest} most={focusRange.max} />
-      <WindUpTimer focus={focus} rest={rest} wound={state?.moved ?? false} wind={(minutes) => state?.move(minutes)} art={art} />
+      <FocusDial focus={focus} rest={breakMinutes(focus)} most={focusRange.max} />
+      {state && <WindUpTimer timer={state.timer} wind={state.wind} release={state.release} grab={state.grab} art={art} />}
     </>
   );
 }
@@ -261,6 +266,8 @@ export function FocusSlider({ style }: { style: CSSProperties }) {
   const id = useId();
   const focus = state?.focus ?? session;
   const rest = breakMinutes(focus);
+  // What is wound or running counts down; the other stands at its whole length.
+  const shown = state?.live ? { focus, rest, [state.timer.kind === "focus" ? "focus" : "rest"]: state.minutesLeft } : { focus, rest };
   const fill = ((focus - focusRange.min) / (focusRange.max - focusRange.min)) * 100;
   return (
     <div className="flow" style={style}>
@@ -277,14 +284,17 @@ export function FocusSlider({ style }: { style: CSSProperties }) {
         value={focus}
         aria-valuetext={flowCopy.valueText(focus, rest)}
         onChange={(event) => state?.move(Number(event.currentTarget.value))}
+        onPointerDown={state?.grab}
+        onPointerUp={state?.release}
+        onPointerCancel={state?.release}
         style={{ "--fill": `${fill.toFixed(1)}%` } as CSSProperties}
       />
       <div className="flow__out">
         <p>
-          <span>{flowCopy.focus}</span> <b>{flowCopy.minutes(focus)}</b>
+          <span>{flowCopy.focus}</span> <b>{flowCopy.minutes(shown.focus)}</b>
         </p>
         <p>
-          <span>{flowCopy.break}</span> <b>{flowCopy.minutes(rest)}</b>
+          <span>{flowCopy.break}</span> <b>{flowCopy.minutes(shown.rest)}</b>
         </p>
       </div>
     </div>

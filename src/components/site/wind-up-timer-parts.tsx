@@ -2,10 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /*
- * Flowtime's wind-up timer, the drawn parts (calm climb, crafted objects): a brown enamel shell on a small foot, a
- * knurled brass bezel, a cream face printed like an instrument, its pointer, the crystal's glare and the ribbed knob,
- * and, behind them, the base plate with two cards under a clip. All drawn in SVG and CSS. The face, the arcs and the knob
- * follow the focus (wind-up-timer.tsx); styles and the build in wind-up-timer.css. Shown only under the calm variant.
+ * Flowtime's wind-up timer, its back (calm climb, crafted objects): the brown enamel shell on its small foot and the base
+ * plate, with two cards under a clip; and the paints and shapes its front shares (timer-layers.tsx). All drawn in SVG and
+ * CSS; styles in wind-up-timer.css. Shown only under the calm variant.
  *
  * Units: the stand is 400 square, the shell's middle at (200, 182), so each part is drawn about (0, 0).
  */
@@ -13,19 +12,19 @@ import { thingsPictures } from "@/content/stretch/things-pictures";
 const { back } = thingsPictures.flowtime;
 /** The mark, its last two words kept on one line. */
 const [, illustrative, session] = back.mark.match(/^(.*) (\S+ \S+)$/)!;
-const r2 = (value: number) => Math.round(value * 100) / 100;
-const at = (radius: number, degrees: number) => {
+export const r2 = (value: number) => Math.round(value * 100) / 100;
+export const at = (radius: number, degrees: number) => {
   const angle = ((degrees - 90) * Math.PI) / 180;
   return `${r2(Math.cos(angle) * radius)} ${r2(Math.sin(angle) * radius)}`;
 };
 /** A patch of a ring, from radius `r0` to `r1` and from `from` to `to` degrees, clockwise from the top. */
-const patch = (r0: number, r1: number, from: number, to: number) => `M${at(r1, from)}A${r1} ${r1} 0 0 1 ${at(r1, to)}L${at(r0, to)}A${r0} ${r0} 0 0 0 ${at(r0, from)}Z`;
+export const patch = (r0: number, r1: number, from: number, to: number) => `M${at(r1, from)}A${r1} ${r1} 0 0 1 ${at(r1, to)}L${at(r0, to)}A${r0} ${r0} 0 0 0 ${at(r0, from)}Z`;
 
-const SHELL = 176;
+export const SHELL = 176;
 const VIEW = "-200 -182 400 400";
 
 /** The gradients both sides of the shell share; `id` keeps the front's and the back's apart. */
-function ShellDefs({ id }: { id: string }) {
+export function ShellDefs({ id }: { id: string }) {
   return (
     <defs>
       <radialGradient id={`${id}-enamel`} gradientUnits="userSpaceOnUse" cx="-72" cy="-96" r="300">
@@ -93,104 +92,6 @@ function Shell({ id }: { id: string }) {
     </>
   );
 }
-
-/** The shell with the window it faces, reflected in two bent panes on its shoulder. */
-function TimerBody() {
-  return (
-    <svg className="wt__art" viewBox={VIEW} focusable="false">
-      <ShellDefs id="wt" />
-      <defs>
-        <linearGradient id="wt-window" gradientUnits="userSpaceOnUse" x1="-140" y1="-110" x2="-70" y2="-140">
-          <stop offset="0" stopColor="#fff" stopOpacity=".34" />
-          <stop offset="1" stopColor="#fff" stopOpacity=".82" />
-        </linearGradient>
-      </defs>
-      <Shell id="wt" />
-      <g className="wt__down">
-        <g fill="url(#wt-window)" filter="url(#wt-soft)">
-          <path d={patch(155, 170, 297, 313)} />
-          <path d={patch(155, 170, 315.4, 334)} />
-        </g>
-        <path d={patch(160.5, 162, 284, 294)} fill="#fff" opacity=".3" filter="url(#wt-soft)" />
-        {/* The bezel sits in the shell: a dark line round it and the shade it throws down and to the right. */}
-        <circle cx="3" cy="5" r="148" fill="#000" opacity=".55" filter="url(#wt-near)" />
-      </g>
-    </svg>
-  );
-}
-
-/** The minutes printed on the face: a tick each (every fifth longer, every tenth longer still), a numeral every ten. */
-const TICKS = [
-  { className: "wt__ticks", r: 122.5, width: 7, every: 1, thick: 0.1 },
-  { className: "wt__ticks wt__ticks--five", r: 121, width: 10, every: 5, thick: 0.15 },
-  { className: "wt__ticks wt__ticks--ten", r: 119.5, width: 13, every: 10, thick: 0.28 },
-] as const;
-
-function FacePrint() {
-  return (
-    <>
-      {/* The focus from nought to the pointer, then the break it earns, painted round the ticks' inner ends. */}
-      <circle className="wt__focus" r="103" pathLength={90} />
-      <circle className="wt__break" r="103" pathLength={90} />
-      <circle r="110.6" className="wt__track" />
-      <circle r="95.4" className="wt__track" />
-      {TICKS.map(({ className, r, width, every, thick }) => (
-        <circle key={every} className={className} r={r} pathLength={90} strokeWidth={width} strokeDasharray={`${thick} ${r2(every - thick)}`} strokeDashoffset={thick / 2} />
-      ))}
-      {Array.from({ length: 9 }, (_, ten) => (
-        <text key={ten} transform={`rotate(${ten * 40}) translate(0 -70)`} textAnchor="middle">
-          {ten * 10}
-        </text>
-      ))}
-    </>
-  );
-}
-
-/** The knob's ribbed skirt: thirty flutes round it. */
-const RIBS = (() => {
-  const count = 30;
-  const step = 360 / count;
-  return `M${at(44, 0)}${Array.from({ length: count }, (_, k) => `A4.1 4.1 0 0 1 ${at(44, k * step + step * 0.62)}A3 3 0 0 0 ${at(44, (k + 1) * step)}`).join("")}Z`;
-})();
-
-/** The front's drawn parts, from the server; wind-up-timer.tsx turns the ones that turn. */
-export const timerArt = {
-  body: <TimerBody />,
-  print: <FacePrint />,
-  pointer: (
-    <svg className="wt__art" viewBox={VIEW} focusable="false">
-      <path d="M2.5 -107L-8 -134H14Z" fill="#2a1c08" opacity=".4" filter="url(#wt-soft)" />
-      <path d="M0 -111L-9.4 -136H9.4Z" fill="#2a211b" />
-      <path d="M0 -111L-9.4 -136H-1Z" fill="#6d5544" />
-      <path d="M-9.4 -136L0 -111L9.4 -136" fill="none" stroke="#f3dc98" strokeOpacity=".75" strokeWidth=".8" />
-    </svg>
-  ),
-  glare: (
-    <svg className="wt__art" viewBox={VIEW} focusable="false">
-      <defs>
-        <linearGradient id="wt-glare" gradientUnits="userSpaceOnUse" x1="-110" y1="10" x2="10" y2="-110">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".3" stopColor="#fff" stopOpacity=".5" />
-          <stop offset=".68" stopColor="#fff" stopOpacity=".78" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {/* One arc of light on the dome, thick in its middle and running out at both ends. */}
-      <path d={`M${at(125, 274)}A125 125 0 0 1 ${at(125, 356)}A168 168 0 0 0 ${at(125, 274)}Z`} fill="url(#wt-glare)" filter="url(#wt-soft)" />
-      <path d={patch(121.5, 123, 122, 160)} fill="#fff" opacity=".6" filter="url(#wt-soft)" />
-    </svg>
-  ),
-  ribs: (
-    <svg viewBox="-48 -48 96 96" focusable="false">
-      <path d={RIBS} fill="#241a14" />
-      <path className="wt__flutes" d={Array.from({ length: 30 }, (_, k) => `M${at(34, k * 12 + 9.7)}L${at(42.6, k * 12 + 9.7)}`).join("")} />
-      <path className="wt__flutes wt__flutes--lit" d={Array.from({ length: 30 }, (_, k) => `M${at(34, k * 12 + 2.6)}L${at(43.2, k * 12 + 2.6)}`).join("")} />
-      <circle r="33" fill="#33271f" />
-      <path d={`M${at(19, 0)}L${at(29, 0)}`} stroke="#ffe9a8" strokeWidth="3.8" strokeLinecap="round" />
-    </svg>
-  ),
-};
-export type TimerArt = typeof timerArt;
 
 /* ---- The back: the base plate, its stamped words, and two printed cards under a clip ---- */
 

@@ -1,0 +1,151 @@
+/**
+ * The assembly engine for crafted objects (DESIGN.md "Motion"; calm climb). An object declares its parts and, for each,
+ * where in the build it moves and how. Each part is one native animation of `transform`, `translate` or `opacity` on
+ * one shared ViewTimeline, so the browser can run the build off the main thread and it follows the scroll exactly, both
+ * ways, with nothing in between. Where ViewTimeline is missing, the same animations are held still and set to the same
+ * place from the scroll, once a frame. No custom property is written as the page scrolls: an inherited one restyles
+ * everything inside the object on every frame, which is what this replaces.
+ *
+ * At rest, without script and with reduced motion, nothing is written: every part's own style is the object whole.
+ * Keyboard focus inside the object brings it whole, on top of the scroll's animations, until focus leaves; so does a hand
+ * on it, through `hold`.
+ *
+ * An object to convert: put `data-engine` on its picture, so ScrollAssembly leaves it alone, `data-part` on each moving
+ * part, and call `assemble` with its tracks (wind-up-timer-build.ts is the first).
+ */
+
+export type Pose = { transform?: string; translate?: string; opacity?: number };
+/** One moment in a part's movement: its place in the build, 0 to 1, and how it eases on to the next. */
+export type Key = Pose & { at: number; ease?: string };
+/** A part (every element with this `data-part`) and its movement. Its last pose should be its own style: whole. */
+export type Track = { part: string; keys: readonly Key[]; /** Moves with the page and not the build, so focus leaves it be. */ rides?: boolean };
+
+export type Build = {
+  tracks: readonly Track[];
+  /** The scroll the build has, in px: where it starts, from the row's top reaching the foot of the screen, and its length. */
+  range: () => { start: number; length: number };
+};
+
+/** A laid build: brought whole and let go by hand, and taken away. */
+export type Assembly = { hold: () => void; letGo: () => void; stop: () => void };
+
+/** A fallback animation's length: any number, since only its place is ever set. */
+const SPAN = 1000;
+/** How long focus takes to bring the object whole, in ms. */
+const HOLD_MS = 320;
+
+type Ranged = KeyframeAnimationOptions & { timeline?: AnimationTimeline; rangeStart?: string; rangeEnd?: string };
+type ViewTimelineClass = new (options: { subject: Element; axis: "block" }) => AnimationTimeline;
+
+/** The movement as keyframes, held at its first pose before it starts and its last once it is done. */
+function keyframes({ keys }: Track): Keyframe[] {
+  const frames = keys.map(({ at, ease, ...pose }) => ({ ...pose, offset: at, ...(ease && { easing: ease }) }));
+  const first = frames[0];
+  const last = frames[frames.length - 1];
+  return [...(first.offset > 0 ? [{ ...first, offset: 0, easing: "linear" }] : []), ...frames, ...(last.offset < 1 ? [{ ...last, offset: 1 }] : [])];
+}
+
+/**
+ * Builds `row`'s object as the row crosses the screen; returns how to stop. `row` is the whole stretch of page the object
+ * has to itself. `settled` hears how far the build is each time the scroll comes to rest, read off the animations.
+ */
+export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (progress: number) => void): Assembly {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
+  const parts = tracks.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
+  let running: Animation[] = [];
+  let holds: Animation[] = [];
+  let at = { start: 0, length: 1 };
+
+  const drop = (animations: Animation[]) => animations.forEach((animation) => animation.cancel());
+
+  /** Sets every animation to its place in the scroll, where no timeline does. */
+  const place = () => {
+    const come = window.innerHeight - row.getBoundingClientRect().top - at.start;
+    const time = Math.min(1, Math.max(0, come / at.length)) * SPAN;
+    running.forEach((animation) => {
+      animation.currentTime = time;
+    });
+  };
+
+  const lay = () => {
+    drop(running);
+    running = [];
+    if (reduced.matches) return;
+    at = range();
+    const timing: Ranged = Timeline
+      ? { fill: "both", timeline: new Timeline({ subject: row, axis: "block" }), rangeStart: `cover ${at.start}px`, rangeEnd: `cover ${at.start + at.length}px` }
+      : { fill: "both", duration: SPAN };
+    running = parts.flatMap(({ frames, elements }) => elements.map((element) => element.animate(frames, timing)));
+    if (Timeline) return;
+    running.forEach((animation) => animation.pause());
+    place();
+  };
+
+  // Focus: one more animation over each part, from wherever the scroll has it to its own style, and back when it leaves.
+  const hold = () => {
+    if (reduced.matches || holds.length) return;
+    holds = parts
+      .filter(({ track }) => !track.rides)
+      .flatMap(({ track, elements }) => {
+        const { at: _, ease: __, ...whole } = track.keys[track.keys.length - 1];
+        return elements.map((element) => element.animate([{ ...whole, offset: 1 }], { duration: HOLD_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }));
+      });
+  };
+  const focused = () => row.querySelector(":focus-visible") !== null;
+  const letGo = () => {
+    if (focused()) return;
+    const leaving = holds;
+    holds = [];
+    leaving.forEach((animation) => {
+      animation.reverse();
+      animation.onfinish = () => animation.cancel();
+    });
+  };
+
+  const onFocusIn = () => {
+    if (focused()) hold();
+  };
+  // Focus has landed, if it is landing anywhere, a frame after it leaves.
+  const onFocusOut = () => requestAnimationFrame(letGo);
+
+  let queued = 0;
+  let rest = 0;
+  const report = () => {
+    const progress = running[0]?.effect?.getComputedTiming().progress;
+    if (progress !== null && progress !== undefined) settled?.(progress);
+  };
+  const onScroll = () => {
+    window.clearTimeout(rest);
+    rest = window.setTimeout(report, 120);
+    if (Timeline || queued) return;
+    queued = requestAnimationFrame(() => {
+      queued = 0;
+      place();
+    });
+  };
+
+  // The row's own size sets the range, so a changed width, a turned phone or late faces lay the build again.
+  const resized = new ResizeObserver(() => {
+    lay();
+    report();
+  });
+  resized.observe(row);
+  reduced.addEventListener("change", lay);
+  row.addEventListener("focusin", onFocusIn);
+  row.addEventListener("focusout", onFocusOut);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onFocusIn();
+  const stop = () => {
+    resized.disconnect();
+    reduced.removeEventListener("change", lay);
+    row.removeEventListener("focusin", onFocusIn);
+    row.removeEventListener("focusout", onFocusOut);
+    window.removeEventListener("scroll", onScroll);
+    window.clearTimeout(rest);
+    cancelAnimationFrame(queued);
+    drop(running);
+    drop(holds);
+  };
+  return { hold, letGo, stop };
+}

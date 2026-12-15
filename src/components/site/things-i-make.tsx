@@ -11,7 +11,8 @@ import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
 import { GlassJar, NotebookBack } from "@/components/site/savings-jar-parts";
 import { SteelRail, SwingDefs, TagCard, TagString, WiringCard } from "@/components/site/swing-tags-parts";
-import { BasePlate, timerArt } from "@/components/site/wind-up-timer-parts";
+import { timerArt } from "@/components/site/timer-layers";
+import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -192,6 +193,7 @@ export function FlowtimePlate(show: PlateShow) {
         className="plate__pic plate__pic--flowtime plate__pic--crafted"
         under="flowtime"
         object="tomato"
+        engine
         names={objectNames(entry.name)}
         ms={1100}
         handle={{ "--x": "calc(5% - 4px)", "--y": "calc(100% - 74px)", "--r": "-10deg" } as CSSProperties}

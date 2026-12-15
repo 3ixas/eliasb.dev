@@ -1,0 +1,134 @@
+import { assemble, type Key, type Track } from "@/components/parts/assembly-engine";
+
+/*
+ * How Flowtime's timer comes apart and goes back together (calm climb): whole in three-quarter view, it opens along its
+ * own axis from both ends, its train turns while it stands open, and it closes in working order, from the case back to
+ * the knob, as it turns to face you. Then it keeps still. Every length is in the timer's units (wind-up-timer.css --u).
+ */
+
+const u = (units: number) => `calc(var(--u) * ${units})`;
+const z = (units: number, turn = 0) => `translateZ(${u(units)})${turn ? ` rotate(${turn}deg)` : ` rotate(0deg)`}`;
+
+/** Leaves slowly, arrives slowly: a part with some weight to it. */
+const OPEN = "cubic-bezier(.45,0,.2,1)";
+/** Quick to set off, long to settle: a part going home. */
+const HOME = "cubic-bezier(.5,0,.12,1)";
+
+/** The build is done here; the rest of the range is the timer, whole, riding up more slowly than the page. */
+const DONE = 0.83;
+
+/** Each part, from the back of the timer to the front: how far it goes, when it leaves and when it comes home. */
+const PARTS = [
+  { part: "back", out: -470, leaves: 0.06, home: 0.45 },
+  { part: "shell", out: -275, leaves: 0.075, home: 0.475 },
+  { part: "movement", out: -80, leaves: 0.08, home: 0.505 },
+  { part: "spring", out: 88, leaves: 0.09, home: 0.54 },
+  { part: "dial", out: 236, leaves: 0.08, home: 0.575 },
+  { part: "hand", out: 362, leaves: 0.06, home: 0.61 },
+  { part: "bezel", out: 484, leaves: 0.03, home: 0.645 },
+  { part: "knob", out: 640, leaves: 0, home: 0.68 },
+] as const;
+const LEAVING = 0.21;
+const COMING = 0.15;
+
+/** `spread` is how far apart this screen has room for them, as a share of the whole distance. */
+const parts = (spread: number): Track[] => PARTS.map(({ part, out, leaves, home }) => ({
+  part,
+  keys: [
+    { at: leaves, transform: z(0), ease: OPEN },
+    { at: leaves + LEAVING, transform: z(out * spread) },
+    { at: home, transform: z(out * spread, part === "knob" ? -50 : 0), ease: HOME },
+    { at: home + COMING, transform: z(0) },
+  ],
+}));
+
+/**
+ * The going train, turned by the mainspring while it stands open: every wheel at its own ratio, so the teeth stay
+ * meshed (timer-layers.tsx draws them at the same counts).
+ */
+export const TRAIN = { centre: 60, centrePinion: 10, third: 48, thirdPinion: 8, fourth: 40, fourthPinion: 8, escape: 15 } as const;
+const second = -TRAIN.centre / TRAIN.centrePinion;
+const third = (second * -TRAIN.third) / TRAIN.thirdPinion;
+const fourth = (third * -TRAIN.fourth) / TRAIN.fourthPinion;
+const turns = (part: string, ratio: number): Track => ({
+  part,
+  keys: [
+    { at: 0.2, transform: "rotate(0deg)", ease: "cubic-bezier(.4,0,.6,1)" },
+    { at: 0.54, transform: `rotate(${ratio * 7}deg)` },
+  ],
+});
+const train = [turns("centre", 1), turns("third", second), turns("fourth", third), turns("escape", fourth)];
+
+/** The whole timer's turn, about an axis across the line it opens along, and the step back that keeps it all in view. */
+function turn(lean: { x: number; y: number }, open: { x: number; y: number; scale: number }): Track {
+  const pose = (x: number, y: number, scale: number, tilt: number) => `translate(${u(x)}, ${u(y)}) scale(${scale}) rotate3d(${lean.x}, ${lean.y}, 0, ${tilt}deg)`;
+  return {
+    part: "turn",
+    keys: [
+      { at: 0, transform: pose(0, 0, 0.9, 36), ease: "cubic-bezier(.4,0,.3,1)" },
+      { at: 0.28, transform: pose(open.x, open.y, open.scale, 57), ease: "linear" },
+      { at: 0.46, transform: pose(open.x, open.y, open.scale, 54), ease: "cubic-bezier(.5,0,.2,1)" },
+      { at: DONE, transform: pose(0, 0, 1, 0) },
+    ],
+  };
+}
+
+/** One shadow for the timer standing and one, wider and fainter, for it open: they cross-fade, and neither changes. */
+const fades = (part: string, keys: Key[]): Track => ({ part, keys });
+
+/**
+ * The timer's row is taller than the timer by the room it gains: it starts up with the page, slows to about a quarter of
+ * the scroll's speed while it is open, and leaves with the page again. Over the range it rises at about 40% of it.
+ */
+const RISE = 0.43;
+
+export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void) {
+  const style = getComputedStyle(object);
+  const number = (name: string) => Number(style.getPropertyValue(name));
+  const room = () => row.clientHeight - object.offsetHeight;
+  const length = () => room() / (1 - RISE);
+  // How far down its row it has slipped at each point, as a share of the room: none while it enters, then most of it.
+  const slip = (share: number) => `0 calc(var(--room) * ${share})`;
+  const ride: Track = {
+    part: "ride",
+    rides: true,
+    keys: [
+      { at: 0, translate: slip(0), ease: "cubic-bezier(.6,0,.9,.2)" },
+      { at: 0.28, translate: slip(0.05), ease: "linear" },
+      { at: 0.9, translate: slip(0.93), ease: "cubic-bezier(.25,.49,.6,1)" },
+      { at: 1, translate: slip(1) },
+    ],
+  };
+  return assemble(
+    row,
+    {
+      tracks: [
+        ride,
+        turn({ x: number("--lean-x"), y: number("--lean-y") }, { x: number("--open-x"), y: number("--open-y"), scale: number("--open-scale") }),
+        ...parts(number("--open-spread")),
+        ...train,
+        fades("stands", [
+          { at: 0, opacity: 0.8 },
+          { at: 0.16, opacity: 0 },
+          { at: 0.62, opacity: 0 },
+          { at: DONE, opacity: 1 },
+        ]),
+        fades("floats", [
+          { at: 0.06, opacity: 0 },
+          { at: 0.26, opacity: 1 },
+          { at: 0.48, opacity: 1 },
+          { at: 0.72, opacity: 0 },
+        ]),
+        fades("shade", [
+          { at: 0.02, opacity: 1 },
+          { at: 0.1, opacity: 0 },
+          { at: 0.74, opacity: 0 },
+          { at: DONE, opacity: 1 },
+        ]),
+      ],
+      // It starts opening with a quarter of it on the screen.
+      range: () => ({ start: object.offsetHeight / 4, length: length() }),
+    },
+    settled,
+  );
+}
