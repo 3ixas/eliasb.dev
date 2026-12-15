@@ -126,4 +126,10 @@ My reading: the 12-run allowance is lifted; runs continue one at a time under th
 
 Preview: https://eliasb-pn8cllvx8-elias-projects-6b28dac4.vercel.app/?v=1 (commit `094694be`). Elias: "Yes, carry on (Recommended)". BNP's plotter sheet and Joveen's lightbox set the standard; Optegra, Threshold, Argus Risk and Flowtime follow, one run each, then checkpoint 6.
 
+## Checkpoint 6 (15 December 2026)
+
+Preview: https://eliasb-ikme3iq7u-elias-projects-6b28dac4.vercel.app/?v=1 (commit `ca0147e4`). On the six objects, Elias asked for a way to click on the preview and leave comments in place, and will go through it that way: his verdict on the six is still to come. Next: "Lower homepage (Recommended)" (Where I'm headed, Off the clock, Say hello), starting with a board.
+
+Comments: the Vercel toolbar, which the site's Content-Security-Policy blocked. `next.config.ts` now allows it when `VERCEL_ENV` is `preview`; production's policy is character for character the same. The Lead reads the threads for branch `prototype/calm-climb`.
+
 ## Routing
