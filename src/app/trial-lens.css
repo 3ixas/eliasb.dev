@@ -15,6 +15,11 @@
   display: none;
 }
 
+/* Optegra's words come first in the page, for reading aloud; off the variant its picture still shows before them. */
+:root:not([data-v="1"]) .plate--c > .plate__pic {
+  order: -1;
+}
+
 /* ---- Its place: at the left, seven columns and a little past the text's edge, with its words at the right ---- */
 
 :root[data-v="1"] body .gallery .plate--c {
