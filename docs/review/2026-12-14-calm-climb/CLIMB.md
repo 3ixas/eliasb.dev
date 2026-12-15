@@ -168,4 +168,10 @@ Preview he commented on: https://eliasb-f4dlq7mbf-elias-projects-6b28dac4.vercel
 
 The quickness is separate: `assembly.ts` fits each whole build into about 60% of one screen of scroll, while the object is still entering, and nothing smooths a wheel's steps.
 
+**The cause, confirmed:** setting an unused inherited property on the jar costs the same as `--a` (18.8 ms against 23.1 ms a change), while moving 12 parts directly costs 0.04 ms. So inheritance is the cost, not the drawing. `plan-7/trace.mjs` and `plan-7/cost.mjs` reproduce both.
+
+**Other causes found:** the lanyard's shadow stops where the wall that catches it ends, and the strap itself starts 69 px down because nothing sets `--rise`. The pass's "invisible box" is `LOOK.hold` in `lanyard/scene.ts`: 0.6 of a card either side, 0.3 down, 0.45 up.
+
+**Plan (Lead, 15 December 2026), private to Elias:** https://claude.ai/artifact/FupkLC3KcX4aodxWbQcapk (source `plan-7/index.html`, research `plan-7/research.md`). One idea: the visitor takes the staff pass off its lanyard and taps it into the work, and each object then does its real job. Waiting for his answers on the idea, drawn or 3D, and the header. No build run before them.
+
 ## Routing

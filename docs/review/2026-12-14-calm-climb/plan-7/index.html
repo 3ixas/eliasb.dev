@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Beyond the bar</title>
+<meta name="claude:search" content="A plan for taking a portfolio homepage past the best portfolio sites. It holds two working sketches, a staff pass you drag onto a pricing sheet and a timer that assembles as you scroll, then answers to twelve comments, the measures and the order of work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eeede9;--ink:#141416;--soft:#55534d;--hair:#d3d0c8;--green:#00965e;--deep:#006b43;--serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+section,header{padding:clamp(44px,7vw,104px) max(5vw,18px) 0;max-width:1320px;margin:auto}
+h1,h2{font:400 clamp(34px,4.6vw,52px)/1.06 var(--serif);letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance;max-width:19ch}
+h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
+h3{font:500 20px/1.3 var(--serif);margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font:400 clamp(19px,2vw,22px)/1.45 var(--serif);max-width:56ch}
+.soft{color:var(--soft)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:#9b978c}
+button{font:500 15px/1 var(--sans);min-height:44px;padding:0 18px;border:1px solid #b9b5aa;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid #2443d6;outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px clamp(28px,5vw,72px);margin-top:36px}
+/* pass sketch */
+.stage{position:relative;height:640px;margin-top:12px}
+.strap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.pass{position:absolute;left:0;top:0;width:212px;height:212px;z-index:5;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:900px}
+.pass:active{cursor:grabbing}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.turned .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;background:#fbfaf6;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 0 0 1px #0001,0 22px 30px -16px #0006,0 4px 8px #0002}
+.face.b{transform:rotateY(180deg);padding:12px 13px;font-size:13px;line-height:1.25}
+.band{height:74px;background:repeating-linear-gradient(118deg,#ffffff12 0 1px,transparent 1px 6px),linear-gradient(#0aa86c,#00925b);padding:38px 14px 0;font:500 19px/1 var(--serif)}
+.slot{position:absolute;left:50%;top:13px;width:42px;height:11px;margin-left:-21px;border-radius:9px;background:#dcdad4;box-shadow:inset 0 1px 2px #0007}
+.who{display:flex;gap:10px;padding:13px 14px;font-size:13px;line-height:1.35}.who img{width:54px;height:62px;object-fit:cover;border-radius:6px}.who b{display:block;font:500 17px/1.2 var(--serif)}
+.valid{position:absolute;left:14px;bottom:13px;font-size:13px;display:flex;gap:7px;align-items:center}.valid i{width:15px;height:15px;border-radius:50%;background:conic-gradient(#8fd3c4,#c9a7e0,#f2cf9b,#8fb5e8,#8fd3c4)}
+.bars{position:absolute;right:14px;bottom:13px;width:62px;height:18px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 3px,#222 3px 4px,transparent 4px 7px)}
+.b b{display:block;font:500 15px/1.2 var(--serif);margin-bottom:7px}
+.b ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}.b li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dedbd2;height:25px}
+.b li i{width:15px;height:15px;border-radius:50%;border:1px dashed #a9a59a}.b li.in i{border:0;background:var(--bg);box-shadow:inset 0 2px 3px #0009}
+.sheet{position:absolute;left:0;top:30px;width:min(64%,760px);aspect-ratio:662/512;background:url(img/sheet.png) 0 0/100% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet canvas{position:absolute;left:6.7%;top:19%;width:86.4%;height:66.5%}
+.sheet.near{transform:scale(1.015)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+#say{min-height:1.6em}
+/* timer sketch */
+.run{position:relative}.run.slow{height:calc(min(340px,80vw) + 90vh)}
+.timer{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:auto;perspective:1500px;will-change:transform}
+.timer svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform;overflow:visible}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.gap{height:12vh}
+table{border-collapse:collapse;width:100%;margin-top:22px}td,th{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-top:1px solid var(--hair)}th{font-weight:600}td:first-child{width:25%;font:500 18px/1.35 var(--serif)}
+.fast td:nth-child(2),.fast td:nth-child(3){width:24%;font-variant-numeric:tabular-nums}
+ol.order{list-style:none;padding:0;margin:28px 0 0}ol.order li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:8px 40px;padding:18px 0;border-top:1px solid var(--hair)}ol.order h3,ol.order p{margin:0}
+footer{padding:100px 0 60px}
+@media(max-width:760px){.stage{height:690px}.sheet{width:100%;top:330px}.pass{width:190px;height:212px}ol.order li{grid-template-columns:1fr}table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-top:1px solid var(--hair)}.stack td{display:block;width:auto!important;border:0;padding:2px 0}.fast td:nth-child(2)::before{content:"Now: "}.fast td:nth-child(3)::before{content:"Target: "}}
+@media(prefers-reduced-motion:reduce){.card,.sheet{transition:none}.run.slow{height:auto}}
+</style></head><body>
+
+<header>
+<h1>You take my pass and tap into the work</h1>
+<p class="lead">That is the sentence I want a visitor to repeat. The staff pass stops being an ornament and becomes the thing that switches on everything below it. Drag it off its lanyard and onto the sheet.</p>
+<div class="stage" id="stage">
+  <svg class="strap" aria-hidden="true"><path id="s1" fill="none" stroke="#00784b" stroke-width="13"/><path id="s2" fill="none" stroke="#008f59" stroke-width="13"/><circle id="peg" r="9" fill="#b9b5aa" stroke="#77746b"/><rect id="clip" width="20" height="26" rx="3" fill="#a9abb0" stroke="#6d6f75"/></svg>
+  <div class="sheet" id="sheet" role="img" aria-label="BNP Paribas pricing sheet"><canvas id="plot"></canvas></div>
+  <div class="pass" id="pass"><div class="card">
+    <div class="face"><div class="band">BNP Paribas</div><i class="slot"></i><div class="who"><img src="img/me.webp" alt=""><div><b>Elias Bennett</b>Software Engineer<br><span class="soft">Jul 2025 – now</span></div></div><span class="valid"><i></i>Valid</span><i class="bars"></i></div>
+    <div class="face b"><b>Tapped into</b><ol id="holes"></ol></div>
+  </div></div>
+</div>
+<div class="acts"><button id="tap">Tap the pass for me</button><button id="turn">Turn the pass over</button></div>
+<p id="say" class="soft" aria-live="polite">Asleep. The walks on the sheet are printed.</p>
+<p class="soft">A rough sketch of the behaviour, with a flat pass and a captured sheet. The site keeps its own 3D pass.</p>
+</header>
+
+<section>
+<h2>The objects are good. The site around them has no idea of its own yet.</h2>
+<div class="two">
+<div><h3>One layout, six times</h3><p>Words on the left, a prop on the right, repeated down the page. By the third you know what the sixth will do.</p></div>
+<div><h3>The objects describe the work</h3><p>A jar stands for savings and a lens stands for sight. The strongest fact on the page, that the BNP sheet really prices paths in your browser, goes unnoticed.</p></div>
+<div><h3>Two levels of finish</h3><p>The pass is lit, weighted and 3D. The six objects are drawn, and beside the pass it shows.</p></div>
+<div><h3>Small things with no job</h3><p>Seven brass icons, seven circles on the receipt and seven on the pass's back are one game that nobody is told about.</p></div>
+<div><h3>The loudest thing is a run selfie</h3><p>You were right. It is the largest picture on the page and says the least about you.</p></div>
+<div><h3>My scorecard missed all of this</h3><p>It read 8 out of 8 while the assembly stuttered. It measures calm, so I need to measure smoothness and memory as well.</p></div>
+</div>
+</section>
+
+<section>
+<h2>What the best sites have, and what they leave open</h2>
+<p>I had twelve portfolios opened and tried, chosen on awards or on design engineers citing them. The four that stick each have one event you can retell.</p>
+<div class="two">
+<div><h3><a href="https://bruno-simon.com">Bruno Simon</a></h3><p>You drive a car round his portfolio.</p></div>
+<div><h3><a href="https://rauno.me">Rauno Freiberg</a></h3><p>You scrub a strip of huge type sideways.</p></div>
+<div><h3><a href="https://lynnandtonic.com">Lynn Fisher</a></h3><p>The page squashes when you resize it, then springs back.</p></div>
+<div><h3><a href="https://benji.org">Benji Taylor</a></h3><p>A tiny man walks along the header line and sits down at the end.</p></div>
+</div>
+<p style="margin-top:30px" class="lead">On the pages opened, none ran real product work on the first page. The best demos were a click away. That is the opening: yours can run right where people land.</p>
+</section>
+
+<section>
+<h2>What each object does once it is tapped</h2>
+<p>Scrolling still assembles everything. Tapping makes it work. Each object also has an ordinary button, so the keyboard, a phone and someone in a hurry get the same thing.</p>
+<table class="stack"><tbody id="wake"></tbody></table>
+<p style="margin-top:22px">Each tap punches a named hole in the back of the pass. At Say hello the pass returns to its lanyard, punched with where you went. The brass icons, the empty circles and the receipt all fold into that one record.</p>
+<div class="two">
+<div><h3>Considered: one line</h3><p>A single pricing path runs down the page and draws every object. It is beautiful and calm, but you watch it, so nobody would say "you can" about it.</p></div>
+<div><h3>Considered: take it apart</h3><p>Pull any object open to see how the work was made. It is the strongest rival. I would fold it into the story pages, where there is room for the decisions.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Assembly, paced like Apple's</h2>
+<p>Two faults, with separate causes. The stutter comes from how the build is wired: one shared value makes the browser restyle every part of an object on every frame. The jar has 896 parts. The speed comes from fitting the whole build into about 60% of one screen, while the object is still arriving.</p>
+<table class="fast stack"><thead><tr><th></th><th>Now</th><th>Target</th></tr></thead><tbody>
+<tr><td>Worst object while scrolling</td><td>50 ms at the 95th percentile (three of the six)</td><td>Under 17 ms, every object</td></tr>
+<tr><td>Style work per change, jar</td><td>23 ms</td><td>Under 1 ms. Moving 12 parts directly took 0.04 ms</td></tr>
+<tr><td>Scroll given to one build</td><td>About 0.6 of a screen</td><td>About 1.3 screens, then a still rest</td></tr>
+</tbody></table>
+<p class="soft" style="margin-top:14px">Measured on this laptop at your window size, on the development build. In a separate test, Apple's sequences had roughly 0.9 to 2.2 screens each, and the iPhone Air page did it with no pin.</p>
+<p style="margin-top:34px">Both timers below are wired the new way, so the difference you feel is pace and drift. First, today's.</p>
+<div class="gap"></div>
+<div class="run" id="r0"><div class="timer"></div></div>
+<div class="gap"></div>
+<p>Now the proposed pace. The timer rises more slowly than the page, opens out, closes part by part and comes to rest before it leaves. Nothing pins, and no words pass beside it.</p>
+<div class="gap"></div>
+<div class="run slow" id="r1"><div class="timer"></div></div>
+</section>
+
+<section>
+<h2>Your twelve comments</h2>
+<table class="stack"><tbody id="notes"></tbody></table>
+</section>
+
+<section>
+<h2>How we will know we have passed the bar</h2>
+<div class="two">
+<div><h3>Smooth</h3><p>No object drops frames on a real trackpad. This becomes a gate beside calm, checked on your Mac, in Safari and on a phone, none of which I have tested so far.</p></div>
+<div><h3>Remembered</h3><p>Five people who have never seen it get 60 seconds. Next day, each describes it in one sentence. Four of the five should mention the pass.</p></div>
+<div><h3>Preferred</h3><p>Design engineers who have not seen it rank it beside Bruno, Rauno, Lynn and Benji on craft, memory and "would you hire them". The target is first.</p></div>
+<div><h3>Still calm</h3><p>The current eight measures stay exactly as they are and must keep passing.</p></div>
+</div>
+</section>
+
+<section>
+<h2>The order of work</h2>
+<ol class="order" id="order"></ol>
+</section>
+
+<section>
+<h2>Three decisions before I build</h2>
+<div class="two">
+<div><h3>The idea</h3><p>Tap into the work with the pass. I recommend it because it grows from the part of the site everyone already rates highest, and it gives your loose ends one purpose.</p></div>
+<div><h3>Drawn or 3D</h3><p>Build Flowtime's timer both ways and compare the two on your screen. If 3D wins, the other objects follow. It is slower, and it is the surest way to close the gap with the pass.</p></div>
+<div><h3>The header</h3><p>Bring it back as a constant slim bar that marks the section you are in. This reverses "Scrolls away". It should still pass the stillness measure, because the bar never moves or hides.</p></div>
+</div>
+<footer class="soft">15 December 2026</footer>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x);
+const row=a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+$('wake').innerHTML=[
+['BNP Paribas','Prices paths live on your machine. Move across the sheet to change the volatility, and the one price settles again.'],
+['Joveen','The two film strips race: the key API at 520 ms against 230 ms, at true speed.'],
+['Optegra','The lens comes off the print and goes wherever you drag it, sharpening the page under it.'],
+['Threshold','Pick a place and the notes in the jar recount to that place’s real figure.'],
+['Argus Risk','The ages on the tags tick. Cut the feed and watch a price go stale and stamp itself.'],
+['Flowtime','The timer runs for real while you read, and rings when your break is due.']].map(row).join('');
+$('notes').innerHTML=[
+['Run photo','It goes down to the size of a book cover. The lower homepage gets its own board.'],
+['Assembly','Rewired and repaced as above. It comes first, because everything else sits on it.'],
+['Copy','Parked for its own round, after the design settles. Any new line the pass needs comes to you first.'],
+['Brass icons','Removed. Their job passes to the punched holes on the pass.'],
+['Plotter sheet','The stamp goes. The sheet becomes the first object to wake.'],
+['Missing header','A constant slim bar that names where you are.'],
+['Back of the pass','The unlabelled strip and circles go. Six named rows replace them, as in the sketch: turn it over.'],
+['Work and Say hello','Both removed from the opening. The header already does this. The empty space under the opening closes up too.'],
+['Lanyard shadow','Cause found: the surface that catches the shadow ends in view. The strap also starts in mid-air, 69 px down. Both will run up past the top of the window.'],
+['Dragging the pass','Cause found: a limit of 0.6 of a card to each side, 0.3 down and 0.45 up. It goes. Pull hard enough and the clip lets go.'],
+['Blue underline','Gone. I will show you three replacements in place, then build the one you pick.'],
+['Top bar','Your name is a 19 px medium serif and the rest is 13 px sans. It becomes one typeface, one size and one spacing step, with your name in the darker ink.']].map(row).join('');
+$('order').innerHTML=[
+['Put right','Shadow, free dragging, stamp, opening links, top bar and the constant header. One run, then a preview.'],
+['Motion','The new assembly wiring, proven on the timer, drawn and in 3D. You choose by feel on your own Mac.'],
+['First tap','A board for the pass from top to bottom, then BNP Paribas for real: pull free, tap, wake, punch.'],
+['The other five','One object a run. Each gets its own composition, so the page stops repeating itself.'],
+['Lower homepage','A board first. The photo shrinks and Say hello becomes the place you hand the pass back.'],
+['Story pages','BNP Paribas first, with “take it apart” as the way into the decisions.'],
+['Words, then the test','The copy review, Safari and real phones, then the ranking.']].map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+const works=['BNP Paribas','Joveen','Optegra','Threshold','Argus Risk','Flowtime'];
+$('holes').innerHTML=works.map(w=>`<li>${w}<i></i></li>`).join('');
+
+/* the pass */
+const stage=$('stage'),pass=$('pass'),sheet=$('sheet');
+let W,H,home,anchor,at={x:0,y:0},v={x:0,y:0},held=null,free=false,rot=0,awake=false,tapping=0;
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight;const n=innerWidth<=760,wide=innerWidth>=1000;home={x:n?W/2-95:W-pass.offsetWidth-W*.05,y:n?104:150};anchor={x:home.x+pass.offsetWidth/2,y:wide?-(stage.getBoundingClientRect().top+scrollY)-10:12,s:wide?34:7};$('peg').setAttribute('cx',anchor.x);$('peg').setAttribute('cy',wide?-9999:12);if(!held&&!tapping){at={...home};v={x:0,y:0}}fit();draw()};
+const over=()=>{const a=pass.getBoundingClientRect(),b=sheet.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2;return x>b.left&&x<b.right&&y>b.top&&y<b.bottom};
+const draw=()=>{pass.style.transform=`translate(${at.x}px,${at.y}px) rotate(${rot}deg)`;
+ const w=pass.offsetWidth,end=free?{x:anchor.x,y:home.y-30}:{x:at.x+w/2-Math.sin(rot/57)*-w*.45,y:at.y+4},m=(anchor.y+end.y)/2;
+ $('s1').setAttribute('d',`M${anchor.x-anchor.s} ${anchor.y}Q${anchor.x-anchor.s*.8} ${m} ${end.x-3} ${end.y-18}`);$('s2').setAttribute('d',`M${anchor.x+anchor.s} ${anchor.y}Q${anchor.x+anchor.s*.8} ${m} ${end.x+3} ${end.y-18}`);
+ $('clip').setAttribute('x',end.x-10);$('clip').setAttribute('y',end.y-20)};
+const punch=()=>{$('holes').children[0].classList.add('in');awake=true;sheet.classList.remove('near');$('say').textContent='Awake. Pricing on your machine. Move across the sheet to change the volatility.'};
+pass.addEventListener('pointerdown',e=>{held={x:e.clientX-at.x,y:e.clientY-at.y};tapping=0;pass.setPointerCapture(e.pointerId);e.preventDefault()});
+pass.addEventListener('pointermove',e=>{if(!held)return;const x=e.clientX-held.x,y=e.clientY-held.y;rot+=(Math.max(-14,Math.min(14,(x-at.x)*.5))-rot)*.2;at={x,y};if(Math.hypot(x-home.x,y-home.y)>130)free=true;sheet.classList.toggle('near',!awake&&over());draw()});
+const drop=()=>{if(!held)return;held=null;if(over())punch();sheet.classList.remove('near')};
+pass.addEventListener('pointerup',drop);pass.addEventListener('pointercancel',drop);
+$('turn').onclick=()=>{pass.classList.toggle('turned')};
+$('tap').onclick=()=>{if(calm){punch();return}tapping=1;free=true};
+/* the sheet */
+const cv=$('plot'),cx=cv.getContext('2d');let cw,ch,n=0,sum=0,bins=new Array(22).fill(0),vol=.22,walks=[],tick=0;
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+const walk=()=>{let s=0;const a=[0];for(let i=0;i<48;i++){s+=vol/Math.sqrt(48)*gauss();a.push(s)}return a};
+const reset=()=>{n=0;sum=0;bins.fill(0)};
+const fit=()=>{const r=Math.min(2,devicePixelRatio||1);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*r;cv.height=ch*r;cx.setTransform(r,0,0,r,0,0);paint()};
+const paint=()=>{cx.clearRect(0,0,cw,ch);const top=42,pw=cw*.84,mid=top+(ch-top)/2,sc=(ch-top)/1.5;
+ walks.forEach((a,k)=>{cx.beginPath();a.forEach((s,i)=>cx.lineTo(i/48*pw,Math.max(top,Math.min(ch,mid-s*sc))));cx.strokeStyle=`rgba(0,125,78,${awake?.1+.5*k/walks.length:.26})`;cx.lineWidth=1;cx.stroke()});
+ const mx=Math.max(1,...bins);cx.fillStyle='#00804f';bins.forEach((b,i)=>cx.fillRect(pw+8,top+(ch-top)*(1-(i+1)/22)+1,b/mx*(cw-pw-10),(ch-top)/22-2));
+ cx.fillStyle='#141416';cx.font='500 '+(cw<420?13:15)+'px "Instrument Sans",sans-serif';cx.fillText(`Paths ${n.toLocaleString('en-GB')}`,0,18);cx.fillText(`One price ${n?(100*sum/n).toFixed(2):'100.00'}`,cw*.36,18);cx.fillText(`Vol ${Math.round(vol*100)}%`,cw*.76,18)};
+for(let i=0;i<26;i++)walks.push(walk());
+sheet.addEventListener('pointermove',e=>{if(!awake||held)return;const b=sheet.getBoundingClientRect(),x=.08+.42*cl((e.clientX-b.left)/b.width);if(Math.abs(x-vol)>.012){vol=x;reset()}});
+let seen=true;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(stage);
+const loop=()=>{requestAnimationFrame(loop);if(!seen)return;
+ if(!held){let g=home;if(tapping){const s=sheet;g={x:s.offsetLeft+s.offsetWidth/2-pass.offsetWidth/2,y:s.offsetTop+s.offsetHeight/2-100};if(Math.hypot(at.x-g.x,at.y-g.y)<14){tapping=0;punch()}}
+  const k=.028,d=.84;v.x=(v.x+(g.x-at.x)*k)*d;v.y=(v.y+(g.y-at.y)*k)*d;at.x+=v.x;at.y+=v.y;rot+=(v.x*.5-rot)*.12;if(free&&!tapping&&Math.hypot(at.x-home.x,at.y-home.y)<26)free=false;draw()}
+ if(awake){for(let i=0;i<500;i++){const z=gauss(),x=Math.exp(-vol*vol/2+vol*z);sum+=x;n++;const j=Math.floor((vol*z+.75)/1.5*22);if(j>=0&&j<22)bins[j]++}if(++tick%4===0){walks.push(walk());walks.shift()}if(!calm||tick%30===0)paint()}};
+
+/* the timer, in layers from the back to the front */
+const C='viewBox="-100 -100 200 200" aria-hidden="true"',ring=(n,r1,r2,w,c,every=1)=>Array.from({length:n},(_,i)=>i%every?'':`<path d="M0 ${-r1}V${-r2}" stroke="${c}" stroke-width="${w}" transform="rotate(${i*360/n})"/>`).join('');
+const gear=(x,y,r,t,c)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}" stroke="#6d4b16" stroke-width=".8"/>${ring(t,r-1,r+4,3,c)}<circle r="${r*.62}" fill="none" stroke="#6d4b1688" stroke-width="1.4"/>${ring(5,3,r*.6,2,'#6d4b1688')}<circle r="3" fill="#e9d7a8" stroke="#6d4b16"/></g>`;
+const spiral=Array.from({length:150},(_,i)=>{const a=i*.22,r=5+i*.22;return`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`}).join('L');
+const layers=id=>[
+[`<defs><radialGradient id="c${id}" cx=".35" cy=".28"><stop stop-color="#6a4a38"/><stop offset=".7" stop-color="#2f1f18"/><stop offset="1" stop-color="#1c120e"/></radialGradient></defs><circle r="96" fill="url(#c${id})"/><circle r="84" fill="#1b120e"/>`,-230],
+[`<circle r="76" fill="#c9a45c" stroke="#7c5a20"/><circle r="70" fill="none" stroke="#fff5" stroke-width="1"/>${gear(-26,-18,26,22,'#dcbc78')}${gear(28,14,19,16,'#cfa95f')}${gear(-8,38,13,12,'#e3c88c')}`,-140],
+[`<path d="M${spiral}" fill="none" stroke="#5f7386" stroke-width="2.6"/><path d="M${spiral}" fill="none" stroke="#b6c6d4" stroke-width=".7"/>`,-60],
+[`<defs><radialGradient id="d${id}" cx=".4" cy=".3"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dfc8"/></radialGradient></defs><circle r="80" fill="url(#d${id})" stroke="#b9ab8c"/>${ring(60,68,74,1,'#3a2b22')}${ring(60,64,74,2,'#3a2b22',5)}${[0,10,20,30,40,50].map(n=>{const a=n/60*6.283;return`<text x="${(52*Math.sin(a)).toFixed(1)}" y="${(5-52*Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="15" font-family="Instrument Sans,sans-serif" font-weight="600" fill="#2a211b">${n}</text>`}).join('')}`,20],
+[`<path d="M0 0L-4 -8L0 -66L4 -8Z" fill="#b4552d" transform="rotate(48)"/><circle r="7" fill="#b4552d"/>`,90],
+[`<defs><linearGradient id="b${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d6a8"/><stop offset=".35" stop-color="#b07a3c"/><stop offset=".6" stop-color="#6f4520"/><stop offset="1" stop-color="#d7a566"/></linearGradient></defs><circle r="88" fill="none" stroke="url(#b${id})" stroke-width="12"/><circle r="82" fill="none" stroke="#0005" stroke-width="1"/>`,160],
+[`<defs><radialGradient id="k${id}" cx=".36" cy=".28"><stop stop-color="#74594a"/><stop offset="1" stop-color="#241812"/></radialGradient></defs><ellipse cx="3" cy="6" rx="25" ry="25" fill="#0003"/>${ring(36,20,25,3,'#2c1e17')}<circle r="22" fill="url(#k${id})"/><path d="M0 -20V-9" stroke="#f3e6cf" stroke-width="2.4"/>`,240]];
+const timers=['r0','r1'].map(id=>{const run=$(id),box=run.firstElementChild,L=layers(id);box.innerHTML=`<div class="tilt">${L.map(l=>`<svg ${C}>${l[0]}</svg>`).join('')}</div>`;const tilt=box.firstElementChild;return{run,box,tilt,parts:[...tilt.children],z:L.map(l=>l[1]),slow:id==='r1'}});
+const pose=(t,p)=>{const N=t.parts.length,k=t.box.offsetWidth/340;t.tilt.style.transform=`rotateX(${((1-ss(cl((p-.25)/.7)))*64).toFixed(2)}deg) rotateZ(${((1-ss(cl((p-.1)/.85)))*-28).toFixed(2)}deg)`;
+ t.parts.forEach((e,i)=>{const open=t.slow?ss(cl(p/.22)):1,shut=ss(cl((p-.3-i*.055)/.34));e.style.transform=`translateZ(${(t.z[i]*k*open*(1-shut)+i*.6).toFixed(2)}px)`})};
+const move=()=>{const vh=innerHeight;timers.forEach(t=>{if(calm){pose(t,1);return}const top=t.run.getBoundingClientRect().top;if(!t.slow){pose(t,ss(cl((vh-top)/(vh*.6))));return}
+ const gone=vh*.78-top,y=Math.max(0,Math.min(t.run.offsetHeight-t.box.offsetHeight,gone*.6));t.box.style.transform=`translateY(${y.toFixed(1)}px)`;pose(t,cl(gone/(vh*1.3)))})};
+let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;move()})},{passive:true});
+addEventListener('resize',()=>{size();move()});size();move();loop();document.fonts?.ready.then(paint);
+}
+</script></body></html>
