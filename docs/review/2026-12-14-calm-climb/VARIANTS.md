@@ -36,7 +36,6 @@ The ground reads like the quiet sites: one reading size, two inks, space instead
 - **Off the clock:** the run photo in one frame (a 5 px paper well, a faint ring, one soft shadow), settling in from `--a`; the days as words with no boxes, the chosen day marked by an ink dot that hops to a pressed day.
 - **Things I make's other projects:** rows held by space, a small framed thumbnail, the name in ink, the line in grey, the year at the right; then "Everything I've built (6) →".
 - **Role story:** the same ground; its scenes keep the pale tints.
-- **Delight:** pointing at one field dims its neighbours in the same section a little, on hover-capable pointers and with motion only.
 
 ## The quieting pass (run 9)
 

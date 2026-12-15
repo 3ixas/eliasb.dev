@@ -126,14 +126,6 @@ export function ScrollAssembly() {
       if (!scrubs) pending = pending.filter((item) => item.written < 1);
     };
 
-    // Pointed at, a picture's neighbours in its section dim a little (calm.css).
-    const pictures = scrubs ? [...document.querySelectorAll<HTMLElement>(".gallery .plate__pic")] : [];
-    const dim = (event: PointerEvent) => {
-      const under = event.target instanceof Element ? event.target.closest(".gallery .plate__pic") : null;
-      pictures.forEach((picture) => picture.toggleAttribute("data-dim", under !== null && picture !== under && picture.closest(".gallery") === under.closest(".gallery")));
-    };
-    if (pictures.length) document.addEventListener("pointerover", dim, { passive: true });
-
     frame();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
@@ -148,7 +140,6 @@ export function ScrollAssembly() {
       reduced.removeEventListener("change", finishAll);
       cancelAnimationFrame(queued);
       stirs.forEach((timer) => window.clearTimeout(timer));
-      document.removeEventListener("pointerover", dim);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
       document.removeEventListener("focusin", finishFocused);
