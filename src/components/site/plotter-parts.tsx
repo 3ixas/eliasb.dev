@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Engraved } from "@/components/site/engraved";
 import { workPictures } from "@/content/stretch/work-pictures";
 
 /*
@@ -157,6 +158,9 @@ const STAMPED = [
   { r: -14, x: 0, y: 1, o: 0.82 },
 ];
 
+/** A stamp's numeral: its scale on the engraving machine's letters, which are 10 tall. */
+const NUMERAL = 0.84;
+
 /** One rubber stamp: a dated ring (24 ticks round the rim) or a ruled bar, its phase's number in the middle. */
 function Stamp({ n, ring }: { n: number; ring: boolean }) {
   return (
@@ -177,9 +181,10 @@ function Stamp({ n, ring }: { n: number; ring: boolean }) {
             <path d="M-8 -2.4H2.5M-8 2.4H0" strokeWidth="1.6" />
           </>
         )}
-        <text x={ring ? 0 : 6.4} y="3.1" textAnchor="middle" fontSize="8.6" fontWeight="700" fill="currentColor" stroke="none">
-          {n}
-        </text>
+        {/* The number is cut into the rubber as a stroke, not set type: the phase's own number beside it is the text. */}
+        <g className="slip__cut">
+          <Engraved text={String(n)} x={(ring ? 0 : 6.2) - NUMERAL * (n === 1 ? 1 : 2.8)} y={NUMERAL * 5} size={NUMERAL * 10} />
+        </g>
       </g>
     </svg>
   );

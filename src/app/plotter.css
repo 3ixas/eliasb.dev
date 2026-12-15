@@ -275,6 +275,20 @@
   height: 100%;
   overflow: visible;
 }
+/* The stamp's numeral: one thick stroke of its ink, whole whatever the build has reached. */
+:root[data-v="1"] .slip__cut :is(.engraved, .engraved > g) {
+  opacity: 1;
+}
+:root[data-v="1"] .slip__cut .engraved__cut {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-v="1"] .slip__cut .engraved__lip {
+  display: none;
+}
 :root[data-v="1"] .slip__labels {
   display: grid;
   gap: 0.2em;
