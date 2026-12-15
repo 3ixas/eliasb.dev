@@ -184,4 +184,6 @@ The quickness is separate: `assembly.ts` fits each whole build into about 60% of
 
 **Round 5 order:** run 17 puts right what is broken; run 18 rewires assembly and builds the timer twice. The brass icons leave object by object, as each one gains its own touch, because today they are the only way to the drawn backs.
 
+**Checkpoint 8 (15 December 2026)**, on https://eliasb-8ql6zmjky-elias-projects-6b28dac4.vercel.app/?v=1 (commit `a1f474b4`). Elias: timer "Skip 3D, convert the five (Recommended)"; links "Pen stroke, b (Recommended)"; headings "Larger, a (Recommended)". So the six stay drawn, and runs 19 to 23 convert the other five to the timer's engine, opening and real function, one a run: Threshold (the slowest) first, then Argus Risk, Joveen, Optegra and BNP Paribas.
+
 ## Routing
