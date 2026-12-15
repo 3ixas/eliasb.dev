@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { calmVariant } from "@/components/parts/calm";
 import { breakpoints } from "@/components/site/breakpoints";
 
 /**
@@ -64,7 +65,8 @@ export function HeldScene({ className, children }: { className?: string; childre
     let alive = true;
     const frame = () => {
       queued = 0;
-      if (!wide.matches || reduced.matches) return publish(still);
+      // Nothing holds under the calm variant: its pictures gain their time by rising more slowly (assembly-engine.ts).
+      if (!wide.matches || reduced.matches || calmVariant() > 0) return publish(still);
       const height = window.innerHeight;
       const sceneHeight = scene.offsetHeight;
       const holdTop = hold.getBoundingClientRect().top;

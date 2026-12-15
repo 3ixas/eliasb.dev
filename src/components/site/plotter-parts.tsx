@@ -71,6 +71,34 @@ export function PlotterDefs() {
           <stop offset=".7" stopColor="#2e3035" />
           <stop offset="1" stopColor="#0c0d0f" />
         </linearGradient>
+        <linearGradient id="pl-beam" x1="0" x2="1">
+          <stop offset="0" stopColor="#a4a9ae" />
+          <stop offset=".2" stopColor="#f5f6f7" />
+          <stop offset=".62" stopColor="#d5d8db" />
+          <stop offset="1" stopColor="#9a9fa5" />
+        </linearGradient>
+        <linearGradient id="pl-blade" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="58">
+          <stop offset="0" stopColor="#f4f5f6" />
+          <stop offset=".5" stopColor="#b2b7bc" />
+          <stop offset=".52" stopColor="#f0f2f3" />
+          <stop offset="1" stopColor="#9aa0a6" />
+        </linearGradient>
+        <linearGradient id="pl-slider" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7f8f9" />
+          <stop offset=".45" stopColor="#c3c7cb" />
+          <stop offset="1" stopColor="#83898f" />
+        </linearGradient>
+        <linearGradient id="pl-pad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#565a60" />
+          <stop offset=".4" stopColor="#2d3034" />
+          <stop offset="1" stopColor="#15171a" />
+        </linearGradient>
+        <linearGradient id="pl-rail" x1="0" x2="1">
+          <stop offset="0" stopColor="#8c9197" />
+          <stop offset=".25" stopColor="#f6f7f8" />
+          <stop offset=".6" stopColor="#b3b8bd" />
+          <stop offset="1" stopColor="#6e7379" />
+        </linearGradient>
         <linearGradient id="pl-band" x1="0" x2="1">
           <stop offset="0" stopColor="#008a56" />
           <stop offset="1" stopColor="#00a467" />
@@ -80,35 +108,41 @@ export function PlotterDefs() {
   );
 }
 
-/** The sheet's outline: square corners, but the bottom right lifts in a curl. */
-const OUTLINE = "M0 0H297V193Q291 203 282.5 210H0Z";
-/** The curl: the corner's underside folded back over the sheet, lit from above. */
-const CURL = "M297 193Q291 203 282.5 210Q286.4 201.6 288.6 197.4Q292.6 195.2 297 193Z";
-
 /**
- * The paper, at the sheet's millimetres: the stock with its grain and fibre, the 5 mm grid printed inside a margin, and
- * the curled corner with the shadow it casts. `reverse` is the back: the same stock, no grid.
+ * The paper, at its own millimetres: the stock with its grain and fibre, the 5 mm grid printed inside a margin, and the
+ * curled corner (its underside folded back over the sheet, lit from above) with the shadow it casts. A4 in landscape, or
+ * cut squarer for a phone; `reverse` is the back, the same stock with no grid.
  */
-export function SheetPaper({ reverse = false }: { reverse?: boolean }) {
+function Paper({ w, h, cut, reverse }: { w: number; h: number; cut: "wide" | "narrow"; reverse: boolean }) {
+  const outline = `M0 0H${w}V${h - 17}Q${w - 6} ${h - 7} ${w - 14.5} ${h}H0Z`;
+  const under = `M${w} ${h - 17}Q${w - 4.4} ${h - 14.8} ${w - 8.4} ${h - 12.6}Q${w - 10.6} ${h - 8.4} ${w - 14.5} ${h}`;
   return (
-    <svg className="sheet__paper" viewBox="0 0 297 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d={OUTLINE} fill={reverse ? "#f0eee6" : "#f7f5ee"} />
-      <path d={OUTLINE} filter="url(#pl-grain)" opacity=".26" />
-      <path d={OUTLINE} filter="url(#pl-fibre)" opacity=".1" />
+    <svg className={`sheet__paper sheet__paper--${cut}`} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={outline} fill={reverse ? "#f0eee6" : "#f7f5ee"} />
+      <path d={outline} filter="url(#pl-grain)" opacity=".26" />
+      <path d={outline} filter="url(#pl-fibre)" opacity=".1" />
       {!reverse && (
         <>
-          <rect x="9" y="9" width="279" height="190" fill="url(#pl-grid)" />
-          <rect x="9" y="9" width="279" height="190" fill="url(#pl-grid25)" />
-          <rect x="9" y="9" width="279" height="190" fill="none" stroke="#2f8a6a" strokeOpacity=".34" strokeWidth=".25" />
+          <rect x="9" y="9" width={w - 18} height={h - 20} fill="url(#pl-grid)" />
+          <rect x="9" y="9" width={w - 18} height={h - 20} fill="url(#pl-grid25)" />
+          <rect x="9" y="9" width={w - 18} height={h - 20} fill="none" stroke="#2f8a6a" strokeOpacity=".34" strokeWidth=".25" />
         </>
       )}
-      {/* The curl's own shadow on the sheet, then the curl. */}
-      <path d="M297 189Q289 201 280 210L284 210Q291 202 297 194Z" fill="#000" opacity=".1" filter="url(#pl-soft)" />
-      <path d={CURL} fill="url(#pl-curl)" />
-      <path d="M297 193Q292.6 195.2 288.6 197.4Q286.4 201.6 282.5 210" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth=".35" />
-      <path d="M0 .25H297" stroke="#fff" strokeOpacity=".85" strokeWidth=".5" />
-      <path d="M.3 0V210" stroke="#000" strokeOpacity=".06" strokeWidth=".6" />
+      <path d={`M${w} ${h - 21}Q${w - 8} ${h - 9} ${w - 17} ${h}L${w - 13} ${h}Q${w - 6} ${h - 8} ${w} ${h - 16}Z`} fill="#000" opacity=".1" filter="url(#pl-soft)" />
+      <path d={`M${w} ${h - 17}Q${w - 6} ${h - 7} ${w - 14.5} ${h}Q${w - 10.6} ${h - 8.4} ${w - 8.4} ${h - 12.6}Q${w - 4.4} ${h - 14.8} ${w} ${h - 17}Z`} fill="url(#pl-curl)" />
+      <path d={under} fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth=".35" />
+      <path d={`M0 .25H${w}`} stroke="#fff" strokeOpacity=".85" strokeWidth=".5" />
+      <path d={`M.3 0V${h}`} stroke="#000" strokeOpacity=".06" strokeWidth=".6" />
     </svg>
+  );
+}
+
+export function SheetPaper({ reverse = false }: { reverse?: boolean }) {
+  return (
+    <>
+      <Paper cut="wide" w={297} h={210} reverse={reverse} />
+      <Paper cut="narrow" w={210} h={236} reverse={reverse} />
+    </>
   );
 }
 
@@ -145,6 +179,85 @@ export function BulldogClip() {
       {[-30.2, 30.2].map((x) => (
         <ellipse key={x} cx={x} cy="-6" rx="1.1" ry=".9" fill="#121316" />
       ))}
+    </svg>
+  );
+}
+
+/** The calliper's beam: a slim steel rule, its edge cut with a mark for every step and a longer one for every fifth. */
+export function CalliperBeam() {
+  return (
+    <svg viewBox="0 0 24 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect x="1" y="0" width="22" height="300" rx="3" fill="url(#pl-beam)" />
+      <rect x="1.4" y=".4" width="21.2" height="299.2" rx="2.6" fill="none" stroke="#54585e" strokeWidth=".8" />
+      <path d="M3.4 3V297" stroke="#fff" strokeOpacity=".9" strokeWidth=".9" />
+      {Array.from({ length: 47 }, (_, k) => (
+        <path key={k} d={`M22 ${12 + k * 6}H${k % 5 === 3 ? 11 : 16}`} stroke="#33373c" strokeWidth={k % 5 === 3 ? 1 : 0.7} />
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * One of the calliper's two jaws: a blade that tapers to a point on the horizon, its inner edge the measure, on a slider
+ * that runs along the beam and is moved by its knurled pad. `end` is which end of the spread it stands at: the 90th's
+ * stands above its edge and the 10th's below. The light is the same on both.
+ */
+export function CalliperJaw({ end }: { end: "high" | "low" }) {
+  const s = end === "high" ? -1 : 1;
+  const y = (from: number) => 40 + s * from;
+  const blade = `M2 ${y(0)}L86 ${y(0)}V${y(17)}H70C48 ${y(16)} 22 ${y(9)} 2 ${y(1.4)}Z`;
+  const box = { y: Math.min(y(0), y(26)), height: 26 };
+  const pad = { y: Math.min(y(4), y(22)), height: 18 };
+  return (
+    <svg viewBox="0 0 128 80" aria-hidden="true" focusable="false">
+      <g transform="translate(2.4 4.5)" filter="url(#pl-soft)" opacity=".34">
+        <path d={blade} />
+        <rect x="78" width="42" rx="4" {...box} />
+      </g>
+      <path d={blade} fill="url(#pl-blade)" stroke="#4d5157" strokeWidth=".8" strokeLinejoin="round" />
+      <path d={end === "high" ? `M70 ${y(16.2)}C48 ${y(15.2)} 22 ${y(8.4)} 4 ${y(1.6)}` : `M4 ${y(0.9)}H84`} fill="none" stroke="#fff" strokeOpacity=".95" strokeWidth="1" />
+      <path d={`M60 ${y(4)}C48 ${y(4)} 38 ${y(3.6)} 30 ${y(3)}`} fill="none" stroke="#5d6268" strokeOpacity=".55" strokeWidth=".8" />
+      <rect x="76" width="40" rx="3.6" fill="url(#pl-slider)" stroke="#43474c" strokeWidth=".9" {...box} />
+      <path d={`M79 ${box.y + 1.3}H113`} stroke="#fff" strokeOpacity=".9" strokeWidth="1" />
+      {/* The window over the beam, with the line that is read against it. */}
+      <rect x="80" y={y(13) - 6.5} width="13" height="13" rx="1.6" fill="#d9dcdf" stroke="#4d5157" strokeWidth=".8" />
+      {[-4, 0, 4].map((at) => (
+        <path key={at} d={`M86.5 ${y(13) + at}H93`} stroke="#33373c" strokeWidth=".8" />
+      ))}
+      <path d={`M80.5 ${y(13)}H86`} stroke="#0b6a45" strokeWidth="1.3" />
+      {/* The knurled pad a thumb sits on. */}
+      <rect x="99" width="26" rx="4.4" fill="url(#pl-pad)" stroke="#1d1f22" strokeWidth=".8" {...pad} />
+      {Array.from({ length: 6 }, (_, k) => (
+        <path key={k} d={`M102 ${pad.y + 2.8 + k * 2.5}H122`} stroke="#0b0c0d" strokeWidth="1" />
+      ))}
+      {Array.from({ length: 6 }, (_, k) => (
+        <path key={k} d={`M102 ${pad.y + 3.6 + k * 2.5}H122`} stroke="#fff" strokeOpacity=".28" strokeWidth=".55" />
+      ))}
+    </svg>
+  );
+}
+
+/** The plotter itself, there only while it draws: a steel rail across the sheet, and the pen that runs along it. */
+export function PlotterRail() {
+  return (
+    <svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect x="1" y="0" width="14" height="100" fill="url(#pl-rail)" />
+      <path d="M3.2 0V100" stroke="#fff" strokeOpacity=".9" strokeWidth="1" />
+      <path d="M8 0V100" stroke="#3c4045" strokeOpacity=".6" strokeWidth="1.6" />
+    </svg>
+  );
+}
+export function PlotterPen() {
+  return (
+    <svg viewBox="-24 -20 48 40" aria-hidden="true" focusable="false">
+      <rect x="-13" y="-13" width="32" height="28" rx="4" fill="#000" opacity=".3" filter="url(#pl-soft)" transform="translate(2 4)" />
+      <rect x="-8" y="-14" width="28" height="28" rx="4" fill="url(#pl-body)" stroke="#0a0b0c" strokeWidth=".8" />
+      <path d="M-5 -12.6H17" stroke="#fff" strokeOpacity=".4" strokeWidth="1" />
+      <circle cx="0" cy="0" r="9.4" fill="url(#pl-slider)" stroke="#2c2f33" strokeWidth=".9" />
+      <circle cx="0" cy="0" r="6" fill="#00965e" stroke="#054a30" strokeWidth=".9" />
+      <path d="M-4 -2.4A4.6 4.6 0 0 1 2 -4.2" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="14" cy="-7" r="1.6" fill="#8d9197" />
+      <circle cx="14" cy="7" r="1.6" fill="#8d9197" />
     </svg>
   );
 }

@@ -1,4 +1,4 @@
-import { assemble, type Key, type Pose, type Track } from "@/components/parts/assembly-engine";
+import { assemble, spareRoom, type Key, type Pose, type Track } from "@/components/parts/assembly-engine";
 import { handfuls } from "@/components/site/jar-state";
 import { FILM, LABEL, LEANS, lies, NOTE, PITCH, ringPose, RINGS, STANDS, stripPose, u, wallPose, type Ring } from "@/components/site/jar-geometry";
 
@@ -220,14 +220,8 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     {
       tracks,
       // It starts opening with a quarter of it on the screen.
-      range: () => ({ start: object.offsetHeight / 4, length: spare(row) / (1 - RISE) }),
+      range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
     },
     settled,
   );
-}
-
-/** The room the row has over what rides in it, in px. */
-function spare(row: HTMLElement) {
-  const bottom = Math.max(...[...row.querySelectorAll<HTMLElement>('[data-part="ride"]')].map((part) => part.offsetTop + part.offsetHeight));
-  return row.clientHeight - bottom;
 }

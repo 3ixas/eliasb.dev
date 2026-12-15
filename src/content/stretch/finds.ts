@@ -23,10 +23,11 @@ export type FindKey = (typeof finds)[number]["key"];
 export const findKeys: readonly FindKey[] = finds.map(({ key }) => key);
 
 /**
- * The finds there are under the calm variant: Threshold's jar and Flowtime's timer are worked by hand and turn over by a
- * press on themselves, so their key and their tomato are not there to find, and nothing counts them.
+ * The finds there are under the calm variant: BNP Paribas's sheet, Threshold's jar and Flowtime's timer are worked by hand
+ * and turn over by a press on themselves, so their chip, key and tomato are not there to find, and nothing counts them.
  */
-export const calmFindKeys: readonly FindKey[] = findKeys.filter((key) => key !== "key" && key !== "tomato");
+const worked: readonly FindKey[] = ["chip", "key", "tomato"];
+export const calmFindKeys: readonly FindKey[] = findKeys.filter((key) => !worked.includes(key));
 
 /** An object's name, as its picture's subject gives it: "Look behind the Joveen picture", and once turned, the way back. */
 export const objectName = (subject: string, open: boolean) => (open ? `Turn back the ${subject} picture` : `Look behind the ${subject} picture`);

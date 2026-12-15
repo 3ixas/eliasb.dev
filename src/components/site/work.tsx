@@ -9,7 +9,7 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
-import { BulldogClip, PlotterBack, PlotterDefs, SheetPaper } from "@/components/site/plotter-parts";
+import { BulldogClip, CalliperBeam, CalliperJaw, PlotterBack, PlotterDefs, PlotterPen, PlotterRail, SheetPaper } from "@/components/site/plotter-parts";
 import { PlotterSheet } from "@/components/site/plotter-sheet";
 import { Lightbox, LightboxBack } from "@/components/site/lightbox-parts";
 import { TrialLens } from "@/components/site/trial-lens";
@@ -74,6 +74,17 @@ function Pair({ before, after, draw }: { before: { name: string; value: string }
 
 /* ---- BNP Paribas ---- */
 
+/** The plotter sheet's parts, drawn here so its script carries none of them. */
+const sheetArt = {
+  paper: <SheetPaper />,
+  clip: <BulldogClip />,
+  beam: <CalliperBeam />,
+  high: <CalliperJaw end="high" />,
+  low: <CalliperJaw end="low" />,
+  rail: <PlotterRail />,
+  pen: <PlotterPen />,
+};
+
 function BnpPlate() {
   const [pricer, load] = bnp.comparisons;
   return (
@@ -83,6 +94,7 @@ function BnpPlate() {
           <Turnable
             className="plate__pic plate__pic--bnp plate__pic--crafted"
             under="bnp"
+            engine
             object={workObjects["bnp-paribas"].find}
             names={objectNames(workObjects["bnp-paribas"].subject)}
             ms={1150}
@@ -94,13 +106,18 @@ function BnpPlate() {
                 <p className="readout-mark">{bnp.simulation.mark}</p>
                 {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
                 <PlotterDefs />
-                <PlotterSheet description={bnp.simulation.description}>
-                  <SheetPaper />
-                  <BulldogClip />
-                </PlotterSheet>
+                <PlotterSheet description={bnp.simulation.description} art={sheetArt} />
               </>
             }
-            between={<Drawn part="bnp-turn" />}
+            between={
+              <>
+                <Drawn part="bnp-turn" />
+                {/* Under the calm variant Run again is under the sheet it draws on, and not among the words. */}
+                <div className="sheet__again" data-part="ride">
+                  <RunAgain />
+                </div>
+              </>
+            }
             back={
               <>
                 <Drawn part="bnp" />

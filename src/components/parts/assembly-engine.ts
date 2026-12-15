@@ -150,3 +150,9 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
   };
   return { hold, letGo, stop };
 }
+
+/** The room a row has over what rides in it, in px. */
+export function spareRoom(row: HTMLElement) {
+  const bottom = Math.max(...[...row.querySelectorAll<HTMLElement>('[data-part="ride"]')].map((part) => part.offsetTop + part.offsetHeight));
+  return row.clientHeight - bottom;
+}
