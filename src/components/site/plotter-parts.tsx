@@ -131,13 +131,9 @@ export function BulldogClip() {
       <path d={UNDER} fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth=".26" strokeLinecap="round" transform="translate(0 -.2)" />
       <path d="M-33 -5H33L31.4 13.4Q0 15.8 -31.4 13.4Z" fill="url(#pl-body)" />
       <path d="M-33 -5H33L31.4 13.4Q0 15.8 -31.4 13.4Z" filter="url(#pl-grain)" opacity=".25" />
-      {/* The body's spine: one ridge catching the light, its shadow under it. */}
-      <path d="M-32.2 1.8Q0 3.4 32.2 1.8" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth=".7" />
-      <path d="M-32.2 2.7Q0 4.3 32.2 2.7" fill="none" stroke="#000" strokeOpacity=".55" strokeWidth=".7" />
-      {/* The folded lip that grips the paper. */}
+      {/* The folded lip that grips the paper, its fold the one line across the plain body. */}
       <path d="M-31.4 12Q0 14.6 31.4 12L30.8 16.8Q0 19.8 -30.8 16.8Z" fill="url(#pl-lip)" />
       <path d="M-31.2 12.6Q0 15.2 31.2 12.6" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".55" />
-      <path d="M-30.8 16.8Q0 19.8 30.8 16.8" fill="none" stroke="#000" strokeOpacity=".6" strokeWidth=".5" />
       {/* The rolled hinge. */}
       <rect x="-34.4" y="-9.6" width="68.8" height="7.4" rx="3.7" fill="url(#pl-roll)" />
       <path d="M-32 -8H32" stroke="#fff" strokeOpacity=".45" strokeWidth=".55" />
