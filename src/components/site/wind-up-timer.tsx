@@ -175,7 +175,15 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
     const grip = held.current;
     if (!grip) return;
     if (!grip.winding) {
-      if (Math.hypot(event.clientX - grip.fromX, event.clientY - grip.fromY) < PRESS) return;
+      const across = Math.abs(event.clientX - grip.fromX);
+      const down = Math.abs(event.clientY - grip.fromY);
+      if (Math.hypot(across, down) < PRESS) return;
+      // A finger that sets off up or down has the page (touch-action: pan-y); its first move still comes here.
+      if (event.pointerType !== "mouse" && down >= across) {
+        held.current = null;
+        turned.current = true;
+        return;
+      }
       grip.winding = true;
       turned.current = true;
       grab();

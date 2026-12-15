@@ -88,8 +88,9 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
     holds = parts
       .filter(({ track }) => !track.rides)
       .flatMap(({ track, elements }) => {
-        const { at: _, ease: __, ...whole } = track.keys[track.keys.length - 1];
-        return elements.map((element) => element.animate([{ ...whole, offset: 1 }], { duration: HOLD_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }));
+        // `at` and `ease` are ours, and a keyframe ignores names that are not CSS.
+        const whole = { ...track.keys[track.keys.length - 1], offset: 1 };
+        return elements.map((element) => element.animate([whole],{ duration: HOLD_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }));
       });
   };
   const focused = () => row.querySelector(":focus-visible") !== null;

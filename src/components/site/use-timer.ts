@@ -26,7 +26,8 @@ export function useTimer(session: number) {
   const keys = useRef(0);
 
   const put = useCallback((next: Timer) => {
-    if (next.phase === "ringing" && latest.current.phase === "running") setWords(said(tick(next, next.endsAt + RING_MS)));
+    // It rings: what it says is what it offers next, even if it was out of sight and has offered it already.
+    if (latest.current.phase === "running" && next.phase !== "running" && next.phase !== "winding") setWords(said(tick(next, Date.now() + RING_MS)));
     latest.current = next;
     setTimer(next);
     setNow(Date.now());

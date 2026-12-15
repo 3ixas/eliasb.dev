@@ -25,15 +25,13 @@
 
 /* ---- Its row: under its words and off centre, with room to rise more slowly than the page ---- */
 
-:root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+:root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
   --u: min(1.12px, 0.132vh);
   --stand: calc(400 * var(--u));
   /* Where the middle of the timer stands across its row. */
   --stands-at: 66%;
   /* How far it slips down its row as it builds. */
   --room: 0px;
-  grid-row: 2;
-  grid-column: 1 / -1;
   height: calc(var(--stand) + var(--room));
   padding: 0;
   perspective: none;
@@ -48,32 +46,36 @@
   --open-spread: 1;
   --lit: 1;
 }
+:root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --room: 88vh;
   }
 }
-:root[data-v="1"] body .plate__pic--flowtime > :is(.turn__front, .under) {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > :is(.turn__front, .under) {
   position: absolute;
   inset: 0 auto auto calc(var(--stands-at) - var(--stand) / 2);
   width: var(--stand);
   height: var(--stand);
   container-type: inline-size;
 }
-:root[data-v="1"] body .plate__pic--flowtime > .turn__front {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .turn__front {
   cursor: pointer;
   transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
 }
 /* Flat until it turns: the timer's own depth is drawn without perspective. */
-:root[data-v="1"] body .plate__pic--flowtime:not([data-open]) > .turn__front {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime:not([data-open]) > .turn__front {
   transform: none;
   backface-visibility: visible;
 }
-:root[data-v="1"] body .plate__pic--flowtime > .under {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .under {
   transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
 }
 /* Pressed, the timer itself turns over; its button is the same press for the keyboard, ringed round the timer. */
-:root[data-v="1"] body .plate__pic--flowtime > .handle:is([aria-expanded]) {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle:is([aria-expanded]) {
   top: 0;
   left: calc(var(--stands-at) - var(--stand) / 2) !important;
   width: var(--stand);
@@ -81,15 +83,10 @@
   border-radius: 12px;
   pointer-events: none;
 }
-:root[data-v="1"] body .plate__pic--flowtime > .handle::before,
-:root[data-v="1"] body .plate__pic--flowtime > .handle::after,
-:root[data-v="1"] body .plate__pic--flowtime > .handle .handle__obj {
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::before,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::after,
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle .handle__obj {
   display: none;
-}
-:root[data-v="1"] body .plate__pic--flowtime > .handle:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-  box-shadow: none;
 }
 
 :root[data-v="1"] .wt {
@@ -98,7 +95,7 @@
   display: block;
 }
 @media (max-width: 1024px) {
-  :root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --open-x: -120;
     --open-scale: 0.6;
     --open-spread: 0.8;
@@ -106,7 +103,7 @@
 }
 /* On a phone it opens down the screen, which is the way there is room. */
 @media (max-width: 720px) {
-  :root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --u: min(0.86px, 0.22vw, 0.132vh);
     --stands-at: 54%;
     margin-top: 24px;
@@ -121,8 +118,25 @@
   }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
+  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --room: 70vh;
+  }
+}
+
+/* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run. */
+:root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+  --stands-at: 54%;
+}
+@media (min-width: 721px) {
+  :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --open-x: -120;
+    --open-scale: 0.56;
+    --open-spread: 0.72;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --room: 44vh;
   }
 }
 
@@ -534,9 +548,9 @@
     font-size: 15px;
   }
   :root[data-v="1"] .wt__cards {
-    --wide: calc(100cqi + 26px);
+    --wide: calc(100cqi + 10px);
     top: calc(102 * var(--u));
-    left: calc(200 * var(--u) - 50cqi);
+    left: calc(200 * var(--u) - 50cqi - 18px);
     flex-direction: column;
     gap: 3px;
     width: var(--wide);
@@ -544,7 +558,7 @@
   }
   :root[data-v="1"] .wt__clip {
     top: calc(102 * var(--u) - 7px);
-    left: calc(200 * var(--u) + 13px);
+    left: calc(200 * var(--u) - 13px);
     width: calc(100cqi - 8px);
     height: 14px;
   }
@@ -610,7 +624,7 @@
 
 /* The timer keeps its drawing, as a picture of a thing; its cards and the plate's words take the system's colours. */
 @media (forced-colors: active) {
-  :root[data-v="1"] .wt :is(.wt__stand, .wt__bar) {
+  :root[data-v="1"] :is(.wt--front, .wt--front *, .wt .wt__stand, .wt .wt__bar) {
     forced-color-adjust: none;
   }
   :root[data-v="1"] :is(.wt__card, .wt__stamped) {
