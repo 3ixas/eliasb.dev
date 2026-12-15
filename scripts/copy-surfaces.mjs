@@ -258,7 +258,7 @@ export const copySurfaces = {
   Receipt: {
     on: true,
     modules: { seed: receiptCopy.seed },
-    built: [receiptCopy.paths("{0}"), ...[0, 3, 7].map(receiptCopy.found), receiptCopy.flags("{0}")],
+    built: [receiptCopy.paths("{0}"), ...[0, 3, 7].map((count) => receiptCopy.found(count)), receiptCopy.flags("{0}")],
     files: ["src/components/site/receipt.tsx"],
   },
   "Say hello": {
