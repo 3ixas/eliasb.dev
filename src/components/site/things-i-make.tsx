@@ -11,6 +11,7 @@ import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
 import { GlassJar, NotebookBack } from "@/components/site/savings-jar-parts";
 import { SteelRail, SwingDefs, TagCard, TagString, WiringCard } from "@/components/site/swing-tags-parts";
+import { BasePlate, timerArt } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -188,7 +189,7 @@ export function FlowtimePlate(show: PlateShow) {
   return (
     <FlowtimeFrame className="plate plate--f" id={entry.slug}>
       <Turnable
-        className="plate__pic plate__pic--flowtime"
+        className="plate__pic plate__pic--flowtime plate__pic--crafted"
         under="flowtime"
         object="tomato"
         names={objectNames(entry.name)}
@@ -197,11 +198,16 @@ export function FlowtimePlate(show: PlateShow) {
         front={
           <>
             <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 52vw, (max-width: 1024px) 56vw, 320px" loading={show.eager ? "eager" : undefined} />
-            <FlowtimeDial />
+            <FlowtimeDial art={timerArt} />
             <span className="asm-sweep" aria-hidden="true" />
           </>
         }
-        back={<Drawn part="flowtime" />}
+        back={
+          <>
+            <Drawn part="flowtime" />
+            <BasePlate />
+          </>
+        }
       />
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />

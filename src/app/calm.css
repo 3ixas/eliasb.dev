@@ -796,11 +796,6 @@
 :root[data-v="1"] body .plate__pic--threshold[data-asm-state="assembling"] .plate__shot {
   visibility: visible;
 }
-:root[data-v="1"] body .plate__pic--flowtime[data-asm-state="assembling"] .dial {
-  opacity: var(--k1v);
-  translate: 0 calc((1 - var(--k1v)) * 24px);
-}
-
 /* ---- On the ground: no panel. Each picture's one thing sits straight on the page, with its own contact shadow; with no
    panel, the panel's pointer light goes too (an object carries its own, as BNP Paribas's sheet does) ---- */
 
@@ -1204,10 +1199,6 @@
   }
 }
 
-/* The calculator and break screens go: each of these pictures keeps its one live thing. */
-:root[data-v="1"] body :is(.plate__pic--threshold .plate__shot, .plate__pic--flowtime .plate__shot) {
-  display: none;
-}
 :root[data-v="1"] body .plate__pic .jt {
   inset: auto auto 6% 5%;
   color: inherit;
@@ -1220,21 +1211,6 @@
   display: block;
   font-weight: 500;
   transform: none;
-}
-
-/* Flowtime: the dial the focus slider drives, at a modest size in the middle of its field. */
-:root[data-v="1"] body .plate__pic--flowtime .dial {
-  inset: 0;
-  width: 26cqw;
-  height: 26cqw;
-  max-width: 64%;
-  margin: auto;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic--flowtime .dial {
-    width: 32cqw;
-    height: 32cqw;
-  }
 }
 
 /* ---- The figures read as words: the title in ink, then each side on its own line ---- */
@@ -1425,31 +1401,6 @@
 :root[data-v="1"] body .plate__pic .jt__v {
   font-size: inherit;
   font-variant-numeric: tabular-nums;
-}
-
-/* ---- Flowtime: in a pale field the dial has a light face (the page's ground), ink ticks, its focus arc in the
-   subject's terracotta and a small shadow, so it no longer outweighs the words. Full fields keep the dark face. ---- */
-
-:root[data-v="1"] body .plate__pic--flowtime .dial {
-  --dial-arc: light-dark(#b0623c, #e0a07c);
-  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.12));
-}
-:root[data-v="1"] body .plate__pic--flowtime .dial__face {
-  fill: var(--page);
-  stroke: color-mix(in srgb, var(--ink) 14%, transparent);
-}
-:root[data-v="1"] body .plate__pic--flowtime .dial line {
-  stroke: color-mix(in srgb, var(--ink) 28%, transparent);
-}
-:root[data-v="1"] body .plate__pic--flowtime .dial :is(line.is-b, .dial__hand) {
-  stroke: var(--ink);
-}
-:root[data-v="1"] body .plate__pic--flowtime .dial line.is-f {
-  stroke: var(--dial-arc);
-}
-:root[data-v="1"] body .plate__pic--flowtime .dial__hub {
-  fill: var(--dial-arc);
-  stroke: var(--page);
 }
 
 /* ---- Threshold's "Write it down first.": the pencil at the heading's start at the tile size, and the note only as

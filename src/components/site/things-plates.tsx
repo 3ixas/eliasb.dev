@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useArgusPrices } from "@/components/site/argus-prices";
 import { PriceTick } from "@/components/site/price-tick";
 import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
+import { WindUpTimer } from "@/components/site/wind-up-timer";
 import { FocusDial } from "@/components/site/work-dials";
 import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
@@ -206,7 +207,7 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
 
 /* ---- Flowtime: the break follows the focus ---- */
 
-type Focus = { focus: number; move: (minutes: number) => void };
+type Focus = { focus: number; moved: boolean; move: (minutes: number) => void };
 const FocusContext = createContext<Focus | null>(null);
 const { session } = thingsPictures.flowtime;
 
@@ -217,19 +218,19 @@ const { session } = thingsPictures.flowtime;
 export function FlowtimeFrame({ className, id, children }: { className: string; id: string; children: ReactNode }) {
   const plate = useRef<HTMLElement>(null);
   const [focus, setFocus] = useState<number>(session);
-  const moved = useRef(false);
+  const [moved, setMoved] = useState(false);
   useWrites(plate, ".plate__text", (text) => {
     // Before ScrollAssembly has written anything, the minutes stay at the session.
-    if (moved.current || reduced() || !text.dataset.asmState) return;
+    if (moved || reduced() || !text.dataset.asmState) return;
     const a = text.dataset.asmState === "whole" ? 1 : Number(text.style.getPropertyValue("--a") || 0);
     setFocus(Math.round(focusRange.min + (session - focusRange.min) * clamp01((a - 0.25) / 0.65)));
   });
   const move = (minutes: number) => {
-    moved.current = true;
+    setMoved(true);
     setFocus(minutes);
   };
   return (
-    <FocusContext value={{ focus, move }}>
+    <FocusContext value={{ focus, moved, move }}>
       <article ref={plate} className={className} id={id}>
         {children}
       </article>
@@ -237,10 +238,20 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
   );
 }
 
-/** The dial in the picture, at the plate's minutes. */
-export function FlowtimeDial() {
-  const focus = useContext(FocusContext)?.focus ?? session;
-  return <FocusDial focus={focus} rest={breakMinutes(focus)} most={focusRange.max} />;
+/**
+ * The dial in the picture, at the plate's minutes. Under the calm variant the same minutes are wound on a desk timer
+ * (wind-up-timer.tsx), drawn from `art`, and the dial is not shown.
+ */
+export function FlowtimeDial({ art }: { art: ComponentProps<typeof WindUpTimer>["art"] }) {
+  const state = useContext(FocusContext);
+  const focus = state?.focus ?? session;
+  const rest = breakMinutes(focus);
+  return (
+    <>
+      <FocusDial focus={focus} rest={rest} most={focusRange.max} />
+      <WindUpTimer focus={focus} rest={rest} wound={state?.moved ?? false} wind={(minutes) => state?.move(minutes)} art={art} />
+    </>
+  );
 }
 
 /** How long you focused: a native range for the minutes, with the focus and the break it earns written beside it. */
