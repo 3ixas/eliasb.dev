@@ -39,7 +39,7 @@
   grid-row: 2;
   grid-column: 1 / -1;
   container-type: normal;
-  margin-top: 24px;
+  margin-top: 44px;
   padding: 0;
   perspective: none;
 }
@@ -150,6 +150,8 @@
   --desk-scale: 0.84;
   --desk-back: 58;
   --desk-round: -36;
+  /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
+  --fold: 0.33;
   /* How long a jaw of the calliper is, from its point to the end of its pad. */
   --jaw: 140px;
   /* What its wires are made of, over paper and page alike. */
@@ -434,9 +436,10 @@
   }
   :root[data-v="1"] .sheet--front {
     --desk-x: -3;
-    --desk-y: -16;
+    --desk-y: -7;
     --desk-scale: 0.7;
     --jaw: 88px;
+    --fold: 0.54;
   }
   :root[data-v="1"] .sheet__clip {
     width: 27%;

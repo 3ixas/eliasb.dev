@@ -8,7 +8,7 @@ import { opened, placeOf, type Reading } from "@/components/site/sheet-state";
  */
 
 /** The share of the plot past the horizon, where the ends stack and the calliper's jaws reach. */
-export const GUTTER = 0.17;
+const GUTTER = 0.17;
 /** Walks the pen draws heavier, besides the 10th, 50th and 90th: a hand-picked few, the same on every run. */
 const PENS = [11, 233, 517];
 /** Where the pen rests long enough to leave a blot: [pen, step]. */
@@ -18,10 +18,10 @@ const BLOTS = [
 ] as const;
 /** How many of the thousand are drawn one by one in ink; more than this only fills the paper in. */
 const DRAWN = 250;
+/** A plot narrower than this, in px, is a phone's: finer lines, and fewer wires. */
+const SMALL = 480;
 /** The room an edge leaves for a pen's own width, in px. */
 const EDGE = 3;
-/** The wall at the horizon stands this much of the plot's width tall. */
-export const WALL = 0.46;
 
 export type Plot = { run: Simulation; reading: Reading };
 type Stage = { context: CanvasRenderingContext2D; w: number; h: number; plotW: number; x: (step: number) => number; y: (height: number) => number };
@@ -53,7 +53,7 @@ const pressure = (pen: number, step: number) => 1 + 0.3 * Math.sin(step * 0.09 +
 const pensOf = ({ reading }: Plot) => [...reading.featured, ...PENS];
 
 /** Part of one pen line, from one point along it to another (in steps), with its blots. */
-function penLine({ context, x, y }: Stage, { run, reading }: Plot, pen: number, from: number, to: number) {
+function penLine({ context, plotW, x, y }: Stage, { run, reading }: Plot, pen: number, from: number, to: number) {
   const path = run.walks[pensOf({ run, reading })[pen]];
   const at = (step: number) => y(opened(path[step], reading.scale));
   const between = (along: number) => {
@@ -63,7 +63,7 @@ function penLine({ context, x, y }: Stage, { run, reading }: Plot, pen: number, 
   context.globalAlpha = 0.88;
   for (let along = from; along < to; ) {
     const next = Math.min(to, Math.floor(along) + 1);
-    context.lineWidth = (pen < 3 ? 1.7 : 1.2) * pressure(pen, along);
+    context.lineWidth = (plotW < SMALL ? 0.8 : 1) * (pen < 3 ? 1.7 : 1.2) * pressure(pen, along);
     context.beginPath();
     context.moveTo(...between(along));
     context.lineTo(...between(next));
@@ -172,9 +172,12 @@ const LAYERS = [
   { wires: 0, wide: 2.6, dense: 1 },
 ] as const;
 
+/** On a small plot each wire is a little finer, and there are half as many, or they tangle. */
+const finer = ({ plotW }: Stage) => (plotW < SMALL ? 0.68 : 1);
+
 /** The walks a layer lifts: spread evenly through the ends from lowest to highest, and on top the pen's own. */
-function wiresOf(plot: Plot, layer: number): number[] {
-  const { wires } = LAYERS[layer];
+function wiresOf({ plotW }: Stage, plot: Plot, layer: number): number[] {
+  const wires = Math.round(LAYERS[layer].wires * (plotW < SMALL ? 0.5 : 1));
   if (!wires) return pensOf(plot);
   const order = plot.run.ends.map((end, walk) => [end, walk] as const).sort((a, b) => a[0] - b[0]);
   return Array.from({ length: wires }, (_, k) => order[Math.floor(((k + 0.5) / wires) * order.length)][1]);
@@ -193,15 +196,16 @@ export function paintWires(canvas: HTMLCanvasElement, plot: Plot, layer: number)
   const on = stage(canvas);
   if (!on) return;
   const { context } = on;
-  const { wide, dense } = LAYERS[layer];
+  const { dense } = LAYERS[layer];
+  const wide = LAYERS[layer].wide * finer(on);
   const lit = getComputedStyle(canvas).getPropertyValue("--lit") || "#fff";
   const ink = context.strokeStyle;
-  for (const walk of wiresOf(plot, layer)) {
+  for (const walk of wiresOf(on, plot, layer)) {
     context.globalAlpha = dense;
     context.strokeStyle = ink;
     context.lineWidth = wide;
     trace(on, plot, walk);
-    if (wide < 1) continue;
+    if (layer === 0) continue;
     context.globalAlpha = dense * 0.7;
     context.strokeStyle = lit;
     context.lineWidth = wide * 0.34;
@@ -215,8 +219,8 @@ export function paintShadow(canvas: HTMLCanvasElement, plot: Plot, layer: number
   const on = stage(canvas, 0.3 - layer * 0.06);
   if (!on) return;
   on.context.globalAlpha = [0.1, 0.17, 0.5][layer];
-  on.context.lineWidth = [2.4, 3.2, 4.6][layer];
-  for (const walk of wiresOf(plot, layer)) trace(on, plot, walk);
+  on.context.lineWidth = [2.4, 3.2, 4.6][layer] * finer(on);
+  for (const walk of wiresOf(on, plot, layer)) trace(on, plot, walk);
   on.context.globalAlpha = 1;
 }
 

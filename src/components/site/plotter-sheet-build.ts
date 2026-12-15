@@ -1,5 +1,4 @@
 import { assemble, spareRoom, type Key, type Track } from "@/components/parts/assembly-engine";
-import { GUTTER, WALL } from "@/components/site/sheet-ink";
 
 /*
  * How BNP Paribas's plotter sheet opens (calm climb): it lies back on the desk with its run in ink; the run lifts off it
@@ -56,9 +55,6 @@ const layers: Track[] = LAYERS.flatMap(({ lean, leaves, home }, k): Track[] => [
 
 const part = (name: string, keys: Key[]): Track => ({ part: name, keys });
 
-/** The wall lies over the gutter when it is folded, so it is squeezed to the gutter's own width. */
-const FOLDED = `rotateY(0deg) scaleX(${((GUTTER * 0.5) / WALL).toFixed(3)})`;
-
 function turn(desk: { x: number; y: number; scale: number; back: number; round: number }): Track {
   const pose = (x: number, y: number, scale: number, back: number, round: number) => `translate(${x}%, ${y}%) scale(${scale}) rotateX(${back}deg) rotateZ(${round}deg)`;
   const { x, y, scale, back, round } = desk;
@@ -82,6 +78,8 @@ const RISE = 0.43;
 export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void) {
   const style = getComputedStyle(object);
   const number = (name: string) => Number(style.getPropertyValue(name));
+  // Folded, the wall is squeezed until its beads lie on the dots they are in ink.
+  const folded = `rotateY(0deg) scaleX(${number("--fold")})`;
   const slip = (share: number) => `0 calc(var(--room) * ${share})`;
   return assemble(
     row,
@@ -107,12 +105,12 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.67, opacity: 1 },
         ]),
         part("pins", [
-          { at: 0.13, transform: FOLDED, opacity: 0, ease: "linear" },
-          { at: 0.15, transform: FOLDED, opacity: 1, ease: LIFT },
+          { at: 0.13, transform: folded, opacity: 0, ease: "linear" },
+          { at: 0.15, transform: folded, opacity: 1, ease: LIFT },
           { at: 0.32, transform: "rotateY(-90deg) scaleX(1)", opacity: 1 },
           { at: 0.5, transform: "rotateY(-90deg) scaleX(1)", opacity: 1, ease: LIE },
-          { at: 0.66, transform: FOLDED, opacity: 1, ease: "linear" },
-          { at: 0.7, transform: FOLDED, opacity: 0 },
+          { at: 0.66, transform: folded, opacity: 1, ease: "linear" },
+          { at: 0.7, transform: folded, opacity: 0 },
         ]),
         part("ends", [
           { at: 0.12, opacity: 1 },
@@ -133,13 +131,14 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.76, opacity: 1 },
         ]),
         part("clip", [
-          { at: 0.64, transform: "translateY(-42%) rotate(-11deg)", opacity: 0, ease: "cubic-bezier(.5,0,.8,.6)" },
-          { at: 0.69, transform: "translateY(-26%) rotate(-8deg)", opacity: 1, ease: "cubic-bezier(.5,0,.8,.5)" },
-          { at: 0.755, transform: "translateY(0%) rotate(0deg)", opacity: 1 },
+          { at: 0.665, transform: "translateY(-30%) rotate(-10deg) scale(1.12)", opacity: 0, ease: "linear" },
+          { at: 0.685, transform: "translateY(-27%) rotate(-9deg) scale(1.11)", opacity: 1, ease: "cubic-bezier(.5,0,.8,.5)" },
+          { at: 0.755, transform: "translateY(0%) rotate(0deg) scale(1)", opacity: 1 },
         ]),
         part("calliper", [
-          { at: 0.66, transform: "translateX(90%)", opacity: 0, ease: "cubic-bezier(.3,.6,.3,1)" },
-          { at: 0.75, transform: "translateX(0%)", opacity: 1 },
+          { at: 0.675, transform: "translateX(70%)", opacity: 0, ease: "linear" },
+          { at: 0.695, transform: "translateX(46%)", opacity: 1, ease: "cubic-bezier(.2,.6,.3,1)" },
+          { at: 0.76, transform: "translateX(0%)", opacity: 1 },
         ]),
         part("jaw-high", [
           { at: 0.73, transform: "translateY(-13%)", ease: LIE },
