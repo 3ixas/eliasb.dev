@@ -87,8 +87,8 @@ export function PhotoPrint() {
         </linearGradient>
       </defs>
       <g transform={LIES}>
-        <path className="tl__cast" d={OUTLINE} transform="translate(1.2 4.2)" filter="url(#tl-cast)" />
-        <path className="tl__edge" d={OUTLINE} transform="translate(.2 .55)" filter="url(#tl-edge)" />
+        <path className="tl__cast" d={OUTLINE} transform="translate(1.1 3.3)" filter="url(#tl-cast)" />
+        <path className="tl__edge" d={OUTLINE} transform="translate(.3 .6)" filter="url(#tl-edge)" />
         <path d={OUTLINE} fill="#fbfaf6" />
         {page && (
           <g clipPath="url(#tl-image)">

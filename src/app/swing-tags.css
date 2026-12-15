@@ -189,7 +189,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0.5px 0.5px rgb(20 16 6 / 0.3)) drop-shadow(1.5px 3px 2.5px rgb(30 24 8 / 0.16)) drop-shadow(5px 14px 13px rgb(30 24 8 / 0.2));
+  filter: var(--shade);
 }
 :root[data-v="1"] .sw__tip::before {
   /* Uncoated stock: its fibres and flecks, kept to the card by its cut corners. */

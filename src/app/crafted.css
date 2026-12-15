@@ -8,6 +8,10 @@
  */
 
 :root[data-v="1"] body .plate .plate__pic--crafted {
+  /* One light for all six, high at the upper left: what lies or hangs near the ground throws this shadow, down and a
+     little to the right. What stands on it (the lightbox, the jar, the timer) draws its own pool, 12 px to the right. */
+  --shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
+    drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
   aspect-ratio: auto;
   overflow: visible;
   padding: 0 calc(var(--tile-size) + 20px) 0 0;

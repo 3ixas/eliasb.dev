@@ -53,7 +53,7 @@
 }
 :root[data-v="1"] .tj--front > * {
   --u: 0.376cqi;
-  --left: 25cqi;
+  --left: 20cqi;
   --tag-w: max(62 * var(--u), 138px);
   --tag-h: max(50 * var(--u), 114px);
   /* The tag stands on the ground beside the jar, leaning on it; its hole is at its top middle. */
@@ -108,8 +108,7 @@
   opacity: 0.62;
 }
 :root[data-v="1"] .tj__cast {
-  fill: light-dark(rgb(40 34 16), #000);
-  opacity: light-dark(0.26, 0.7);
+  fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
 }
 :root[data-v="1"] .tj__contact {
   fill: light-dark(rgb(22 30 20), #000);

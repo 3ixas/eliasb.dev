@@ -54,11 +54,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.16)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 18px 22px rgb(40 30 10 / 0.13));
-}
-:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .sheet__paper,
-:root[data-v="1"][data-theme="dark"] .sheet__paper {
-  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.5)) drop-shadow(0 20px 26px rgb(0 0 0 / 0.55));
+  filter: var(--shade);
 }
 /* The clip bites the top edge, a little right of centre, as a hand puts it on. */
 :root[data-v="1"] .sheet__clip {

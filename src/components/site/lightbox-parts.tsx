@@ -216,7 +216,7 @@ export function Lightbox() {
       <svg className="lb__art" viewBox="-6 -6 244 162" aria-hidden="true" focusable="false">
         <LightboxDefs />
         <g className="lb__body">
-          <ellipse cx={BOX.w / 2} cy={BOX.h + 3} rx={BOX.w / 2 + 2} ry="5" fill="#000" opacity=".28" filter="url(#lb-ground)" className="lb__cast" />
+          <ellipse cx={BOX.w / 2 + 4.5} cy={BOX.h + 3.5} rx={BOX.w / 2} ry="5" fill="#000" opacity=".28" filter="url(#lb-ground)" className="lb__cast" />
           {/* The cord leaves the right side and loops away on the ground to its plug. */}
           <path d={CORD} fill="none" stroke="url(#lb-cord)" strokeWidth="2.4" strokeLinecap="round" />
           <path d={CORD} fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth=".5" transform="translate(-.5 -.4)" />

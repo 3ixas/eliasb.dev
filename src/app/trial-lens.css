@@ -28,6 +28,8 @@
 
 :root[data-v="1"] .tl {
   position: relative;
+  /* The print's left edge keeps the column's line; its turn needs the room at the right. */
+  left: -5.2%;
   display: block;
   aspect-ratio: 126 / 88;
 }
@@ -241,7 +243,7 @@
   height: 100%;
   padding: 4.4cqi 5cqi 4cqi;
   background: repeating-linear-gradient(118deg, #f3f5f2 0 22px, #f7f8f5 22px 44px);
-  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.22), 0 2px 3px rgb(0 0 0 / 0.08), 0 18px 24px -4px rgb(40 30 10 / 0.18);
+  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.22), 0 2px 3px rgb(0 0 0 / 0.08), 5px 15px 24px -2px rgb(40 30 10 / 0.2);
   color: #0b2a2d;
   font-family: var(--sans);
   font-size: clamp(13px, 2.3cqi, 14px);
