@@ -260,7 +260,7 @@
     transition: --in 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) calc(0.16s + (2 - var(--k)) * 0.1s);
   }
   :root[data-v="1"] .tj__lid {
-    transition: --lift 0.26s var(--out);
+    transition: --lift 0.25s var(--out);
   }
   :root[data-v="1"] .plate--d[data-moving] .tj__lid {
     --lift: 1;

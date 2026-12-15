@@ -57,6 +57,7 @@ const motionTransitions = [
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
   ['.plate__pic--threshold .plate__shot', "Threshold's screens give way to each other as its link is built"],
   ['.jar__fill', "Threshold's jar fills a month at a time, on a spring"],
+  ['.tj__note', "a note falls into Threshold's glass jar and bounces once, or is lifted out (calm climb)"],
   ['.stream__tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
   ['.tag__ring .tag__left', "a tick's ring empties a second at a time"],
   ['.thr-jar__', "a case study's jar fills a month at a time and its line moves to the upfront cost"],
