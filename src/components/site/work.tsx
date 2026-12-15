@@ -11,7 +11,8 @@ import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/
 import { Drawn } from "@/components/site/drawn";
 import { BulldogClip, CalliperBeam, CalliperJaw, PlotterBack, PlotterDefs, PlotterPen, PlotterRail, SheetPaper } from "@/components/site/plotter-parts";
 import { PlotterSheet } from "@/components/site/plotter-sheet";
-import { Lightbox, LightboxBack } from "@/components/site/lightbox-parts";
+import { Lightbox } from "@/components/site/lightbox";
+import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { TrialLens } from "@/components/site/trial-lens";
 import { PhotoPrint, PhotoPrintBack, TrialLensArt } from "@/components/site/trial-lens-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
@@ -180,6 +181,18 @@ function Skeleton() {
   );
 }
 
+/** The lightbox's parts, drawn here so its script carries none of them. */
+const lightboxArt = {
+  defs: <LightboxDefs />,
+  cord: <LightboxCord />,
+  frame: <LightboxFrame />,
+  words: <GlassWords />,
+  curl: <FilmCurl />,
+  tape: <FilmTape />,
+  ring: <PencilRing />,
+  written: <TapeWords />,
+};
+
 function JoveenPlate() {
   const [desktop, phone] = screens(joveen.slug);
   const { latency, filmstrip } = joveen;
@@ -188,9 +201,10 @@ function JoveenPlate() {
       <Turnable
         className="plate__pic plate__pic--joveen plate__pic--crafted"
         under="joveen"
+        engine
         object={workObjects.joveen.find}
         names={objectNames(workObjects.joveen.subject)}
-        ms={1000}
+        ms={1400}
         handle={{ "--x": "calc(100% - 80px)", "--y": "calc(100% - 78px)", "--r": "-14deg" } as CSSProperties}
         front={
           <>
@@ -207,7 +221,7 @@ function JoveenPlate() {
               </b>
             </div>
             {/* Under the calm variant the picture is the lightbox, and the screens above are not shown. */}
-            <Lightbox />
+            {desktop && <Lightbox description={filmstrip.description} name={passRecords.joveen.headline.label} shot={desktop.src} art={lightboxArt} />}
           </>
         }
         back={
