@@ -204,7 +204,7 @@ function JoveenPlate() {
         engine
         object={workObjects.joveen.find}
         names={objectNames(workObjects.joveen.subject)}
-        ms={1400}
+        ms={1000}
         handle={{ "--x": "calc(100% - 80px)", "--y": "calc(100% - 78px)", "--r": "-14deg" } as CSSProperties}
         front={
           <>

@@ -10,10 +10,10 @@ import { caught, filmsStart } from "@/components/site/lightbox-state";
  */
 
 /** The films on this box, in px from its left edge: where their register is, where they go round, and their own size. */
-export type Gate = { frame: number; register: number; line: number; right: number };
+export type Gate = { frame: number; leader: number; register: number; line: number; right: number };
 
 /** Where a film's cut end is when frame `at` is in register. */
-const headOf = ({ frame, register }: Gate, at: number) => register - frame / 2 - frameStart(frame, 1) - (at - 1) * PITCH * frame;
+const headOf = (gate: Gate, at: number) => gate.register - gate.frame / 2 - frameStart(gate, at);
 /** How big the curl is with frame `at` in register, against its size at rest: as much film as has gone round into it. */
 export function curlAt(gate: Gate, at: number) {
   const gone = (frame: number) => Math.max(0, gate.line - headOf(gate, frame));
@@ -40,6 +40,8 @@ function run(gate: Gate, k: number, from: number, until: number): Track[] {
   ];
 }
 
+/** Too little light to see, and enough that the browser has its layers ready when the tube strikes (lightbox.css, --unlit). */
+const OUT = 0.003;
 const strike = (name: string, steps: readonly (readonly [number, number])[]) => part(name, steps.map(([at, opacity]) => ({ at, opacity })));
 
 const ROUND = { from: 0.84, half: 0.875, until: 0.91 };
@@ -54,8 +56,8 @@ export function buildLightbox(row: HTMLElement, box: HTMLElement, gate: Gate, se
     row,
     {
       tracks: [
-        strike("ends", [[0.25, 0], [0.26, 0.7], [0.272, 0.12], [0.296, 0.12], [0.306, 1], [0.39, 1], [0.42, 0]]),
-        strike("light", [[0.3, 0], [0.31, 0.5], [0.328, 0.14], [0.35, 0.2], [0.361, 0.86], [0.379, 0.62], [0.405, 1]]),
+        strike("ends", [[0.25, OUT], [0.26, 0.7], [0.272, 0.12], [0.296, 0.12], [0.306, 1], [0.39, 1], [0.42, OUT]]),
+        strike("light", [[0.3, OUT], [0.31, 0.5], [0.328, 0.14], [0.35, 0.2], [0.361, 0.86], [0.379, 0.62], [0.405, 1]]),
         ...run(gate, 0, 0.34, 0.81),
         ...run(gate, 1, 0.38, 0.85),
         ...sweep("near", ROUND.from, ROUND.half),

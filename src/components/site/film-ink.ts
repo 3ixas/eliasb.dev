@@ -12,9 +12,6 @@ export const FRAME_SHAPE = PAGE.w / PAGE.h;
 /** From one frame to the next, in frames' widths; eight perforations go to each. */
 export const PITCH = 1.056;
 const PERFS = 8;
-/** The film before its first frame, and at least this much after its last. */
-export const LEADER = 1.15;
-
 /** How much of the page has come: its parts in the order it asks for them. */
 type Arrived = { menu?: boolean; /** How far down the line has come, 0 to 1. */ line?: number; button?: boolean; hold?: boolean; picture?: number; products?: number };
 const ALL: Arrived = { menu: true, line: 1, button: true, hold: true, picture: 1, products: 5 };
@@ -125,6 +122,8 @@ const DIGITS = ["M.5 0H3.5V6H.5Z", "M1.2 1L2.4 0V6", "M.5 0H3.5V3H.5V6H3.5", "M.
 export type Cut = {
   /** A frame's width, the film's height and the room round it on its canvas, in px. */
   frame: number;
+  /** The film before its first frame, and at least as much after its last, in frames' widths. */
+  leader: number;
   tall: number;
   room: number;
   /** The film's whole length, in px. */
@@ -132,7 +131,7 @@ export type Cut = {
 };
 
 /** Where frame `n` starts along the film, in px. */
-export const frameStart = (frame: number, n: number) => frame * (LEADER + (n - 1) * PITCH);
+export const frameStart = ({ frame, leader }: Pick<Cut, "frame" | "leader">, n: number) => frame * (leader + (n - 1) * PITCH);
 
 /** Light that got in at the cut end before the film was wound on: amber through red to black. */
 function fog(on: Context, from: number, to: number, tall: number) {
@@ -152,7 +151,7 @@ function fog(on: Context, from: number, to: number, tall: number) {
 
 /** One film, painted whole: with the light behind it (`lit`), or lying in the room's. */
 export function paintFilm(canvas: HTMLCanvasElement, shot: HTMLImageElement, load: readonly Arrived[], cut: Cut, lit: boolean) {
-  const { frame, tall, room, length } = cut;
+  const { frame, leader, tall, room, length } = cut;
   const dpr = Math.min(window.devicePixelRatio || 1, frame < 160 ? 2 : 3);
   canvas.width = Math.round(length * dpr);
   canvas.height = Math.round((tall + room * 2) * dpr);
@@ -192,11 +191,11 @@ export function paintFilm(canvas: HTMLCanvasElement, shot: HTMLImageElement, loa
   on.clip();
   on.fillStyle = lit ? "#1d1617" : "#17161a";
   on.fillRect(0, 0, length, tall);
-  fog(on, 0, frame * LEADER * 0.86, tall);
-  fog(on, length, length - frame * 0.6, tall);
+  fog(on, 0, frame * leader * 0.86, tall);
+  fog(on, length, length - frame * Math.min(0.6, leader * 0.86), tall);
 
   load.forEach((arrived, k) => {
-    const x = frameStart(frame, k + 1);
+    const x = frameStart(cut, k + 1);
     on.save();
     on.beginPath();
     on.roundRect(x, top, frame, high, 2.5 * u);
@@ -225,7 +224,7 @@ export function paintFilm(canvas: HTMLCanvasElement, shot: HTMLImageElement, loa
   // Edge print: each frame's number and its arrow, and the maker's bars, in the amber film is printed with.
   on.strokeStyle = on.fillStyle = "#f0ac45";
   for (let n = 1; n <= FRAMES; n++) {
-    const x = frameStart(frame, n);
+    const x = frameStart(cut, n);
     const size = 1.02 * u;
     const y = tall - 7.1 * u;
     on.lineWidth = 0.95;
@@ -282,7 +281,7 @@ export function paintFilm(canvas: HTMLCanvasElement, shot: HTMLImageElement, loa
   // The perforations, cut through: rows of eight to a frame, in step along the whole film.
   const step = (frame * PITCH) / PERFS;
   const perf = { w: step * 0.58, h: 10 * u, y: 9 * u };
-  const first = (frameStart(frame, 1) - step * 0.2) % step;
+  const first = (frameStart(cut, 1) - step * 0.2) % step;
   const holes = new Path2D();
   for (let x = first; x < length - 6 * u; x += step) {
     holes.roundRect(x, perf.y, perf.w, perf.h, 2.2 * u);

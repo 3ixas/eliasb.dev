@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
-import { frameStart, LEADER, LOADS, paintFilm, PITCH } from "@/components/site/film-ink";
+import { frameStart, LOADS, paintFilm, PITCH } from "@/components/site/film-ink";
 import { buildLightbox, curlAt, type Gate } from "@/components/site/lightbox-build";
 import { caught, filmsStart, frameAt, FRAMES, grab, letGo, pull, put, resting, sendTo, step, switchLight, type Films } from "@/components/site/lightbox-state";
 import { howIWork } from "@/content/stretch/how-i-work";
@@ -59,7 +59,7 @@ export function Lightbox({ description, name, shot, art }: { description: string
     const gateBox = here.querySelector<HTMLElement>(".lb__gate")!;
     const win = here.querySelector<HTMLElement>(".lb__win")!;
     const pane = here.querySelector<HTMLElement>(".lb__pane")!;
-    let gate: Gate = { frame: 1, register: 0, line: 0, right: 0 };
+    let gate: Gate = { frame: 1, leader: 1, register: 0, line: 0, right: 0 };
     let alive = true;
     let moving = 0;
     let last = 0;
@@ -99,12 +99,14 @@ export function Lightbox({ description, name, shot, art }: { description: string
       if (size === laidAt) return;
       laidAt = size;
       const wide = gateBox.offsetWidth;
-      gate = { frame: wide, register: gateBox.offsetLeft + wide / 2, line: win.offsetLeft, right: here.offsetWidth };
+      // As much before the first frame as fits on the glass, so with that frame in register the film's cut end lies in the light.
+      const leader = (gateBox.offsetLeft - pane.offsetLeft) / wide - 0.05;
+      gate = { frame: wide, leader, register: gateBox.offsetLeft + wide / 2, line: win.offsetLeft, right: here.offsetWidth };
       // It comes in from the edge of the screen, however wide that is.
       const beyond = document.documentElement.clientWidth - here.getBoundingClientRect().left - gate.register;
-      const after = Math.max(LEADER * wide, beyond + wide * 0.3 - (FRAMES - filmsStart.at) * PITCH * wide - wide / 2);
-      const length = frameStart(wide, FRAMES) + wide + after;
-      const head = gate.register - wide / 2 - frameStart(wide, filmsStart.at);
+      const after = Math.max(leader * wide, beyond + wide * 0.3 - (FRAMES - filmsStart.at) * PITCH * wide - wide / 2);
+      const length = frameStart(gate, FRAMES) + wide + after;
+      const head = gate.register - wide / 2 - frameStart(gate, filmsStart.at);
       for (const part of moved) {
         const inPane = pane.contains(part);
         if (part === pencil) part.style.left = `${gate.register - gate.line}px`;
@@ -124,7 +126,7 @@ export function Lightbox({ description, name, shot, art }: { description: string
       const tall = gateBox.offsetHeight;
       const jobs = all<HTMLCanvasElement>("canvas[data-film]").map((canvas) => () => {
         const load = LOADS[canvas.dataset.film === "0" ? "before" : "after"];
-        paintFilm(canvas, loaded, load, { frame: wide, tall, room: (canvas.parentElement!.offsetHeight - tall) / 2, length }, pane.contains(canvas));
+        paintFilm(canvas, loaded, load, { frame: wide, leader, tall, room: (canvas.parentElement!.offsetHeight - tall) / 2, length }, pane.contains(canvas));
       });
       const next = () => {
         if (!alive || laidAt !== size) return;
@@ -232,6 +234,8 @@ export function Lightbox({ description, name, shot, art }: { description: string
     films.current = switchLight(films.current);
     const on = films.current.lit;
     setLit(on);
+    // Its back, lying on the glass, shows the light round its edge.
+    box.current!.closest("[data-engine]")?.toggleAttribute("data-unlit", !on);
     if (stillness()) return;
     for (const lamp of box.current!.querySelectorAll("[data-lamp]")) lamp.animate(on ? CATCHES : DIES, on ? 620 : 260);
   };

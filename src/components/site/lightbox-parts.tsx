@@ -181,6 +181,8 @@ export function LightboxBack() {
   const { back } = joveen;
   return (
     <div className="lb lb--back">
+      <span className="lb__cast" aria-hidden="true" />
+      <span className="lb__glow" aria-hidden="true" />
       <LightboxFrame />
       <span className="lb__under" aria-hidden="true">
         {["a", "b", "c", "d"].map((corner) => (
