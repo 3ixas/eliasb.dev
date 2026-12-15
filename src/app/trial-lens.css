@@ -53,6 +53,12 @@
     margin-left: -24px;
   }
 }
+/* Open, it reaches a little past the print above and below, so where its words are there they stand clear. */
+@media (max-width: 1024px) {
+  :root[data-v="1"] body .gallery .plate .plate__pic--crafted.plate__pic--optegra {
+    margin-block: 18px 34px;
+  }
+}
 @media (min-width: 721px) and (max-width: 1024px) {
   :root[data-v="1"] body .gallery .plate .plate__pic--crafted.plate__pic--optegra {
     width: min(88%, 92vh);
@@ -100,10 +106,10 @@
 :root[data-v="1"] .tl--front {
   /* The lens's unit, the line it opens along, and how it stands open: its size, its reach along that line, and where its
      middle is on the print. */
-  --u: 0.218cqi;
+  --u: 0.234cqi;
   --along: -27;
   --across: 63deg;
-  --open-scale: 0.8;
+  --open-scale: 0.75;
   --open-spread: 1;
   --open-x: 0.49;
   --open-y: 0.47;
@@ -116,8 +122,8 @@
     --along: -38;
     --across: 52deg;
     --open-scale: 0.66;
-    --open-spread: 0.82;
-    --open-y: 0.44;
+    --open-spread: 0.78;
+    --open-y: 0.46;
   }
 }
 /* Its sheet, its turn and its shadow are there from the first, before the photograph is. */
@@ -261,28 +267,50 @@
 /* ---- Its shadows on the print: one to each element while they are apart, and the whole lens's once it lies there ---- */
 
 :root[data-v="1"] .tl__shade {
-  --s: 118;
-  --in: 62%;
+  /* How far it reaches, and where on that its ring begins and ends. */
+  --s: 120;
+  --in: 72%;
+  --out: 83%;
   position: absolute;
   top: calc(var(--s) * -1 * var(--u));
   left: calc(var(--s) * -1 * var(--u));
   width: calc(var(--s) * 2 * var(--u));
   height: calc(var(--s) * 2 * var(--u));
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(16 14 20 / 0.12) calc(var(--in) - 16%), rgb(16 14 20 / 0.95) calc(var(--in) + 8%), rgb(16 14 20 / 0.9) 78%, transparent);
+  background: radial-gradient(closest-side, transparent calc(var(--in) - 14%), rgb(24 18 22 / 0.42) calc(var(--in) - 5%), rgb(24 18 22 / 0.9) calc(var(--in) + 3%), rgb(24 18 22 / 0.9) calc(var(--out) - 4%), rgb(24 18 22 / 0.4) calc(var(--out) + 5%), transparent 100%);
   opacity: 0;
 }
+:root[data-v="1"] .tl__shade--rim {
+  --in: 62%;
+  --out: 80%;
+}
+/* Glass keeps back little but at its edge. */
 :root[data-v="1"] :is(.tl__shade--first, .tl__shade--second) {
   --s: 102;
-  background: radial-gradient(closest-side, rgb(16 30 30 / 0.45) 60%, rgb(16 30 30 / 0.95) 78%, transparent);
+  background: radial-gradient(closest-side, rgb(16 34 34 / 0.34) 64%, rgb(16 34 34 / 0.95) 80%, transparent);
 }
 :root[data-v="1"] .tl__shade--spacer {
-  --s: 100;
-  --in: 72%;
+  --s: 102;
+  --in: 76%;
+  --out: 83%;
 }
 :root[data-v="1"] .tl__shade--holds {
-  --s: 92;
-  --in: 70%;
+  --s: 94;
+  --in: 75%;
+  --out: 82%;
+}
+:root[data-v="1"] .tl__lever {
+  position: absolute;
+  top: calc(-153 * var(--u));
+  left: calc(-156 * var(--u));
+  width: calc(320 * var(--u));
+  height: calc(320 * var(--u));
+}
+:root[data-v="1"] .tl__lever svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgb(16 12 8 / 0.6);
 }
 :root[data-v="1"] .tl__lies {
   position: absolute;

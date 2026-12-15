@@ -26,8 +26,8 @@ export type Build = {
   range: () => { start: number; length: number };
 };
 
-/** A laid build: brought whole and let go by hand, and taken away. */
-export type Assembly = { hold: () => void; letGo: () => void; stop: () => void };
+/** A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), and taken away. */
+export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[]) => void; stop: () => void };
 
 /** A fallback animation's length: any number, since only its place is ever set. */
 const SPAN = 1000;
@@ -52,7 +52,8 @@ function keyframes({ keys }: Track): Keyframe[] {
 export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
-  const parts = tracks.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
+  const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
+  let parts = cast(tracks);
   let running: Animation[] = [];
   let holds: Animation[] = [];
   let at = { start: 0, length: 1 };
@@ -155,7 +156,11 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
     drop(running);
     drop(holds);
   };
-  return { hold, letGo, stop };
+  const retell = (told: readonly Track[]) => {
+    parts = cast(told);
+    lay();
+  };
+  return { hold, letGo, retell, stop };
 }
 
 /** The room a row has over what rides in it, in px. */

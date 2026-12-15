@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
-import { buildLens } from "@/components/site/trial-lens-build";
+import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
 import { flip, focusAt, lensStart, letGo, letSwing, moveTo, PRINT, put, REST, resting, setStop, step, STOPS, swingTo, take, type Lens, type Reach, type Stop } from "@/components/site/trial-lens-state";
 
 /** A press that moves less than this, in px, is a press. */
@@ -16,6 +16,8 @@ const STEP = 2;
 const STRIDE = 8;
 const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const SENT: Record<string, Stop> = { ArrowLeft: "before", ArrowDown: "before", Home: "before", PageDown: "before", ArrowRight: "after", ArrowUp: "after", End: "after", PageUp: "after" };
+/** How far past the print's edge its rim goes, as a share of its radius. */
+const PAST = 0.55;
 /** The print's canvas reaches this far past it, in mm, for its corners as it lies turned. */
 const ROOM = 2;
 const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,10 +66,9 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     let image: HTMLImageElement | null = null;
     let source: Source | null = null;
     let ground: Ground = { page: "#fff", dark: false };
-    let progress = 0;
     /** What each page was last drawn for, so a still one is not drawn again. */
     const drawn = { soft: "", sharp: "" };
-    /** What the build was laid for: it opens from where the glass lies, and swings only if it is at After. */
+    /** Where the lens was when the build was last told. */
     let laidFor = "";
 
     const show = () => {
@@ -88,34 +89,39 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       }
     };
 
-    /** The build again for where the glass lies now, once the lens is whole and nothing would be seen to jump. */
-    const lay = (always = false) => {
+    /** The lens on this screen, for the build: it opens from where the glass lies, and swings only if it is at After. */
+    const bench = (): Bench => {
       const { to, stop: at } = lens.current;
-      const wanted = `${to.x} ${to.y} ${at}`;
-      if (!always && (laidFor === wanted || progress < 0.999)) return;
-      laidFor = wanted;
       const style = getComputedStyle(here);
       const number = (name: string) => Number(style.getPropertyValue(name));
       const mm = here.offsetWidth / PRINT.wide;
+      return {
+        unit: grip.offsetWidth / 200,
+        along: number("--along"),
+        scale: number("--open-scale"),
+        spread: number("--open-spread"),
+        off: { x: (PRINT.wide * number("--open-x") - to.x) * mm, y: (PRINT.high * number("--open-y") - to.y) * mm },
+        stop: at ?? "after",
+        swing: lever.swing,
+      };
+    };
+    const laid = () => `${lens.current.to.x} ${lens.current.to.y} ${lens.current.stop}`;
+    const lay = () => {
+      laidFor = laid();
       build.current?.stop();
-      build.current = buildLens(
-        row,
-        {
-          unit: grip.offsetWidth / 200,
-          along: number("--along"),
-          scale: number("--open-scale"),
-          spread: number("--open-spread"),
-          off: { x: (PRINT.wide * number("--open-x") - to.x) * mm, y: (PRINT.high * number("--open-y") - to.y) * mm },
-          stop: at ?? "after",
-          swing: lever.swing,
-        },
-        (come) => {
-          progress = come;
-          // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-          mark.current?.style.setProperty("--a", come.toFixed(3));
-          if (resting(lens.current)) lay();
-        },
-      );
+      build.current = buildLens(row, bench(), (progress) => {
+        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
+        mark.current?.style.setProperty("--a", progress.toFixed(3));
+      });
+    };
+    /** Still, and out of the hand: the build is told where the lens lies now, and the lens is the scroll's again. */
+    const rested = () => {
+      if (lens.current.held || lens.current.stop === null) return;
+      if (laidFor !== laid()) {
+        laidFor = laid();
+        build.current?.retell(lensTracks(bench()));
+      }
+      build.current?.letGo();
     };
 
     const tick = (now: number) => {
@@ -124,13 +130,14 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       last = now;
       moving = resting(lens.current) ? 0 : requestAnimationFrame(tick);
       show();
-      if (!moving && !lens.current.held) lay();
+      if (!moving) rested();
     };
     go.current = () => {
       if (stillness()) lens.current = put(lens.current);
       if (lens.current.stop) shown(lens.current.stop);
       show();
-      if (moving || resting(lens.current)) return;
+      if (moving) return;
+      if (resting(lens.current)) return rested();
       last = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -149,11 +156,15 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       const mm = here.offsetWidth / PRINT.wide;
       if (sized) {
         const radius = grip.offsetWidth / 2;
-        const left = here.getBoundingClientRect().left;
-        // Out past the print's edge, as far as the glass's own middle, but never off the screen.
-        reach.current = { x: [Math.max(2, (radius - left + 4) / mm), Math.min(PRINT.wide - 2, (root.clientWidth - left - radius - 4) / mm)], y: [3, PRINT.high - 3] };
+        const { left, right } = here.getBoundingClientRect();
+        // Its rim goes out past the print's edge, so the glass sees over it, but not off the screen or over the words.
+        const words = row.parentElement?.querySelector(".plate__name")?.getBoundingClientRect().left ?? 0;
+        const most = Math.min(root.clientWidth - 4, words > right ? words - 8 : Infinity, right + radius * PAST);
+        const least = Math.max(4, left - radius * PAST);
+        const tall = (radius * (1 - PAST)) / mm;
+        reach.current = { x: [(least - left + radius) / mm, (most - left - radius) / mm], y: [tall, PRINT.high - tall] };
         lens.current = put({ ...moveTo(lens.current, lens.current.to.x, lens.current.to.y, reach.current), stop: lens.current.stop ?? "after" });
-        lay(true);
+        lay();
       }
       show();
       if (!image) return;
@@ -275,9 +286,10 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       const span = first ? (event.timeStamp - first.t) / 1000 : 0;
       lens.current = letSwing(lens.current, span > 0.008 ? (lens.current.swing - first.swing) / span : 0);
       // A press on the lever is enough to throw it over; one that became a scroll is not.
-    } else if (event.type === "pointerup") lens.current = flip(lens.current);
-    else return;
-    build.current?.letGo();
+    } else if (event.type === "pointerup") {
+      build.current?.hold();
+      lens.current = flip(lens.current);
+    } else return;
     go.current();
   };
   // The glass and the lever are worked, not pressed: only the print turns the picture over.

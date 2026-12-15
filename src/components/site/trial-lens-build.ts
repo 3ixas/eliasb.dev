@@ -28,10 +28,10 @@ const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const between = (t: number, from: number, until: number) => clamp((t - from) / (until - from));
 
 /** When each element goes home, the first staying where it is, and for how long. */
-const HOME = { from: 0.34, apart: 0.062, takes: 0.2 };
-const TURNS = { from: 0.5, until: 0.86 };
+const HOME = { from: 0.42, apart: 0.052, takes: 0.17 };
+const TURNS = { from: 0.55, until: 0.86 };
 const LANDS = 0.86;
-const SWINGS = { from: 0.875, until: 0.97 };
+const SWINGS = { from: 0.875, until: 0.975 };
 /** Where in its way home an element touches. */
 const TOUCH = 0.84;
 
@@ -48,7 +48,7 @@ const knock = (t: number) => ELEMENTS.reduce((sum, _, index) => sum - 3.4 * Math
 /** Everything about the lens at one moment of the build. */
 function pose(t: number, { along, unit, scale: small, spread, off }: Bench) {
   const turned = smooth(between(t, TURNS.from, TURNS.until));
-  const drift = 1 - (1 - between(t, 0, 0.44)) ** 2;
+  const drift = 1 - (1 - between(t, 0, 0.5)) ** 2;
   const tilt = (63 - 6 * drift) * (1 - turned);
   const scale = small + (1 - small) * turned;
   const lean = (tilt * Math.PI) / 180;
@@ -71,7 +71,7 @@ function swung(t: number) {
   return x < 0.78 ? smooth(x / 0.78) : 1 + 0.028 * Math.sin(((x - 0.78) / 0.22) * Math.PI);
 }
 
-function tracks(bench: Bench): Track[] {
+export function lensTracks(bench: Bench): Track[] {
   const a = (bench.along * Math.PI) / 180;
   const axis = `${(-Math.sin(a)).toFixed(4)}, ${Math.cos(a).toFixed(4)}, 0`;
   const home = (t: number, index: number) => away(between(t, HOME.from + HOME.apart * index, HOME.from + HOME.apart * index + HOME.takes));
@@ -90,7 +90,7 @@ function tracks(bench: Bench): Track[] {
         const z = out * apart * home(t, index) * bench.unit * scale;
         const high = Math.max(0, z * Math.cos(lean) + lift * bench.unit * scale + 6);
         const grown = scale * (1 + high / 2600);
-        const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.14)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.42)})`;
+        const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.14)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.34)})`;
         return { transform: `${fall} rotate(${bench.along}deg) scale(${(grown * Math.cos(lean)).toFixed(4)}, ${grown.toFixed(4)}) rotate(${-bench.along}deg)`, opacity: dark * (1 - between(t, LANDS - 0.12, LANDS)) };
       }),
     ]),
@@ -106,9 +106,12 @@ export function buildLens(row: HTMLElement, bench: Bench, settled: (progress: nu
   return assemble(
     row,
     {
-      tracks: tracks(bench),
-      // From a little of it showing at the foot of the screen to the whole of it standing a little above the middle.
-      range: () => ({ start: row.offsetHeight * 0.1, length: Math.max(window.innerHeight * 0.9, (window.innerHeight + row.offsetHeight) / 2 - row.offsetHeight * 0.1 + 60) }),
+      tracks: lensTracks(bench),
+      // From a little of it showing at the foot of the screen to its standing just above the middle.
+      range: () => {
+        const start = row.offsetHeight * 0.1;
+        return { start, length: window.innerHeight * 0.56 + row.offsetHeight / 2 - start };
+      },
     },
     settled,
   );

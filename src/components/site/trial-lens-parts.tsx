@@ -109,9 +109,9 @@ function Paints() {
         ))}
         {/* Glass face on: next to nothing in the middle, its own pale green gathering towards the edge. */}
         <radialGradient id="tl-body" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="84">
-          <stop offset="0" stopColor="#e8fbf6" stopOpacity=".1" />
-          <stop offset=".62" stopColor="#bfe6de" stopOpacity=".14" />
-          <stop offset=".88" stopColor="#5fa39b" stopOpacity=".26" />
+          <stop offset="0" stopColor="#e8fbf6" stopOpacity=".06" />
+          <stop offset=".62" stopColor="#c8ebe4" stopOpacity=".09" />
+          <stop offset=".88" stopColor="#5fa39b" stopOpacity=".2" />
           <stop offset="1" stopColor="#2c6b66" stopOpacity=".5" />
         </radialGradient>
         {/* The coating: a window seen in it, violet where it is thickest and green where it thins. */}
@@ -121,10 +121,11 @@ function Paints() {
           <stop offset=".62" stopColor="#c65fc0" stopOpacity=".34" />
           <stop offset="1" stopColor="#ff9d6a" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="tl-coat-2" gradientUnits="userSpaceOnUse" x1="56" y1="50" x2="4" y2="0">
-          <stop offset="0" stopColor="#2fd39a" stopOpacity=".05" />
-          <stop offset=".35" stopColor="#36cfa0" stopOpacity=".42" />
-          <stop offset="1" stopColor="#5fd0ff" stopOpacity="0" />
+        <linearGradient id="tl-coat-2" gradientUnits="userSpaceOnUse" x1="-60" y1="-50" x2="20" y2="20">
+          <stop offset="0" stopColor="#2fd39a" stopOpacity=".1" />
+          <stop offset=".34" stopColor="#1fc79a" stopOpacity=".58" />
+          <stop offset=".7" stopColor="#4fb8f0" stopOpacity=".36" />
+          <stop offset="1" stopColor="#8a7bff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="tl-glare" gradientUnits="userSpaceOnUse" x1="-66" y1="6" x2="6" y2="-66">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -148,6 +149,9 @@ function Paints() {
         </linearGradient>
         <filter id="tl-soft" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="1.1" />
+        </filter>
+        <filter id="tl-cast" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="4" />
         </filter>
       </defs>
     </svg>
@@ -322,6 +326,15 @@ export const lensArt = {
         <span key={part} className={`tl__shade tl__shade--${part}`} data-part={`shade-${part}`} />
       ))}
       <span className="tl__lies" data-part="lies" />
+      <div className="tl__lever" data-part="lies">
+        <div className="tl__turns" data-part="swing">
+          <div className="tl__turns" data-swing="" style={{ transform: `rotate(${LEVER.after}deg)` }}>
+            <svg viewBox="-160 -160 320 320" focusable="false">
+              <path d={LEVER_SHAPE} filter="url(#tl-cast)" />
+            </svg>
+          </div>
+        </div>
+      </div>
     </>
   ),
   below: (

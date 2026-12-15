@@ -114,26 +114,25 @@ export function paintSource(photo: HTMLImageElement, wanted: number, ground: Gro
   on.fillStyle = ground.page;
   on.fillRect(0, 0, sharp.width, sharp.height);
   lay(on, scale, AROUND);
-  // Its shadow, in a few soft steps.
-  on.fillStyle = `rgb(0 0 0 / ${ground.dark ? 0.1 : 0.022})`;
-  for (let k = 0; k < 9; k++) on.fillRect(0.8 - k * 0.34, 2.6 - k * 0.34, PRINT.wide + k * 0.68, PRINT.high + k * 0.68);
+  Object.assign(on, { shadowColor: `rgb(20 14 6 / ${ground.dark ? 0.7 : 0.3})`, shadowBlur: 4.4 * scale, shadowOffsetX: 0.9 * scale, shadowOffsetY: 2.4 * scale });
   stock(on);
+  on.shadowColor = "transparent";
   on.drawImage(photo, BORDER, BORDER, PRINT.wide - BORDER * 2, PRINT.high - BORDER * 2);
   matte(on);
   return { sharp, soft: soften(sharp, sharp.width, sharp.height, SOFT * 1.15 * scale), scale };
 }
 
 /**
- * How the glass bends what is under it: evenly and a third as large again across its middle, then folding back towards its
+ * How the glass bends what is under it: evenly and a quarter as large again across its middle, then folding back towards its
  * edge in rings a pixel or two wide, where a strong lens squeezes in what lies beyond it.
  */
-export const LARGER = 1.32;
-const EVEN = 0.7;
+export const LARGER = 1.25;
+const EVEN = 0.74;
 const RINGS = 36;
 const bends = Array.from({ length: RINGS }, (_, k) => {
   const r = 1 - (k / (RINGS - 1)) * (1 - EVEN);
   const out = (r - EVEN) / (1 - EVEN);
-  return { r, larger: LARGER - 0.62 * out ** 2.1 };
+  return { r, larger: LARGER - 0.58 * out ** 2.1 };
 });
 
 /**
