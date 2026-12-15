@@ -12,6 +12,8 @@ import { Drawn } from "@/components/site/drawn";
 import { BulldogClip, PlotterBack, PlotterDefs, SheetPaper } from "@/components/site/plotter-parts";
 import { PlotterSheet } from "@/components/site/plotter-sheet";
 import { Lightbox, LightboxBack } from "@/components/site/lightbox-parts";
+import { TrialLens } from "@/components/site/trial-lens";
+import { PhotoPrint, PhotoPrintBack, TrialLensArt } from "@/components/site/trial-lens-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
@@ -214,13 +216,16 @@ function JoveenPlate() {
 
 /* ---- Optegra ---- */
 
+/** The id of the pass rate's figure, whose description the trial lens is described by: its rim carries the same two rates. */
+const VITALS = "optegra-vitals";
+
 function OptegraPlate() {
   const [home] = screens(optegra.slug);
   const { vitals } = optegra;
   return (
     <article className="plate plate--c" id={optegra.slug}>
       <Turnable
-        className="plate__pic plate__pic--optegra"
+        className="plate__pic plate__pic--optegra plate__pic--crafted"
         under="optegra"
         object={workObjects.optegra.find}
         names={objectNames(workObjects.optegra.subject)}
@@ -237,15 +242,24 @@ function OptegraPlate() {
               <span className="opt-lens" aria-hidden="true">
                 <Lens />
               </span>
+              {/* Under the calm variant the picture is the trial lens over its print, and the screen above is not shown. */}
+              <TrialLens name={vitals.title} describedBy={VITALS} print={<PhotoPrint />}>
+                <TrialLensArt />
+              </TrialLens>
             </>
           )
         }
         between={<Drawn part="optegra-turn" />}
-        back={<Drawn part="optegra" />}
+        back={
+          <>
+            <Drawn part="optegra" />
+            <PhotoPrintBack />
+          </>
+        }
       />
       <div className="plate__text" data-asm="0.55">
         <Head slug={optegra.slug} />
-        <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
+        <div className="plate__unit iris-fig" id={VITALS} style={order(2)} role="img" aria-label={vitals.description}>
           <Iris was={vitals.rate.before} now={vitals.rate.after} />
           <div aria-hidden="true">
             <p className="unit-block__title">{vitals.title}</p>

@@ -1232,25 +1232,8 @@
   }
 }
 
-/* The one screen sits in the middle of its field with room all round, rising from the bottom edge as before. */
-:root[data-v="1"] body :is(.plate__pic--joveen, .plate__pic--optegra) .plate__shot:not(.plate__shot--phone) {
-  left: 13%;
-  right: auto;
-  top: 14%;
-  width: 74%;
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 12px 28px -18px rgb(0 0 0 / 0.45);
-}
-@media (min-width: 721px) {
-  :root[data-v="1"] body :is(.plate__pic--joveen, .plate__pic--optegra) .plate__shot:not(.plate__shot--phone) {
-    left: 19%;
-    top: 12%;
-    width: 62%;
-  }
-}
-/* Drawn with no words, the phone, the filmstrip's frames, the trial lens and the calculator and dashboard screens go;
-   Joveen's page-load figure stays as the field's small readout, since the page says it nowhere else. */
-:root[data-v="1"] body :is(.plate__shot--phone, .jt__strip, .opt-lens, .opt-fog, .plate__pic--threshold .plate__shot, .plate__pic--argus .plate__shot, .plate__pic--flowtime .plate__shot) {
+/* The calculator, dashboard and break screens go: each of these pictures keeps its one live thing. */
+:root[data-v="1"] body :is(.plate__pic--threshold .plate__shot, .plate__pic--argus .plate__shot, .plate__pic--flowtime .plate__shot) {
   display: none;
 }
 :root[data-v="1"] body .plate__pic .jt {
