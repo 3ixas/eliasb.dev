@@ -10,7 +10,7 @@ import { Lanyard, add, cross, dot, normalise, scale, sub, type Vec3 } from "./ph
 import { Strap } from "./strap";
 
 /** How far the plies open from vertical, each way: wide enough that both plies read as a lanyard's two sides rather than one band. */
-const SPREAD = (6 * Math.PI) / 180;
+const SPREAD = 6;
 
 export type Shared = {
   /** The laminate's finish, for the face and the printed back. */
@@ -34,6 +34,8 @@ export class HangingPass {
   readonly printed: HTMLElement;
   lanyard!: Lanyard;
   private size = 1;
+  /** The clip's sideways direction as last drawn, which it keeps when the card comes off it. */
+  private across: Vec3 = { x: 1, y: 0, z: 0 };
   private readonly aspect: number;
   private readonly face: MeshPhysicalMaterial;
   private readonly foil: HTMLImageElement | null;
@@ -91,11 +93,13 @@ export class HangingPass {
   /** Hangs the pass at rest with its card's centre at `centre`, `size` units wide, its plies leaving the view at `top`. */
   layout(centre: Vec3, size: number, top: number, facing: 0 | 1 = 0) {
     this.size = size;
+    // The calm variant closes the plies up, so they pass between two of the top bar's links (calm.css).
+    const spread = parseFloat(getComputedStyle(this.pass).getPropertyValue("--splay")) || SPREAD;
     const height = size * this.aspect;
     const hangY = height / 2 - SLOT * size;
     const crimp = add(centre, { x: 0, y: hangY + CLIP * size, z: 0 });
     const rise = top - crimp.y;
-    const anchors = [-1, 1].map((side) => ({ x: crimp.x + side * Math.tan(SPREAD) * rise, y: top, z: 0 })) as [Vec3, Vec3];
+    const anchors = [-1, 1].map((side) => ({ x: crimp.x + side * Math.tan((spread * Math.PI) / 180) * rise, y: top, z: 0 })) as [Vec3, Vec3];
     this.lanyard = new Lanyard({ anchors, crimp, centre }, { width: size, height, hangY }, facing);
     this.plies.forEach((ply) => (ply.scale = size));
   }
@@ -111,12 +115,15 @@ export class HangingPass {
     const { centre, x, y, z } = lanyard.frame();
     place(this.card, x, y, z, centre, size);
     const crimp = lanyard.get(lanyard.crimp);
-    const slot = lanyard.get(lanyard.card[0]);
-    const up = normalise(sub(crimp, slot));
-    const across = normalise(sub(x, scale(up, dot(x, up))));
+    const up = normalise(sub(crimp, lanyard.hook));
+    // Off the card, the clip turns back square to the viewer, by whichever side is nearer.
+    const level = lanyard.free ? { x: this.across.x < 0 ? -1 : 1, y: 0, z: 0 } : x;
+    const side = lanyard.free ? add(scale(this.across, 0.9), scale(level, 0.1)) : level;
+    const across = normalise(sub(side, scale(up, dot(side, up))));
+    this.across = across;
     place(this.clip, across, up, cross(across, up), crimp, size);
     // Unheld, the plies let go of the turns wound into them (strap.ts).
-    lanyard.plies.forEach((ply, i) => this.plies[i].update(ply.map((index) => lanyard.get(index)), across, !lanyard.held));
+    lanyard.plies.forEach((ply, i) => this.plies[i].update(ply.map((index) => lanyard.get(index)), across, !lanyard.held || lanyard.free));
   }
 
   /** Both plies hang untwisted (the loop draws on until they do). */

@@ -3,7 +3,8 @@
 import { useEffect, type RefObject } from "react";
 import { passHome } from "@/components/site/signature-springs";
 import { flipLights } from "@/components/site/theme";
-import { handlePresses } from "../press";
+import { calmVariant } from "../calm";
+import { ROAMING_PRESS, handlePresses } from "../press";
 import type { LanyardScene } from "./scene";
 
 /** Seamless material textures fetched in parallel with the scene chunk (#486). */
@@ -16,6 +17,8 @@ const SLOW_MS = 5000;
 
 /** How far a flat pass follows a pull down, in card widths: it gives less the further it goes. */
 const FLAT_REACH = 0.4;
+/** How far past its place a flat card is pulled before it comes off its clip, in card widths (physics.ts UNCLIP, plus the strap's own give). */
+const FLAT_UNCLIP = 0.6;
 
 /**
  * Hangs a stage's staff passes in 3D (#448) and handles them (DESIGN.md "The staff pass"). The CSS passes inside are the
@@ -27,6 +30,8 @@ const FLAT_REACH = 0.4;
  * Each pass is a button that turns over: a click, Enter or Space (and a tap, read by ../press.ts) turns it to its back
  * and again turns it back, the scene's card or, without the scene, the flat pass, which then shows its drawn back. The
  * arrow keys turn the scene's card one way or the other. Held and pulled down far enough, either switches the theme.
+ * Under a calm variant the card also comes off its clip and goes wherever it is taken (scene.ts); the flat card does the
+ * same by itself (`data-free`), and the theme then switches only as a card still clipped is let go.
  */
 export function useLanyard(stage: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -68,16 +73,43 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     element.style.setProperty("--home-ease", passHome.easing);
     element.style.setProperty("--home-time", `${passHome.duration}ms`);
     const pull = (px: number) => pass.style.setProperty("--pull", `${px.toFixed(1)}px`);
-    const flat = handlePresses([card, back], () => card.offsetWidth, {
-      hold: () => (element.dataset.pulling = ""),
-      move: (press) => pull(Math.min(FLAT_REACH * card.offsetWidth, Math.max(0, press.dy) ** 0.82)),
-      pull: flipLights,
-      tap: () => flip(),
-      release: () => {
-        delete element.dataset.pulling;
-        pull(0);
+    const roams = calmVariant() > 0;
+    let clicked = false;
+    const carry = (dx: number, dy: number) => {
+      pass.style.setProperty("--carry-x", `${dx.toFixed(1)}px`);
+      pass.style.setProperty("--carry-y", `${dy.toFixed(1)}px`);
+    };
+    const flat = handlePresses(
+      [card, back],
+      () => card.offsetWidth,
+      {
+        hold: () => {
+          clicked = false;
+          element.dataset.pulling = "";
+        },
+        move: (press) => {
+          if (roams && (element.dataset.free !== undefined || Math.hypot(press.dx, press.dy) > FLAT_UNCLIP * card.offsetWidth)) {
+            element.dataset.free = "";
+            pull(0);
+            return carry(press.dx, press.dy);
+          }
+          pull(Math.min(FLAT_REACH * card.offsetWidth, Math.max(0, press.dy) ** 0.82));
+        },
+        pull: () => {
+          if (roams) clicked = true;
+          else flipLights();
+        },
+        tap: () => flip(),
+        release: (_press, lifted) => {
+          if (clicked && lifted && element.dataset.free === undefined) flipLights();
+          delete element.dataset.pulling;
+          delete element.dataset.free;
+          pull(0);
+          if (roams) carry(0, 0);
+        },
       },
-    });
+      roams ? ROAMING_PRESS : {},
+    );
 
     // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`, or
     // slow; the scene adds what a frame cost, `data-lanyard-frame`). Waiting, loading and 3d keep the printed passes
@@ -203,9 +235,10 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       pass.removeEventListener("keydown", arrows);
       pass.removeEventListener("focus", ring);
       pass.removeEventListener("blur", ring);
-      pass.style.removeProperty("--pull");
+      for (const name of ["--pull", "--carry-x", "--carry-y"]) pass.style.removeProperty(name);
       flat.dispose();
       delete element.dataset.pulling;
+      delete element.dataset.free;
       clear();
       delete element.dataset.lanyard;
       delete element.dataset.lanyardError;
