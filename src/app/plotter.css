@@ -151,6 +151,9 @@
   --desk-scale: 0.84;
   --desk-back: 58;
   --desk-round: -36;
+  /* Where the calliper lies on the paper until it is picked up, in its own widths and heights. */
+  --rest-x: -252;
+  --rest-y: 40;
   /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
   --fold: 0.33;
   /* How long a jaw of the calliper is, from its point to the end of its pad. */
@@ -441,6 +444,8 @@
     --desk-x: -3;
     --desk-y: -7;
     --desk-scale: 0.7;
+    --rest-x: -165;
+    --rest-y: 35;
     --jaw: 88px;
     --fold: 0.54;
   }

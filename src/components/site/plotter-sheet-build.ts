@@ -80,6 +80,8 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
   const number = (name: string) => Number(style.getPropertyValue(name));
   // Folded, the wall is squeezed until its beads lie on the dots they are in ink.
   const folded = `rotateY(0deg) scaleX(${number("--fold")})`;
+  /** The calliper between its work (0) and where it lies on the paper until then (1), `up` px clear of the sheet. */
+  const held = (away: number, up: number) => `translate3d(${number("--rest-x") * away}%, ${number("--rest-y") * away}%, ${up}px) rotate(${84 * away}deg)`;
   const slip = (share: number) => `0 calc(var(--room) * ${share})`;
   return assemble(
     row,
@@ -130,15 +132,17 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.66, opacity: 0 },
           { at: 0.76, opacity: 1 },
         ]),
+        // The tools lie on the paper, clear of the run, until each is picked up and put to work.
         part("clip", [
-          { at: 0.665, transform: "translateY(-30%) rotate(-10deg) scale(1.12)", opacity: 0, ease: "linear" },
-          { at: 0.685, transform: "translateY(-27%) rotate(-9deg) scale(1.11)", opacity: 1, ease: "cubic-bezier(.5,0,.8,.5)" },
-          { at: 0.755, transform: "translateY(0%) rotate(0deg) scale(1)", opacity: 1 },
+          { at: 0.5, transform: "translate(-33%, 12%) rotate(17deg) scale(1)", ease: "cubic-bezier(.5,0,.3,1)" },
+          { at: 0.685, transform: "translate(0%, -17%) rotate(-6deg) scale(1.1)", ease: "cubic-bezier(.5,0,.8,.5)" },
+          { at: 0.755, transform: "translate(0%, 0%) rotate(0deg) scale(1)" },
         ]),
         part("calliper", [
-          { at: 0.675, transform: "translateX(70%)", opacity: 0, ease: "linear" },
-          { at: 0.695, transform: "translateX(46%)", opacity: 1, ease: "cubic-bezier(.2,.6,.3,1)" },
-          { at: 0.76, transform: "translateX(0%)", opacity: 1 },
+          { at: 0.55, transform: held(1, 0), ease: "cubic-bezier(.5,0,.6,.6)" },
+          // Carried over the wall as it folds, not through it.
+          { at: 0.65, transform: held(0.42, 70), ease: "cubic-bezier(.3,.4,.2,1)" },
+          { at: 0.76, transform: held(0, 0) },
         ]),
         part("jaw-high", [
           { at: 0.73, transform: "translateY(-13%)", ease: LIE },
