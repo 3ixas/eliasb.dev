@@ -437,7 +437,6 @@
 :root[data-v="1"] .gj__tag a {
   position: relative;
   display: block;
-  padding: 25px 11px 12px 14px;
   rotate: -3deg;
   color: #2a1a0c;
   font-family: var(--sans);
@@ -445,6 +444,20 @@
   line-height: 1.26;
   text-decoration: none;
   pointer-events: auto;
+}
+/* The card's face is the words' own ground; what is under it only throws its shadow. */
+:root[data-v="1"] .gj__card {
+  position: relative;
+  display: block;
+  padding: 25px 11px 12px 14px;
+  background:
+    radial-gradient(90% 70% at 18% 6%, rgb(255 246 226 / 0.55), rgb(255 246 226 / 0)),
+    repeating-linear-gradient(93deg, rgb(110 72 30 / 0.07) 0 1px, transparent 1px 4px),
+    #d9b988;
+}
+:root[data-v="1"] .gj__card,
+:root[data-v="1"] .gj__stock::before {
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
 }
 :root[data-v="1"] .gj__tag b {
   display: block;
@@ -470,11 +483,7 @@
 :root[data-v="1"] .gj__stock::before {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(90% 70% at 18% 6%, rgb(255 246 226 / 0.55), rgb(255 246 226 / 0)),
-    repeating-linear-gradient(93deg, rgb(110 72 30 / 0.07) 0 1px, transparent 1px 4px),
-    #d9b988;
-  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+  background: #d9b988;
   content: "";
 }
 :root[data-v="1"] .gj__hole {
@@ -505,13 +514,13 @@
   background:
     radial-gradient(34% 20% at 46% 58%, light-dark(rgb(255 255 248 / 0.75), rgb(190 232 215 / 0.16)), transparent),
     radial-gradient(36% 28% at 40% 50%, light-dark(rgb(22 30 20 / 0.5), rgb(0 0 0 / 0.75)), transparent),
-    radial-gradient(50% 50% at 50% 54%, light-dark(rgb(22 30 20 / 0.24), rgb(0 0 0 / 0.5)), transparent);
+    radial-gradient(50% 46% at 50% 54%, light-dark(rgb(22 30 20 / 0.24), rgb(0 0 0 / 0.5)), transparent);
 }
 :root[data-v="1"] .gj__floats {
   opacity: 0;
   left: calc(-12 * var(--u));
   width: calc(150 * var(--u));
-  background: radial-gradient(50% 50% at 50% 60%, light-dark(rgb(22 30 20 / 0.12), rgb(0 0 0 / 0.3)), transparent);
+  background: radial-gradient(50% 40% at 50% 60%, light-dark(rgb(22 30 20 / 0.12), rgb(0 0 0 / 0.3)), transparent);
 }
 
 /* ---- Its answer ---- */
@@ -751,6 +760,10 @@
     border: 1px solid LinkText;
     background: Canvas;
     color: LinkText;
+  }
+  :root[data-v="1"] .gj__card {
+    background: Canvas;
+    clip-path: none;
   }
   :root[data-v="1"] .gj__stock {
     display: none;

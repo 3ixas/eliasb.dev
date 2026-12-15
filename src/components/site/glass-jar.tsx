@@ -304,25 +304,27 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
           <div className="gj__tag" data-part="tag">
             <a href={thresholdLink(choice(jar))} target="_blank" rel="noopener noreferrer" onClick={keep}>
               <span className="gj__stock" aria-hidden="true" />
-              <i className="gj__hole" aria-hidden="true" />
-              <b>{districtName(jar.district)}</b>
-              <span className="gj__link">
-                {host.split(/(?<=[./])/).map((piece, index) => (
-                  <span key={index}>
-                    {piece}
-                    <wbr />
-                  </span>
-                ))}
-                {parts.map((part) => (
-                  <span key={part}>
-                    {part.split(/(?<=[=-])/).map((piece, index) => (
-                      <span key={index}>
-                        {piece}
-                        <wbr />
-                      </span>
-                    ))}
-                  </span>
-                ))}
+              <span className="gj__card">
+                <i className="gj__hole" aria-hidden="true" />
+                <b>{districtName(jar.district)}</b>
+                <span className="gj__link">
+                  {host.split(/(?<=[./])/).map((piece, index) => (
+                    <span key={index}>
+                      {piece}
+                      <wbr />
+                    </span>
+                  ))}
+                  {parts.map((part) => (
+                    <span key={part}>
+                      {part.split(/(?<=[=-])/).map((piece, index) => (
+                        <span key={index}>
+                          {piece}
+                          <wbr />
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </span>
               </span>
               <span className="sr-only"> {newTab}</span>
             </a>
