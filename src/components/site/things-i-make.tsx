@@ -9,6 +9,7 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
+import { GlassJar, NotebookBack } from "@/components/site/savings-jar-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -81,7 +82,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
   return (
     <ThresholdFrame className="plate plate--d" id={entry.slug}>
       <Turnable
-        className="plate__pic plate__pic--threshold"
+        className="plate__pic plate__pic--threshold plate__pic--crafted"
         under="threshold"
         object="key"
         names={objectNames(entry.name)}
@@ -99,9 +100,16 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
             </span>
             <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" eager={show.eager} />
             <SavingsJar named />
+            {/* Under the calm variant the picture is the glass jar, and the screens and the drawn jar are not shown. */}
+            <GlassJar />
           </>
         }
-        back={<Drawn part="threshold" />}
+        back={
+          <>
+            <Drawn part="threshold" />
+            <NotebookBack />
+          </>
+        }
       />
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />

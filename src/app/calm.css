@@ -477,14 +477,6 @@
   clip-path: inset(calc((1 - var(--a, 1)) * 22%) calc((1 - var(--a, 1)) * 12%) 0 round 24px);
 }
 
-/* Threshold's jar fills a little quicker under a variant: assembly now follows the scroll both ways, so the answer has
-   less scroll to be seen in before the picture drifts on. */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-v] .plate--d[data-step="2"] .jar__fill {
-    transition-delay: calc(0.1s + var(--k) * 0.15s);
-  }
-}
-
 /* ======== Variant 1, Pale fields (round 3) ======== */
 
 /*
@@ -1123,11 +1115,6 @@
   }
 }
 
-/* Threshold's jar names the monthly surplus once. */
-:root[data-v="1"] body .plate__pic .jar__fill:last-child s {
-  visibility: hidden;
-}
-
 /* ---- The pass hangs from above, with no rule across the column ---- */
 
 :root[data-v="1"] .pass-rail {
@@ -1255,19 +1242,6 @@
   background: none;
   color: inherit;
   box-shadow: inset 0 0 0 1px currentColor;
-}
-
-/* Threshold: the jar, in the middle of its place, carrying the surplus and the goal, with its contact shadow. */
-:root[data-v="1"] body .plate__pic .jar {
-  inset: 12% auto 10% calc(50% - 9%);
-  width: 18%;
-  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.12));
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic .jar {
-    inset: 10% auto 8% calc(50% - 13%);
-    width: 26%;
-  }
 }
 
 /* Argus Risk: the three tickers at the interface step, dealt across the field, with New event and its mark under them.

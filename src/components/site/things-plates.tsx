@@ -47,6 +47,10 @@ const StepContext = createContext<Steps | null>(null);
 /** The link's steps, each adding its part: City, District and Place. */
 const steps = [thresholdLinkCopy.city, thresholdLinkCopy.district, thresholdLinkCopy.place];
 const LAST_STEP = steps.length - 1;
+/** Where in the calm variant's build (--a) the second and the third note land in the glass jar (jar.css). */
+const LANDINGS = [0.446, 0.576];
+/** How long the jar's lid stays off for a pressed choice's notes, in ms (jar.css). */
+const LID_OFF = 900;
 
 /**
  * Threshold's plate: it carries the link's step (`data-step`, 0 to 2), which its stylesheet reads to show each part of
@@ -67,33 +71,41 @@ export function ThresholdFrame({ className, id, children }: { className: string;
     // writes neither, and the link stays whole.
     const read = () => {
       if (pressed.current || !picture.dataset.asmState) return;
+      // Under a variant each part of the link comes as its note lands in the jar, and goes as it leaves.
+      if (calmVariant() > 0) {
+        const a = Number(picture.style.getPropertyValue("--a") || 1);
+        return setStep(LANDINGS.filter((landed) => a >= landed).length);
+      }
       const drift = article.style.getPropertyValue("--p");
       // No drift is reduced motion, switched on mid-visit too: the picture rests at its answer.
       if (!drift) return setStep(LAST_STEP);
       const p = Number(drift);
       // District holds until the plate is halfway across: at 1440 px the picture comes whole near p 0.41, so an earlier
       // edge left District a few pixels of scroll.
-      // Past halfway the answer holds even as the picture comes apart on the way back up (calm climb, a variant), so the jar
-      // stays full while the picture leaves and as it gathers again on the way back.
-      // Under a variant the answer comes a little sooner (0.45), so it shows for long enough before the picture leaves.
-      const answer = calmVariant() > 0 ? 0.45 : 0.5;
-      const whole = picture.dataset.asmState === "whole" || p >= answer;
-      setStep(!whole || p < 0.3 ? 0 : p < answer ? 1 : 2);
+      const whole = picture.dataset.asmState === "whole";
+      setStep(!whole || p < 0.3 ? 0 : p < 0.5 ? 1 : 2);
     };
     const watcher = new MutationObserver(read);
     watcher.observe(article, { attributes: true, attributeFilter: ["style"] });
-    watcher.observe(picture, { attributes: true, attributeFilter: ["data-asm-state"] });
+    watcher.observe(picture, { attributes: true, attributeFilter: calmVariant() > 0 ? ["data-asm-state", "style"] : ["data-asm-state"] });
     read();
     return () => watcher.disconnect();
   }, []);
+  const [moving, setMoving] = useState(false);
+  const lid = useRef(0);
+  useEffect(() => () => window.clearTimeout(lid.current), []);
   const press = (next: number) => {
     pressed.current = true;
     setPressedOnce(true);
     setStep(next);
+    if (next === step) return;
+    setMoving(true);
+    window.clearTimeout(lid.current);
+    lid.current = window.setTimeout(() => setMoving(false), LID_OFF);
   };
   return (
     <StepContext value={{ step, press }}>
-      <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined}>
+      <article ref={plate} className={className} id={id} data-step={step} data-drift="" data-pressed={pressedOnce ? "" : undefined} data-moving={moving ? "" : undefined}>
         {children}
       </article>
     </StepContext>

@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 /*
  * Engraved lettering (calm climb, crafted objects): an engraving machine's single-stroke capitals and lower case, each
  * letter one cut line, set straight or round a ring. Never a typeface, and drawing only: the words are read from the
- * picture's description. Units: capitals 10 tall, x-height 7, baseline at 0 (y down). Only the letters the site engraves
+ * picture's description. Threshold's notes print their sums in it, at a pen's width. Units: capitals 10 tall, x-height 7, baseline at 0 (y down). Only the letters the site engraves
  * are drawn; any other is an error, so a word is never engraved short.
  */
 const bowl = "M0 -3.5A2.6 3.5 0 1 1 5.2 -3.5A2.6 3.5 0 1 1 0 -3.5";
@@ -24,9 +24,16 @@ const GLYPHS: Record<string, readonly [width: number, d: string]> = {
   r: [3.2, "M0 -7V0M0 -4.2C.3 -6.2 1.6 -7 3.2 -6.8"],
   s: [4.4, "M4.2 -5.9C3.4 -7.2 .3 -7.3 .3 -5.3C.3 -3.2 4.4 -4 4.4 -1.9C4.4 .4 .8 .3 0 -1.3"],
   t: [3.4, "M1.3 -9.2V-1.6C1.3 -.2 2.2 .1 3.3 -.2M0 -6.8H3.2"],
+  "£": [6, "M5.6 -8.4C5 -10.6 1.6 -10.6 1.6 -7.4C1.6 -5.4 2.6 -3.6 1.4 -1.4C1 -.6 .4 0 0 0H5.8M.2 -4.9H4.4"],
+  ",": [1.4, "M.9 -.7C1.2 .2 .9 1.2 .1 1.9"],
+  "0": [5.8, "M2.9 -10C-.9 -10 -.9 0 2.9 0C6.7 0 6.7 -10 2.9 -10"],
+  "1": [3.4, "M.2 -8.2L2 -10V0"],
   "2": [5.6, "M.2 -7.6C.4 -10.8 5.4 -10.8 5.4 -7.4C5.4 -5.2 2.4 -3.4 0 0H5.6"],
+  "4": [6, "M4.4 0V-10L0 -3H6"],
+  "5": [5.6, "M5 -10H1L.5 -5.6C2 -6.8 5.6 -6.6 5.6 -3.2C5.6 .6 1.2 .8 0 -1.4"],
   "6": [5.6, "M4.8 -9.8C1.8 -9 0 -6.4 0 -3.1A2.8 3.1 0 1 0 5.6 -3.1A2.8 3.1 0 0 0 .2 -4.2"],
   "8": [5.6, "M2.8 -5.4A2.3 2.3 0 1 1 2.8 -10A2.3 2.3 0 1 1 2.8 -5.4A2.8 2.7 0 1 0 2.8 0A2.8 2.7 0 1 0 2.8 -5.4"],
+  "9": [5.6, "M.8 -.2C3.8 -1 5.6 -3.6 5.6 -6.9A2.8 3.1 0 1 0 0 -6.9A2.8 3.1 0 0 0 5.4 -5.8"],
   "%": [7.6, "M6.6 -10L1 0M1.8 -10A1.6 2.1 0 1 0 1.8 -5.8A1.6 2.1 0 1 0 1.8 -10M5.8 -4.2A1.6 2.1 0 1 0 5.8 0A1.6 2.1 0 1 0 5.8 -4.2"],
 };
 const TRACKING = 1.9;

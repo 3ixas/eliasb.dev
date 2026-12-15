@@ -1,6 +1,7 @@
 /*
  * Calm climb, crafted objects: how a crafted object sits in its picture (`.plate__pic--crafted`: BNP Paribas's plotter
- * sheet, plotter.css; Joveen's lightbox, lightbox.css; Optegra's trial lens, trial-lens.css). Only under the variant; elsewhere the baseline is `main` exactly.
+ * sheet, plotter.css; Joveen's lightbox, lightbox.css; Optegra's trial lens, trial-lens.css;
+ * Threshold's savings jar, jar.css). Only under the variant; elsewhere the baseline is `main` exactly.
  * No panel: the object rests on the ground with its brass object beside its lower right corner, inside the column, at
  * every width (on a phone, out from the corner, below and beside it, so the object keeps its width). Pressed, the object
  * turns over about its middle and its own back covers Take D's drawn one completely.
@@ -58,6 +59,6 @@
   }
 }
 /* Take D's drawn back stands down for the object's own. */
-:root[data-v="1"] body .plate__pic--crafted > .under > :not(.sheet--back, .lb--back, .tl--back) {
+:root[data-v="1"] body .plate__pic--crafted > .under > :not(.sheet--back, .lb--back, .tl--back, .tj--back) {
   display: none;
 }
