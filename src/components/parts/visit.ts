@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { findKeys, type FindKey } from "@/content/stretch/finds";
+import { calmVariant } from "@/components/parts/calm";
+import { calmFindKeys, findKeys, type FindKey } from "@/content/stretch/finds";
 
 /**
  * The visit (DESIGN.md "Finds, objects and the receipt"): the objects found, the paths the engines have priced and the
@@ -90,13 +91,14 @@ export function subscribeFinds(listener: () => void) {
   });
 }
 
-/** Records an object as found; returns how many are found now, or null when it already was. */
-export function find(key: FindKey): number | null {
+/** Records an object as found; returns how many of all there are to find are found now, or null when it already was. */
+export function find(key: FindKey): { count: number; all: number } | null {
   const visit = snapshot();
   if (visit.found.includes(key)) return null;
   const found = findKeys.filter((known) => known === key || visit.found.includes(known));
   write({ ...visit, found });
-  return found.length;
+  const there = calmVariant() > 0 ? calmFindKeys : findKeys;
+  return { count: there.filter((known) => found.includes(known)).length, all: there.length };
 }
 
 /** Adds to the paths priced. */

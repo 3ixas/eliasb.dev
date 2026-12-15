@@ -115,15 +115,16 @@ export function Turnable({
         box.style.setProperty("--hx", `${Math.round(at.left + at.width / 2 - frame.left)}px`);
         box.style.setProperty("--hy", `${Math.round(at.top + at.height / 2 - frame.top)}px`);
         box.style.setProperty("--ph", `${Math.round(frame.height)}px`);
-        const counted = finds.find(({ key }) => key === object);
-        const count = counted ? find(counted.key) : null;
-        if (counted && count !== null) setSaid(foundLine(counted.name, count));
+        // An engine's object is its own button: there is nothing beside it to find.
+        const counted = engine && calmVariant() > 0 ? undefined : finds.find(({ key }) => key === object);
+        const now = counted ? find(counted.key) : null;
+        if (counted && now) setSaid(foundLine(counted.name, now.count, now.all));
         go(1, ms, smooth, () => box.setAttribute("data-shown", ""));
       } else {
         go(0, ms * 0.5, easeOut);
       }
     },
-    [go, ms, object],
+    [engine, go, ms, object],
   );
 
   // A holder outside can turn this picture back.

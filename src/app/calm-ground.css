@@ -1,8 +1,7 @@
 /*
  * Calm climb prototype, round 5 (docs/review/2026-12-14-calm-climb/VARIANTS.md): the parts of the ground every section
- * shares: the top bar, the opening and the pass that hangs across both, how a link is drawn (`?link=a|b|c`) and how a
- * section's heading holds its section (`?head=a|b`). All under `:root[data-v="1"]`; the boot script sets `data-link`
- * and `data-head` there only.
+ * shares: the top bar, the opening and the pass that hangs across both, how a link is drawn and how a section's
+ * heading holds its section. All under `:root[data-v="1"]`.
  */
 
 /* ---- The top bar: one face, one size, one weight, one baseline ---- */
@@ -287,34 +286,21 @@
   }
 }
 
-/* ======== Links on the ground (`?link`) ======== */
+/* ======== Links on the ground: one stroke of a pen ======== */
 
-:root[data-v="1"] {
-  /* A rule that says "this can be pressed" keeps 3:1 with the page. */
-  --rule: color-mix(in srgb, var(--ink) 52%, var(--page));
-}
-.opening__things {
-  display: none;
-}
 :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back) {
-  --dark: 0;
-  /* Where the rule sits: a fixed way under the middle of a one-line link's box, clear of its descenders. */
-  --under: calc(50% + 0.78em);
   color: var(--ink);
   text-decoration: none;
   border-radius: 0;
 }
 :root[data-v="1"] body:has(.opening) .opening__to {
-  --under: 100%;
   padding-bottom: 0.04em;
 }
 :root[data-v="1"] body:has(.opening, [id="role-story-title"]) .say-hello__word.say-hello__word {
-  --under: 100%;
   padding-bottom: 4px;
 }
 /* Its box is 44 px tall for the finger, with the address on its middle line, level with Copy beside it. */
 :root[data-v="1"] body:has(.opening, [id="role-story-title"]) .say-hello__address.say-hello__address {
-  --under: min(50% + 0.78em, 100%);
   --pen-at: calc(50% - 1.02em);
   padding-bottom: 0;
   line-height: 44px;
@@ -322,48 +308,18 @@
 :root[data-v="1"] body .otc__making-link {
   margin-bottom: 6px;
 }
-/* A strand's link is as wide as its words, so its rule is too. */
+/* A strand's link is as wide as its words, so its stroke is too. */
 :root[data-v="1"] body :is(.headed__link, .otc__making-link, .scene__source, .story-back) {
   justify-self: start;
   width: fit-content;
 }
-/* One pass of the pen from the left, whatever the link's drawing. */
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):focus-visible,
-:root[data-v="1"] body .say-hello__thing:focus-visible .say-hello__word {
-  --dark: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):hover,
-  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word {
-    --dark: 1;
-  }
-}
-
-/* a: ink words on a fine hairline, which darkens from left to right. b keeps none of it; c has only the dark pass. */
-:root[data-v="1"]:is([data-link="a"], [data-link="c"]) body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back) {
-  background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--rest, var(--rule)), var(--rest, var(--rule)));
-  background-repeat: no-repeat;
-  background-position: var(--lead, 0px) var(--under);
-  background-size:
-    calc((100% - var(--lead, 0px)) * var(--dark)) var(--fine, 1px),
-    calc(100% - var(--lead, 0px)) var(--fine, 1px);
-  transition: background-size 0.24s var(--out);
-}
-:root[data-v="1"] .opening__to {
-  --fine: 1.5px;
-}
-/* The rule runs under the words, not under the mark that leads them. */
-:root[data-v="1"] .opening__employer {
-  --lead: 0.84em;
-}
-
-/* b: one stroke of a pen under the words, pressed and lifted, in the colour of what it leads to. Hover draws it again. */
-:root[data-v="1"][data-link="b"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back) {
+/* One stroke of a pen under the words, pressed and lifted, in the colour of what it leads to. Hover draws it again. */
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back) {
   position: relative;
   background: none;
   white-space: nowrap;
 }
-:root[data-v="1"][data-link="b"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back)::after {
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back)::after {
   content: "";
   position: absolute;
   right: -2px;
@@ -409,20 +365,20 @@
   --pen-ink: light-dark(#6b4a36, #c39a80);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"][data-link="b"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):focus-visible::after,
-  :root[data-v="1"][data-link="b"] body .say-hello__thing:focus-visible .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):focus-visible::after,
+  :root[data-v="1"] body .say-hello__thing:focus-visible .say-hello__word::after {
     animation: pen-again 0.46s var(--out);
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"][data-link="b"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):hover::after,
-  :root[data-v="1"][data-link="b"] body .say-hello__thing:hover .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):hover::after,
+  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
     height: calc(var(--pen, 0.5em) * 1.35);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"][data-link="b"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):hover::after,
-  :root[data-v="1"][data-link="b"] body .say-hello__thing:hover .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .scene__source, .story-back):hover::after,
+  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
     animation: pen-again 0.46s var(--out);
   }
 }
@@ -435,70 +391,28 @@
   }
 }
 
-/* A source's name can take two lines on a phone: it wraps as words do, its rule under each line. */
+/* A source's name can take two lines on a phone: it wraps as words do, a line under each. */
 @media (max-width: 720px) {
   :root[data-v="1"] body:has(.opening, [id="role-story-title"]) .scene__source.scene__source {
-    --under: calc(100% - 9px);
     display: inline;
     padding-block: 11px;
     white-space: normal;
   }
-  :root[data-v="1"][data-link="b"] body:has(.opening, [id="role-story-title"]) .scene__source.scene__source {
+  :root[data-v="1"] body:has(.opening, [id="role-story-title"]) .scene__source.scene__source {
     text-decoration: underline 2px var(--pen-ink, var(--ink));
     text-underline-offset: 5px;
   }
-  :root[data-v="1"][data-link="b"] body:has(.opening, [id="role-story-title"]) .scene__source.scene__source::after {
+  :root[data-v="1"] body:has(.opening, [id="role-story-title"]) .scene__source.scene__source::after {
     content: none;
   }
 }
 
-/* c: no rule at rest. A small drawn mark leads the link, or the arrow it ends in closes it; pointed at or focused, the
-   mark tips like a card being picked and the dark rule draws in. */
-:root[data-v="1"][data-link="c"] {
-  --rest: transparent;
-}
-:root[data-v="1"][data-link="c"] .opening__things {
-  display: inline-block;
-  width: 1em;
-  height: 0.74em;
-  margin-right: 0.16em;
-  vertical-align: -0.04em;
-  overflow: visible;
-}
-:root[data-v="1"] .opening__things rect {
-  stroke: var(--page);
-  stroke-width: 1.3;
-}
-:root[data-v="1"] :is(.opening__things, .opening__pen) {
-  transition: rotate 0.24s var(--spring), translate 0.24s var(--spring);
-}
-:root[data-v="1"][data-link="c"] .opening__to:focus-visible :is(.opening__things, .opening__pen) {
-  rotate: -9deg;
-  translate: 0 -0.06em;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"][data-link="c"] .opening__to:hover :is(.opening__things, .opening__pen) {
-    rotate: -9deg;
-    translate: 0 -0.06em;
-  }
-}
-/* The pen's own green carries BNP Paribas under b: one mark a link. */
-:root[data-v="1"][data-link="b"] .opening__pen {
+/* The stroke's own green carries BNP Paribas: one mark a link. */
+:root[data-v="1"] .opening__pen {
   display: none;
 }
-/* The address ends in no arrow: it takes a small envelope, drawn as Say hello's is. */
-:root[data-v="1"][data-link="c"] body .say-hello__address::before {
-  content: "";
-  display: inline-block;
-  width: 1.15em;
-  height: 0.86em;
-  margin-right: 0.42em;
-  vertical-align: -0.06em;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='1.2' y='1.2' width='21.6' height='15.600' rx='3'/%3E%3Cpath d='M2.400 3l9.600 7 9.600-7'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-}
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back, .opening__things, .opening__pen) {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .scene__source, .story-back) {
     transition: none !important;
   }
 }
@@ -512,19 +426,19 @@
   }
 }
 
-/* ======== Section headings (`?head`) ======== */
+/* ======== Section headings ======== */
 
-/* a: the heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name,
+/* The heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name,
    Where I'm headed's statement and the address step down to prose in ink, so nothing inside a section competes. */
-:root[data-v="1"][data-head="a"] {
+:root[data-v="1"] {
   --heading-gap: 22px;
 }
 @media (max-width: 720px) {
-  :root[data-v="1"][data-head="a"] {
+  :root[data-v="1"] {
     --heading-gap: 18px;
   }
 }
-:root[data-v="1"][data-head="a"] body .section-heading {
+:root[data-v="1"] body .section-heading {
   gap: 14px;
   font-family: var(--serif);
   font-optical-sizing: auto;
@@ -533,19 +447,19 @@
   line-height: 1.15;
   letter-spacing: -0.012em;
 }
-:root[data-v="1"][data-head="a"] body .section-heading__mark {
+:root[data-v="1"] body .section-heading__mark {
   width: 40px;
   height: 30px;
 }
-:root[data-v="1"][data-head="a"] body :is(.plate__name, .headed__lead, .say-hello__address) {
+:root[data-v="1"] body :is(.plate__name, .headed__lead, .say-hello__address) {
   font-size: var(--type-prose);
   letter-spacing: 0;
 }
-:root[data-v="1"][data-head="a"] body .plate__name {
+:root[data-v="1"] body .plate__name {
   font-weight: 500;
   line-height: 1.3;
 }
-:root[data-v="1"][data-head="a"] body .headed__lead {
+:root[data-v="1"] body .headed__lead {
   max-width: 38em;
   line-height: 1.5;
 }
@@ -556,31 +470,6 @@
 }
 :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta.plate__meta, .plate__meta.plate__meta.plate__meta *) {
   color: var(--prose);
-}
-
-/* b: the heading keeps its size and stays at the top left while its section is read, on the page's own ground, which
-   runs the width of the window under it; it leaves with its section. */
-:root[data-v="1"][data-head="b"] body :is(.gallery, .headed, #off-the-clock, .say-hello) .section-heading {
-  position: sticky;
-  top: 14px;
-  z-index: 30;
-  margin-bottom: var(--heading-gap);
-  background: var(--page);
-  border-image: linear-gradient(var(--page), var(--page)) fill 0 / 0 / 14px 100vw 5px;
-}
-/* What scrolls up meets the strip on a soft edge, not a cut. */
-:root[data-v="1"][data-head="b"] body :is(.gallery, .headed, #off-the-clock, .say-hello) .section-heading::after {
-  content: "";
-  position: absolute;
-  top: calc(100% + 5px);
-  right: 0;
-  left: 0;
-  height: 7px;
-  border-image: linear-gradient(var(--page), transparent) fill 0 / 0 / 0 100vw;
-  pointer-events: none;
-}
-:root[data-v="1"][data-head="b"]:has([data-site]) {
-  scroll-padding-top: 64px;
 }
 
 /* ======== The pass's back: a punch card (parts/pass-back.tsx), its words set over the drawn holes ======== */

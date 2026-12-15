@@ -42,33 +42,15 @@ function Line({ runs }: { runs: readonly Run[] }) {
       );
     }
     if (run.mark === "emphasis") {
-      const inner = (
-        <>
-          <ThingsMark />
-          {words(run.text)}
-        </>
-      );
       return (
         <CalmLink key={index} className="opening__own opening__to" href="#things-i-make">
-          {inner}
+          {words(run.text)}
         </CalmLink>
       );
     }
     return <Fragment key={index}>{words(run.text)}</Fragment>;
   });
 }
-
-/**
- * Calm climb prototype, `?link=c`: the mark that carries "products of my own.", as the green pass carries BNP Paribas: the
- * three products as three app tiles, fanned like a hand of cards, in their own colours. Drawn only there (calm-ground.css).
- */
-const ThingsMark = () => (
-  <svg className="opening__things" viewBox="0 0 30 22" aria-hidden="true" focusable="false">
-    <rect className="mark--flowtime" x="15.5" y="3.5" width="13" height="13" rx="3.6" transform="rotate(14 22 10)" />
-    <rect className="mark--argus" x="8.5" y="3.2" width="13.6" height="13.6" rx="3.7" transform="rotate(3 15.3 10)" />
-    <rect className="mark--threshold" x="1.2" y="3.8" width="14.6" height="14.6" rx="4" transform="rotate(-9 8.5 11)" />
-  </svg>
-);
 
 type MenuItem = (typeof siteCopy.menu)[number];
 const menuById = Object.fromEntries(siteCopy.menu.map((item) => [item.id, item])) as Record<MenuItem["id"], MenuItem>;
