@@ -125,7 +125,7 @@ function Paints() {
           <stop offset=".88" stopColor="#5fa39b" stopOpacity=".2" />
           <stop offset="1" stopColor="#2c6b66" stopOpacity=".5" />
         </radialGradient>
-        {/* The coating: a window seen in it, violet where it is thickest and green where it thins. */}
+        {/* The coating: the sky seen in it, violet where it is thickest and green where it thins. */}
         <linearGradient id="tl-coat" gradientUnits="userSpaceOnUse" x1="-60" y1="-50" x2="20" y2="20">
           <stop offset="0" stopColor="#8d6cff" stopOpacity=".05" />
           <stop offset=".3" stopColor="#8a63ee" stopOpacity=".5" />
@@ -193,12 +193,9 @@ function Glass({ part, r, z, deep, coat }: { part: string; r: number; z: number;
         <path d={ring(r, r - 4.2)} fillRule="evenodd" fill="#f3fbf9" fillOpacity=".62" />
         <circle r={r - 0.5} fill="none" stroke="#fff" strokeWidth="1" />
         <circle r={r - 4.4} fill="none" stroke="#37635f" strokeOpacity=".55" strokeWidth=".8" />
-        {/* The window, bowed by the curve, its bars across it; and the same from the far face, small and upside down. */}
-        <g fill={`url(#tl-coat${coat === 1 ? "" : "-2"})`} transform={coat === 1 ? undefined : "rotate(6)"}>
-          <path d="M-58 -14Q-50 -46 -18 -57L-12 -34Q-32 -26 -37 -6Z" />
-          <path d="M-13 -58.6Q4 -62 19 -57L14 -36Q3 -39 -7.6 -36Z" />
-        </g>
-        <Soft d="M34 48Q46 38 51 24L43 20Q38 32 29 40Z" by={1.4} colour="#fff" opacity={0.3} filled />
+        {/* The sky in the coating, bowed by the curve and with no edge of its own; and the same from the far face, small and low. */}
+        <Soft d={`M${at(54, coat === 1 ? 296 : 302)}A54 54 0 0 1 ${at(54, coat === 1 ? 352 : 2)}`} width={7} by={9} colour={`url(#tl-coat${coat === 1 ? "" : "-2"})`} opacity={1.5} />
+        <Soft d={`M${at(56, 122)}A56 56 0 0 1 ${at(56, 146)}`} width={2} by={5} colour="#fff" opacity={0.5} />
         <path d={`M${at(r - 9, 274)}A${r - 9} ${r - 9} 0 0 1 ${at(r - 9, 352)}A${r + 22} ${r + 22} 0 0 0 ${at(r - 9, 274)}Z`} fill="url(#tl-glare)" />
       </Face>
     </Part>

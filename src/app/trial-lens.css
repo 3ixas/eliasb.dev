@@ -275,19 +275,19 @@
   /* How far it reaches, and where on that its ring begins and ends. */
   --s: 120;
   --in: 72%;
-  --out: 83%;
+  --inner: 83%;
   position: absolute;
   top: calc(var(--s) * -1 * var(--u));
   left: calc(var(--s) * -1 * var(--u));
   width: calc(var(--s) * 2 * var(--u));
   height: calc(var(--s) * 2 * var(--u));
   border-radius: 50%;
-  background: radial-gradient(closest-side, transparent calc(var(--in) - 14%), rgb(24 18 22 / 0.42) calc(var(--in) - 5%), rgb(24 18 22 / 0.9) calc(var(--in) + 3%), rgb(24 18 22 / 0.9) calc(var(--out) - 4%), rgb(24 18 22 / 0.4) calc(var(--out) + 5%), transparent 100%);
+  background: radial-gradient(closest-side, transparent calc(var(--in) - 14%), rgb(24 18 22 / 0.42) calc(var(--in) - 5%), rgb(24 18 22 / 0.9) calc(var(--in) + 3%), rgb(24 18 22 / 0.9) calc(var(--inner) - 4%), rgb(24 18 22 / 0.4) calc(var(--inner) + 5%), transparent 100%);
   opacity: 0.003;
 }
 :root[data-v="1"] .tl__shade--rim {
   --in: 62%;
-  --out: 80%;
+  --inner: 80%;
 }
 /* Glass keeps back little but at its edge. */
 :root[data-v="1"] :is(.tl__shade--first, .tl__shade--second) {
@@ -297,12 +297,12 @@
 :root[data-v="1"] .tl__shade--spacer {
   --s: 102;
   --in: 76%;
-  --out: 83%;
+  --inner: 83%;
 }
 :root[data-v="1"] .tl__shade--holds {
   --s: 94;
   --in: 75%;
-  --out: 82%;
+  --inner: 82%;
 }
 :root[data-v="1"] .tl__lever {
   position: absolute;
