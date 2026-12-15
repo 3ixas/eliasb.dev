@@ -1,0 +1,11 @@
+http://127.0.0.1:3645?v=1
+2026-12-15T09:27:23.646Z
+/Users/elias/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+home-390-light motion: 11 files, page 8240px
+home-390-light reduced: 11 files, page 8240px
+home-390-dark motion: 11 files, page 8240px
+home-390-dark reduced: 11 files, page 8240px
+home-1440-light motion: 10 files, page 7412px
+home-1440-light reduced: 9 files, page 6636px
+bnp-390-light motion: 8 files, page 5526px
+bnp-390-light reduced: 8 files, page 5526px
