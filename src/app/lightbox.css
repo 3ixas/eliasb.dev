@@ -46,7 +46,7 @@
 }
 /* It turns over only once the films have run out of it, and they run in again as it turns back. */
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--joveen {
-  --out: clamp(0, calc(var(--rv, 0) / 0.34), 1);
+  --away: clamp(0, calc(var(--rv, 0) / 0.34), 1);
   --over: clamp(0, calc((var(--rv, 0) - 0.3) / 0.7), 1);
 }
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--joveen > .turn__front {
@@ -63,7 +63,7 @@
   transform: perspective(1800px) rotateY(calc((var(--over) - 1) * 180deg));
 }
 :root[data-v="1"] .plate__pic--joveen[data-open] .lb__run {
-  translate: calc(var(--out) * 150vw);
+  translate: calc(var(--away) * 150vw);
 }
 :root[data-v="1"] .plate__pic--joveen[data-open] .lb__curl {
   scale: calc(1 - clamp(0, calc(var(--rv, 0) / 0.1), 1)) 1;
@@ -90,6 +90,7 @@
   /* Its frame's three thin lengths, and the deeper one at its foot that carries the switch. */
   --rail: 3.5cqi;
   --foot: 5.7cqi;
+  --high: 73cqi;
   /* A film's frame, the film's height (its picture, and a band of holes and print either side), and where each lies. */
   --f: 25cqi;
   --tall: calc(var(--f) * 0.8604);
@@ -506,15 +507,18 @@
 :root[data-v="1"] .lb__grip[data-held] {
   cursor: grabbing;
 }
-/* Ringed round the glass they cross, on white: the day's cobalt, by day and by night. */
+/* Ringed round the whole glass they cross, clear of every word on it; on white, so the day's cobalt by night too. */
 :root[data-v="1"] .lb__grip:focus-visible::after {
   content: "";
   position: absolute;
-  inset: -4px auto -4px calc(var(--rail) + 7cqi + 3px);
-  width: calc(100cqi - var(--rail) * 2 - 6px);
-  border-radius: 4px;
-  outline: 3px solid #2443d6;
-  box-shadow: 0 0 0 5px rgb(255 255 255 / 0.85);
+  top: calc(var(--rail) - var(--film-0) + 4px);
+  left: calc(var(--rail) + 7cqi + 4px);
+  width: calc(100cqi - var(--rail) * 2 - 8px);
+  height: calc(var(--high) - var(--rail) - var(--foot) - 8px);
+  border-radius: 2px;
+  --cobalt: #2443d6;
+  outline: 2px solid var(--cobalt);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
 }
 :root[data-v="1"] .lb__switch {
   position: absolute;
@@ -536,7 +540,7 @@
   outline: none;
 }
 :root[data-v="1"] .lb__switch:focus-visible .lb__rocker {
-  outline: 2px solid light-dark(#2443d6, #a9b8ff);
+  outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
 /* A neon beside it, in a drilled hole. */
@@ -599,6 +603,7 @@
   :root[data-v="1"] .lb {
     --rail: 4.2cqi;
     --foot: 11cqi;
+    --high: 124.5cqi;
     --f: 42cqi;
     --film-0: 14.6cqi;
     --film-1: 62.4cqi;
@@ -744,6 +749,10 @@
 }
 
 @media (forced-colors: active) {
+  /* A picture, and its words are ink on white glass: it keeps its own colours, its rings' too. */
+  :root[data-v="1"] .lb--front {
+    forced-color-adjust: none;
+  }
   :root[data-v="1"] .xcard {
     background: Canvas;
     color: CanvasText;

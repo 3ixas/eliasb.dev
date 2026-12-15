@@ -77,9 +77,16 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
       ? { fill: "both", timeline: new Timeline({ subject: row, axis: "block" }), rangeStart: `cover ${at.start}px`, rangeEnd: `cover ${at.start + at.length}px` }
       : { fill: "both", duration: SPAN };
     running = parts.flatMap(({ frames, elements }) => elements.map((element) => element.animate(frames, timing)));
-    if (Timeline) return;
-    running.forEach((animation) => animation.pause());
-    place();
+    if (!Timeline) {
+      running.forEach((animation) => animation.pause());
+      place();
+    }
+    // The newest animation wins, so what is held whole is held again over the new lot, at once.
+    if (!holds.length) return;
+    drop(holds);
+    holds = [];
+    hold();
+    holds.forEach((animation) => animation.finish());
   };
 
   // Focus: one more animation over each part, from wherever the scroll has it to its own style, and back when it leaves.

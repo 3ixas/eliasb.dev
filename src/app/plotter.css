@@ -387,12 +387,20 @@
    ring keeps the day's cobalt: the night's is 2.2:1 on it. The outline is forced colours' own. */
 :root[data-v="1"] .sheet__calliper:focus-visible {
   --cobalt: #2443d6;
-  outline: 2px solid transparent;
-  outline-offset: 3px;
+  outline: none;
   filter: drop-shadow(1.5px 0 var(--cobalt)) drop-shadow(-1.5px 0 var(--cobalt)) drop-shadow(0 1.5px var(--cobalt)) drop-shadow(0 -1.5px var(--cobalt));
 }
 :root[data-v="1"] .sheet__calliper:focus-visible .sheet__beam {
   filter: none;
+}
+/* Forced colours drop the silhouette, so there it takes the plain ring. */
+@media (forced-colors: active) {
+  :root[data-v="1"] .sheet__calliper:focus-visible {
+    --cobalt: Highlight;
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+    filter: none;
+  }
 }
 /* Its own soft shadow would be ringed too. */
 :root[data-v="1"] .sheet__calliper:focus-visible .sheet__jaw [filter="url(#pl-soft)"] {
