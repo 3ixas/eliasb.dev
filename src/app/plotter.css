@@ -82,6 +82,7 @@
 /* Pressed, the sheet itself turns over; its button is the same press for the keyboard, ringed round the sheet. */
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle:is([aria-expanded]) {
   top: 0;
+  transform: none;
   right: 0;
   left: auto !important;
   width: var(--sheet-w);
@@ -379,9 +380,11 @@
   height: 100%;
   overflow: visible;
 }
+/* The paper is white by day and by night, so its ring keeps the day's cobalt: the night's is 2.2:1 on it. */
 :root[data-v="1"] .sheet__calliper:focus-visible {
+  --cobalt: #2443d6;
   outline: 2px solid var(--cobalt);
-  outline-offset: 4px;
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
@@ -441,6 +444,15 @@
     --jaw: 88px;
     --fold: 0.54;
   }
+  :root[data-v="1"] .sheet__rail {
+    width: 10px;
+    margin-left: 6px;
+  }
+  :root[data-v="1"] .sheet__pen {
+    width: 36px;
+    height: 30px;
+    margin: -15px 0 0 -18px;
+  }
   :root[data-v="1"] .sheet__clip {
     width: 27%;
   }
@@ -468,6 +480,7 @@
   color: var(--paper-ink);
   opacity: 0.22;
   filter: blur(0.4px);
+  transform: scaleX(-1);
 }
 :root[data-v="1"] .slip {
   position: absolute;
@@ -576,32 +589,11 @@
 }
 @media (max-width: 720px) {
   :root[data-v="1"] .slip {
-    top: 1%;
-    left: 3%;
-    width: 94%;
-    padding: 22px 10px 8px;
+    top: 4%;
+    left: 4%;
+    width: 90%;
+    padding: 36px 14px 16px;
     rotate: 0.8deg;
-    line-height: 1.12;
-  }
-  :root[data-v="1"] .slip__h {
-    margin-bottom: 0.3em;
-    padding-bottom: 0.3em;
-  }
-  /* On a phone the five phases take two columns, so the slip stays on the sheet. */
-  :root[data-v="1"] .slip__phases {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 10px;
-  }
-  :root[data-v="1"] .slip__phases li {
-    min-height: 21px;
-  }
-  :root[data-v="1"] .slip__box {
-    width: 26px;
-    height: 16px;
-  }
-  :root[data-v="1"] .slip__labels {
-    margin-top: 0.4em;
-    gap: 0;
   }
   :root[data-v="1"] .sheet__readout :is(dt, dd) {
     padding-inline: 0.42em;
