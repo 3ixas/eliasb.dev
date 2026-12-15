@@ -44,7 +44,7 @@ function run(gate: Gate, k: number, from: number, until: number): Track[] {
 const OUT = 0.003;
 const strike = (name: string, steps: readonly (readonly [number, number])[]) => part(name, steps.map(([at, opacity]) => ({ at, opacity })));
 
-const ROUND = { from: 0.84, half: 0.875, until: 0.91 };
+const ROUND = { from: 0.78, half: 0.815, until: 0.85 };
 /** Half the ring at a time: a window turning about the ring's middle, and the ring in it turned back as much. */
 const sweep = (side: "near" | "far", from: number, until: number): Track[] => [
   part(`sweep-${side}`, [{ at: from, transform: "rotate(0deg)" }, { at: until, transform: "rotate(180deg)" }]),
@@ -58,12 +58,12 @@ export function buildLightbox(row: HTMLElement, box: HTMLElement, gate: Gate, se
       tracks: [
         strike("ends", [[0.25, OUT], [0.26, 0.7], [0.272, 0.12], [0.296, 0.12], [0.306, 1], [0.39, 1], [0.42, OUT]]),
         strike("light", [[0.3, OUT], [0.31, 0.5], [0.328, 0.14], [0.35, 0.2], [0.361, 0.86], [0.379, 0.62], [0.405, 1]]),
-        ...run(gate, 0, 0.34, 0.81),
-        ...run(gate, 1, 0.38, 0.85),
+        ...run(gate, 0, 0.34, 0.75),
+        ...run(gate, 1, 0.38, 0.79),
         ...sweep("near", ROUND.from, ROUND.half),
         ...sweep("far", ROUND.half, ROUND.until),
-        part("write", [{ at: 0.9, transform: "translateX(-100%)" }, { at: 0.97, transform: "translateX(0%)" }]),
-        part("written", [{ at: 0.9, transform: "translateX(100%)" }, { at: 0.97, transform: "translateX(0%)" }]),
+        part("write", [{ at: 0.84, transform: "translateX(-100%)" }, { at: 0.91, transform: "translateX(0%)" }]),
+        part("written", [{ at: 0.84, transform: "translateX(100%)" }, { at: 0.91, transform: "translateX(0%)" }]),
       ],
       // From its top edge coming up at the foot of the screen to the box standing a little above the middle of it.
       range: () => ({ start: 0, length: Math.max(window.innerHeight * 0.7, (window.innerHeight + box.offsetHeight) / 2 + 50) }),
