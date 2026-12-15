@@ -61,7 +61,7 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
-  const held = useRef<{ x: number; y: number; fromX: number; fromY: number; angle: number; minutes: number; way: 1 | -1; winding: boolean } | null>(null);
+  const held = useRef<{ x: number; y: number; fromX: number; fromY: number; angle: number; minutes: number; way: 1 | -1; winding: boolean; middle: boolean; lastX: number } | null>(null);
   const turned = useRef(false);
   const shown = useRef(timer.minutes);
   const show = useRef<(minutes: number, earns: number) => void>(() => {});
@@ -168,7 +168,7 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
     const x = edge + width / 2;
     const y = top + height / 2;
     const onKnob = Math.hypot(event.clientX - x, event.clientY - y) < (width / 2) * KNOB;
-    held.current = { x, y, fromX: event.clientX, fromY: event.clientY, angle: Math.atan2(event.clientY - y, event.clientX - x), minutes: shown.current, way: onKnob ? 1 : -1, winding: false };
+    held.current = { x, y, fromX: event.clientX, fromY: event.clientY, angle: Math.atan2(event.clientY - y, event.clientX - x), minutes: shown.current, way: onKnob ? 1 : -1, winding: false, middle: false, lastX: event.clientX };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const turn = (event: PointerEvent<HTMLDivElement>) => {
@@ -192,9 +192,11 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
     }
     const dx = event.clientX - grip.x;
     const dy = event.clientY - grip.y;
-    if (Math.hypot(dx, dy) < DEAD) return;
     const angle = Math.atan2(dy, dx);
-    const by = Math.atan2(Math.sin(angle - grip.angle), Math.cos(angle - grip.angle));
+    // Across the very middle an angle means nothing, so there a drag to the right winds as one over the top would.
+    const by = Math.hypot(dx, dy) < DEAD || grip.middle ? (event.clientX - grip.lastX) / DEAD : Math.atan2(Math.sin(angle - grip.angle), Math.cos(angle - grip.angle));
+    grip.middle = Math.hypot(dx, dy) < DEAD;
+    grip.lastX = event.clientX;
     grip.angle = angle;
     // At either stop there is no slack: turning back answers at once.
     grip.minutes = within(kind, grip.minutes + (grip.way * by * 180) / Math.PI / DEGREES);

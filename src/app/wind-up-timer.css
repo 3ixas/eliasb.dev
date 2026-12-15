@@ -23,6 +23,11 @@
   margin-top: 18px;
 }
 
+/* Its words stand over the timer and not beside a picture, so they start on their row's own line. */
+:root[data-v="1"] body .things .plate--f .plate__text {
+  padding-top: 0;
+}
+
 /* ---- Its row: under its words and off centre, with room to rise more slowly than the page ---- */
 
 :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
