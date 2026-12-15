@@ -1,16 +1,21 @@
 import type { CSSProperties } from "react";
-import { rng } from "@/components/site/hand";
+import { CORD } from "@/components/site/string-ink";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /*
- * Argus Risk's swing tags, the drawn parts (calm climb, crafted objects): a brushed-steel rail on two screwed mounts, a
- * tag's card with its gummed ring, the string that ties it to the rail, and, behind them, the wiring card that hangs
- * from the same rail. All drawn in SVG and CSS; the print is live text (swing-tags.tsx). Styles and the build in
+ * Argus Risk's swing tags, the drawn parts (calm climb, crafted objects): a brushed-steel rail on two screwed mounts, the
+ * two faces of a tag's card, its knot and its shadow, and, behind them, the wiring card that hangs from the same rail.
+ * Drawn in SVG and CSS; the print is live text (swing-tags.tsx), the strings are painted (string-ink.ts). Styles in
  * swing-tags.css. Shown only under the calm variant.
  */
 
 const { back } = thingsPictures.argus;
-const r2 = (value: number) => Math.round(value * 100) / 100;
+
+const noise = (id: string, frequency: string, seed: number, ink: string) =>
+  `<filter id='${id}' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='3' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='${ink}'/></filter>`;
+const FIBRE = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>${noise("f", ".03 .34", 6, "0 0 0 0 .36 0 0 0 0 .3 0 0 0 0 .18 0 0 0 -2.2 1.16")}${noise("g", ".62", 3, "0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 -2.4 1.2")}<rect width='300' height='300' filter='url(#f)' opacity='.15'/><rect width='300' height='300' filter='url(#g)' opacity='.34'/></svg>`,
+)}`;
 
 /* ---- The rail ---- */
 
@@ -52,6 +57,7 @@ function Mount({ end }: { end: "left" | "right" }) {
 export function SteelRail() {
   return (
     <div className="sw__rail" aria-hidden="true">
+      <span className="sw__bar-cast" />
       <span className="sw__bar" />
       <Mount end="left" />
       <Mount end="right" />
@@ -85,11 +91,37 @@ export function SwingDefs() {
           <path d="M0 .6H30M0 2.1H30M0 3.9H30" stroke="#fff" strokeOpacity=".5" strokeWidth=".35" />
           <path d="M0 1.3H30M0 3H30" stroke="#3a3d43" strokeOpacity=".3" strokeWidth=".35" />
         </pattern>
-        <linearGradient id="sw-card" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fcfaf3" />
-          <stop offset=".6" stopColor="#f6f2e7" />
-          <stop offset="1" stopColor="#ece6d7" />
+        <linearGradient id="sw-cream" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fdfbf4" />
+          <stop offset=".55" stopColor="#f7f2e6" />
+          <stop offset="1" stopColor="#ebe4d3" />
         </linearGradient>
+        <linearGradient id="sw-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#86aefc" />
+          <stop offset=".55" stopColor="#749ff8" />
+          <stop offset="1" stopColor="#648fec" />
+        </linearGradient>
+        <linearGradient id="sw-raking" x1="0" y1="0" x2="1" y2=".5">
+          <stop offset="0" stopColor="#fff" stopOpacity=".95" />
+          <stop offset=".6" stopColor="#fff" stopOpacity=".5" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".15" />
+        </linearGradient>
+        <linearGradient id="sw-nickel" x1=".1" y1="0" x2=".9" y2="1">
+          <stop offset="0" stopColor="#f5f6f7" />
+          <stop offset=".35" stopColor="#b4b7bd" />
+          <stop offset=".62" stopColor="#75787f" />
+          <stop offset="1" stopColor="#dfe1e4" />
+        </linearGradient>
+        {/* Uncoated stock: its fibres and flecks. */}
+        <pattern id="sw-fibre" width="150" height="150" patternUnits="userSpaceOnUse">
+          <image width="150" height="150" href={FIBRE} />
+        </pattern>
+        <filter id="sw-near" x="-30%" y="-20%" width="160%" height="140%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <filter id="sw-far" x="-30%" y="-20%" width="160%" height="140%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
         <filter id="sw-blur" x="-60%" y="-20%" width="220%" height="140%">
           <feGaussianBlur stdDeviation="1.3" />
         </filter>
@@ -98,60 +130,124 @@ export function SwingDefs() {
   );
 }
 
-/* ---- A tag's card ---- */
+/* ---- A tag: its card's two faces, its knot and its shadow ---- */
 
-/** The card's own units: it is stretched to its print, so nothing on it but its edge is drawn in them. */
-const CARD = { w: 184, h: 300, chamfer: 21 };
+/** The card in its own units: 200 to its width. Its corners are cut at the top, and its string goes through the hole. */
+const CARD = { w: 200, h: 322, cut: 28, hole: 27 };
+const { w: W, h: H, cut: CUT, hole: HOLE } = CARD;
+const OUTLINE = `M${CUT} 0H${W - CUT}L${W} ${CUT}V${H - 2.5}Q${W} ${H} ${W - 2.5} ${H}H2.5Q0 ${H} 0 ${H - 2.5}V${CUT}Z`;
+const BORE = 7.2;
+const PUNCHED = `M${W / 2 - BORE} ${HOLE}a${BORE} ${BORE} 0 1 0 ${BORE * 2} 0a${BORE} ${BORE} 0 1 0 ${-BORE * 2} 0Z`;
 
-/** The card's outline, cut corners at the top, its edges torn a hair unevenly where the thick stock was pressed out. */
-function deckled(seed: number) {
-  const random = rng(seed);
-  const { w, h, chamfer } = CARD;
-  const corners = [[chamfer, 0], [w - chamfer, 0], [w, chamfer], [w, h], [0, h], [0, chamfer]];
-  const points = corners.flatMap(([x1, y1], index) => {
-    const [x2, y2] = corners[(index + 1) % corners.length];
-    const steps = Math.max(3, Math.round(Math.hypot(x2 - x1, y2 - y1) / 5));
-    return Array.from({ length: steps }, (_, k) => {
-      const rough = k ? 0.6 : 0.2;
-      return [x1 + ((x2 - x1) * k) / steps + (random() - 0.5) * rough, y1 + ((y2 - y1) * k) / steps + (random() - 0.5) * rough];
-    });
-  });
-  return `M${points.map(([x, y]) => `${r2(x)} ${r2(y)}`).join("L")}Z`;
+/** A line pressed into the stock with no ink: its far lip in shade, its near one catching the light. */
+function Pressed({ d }: { d: string }) {
+  return (
+    <g fill="none" strokeWidth=".9">
+      <path d={d} stroke="#fff" strokeOpacity=".75" transform="translate(.5 .9)" />
+      <path d={d} stroke="#3d3318" strokeOpacity=".3" />
+    </g>
+  );
 }
 
-/** A tag's thick uncoated card: the stock's side showing at its foot and right, its face, its fibres and its lit edge. */
-export function TagCard({ seed }: { seed: number }) {
-  const edge = deckled(seed);
+/** The string's loop, from its knot over the card's top and into the hole. */
+function Loop({ lean }: { lean: 1 | -1 }) {
+  const d = `M${W / 2 + lean * 1.4} -7C${W / 2 + lean * 3.6} 6 ${W / 2 + lean * 3.2} 16 ${W / 2 + lean * 0.4} ${HOLE + 1}`;
   return (
-    <svg className="sw__card" viewBox={`0 0 ${CARD.w} ${CARD.h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d={edge} fill="#a99f88" transform="translate(1.5 2.1)" />
-      <path d={edge} fill="#d8cfba" transform="translate(.9 1.3)" />
-      <path d={edge} fill="url(#sw-card)" />
-      <path d={edge} fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1" transform="translate(.5 .6)" />
-      <path d={edge} fill="none" stroke="#8d8167" strokeOpacity=".4" strokeWidth=".5" />
+    <>
+      <path d={d} fill="none" stroke="#2c2308" strokeOpacity=".26" strokeWidth="3.4" transform="translate(2.2 2.6)" />
+      <Cord d={d} w={2.9} />
+      {/* Where it goes through, it goes into the dark. */}
+      <path d={`M${W / 2 - BORE + 0.6} ${HOLE - 3}A${BORE - 0.4} ${BORE - 0.4} 0 0 1 ${W / 2 + BORE - 0.6} ${HOLE - 3}`} fill="none" stroke="#17120a" strokeOpacity=".34" strokeWidth="1.6" />
+    </>
+  );
+}
+
+/**
+ * One face of a tag's card: two-ply stock, cream on its front and Argus's blue on its reverse, a fibre patch and a nickel
+ * eyelet round a hole that is cut right through, a frame pressed in with no ink, and the string's loop going in.
+ */
+export function CardFace({ side }: { side: "front" | "back" }) {
+  const front = side === "front";
+  const frame = `M${CUT + 2.5} 7H${W - CUT - 2.5}L${W - 7} ${CUT + 3.5}V${H - 7}H7V${CUT + 3.5}Z`;
+  return (
+    <svg className="sw__card" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+      {/* The two plies at its foot, seen from a little below. */}
+      <path d={OUTLINE + PUNCHED} fillRule="evenodd" fill={front ? "#3f6bc9" : "#b9ad90"} transform="translate(0 3.4)" />
+      <path d={OUTLINE + PUNCHED} fillRule="evenodd" fill={front ? "#c9bea3" : "#4a78d8"} transform="translate(0 1.8)" />
+      <path d={OUTLINE + PUNCHED} fillRule="evenodd" fill={front ? "url(#sw-cream)" : "url(#sw-blue)"} />
+      <path d={OUTLINE + PUNCHED} fillRule="evenodd" fill="url(#sw-fibre)" opacity={front ? 1 : 0.75} />
+      <path d={OUTLINE} fill="none" stroke="#fff" strokeOpacity={front ? 0.95 : 0.5} strokeWidth="1.1" transform="translate(.55 .6)" />
+      <path d={OUTLINE} fill="none" stroke={front ? "#7d7052" : "#1d3f8c"} strokeOpacity=".42" strokeWidth=".6" />
+      <Pressed d={frame} />
+      {/* The patch that keeps the hole from tearing, and the eyelet closed through it. */}
+      <g fillRule="evenodd">
+        <path d={`M${W / 2 - 18.5} ${HOLE}a18.5 18.5 0 1 0 37 0a18.5 18.5 0 1 0 -37 0Z${PUNCHED}`} fill="#3a2f14" opacity=".22" transform="translate(.8 1.3)" />
+        <path d={`M${W / 2 - 18} ${HOLE}a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z${PUNCHED}`} fill={front ? "#5a8df5" : "#f3ecdb"} />
+        <path d={`M${W / 2 - 18} ${HOLE}a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z${PUNCHED}`} fill="url(#sw-fibre)" />
+      </g>
+      <circle cx={W / 2} cy={HOLE} r="17.6" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".7" />
+      <circle cx={W / 2 + 0.5} cy={HOLE + 1} r="9.8" fill="none" stroke="#141008" strokeOpacity=".4" strokeWidth="5.4" />
+      <circle cx={W / 2} cy={HOLE} r="9.6" fill="none" stroke="url(#sw-nickel)" strokeWidth="5" />
+      <circle cx={W / 2} cy={HOLE} r="12" fill="none" stroke="#33363c" strokeOpacity=".7" strokeWidth=".5" />
+      <path d={`M${W / 2 - 9.4} ${HOLE + 1}A9.6 9.6 0 0 1 ${W / 2 + 4} ${HOLE - 8.7}`} fill="none" stroke="#fff" strokeOpacity=".95" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx={W / 2} cy={HOLE} r="7.1" fill="none" stroke="#22252a" strokeOpacity=".85" strokeWidth=".8" />
+      <Loop lean={front ? 1 : -1} />
+    </svg>
+  );
+}
+
+/** The card's shape in one flat colour, for the light and the dark that cross its face as it turns. */
+export function CardWash({ kind }: { kind: "dark" | "lit" }) {
+  return (
+    <svg className="sw__card" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+      <path d={OUTLINE + PUNCHED} fillRule="evenodd" fill={kind === "dark" ? "#171106" : "url(#sw-raking)"} />
+    </svg>
+  );
+}
+
+/** The card's two-ply edge: down its sides and along its cut corners. */
+export const CARD_EDGES = ["left", "right", "cut-left", "cut-right"] as const;
+
+/** The card's shadow on the wall behind: close and soft, or further off and softer. */
+export function CardCast({ far = false }: { far?: boolean }) {
+  return (
+    <svg className={far ? "sw__shade sw__shade--far" : "sw__shade"} viewBox="-50 -50 300 422" aria-hidden="true" focusable="false">
+      <path d={OUTLINE} fill="#000" filter={far ? "url(#sw-far)" : "url(#sw-near)"} />
     </svg>
   );
 }
 
 /* ---- The string ---- */
 
-/** One length of waxed cotton: its shade, its body, its twist and the light along it. */
+/** One length of waxed cotton: its edge, its body, its plies and the light along it. */
 function Cord({ d, w = 2.3 }: { d: string; w?: number }) {
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} stroke="#7d7259" strokeWidth={w + 0.8} />
-      <path d={d} stroke="#ece3cd" strokeWidth={w} />
-      <path d={d} stroke="#9d9174" strokeWidth={w} strokeLinecap="butt" strokeDasharray=".7 1.7" strokeOpacity=".75" />
-      <path d={d} stroke="#fffdf4" strokeOpacity=".75" strokeWidth={w * 0.26} transform="translate(-.5 -.2)" />
+      <path d={d} stroke={CORD.edge} strokeWidth={w + 0.9} />
+      <path d={d} stroke={CORD.body} strokeWidth={w} />
+      <path d={d} stroke={CORD.ply} strokeWidth={w} strokeLinecap="butt" strokeDasharray=".6 1.5" strokeOpacity=".7" />
+      <path d={d} stroke={CORD.light} strokeOpacity=".85" strokeWidth={w * 0.26} transform="translate(-.6 -.2)" />
     </g>
   );
 }
 
-/**
- * The string, 40 × 110 with the rail's middle at y 10 and the tag's hole at (20, 100): a loop over the rail, knotted on
- * itself above the tag with two tails, its lower loop through the hole. `behind` is what passes behind the tag.
- */
-export function TagString({ behind = false }: { behind?: boolean }) {
+/** The knot above the card: three turns round both strands, drawn up tight, and its two cut ends. */
+export function TagKnot() {
+  return (
+    <svg className="sw__knot" viewBox="-20 -24 40 44" aria-hidden="true" focusable="false">
+      <Cord d="M-3.4 -2C-7.6 1 -10.6 5.4 -11.6 11.6" w={2.3} />
+      <Cord d="M3.4 -2.6C8 -.4 11.4 3.4 13.2 8.8" w={2.3} />
+      <path d="M-12.8 11.2L-13.8 15.4M-11.7 11.8L-12 16.2M-10.6 11.5L-10 15.2M12.2 8.9L12.4 13M13.3 8.9L14.6 12.8M14.2 8.3L16.6 11.4" stroke={CORD.body} strokeWidth=".8" strokeLinecap="round" />
+      <ellipse cx=".8" cy="-5" rx="6.6" ry="9" fill="#2a2008" opacity=".3" />
+      {[-11.6, -7.6, -3.6, 0.2].map((y, k) => (
+        <Cord key={y} d={`M-4.4 ${y + 1.7}C-1.6 ${y + 2.5} 2.2 ${y + 0.5} 4.4 ${y - 1.5}`} w={k === 0 || k === 3 ? 3.2 : 3.6} />
+      ))}
+    </svg>
+  );
+}
+
+/** Both strands of a string hanging still over the rail, for the wiring card: 40 x 110, its knot at (20, 71). */
+function TagString({ behind = false }: { behind?: boolean }) {
   return (
     <svg className={behind ? "sw__string sw__string--behind" : "sw__string"} viewBox="0 0 40 110" aria-hidden="true" focusable="false">
       {behind ? (
@@ -162,17 +258,13 @@ export function TagString({ behind = false }: { behind?: boolean }) {
         </>
       ) : (
         <>
-          {/* Over the rail's top and down its front. */}
           <Cord d="M23.2 5C21.4 2.6 17.4 3 16.8 8C16.6 30 17.6 52 19.4 68" />
           <Cord d="M18.8 73C14.6 80 14.8 92 19 99.4" />
-          {/* An overhand knot, and its two cut ends. */}
           <Cord d="M17.6 73.4C13.4 75.4 10.6 79.6 10.4 85.6" w={1.9} />
           <Cord d="M22.8 73C26.8 74.6 29.4 77.8 30.6 82.4" w={1.9} />
-          <path d="M9.4 85.2L8.8 88.4M10.4 85.6L10.4 89M11.3 85.4L12 88.2M30 82.2L30 85.2M30.8 82.4L32 85.2M31.4 81.8L33.4 84" stroke="#b9ad90" strokeWidth=".55" strokeLinecap="round" />
-          <ellipse cx="20.2" cy="71.4" rx="5.4" ry="4.6" fill="#6f654d" opacity=".5" transform="translate(.5 .9)" />
-          <Cord d="M15.8 72.6C16.4 68.4 22.6 67 24.8 70" w={2.6} />
-          <Cord d="M16 71C17.6 75.4 23.4 75.6 25 71.6" w={2.6} />
-          <Cord d="M18.2 68.4C20.6 70 22 72.4 22 75" w={2.4} />
+          {[64.6, 67.6, 70.6, 73.4].map((y) => (
+            <Cord key={y} d={`M16.6 ${y + 1.2}C18.6 ${y + 1.8} 21.6 ${y + 0.4} 23.4 ${y - 1}`} w={2.6} />
+          ))}
         </>
       )}
     </svg>

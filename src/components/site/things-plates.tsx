@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { useArgusPrices } from "@/components/site/argus-prices";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useArgusPrices, type ArgusTick } from "@/components/site/argus-prices";
 import { GlassJar } from "@/components/site/glass-jar";
 import { JarAnswer } from "@/components/site/jar-answer";
 import type { JarArt } from "@/components/site/jar-layers";
 import { PriceTick } from "@/components/site/price-tick";
-import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
+import { SwingTags, type SwingTagArt, type SwingTagsHandle } from "@/components/site/swing-tags";
 import { WindUpTimer } from "@/components/site/wind-up-timer";
 import { useJar } from "@/components/site/use-jar";
 import { useTimer } from "@/components/site/use-timer";
@@ -16,7 +16,7 @@ import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unreal
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
-import { calmVariant } from "@/components/parts/calm";
+import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 
 /*
  * Things I make's working parts (DESIGN.md "Pictures"; Take D 5): Threshold's link that builds a part at a time, Argus
@@ -175,16 +175,25 @@ export function LinkKeys({ style }: { style: CSSProperties }) {
  * came from and that price's age. The ages count while the stream is on screen, and stop once every tick is stale
  * (Argus's rule: older than 5 seconds). New event brings the next price for the oldest, which runs in fresh, and says so.
  * The case study's picture keeps the same prices (argus-prices.ts). Under the calm variant the same prices print on swing
- * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks are not shown.
+ * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks are not shown: their ages begin once the tags have
+ * opened or been touched, and a new price is said once it has printed.
  */
 export function ArgusStream({ art }: { art: SwingTagArt }) {
   const box = useRef<HTMLDivElement>(null);
-  const { ticks, newEvent: nextPrice } = useArgusPrices(box);
+  const tags = useRef<SwingTagsHandle>(null);
+  const variant = useCalmVariant();
+  const [opened, setOpened] = useState(false);
+  const { ticks, newEvent: nextPrice } = useArgusPrices(box, null, opened || variant === 0);
   const [said, setSaid] = useState("");
 
-  const newEvent = () => {
+  const say = (next: ArgusTick) => setSaid(argusCopy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
+  const newEvent = (event: MouseEvent) => {
     const next = nextPrice();
-    setSaid(argusCopy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
+    if (variant === 0) return say(next);
+    // The key is worked, not pressed through to the picture behind it.
+    event.stopPropagation();
+    setOpened(true);
+    tags.current?.bring(next);
   };
 
   return (
@@ -203,7 +212,7 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
           );
         })}
       </ul>
-      <SwingTags ticks={ticks} {...art} />
+      <SwingTags ref={tags} ticks={ticks} next={nextPrice} said={say} opened={() => setOpened(true)} art={art} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
           {argusCopy.newEvent}

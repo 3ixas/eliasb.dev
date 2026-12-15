@@ -18,9 +18,9 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /**
  * The prices held, ageing while `box` is on screen and an age on show still counts: a fresh price's, or the one named by
- * `open` past stale. `newEvent` brings the next price for the oldest and returns it.
+ * `open` past stale, and never before `awake`. `newEvent` brings the next price for the oldest, or for the one named, and returns it.
  */
-export function useArgusPrices(box: RefObject<HTMLElement | null>, open: string | null = null) {
+export function useArgusPrices(box: RefObject<HTMLElement | null>, open: string | null = null, awake = true) {
   const [held, setHeld] = useState<readonly Held[]>(() => argusPositions.map(({ age, ...position }) => ({ ...position, at: -age, round: 0 })));
   const [clock, setClock] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -36,15 +36,15 @@ export function useArgusPrices(box: RefObject<HTMLElement | null>, open: string 
 
   const ticks = held.map((tick) => shown(tick, clock));
 
-  const ageing = seen && ticks.some((tick) => !isStale(tick.age) || tick.symbol === open);
+  const ageing = awake && seen && ticks.some((tick) => !isStale(tick.age) || tick.symbol === open);
   useEffect(() => {
     if (!ageing) return;
     const timer = window.setInterval(() => setClock((now) => now + 1), 1000);
     return () => window.clearInterval(timer);
   }, [ageing]);
 
-  const newEvent = (): ArgusTick => {
-    const last = oldest(held);
+  const newEvent = (symbol?: string): ArgusTick => {
+    const last = held.find((tick) => tick.symbol === symbol) ?? oldest(held);
     const price = Math.round(last.price * (1 + priceSteps[step.current++ % priceSteps.length]) * 100) / 100;
     const next = { ...last, price, at: clock, round: step.current };
     setHeld(held.map((tick) => (tick.symbol === last.symbol ? next : tick)));

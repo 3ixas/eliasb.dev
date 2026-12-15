@@ -8,7 +8,7 @@
  */
 import type { CaseStudySlug } from "../projects.ts";
 import { caseStudies } from "./case-studies.ts";
-import { formatUsd, usdPer, unrealisedUsd, type ArgusPosition } from "./argus-provenance.ts";
+import { numberName, sumText, type ArgusPosition } from "./argus-provenance.ts";
 import { breakSeconds } from "./flowtime-break.ts";
 import { calculator } from "./threshold-answer.ts";
 import { calculateMonthly, calculateUpfront, pounds, totalsScenario } from "./threshold-calculator.ts";
@@ -91,18 +91,15 @@ const thresholdFinds = {
 
 /* ---- Argus Risk ---- */
 
-/** "120 × (182.40 − 171.20) × 1.00 = +$1,344": the sum an open number comes from, in Argus's own shapes. */
-const sum = (position: Pick<ArgusPosition, "quantity" | "price" | "cost" | "currency">) =>
-  `${position.quantity.toLocaleString("en-GB")} × (${position.price.toFixed(2)} − ${position.cost.toFixed(2)}) × ${usdPer[position.currency].toFixed(2)} = ${formatUsd(unrealisedUsd(position))}`;
-
 const argus = {
   object: { look: "Look behind the Argus Risk picture", back: "Turn back the Argus Risk picture" },
   /** Each number's name: "AAPL, +$1,344". */
-  number: (symbol: string, value: string) => `${symbol}, ${value}`,
+  number: numberName,
   back: {
     heading: "The maths is plain functions.",
-    sum,
-    description: (position: ArgusPosition) => `${position.symbol}: ${sum(position)}. ${caseStudyStory.illustrative}.`,
+    /** The sum an open number comes from, in Argus's own shapes. */
+    sum: sumText,
+    description: (position: ArgusPosition) => `${position.symbol}: ${sumText(position)}. ${caseStudyStory.illustrative}.`,
   },
   sets: { event: "Every change is an event.", fresh: "Freshness sits next to the value." },
   finds: { speed: "up to 60 times speed", latency: "under 500 ms" },

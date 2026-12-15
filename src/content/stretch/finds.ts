@@ -23,11 +23,11 @@ export type FindKey = (typeof finds)[number]["key"];
 export const findKeys: readonly FindKey[] = finds.map(({ key }) => key);
 
 /**
- * The finds there are under the calm variant: BNP Paribas's sheet, Joveen's lightbox, Optegra's lens, Threshold's jar and
- * Flowtime's timer are worked by hand and turn over by a press on themselves, so their chip, stopwatch, eye, key and
- * tomato are not there to find, and nothing counts them.
+ * The finds there are under the calm variant: BNP Paribas's sheet, Joveen's lightbox, Optegra's lens, Threshold's jar,
+ * Argus Risk's tags and Flowtime's timer are worked by hand and turn over by a press on themselves, so their chip,
+ * stopwatch, eye, key, hourglass and tomato are not there to find, and nothing counts them.
  */
-const worked: readonly FindKey[] = ["chip", "stopwatch", "eye", "key", "tomato"];
+const worked: readonly FindKey[] = ["chip", "stopwatch", "eye", "key", "hourglass", "tomato"];
 export const calmFindKeys: readonly FindKey[] = findKeys.filter((key) => !worked.includes(key));
 
 /** An object's name, as its picture's subject gives it: "Look behind the Joveen picture", and once turned, the way back. */
@@ -37,12 +37,12 @@ export const objectName = (subject: string, open: boolean) => (open ? `Turn back
 export const objectNames = (subject: string) => ({ look: objectName(subject, false), back: objectName(subject, true) });
 
 /** Read when an object is found for the first time this visit: "Found the chip. 1 of 7." or, the last, "All 7 found." */
-export const foundLine = (name: string, count: number, all: number = finds.length) => `Found the ${name}. ${count >= all ? `All ${all} found.` : `${count} of ${all}.`}`;
+export const foundLine = (name: string, count: number, all: number = finds.length) => `Found the ${name}. ${count >= all && all > 1 ? `All ${all} found.` : `${count} of ${all}.`}`;
 
 /** The receipt (DESIGN.md "The homepage, in order" 7): one line above Say hello that keeps the visit's count. */
 export const receiptCopy = {
   paths: (count: string) => `This visit: ${count} paths priced`,
-  found: (count: number, all: number = finds.length) => (count === 0 ? `${all} to find` : count >= all ? `All ${all} found` : `${count} of ${all} found`),
+  found: (count: number, all: number = finds.length) => (count === 0 ? `${all} to find` : count >= all && all > 1 ? `All ${all} found` : `${count} of ${all} found`),
   flags: (count: string) => `${count} flags flipped`,
   seed: "New seed",
 } as const;

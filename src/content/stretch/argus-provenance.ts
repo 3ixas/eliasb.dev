@@ -56,6 +56,24 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 /** "+$1,344" or "−$365", with a true minus sign. */
 export const formatUsd = (value: number) => usd.format(Math.round(value)).replace("-", "−");
 
+/** The parts of the sum a number comes from, as Argus works it out: 120, 182.40, 171.20, 1.00 and +$1,344. */
+export const sumParts = (position: Pick<ArgusPosition, "quantity" | "price" | "cost" | "currency">) => ({
+  quantity: position.quantity.toLocaleString("en-GB"),
+  price: position.price.toFixed(2),
+  cost: position.cost.toFixed(2),
+  rate: usdPer[position.currency].toFixed(2),
+  value: formatUsd(unrealisedUsd(position)),
+});
+
+/** "120 × (182.40 − 171.20) × 1.00 = +$1,344": the sum on one line. */
+export const sumText = (position: Parameters<typeof sumParts>[0]) => {
+  const { quantity, price, cost, rate, value } = sumParts(position);
+  return `${quantity} × (${price} − ${cost}) × ${rate} = ${value}`;
+};
+
+/** A number's name: "AAPL, +$1,344". */
+export const numberName = (symbol: string, value: string) => `${symbol}, ${value}`;
+
 /** "182.40 USD". */
 export const priceText = ({ price, currency }: Pick<ArgusPosition, "price" | "currency">) => `${price.toFixed(2)} ${currency}`;
 

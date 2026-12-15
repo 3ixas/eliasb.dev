@@ -11,7 +11,7 @@ import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
 import { NotebookBack } from "@/components/site/savings-jar-parts";
 import { jarArt } from "@/components/site/jar-layers";
-import { SteelRail, SwingDefs, TagCard, TagString, WiringCard } from "@/components/site/swing-tags-parts";
+import { CARD_EDGES, CardCast, CardFace, CardWash, SteelRail, SwingDefs, TagKnot, WiringCard } from "@/components/site/swing-tags-parts";
 import { timerArt } from "@/components/site/timer-layers";
 import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
@@ -140,7 +140,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
 
 /* ---- Argus Risk ---- */
 
-/** The calm variant's rail, cards and string, drawn here so the stream's script carries none of them. */
+/** The calm variant's rail and the parts of a tag, drawn here so the stream's script carries none of them. */
 const swingTagArt = {
   rail: (
     <>
@@ -148,8 +148,14 @@ const swingTagArt = {
       <SteelRail />
     </>
   ),
-  cards: [4, 17, 29].map((seed) => <TagCard key={seed} seed={seed} />),
-  string: { behind: <TagString behind />, front: <TagString /> },
+  front: <CardFace side="front" />,
+  back: <CardFace side="back" />,
+  dark: <CardWash kind="dark" />,
+  lit: <CardWash kind="lit" />,
+  knot: <TagKnot />,
+  near: <CardCast />,
+  far: <CardCast far />,
+  edges: CARD_EDGES,
 };
 
 export function ArgusPlate(show: PlateShow) {
@@ -161,6 +167,7 @@ export function ArgusPlate(show: PlateShow) {
         className="plate__pic plate__pic--argus plate__pic--crafted"
         under="argus"
         object="hourglass"
+        engine
         names={objectNames(entry.name)}
         ms={1000}
         handle={{ "--x": "calc(4% - 2px)", "--y": "calc(8% - 4px)", "--r": "14deg" } as CSSProperties}
