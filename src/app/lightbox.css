@@ -614,6 +614,10 @@
 
 /* ---- The back: the underside, the cross-section card taped to it ---- */
 
+/* Turned over, its feet point at you. */
+:root[data-v="1"] .lb--back .lb__foot {
+  display: none;
+}
 /* Lying on its glass, its light still gets out all round. */
 .plate__pic--joveen[data-unlit] .lb--back .lb__glow {
   display: none;

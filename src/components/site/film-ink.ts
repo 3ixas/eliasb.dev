@@ -267,7 +267,7 @@ export function paintFilm(canvas: HTMLCanvasElement, shot: HTMLImageElement, loa
   on.fillRect(0, 0, length, tall);
   for (let x = frame * 0.5, k = 0; x < length; x += frame * (k % 2 ? 2.3 : 1.7), k++) {
     const wide = frame * (0.34 + (k % 3) * 0.1);
-    const wave = on.createLinearGradient(x, 0, x + wide, wide * 0.1);
+    const wave = on.createLinearGradient(x, 0, x + wide, 0);
     const strong = lit ? 0.07 : 0.15;
     wave.addColorStop(0, "rgb(255 255 255 / 0)");
     wave.addColorStop(0.45, `rgb(255 255 255 / ${strong})`);
