@@ -118,4 +118,8 @@ My reading: the 12-run allowance is lifted; runs continue one at a time under th
 
 **Board 4 answers (Elias):** objects "Build all six (Recommended)"; surface "A · On the ground (Recommended)". So the panels go and with them the full/pale field switch; each object carries its subject's colour in its own materials. Build order: BNP Paribas first (with the surface change), then one object per run.
 
+## Checkpoint 5 (14 December 2026)
+
+Preview: https://eliasb-pn8cllvx8-elias-projects-6b28dac4.vercel.app/?v=1 (commit `094694be`). Elias: "Yes, carry on (Recommended)". BNP's plotter sheet and Joveen's lightbox set the standard; Optegra, Threshold, Argus Risk and Flowtime follow, one run each, then checkpoint 6.
+
 ## Routing
