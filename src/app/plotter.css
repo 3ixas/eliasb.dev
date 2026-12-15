@@ -153,8 +153,8 @@
   /* How long a jaw of the calliper is, from its point to the end of its pad. */
   --jaw: 140px;
   /* What its wires are made of, over paper and page alike. */
-  --wire: light-dark(#0b6a45, #16a36c);
-  --lit: light-dark(#8fd6b4, #b8f5d8);
+  --wire: light-dark(#0b6a45, #12955f);
+  --lit: light-dark(#8fd6b4, #9fe8c6);
   perspective: 1900px;
   perspective-origin: 50% 40%;
   touch-action: pan-y;
@@ -226,13 +226,12 @@
   flex-wrap: wrap;
   align-self: flex-start;
   margin: 0;
-  border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
+  padding: 0 0 1px 1px;
 }
 :root[data-v="1"] .sheet__readout > div {
   display: flex;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  margin: 0 0 -1px -1px;
+  border: 1px solid var(--rule);
 }
 :root[data-v="1"] .sheet__readout :is(dt, dd) {
   margin: 0;
@@ -309,9 +308,10 @@
   position: absolute;
   left: 0;
   width: 83%;
-  height: 4px;
-  margin-top: -2px;
-  background: linear-gradient(light-dark(#6f8f80, #fff), light-dark(#0c1a14, #f3fff9) 40%);
+  height: 5px;
+  margin-top: -2.5px;
+  /* Dark against the paper, with a lit edge that carries it over a dark page. */
+  background: linear-gradient(light-dark(#8fa79b, #fff) 30%, #0c1a14 50%);
 }
 :root[data-v="1"] .sheet__price {
   position: absolute;
@@ -433,10 +433,10 @@
     display: block;
   }
   :root[data-v="1"] .sheet--front {
-    --desk-x: -4;
-    --desk-y: 2;
-    --desk-scale: 0.66;
-    --jaw: 92px;
+    --desk-x: -3;
+    --desk-y: -16;
+    --desk-scale: 0.7;
+    --jaw: 88px;
   }
   :root[data-v="1"] .sheet__clip {
     width: 27%;
@@ -470,7 +470,7 @@
   position: absolute;
   top: 6%;
   left: 7%;
-  width: min(58%, 420px);
+  width: min(64%, 520px);
   padding: clamp(18px, 4.4cqi, 30px) clamp(14px, 3cqi, 22px) clamp(16px, 3.6cqi, 26px);
   background:
     linear-gradient(#00965e, #00965e) 0 0 / 100% clamp(6px, 1.4cqi, 10px) no-repeat,
@@ -478,7 +478,7 @@
   box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.16), 0 10px 18px -8px rgb(20 40 30 / 0.3);
   rotate: 1.2deg;
   font-family: var(--sans);
-  font-size: clamp(13px, 2.1cqi, 14px);
+  font-size: clamp(13px, 2cqi, 16px);
   line-height: 1.25;
 }
 :root[data-v="1"] .slip__h {
@@ -486,7 +486,7 @@
   padding-bottom: 0.55em;
   border-bottom: 1px solid var(--paper-ink, #0b6a45);
   font-family: var(--serif);
-  font-size: clamp(15px, 2.9cqi, 19px);
+  font-size: clamp(15px, 2.9cqi, 23px);
   line-height: 1.2;
   color: #0c1a14;
 }
@@ -500,7 +500,7 @@
   display: grid;
   grid-template-columns: 1.4em 1fr auto;
   align-items: center;
-  min-height: clamp(26px, 5.6cqi, 34px);
+  min-height: clamp(26px, 5.6cqi, 44px);
   border-bottom: 1px solid rgb(11 106 69 / 0.3);
 }
 :root[data-v="1"] .slip__n {
@@ -510,8 +510,8 @@
 :root[data-v="1"] .slip__box {
   position: relative;
   display: block;
-  width: clamp(34px, 7.4cqi, 48px);
-  height: clamp(22px, 4.8cqi, 30px);
+  width: clamp(34px, 7.4cqi, 60px);
+  height: clamp(22px, 4.8cqi, 37px);
   border: 1px solid rgb(11 106 69 / 0.35);
 }
 :root[data-v="1"] .slip__ink {

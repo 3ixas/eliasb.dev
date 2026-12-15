@@ -133,8 +133,8 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.76, opacity: 1 },
         ]),
         part("clip", [
-          { at: 0.64, transform: "translateY(-120%) rotate(-9deg)", opacity: 0, ease: "cubic-bezier(.5,0,.8,.6)" },
-          { at: 0.69, transform: "translateY(-70%) rotate(-7deg)", opacity: 1, ease: "cubic-bezier(.5,0,.8,.5)" },
+          { at: 0.64, transform: "translateY(-42%) rotate(-11deg)", opacity: 0, ease: "cubic-bezier(.5,0,.8,.6)" },
+          { at: 0.69, transform: "translateY(-26%) rotate(-8deg)", opacity: 1, ease: "cubic-bezier(.5,0,.8,.5)" },
           { at: 0.755, transform: "translateY(0%) rotate(0deg)", opacity: 1 },
         ]),
         part("calliper", [

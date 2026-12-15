@@ -74,7 +74,7 @@ export function PlotterSheet({ description, art }: { description: string; art: S
     const label = find(".sheet__price");
     const taut = find(".sheet__taut");
     const table = find(".sheet__readout");
-    const values = [...table.querySelectorAll<HTMLElement>("dd")];
+    const values = [...table.querySelectorAll("dd")].map((value) => value.firstChild as Text);
     const slider = find('[role="slider"]');
     const jaws = { high: find('[data-jaw="high"]'), low: find('[data-jaw="low"]') };
     const rail = find(".sheet__rail");
@@ -111,8 +111,9 @@ export function PlotterSheet({ description, art }: { description: string; art: S
       jaws.low.style.transform = `translateY(${at(reading.low).toFixed(2)}px)`;
       label.style.transform = `translateY(${at(reading.price).toFixed(2)}px)`;
       const texts = readout(reading);
+      // The words are changed where they stand: a node taken out and put back has the whole page's styles worked out again.
       texts.forEach((text, k) => {
-        if (values[k].textContent !== text) values[k].textContent = text;
+        if (values[k].data !== text) values[k].data = text;
       });
       slider.setAttribute("aria-valuetext", texts[2]);
     };

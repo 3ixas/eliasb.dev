@@ -84,9 +84,10 @@ function penLine({ context, x, y }: Stage, { run, reading }: Plot, pen: number, 
 }
 
 /** The many, from one step to another: each walk its own faint line, so they gather where most of them go. */
-function many({ context, x, y }: Stage, { run, reading }: Plot, from: number, to: number) {
+function many({ context, plotW, x, y }: Stage, { run, reading }: Plot, from: number, to: number) {
   const stride = run.walks.length / DRAWN;
-  context.globalAlpha = 0.13;
+  // The smaller the plot, the closer they lie, and the fainter each has to be.
+  context.globalAlpha = 0.13 * Math.min(1, 0.4 + plotW / 1000);
   context.lineWidth = 0.75;
   context.globalCompositeOperation = "destination-over";
   for (let k = 0; k < DRAWN; k++) {
@@ -103,9 +104,20 @@ function many({ context, x, y }: Stage, { run, reading }: Plot, from: number, to
   context.globalAlpha = 1;
 }
 
-/** One price, dashed, from today to part of the way across. */
+/** One price, dashed, from today to part of the way across, with the paper left clear about it so it leads. */
 function price({ context, plotW, y }: Stage, { reading }: Plot, from: number, to: number) {
-  context.lineWidth = 1.6;
+  const ink = context.strokeStyle;
+  context.globalCompositeOperation = "destination-out";
+  context.globalAlpha = 0.82;
+  context.lineWidth = 5.5;
+  context.beginPath();
+  context.moveTo(from * plotW, y(reading.meanHeight));
+  context.lineTo(to * plotW, y(reading.meanHeight));
+  context.stroke();
+  context.globalCompositeOperation = "source-over";
+  context.globalAlpha = 1;
+  context.strokeStyle = "#08301f";
+  context.lineWidth = 2;
   context.setLineDash([7, 5]);
   context.lineDashOffset = from * plotW;
   context.lineCap = "butt";
@@ -115,6 +127,7 @@ function price({ context, plotW, y }: Stage, { reading }: Plot, from: number, to
   context.stroke();
   context.setLineDash([]);
   context.lineCap = "round";
+  context.strokeStyle = ink;
 }
 
 /** The whole run in ink. */
