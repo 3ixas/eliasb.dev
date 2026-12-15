@@ -4,6 +4,7 @@ import Image from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useArgusPrices } from "@/components/site/argus-prices";
 import { PriceTick } from "@/components/site/price-tick";
+import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
 import { FocusDial } from "@/components/site/work-dials";
 import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
@@ -160,9 +161,10 @@ export function LinkKeys({ style }: { style: CSSProperties }) {
  * The stream: Argus's illustrative positions hang on it as price ticks, each with the number it priced, the price it
  * came from and that price's age. The ages count while the stream is on screen, and stop once every tick is stale
  * (Argus's rule: older than 5 seconds). New event brings the next price for the oldest, which runs in fresh, and says so.
- * The case study's picture keeps the same prices (argus-prices.ts).
+ * The case study's picture keeps the same prices (argus-prices.ts). Under the calm variant the same prices print on swing
+ * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks are not shown.
  */
-export function ArgusStream() {
+export function ArgusStream({ art }: { art: SwingTagArt }) {
   const box = useRef<HTMLDivElement>(null);
   const { ticks, newEvent: nextPrice } = useArgusPrices(box);
   const [said, setSaid] = useState("");
@@ -188,6 +190,7 @@ export function ArgusStream() {
           );
         })}
       </ul>
+      <SwingTags ticks={ticks} {...art} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
           {argusCopy.newEvent}

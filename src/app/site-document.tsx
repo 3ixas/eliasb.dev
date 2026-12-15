@@ -14,6 +14,7 @@ import "./plotter.css";
 import "./lightbox.css";
 import "./trial-lens.css";
 import "./jar.css";
+import "./swing-tags.css";
 import "./crafted.css";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.

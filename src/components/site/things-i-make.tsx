@@ -10,6 +10,7 @@ import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
 import { SavingsJar } from "@/components/site/savings-jar";
 import { GlassJar, NotebookBack } from "@/components/site/savings-jar-parts";
+import { SteelRail, SwingDefs, TagCard, TagString, WiringCard } from "@/components/site/swing-tags-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
@@ -134,13 +135,25 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
 
 /* ---- Argus Risk ---- */
 
+/** The calm variant's rail, cards and string, drawn here so the stream's script carries none of them. */
+const swingTagArt = {
+  rail: (
+    <>
+      <SwingDefs />
+      <SteelRail />
+    </>
+  ),
+  cards: [4, 17, 29].map((seed) => <TagCard key={seed} seed={seed} />),
+  string: { behind: <TagString behind />, front: <TagString /> },
+};
+
 export function ArgusPlate(show: PlateShow) {
   const entry = show.project;
   const shot = entry.screenshot!;
   return (
     <article className="plate plate--e" id={entry.slug}>
       <Turnable
-        className="plate__pic plate__pic--argus"
+        className="plate__pic plate__pic--argus plate__pic--crafted"
         under="argus"
         object="hourglass"
         names={objectNames(entry.name)}
@@ -149,10 +162,15 @@ export function ArgusPlate(show: PlateShow) {
         front={
           <>
             <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 80vw, (max-width: 1024px) 84vw, 400px" loading={show.eager ? "eager" : undefined} />
-            <ArgusStream />
+            <ArgusStream art={swingTagArt} />
           </>
         }
-        back={<Drawn part="argus" />}
+        back={
+          <>
+            <Drawn part="argus" />
+            <WiringCard />
+          </>
+        }
       />
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />
