@@ -4,7 +4,7 @@
  * matter: its colours are the same in both themes, as the pass's are.
  *
  * Its build reads --a, scrubbed both ways: the sheet slides up (0 to 0.3), the clip drops on (0.25 to 0.45), the pen
- * plots (0.4 to 0.85, in script) and the readout and stamp print last (0.85 to 1).
+ * plots (0.4 to 0.85, in script) and the readout prints last (0.85 to 1).
  */
 
 .sheet,
@@ -115,32 +115,6 @@
 :root[data-v="1"] .sheet[data-plotting] .sheet__readout dd {
   background: linear-gradient(rgb(11 106 69 / 0.4), rgb(11 106 69 / 0.4)) 0.6em 72% / calc(100% - 1.2em) 1px no-repeat;
   color: transparent;
-}
-
-/* "Illustrative", stamped where the plot is empty (below Today, before the paths spread): a ruled box in uneven ink, a
-   little off square, pressed on after the print. */
-:root[data-v="1"] .sheet__stamp {
-  position: absolute;
-  z-index: 2;
-  bottom: clamp(30px, 8cqi, 46px);
-  left: 1.5%;
-  margin: 0;
-  padding: 0.34em 0.7em 0.3em;
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  outline: 1px solid currentColor;
-  outline-offset: -5px;
-  background: #f7f5ee;
-  color: #0a6040;
-  font-size: clamp(13px, 2.2cqi, 15px);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.3 0 0 0 2.05'/%3E%3C/filter%3E%3Crect width='220' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-size: 100% 100%;
-  opacity: var(--s4, 1);
-  scale: calc(1 + (1 - var(--s4, 1)) * 0.18);
-  rotate: -6deg;
 }
 
 :root[data-v="1"] .sheet__plot {
@@ -353,7 +327,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] :is(.sheet--front, .sheet__readout, .sheet__stamp) {
+  :root[data-v="1"] :is(.sheet--front, .sheet__readout) {
     opacity: 1;
     translate: none;
     scale: none;
@@ -372,7 +346,7 @@
   :root[data-v="1"] .sheet__paper {
     filter: none;
   }
-  :root[data-v="1"] :is(.sheet__readout, .sheet__stamp, .sheet__axis, .sheet__price, .slip) {
+  :root[data-v="1"] :is(.sheet__readout, .sheet__axis, .sheet__price, .slip) {
     background: Canvas;
     color: CanvasText;
   }

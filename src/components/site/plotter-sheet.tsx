@@ -135,12 +135,12 @@ function plot(canvas: HTMLCanvasElement, run: Simulation, stats: Stats, p: numbe
 
 /**
  * BNP Paribas's plotter sheet (calm climb, crafted objects): the engine's run plotted in green ink on an A4 sheet under a
- * bulldog clip, its readout a small ruled table printed on the sheet and "Illustrative" stamped on it. The sheet slides
- * up, the clip drops on, the pen plots as --a rises (scrolling up un-draws it) and the readout and stamp print last;
+ * bulldog clip, its readout a small ruled table printed on the sheet. The sheet slides up, the clip drops on, the pen
+ * plots as --a rises (scrolling up un-draws it) and the readout prints last;
  * Run again plots a new run a pen line at a time and prints its own figures. With reduced motion the sheet is whole.
  * Runs only under the variant: there BnpSimulation leaves the page and this, the one engine, registers Run again.
  */
-export function PlotterSheet({ description, mark, children }: { description: string; mark: string; children: ReactNode }) {
+export function PlotterSheet({ description, children }: { description: string; children: ReactNode }) {
   const engine = useContext(EngineContext);
   const sheet = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -289,7 +289,6 @@ export function PlotterSheet({ description, mark, children }: { description: str
             </div>
           ))}
         </dl>
-        <p className="sheet__stamp">{mark}</p>
         <div className="sheet__plot">
           <canvas ref={canvas} role="img" aria-label={description} />
           <span className="sheet__price" aria-hidden="true">

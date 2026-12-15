@@ -94,7 +94,7 @@ function BnpPlate() {
                 <p className="readout-mark">{bnp.simulation.mark}</p>
                 {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
                 <PlotterDefs />
-                <PlotterSheet description={bnp.simulation.description} mark={bnp.simulation.mark}>
+                <PlotterSheet description={bnp.simulation.description}>
                   <SheetPaper />
                   <BulldogClip />
                 </PlotterSheet>
