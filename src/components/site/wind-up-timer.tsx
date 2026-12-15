@@ -27,10 +27,8 @@ const within = (minutes: number) => Math.min(focusRange.max, Math.max(focusRange
  */
 export function WindUpTimer({ focus, rest, wound, wind, art }: { focus: number; rest: number; wound: boolean; wind: (minutes: number) => void; art: Readonly<Record<"body" | "print" | "pointer" | "glare" | "ribs", ReactNode>> }) {
   const held = useRef<{ x: number; y: number; angle: number; minutes: number; from: number } | null>(null);
-  const set = (minutes: number) => {
-    const next = within(Math.round(minutes));
-    if (next !== focus) wind(next);
-  };
+  // Always passed on: `focus` here may be a render behind a fast hand.
+  const set = (minutes: number) => wind(within(Math.round(minutes)));
 
   const hold = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;

@@ -81,6 +81,7 @@ function Shell({ id }: { id: string }) {
         <path d="M-84 140C-88 166 -100 182 -112 191.5H112C100 182 88 166 84 140Z" fill={`url(#${id}-foot)`} />
         <path d="M-84 140C-88 166 -100 182 -112 191.5H112C100 182 88 166 84 140Z" fill={`url(#${id}-under)`} />
         <rect x="-115" y="190.6" width="230" height="6.4" rx="2.6" fill={`url(#${id}-glide)`} />
+        <path d="M-84 140C-88 166 -100 182 -112 191.5M84 140C88 166 100 182 112 191.5" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="1.3" />
         <path d="M-112 191.6H112" stroke="#fff5d0" strokeOpacity=".6" strokeWidth=".7" />
         {/* The shell's own thickness, turned away from the light, then its domed front. */}
         <circle cx="2.4" cy="3.4" r={SHELL} fill="#0d0907" />
