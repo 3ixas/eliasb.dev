@@ -135,6 +135,12 @@
 :root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice, .wt__at, .wt__turns) {
   transform-style: preserve-3d;
 }
+/* Drawn once, at their full size, and only moved from then on: never drawn again as the timer steps back or leans. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__turns) {
+    will-change: transform;
+  }
+}
 :root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__beats) {
   transform-origin: 50% 45.5%;
 }
