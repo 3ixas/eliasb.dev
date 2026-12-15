@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useArgusPrices } from "@/components/site/argus-prices";
 import { PriceTick } from "@/components/site/price-tick";
 import { SwingTags, type SwingTagArt } from "@/components/site/swing-tags";
 import { WindUpTimer } from "@/components/site/wind-up-timer";
+import type { TimerArt } from "@/components/site/wind-up-timer-parts";
 import { FocusDial } from "@/components/site/work-dials";
 import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
@@ -242,7 +243,7 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
  * The dial in the picture, at the plate's minutes. Under the calm variant the same minutes are wound on a desk timer
  * (wind-up-timer.tsx), drawn from `art`, and the dial is not shown.
  */
-export function FlowtimeDial({ art }: { art: ComponentProps<typeof WindUpTimer>["art"] }) {
+export function FlowtimeDial({ art }: { art: TimerArt }) {
   const state = useContext(FocusContext);
   const focus = state?.focus ?? session;
   const rest = breakMinutes(focus);
