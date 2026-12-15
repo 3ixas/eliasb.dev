@@ -23,6 +23,12 @@
 }
 
 :root[data-v="1"] .lb {
+  /* The frame, top to bottom: brushed mid-grey aluminium on the pale ground, dark aluminium on the dark one. */
+  --alu-1: light-dark(#f1f2f3, #55555d);
+  --alu-2: light-dark(#b9bcc0, #2c2c33);
+  --alu-3: light-dark(#a5a8ad, #26262c);
+  --alu-4: light-dark(#8b8e94, #1c1c21);
+  --alu-5: light-dark(#5f6267, #0d0d10);
   position: relative;
   display: block;
   aspect-ratio: 244 / 162;
@@ -36,6 +42,21 @@
 :root[data-v="1"] .lb--front {
   opacity: clamp(0, calc(var(--l1) * 2.5), 1);
   translate: 0 calc((1 - var(--l1)) * 48px);
+}
+
+/* The frame's finish: its brushing (light mode only), the bright bevel round its edge, and the plate underneath. */
+:root[data-v="1"] .lb__brush {
+  opacity: 0.22;
+}
+:root[data-v="1"] .lb__bevel {
+  stroke: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.24));
+}
+:root[data-v="1"] .lb__plate {
+  fill: light-dark(#9a9da2, #202026);
+}
+:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .lb__brush,
+:root[data-v="1"][data-theme="dark"] .lb__brush {
+  opacity: 0;
 }
 
 /* Switched on: the diffuser brightens, its grid shows faintly through, the lamp lights. */

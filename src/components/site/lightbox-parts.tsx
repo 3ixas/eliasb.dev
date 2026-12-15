@@ -5,7 +5,8 @@ import { passRecords } from "@/content/stretch/staff-pass";
 import { workPictures } from "@/content/stretch/work-pictures";
 
 /*
- * Joveen's lightbox (calm climb, crafted objects): a slim lightbox, dark aluminium round a glowing opal diffuser, on
+ * Joveen's lightbox (calm climb, crafted objects): a slim lightbox, aluminium round a glowing opal diffuser (brushed
+ * mid-grey in light mode, dark in dark mode: the frame's colours are lightbox.css's, --alu-*), on
  * rubber feet with its cord, and two cut strips of 35 mm film laid on it, five frames each, printed with the page
  * loading: blank, then its skeleton, then whole by the sixth frame, which is ringed in red grease pencil with its figure
  * written beside it. All drawn in SVG at the lightbox's own millimetres; the frames are crops of the page's own
@@ -151,10 +152,9 @@ function LightboxDefs() {
   return (
     <defs>
       <linearGradient id="lb-alu" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#55555d" />
-        <stop offset=".06" stopColor="#2c2c33" />
-        <stop offset=".92" stopColor="#1c1c21" />
-        <stop offset="1" stopColor="#0d0d10" />
+        {["0", ".05", ".4", ".92", "1"].map((offset, index) => (
+          <stop key={offset} offset={offset} style={{ stopColor: `var(--alu-${index + 1})` }} />
+        ))}
       </linearGradient>
       <radialGradient id="lb-opal" cx=".5" cy=".42" r=".78">
         <stop offset="0" stopColor="#ffffff" />
@@ -181,6 +181,12 @@ function LightboxDefs() {
       </filter>
       <filter id="lb-ground" x="-20%" y="-60%" width="140%" height="220%">
         <feGaussianBlur stdDeviation="4" />
+      </filter>
+      {/* Brushed: fine streaks along the frame, light and dark. */}
+      <filter id="lb-brush" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".02 1.9" numOctaves="2" seed="4" />
+        <feColorMatrix values="0 0 0 0 .16  0 0 0 0 .17  0 0 0 0 .19  0 0 0 -2 1.15" />
+        <feComposite in2="SourceGraphic" operator="in" />
       </filter>
       <filter id="lb-grain" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="3" />
@@ -227,7 +233,8 @@ export function Lightbox() {
           ))}
           <rect width={BOX.w} height={BOX.h} rx="5" fill="url(#lb-alu)" />
           <rect width={BOX.w} height={BOX.h} rx="5" filter="url(#lb-grain)" opacity=".1" />
-          <rect x=".4" y=".4" width={BOX.w - 0.8} height={BOX.h - 0.8} rx="4.6" fill="none" stroke="#fff" strokeOpacity=".24" strokeWidth=".45" />
+          <rect className="lb__brush" width={BOX.w} height={BOX.h} rx="5" filter="url(#lb-brush)" />
+          <rect className="lb__bevel" x=".4" y=".4" width={BOX.w - 0.8} height={BOX.h - 0.8} rx="4.6" fill="none" strokeWidth=".45" />
           {/* The diffuser: grey opal when off, lit from behind when on, with its faint ruled grid. */}
           <rect x={LIT.x} y={LIT.y} width={LIT.w} height={LIT.h} rx="1.4" fill="#c4c7c4" />
           <rect className="lb__on" x={LIT.x} y={LIT.y} width={LIT.w} height={LIT.h} rx="1.4" fill="url(#lb-opal)" />
@@ -268,7 +275,7 @@ export function LightboxBack() {
       <svg className="lb__art" viewBox="-6 -6 244 162" aria-hidden="true" focusable="false">
         <ellipse cx={BOX.w / 2} cy={BOX.h + 3} rx={BOX.w / 2 + 2} ry="5" fill="#000" opacity=".28" filter="url(#lb-ground)" />
         <rect width={BOX.w} height={BOX.h} rx="5" fill="url(#lb-alu)" />
-        <rect x="4" y="4" width={BOX.w - 8} height={BOX.h - 8} rx="3" fill="#202026" />
+        <rect x="4" y="4" width={BOX.w - 8} height={BOX.h - 8} rx="3" className="lb__plate" />
         <rect x="4" y="4" width={BOX.w - 8} height={BOX.h - 8} rx="3" filter="url(#lb-grain)" opacity=".08" />
         {[
           [14, 12],
