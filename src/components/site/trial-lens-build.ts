@@ -1,5 +1,5 @@
 import { assemble, type Pose, type Track } from "@/components/parts/assembly-engine";
-import { focusAt, STOPS, type Stop } from "@/components/site/trial-lens-state";
+import { focusAt, type Stop } from "@/components/site/trial-lens-state";
 
 /*
  * How Optegra's trial lens comes together (calm climb): it stands apart over its print along one axis, in three-quarter
@@ -18,10 +18,10 @@ const ELEMENTS = [
   { part: "spacer", out: 216, dark: 0.34 },
   { part: "second", out: 306, dark: 0.2 },
   { part: "rim", out: 424, dark: 0.46 },
-  { part: "holds", out: 546, dark: 0.36 },
+  { part: "holds", out: 532, dark: 0.36 },
 ] as const;
 /** The middle of that line, which is what stands over the middle of the print. */
-const MIDDLE = 268;
+const MIDDLE = 272;
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -61,6 +61,10 @@ function pose(t: number, { along, unit, scale: small, spread, off }: Bench) {
   return { tilt, lean, scale, x, y, a, turned, apart, lift: 130 * (1 - smooth(between(t, 0.5, LANDS))) };
 }
 
+/** Too little to see, and enough that the browser has a layer ready before it is wanted. */
+const READY = 0.003;
+const seen = (opacity: number) => Math.max(READY, opacity);
+
 const PLACES = 64;
 const sampled = (part: string, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: PLACES + 1 }, (_, k) => ({ at: k / PLACES, ...poseAt(k / PLACES) })) });
 const px = (value: number) => `${value.toFixed(2)}px`;
@@ -90,15 +94,15 @@ export function lensTracks(bench: Bench): Track[] {
         const z = out * apart * home(t, index) * bench.unit * scale;
         const high = Math.max(0, z * Math.cos(lean) + lift * bench.unit * scale + 6);
         const grown = scale * (1 + high / 2600);
-        const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.14)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.34)})`;
-        return { transform: `${fall} rotate(${bench.along}deg) scale(${(grown * Math.cos(lean)).toFixed(4)}, ${grown.toFixed(4)}) rotate(${-bench.along}deg)`, opacity: dark * (1 - between(t, LANDS - 0.12, LANDS)) };
+        const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.06)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.34)})`;
+        return { transform: `${fall} rotate(${bench.along}deg) scale(${(grown * Math.cos(lean)).toFixed(4)}, ${grown.toFixed(4)}) rotate(${-bench.along}deg)`, opacity: seen(dark * (1 - between(t, LANDS - 0.12, LANDS))) };
       }),
     ]),
-    { part: "lies", keys: [{ at: LANDS - 0.14, opacity: 0 }, { at: LANDS, opacity: 1 }] },
-    { part: "takes", keys: [{ at: LANDS - 0.1, opacity: 0 }, { at: LANDS - 0.01, opacity: 1 }] },
+    { part: "lies", keys: [{ at: LANDS - 0.14, opacity: READY }, { at: LANDS, opacity: 1 }] },
+    { part: "takes", keys: [{ at: LANDS - 0.1, opacity: READY }, { at: LANDS - 0.01, opacity: 1 }] },
     sampled("swing", (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
     sampled("still", (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
-    sampled("focus", (t) => ({ opacity: bench.stop === "after" ? focusAt(STOPS.after * swung(t)) : 1 })),
+    sampled("focus", (t) => ({ opacity: bench.stop === "after" ? seen(focusAt(swung(t))) : 1 })),
   ];
 }
 

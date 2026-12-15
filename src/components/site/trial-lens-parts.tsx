@@ -83,6 +83,17 @@ function Body({ r: full, hole: opening, z, deep, caps, metal, knurl }: Wall & { 
   ));
 }
 
+/**
+ * A stroke with no hard edge, laid in widening passes: `by` units softer either side. A blur would look the same and cost
+ * the frame the lens first shows on.
+ */
+function Soft({ d, width = 0, by, colour, opacity, filled = false }: { d: string; width?: number; by: number; colour: string; opacity: number; filled?: boolean }) {
+  const passes = 6;
+  return Array.from({ length: passes }, (_, k) => (
+    <path key={k} d={d} fill={filled ? colour : "none"} fillOpacity={(opacity / passes).toFixed(3)} stroke={colour} strokeOpacity={(opacity / passes).toFixed(3)} strokeWidth={r2(width + (by * 2 * k) / (passes - 1))} strokeLinecap="round" strokeLinejoin="round" />
+  ));
+}
+
 const Part = ({ part, children }: { part: string; children: ReactNode }) => (
   <div className="tl__p" data-part={part}>
     {children}
@@ -147,12 +158,6 @@ function Paints() {
           <stop offset=".8" stopColor="#a3a7ac" />
           <stop offset="1" stopColor="#6f7378" />
         </linearGradient>
-        <filter id="tl-soft" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="1.1" />
-        </filter>
-        <filter id="tl-cast" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="4" />
-        </filter>
       </defs>
     </svg>
   );
@@ -164,14 +169,14 @@ function FrontRing() {
   return (
     <Part part="front">
       <Body r={100} hole={72} z={-46} deep={5} caps={2} metal="black" />
-      <Body r={100} hole={87} z={-41} deep={29} caps={9} metal="black" knurl={46} />
+      <Body r={100} hole={87} z={-41} deep={29} caps={8} metal="black" knurl={46} />
       <Face r={100} z={-12}>
         <path d={ring(100, 87)} fillRule="evenodd" fill="#24262a" />
         <path d={spokes(150, 95.4, 99.6)} stroke="#050506" strokeWidth="1.7" />
         <path d={spokes(150, 95.4, 99.3, 0.42)} stroke="#8b8e96" strokeOpacity=".75" strokeWidth=".7" />
         <circle r="95" fill="none" stroke="#9fa2a9" strokeOpacity=".8" strokeWidth=".8" />
         <circle r="87.5" fill="none" stroke="#b8bbc2" strokeOpacity=".7" strokeWidth=".9" />
-        <path d={`M${at(91.4, 282)}A91.4 91.4 0 0 1 ${at(91.4, 14)}`} fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth="5" strokeLinecap="round" filter="url(#tl-soft)" />
+        <Soft d={`M${at(91.4, 282)}A91.4 91.4 0 0 1 ${at(91.4, 14)}`} width={2} by={2.4} colour="#fff" opacity={0.4} />
       </Face>
     </Part>
   );
@@ -182,7 +187,7 @@ function FrontRing() {
 function Glass({ part, r, z, deep, coat }: { part: string; r: number; z: number; deep: number; coat: 1 | 2 }) {
   return (
     <Part part={part}>
-      <Body r={r} hole={r - 3.4} z={z} deep={deep} caps={4} metal="glass" />
+      <Body r={r} hole={r - 3.4} z={z} deep={deep} caps={3} metal="glass" />
       <Face r={r} z={z + deep}>
         <circle r={r} fill="url(#tl-body)" />
         <path d={ring(r, r - 4.2)} fillRule="evenodd" fill="#f3fbf9" fillOpacity=".62" />
@@ -193,7 +198,7 @@ function Glass({ part, r, z, deep, coat }: { part: string; r: number; z: number;
           <path d="M-58 -14Q-50 -46 -18 -57L-12 -34Q-32 -26 -37 -6Z" />
           <path d="M-13 -58.6Q4 -62 19 -57L14 -36Q3 -39 -7.6 -36Z" />
         </g>
-        <path d="M34 48Q46 38 51 24L43 20Q38 32 29 40Z" fill="#fff" fillOpacity=".3" filter="url(#tl-soft)" />
+        <Soft d="M34 48Q46 38 51 24L43 20Q38 32 29 40Z" by={1.4} colour="#fff" opacity={0.3} filled />
         <path d={`M${at(r - 9, 274)}A${r - 9} ${r - 9} 0 0 1 ${at(r - 9, 352)}A${r + 22} ${r + 22} 0 0 0 ${at(r - 9, 274)}Z`} fill="url(#tl-glare)" />
       </Face>
     </Part>
@@ -205,7 +210,7 @@ function Glass({ part, r, z, deep, coat }: { part: string; r: number; z: number;
 function Spacer() {
   return (
     <Part part="spacer">
-      <Body r={84} hole={77} z={-25} deep={9} caps={4} metal="brass" />
+      <Body r={84} hole={77} z={-25} deep={9} caps={3} metal="brass" />
       <Face r={84} z={-16}>
         <path d={ring(84, 77)} fillRule="evenodd" fill="url(#tlm-brass)" transform="rotate(38)" />
         <circle r="83.5" fill="none" stroke="#fffbe6" strokeOpacity=".95" strokeWidth=".9" />
@@ -268,7 +273,7 @@ function Rim() {
   return (
     <Part part="rim">
       <Lever />
-      <Body r={95} hole={74} z={-10} deep={12} caps={5} metal="steel" />
+      <Body r={95} hole={74} z={-10} deep={12} caps={4} metal="steel" />
       <div className="tl__f tl__plate" style={{ "--r": 95, "--z": 2 } as CSSProperties} />
       <Face r={96} z={2.1}>
         <circle r="94.5" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth=".9" />
@@ -299,7 +304,7 @@ function Rim() {
 function HoldingRing() {
   return (
     <Part part="holds">
-      <Body r={77} hole={SHOWS} z={-7} deep={11} caps={6} metal="black" />
+      <Body r={77} hole={SHOWS} z={-7} deep={11} caps={4} metal="black" />
       <Face r={77} z={4}>
         <path d={ring(74.4, SHOWS)} fillRule="evenodd" fill="#1d1f22" />
         <path d={ring(77, 74.2)} fillRule="evenodd" fill="#3a3d42" />
@@ -308,7 +313,7 @@ function HoldingRing() {
         {[90, 270].map((degrees) => (
           <path key={degrees} d="M-4 -74.4H4V-70H-4Z" transform={`rotate(${degrees})`} fill="#000" stroke="#777b82" strokeWidth=".5" />
         ))}
-        <path d={`M${at(72.3, 290)}A72.3 72.3 0 0 1 ${at(72.3, 345)}`} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.6" strokeLinecap="round" filter="url(#tl-soft)" />
+        <Soft d={`M${at(72.3, 290)}A72.3 72.3 0 0 1 ${at(72.3, 345)}`} width={0.6} by={1} colour="#fff" opacity={0.6} />
       </Face>
     </Part>
   );
@@ -330,7 +335,7 @@ export const lensArt = {
         <div className="tl__turns" data-part="swing">
           <div className="tl__turns" data-swing="" style={{ transform: `rotate(${LEVER.after}deg)` }}>
             <svg viewBox="-160 -160 320 320" focusable="false">
-              <path d={LEVER_SHAPE} filter="url(#tl-cast)" />
+              <Soft d={LEVER_SHAPE} by={6} colour="#100c08" opacity={0.62} filled />
             </svg>
           </div>
         </div>
