@@ -3,11 +3,12 @@
  * variant; elsewhere it is not shown and the baseline is `main` exactly. Its place on the ground is crafted.css's.
  * Paper, copper and kraft keep their colours in both themes; the glass takes the light of the page it stands on.
  *
- * Its build reads --a, scrubbed both ways: the empty jar settles (0 to 0.2), the notes drop in one after another, each
- * landing with a small bounce (from 0.18, 0.31 and 0.44, over 0.2), the lid comes down and turns a quarter on its thread
- * (0.58 to 0.78), then the label is pressed on (0.76 to 0.88) and its name is written (0.84 to 0.96), and the tag swings in
- * (0.84 to 1). ThresholdFrame reads the same landings, so each part of the link comes with its note. With reduced motion,
- * or no script, it is whole.
+ * Its build reads --a, scrubbed both ways, its three steps an even third of the scroll each: the empty jar settles (0 to
+ * 0.08), the notes drop in one after another, each landing with a small bounce (from 0.05, 0.17 and 0.65, over 0.13; the
+ * second lands a third of the way through the scroll, at 0.26, and the third two thirds through, at 0.74), then the lid
+ * comes down and turns a quarter on its thread (0.79 to 0.9), the label is pressed on (0.87 to 0.94) and its name is
+ * written (0.9 to 0.98), and the tag swings in (0.91 to 1). ThresholdFrame reads the same landings, so each part of the
+ * link comes with its note. With reduced motion, or no script, it is whole.
  *
  * Once a choice is pressed the notes are the visitor's, wherever the jar is on the screen: each runs in or out on its own
  * time, through the same fall, while the lid lifts clear (`data-moving`) and goes back on.
@@ -44,11 +45,11 @@
   --g-deep: light-dark(#17483a, #7fb7a0);
   --g-mid: light-dark(#4f8b76, #3f7a66);
   --g-lit: light-dark(#f2fffa, #d4f3e6);
-  --l1: clamp(0, calc(var(--a, 1) / 0.2), 1);
-  --l2: clamp(0, calc((var(--a, 1) - 0.58) / 0.2), 1);
-  --l3: clamp(0, calc((var(--a, 1) - 0.76) / 0.12), 1);
-  --l4: clamp(0, calc((var(--a, 1) - 0.84) / 0.12), 1);
-  --l5: clamp(0, calc((var(--a, 1) - 0.84) / 0.16), 1);
+  --l1: clamp(0, calc(var(--a, 1) / 0.08), 1);
+  --l2: clamp(0, calc((var(--a, 1) - 0.79) / 0.11), 1);
+  --l3: clamp(0, calc((var(--a, 1) - 0.87) / 0.07), 1);
+  --l4: clamp(0, calc((var(--a, 1) - 0.9) / 0.08), 1);
+  --l5: clamp(0, calc((var(--a, 1) - 0.91) / 0.09), 1);
 }
 :root[data-v="1"] .tj--front > * {
   --u: 0.376cqi;
@@ -122,13 +123,21 @@
    bounce once (--b) ---- */
 
 :root[data-v="1"] .tj__note {
-  --in: clamp(0, calc((var(--a, 1) - 0.18 - var(--k) * 0.13) / 0.2), 1);
+  --from: 0.05;
+  --in: clamp(0, calc((var(--a, 1) - var(--from)) / 0.13), 1);
   --f: clamp(0, calc(var(--in) / 0.68), 1);
   --b: clamp(0, calc((var(--in) - 0.68) / 0.32), 1);
   --hop: calc(4 * var(--b) * (1 - var(--b)));
   opacity: clamp(0, min(var(--in) * 8, var(--l1) * 2.5), 1);
   transform: translate(calc(var(--nx) * 1px), calc((-2 + (var(--ny) + 2) * var(--f) * var(--f) - var(--hop) * 3.4) * 1px))
     rotate(calc(var(--nr) + (1 - var(--f) * var(--f) * var(--f)) * 76deg - var(--hop) * 2.4deg));
+}
+/* Each of the other two lands (0.68 of its fall) as its step comes. */
+:root[data-v="1"] .tj__note[data-note="1"] {
+  --from: 0.171;
+}
+:root[data-v="1"] .tj__note[data-note="2"] {
+  --from: 0.652;
 }
 :root[data-v="1"] .plate--d[data-pressed] .tj__note {
   --in: 1;

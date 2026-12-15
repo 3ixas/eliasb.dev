@@ -9,6 +9,7 @@ import { argusProvenanceCopy as argusCopy, formatUsd, isStale, priceText, unreal
 import { breakMinutes, flowtimeBreakCopy as flowCopy, focusRange } from "@/content/stretch/flowtime-break";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
+import { smooth } from "@/components/parts/assembly";
 import { calmVariant } from "@/components/parts/calm";
 
 /*
@@ -47,8 +48,11 @@ const StepContext = createContext<Steps | null>(null);
 /** The link's steps, each adding its part: City, District and Place. */
 const steps = [thresholdLinkCopy.city, thresholdLinkCopy.district, thresholdLinkCopy.place];
 const LAST_STEP = steps.length - 1;
-/** Where in the calm variant's build (--a) the second and the third note land in the glass jar (jar.css). */
-const LANDINGS = [0.446, 0.576];
+/**
+ * Where in the calm variant's build (--a) the second and the third note land in the glass jar (jar.css): a third and two
+ * thirds of the way through its scroll, so City, District and Place each hold for the same stretch of it.
+ */
+const LANDINGS = [smooth(1 / 3), smooth(2 / 3)];
 /** How long the jar's lid stays off for a pressed choice's notes, in ms (jar.css). */
 const LID_OFF = 900;
 
