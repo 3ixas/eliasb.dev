@@ -550,26 +550,32 @@
   line-height: 1.5;
 }
 
+/* A subject's role and dates, and the way back, read at the interface step, so no screen holds more than four sizes. */
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *, .story-back.story-back) {
+  font-size: var(--type-ui);
+}
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *) {
+  color: var(--prose);
+}
+
 /* b: the heading keeps its size and stays at the top left while its section is read, on the page's own ground, which
    runs the width of the window under it; it leaves with its section. */
 :root[data-v="1"][data-head="b"] body :is(.gallery, .headed, #off-the-clock, .say-hello) .section-heading {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 30;
-  padding-block: 14px 6px;
-  margin-top: -14px;
-  margin-bottom: calc(var(--heading-gap) - 6px);
+  margin-bottom: var(--heading-gap);
   background: var(--page);
-  border-image: linear-gradient(var(--page), var(--page)) fill 0 / 0 / 0 100vw;
+  border-image: linear-gradient(var(--page), var(--page)) fill 0 / 0 / 14px 100vw 5px;
 }
 /* What scrolls up meets the strip on a soft edge, not a cut. */
 :root[data-v="1"][data-head="b"] body :is(.gallery, .headed, #off-the-clock, .say-hello) .section-heading::after {
   content: "";
   position: absolute;
-  top: 100%;
+  top: calc(100% + 5px);
   right: 0;
   left: 0;
-  height: 9px;
+  height: 7px;
   border-image: linear-gradient(var(--page), transparent) fill 0 / 0 / 0 100vw;
   pointer-events: none;
 }
