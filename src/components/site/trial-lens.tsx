@@ -14,14 +14,14 @@ const within = (value: number, [least, most]: readonly [number, number]) => Math
 
 /**
  * Optegra's trial lens over its print (calm climb, crafted objects): the print is sharp where the glass is. The lens
- * follows a drag, by mouse, pen or finger, and the arrow keys once it has focus (Shift for longer steps); its place is
- * two numbers on the object, --x and --y, which the stylesheet reads for the lens and for what shows through it. The
+ * follows a drag, by mouse, pen or finger (a finger that starts up or down scrolls the page instead; one that starts
+ * sideways holds the lens), and the arrow keys once it has focus (Shift for longer steps); its place is two numbers on the object, --x and --y, which the stylesheet reads for the lens and for what shows through it. The
  * print and the lens are the server's drawing (trial-lens-parts.tsx); this only moves one over the other.
  */
 export function TrialLens({ name, describedBy, print, children }: { name: string; describedBy: string; print: ReactNode; children: ReactNode }) {
   const object = useRef<HTMLDivElement>(null);
   const place = useRef(REST);
-  const held = useRef<{ x: number; y: number; scale: number } | null>(null);
+  const held = useRef<{ x: number; y: number; scale: number; from: { x: number; y: number } } | null>(null);
 
   const move = (x: number, y: number) => {
     place.current = { x: within(x, REACH.x), y: within(y, REACH.y) };
@@ -32,12 +32,17 @@ export function TrialLens({ name, describedBy, print, children }: { name: string
   const lift = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || !object.current) return;
     const scale = WIDTH / object.current.getBoundingClientRect().width;
-    held.current = { x: place.current.x - event.clientX * scale, y: place.current.y - event.clientY * scale, scale };
+    held.current = { x: place.current.x - event.clientX * scale, y: place.current.y - event.clientY * scale, scale, from: place.current };
     event.currentTarget.setPointerCapture(event.pointerId);
     event.currentTarget.setAttribute("data-held", "");
   };
   const drag = (event: PointerEvent<HTMLDivElement>) => {
     if (held.current) move(held.current.x + event.clientX * held.current.scale, held.current.y + event.clientY * held.current.scale);
+  };
+  // The browser took the finger to scroll the page (touch-action: pan-y): the lens goes back where it lay.
+  const yieldToScroll = (event: PointerEvent<HTMLDivElement>) => {
+    if (held.current) move(held.current.from.x, held.current.from.y);
+    rest(event);
   };
   const rest = (event: PointerEvent<HTMLDivElement>) => {
     held.current = null;
@@ -54,7 +59,7 @@ export function TrialLens({ name, describedBy, print, children }: { name: string
   return (
     <div ref={object} className="tl tl--front">
       {print}
-      <div className="tl__lens" onPointerDown={lift} onPointerMove={drag} onPointerUp={rest} onPointerCancel={rest}>
+      <div className="tl__lens" onPointerDown={lift} onPointerMove={drag} onPointerUp={rest} onPointerCancel={yieldToScroll}>
         {children}
         <span className="tl__sheen" aria-hidden="true" />
         <span className="tl__tab" aria-hidden="true" />

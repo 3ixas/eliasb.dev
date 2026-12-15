@@ -204,7 +204,8 @@
 }
 :root[data-v="1"] :is(.tl__grip, .tl__tab) {
   pointer-events: auto;
-  touch-action: none;
+  /* A finger moving up or down scrolls the page; one that sets off sideways drags the lens, then anywhere. */
+  touch-action: pan-y;
   cursor: grab;
 }
 :root[data-v="1"] .tl__lens[data-held] :is(.tl__grip, .tl__tab) {
@@ -355,10 +356,29 @@
   }
 }
 
-/* The narrowest phones have room for the results alone: the labels go, as Take D's backs drop theirs on a phone. */
+/* On the narrowest phones the print is as tall as its words, the results smaller beside them, so nothing is dropped. */
 @media (max-width: 360px) {
-  :root[data-v="1"] .rev__labels {
-    display: none;
+  :root[data-v="1"] .rev {
+    inset: -5% auto auto -2%;
+    width: 102%;
+    height: auto;
+  }
+  :root[data-v="1"] .rev__print {
+    gap: 6px;
+    padding: 9px 11px 8px;
+  }
+  :root[data-v="1"] .rev__results {
+    grid-template-columns: 17% minmax(0, 1fr);
+    gap: 8px;
+  }
+  :root[data-v="1"] .rev__side {
+    gap: 2px;
+  }
+  :root[data-v="1"] .rev__pass b {
+    font-size: 18px;
+  }
+  :root[data-v="1"] .rev__labels div {
+    text-wrap: wrap;
   }
 }
 
