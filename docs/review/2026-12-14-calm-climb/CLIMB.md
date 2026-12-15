@@ -132,4 +132,40 @@ Preview: https://eliasb-ikme3iq7u-elias-projects-6b28dac4.vercel.app/?v=1 (commi
 
 Comments: the Vercel toolbar, which the site's Content-Security-Policy blocked. `next.config.ts` now allows it when `VERCEL_ENV` is `preview`; production's policy is character for character the same. The Lead reads the threads for branch `prototype/calm-climb`.
 
+## Checkpoint 7 (15 December 2026)
+
+Preview he commented on: https://eliasb-f4dlq7mbf-elias-projects-6b28dac4.vercel.app/?v=1 (commit `29c00c22`), homepage, Mac Chrome, 1432×850 at 2×.
+
+**His message, in his words:** "All right I've gone through and dropped some comments. Those are just the things that I've pinpointed as I've initially scrolled through. To give you some overall feedback, we're moving closer and closer in the right direction but we're no way near where we should be. Just to be clear here as well, I have shown this to a couple of top-tier design engineers. They've seen that we have the potential here to get the best portfolio site possible but we're not there yet and we have a long way to go. We need to go deeper, go harder, do more. The bar is set at one of the best portfolio sites in existence. Our purpose here is to exceed that bar. That is the only purpose and the only goal here. Be hypercritical of your own work because this reflects on both of us. This is our work that we're producing here. That is the bar that we have to exceed by any means necessary. We have to exceed it. Anything less than exceeding that bar is a failure and we haven't done enough. Before you continue into further refinement and doing another hill climb round, take in everything I'm saying here. Really plan out and think a bit way outside the box on the various different things we can do to pull in, figure out, and implement (to really get this to our endpoint that we're trying to reach here)."
+
+**His twelve comments, in his words:**
+
+1. Run photo (Off the clock): "The biggest thing on my site, the thing that shouts for your attention the most, is a picture of me that doesn't really make sense in my head"
+2. Assembly (on the jar's string): "Not just here but across the site, the assembling animations happen so quick. There's so much stutter. I think the ones that do it best are, for example, Apple. Their assembly animations are top-tier. That is the bar to meet and surpass"
+3. Copy (BNP's figures): "Not now but I think down the line we definitely need to take a proper look at the copy: not just how it's written, but what we're writing here and how it should be displayed"
+4. Brass icons (BNP's chip): "The little icon things here need to be a lot more well done. I think some of those other design references that we had, where they had little playful things throughout and stuff, they just need to be done a lot better, serve a bit of a purpose, and feel like they're part of something. At the moment they just feel like they're kind of thrown in and it's just something you click and that's it. It's not very well done at all"
+5. Plotter sheet: "I'm a fan of the implementation here. I think it's good. We can still take it further but I think it's in a lot better place now. The big illustrative stamp, we don't need that. No one is going to look at this and think, "Oh is this real simulations?" No, no one is ever going to think that so that big illustrative stamp just really is not needed"
+6. Header (on `#work`): "The header goes missing when I'm scrolling down. It's not clear what I'm starting to look at here"
+7. Staff pass's back: "When I look at the reverse of the staff pass, it's not super clear to me what's going on. The timeline: July 2025, and then that vertical line, I'm guessing, is the point where it reached 2026. It's just not very clear, not very well done. The empty circles as well: I get what their purpose is but that's because I'm aware of it. If someone sees that, they won't understand what that means."
+8. Opening's Work and Say hello: "For the Work and Say Hello buttons here, I'm wondering: do they even need to be here? What purpose do they serve? There's Work at the top and Say Hello at the top in the header bar so what purpose do they serve being here? That doesn't really make sense to me. Plus clicking Work just scrolls you down slightly, which again doesn't really serve much of a purpose"
+9. Lanyard's shadow: "The shadow behind the lanyard is good but at the top of it there is a very harsh cutoff on the shadow, which looks very off-putting. That needs to be sorted out"
+10. Dragging the pass: "The staff pass has an invisible box around it that won't let me move it around. I don't like that. If I'm the user I want to click it and move it around. It should freely move anywhere I bring it, anywhere I drag it"
+11. Opening links' underline: "The blue underline that you've got under BNP Paribas and Products of My Own, to me, just looks like a really lazy default browser blue underline highlight showing "to click here." I get it: it's showing "to click here" because it will take you somewhere, like a hyperlink underline almost. But it looks really lazy and really poorly done. Actually it looks like a really basic default browser hyperlink that was already clicked and is now underlined as blue. It just looks very lazy."
+12. Top bar: "At the moment the top bar doesn't look very uniform. The Elias Bennett looks like a different font and font weight and stuff compared to everything else. The spacing looks slightly off between everything on the top bar as well so I want to have a look at that"
+
+**What this changes:** no build run until he approves a plan. The checkpoint 3 header answer ("Scrolls away") is reopened by comment 6. The frozen scorecard measures calm only; it read 8/8 while the builds stuttered, so smoothness needs its own measure.
+
+**Measured cause of comment 2 (Lead, dev server, M1 GPU, 1432×850 at 2×, 60 wheel steps of 12 px past each object):** style recalculation is almost all of the cost. `ScrollAssembly` writes one inherited custom property on an object of 450–895 nodes, so the browser restyles every node on every frame.
+
+| Object | Frames over 20 ms | p95 | Style recalculation a frame |
+|---|---|---|---|
+| BNP Paribas | 6 of 133 | 16.8 ms | 2.3 ms |
+| Joveen | 16 of 122 | 33.4 ms | 5.5 ms |
+| Optegra | 37 of 124 | 33.4 ms | 6.2 ms |
+| Threshold | 30 of 151 | 50.0 ms | 11.0 ms |
+| Argus Risk | 33 of 153 | 50.1 ms | 11.4 ms |
+| Flowtime | 41 of 127 | 50.0 ms | 9.4 ms |
+
+The quickness is separate: `assembly.ts` fits each whole build into about 60% of one screen of scroll, while the object is still entering, and nothing smooths a wheel's steps.
+
 ## Routing
