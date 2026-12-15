@@ -164,39 +164,7 @@
   color: var(--muted);
 }
 
-/* The Work pill: DESIGN's button, outlined, filling with ink under the pointer. */
-:root[data-v] .opening__actions .pill {
-  background: transparent;
-  color: var(--ink);
-  box-shadow: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-:root[data-v] .opening__actions .pill {
-  border: 1px solid var(--hair);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v] .opening__actions .pill:hover {
-    background: var(--ink);
-    color: var(--page);
-  }
-}
-
-/* ---- Links: ink words, a cobalt underline, an arrow ---- */
-
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .plate__link, .text-link, .things__all, .say-hello__address) {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v] :is(.opening__hello, .plate__link, .text-link, .things__all):hover {
-    text-decoration-thickness: 2.5px;
-  }
-}
-
-/* The opening's two links: each keeps its own line, BNP Paribas the green pen, "products of my own." a cobalt one. */
+/* The opening's two links; how every link on the ground looks is calm-ground.css's. */
 :root[data-v] .opening__to {
   position: relative;
   color: inherit;
@@ -211,22 +179,6 @@
   inset: calc((44px - 1em) / -2) 0;
   min-height: 44px;
 }
-:root[data-v] .opening__own.opening__to {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.14em;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v] .opening__own.opening__to:hover {
-    text-decoration-thickness: 0.12em;
-  }
-  :root[data-v] .opening__employer.opening__to:hover .opening__pen {
-    height: 0.28em;
-  }
-}
-
 /* ---- Cobalt only on what can be pressed ---- */
 
 :root[data-v] .route-chip {
@@ -557,52 +509,6 @@
     height: 0.62em;
   }
 }
-:root[data-v="1"] .opening__employer.opening__to {
-  text-decoration: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.14em;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] .opening__employer.opening__to:hover {
-    text-decoration-thickness: 0.12em;
-  }
-}
-/* Work and Say hello are text links: ink, a cobalt underline, a phone-sized tap area. */
-:root[data-v="1"] .opening__actions {
-  gap: 8px 28px;
-}
-:root[data-v="1"] .opening__actions .pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] .opening__actions .pill:hover {
-    background: none;
-    color: var(--ink);
-    text-decoration-thickness: 2.5px;
-  }
-}
-:root[data-v="1"] .opening__actions .opening__hello {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--type-ui);
-  font-weight: 500;
-}
-
 /* Under 900 px the menu button says its name, "Menu", as a word. */
 @media (max-width: 899px) {
   :root[data-v="1"][data-script] .menu-button {
@@ -979,10 +885,6 @@
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
 }
 
 /* ---- Delights: point at one field and its neighbours dim a little ---- */
@@ -1322,18 +1224,7 @@
   font-weight: 500;
 }
 
-/* Links: a 1 px cobalt underline, 4 px under the words. Story links at the interface step. */
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .opening__to, .opening__actions .pill, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link) {
-  text-decoration-line: underline;
-  text-decoration-color: var(--cobalt);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.opening__hello, .opening__to, .opening__actions .pill, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link):hover {
-    text-decoration-thickness: 2px;
-  }
-}
+/* Story links at the interface step. */
 :root[data-v="1"] body .plate__link {
   font-size: var(--type-ui);
   font-weight: 500;
@@ -1344,12 +1235,14 @@
   content: none;
 }
 
-/* Say hello's address keeps the one underline every link has (its drawn cobalt rule was a second line under it), and
-   Copy keeps its own width. */
+/* Say hello's address is drawn as every link is (its cobalt rule was a second line under it), and Copy keeps its own
+   width. */
 :root[data-v="1"] body .say-hello__address {
   background: none;
 }
 :root[data-v="1"] body .say-hello .copy-button {
+  /* Its two labels share one cell, so it is as wide as the longer. */
+  display: inline-grid;
   justify-self: start;
   width: auto;
   flex: none;

@@ -17,6 +17,7 @@ import "./jar.css";
 import "./swing-tags.css";
 import "./wind-up-timer.css";
 import "./crafted.css";
+import "./calm-ground.css";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
 // Passes and panels (docs/design/DESIGN.md "Type"): Newsreader for headings, figures and prose, with its
@@ -53,8 +54,10 @@ const instrumentSans = Instrument_Sans({
 const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
 // One checkpoint switch, carried the same way: `arrive=0` paints the opening whole. Under the variant the opening paints
 // whole by default and only the pass swings in (`data-arrive="pass"`); `arrive=1` shows the word-by-word arrival.
+// Two more are carried the same way until Elias chooses: `link=a|b|c`, how links on the ground are drawn, and `head=a|b`,
+// how a section's heading holds its section (calm-ground.css); `a` is each one's default.
 // Where I'm headed and Off the clock assemble under every variant.
-const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(v==='1')r.dataset.v=v;else delete r.dataset.v;const w=k('arrive');const a=w!=='0';const ap=v==='1'&&w!=='1'?'pass':'';`;
+const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(v==='1'){r.dataset.v=v;const o=(n,s)=>{const x=k(n);r.dataset[n]=s.includes(x)?x:'a';};o('link',['a','b','c']);o('head',['a','b']);}else delete r.dataset.v;const w=k('arrive');const a=w!=='0';const ap=v==='1'&&w!=='1'?'pass':'';`;
 
 const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive=ap;const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
 

@@ -99,3 +99,15 @@ Checkpoint 4 kept the calm and raised the bar to the staff pass; board 4's answe
   - **The back:** the base plate, spun steel with its screws and its slots, "Pomodoro kept cutting me off mid-flow." and "Illustrative: one 38-minute session" stamped in it, and two printed cards under a steel clip, a minute the same length on both: Pomodoro's cut off at 25 in red, Flowtime's whole, with the two labels. On a phone the cards hang one under the other and the mark is a slip below them. Described as the back it replaces, which it covers completely.
 
 **The six together (run 16).** One light, high at the upper left. What lies or hangs near the ground (the sheet, the print, the tags) throws one shadow, `--shade` in `crafted.css`, down and 5 px to the right; what stands on it (the lightbox, the jar, the timer) draws a pool of its own, 12 px to the right. At 1440 the sheet, the lightbox, the print and the rail start on one line, the field's left edge, and the jar and the timer, the two that stand, share a second one 137 px in (the jar's glass and the timer's shell).
+
+## Put right (run 17)
+
+Two switches, each carried like `?v` and read only under the variant: `?link=a|b|c` (`a` when nothing is set) and `?head=a|b` (`a` when nothing is set). Both live in `src/app/calm-ground.css`, with the top bar, the opening and the pass's rail.
+
+- **The pass:** its strap runs up behind the bar and out of the window, between "Where I'm headed" and "Off the clock" from 900 px, between the name and the greeting on a phone (where the pass now hangs above the words), and between "Off the clock" and "Say hello" on a Role story. The card is clipped within the strap's stretch; pulled further, the clip lets go, the strap springs up and the card stays under the pointer anywhere in the window. Let go, it flies back and is caught. The theme changes only when the card is let go still on its clip, after the cord's click.
+- **Touch:** a finger that sets off up or down scrolls the page. One that sets off sideways, or that has rested 170 ms on the pass before it moves, takes hold.
+- **The pass's back:** a punch card, a row a year and a column a month. It counts no finds, and a full set pins nothing to the front.
+- **Links:** `a` a hairline that darkens from the left; `b` a pen stroke in the subject's colour; `c` a small drawn mark or the link's arrow, and the dark rule only when pointed at or focused.
+- **Headings:** `a` the title step, with subject names, the statement and the address at the prose step; `b` the old sizes, the heading staying at the top left while its section is read.
+- **Top bar:** one face, size, weight and baseline, 40 px from each thing to the next, the greeting's scene left out below 480 px and the greeting itself below 375 px and from 900 to 1079 px, where it has no room.
+- **Tests:** `node --experimental-strip-types scripts/verify-lanyard.mjs` proves the pass's physics with no browser.
