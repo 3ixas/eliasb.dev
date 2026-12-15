@@ -145,9 +145,11 @@ export function paintEnds(canvas: HTMLCanvasElement, bands: readonly number[], s
   if (!on) return;
   const { context, w, h } = on;
   const band = (h - EDGE * 2) / SIM.bins;
-  const radius = Math.max(0.9, Math.min(1.75, band / 2 - 0.8));
   const most = Math.ceil(Math.max(...bands) / 10);
-  const apart = Math.min(radius * 2 + 1.1, (w - radius * 2) / most);
+  const full = Math.max(0.9, Math.min(1.75, band / 2 - 0.8));
+  const apart = Math.min(full * 2 + 1.1, (w - full * 2) / most);
+  // Crowded on a phone, the dots are finer, and still dots.
+  const radius = Math.min(full, Math.max(0.75, (apart - 0.9) / 2));
   context.globalAlpha = 0.9;
   context.beginPath();
   bands.forEach((walks, k) => {

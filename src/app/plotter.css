@@ -383,12 +383,20 @@
   height: 100%;
   overflow: visible;
 }
-/* The paper is white by day and by night, so its ring keeps the day's cobalt: the night's is 2.2:1 on it. */
+/* Ringed round the tool itself, jaws and beam, wherever the hand has them. The paper is white by day and by night, so the
+   ring keeps the day's cobalt: the night's is 2.2:1 on it. The outline is forced colours' own. */
 :root[data-v="1"] .sheet__calliper:focus-visible {
   --cobalt: #2443d6;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid transparent;
   outline-offset: 3px;
-  border-radius: 4px;
+  filter: drop-shadow(1.5px 0 var(--cobalt)) drop-shadow(-1.5px 0 var(--cobalt)) drop-shadow(0 1.5px var(--cobalt)) drop-shadow(0 -1.5px var(--cobalt));
+}
+:root[data-v="1"] .sheet__calliper:focus-visible .sheet__beam {
+  filter: none;
+}
+/* Its own soft shadow would be ringed too. */
+:root[data-v="1"] .sheet__calliper:focus-visible .sheet__jaw [filter="url(#pl-soft)"] {
+  display: none;
 }
 
 /* ---- The plotter, there only while it draws ---- */
