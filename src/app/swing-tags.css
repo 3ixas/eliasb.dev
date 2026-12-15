@@ -227,8 +227,8 @@
   position: absolute;
   inset: 0 calc((var(--pad) + var(--covered, 0px)) * -1) 0 calc(var(--pad) * -1);
   z-index: -1;
-  /* Ink on uncoated stock: the fibres show through it. */
-  background: #4f86f7;
+  /* Ink on uncoated stock: the fibres show through it. Lighter than Argus's #4f86f7 by what the cream takes out. */
+  background: #5a95ff;
   mix-blend-mode: multiply;
 }
 :root[data-v="1"] .sw__row {
