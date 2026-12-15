@@ -244,8 +244,6 @@
 :root[data-v="1"] .sw__face {
   position: absolute;
   inset: 0;
-  box-sizing: border-box;
-  padding: calc(57 * var(--u)) calc(15 * var(--u)) 0;
   backface-visibility: hidden;
   font-family: var(--sans);
   font-size: max(13px, calc(13.5 * var(--u)));
@@ -263,12 +261,14 @@
   overflow: visible;
   pointer-events: none;
 }
-:root[data-v="1"] .sw__face > * {
-  position: relative;
-}
-:root[data-v="1"] .sw__face > :is(.sw__card, div:not(.sw__calc)) {
+:root[data-v="1"] .sw__face > div {
   position: absolute;
   inset: 0;
+}
+/* The print has a layer to itself, so a second on its age never paints the card again. */
+:root[data-v="1"] .sw__ink {
+  box-sizing: border-box;
+  padding: calc(57 * var(--u)) calc(15 * var(--u)) 0;
 }
 :root[data-v="1"] .sw__face :is([data-part^="dark"], [data-part^="lit"], .sw__own) {
   opacity: 0;
@@ -367,7 +367,7 @@
 
 /* Drawn once, and only moved from then on. */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] .sw--front :is(.sw__hung, .sw__cast, .sw__cast > div, .sw__cast-turn, .sw__twine > div, .sw__half, .sw__twine, .sw__drop, .sw__spun, .sw__turned) {
+  :root[data-v="1"] .sw--front :is(.sw__hung, .sw__cast, .sw__cast > div, .sw__cast-turn, .sw__twine > div, .sw__half, .sw__twine, .sw__drop, .sw__spun, .sw__turned, .sw__face > .sw__card, .sw__ink, .sw__stamps) {
     will-change: transform;
   }
   :root[data-v="1"] .sw--front :is(.sw__near, .sw__far, .sw__own, [data-part^="dark"], [data-part^="lit"]) {
@@ -432,7 +432,7 @@
   font-weight: 500;
 }
 :root[data-v="1"] .sw__foot {
-  position: absolute !important;
+  position: absolute;
   right: calc(15 * var(--u));
   bottom: calc(13 * var(--u));
   left: calc(15 * var(--u));
@@ -450,20 +450,22 @@
 
 /* "Stale", a rubber stamp in red: a ruled box in uneven ink, pressed a little off square across the age it speaks for. */
 :root[data-v="1"] .sw__stamps {
+  position: absolute;
+  inset: calc(196 * var(--u)) 0 auto calc(8 * var(--u));
   display: grid;
+  height: calc(64 * var(--u));
   place-items: center;
   pointer-events: none;
 }
-:root[data-v="1"] .sw__face > div.sw__stamps.sw__stamps {
-  inset: calc(196 * var(--u)) 0 auto calc(13 * var(--u));
-  height: calc(64 * var(--u));
+:root[data-v="1"] .sw__stamps:not([data-stale]) {
+  visibility: hidden;
 }
 :root[data-v="1"] .sw__face .sw__stamp {
   padding: calc(3 * var(--u)) calc(9 * var(--u)) calc(2 * var(--u)) calc(11 * var(--u));
   border: calc(2.6 * var(--u)) solid currentColor;
   border-radius: calc(5 * var(--u));
   color: #ad2116;
-  font-size: max(17px, calc(24 * var(--u)));
+  font-size: max(15px, calc(24 * var(--u)));
   font-weight: 700;
   letter-spacing: 0.09em;
   line-height: 1.16;
@@ -476,7 +478,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   /* A price going stale is stamped there and then: the ink is down at once, squashed, and eases to its size. */
-  :root[data-v="1"] .sw__stamp {
+  :root[data-v="1"] .sw__stamps[data-stale] .sw__stamp {
     animation: sw-stamped 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
   }
 }
@@ -566,6 +568,22 @@
   }
   :root[data-v="1"] .sw__label {
     letter-spacing: -0.015em;
+  }
+}
+/* The narrowest phones: type stops at 13px as the card goes on shrinking, so the label takes two lines in the barcode's room. */
+@container swing (max-width: 330px) {
+  :root[data-v="1"] .sw__ink {
+    padding-inline: calc(10 * var(--u));
+  }
+  :root[data-v="1"] .sw__label {
+    line-height: 1.08;
+    white-space: normal;
+  }
+  :root[data-v="1"] .sw__bars {
+    display: none;
+  }
+  :root[data-v="1"] .sw__stamps {
+    margin-top: 12px;
   }
 }
 @media (max-width: 720px) {

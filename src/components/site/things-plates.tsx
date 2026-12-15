@@ -175,7 +175,7 @@ export function LinkKeys({ style }: { style: CSSProperties }) {
  * came from and that price's age. The ages count while the stream is on screen, and stop once every tick is stale
  * (Argus's rule: older than 5 seconds). New event brings the next price for the oldest, which runs in fresh, and says so.
  * The case study's picture keeps the same prices (argus-prices.ts). Under the calm variant the same prices print on swing
- * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks are not shown: their ages begin once the tags have
+ * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks leave the page: the ages begin once the tags have
  * opened or been touched, and a new price is said once it has printed.
  */
 export function ArgusStream({ art }: { art: SwingTagArt }) {
@@ -198,20 +198,22 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
 
   return (
     <div ref={box} className="stream">
-      <ul className="stream__tags" aria-label={argusCopy.description}>
-        {ticks.map((tick) => {
-          const stale = isStale(tick.age);
-          return (
-            <li
-              key={`${tick.symbol}-${tick.round}`}
-              className={tick.round ? "tick is-new" : "tick"}
-              data-stale={stale ? "" : undefined}
-            >
-              <PriceTick tick={tick} />
-            </li>
-          );
-        })}
-      </ul>
+      {variant !== 1 && (
+        <ul className="stream__tags" aria-label={argusCopy.description}>
+          {ticks.map((tick) => {
+            const stale = isStale(tick.age);
+            return (
+              <li
+                key={`${tick.symbol}-${tick.round}`}
+                className={tick.round ? "tick is-new" : "tick"}
+                data-stale={stale ? "" : undefined}
+              >
+                <PriceTick tick={tick} />
+              </li>
+            );
+          })}
+        </ul>
+      )}
       <SwingTags ref={tags} ticks={ticks} next={nextPrice} said={say} opened={() => setOpened(true)} art={art} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
@@ -220,7 +222,8 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
         <span className="stream__note">{thingsPictures.argus.mark}</span>
       </div>
       <span className="sr-only" role="status">
-        {said}
+        {/* Never empty: the first words would add a node, and the whole page would be restyled (`body:has(…)`) as the tag swings. */}
+        {said || "\u00a0"}
       </span>
     </div>
   );

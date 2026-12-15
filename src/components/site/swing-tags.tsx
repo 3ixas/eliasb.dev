@@ -34,7 +34,7 @@ const stampedAt = (tick: ArgusTick, index: number) => (tick.round === 0 ? Math.m
 function Front({ tick, index }: { tick: ArgusTick; index: number }) {
   const stale = isStale(tick.age);
   return (
-    <>
+    <div className="sw__ink">
       <p className="sw__sym">{tick.symbol}</p>
       <p className="sw__label">{copy.label}</p>
       <p className="sw__sum">{formatUsd(unrealisedUsd(tick))}</p>
@@ -48,12 +48,11 @@ function Front({ tick, index }: { tick: ArgusTick; index: number }) {
         <i className="sw__bars" aria-hidden="true" />
         {thingsPictures.argus.mark}
       </p>
-      {stale && (
-        <div key={tick.round} className="sw__stamps" data-part={index === OPENS_STALE && tick.round === 0 ? "stamp" : undefined}>
-          <span className="sw__stamp">{copy.stale}</span>
-        </div>
-      )}
-    </>
+      {/* Always on the page and shown when it is due: to add a node here would have the whole page restyled (`body:has(…)`). */}
+      <div className="sw__stamps" data-stale={stale || undefined} data-part={index === OPENS_STALE ? "stamp" : undefined}>
+        <span className="sw__stamp">{copy.stale}</span>
+      </div>
+    </div>
   );
 }
 
@@ -61,7 +60,7 @@ function Front({ tick, index }: { tick: ArgusTick; index: number }) {
 function Back({ tick }: { tick: ArgusTick }) {
   const { quantity, price, cost, rate, value } = sumParts(tick);
   return (
-    <>
+    <div className="sw__ink">
       <p className="sw__sym">{tick.symbol}</p>
       <p className="sr-only">{sumText(tick)}</p>
       <div className="sw__calc" aria-hidden="true">
@@ -80,7 +79,7 @@ function Back({ tick }: { tick: ArgusTick }) {
         </b>
       </div>
       <p className="sw__foot">{thingsPictures.argus.mark}</p>
-    </>
+    </div>
   );
 }
 
@@ -182,10 +181,12 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
         drawn[index] = tag;
         const part = parts[index];
         const { long } = rig.current.hangs[index];
+        // The string's length, as `fit` measured it: to ask the page here would lay it out in the middle of a swing.
+        const string = long - rig.current.high / 2;
         const round = tag.turn * 180 * TURNS[index];
         part.hung.style.transform = `rotate(${degrees(-tag.swing).toFixed(3)}deg)`;
-        part.twine.style.transform = `scaleY(${(1 + (tag.drop * 1.04) / part.drop.offsetTop).toFixed(4)})`;
-        part.half.style.transform = stageAt(Math.max(0, Math.round(tag.turn * halfTurn(part.drop.offsetTop))));
+        part.twine.style.transform = `scaleY(${(1 + (tag.drop * 1.04) / string).toFixed(4)})`;
+        part.half.style.transform = stageAt(Math.max(0, Math.round(tag.turn * halfTurn(string))));
         part.drop.style.transform = `translateY(${tag.drop.toFixed(2)}px) rotate(${degrees(-tag.lean).toFixed(3)}deg)`;
         part.turned.style.transform = `rotateY(${round.toFixed(2)}deg)`;
         part.shades.forEach((shade, side) => {
