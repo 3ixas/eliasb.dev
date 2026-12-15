@@ -554,7 +554,7 @@
 :root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *, .story-back.story-back) {
   font-size: var(--type-ui);
 }
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *) {
+:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.plate__meta.plate__meta.plate__meta, .plate__meta.plate__meta.plate__meta *) {
   color: var(--prose);
 }
 
