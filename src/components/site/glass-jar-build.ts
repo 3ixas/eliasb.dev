@@ -97,7 +97,7 @@ function peel(out: { x: number; y: number; turn: number; scale: number }): Track
   ];
 }
 
-type Air = { x: number; y: number; dx: number; dy: number; scale: number; fan: number; most: number };
+type Air = { byX: number; byY: number; x: number; y: number; dx: number; dy: number; scale: number; fan: number; most: number };
 
 /** The notes: up through the mouth folded, out to their places, open; then shut, back over the mouth, and down. */
 function notes(feet: readonly number[], air: Air): Track[] {
@@ -115,6 +115,8 @@ function notes(feet: readonly number[], air: Air): Track[] {
     const back = 0.43 + (1 - order) * gap;
     const rest = { transform: lies(k, up) };
     const over = move(0, -20 - NOTE.h * 0.5 * NOTE.small, 0, NOTE.small);
+    // Down past the mouth first, and only then out, so it goes under the words beside the jar and never over them.
+    const beside = move(air.byX, air.byY, 0, (NOTE.small + air.scale) / 2);
     const spread = hands > 1 ? hand / (hands - 1) - 0.5 : 0;
     const out = move(air.x + hand * air.dx * close + inHand * 0.8 - size * 0.4, air.y + hand * air.dy * close - inHand * 1.1 + Math.abs(spread) * air.fan * 1.6, spread * air.fan, air.scale);
     const drift = move(air.x + hand * air.dx * close + inHand * 0.8 - size * 0.4, air.y + hand * air.dy * close - inHand * 1.1 + Math.abs(spread) * air.fan * 1.6 - 2.5, spread * air.fan * 0.7, air.scale);
@@ -123,7 +125,8 @@ function notes(feet: readonly number[], air: Air): Track[] {
         part: `note-${k}`,
         keys: [
           { at: leaves, ...rest, ease: "cubic-bezier(.5,0,.8,.6)" },
-          { at: leaves + 0.055, ...over, ease: "cubic-bezier(.2,.5,.2,1)" },
+          { at: leaves + 0.055, ...over, ease: "cubic-bezier(.3,.4,.7,.8)" },
+          { at: leaves + 0.085, ...beside, ease: "cubic-bezier(.2,.4,.2,1)" },
           { at: leaves + 0.15, ...out, ease: "linear" },
           { at: back, ...drift, ease: "cubic-bezier(.5,0,.75,.5)" },
           { at: back + 0.085, ...over, ease: FALL },
@@ -205,7 +208,7 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     ...peel({ x: number("--label-x"), y: number("--label-y"), turn: number("--label-turn"), scale: number("--label-scale") }),
     trip("twine", move(0, 0), move(number("--twine-x"), number("--twine-y"), 4, 1.26), [0.13, 0.28, 0.56, 0.7]),
     trip("tag", { transform: "rotate(0deg) scale(1)" }, { transform: "rotate(9deg) scale(.8)" }, [0.13, 0.28, 0.56, 0.74], "cubic-bezier(.4,0,.3,1.3)"),
-    ...notes(feet, { x: number("--air-x"), y: number("--air-y"), dx: number("--air-dx"), dy: number("--air-dy"), scale: number("--air-scale"), fan: number("--air-fan"), most: number("--air-most") }),
+    ...notes(feet, { byX: number("--by-x"), byY: number("--by-y"), x: number("--air-x"), y: number("--air-y"), dx: number("--air-dx"), dy: number("--air-dy"), scale: number("--air-scale"), fan: number("--air-fan"), most: number("--air-most") }),
     trip("bent", { opacity: 1 }, { opacity: 0 }, [0.15, 0.2, 0.55, 0.62]),
     { part: "stands", keys: [{ at: 0.05, opacity: 1 }, { at: 0.24, opacity: 0.8 }, { at: 0.5, opacity: 0.8 }, { at: 0.76, opacity: 1 }] },
     { part: "floats", keys: [{ at: 0.16, opacity: 0 }, { at: 0.3, opacity: 1 }, { at: 0.45, opacity: 1 }, { at: 0.56, opacity: 0 }] },

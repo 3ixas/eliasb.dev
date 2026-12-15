@@ -56,6 +56,8 @@
   --label-scale: 1;
   --twine-x: 0;
   --twine-y: 74;
+  --by-x: 68;
+  --by-y: 16;
   --air-x: 102;
   --air-y: 52;
   --air-dx: 95;
@@ -165,6 +167,8 @@
     --label-y: 117;
     --label-scale: 0.9;
     --twine-y: 76;
+    --by-x: 58;
+    --by-y: -32;
     --air-x: 92;
     --air-y: -46;
     --air-dx: 5;

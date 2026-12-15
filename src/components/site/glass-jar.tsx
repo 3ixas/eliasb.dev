@@ -294,7 +294,6 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
             <Banknote key={k} note={note} k={k} up={feet[k]} />
           ))}
           <div className="gj__glass gj__glass--near" data-part="glass">{art.near}</div>
-          {art.label}
           {art.nearTwine}
         </div>
         <div className="gj__hang" data-part="twine">
@@ -329,6 +328,7 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
             </a>
           </div>
         </div>
+        <div className="gj__art" aria-hidden="true">{art.label}</div>
         <div className="gj__hop" aria-hidden="true">{art.seal}</div>
         <div className="gj__lid" data-part="lid">
           <div className="gj__hop">
