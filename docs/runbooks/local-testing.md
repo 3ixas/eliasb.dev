@@ -2,6 +2,8 @@
 
 Read this before running Playwright, the verify scripts or a build on a laptop. CI runs the whole suite against a production build; locally, run the least that proves the change.
 
+**In a Claude cloud thread** the laptop's limits don't apply: a full `pnpm build` is fine, and so is running Chromium and WebKit specs one after the other. Start each command with `export PATH="/opt/node24/bin:$PATH"`. Still leave the full browser matrix and Lighthouse to CI.
+
 ## Playwright
 
 1. Run only the specs the change can affect, and one project at a time: `pnpm exec playwright test e2e/<spec>.ts --workers=1 --project=chromium-1440-light`. Project names are `<chromium|webkit>-<320|390|820|1440>-<light|dark>`.

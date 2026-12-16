@@ -2,6 +2,19 @@
 
 A pull request merges into `main` only when the main ruleset is satisfied: `quality`, `e2e (1)` to `e2e (8)` and `codex-review` pass, and every review thread is resolved. The Codex gate has rules the code does not show, so read this before pushing to, re-running checks on, or merging a pull request.
 
+## In a Claude cloud thread
+
+`gh pr` and GraphQL are blocked there. Use the built-in GitHub tools, or these in place of the commands below:
+
+| To | Use |
+|---|---|
+| Ask for a Codex review | `gh api repos/3ixas/eliasb.dev/issues/<number>/comments -f body="@codex review"` |
+| Re-run failed jobs | `gh api -X POST repos/3ixas/eliasb.dev/actions/runs/<run-id>/rerun-failed-jobs` |
+| Update the branch | `gh api -X PUT repos/3ixas/eliasb.dev/pulls/<number>/update-branch` |
+| Merge, once Elias has approved that commit | `gh api -X PUT repos/3ixas/eliasb.dev/pulls/<number>/merge -f merge_method=squash -f sha=<full-sha>` |
+
+Resolving a review thread and turning on auto-merge have no REST call. If the built-in tools can't do them, ask Elias or use a local thread.
+
 ## Getting a Codex review
 
 1. Codex reviews on its own only when a pull request opens or a draft is marked ready. After every push, comment `@codex review` on the pull request; `codex-review` waits for a finished review of the head commit and does not accept one of an earlier push.
