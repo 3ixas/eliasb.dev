@@ -526,9 +526,8 @@
   inset: -3.2% 0 0;
   z-index: auto;
   border-radius: 3px;
-  outline: 2px solid #fff;
+  outline: 2px solid var(--cobalt);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px #111113;
 }
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle[aria-expanded="true"]:focus-visible::after {
   bottom: calc(var(--longer) * -1);
