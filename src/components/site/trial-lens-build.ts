@@ -1,5 +1,5 @@
 import { assemble, type Pose, type Track } from "@/components/parts/assembly-engine";
-import { focusAt, type Stop } from "@/components/site/trial-lens-state";
+import { BLURS, focusAt, shownAt, type Stop } from "@/components/site/trial-lens-state";
 
 /*
  * How Optegra's trial lens comes together (calm climb): it stands apart over its print along one axis, in three-quarter
@@ -102,7 +102,7 @@ export function lensTracks(bench: Bench): Track[] {
     { part: "takes", keys: [{ at: LANDS - 0.1, opacity: READY }, { at: LANDS - 0.01, opacity: 1 }] },
     sampled("swing", (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
     sampled("still", (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
-    sampled("focus", (t) => ({ opacity: bench.stop === "after" ? seen(focusAt(swung(t))) : 1 })),
+    ...BLURS.slice(1).map((_, index) => sampled(`focus-${index + 1}`, (t) => ({ opacity: bench.stop === "after" ? seen(shownAt(focusAt(swung(t)), index + 1)) : 1 }))),
   ];
 }
 

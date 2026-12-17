@@ -281,7 +281,7 @@ function OptegraPlate() {
         engine
         object={workObjects.optegra.find}
         names={objectNames(workObjects.optegra.subject)}
-        ms={950}
+        ms={1300}
         handle={{ "--x": "calc(7% - 4px)", "--y": "calc(100% - 68px)", "--r": "-8deg" } as CSSProperties}
         front={
           home && (

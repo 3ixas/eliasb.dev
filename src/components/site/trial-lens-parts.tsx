@@ -87,8 +87,7 @@ function Body({ r: full, hole: opening, z, deep, caps, metal, knurl }: Wall & { 
  * A stroke with no hard edge, laid in widening passes: `by` units softer either side. A blur would look the same and cost
  * the frame the lens first shows on.
  */
-function Soft({ d, width = 0, by, colour, opacity, filled = false }: { d: string; width?: number; by: number; colour: string; opacity: number; filled?: boolean }) {
-  const passes = 6;
+function Soft({ d, width = 0, by, colour, opacity, filled = false, passes = 6 }: { d: string; width?: number; by: number; colour: string; opacity: number; filled?: boolean; passes?: number }) {
   return Array.from({ length: passes }, (_, k) => (
     <path key={k} d={d} fill={filled ? colour : "none"} fillOpacity={(opacity / passes).toFixed(3)} stroke={colour} strokeOpacity={(opacity / passes).toFixed(3)} strokeWidth={r2(width + (by * 2 * k) / (passes - 1))} strokeLinecap="round" strokeLinejoin="round" />
   ));
@@ -332,7 +331,7 @@ export const lensArt = {
         <div className="tl__turns" data-part="swing">
           <div className="tl__turns" data-swing="" style={{ transform: `rotate(${LEVER.after}deg)` }}>
             <svg viewBox="-160 -160 320 320" focusable="false">
-              <Soft d={LEVER_SHAPE} by={6} colour="#100c08" opacity={0.62} filled />
+              <Soft d={LEVER_SHAPE} by={9} colour="#100c08" opacity={0.62} filled passes={20} />
             </svg>
           </div>
         </div>
@@ -362,15 +361,33 @@ export const lensArt = {
       <HoldingRing />
     </>
   ),
+  /** What the glass shows once it is set down on the print's back: its squares, larger. */
+  reverse: (
+    <div className="tl__reverse">
+      <Squares />
+    </div>
+  ),
 };
+
+/** The results as a hundred squares, filling from the foot: passing before, gained, and the rest open. */
+function Squares() {
+  return (
+    <svg className="rev__squares" viewBox="0 0 99 99" focusable="false">
+      {Array.from({ length: 100 }, (_, index) => {
+        const kind = index < before ? "was" : index < after ? "gain" : "rest";
+        return <rect key={index} className={`rev__sq rev__sq--${kind}`} x={(index % 10) * 10 + 0.5} y={(9 - Math.floor(index / 10)) * 10 + 0.5} width="8" height="8" rx=".8" />;
+      })}
+    </svg>
+  );
+}
 
 /** A change's two lengths to scale, against the longer of the two. */
 const share = (value: number, { from, to }: { from: number; to: number }) => `${r2((value / Math.max(from, to)) * 100)}%`;
 
 /**
  * The back: the print turned over, its reverse printed with the results: "Measured first, then built." over the hundred
- * squares, 62 passing before and 88 after, the two changes and the labels. A drawing with its description, as the back it
- * replaces.
+ * squares, 62 passing before and 88 after, where the lens is set down, and beside them the two changes and the labels. A
+ * drawing with its description, as the back it replaces.
  */
 export function PhotoPrintBack() {
   return (
@@ -378,36 +395,29 @@ export function PhotoPrintBack() {
       <div className="rev" role="img" aria-label={back.description}>
         <div className="rev__print" aria-hidden="true">
           <p className="rev__h">{back.heading}</p>
-          <div className="rev__results">
-            <svg className="rev__squares" viewBox="0 0 99 99" focusable="false">
-              {Array.from({ length: 100 }, (_, index) => {
-                const kind = index < before ? "was" : index < after ? "gain" : "rest";
-                return <rect key={index} className={`rev__sq rev__sq--${kind}`} x={(index % 10) * 10 + 0.5} y={(9 - Math.floor(index / 10)) * 10 + 0.5} width="8" height="8" rx=".8" />;
-              })}
-            </svg>
-            <div className="rev__side">
-              <p className="rev__pass">
-                <b>{back.passing.value}</b> <span>{back.passing.label}</span>
-              </p>
-              {back.changes.map((change) => (
-                <div key={change.what} className="rev__change">
-                  <p>
-                    <span>{change.what}</span> <b>{change.value}</b>
-                  </p>
-                  <i style={{ "--w": share(change.from, change) } as CSSProperties} />
-                  <i style={{ "--w": share(change.to, change) } as CSSProperties} />
-                </div>
-              ))}
-            </div>
-          </div>
-          <dl className="rev__labels">
-            {back.labels.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+          <Squares />
+          <div className="rev__side">
+            <p className="rev__pass">
+              <b>{back.passing.value}</b> <span>{back.passing.label}</span>
+            </p>
+            {back.changes.map((change) => (
+              <div key={change.what} className="rev__change">
+                <p>
+                  <span>{change.what}</span> <b>{change.value}</b>
+                </p>
+                <i style={{ "--w": share(change.from, change) } as CSSProperties} />
+                <i style={{ "--w": share(change.to, change) } as CSSProperties} />
               </div>
             ))}
-          </dl>
+            <dl className="rev__labels">
+              {back.labels.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </div>

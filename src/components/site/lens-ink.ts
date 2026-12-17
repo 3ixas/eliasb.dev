@@ -1,8 +1,8 @@
-import { PRINT } from "@/components/site/trial-lens-state";
+import { BLURS, PRINT } from "@/components/site/trial-lens-state";
 
 /*
  * The ink of Optegra's print (calm climb): the photograph on its stock, painted once out of focus for the print lying on
- * the ground, and once soft and once sharp as what the trial lens's glass looks at. From then on the glass only draws
+ * the ground, and at each step from soft to sharp as what the trial lens's glass looks at. From then on the glass only draws
  * from those, so moving it is cheap. All lengths are the print's millimetres (trial-lens-state.ts).
  */
 
@@ -17,7 +17,8 @@ const FINEST = 14.4;
 const SOFT = 0.46;
 
 export type Ground = { page: string; dark: boolean };
-export type Source = { soft: HTMLCanvasElement; sharp: HTMLCanvasElement; scale: number };
+/** The page at one of its blurs (trial-lens-state.ts), and how finely it is painted. */
+export type Source = { picture: HTMLCanvasElement; scale: number };
 
 const sheet = (wide: number, high: number) => Object.assign(document.createElement("canvas"), { width: Math.round(wide), height: Math.round(high) });
 function pen(canvas: HTMLCanvasElement) {
@@ -106,7 +107,7 @@ export function paintPrint(canvas: HTMLCanvasElement, photo: HTMLImageElement, s
   matte(on);
 }
 
-/** What the glass looks at: the print on the ground round it, sharp, and the same out of focus. */
+/** What the glass looks at, in focus: the print on the ground round it. */
 export function paintSource(photo: HTMLImageElement, wanted: number, ground: Ground): Source {
   const scale = Math.min(FINEST, wanted);
   const sharp = sheet((PRINT.wide + AROUND * 2) * scale, (PRINT.high + AROUND * 2) * scale);
@@ -119,36 +120,44 @@ export function paintSource(photo: HTMLImageElement, wanted: number, ground: Gro
   on.shadowColor = "transparent";
   on.drawImage(photo, BORDER, BORDER, PRINT.wide - BORDER * 2, PRINT.high - BORDER * 2);
   matte(on);
-  return { sharp, soft: soften(sharp, sharp.width, sharp.height, SOFT * 1.15 * scale), scale };
+  return { picture: sharp, scale };
+}
+
+/** The same at one of its blurs: the softer it is, the fewer pixels hold it. */
+export function blurSource(sharp: Source, page: number): Source {
+  const by = SOFT * 1.15 * BLURS[page] * sharp.scale;
+  if (by === 0) return sharp;
+  const less = Math.min(1, 3.2 / by);
+  const [wide, high] = [Math.round(sharp.picture.width * less), Math.round(sharp.picture.height * less)];
+  return { picture: soften(sharp.picture, wide, high, by * less), scale: sharp.scale * less };
 }
 
 /**
- * How the glass bends what is under it: evenly and a quarter as large again across its middle, then folding back towards its
+ * How the glass bends what is under it: evenly and an eighth as large again across its middle, then folding back towards its
  * edge in rings a pixel or two wide, where a strong lens squeezes in what lies beyond it.
  */
-export const LARGER = 1.25;
-const EVEN = 0.74;
+export const LARGER = 1.12;
+const EVEN = 0.84;
 const RINGS = 36;
 const bends = Array.from({ length: RINGS }, (_, k) => {
   const r = 1 - (k / (RINGS - 1)) * (1 - EVEN);
   const out = (r - EVEN) / (1 - EVEN);
-  return { r, larger: LARGER - 0.58 * out ** 2.1 };
+  return { r, larger: LARGER - 0.54 * out ** 2.1 };
 });
 
 /**
  * The page through the glass, its middle over (x, y) on the print. `glass` is the glass's radius on the print in mm; the
  * canvas is the square round it. Each ring is the whole picture at its own size, the widest first and the next over it.
  */
-export function drawGlass(canvas: HTMLCanvasElement, source: Source, which: "soft" | "sharp", glass: number, x: number, y: number, ground: Ground) {
+export function drawGlass(canvas: HTMLCanvasElement, { picture, scale }: Source, glass: number, x: number, y: number, ground: Ground) {
   const on = canvas.getContext("2d")!;
   const half = canvas.width / 2;
   const px = half / glass;
   on.setTransform(1, 0, 0, 1, 0, 0);
   on.fillStyle = ground.page;
   on.fillRect(0, 0, canvas.width, canvas.height);
-  const picture = source[which];
   for (const { r, larger } of bends) {
-    const to = (px * larger) / source.scale;
+    const to = (px * larger) / scale;
     on.save();
     on.beginPath();
     on.arc(half, half, r * half, 0, Math.PI * 2);

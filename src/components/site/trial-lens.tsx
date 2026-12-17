@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
-import { drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
+import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
 import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
-import { flip, focusAt, lensStart, letGo, letSwing, moveTo, PRINT, put, REST, resting, setStop, step, STOPS, swingTo, take, type Lens, type Reach, type Stop } from "@/components/site/trial-lens-state";
+import { BLURS, flip, focusAt, lensStart, letGo, letSwing, moveTo, PRINT, put, REST, resting, setStop, shownAt, step, STOPS, swingTo, take, type Lens, type Reach, type Stop } from "@/components/site/trial-lens-state";
 
 /** A press that moves less than this, in px, is a press. */
 const PRESS = 5;
@@ -24,7 +24,7 @@ const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").ma
 const modified = (event: KeyboardEvent) => event.altKey || event.ctrlKey || event.metaKey;
 const placed = ({ x, y }: { x: number; y: number }) => `translate(${((x / PRINT.wide) * 100).toFixed(3)}cqi, ${((y / PRINT.wide) * 100).toFixed(3)}cqi)`;
 
-export type LensArt = { shades: ReactNode; below: ReactNode; second: ReactNode; light: ReactNode; above: ReactNode };
+export type LensArt = { shades: ReactNode; below: ReactNode; second: ReactNode; light: ReactNode; above: ReactNode; reverse: ReactNode };
 type Rates = Record<Stop, { rate: number; words: string }>;
 
 /**
@@ -34,8 +34,11 @@ type Rates = Record<Stop, { rate: number; words: string }>;
  * page soft under it at the first and sharp at the second. A finger that sets off up or down scrolls the page instead,
  * and a press on the print is the picture's, which turns over.
  *
- * The print is painted once, and the page twice, soft and sharp (lens-ink.ts). Moving the glass writes one transform and
- * draws what it passes over; the lever turns its own parts and cross-fades the two.
+ * The print is painted once, and the page at five steps from soft to sharp (lens-ink.ts). Moving the glass writes one
+ * transform and draws what it passes over; the lever turns its own parts and brings each step in over the last.
+ *
+ * As the picture turns over, the lens is lifted clear, the print turns under it, and it is set down on the results, which
+ * its glass then shows (trial-lens.css, from --rv).
  */
 export function TrialLens({ photo, described, subject, name, rates, lever, glass, art }: { photo: string; described: string; subject: string; name: string; rates: Rates; lever: { swing: number; after: number }; glass: number; art: LensArt }) {
   const object = useRef<HTMLDivElement>(null);
@@ -56,7 +59,7 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     const place = one(".tl__place");
     const grip = one(".tl__grip");
     const print = one<HTMLCanvasElement>(".tl__print");
-    const pages = { soft: one<HTMLCanvasElement>("[data-soft]"), sharp: one<HTMLCanvasElement>("[data-sharp]") };
+    const pages = [...here.querySelectorAll<HTMLCanvasElement>("[data-page]")];
     const swings = [...here.querySelectorAll<HTMLElement>("[data-swing]")];
     const still = one("[data-still]");
     let alive = true;
@@ -64,29 +67,43 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     let last = 0;
     let laidAt = "";
     let image: HTMLImageElement | null = null;
-    let source: Source | null = null;
+    let sources: Source[] = [];
     let ground: Ground = { page: "#fff", dark: false };
     /** What each page was last drawn for, so a still one is not drawn again. */
-    const drawn = { soft: "", sharp: "" };
+    const drawn = BLURS.map(() => "");
+    let filling = 0;
     /** Where the lens was when the build was last told. */
     let laidFor = "";
 
     const show = () => {
       const { x, y, swing } = lens.current;
       place.style.transform = placed(lens.current);
+      // Where it is lifted from as the print turns over.
+      place.style.setProperty("--gx", ((x / PRINT.wide) * 100).toFixed(3));
+      place.style.setProperty("--gy", ((y / PRINT.wide) * 100).toFixed(3));
       const turn = lever.after + (swing - STOPS.after) * lever.swing;
       for (const part of swings) part.style.transform = `rotate(${turn.toFixed(2)}deg)`;
       still.style.transform = `rotate(${(-turn).toFixed(2)}deg)`;
       const focus = focusAt(swing);
-      pages.sharp.style.opacity = focus.toFixed(3);
-      if (!source) return;
+      pages.forEach((page, k) => {
+        page.style.opacity = shownAt(focus, k).toFixed(3);
+      });
+      // Only the pages that show: one under a whole one waits until the lens is still.
+      pages.forEach((_, k) => shownAt(focus, k) > 0 && (k === pages.length - 1 || shownAt(focus, k + 1) < 1) && look(k));
+      if (!filling && resting(lens.current)) filling = requestAnimationFrame(fill);
+    };
+    /** Draws a page for where the glass is, unless it is already; returns whether it did. */
+    const look = (k: number) => {
+      const { x, y } = lens.current;
       const now = `${x.toFixed(3)} ${y.toFixed(3)}`;
-      for (const which of ["soft", "sharp"] as const) {
-        // The soft page is under the sharp one, so it is needed only while that is not whole; but the build shows both.
-        if (drawn[which] === now || (which === "soft" ? focus === 1 && !resting(lens.current) : focus === 0)) continue;
-        drawn[which] = now;
-        drawGlass(pages[which], source, which, (glass * grip.offsetWidth) / 200 / (here.offsetWidth / PRINT.wide), x, y, ground);
-      }
+      if (!sources[k] || drawn[k] === now) return false;
+      drawn[k] = now;
+      drawGlass(pages[k], sources[k], (glass * grip.offsetWidth) / 200 / (here.offsetWidth / PRINT.wide), x, y, ground);
+      return true;
+    };
+    /** The build shows them all, so once the lens is still the rest are drawn, one a frame. */
+    const fill = () => {
+      filling = alive && resting(lens.current) && pages.some((_, k) => look(k)) ? requestAnimationFrame(fill) : 0;
     };
 
     /** The lens on this screen, for the build: it opens from where the glass lies, and swings only if it is at After. */
@@ -170,17 +187,23 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       if (!image) return;
       const picture = image;
       const scale = mm * Math.min(2, window.devicePixelRatio);
+      let sharp: Source | null = null;
+      const made: Source[] = [];
       const jobs = [
         () => paintPrint(print, picture, scale, ROOM),
         () => {
-          source = paintSource(picture, scale * LARGER, ground);
+          sharp = paintSource(picture, scale * LARGER, ground);
         },
+        ...BLURS.map((_, k) => () => {
+          made[k] = blurSource(sharp!, k);
+        }),
         () => {
           const across = Math.round(((glass * grip.offsetWidth) / 100) * Math.min(2, window.devicePixelRatio));
-          for (const which of ["soft", "sharp"] as const) {
-            pages[which].width = pages[which].height = across;
-            drawn[which] = "";
-          }
+          sources = made;
+          pages.forEach((page, k) => {
+            page.width = page.height = across;
+            drawn[k] = "";
+          });
           show();
         },
       ];
@@ -222,6 +245,7 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     return () => {
       alive = false;
       cancelAnimationFrame(moving);
+      cancelAnimationFrame(filling);
       near.disconnect();
       resized.disconnect();
       relit.disconnect();
@@ -330,10 +354,14 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
               <div className="tl__p" data-part="second">
                 <div className="tl__f tl__page">
                   <div data-part="takes">
-                    <canvas data-soft="" />
-                    <div data-part="focus">
-                      <canvas data-sharp="" />
+                    <div className="tl__seen">
+                      {BLURS.map((_, k) => (
+                        <div key={k} data-part={k ? `focus-${k}` : undefined}>
+                          <canvas data-page={k} />
+                        </div>
+                      ))}
                     </div>
+                    {art.reverse}
                     {art.light}
                   </div>
                 </div>

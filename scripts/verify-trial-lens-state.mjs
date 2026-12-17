@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { flip, focusAt, GIVE, lensStart, letGo, letSwing, moveTo, PRINT, put, resting, setStop, step, STOPS, swingTo, take } from "../src/components/site/trial-lens-state.ts";
+import { BLURS, flip, focusAt, GIVE, lensStart, letGo, letSwing, moveTo, PRINT, put, resting, setStop, shownAt, step, STOPS, swingTo, take } from "../src/components/site/trial-lens-state.ts";
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
 
 // Optegra's trial lens (src/components/site/trial-lens-state.ts): its glass, its lever and its two stops.
@@ -22,6 +22,10 @@ assert.ok(resting(lensStart));
 assert.equal(lensStart.stop, "after");
 assert.equal(focusAt(lensStart.swing), 1);
 assert.equal(focusAt(STOPS.before), 0);
+// The page sharpens as one picture: each step comes in only over a whole one, all by After and none but the first at Before.
+assert.deepEqual(BLURS.map((_, k) => shownAt(0, k)), [1, 0, 0, 0, 0]);
+assert.deepEqual(BLURS.map((_, k) => shownAt(1, k)), [1, 1, 1, 1, 1]);
+for (let focus = 0; focus <= 1; focus += 0.05) BLURS.forEach((_, k) => k && shownAt(focus, k) > 0 && assert.equal(shownAt(focus, k - 1), 1));
 const { before, after, rate } = workPictures.optegra.vitals;
 assert.equal(before, `Before ${rate.before}%`);
 assert.equal(`${after.name} ${after.value}`, `After ${rate.after}%`);

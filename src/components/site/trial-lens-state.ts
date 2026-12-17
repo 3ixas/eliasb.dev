@@ -31,8 +31,8 @@ export type Lens = {
   stop: Stop | null;
 };
 
-/** At rest over the page's own headline, in focus. */
-export const REST = { x: 34.2, y: 35 } as const;
+/** At rest over the page's own headline, all of it in the even middle of the glass, in focus. */
+export const REST = { x: 36.9, y: 34.8 } as const;
 export const lensStart: Lens = { ...REST, vx: 0, vy: 0, to: REST, held: false, swing: STOPS.after, turning: 0, stop: "after" };
 
 /** A hand's glass keeps close behind it; let go, it takes a moment more to lie still. Neither passes its place. */
@@ -96,8 +96,16 @@ export function step(lens: Lens, seconds: number): Lens {
   return next;
 }
 
-/** How much of the sharp page shows for the lever's place: none until it is well on its way, and all just before its stop. */
+/** How far the page has come into focus for the lever's place: none until it is well on its way, all just before its stop. */
 export function focusAt(swing: number) {
   const t = within((swing - 0.2) / 0.75, [0, 1]);
   return t * t * (3 - 2 * t);
 }
+
+/**
+ * How out of focus each picture of the page is, as a share of the first. They lie one on the next, and each comes in only
+ * over the one before it: two that near the same never read as two, so the page sharpens in place as one picture.
+ */
+export const BLURS = [1, 0.62, 0.36, 0.17, 0] as const;
+/** How much of one of them shows at a focus, over the one before it. */
+export const shownAt = (focus: number, page: number) => (page === 0 ? 1 : within(focus * (BLURS.length - 1) - (page - 1), [0, 1]));

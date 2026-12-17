@@ -23,7 +23,8 @@ export const TurnBack = createContext<((turnBack: (() => void) | null) => void) 
  * A picture with a drawn back (DESIGN.md "Pictures", "Finds"): a small object of its own sits in the picture, and
  * pressing it turns the picture over the way its subject would. --rv runs 0 to 1 on the picture and its stylesheet
  * reads its stages from it; `data-open` is on from the first moment of the turn and `data-shown` once the back is fully
- * round, when the back performs. Opening is the deliberate move and takes `ms`; turning back takes half that.
+ * round, when the back performs. Opening is the deliberate move and takes `ms`; turning back takes half that, or
+ * most of it for an object on the engine.
  *
  * Pressing one of the seven objects the first time finds it: the visit keeps it (visit.ts), and its line is read once;
  * a Role story's own object (Joveen's bag, Optegra's eye chart) only turns its picture, and the visit never counts it. The object's
@@ -124,10 +125,12 @@ export function Turnable({
         if (counted && count !== null) setSaid(foundLine(counted.name, count));
         go(1, ms, smooth, () => box.setAttribute("data-shown", ""));
       } else {
-        go(0, ms * 0.5, easeOut);
+        // An object on the engine is worked back by hand the way it came; anything else snaps shut.
+        if (engine && calmVariant() > 0) go(0, ms * 0.8, smooth);
+        else go(0, ms * 0.5, easeOut);
       }
     },
-    [go, ms, object],
+    [engine, go, ms, object],
   );
 
   // A holder outside can turn this picture back.
