@@ -116,6 +116,12 @@ function splitTop(value) {
   return parts.map((part) => part.trim());
 }
 
+/**
+ * Calm climb: under the variant the one ring is `--ring`, black and white (calm-ground.css), and `--ring-on-paper` where the
+ * ground is paper in both themes. Anywhere else a rule falls back to the colour it always had, and that is what is held here.
+ */
+const withoutVariant = (value) => value?.replace(/var\(--ring(?:-on-paper)?, (.+)\)$/, '$1').replace(/var\(--ring\)$/, RING.colour);
+
 /** Everything the CSS gets wrong, as sentences naming the file and selector. */
 export function craftProblems(files) {
   const problems = [];
@@ -124,7 +130,7 @@ export function craftProblems(files) {
   // One focus ring.
   for (const selector of [RING.page, RING.controls]) {
     const rule = allRules.find((entry) => entry.selector === selector);
-    if (rule?.declarations.outline !== `2px solid ${RING.colour}` || rule?.declarations['outline-offset'] !== RING.offset) {
+    if (withoutVariant(rule?.declarations.outline) !== `2px solid ${RING.colour}` || rule?.declarations['outline-offset'] !== RING.offset) {
       problems.push(`The focus ring (\`${selector}\`) must be \`outline: 2px solid ${RING.colour}\` at \`outline-offset: ${RING.offset}\`.`);
     }
   }
@@ -137,7 +143,7 @@ export function craftProblems(files) {
     }
     const exception = ringExceptions.find((entry) => selector.endsWith(entry.selector) || selector === entry.selector);
     const width = declarations.outline?.match(/^(\S+) solid (.+)$/);
-    const colour = declarations['outline-color'] ?? width?.[2];
+    const colour = withoutVariant(declarations['outline-color'] ?? width?.[2]);
     const offset = declarations['outline-offset'];
     const expectedColour = exception?.colour ?? RING.colour;
     if (width && width[1] !== '2px') problems.push(`${path}: \`${selector}\` has a ${width[1]} focus ring; the one ring is 2px.`);
@@ -187,9 +193,9 @@ const broken = (path, from, to) => {
   return { ...files, [path]: files[path].replace(from, to) };
 };
 const mustFail = (name, changed, pattern) => assert.ok(craftProblems(changed).some((problem) => pattern.test(problem)), `The ${name} check did not fail on its deliberate break`);
-mustFail('focus ring width', broken('src/app/shell.css', ':where([data-site] :focus-visible) {\n  outline: 2px solid var(--cobalt);', ':where([data-site] :focus-visible) {\n  outline: 3px solid var(--cobalt);'), /focus ring/);
+mustFail('focus ring width', broken('src/app/shell.css', ':where([data-site] :focus-visible) {\n  outline: 2px solid var(--ring, var(--cobalt));', ':where([data-site] :focus-visible) {\n  outline: 3px solid var(--ring, var(--cobalt));'), /focus ring/);
 mustFail('focus ring offset', broken('src/app/zoom.css', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;\n  outline-offset: 4px;'), /offset/);
-mustFail('controls ring offset', broken('src/app/parts.css', '  outline: 2px solid var(--cobalt);\n  outline-offset: 3px;', '  outline: 2px solid var(--cobalt);\n  outline-offset: 2px;'), /focus ring/);
+mustFail('controls ring offset', broken('src/app/parts.css', '  outline: 2px solid var(--ring, var(--cobalt));\n  outline-offset: 3px;', '  outline: 2px solid var(--ring, var(--cobalt));\n  outline-offset: 2px;'), /focus ring/);
 mustFail('field ring colour', broken('src/app/case-study.css', '.case-field :focus-visible {\n  outline-color: var(--fi);', '.case-field :focus-visible {\n  outline-color: var(--cobalt);'), /var\(--fi\)/);
 mustFail('spring', broken('src/app/tokens.css', '--spring: cubic-bezier(.3, 1.5, .4, 1);', '--spring: cubic-bezier(.3, 1.4, .64, 1);'), /--spring/);
 mustFail('feedback timing', broken('src/app/parts.css', 'transition: background-color 150ms var(--out);', 'transition: background-color 400ms var(--out);'), /400 ms/);
