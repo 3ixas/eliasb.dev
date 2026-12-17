@@ -180,7 +180,7 @@
   min-height: 1.1em;
   margin: 2px 0 0;
   color: var(--ink);
-  font: 400 calc(38 * var(--u)) / 1.1 var(--serif);
+  font: 400 calc(36 * var(--u)) / 1.1 var(--serif);
   letter-spacing: -0.018em;
   white-space: nowrap;
   transition: opacity 0.16s ease;
@@ -606,7 +606,7 @@
   flex: none;
   text-wrap: pretty;
   color: #2c261d;
-  font: 400 max(13px, calc(15 * var(--u))) / 1.24 var(--serif);
+  font: 400 max(13px, calc(var(--set, 15) * var(--u))) / 1.24 var(--serif);
 }
 /* With no picture the fact is set larger. */
 .leaf-face:not([data-pictured]) .leaf-face__fact {
@@ -900,7 +900,7 @@
   }
   :root[data-v="1"] body .still__session {
     margin-top: calc(6 * var(--u));
-    font-size: calc(41 * var(--u));
+    font-size: calc(40 * var(--u));
     line-height: 1.06;
   }
   .stack,
@@ -950,10 +950,10 @@
     height: calc(850 * var(--u));
   }
   :root[data-v="1"] body .still__session {
-    font-size: calc(54 * var(--u));
+    font-size: calc(50 * var(--u));
   }
   .stack { --x: 36; --y: 104; }
-  .still__workout { --x: 450; --y: 168; }
+  .still__workout { --x: 450; --y: 138; }
   .still__thing[data-thing="book"] { --x: 440; --y: 386; }
   .still__thing[data-thing="ticket"] { --x: 616; --y: 456; }
   .still__thing[data-thing="calendar"] { --x: 960; --y: 246; }

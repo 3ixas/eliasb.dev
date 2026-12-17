@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import { StillThing } from "@/components/site/still-thing";
 import { fall, FALLS_MS, landed, nextLeaf, padStart, pulled, shownFact, tear } from "@/components/site/tear-off-state";
@@ -12,6 +12,8 @@ const copy = offTheClock.curiosity;
 const never = () => () => {};
 /** A fact this long takes the leaf's width, with its picture up beside the date. */
 const LONG = 170;
+/** The leaf inside its margins, in its own units: how wide it is, and what its date leaves a picture and its words. */
+const PRINTED = { wide: 190, high: 226 } as const;
 /** A press that moves less than this, in px, is a press. */
 const PRESS = 5;
 
@@ -29,6 +31,13 @@ export type Leaf = {
 };
 /** The torn edges, cut on the server: the leaf's own holes, and the three stubs'. */
 export type Tears = { leaf: string; stubs: readonly string[] };
+
+/** The size of the words under a picture: as large as fills what the picture leaves, within what still reads as one hand. */
+function setting(text: string, { width, height }: { width: number; height: number }) {
+  const room = PRINTED.wide * Math.max(0, PRINTED.high - (PRINTED.wide * height) / width);
+  // A letter of this serif takes 0.44 of its size across and 1.24 down, and a ragged edge a quarter more.
+  return Math.min(26, Math.max(15, Math.sqrt(room / (text.length * 0.44 * 1.24 * 1.25))));
+}
 
 function Face({ leaf: { day, month, year, born, text, image } }: { leaf: Leaf }) {
   return (
@@ -48,7 +57,7 @@ function Face({ leaf: { day, month, year, born, text, image } }: { leaf: Leaf })
           <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="192px" draggable={false} />
         </span>
       )}
-      <span className="leaf-face__fact" aria-hidden="true">
+      <span className="leaf-face__fact" aria-hidden="true" style={image && ({ "--set": setting(text, image).toFixed(1) } as CSSProperties)}>
         {text}
       </span>
     </>
