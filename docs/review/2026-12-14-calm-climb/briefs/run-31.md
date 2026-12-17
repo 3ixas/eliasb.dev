@@ -1,0 +1,28 @@
+# Run 31 brief: performance and proof, on a production build
+
+You are the implementer for one run of a Hill Climb on Elias's portfolio site. You work alone, in a fresh context, for at most 60 minutes. Don't ask questions: if something can't be done as written, leave it out and say so.
+
+**Read first:** `briefs/run-7.md` ("Where you are", "Constraints that never move", "Measuring", report format; its design sections are history, and its length limit and "finds and the receipt" gate are lifted), `briefs/run-18.md` (the engine, smoothness), `briefs/run-30.md`, "Checkpoint 11" and the rows for runs 26 to 30 in `CLIMB.md`. `AGENTS.md` and `docs/runbooks/local-testing.md`.
+
+All work is under `?v=1`; `main`'s page must not change. **Output paths:** `results/r8-a`, `../shots/r8-a`. Everything drawn is approved: change how it loads and runs, never how it looks. No new words.
+
+**This run is on a Claude cloud machine, not the laptop** (4 cores, 15 GB, no GPU). The laptop's limits don't apply: a full `pnpm build` is fine, and so is running Playwright specs one after the other. Start every command with `export PATH="/opt/node24/bin:$PATH"`. Playwright's Chromium is installed; for `CHROME_PATH` use the Chromium Playwright reports (`node -e "console.log(require('playwright').chromium.executablePath())"`). Headless Chromium here draws in software, so a frame time is an upper bound; compare against `main` measured the same way, never against the laptop's figures. No `vercel` commands, no preview authentication, no push.
+
+## In this order
+
+1. **Build both.** `pnpm build` on this branch, and on `origin/main` in a separate worktree under `/tmp` (don't touch this checkout's tree). Serve each with `pnpm start` on its own port. Every measurement below is against these builds, not the dev server.
+2. **The script that loads with the page.** For `/` and `/?v=1` on this branch, and `/` on `main`: the compressed JavaScript fetched before the page is idle at 1432 × 850, by chunk, with what is in each chunk (the build's manifests or a source-map explorer from `/tmp`; add nothing to `package.json`). Then what each object fetches later and when. Run 30's estimate was about 85 KB against 35 KB on `main`. Move what is ours and not needed for the first screen (three.js for the rope's shader if the lanyard doesn't need it first, the still life, the scarf, the visitor pass, the plotter and the other objects' code) so it loads as its object approaches, early enough that nothing is ever seen arriving late or blank: an object must be whole before any of it enters the window, also on a fast fling of the scroll and with reduced motion. Prove that with a fast-scroll walk. Say also what `/` without `?v` now ships that `main` doesn't; don't change it, it is for the decision on how this ships.
+3. **Late frames.** With `smooth/smooth.mjs` and a slow walk of the whole homepage (`/fixtures/home?v=1` if the build serves fixtures with `BOARD_FIXTURES=1` at build time; otherwise `/?v=1`, and say the scarf wasn't in it): three walks at 1432 × 850, two at 390 × 844 with touch, from fresh loads, traced. For every frame over 20 ms after the first two of a load, name what ran in it. Run 30 left two of ours: mounting the visitor's pass (one late frame every walk, 83 ms at worst on the laptop) and the scarf's first moving frame. Fix those, then anything else that is ours. Do the same walk on `main`'s `/` as the floor this machine gives. Say which late frames can't be fixed and why.
+4. **Playwright under `?v=1`.** Against this branch's build with `NEXT_PUBLIC_CALM_V=1` set at build time (a second build), one project at a time, `chromium-1440-light` then `chromium-390-dark`: `off-the-clock`, `say-hello`, `homepage-signoff`, `resume`, `forced-colors`, `contrast`, `opening`, `habits`. Sort every failure as either asserting the old design (name the spec, line and the old behaviour it expects) or a real fault. Fix the real faults. Don't rewrite specs that assert the old design; list them.
+5. **Without `?v`.** The same specs against the normal build, `chromium-1440-light`, and the same on `main`'s build. Any failure on this branch that `main` doesn't have is this branch's fault: fix it. The "Newsreader" expectation: settle whether it fails on `main`'s build too.
+6. **`verify:type-scale`** fails on 62 lines. Sort them into the climb's own and older ones. Put on the scale only those where the nearest step changes nothing anyone could see (under 1 px); list the rest with their files, for the Lead.
+
+## Measuring and report
+
+The frozen scorecard, full, for the homepage and the BNP page, against this branch's build under `?v=1`, with its captures. Static gates (lint, tsc, `verify:copy`, `verify:craft`) and the object checks (`scripts/verify-rope.mjs`, `still-life`, `scarf`, `visitor-pass`).
+
+Contact sheets in `/tmp/calm/r31/`: the whole homepage under `?v=1` at both sizes, light and dark, after your changes, and the fast-scroll walk at the points where an object first enters. Look at every frame at full size; nothing may look different from before except that it is never late.
+
+A table of the script weights before and after (`main` `/`, branch `/`, branch `/?v=1`), and of late frames per walk before and after, with causes.
+
+Commit as you go on `prototype/calm-climb`, small commits starting "Calm climb, run 31: ", plain messages, no attribution; every commit must typecheck. Don't push. Never edit the frozen scorecard files (`scorecard.mjs`, `page.js`, `cdp.mjs`, `capture.mjs`). Nothing added to `package.json` or CI. Add your rows to `VARIANTS.md`; the Lead writes `CLIMB.md`. Report as in run 7, and end with what still looks below the bar to you.
