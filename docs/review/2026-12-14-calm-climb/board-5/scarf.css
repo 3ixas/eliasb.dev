@@ -1,0 +1,39 @@
+/* GitHub's year, knitted. --b is one day's side (scarf.js sets it); the ground's origin is the middle of the cast-on edge. */
+#year{position:relative;height:calc(100vh + var(--room,0px))}
+.sf{position:sticky;top:0;height:100vh;min-height:640px}
+.sf canvas{display:block}
+.sf__frame{position:relative;height:100%}
+.sf__words{position:absolute;left:0;top:max(40px,50vh - 345px)}
+.sf__total{margin-top:20px;font:400 clamp(30px,2.5vw,36px)/1.1 var(--serif);letter-spacing:-.014em;color:var(--ink)}
+.sf__total b{display:block;font:400 clamp(112px,10.6vw,152px)/.92 var(--serif);letter-spacing:-.045em;margin-left:-.04em;font-variant-numeric:lining-nums}
+.sf__now{position:absolute;right:0;top:max(40px,50vh - 345px);width:min(372px,33.2vw)}
+.sf__now .quiet{display:flex;gap:18px;line-height:22px}
+.sf__now .pen{display:block;width:fit-content;padding-block:3px 9px;font:500 16px/1.4 var(--sans);margin-top:2px}
+.sf__now .pen::after{bottom:1px}.sf__now .pen::before{content:"";position:absolute;inset:-8px}
+.sf__about{font-size:15px;line-height:1.45}
+/* one day, beside the total: its own wool, its number and its date */
+.sf__ground>.sf__day{left:calc(50vw - min(var(--frame),100vw - 2*var(--gutter))/2 + min(474px,33.1vw) - (100vw - 65.4*var(--b))/2 - 3.1*var(--b));top:calc(max(40px,50vh - 345px) + 78px - 50vh - 118px);pointer-events:none}
+.sf__day>div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:end;color:var(--ink);white-space:nowrap}
+.sf__day canvas{grid-row:1/3;margin:-12px -2px -12px -12px}
+.sf__day b{font:400 52px/.8 var(--serif);letter-spacing:-.03em;align-self:start;padding-top:2px}
+.sf__day span{font-size:15px;line-height:1.2;color:var(--body);font-variant-numeric:tabular-nums}
+.sf__ground{position:absolute;left:calc((100vw - 65.4*var(--b))/2 + 3.1*var(--b));top:calc(50vh + 118px);width:0;height:0}
+.sf__ground>*{position:absolute;left:0;top:0}
+.sf__cloth,.sf__pins,.sf__yarn,.sf__ball,.sf__lift{will-change:transform;pointer-events:none;max-width:none}
+.sf__months span{position:absolute;transform:translateY(-100%);font-size:14px;line-height:1.2;color:var(--muted)}
+.sf__hit{cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.sf__ball>*{position:absolute}.sf__wool{will-change:transform}
+/* the light on the ball stays where it is while the ball turns */
+.sf__ball i{left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:radial-gradient(circle at 31% 29%,rgb(255 253 236/.34),rgb(255 253 236/.06) 32%,transparent 46%),radial-gradient(circle at 36% 34%,transparent 34%,rgb(14 30 10/.13) 56%,rgb(12 26 8/.34) 78%,rgb(10 22 6/.5) 93%,rgb(10 22 6/.4) 100%)}
+.sf__lift{visibility:hidden}
+/* ---- a phone: the scarf runs down the page, knitted as you go ---- */
+#year.is-down{height:auto}
+.is-down .sf{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;padding-block:8px var(--section-gap)}
+.is-down .sf__frame{display:contents}
+.is-down .sf__words,.is-down .sf__now{position:static;width:auto;margin-inline:20px}.is-down .sf__now{order:3;margin-top:calc(9.6*var(--b))}
+.is-down .sf__total{font-size:24px;margin-top:14px}.is-down .sf__total b{font-size:104px}
+.is-down .sf__ground{position:relative;left:calc(62px + 3.5*var(--b));top:0;height:var(--run);margin-top:calc(3.2*var(--b) + 20px);order:2}
+.is-down .sf__months span{transform:translate(-100%,-50%)}
+.is-down .sf__ground>.sf__day{left:calc(3.5*var(--b) + 16px);top:0;height:calc(var(--run) - 3*var(--b))}
+.is-down .sf__day>div{position:sticky;top:28vh;display:block;width:96px}
+.is-down .sf__day canvas{margin:0 0 0 -12px}.is-down .sf__day b{display:block;font-size:44px;line-height:1}.is-down .sf__day span{display:block;margin-top:4px;font-size:14px}

@@ -1,7 +1,7 @@
 /* Off the clock: one still life on one ground line. One unit of the scene is --u (clock.js sets it); text never goes
    under 13 px. Objects keep their colours in the dark and take a rim of light. */
-#clock{--u:1px;--lit:0;position:relative}
-:root[data-theme=dark] #clock{--lit:1}
+#still{--u:1px;--lit:0;position:relative}
+:root[data-theme=dark] #still{--lit:1}
 .ck{position:relative}
 .ck__scene{position:relative;width:calc(1216*var(--u));margin-inline:auto}
 .ck svg{position:absolute;display:block;overflow:visible}
@@ -11,7 +11,7 @@
 .k{font:500 16px/1.4 var(--sans);color:var(--ink)}
 .quiet{font:400 13px/1.5 var(--sans);color:var(--muted)}
 /* wide: the stage stands still while the scene is set down */
-.wide #clock{height:calc(100vh + var(--room))}
+.wide #still{height:calc(100vh + var(--room))}
 .wide .ck{position:sticky;top:0;height:100vh}
 .wide .ck__scene{height:calc(850*var(--u));top:calc((100vh - 850*var(--u))/2)}
 .wide .ck .heading{position:absolute;left:0;top:calc(46*var(--u))}
@@ -109,21 +109,10 @@
 .cap__row{display:flex;gap:18px}
 .wide .cap{position:absolute;top:calc(690*var(--u))}
 .wide .cap--bk{left:calc(450*var(--u));width:calc(160*var(--u))}.wide .cap--tk{left:calc(632*var(--u));width:calc(190*var(--u))}.wide .cap--cal{right:0;min-width:calc(256*var(--u));white-space:nowrap}
-/* what he is building belongs to no object, so it stands at the head of the scene, across from the heading */
-.wide .cap--now{left:calc(796*var(--u));top:calc(50*var(--u));width:max(345px,calc(372*var(--u)));transition:translate .6s var(--out)}.wide.taped .cap--now{translate:0 calc(26*var(--u))}
-/* ---- the tape: lying along the front of the scene, off both edges of the window ---- */
-.tape__strip{position:relative;height:calc(80*var(--u));width:calc(var(--n)*18*var(--u));transition:transform .85s var(--out);transform:translateX(100vw)}
-.taped .tape__strip{transform:none}
-.tape svg{left:0;top:0;width:100%;height:100%}
-.wide .tape__fold,:root:not(.wide) .tape__one{display:none}
-.wide .tape{position:absolute;left:calc(-130*var(--u));top:calc(800*var(--u))}
-.wide .ck__scene{transition:translate .6s var(--out)}
-.wide.taped .ck__scene{translate:0 calc(-40*var(--u))}
-.wide .ck .heading{transition:translate .6s var(--out)}.wide.taped .ck .heading{translate:0 calc(26*var(--u))}
 .floor{display:none}:root[data-theme=dark] .floor{display:block}
 /* ---- a phone: the stack the width of the window, then the rest in pairs, each on its own line ---- */
 :root:not(.wide) .ck{padding-block:var(--section-gap)}
-:root:not(.wide) .ck__scene{width:calc(372*var(--u));height:calc(1938*var(--u))}
+:root:not(.wide) .ck__scene{width:calc(372*var(--u));height:calc(1752*var(--u))}
 :root:not(.wide) .ck__scene>.heading{margin-left:calc(14*var(--u))}
 :root:not(.wide) .wk{left:calc(14*var(--u));top:58px}
 :root:not(.wide) .wk__session{font-size:calc(38*var(--u));line-height:1.1;margin-top:2px}
@@ -136,12 +125,8 @@
 :root:not(.wide) .set--tk{left:calc(16*var(--u));top:calc(1430*var(--u));z-index:4;transform-origin:100% 100%}
 :root:not(.wide) .cap--tk{left:calc(14*var(--u));top:calc(1662*var(--u))}
 :root:not(.wide) .cap--cal{left:calc(206*var(--u));width:calc(156*var(--u));top:calc(1662*var(--u))}
-:root:not(.wide) .cap--now{left:calc(14*var(--u));width:calc(344*var(--u));top:calc(1782*var(--u))}
 :root:not(.wide) .sh--bk{left:calc(20*var(--u));top:calc(1041*var(--u))}
 :root:not(.wide) .sh--ph{left:calc(19*var(--u));top:calc(1044*var(--u));scale:-1 1;z-index:3}
 :root:not(.wide) .sh--cal{left:calc(100*var(--u));top:calc(1626*var(--u))}
 :root:not(.wide) .sh--tk{left:calc(71*var(--u));top:calc(1627*var(--u));scale:-1 1;z-index:2}
-:root:not(.wide) .tape{position:absolute;left:calc(-60*var(--u));top:calc(1904*var(--u))}
-:root:not(.wide) .tape__strip{margin-bottom:calc(10*var(--u))}
-:root:not(.wide).taped .ck__scene{height:calc(2200*var(--u))}
 @media (prefers-reduced-motion:reduce){.ck *,.ck__scene{transition:none!important;animation:none!important}}

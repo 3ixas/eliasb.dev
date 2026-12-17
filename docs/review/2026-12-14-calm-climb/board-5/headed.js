@@ -189,7 +189,6 @@ const PARTS = [
 const HREF = ["/work/optegra", "/work/bnp-paribas", "/projects/threshold"];
 const aim = (i) => `<button type="button" class="aim" data-i="${i}" aria-pressed="false" style="--pen-ink:${PARTS[i].ink}">${PARTS[i].aim}</button>`;
 
-Board.addSwitch({ key: "headed", label: "Where I’m headed", options: [["rope", "Rope"], ["type", "Type only"]], value: "rope", onChange() { state.kick?.(); } });
 
 const state = { front: null, pull: [0, 0, 0], vel: [0, 0, 0], on: -1, latched: -1, hold: null, at: [0, 0, 0], side: [0, 0, 0], out: [[0, 0], [0, 0], [0, 0]] };
 
@@ -211,10 +210,10 @@ Board.section("headed", {
       a.addEventListener("pointerleave", () => { this.over = undefined; want(); });
       a.addEventListener("focus", () => { if (a.matches(":focus-visible")) { this.over = i; want(); } });
       a.addEventListener("blur", () => { this.over = undefined; want(); });
-      a.addEventListener("click", () => { state.latched = state.latched === i ? -1 : i; if (state.latched < 0) this.over = undefined; want(); const p = this.parts[i].getBoundingClientRect(); if (!this.wide && !this.type && state.latched === i && (p.top < 60 || p.bottom > innerHeight - 20)) scrollBy({ top: p.top - innerHeight * 0.36, behavior: Board.env.reduced ? "auto" : "smooth" }); });
+      a.addEventListener("click", () => { state.latched = state.latched === i ? -1 : i; if (state.latched < 0) this.over = undefined; want(); const p = this.parts[i].getBoundingClientRect(); if (!this.wide && state.latched === i && (p.top < 60 || p.bottom > innerHeight - 20)) scrollBy({ top: p.top - innerHeight * 0.36, behavior: Board.env.reduced ? "auto" : "smooth" }); });
     });
     /* Reached by keyboard before the rope is laid, the scene finishes, so nothing has focus that has not arrived. */
-    el.addEventListener("focusin", (e) => { if (!this.wide || this.type || !e.target.matches(":focus-visible")) return; const end = el.getBoundingClientRect().bottom - innerHeight; if (Math.abs(end) > 2) scrollBy(0, end); });
+    el.addEventListener("focusin", (e) => { if (!this.wide || !e.target.matches(":focus-visible")) return; const end = el.getBoundingClientRect().bottom - innerHeight; if (Math.abs(end) > 2) scrollBy(0, end); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && state.latched >= 0) { state.latched = -1; this.over = undefined; want(); } });
     /* Taking hold of a cord. */
     const c = this.canvas, spot = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -237,11 +236,10 @@ Board.section("headed", {
     return best;
   },
   measure(el, env) {
-    const type = document.documentElement.dataset.headed === "type", wide = env.vw >= 1025; this.wide = wide; this.type = type;
-    el.classList.toggle("is-wide", wide); el.classList.toggle("is-type", type);
-    this.room = type || !wide || env.reduced || this.still ? 0 : Math.round(env.vh * 1.5);
+    const wide = env.vw >= 1025; this.wide = wide;
+    el.classList.toggle("is-wide", wide);
+    this.room = !wide || env.reduced || this.still ? 0 : Math.round(env.vh * 1.5);
     el.style.setProperty("--hd-room", this.room + "px");
-    if (type) return;
     const box = this.stage.getBoundingClientRect(), frame = $(".hd__frame", el).getBoundingClientRect(), y0 = box.top;
     this.w = env.vw; const rows = this.parts.map((p) => { const r = p.getBoundingClientRect(), h = p.firstElementChild.getBoundingClientRect(); return { top: r.top - y0, bottom: r.bottom - y0, left: r.left, right: r.right, h: h.bottom - h.top, mid: h.top - y0 + h.height / 2 }; });
     if (wide) {
@@ -275,10 +273,10 @@ Board.section("headed", {
     return z + Math.round((near - z) / lay) * lay;
   },
   kick() { if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame((t) => this.step(t)); } },
-  frame(top, env) { this.topNow = top; if (this.type) { this.aims.forEach((a, i) => a.style.setProperty("--drawn", env.reduced ? 1 : span((env.vh * 0.8 - top - 150 - i * 34) / (env.vh * 0.5), 0, 1))); return; } this.aims.forEach((a) => a.style.removeProperty("--drawn")); this.kick(); },
+  frame(top) { this.topNow = top; this.kick(); },
   /* The scroll says where the lay should be; it gets there with a little weight, so a wheel's steps don't show. */
   step(t) {
-    this.raf = 0; if (this.type || !this.line) return;
+    this.raf = 0; if (!this.line) return;
     const env = Board.env, dt = this.last ? Math.min(0.034, (t - this.last) / 1000) : 0.016; this.last = t;
     const p = env.reduced || this.still ? 1 : this.wide ? clamp((env.vh * 0.3 - this.topNow) / (env.vh * 0.3 + this.room * 0.95)) : clamp((env.vh * 0.74 - this.topNow) / this.h);
     if (state.front === null || env.reduced) state.front = p; else state.front += (p - state.front) * (1 - Math.exp(-dt * 11));

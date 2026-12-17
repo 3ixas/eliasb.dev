@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Board 5: the lower homepage</title>
-<meta name="claude:search" content="A live design board for the last three sections of a portfolio homepage. Three dyed cords are laid into one rope by the scroll, a still life of working objects (weight stack, tear-off calendar, paperback, cinema ticket, photo print) is set down, and a visitor pass can be signed. Switches compare alternatives in light and dark.">
+<meta name="claude:search" content="A live design board for the last three sections of a portfolio homepage. Three dyed cords are laid into one rope by the scroll, a still life of working objects (weight stack, tear-off calendar, paperback, cinema ticket, photo print) is set down, a year of GitHub contributions is knitted as a scarf, and a visitor pass can be signed. Light and dark.">
 <script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;var t=q.get("theme");if(t)d.dataset.theme=t;else try{t=localStorage.getItem("board5:theme");if(t)d.dataset.theme=t}catch(e){}if(q.has("bare"))d.dataset.bare=""})()</script>
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="clock.css">
+<link rel="stylesheet" href="scarf.css">
 <link rel="stylesheet" href="headed.css">
 <link rel="stylesheet" href="hello.css">
 </head>
@@ -33,7 +34,7 @@
     </div>
   </section>
 
-  <section id="clock" aria-labelledby="clock-h"></section>
+  <section id="clock" aria-labelledby="clock-h"><div id="still"></div><div id="year"></div></section>
 
   <section id="hello" class="section" aria-labelledby="hello-h">
     <div class="frame">
@@ -51,6 +52,7 @@
 </main>
 <script src="board.js"></script>
 <script src="clock.js"></script>
+<script src="scarf.js"></script>
 <script src="headed.js"></script>
 <script src="hello.js"></script>
 <script>Board.start();</script>

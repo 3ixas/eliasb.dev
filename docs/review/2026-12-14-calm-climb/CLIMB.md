@@ -232,4 +232,8 @@ All six objects now open on the engine and do a real job by hand. **The Lead's w
 
 So the rope, the still life and the visitor pass are approved to build; Type only, the bell and the punched tape are dropped. **The visitor number:** the site counts nobody today (no analytics, no database), so it needs a counter, which is his to approve once he has seen the line on the pass. **GitHub's year is drawn again** (`briefs/board-5b.md`) as a knitted scarf that keeps the green squares people know, with its name and its total beside it, and goes back to him before it is built.
 
+**Answered (Elias, 17 December 2026, by question dialog, on the board's second version):** GitHub's year: "Yes, the scarf (Recommended)". The visitor number: "Add the counter (Recommended)", described to him as a free-tier Redis store on his Vercel project holding one number, each browser counted once and remembering its own number, no cookies and no personal details, starting at 1 when it goes live, and the line left off when there is no number.
+
+**The build, one run each (Lead):** 26 the rope; 27 the still life; 28 the scarf; 29 Say hello, the pass and the counter; then a walk of the whole page and a polish run. The board's code is in `board-5/`; its fonts and pictures are the site's own or the live feeds'.
+
 ## Routing

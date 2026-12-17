@@ -28,7 +28,6 @@ ${rad("s-screw", 0.36, 0.3, 0.8, [[0, "#ffffff"], [0.5, "#a9abaf"], [1, "#5c5e63
 ${rad("s-sheave", 0.36, 0.3, 0.85, [[0, "#f6f7f8"], [0.4, "#b7babe"], [0.8, "#74787e"], [1, "#44474d"]])}
 ${rad("p-knob", 0.36, 0.28, 0.82, [[0, "#ffb09a"], [0.16, "#f0654a"], [0.48, "#d23c22"], [0.8, "#97200e"], [1, "#641105"]])}
 ${rad("p-cap", 0.4, 0.34, 0.75, [[0, "#e9573c"], [0.6, "#c43219"], [1, "#8e1d0c"]])}
-${lin("tp", 0, 0, 0, 1, [[0, "#faf3dc"], [0.25, "#f2e8c9"], [1, "#e2d3a6"]])}
 <filter id="f-brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".003 1.15" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .055  0 0 0 0 .07  0 0 0 -2.6 1.5"/></filter>
 <filter id="f-brush-l" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 1.4" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 1.6"/></filter>
 <filter id="f-paint" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.4 1.25"/></filter>
@@ -315,23 +314,6 @@ const calendar = {
   },
 };
 
-/* ======== The year in punched tape: seven holes a week across eight channels, and the sprocket's between ======== */
-const YEAR = "0011010 0000000 0111101 0111121 0000001 1111111 1110101 0100100 0111110 1110100 0111100 1111011 1101101 1101000 0000000 0000010 0000000 0010211 0111000 0000000 0000000 0111000 0000100 0000000 0000000 0000000 0000001 0000000 0000100 0000001 0000000 0000000 0112123 0111111 1110100 0011021 1111111 0011100 0000000 0220001 0111111 2121211 1111312 3411121 1212111 1222111 1011011 4111211 1121211 1112211 2111224 2211211 11121".split(" ");
-function strip(from, to, LEAD, TAIL, cls) {
-  const YR = YEAR.slice(from, to), A = 18, C = 7.2, N = LEAD + YR.length + TAIL, w = N * A, h = C * 10, hole = (x, y, rx, ry) => `M${r2(x - rx)} ${r2(y)}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
-  let d = "", lips = "";
-  const R = [0, 3.5, 4.9, 6.1, 7.2];
-  for (let n = 0; n < N; n++) {
-    const x = (n + 0.5) * A; d += hole(x, C * 4, 1.9, 1);
-    const wk = YR[n - LEAD]; if (!wk) continue;
-    [...wk].forEach((v, day) => { if (+v) { const y = C * (day < 3 ? day + 1 : day + 2), rx = R[+v], ry = r2(rx * 0.5); d += hole(x, y, rx, ry); lips += `M${r2(x - rx)} ${r2(y)}a${rx} ${ry} 0 0 0 ${rx * 2} 0`; } });
-  }
-  return `<div class="tape__strip ${cls}" style="--n:${N}">${svg(0, 0, w, h + 8, `<path d="M0 5H${w}V${h + 5}H0Z" fill="#120c04" opacity=".26" filter="url(#b2)"/><path d="M0 0H${w}V${h}H0Z${d}" transform="translate(.3 .9)" fill-rule="evenodd" fill="#9c8856"/><path d="M0 0H${w}V${h}H0Z${d}" fill-rule="evenodd" fill="url(#tp)"/><path d="${lips}" fill="none" stroke="#fffbe6" stroke-width=".8"/><path d="M0 .5H${w}" stroke="#fffdf0" stroke-opacity=".9"/>`)}</div>`;
-}
-
-/* One length on a wide window; on a phone the same year fan-folded into three. */
-const tapeHtml = () => `<div class="tape" role="img" aria-label="GitHub, the past year" hidden>${strip(0, 53, 12, 70, "tape__one")}${[0, 1, 2].map((n) => strip(n * 18, n * 18 + 18, 6, 12, "tape__fold")).join("")}</div>`;
-
 /* ======== The section ======== */
 const HEADING = `<h2 id="clock-h" class="heading"><svg class="heading__mark" viewBox="0 0 48 36" aria-hidden="true" fill="currentColor">${[0, 1, 2, 3, 4, 5, 6].map((k) => `<rect x="${2 + k * 6.5}" y="${k % 2 ? 11 : 8}" width="4.400" height="${k % 2 ? 14 : 20}" rx="2" opacity="${k === today ? 1 : 0.35}"/>`).join("")}</svg>Off the clock</h2>`;
 const CASTS = {
@@ -347,23 +329,21 @@ const CAPS = {
   book: `<p class="cap cap--bk"><span class="quiet">Now reading</span><a class="pen" href="https://www.goodreads.com/user/show/171686303-elias-bennett" target="_blank" rel="noopener noreferrer">A Game of Thrones ${out_("Goodreads")}</a><span class="cap__l">George R.R. Martin</span></p>`,
   film: `<p class="cap cap--tk"><span class="quiet"><span aria-hidden="true">Last watched 16 Dec · ★★★</span><span class="sr-only">Last watched 16 December, rated 3 out of 5</span></span><a class="pen" href="https://letterboxd.com/3lxas/film/dune-part-three/" target="_blank" rel="noopener noreferrer">Dune: Part Three ${out_("Letterboxd")}</a></p>`,
   cal: `<p class="cap cap--cal quiet" aria-live="polite"></p>`,
-  now: `<div class="cap cap--now"><p class="quiet cap__row"><span>What I’m building now</span><span>Live from GitHub</span></p><a class="pen" href="https://github.com/3ixas/ekit" target="_blank" rel="noopener noreferrer">ekit ${out_("GitHub")}</a><p class="cap__l">Elias’s personal agent skills and shared instructions for Codex, Claude Code and OpenCode.</p></div>`,
 };
 /* Each thing: when it is set down, how it leans once it stands, and the words that come with it. */
 const SET = [
   { key: "bk", from: 0.5, to: 0.68, lean: 0 }, { key: "tk", from: 0.62, to: 0.77, lean: -6, phone: 6 },
   { key: "cal", from: 0.7, to: 0.87, lean: 0 }, { key: "ph", from: 0.82, to: 0.97, lean: 4.5, phone: -4.5 },
 ];
-Board.addSwitch({ key: "tape", label: "GitHub, the past year", options: [["off", "Off"], ["on", "On"]], value: "off", onChange(v) { const t = $(".tape"); if (!t) return; if (v === "on") t.hidden = false; clearTimeout(t.off); t.getBoundingClientRect(); document.documentElement.classList.toggle("taped", v === "on"); if (v !== "on") t.off = setTimeout(() => (t.hidden = true), Board.env.reduced ? 0 : 900); } });
 
-Board.section("clock", {
+Board.section("still", {
   init(el) {
     el.innerHTML = `${DEFS}<div class="ck"><div class="ck__scene">${HEADING}
       <div class="grp grp--st">${stack.html()}<div class="wk"><p class="k wk__k"></p><p class="wk__session"></p></div></div>
       <div class="grp grp--bk">${shadow("sh--bk")}<div class="set set--bk fly">${bookHtml}</div>${CAPS.book}${shadow("sh--tk")}<div class="set set--tk fly">${ticketHtml()}</div>${CAPS.film}</div>
       <div class="grp grp--cal">${shadow("sh--cal")}<div class="set set--cal fly">${calHtml}</div>${CAPS.cal}${shadow("sh--ph")}<div class="set set--ph fly">${photoHtml}</div></div>
-      ${CAPS.now}${tapeHtml()}</div></div>`;
-    stack.init(el); calendar.init(el); this.words = $(".wk", el); this.now = $(".cap--now", el);
+    </div></div>`;
+    stack.init(el); calendar.init(el); this.words = $(".wk", el);
     this.set = SET.map((s) => ({ ...s, el: $(".set--" + s.key, el), sh: $(".sh--" + s.key, el), cap: $(".cap--" + s.key, el) }));
     const ph = $(".ph", el), print = $(".ph__print", ph);
     const big = (on) => {
@@ -403,7 +383,7 @@ Board.section("clock", {
     const total = vh * 0.4 + this.room, p = env.reduced ? 1 : clamp((vh * 0.4 - top) / total), stage = this.wide ? Math.max(0, top) : top;
     const sp = env.reduced ? 1 : this.wide ? span(p, 0.02, 0.6) : clamp((vh * 0.72 - (top + this.stackAt)) / (vh * 0.5));
     stack.scrub(sp, this.stackLeft / u);
-    this.words.style.opacity = r2(span(sp, 0.8, 0.94)); this.now.style.opacity = r2(span(sp, 0.86, 1));
+    this.words.style.opacity = r2(span(sp, 0.8, 0.94));
     for (const s of this.set) {
       const y = stage + s.y, t = env.reduced ? 1 : this.wide ? span(p, s.from, s.to) : clamp((vh * 0.96 - y - s.h * 0.35) / (vh * 0.42));
       /* In from the nearer side, a little off the ground, set down, and then let lean. */

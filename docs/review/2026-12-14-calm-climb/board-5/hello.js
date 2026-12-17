@@ -1,5 +1,5 @@
-/* Say hello. A: the visitor's own pass, a printed paper insert in a clear holder, hung on a peg by its lanyard. It swings
-   in as the section arrives, turns over, and takes a signature in ink. B: a brass desk bell that copies the address. */
+/* Say hello. The visitor's own pass, a printed paper insert in a clear holder, hung on a peg by its lanyard. It swings
+   in as the section arrives, turns over, and takes a signature in ink. */
 "use strict";
 (() => {
 const { clamp, span, lerp } = Board;
@@ -118,10 +118,15 @@ const WAY = [
   ["#headed", "Where I’m headed", `<g fill="#07535b"><rect x="2" y="6" width="38" height="4" rx="2"/><circle cx="41" cy="8" r="3.600"/></g><g fill="#00965e"><rect x="2" y="16" width="26" height="4" rx="2"/><circle cx="29" cy="18" r="3.600"/></g><g fill="#c58f5e"><rect x="2" y="26" width="33" height="4" rx="2"/><circle cx="36" cy="28" r="3.600"/></g>`],
   ["#clock", "Off the clock", [0, 1, 2, 3, 4, 5, 6].map((d) => `<rect x="${2 + d * 6.5}" y="${d % 2 ? 11 : 8}" width="4.400" height="${d % 2 ? 14 : 20}" rx="2" fill="${d === (now.getDay() + 6) % 7 ? "#141416" : "#a3a29c"}"/>`).join("")],
 ];
-const PASS = `<div class="vp"><div class="vp__hang">${STRAP}${LOOP("vp__loop--back", "M0 4C8 4 10.500 10 10.500 17V34C10.500 38 7 39.500 1 39.500")}
+/* Which visitor this is. 1,204 IS A STAND-IN: nothing counts visitors yet. The real page passes its own number here, or none,
+   and the pass is whole without the line. To look at others: ?visitor=21, and ?visitor=none for the pass without it. */
+const asked = new URLSearchParams(location.search).get("visitor"), VISITOR = asked === null ? 1204 : parseInt(asked, 10) || 0;
+const ordinal = (n) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ",")}${(n % 100 >= 11 && n % 100 <= 13 ? "" : ["", "st", "nd", "rd"][n % 10]) || "th"}`;
+const NTH = VISITOR > 0 ? `<p class="vp__nth">You were the <br><b>${ordinal(VISITOR)}</b> visitor</p>` : "";
+const PASS = `<div class="vp"${NTH ? " data-nth" : ""}><div class="vp__hang">${STRAP}${LOOP("vp__loop--back", "M0 4C8 4 10.500 10 10.500 17V34C10.500 38 7 39.500 1 39.500")}
   <div class="vp__turn"><div class="vp__side vp__front"><i class="vp__film"></i>
       <div class="vp__paper"><button type="button" class="vp__press" aria-pressed="false" aria-label="Visitor"></button>
-        <p class="vp__title">Visitor</p><p class="vp__date">${DATE}</p>
+        <p class="vp__title">Visitor</p><p class="vp__date">${DATE}</p>${NTH}
         <div class="vp__did" aria-live="polite"><p>This visit:</p><p class="vp__num" data-paths>1,000 paths priced</p><p class="vp__num">0 flags flipped</p></div>
         <svg class="vp__bars" viewBox="0 0 97 26" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
         <div class="vp__sign"><svg class="vp__rule" viewBox="0 0 220 66" aria-hidden="true"><path d="M6 45.500l7 7M13 45.500l-7 7" stroke="#26251f" stroke-width="1.300" stroke-linecap="round"/><path d="M20 54H214" stroke="#26251f" stroke-width="1"/></svg>
@@ -132,37 +137,14 @@ const PASS = `<div class="vp"><div class="vp__hang">${STRAP}${LOOP("vp__loop--ba
         <ul class="vp__way">${WAY.map(([h, t, m]) => `<li><a href="${h}"><svg viewBox="0 0 48 36" aria-hidden="true">${m}</svg>${t}</a></li>`).join("")}</ul></div><i class="vp__pouch"></i><i class="vp__glare"></i></div></div>
   ${LOOP("vp__loop--front", "M0 4C-8 4 -10.500 10 -10.500 17V33C-10.500 37.500 -6 39.500 2 39.500")}</div>${PEG}<button type="button" class="pen vp__seed">New seed</button></div>`;
 
-/* ======== The bell ======== One light, upper left; brass over a black foot. */
-const DOME = "M-104 0C-104 -70 -62 -112 0 -112C62 -112 104 -70 104 0Z";
-const BELL = `<button type="button" class="bell" aria-label="Copy ${MAIL}"><svg viewBox="-150 -170 300 220" aria-hidden="true" focusable="false"><defs>
-  ${lin("bl-b", 0, 0, 1, 0, [[0, "#6d430f"], [0.07, "#b67f2c"], [0.2, "#f2d183"], [0.3, "#fff0bd"], [0.42, "#e2b358"], [0.62, "#b37c2a"], [0.82, "#7d4f15"], [0.94, "#a8752c"], [1, "#5b370c"]])}
-  ${lin("bl-v", 0, 0, 0, 1, [[0, "#fff6d2", 0.6], [0.26, "#ffe7a8", 0.1], [0.55, "#5a3408", 0], [0.8, "#4a2905", 0.42], [0.93, "#3a1f04", 0.62], [1, "#e0a954", 0.4]])}
-  ${rad("bl-h", 0.31, 0.26, 0.4, [[0, "#fffdf0", 0.95], [0.35, "#fff3c4", 0.5], [1, "#fff3c4", 0]])}${rad("bl-d", 0.78, 0.66, 0.5, [[0, "#3c2004", 0.55], [1, "#3c2004", 0]])}
-  ${lin("bl-lip", 0, 0, 1, 0, [[0, "#7a4e16"], [0.22, "#fff2c2"], [0.4, "#dcae55"], [0.7, "#9a6a23"], [0.9, "#c89645"], [1, "#5b370c"]])}${lin("bl-foot", 0, 0, 0, 1, [[0, "#4b4d52"], [0.2, "#26272a"], [0.7, "#131416"], [1, "#050506"]])}${lin("bl-footx", 0, 0, 1, 0, [[0, "#fff", 0], [0.2, "#fff", 0.34], [0.36, "#fff", 0.03], [1, "#000", 0.35]])}
-  ${lin("bl-stem", 0, 0, 1, 0, [[0, "#6b6e74"], [0.3, "#fff"], [0.6, "#a6a9ae"], [1, "#44464b"]])}<clipPath id="bl-in"><path d="M-9 -170H9V-112.300A9 2 0 0 1 -9 -112.300Z"/></clipPath><clipPath id="bl-c"><path d="${DOME}"/></clipPath>
-  <filter id="bl-s" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5"/></filter><filter id="bl-s1" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.500"/></filter><filter id="bl-s0" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter></defs>
-  <ellipse cx="22" cy="31" rx="128" ry="9" fill="#14100a" opacity=".26" filter="url(#bl-s)"/><ellipse cx="6" cy="29" rx="100" ry="4" fill="#0a0703" opacity=".7" filter="url(#bl-s1)"/>
-  <path d="M-96 11C-96 7 96 7 96 11L100 23C100 32 -100 32 -100 23Z" fill="url(#bl-foot)"/><path d="M-96 11C-96 7 96 7 96 11L100 23C100 32 -100 32 -100 23Z" fill="url(#bl-footx)"/><path d="M-96 11.500C-60 14.500 60 14.500 96 11.500" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
-  <path d="M-92 4H92V11C60 14 -60 14 -92 11Z" fill="#070708"/>
-  <g class="bell__push"><rect x="-5" y="-142" width="10" height="36" fill="url(#bl-stem)"/></g>
-  <g class="bell__dome"><path d="${DOME}" fill="url(#bl-b)"/><g clip-path="url(#bl-c)"><path d="${DOME}" fill="url(#bl-v)"/><path d="${DOME}" fill="url(#bl-d)"/><path d="${DOME}" fill="url(#bl-h)"/>
-    <path d="M-110 -22C-60 -34 60 -34 110 -22V-9C60 -20 -60 -20 -110 -9Z" fill="#2e1803" opacity=".42" filter="url(#bl-s1)"/><path d="M-110 -8C-60 -17 60 -17 110 -8V-3C60 -11 -60 -11 -110 -3Z" fill="#ffe9ad" opacity=".5" filter="url(#bl-s1)"/>
-    <g filter="url(#bl-s0)"><path d="M-70 -52C-66 -72 -54 -86 -40 -94L-27 -86C-38 -78 -47 -66 -51 -49Z" fill="#fffef6" opacity=".93"/><path d="M-36 -96C-30 -99 -22 -101 -15 -102L-11 -92C-16 -91 -20 -89.500 -24 -87.500Z" fill="#fffef6" opacity=".8"/><path d="M78 -30C76 -50 68 -66 58 -76L62 -78C75 -66 84 -50 86 -30Z" fill="#ffe2a0" opacity=".6"/></g></g>
-    <path d="M-108 -1C-108 -5 108 -5 108 -1V3C108 8 -108 8 -108 3Z" fill="url(#bl-lip)"/><path d="M-107 -2C-70 1.500 70 1.500 107 -2" fill="none" stroke="#fff7da" stroke-opacity=".8" stroke-width="1"/><path d="M-108 3.500C-70 8 70 8 108 3.500" fill="none" stroke="#3a1f04" stroke-opacity=".7" stroke-width="1.200"/>
-    <ellipse cx="0" cy="-111" rx="13" ry="3.400" fill="#5f3c10"/><ellipse cx="0" cy="-112.300" rx="13" ry="3.200" fill="url(#bl-lip)"/><ellipse cx="0" cy="-112.300" rx="6.600" ry="1.700" fill="#2c1703"/></g>
-  <g clip-path="url(#bl-in)"><g class="bell__push bell__push--over"><rect x="-5" y="-142" width="10" height="30" fill="url(#bl-stem)"/><rect x="-5" y="-139" width="10" height="6" fill="#1d1206" opacity=".5" filter="url(#bl-s0)"/></g></g><g class="bell__push"><path d="M-19 -141C-19 -154 -11 -159 0 -159C11 -159 19 -154 19 -141C19 -137.500 -19 -137.500 -19 -141Z" fill="url(#bl-b)"/><path d="M-19 -141C-19 -154 -11 -159 0 -159C11 -159 19 -154 19 -141C19 -137.500 -19 -137.500 -19 -141Z" fill="url(#bl-v)"/><ellipse cx="-6" cy="-152" rx="6" ry="2.600" fill="#fffdf2" opacity=".85" transform="rotate(-16 -6 -152)" filter="url(#bl-s0)"/><path d="M-19 -141C-19 -137.500 19 -137.500 19 -141" fill="none" stroke="#4a2c08" stroke-width="1"/></g></svg></button>`;
-
-Board.addSwitch({ key: "hello", label: "Say hello", options: [["pass", "Visitor pass"], ["bell", "Desk bell"]], value: "pass" });
-
 Board.section("hello", {
   init(el) {
     const heading = $(".heading", el).outerHTML;
     $(".frame", el).className = "frame he";
-    $(".frame", el).innerHTML = `${heading}<div class="he__words"><p class="he__mail"><a href="mailto:${MAIL}">eliasthebennett<wbr>@gmail.com</a></p><p class="he__row"><button type="button" class="he__copy"><span>Copy</span><span aria-hidden="true">Copied</span></button><a class="pen" href="https://eliasb.dev/resume">Résumé <span aria-hidden="true">→</span></a><a class="pen" href="https://github.com/3ixas">GitHub <span aria-hidden="true">↗︎</span></a><a class="pen" href="https://linkedin.com/in/elias-t-bennett/">LinkedIn <span aria-hidden="true">↗︎</span></a></p><span class="sr-only" role="status"></span></div>${PASS}${BELL}`;
+    $(".frame", el).innerHTML = `${heading}<div class="he__words"><p class="he__mail"><a href="mailto:${MAIL}">eliasthebennett<wbr>@gmail.com</a></p><p class="he__row"><button type="button" class="he__copy"><span>Copy</span><span aria-hidden="true">Copied</span></button><a class="pen" href="https://eliasb.dev/resume">Résumé <span aria-hidden="true">→</span></a><a class="pen" href="https://github.com/3ixas">GitHub <span aria-hidden="true">↗︎</span></a><a class="pen" href="https://linkedin.com/in/elias-t-bennett/">LinkedIn <span aria-hidden="true">↗︎</span></a></p><span class="sr-only" role="status"></span></div>${PASS}`;
     this.el = el; const copyBtn = $(".he__copy", el), said = $("[role=status]", el); let back;
     const copy = async () => { try { await navigator.clipboard.writeText(MAIL); } catch { const r = document.createRange(); r.selectNodeContents($(".he__mail a", el)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch {} s.removeAllRanges(); } copyBtn.dataset.done = ""; said.textContent = "Copied"; clearTimeout(back); back = setTimeout(() => { delete copyBtn.dataset.done; said.textContent = ""; }, 2200); };
     copyBtn.addEventListener("click", copy);
-    const bell = this.bell = $(".bell", el); bell.addEventListener("click", () => { copy(); bell.classList.remove("is-rung"); void bell.offsetWidth; bell.classList.add("is-rung"); });
     this.pass(el);
   },
   pass(el) {
@@ -188,12 +170,11 @@ Board.section("hello", {
     let seeds = 1; const paths = $("[data-paths]", vp);
     $(".vp__seed", vp).addEventListener("click", () => { seeds++; paths.textContent = `${(seeds * 1000).toLocaleString("en-GB")} paths priced`; paths.classList.remove("is-new"); void paths.offsetWidth; paths.classList.add("is-new"); barPath.setAttribute("d", bars(now.getDate() * 37 + now.getMonth() + seeds * 101)); st.v += 0.16; this.swing(); });
   },
-  measure(el, env) { const r = el.getBoundingClientRect(), v = this.vp.getBoundingClientRect(), b = this.bell.getBoundingClientRect(); this.pegAt = v.top - r.top; this.bellAt = b.top - r.top; this.bellOff = env.vw - b.left + 40; this.wide = env.vw >= 900; },
+  measure(el, env) { const r = el.getBoundingClientRect(), v = this.vp.getBoundingClientRect(); this.pegAt = v.top - r.top; this.wide = env.vw >= 900; },
   /* It swings in from the side as the section arrives, less each way, and is still by the time it is read. */
   frame(top, env) {
     const p = env.reduced ? 1 : clamp((env.vh * 1.02 - (top + this.pegAt)) / (env.vh * 0.8)), q = 1 - p;
     this.st.scrub = (this.wide ? -1.15 : 0.9) * q * q * Math.cos(p * 8.2); if (env.reduced) { this.st.a = this.st.v = 0; } this.put();
-    const b = env.reduced ? 1 : clamp((env.vh * 0.98 - (top + this.bellAt)) / (env.vh * 0.42)); this.bell.style.transform = b >= 1 ? "none" : `translate3d(${r2(Math.pow(1 - b, 2.2) * this.bellOff)}px,0,0)`; /* pushed along the desk to where it is rung */
   },
   swing() { if (!this.raf) { this.t = 0; this.raf = requestAnimationFrame((t) => this.step(t)); } },
   step(t) {

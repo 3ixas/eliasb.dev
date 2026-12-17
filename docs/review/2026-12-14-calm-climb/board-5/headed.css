@@ -19,25 +19,14 @@
 #headed[data-out] .part[data-on] :is(p,.pen){transform:translateX(8px)}
 #headed[data-out]:not(.is-wide) .part[data-on] h3{transform:translateX(5px)}#headed[data-out]:not(.is-wide) .part[data-on] :is(p,.pen){transform:translateX(5px)}
 /* wide: the window stands still while the rope is laid */
-.is-wide:not(.is-type){height:calc(100vh + var(--hd-room))}
-.is-wide:not(.is-type) .hd{position:sticky;top:0;height:100vh;min-height:700px}
-.is-wide:not(.is-type) .hd__frame{height:min(100%,900px);top:max(0px,50vh - 450px);padding-top:clamp(26px,5.2vh,56px)}
-.is-wide:not(.is-type) .hd__say{margin-top:clamp(16px,3.7vh,36px);font-size:min(clamp(34px,3.28vw,47px),5.55vh)}
-@media (max-height:780px){.is-wide:not(.is-type) .part h3{font-size:20px}.is-wide:not(.is-type) .part p{font-size:14px;line-height:1.4;margin-top:4px}.is-wide:not(.is-type) .part .pen{font-size:14px;padding-block:6px 8px;margin:0}}
-.is-wide:not(.is-type) .hd__parts{position:absolute;left:0;bottom:clamp(16px,4vh,46px);width:min(360px,25.2vw,42.4vh);min-width:300px;height:min(59vh,516px);display:flex;flex-direction:column;justify-content:space-between}
+.is-wide{height:calc(100vh + var(--hd-room))}
+.is-wide .hd{position:sticky;top:0;height:100vh;min-height:700px}
+.is-wide .hd__frame{height:min(100%,900px);top:max(0px,50vh - 450px);padding-top:clamp(26px,5.2vh,56px)}
+.is-wide .hd__say{margin-top:clamp(16px,3.7vh,36px);font-size:min(clamp(34px,3.28vw,47px),5.55vh)}
+@media (max-height:780px){.is-wide .part h3{font-size:20px}.is-wide .part p{font-size:14px;line-height:1.4;margin-top:4px}.is-wide .part .pen{font-size:14px;padding-block:6px 8px;margin:0}}
+.is-wide .hd__parts{position:absolute;left:0;bottom:clamp(16px,4vh,46px);width:min(360px,25.2vw,42.4vh);min-width:300px;height:min(59vh,516px);display:flex;flex-direction:column;justify-content:space-between}
 /* narrow: the rope runs down beside the words */
-:not(.is-wide):not(.is-type)>.hd{padding-block:var(--section-gap) 192px}
+:not(.is-wide)>.hd{padding-block:var(--section-gap) 192px}
 #headed:not(.is-wide) .hd__say{margin-top:26px;line-height:1.2}
-#headed:not(.is-wide):not(.is-type) .hd__parts{margin-top:118px;display:grid;gap:104px;padding-left:80px}
-/* Type only */
-.is-type .hd__rope{display:none}
-.is-type .hd{padding-block:var(--section-gap)}
-.is-type .hd__say{font-size:clamp(36px,4.8vw,80px);line-height:1.2;letter-spacing:-.03em;margin-top:clamp(20px,2.2vw,34px);text-wrap:balance}
-.is-type .aim::after{height:.13em;bottom:-.01em}
-.is-type .hd__parts{margin-top:clamp(44px,3.6vw,60px);display:grid;gap:clamp(26px,2vw,40px)}
-.is-type .part h3{font-size:clamp(25px,2.25vw,32px);line-height:1.16;letter-spacing:-.016em}
-.is-type .part p{font-size:17px;line-height:1.5;margin-top:10px;max-width:33em}
-.is-type .part .pen{font-size:16px}
-#headed.is-type[data-out] .part[data-on]>*{transform:none}
-@media (min-width:900px){.is-type .part{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4.6fr) 192px;gap:0 48px;align-items:baseline}.is-type .part h3{max-width:15em}.is-type .part p{margin:0}.is-type .part .pen{margin:0;justify-self:start}}
+#headed:not(.is-wide) .hd__parts{margin-top:118px;display:grid;gap:104px;padding-left:80px}
 @media (prefers-reduced-motion:reduce){.part>*,.aim::after{transition:none}}
