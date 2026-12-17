@@ -46,7 +46,7 @@ function Front({ tick, index }: { tick: ArgusTick; index: number }) {
         <i className="sw__bars" aria-hidden="true" />
         {thingsPictures.argus.mark}
       </p>
-      {/* Always on the page and shown when it is due: to add a node here would have the whole page restyled (`body:has(…)`). */}
+      {/* Always on the page and shown when it is due, so the stamp lands without a node being added mid-swing. */}
       <div className="sw__stamps" data-stale={stale || undefined} data-part={index === OPENS_STALE ? "stamp" : undefined}>
         <span className="sw__stamp">{copy.stale}</span>
       </div>

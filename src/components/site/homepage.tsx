@@ -16,7 +16,7 @@ import { Work } from "@/components/site/work";
  */
 export function Homepage() {
   return (
-    <div data-site>
+    <div data-site data-home="">
       <ObjectDefs />
       <SiteHeader home />
       <main id="main-content" tabIndex={-1}>

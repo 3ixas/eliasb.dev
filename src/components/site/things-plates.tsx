@@ -241,8 +241,7 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
         <span className="stream__note">{thingsPictures.argus.mark}</span>
       </div>
       <span className="sr-only" role="status">
-        {/* Never empty: the first words would add a node, and the whole page would be restyled (`body:has(…)`) as the tag swings. */}
-        {said || "\u00a0"}
+        {said}
       </span>
     </div>
   );

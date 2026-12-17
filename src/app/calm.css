@@ -90,15 +90,15 @@
   font-size: var(--type-opening);
 }
 /* A row's meta reads at the interface step, in the prose ink. */
-:root[data-v] body:has(.opening) .row .row__meta {
+:root[data-v] body [data-home] .row .row__meta {
   font-size: var(--type-ui);
   color: var(--prose);
 }
 /* Off the clock's fact is prose; the receipt's parts are labels. */
-:root[data-v] body:has(.opening) #off-the-clock .otc__hist-now .otc__fact {
+:root[data-v] body [data-home] #off-the-clock .otc__hist-now .otc__fact {
   color: var(--prose);
 }
-:root[data-v] body:has(.opening) .receipt > .receipt__part {
+:root[data-v] body [data-home] .receipt > .receipt__part {
   color: var(--muted);
 }
 :root[data-v] :is(.story-open__title) {
@@ -132,20 +132,25 @@
 
 /* The three inks are the climb's pages' ground (the homepage and the Role story): the résumé's sheet and the case
    studies' own pages keep their colours, which the shared prose ink broke in dark (run 3). The Role story's next panel
-   is a link and a field: it keeps its own ink (run 5; the ink took it over in forced light). */
+   is a link and a field: it keeps its own ink (run 5; the ink took it over in forced light). The page says which it is
+   on its outermost element (homepage.tsx, role-story.tsx), never by `body:has(…)`: that restyled every element on the
+   page whenever one was added. */
 
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+:root[data-v] body :is([data-home], [data-role-story]) {
   color: var(--prose);
 }
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
+  color: var(--prose);
+}
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *),
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
   color: var(--muted);
 }
-:root[data-v] body:has(.opening, [id="role-story-title"]) :is(.row__line) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(.row__line) {
   font-size: var(--type-prose);
 }
 
@@ -1082,43 +1087,43 @@
 
 /* ---- The figures read as words: the title in ink, then each side on its own line ---- */
 
-:root[data-v="1"] body:has(.opening) :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
+:root[data-v="1"] body [data-home] :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
   display: none;
 }
-:root[data-v="1"] body:has(.opening) .pics__pair {
+:root[data-v="1"] body [data-home] .pics__pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
-:root[data-v="1"] body:has(.opening) .pics__one {
+:root[data-v="1"] body [data-home] .pics__one {
   display: block;
 }
-:root[data-v="1"] body:has(.opening) :is(.pics__one, .iris-fig__v) :is(span, b) {
+:root[data-v="1"] body [data-home] :is(.pics__one, .iris-fig__v) :is(span, b) {
   color: var(--prose);
   font-family: var(--sans);
   font-size: var(--type-ui);
   font-weight: 400;
   line-height: 1.45;
 }
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
   color: var(--prose);
 }
-:root[data-v="1"] body:has(.opening) :is(.pics__one, .iris-fig__v) b {
+:root[data-v="1"] body [data-home] :is(.pics__one, .iris-fig__v) b {
   font-weight: 500;
 }
-:root[data-v="1"] body:has(.opening) .iris-fig {
+:root[data-v="1"] body [data-home] .iris-fig {
   grid-template-columns: minmax(0, 1fr);
 }
-:root[data-v="1"] body:has(.opening) .iris-fig .unit-block__title {
+:root[data-v="1"] body [data-home] .iris-fig .unit-block__title {
   margin-bottom: 0;
 }
-:root[data-v="1"] body:has(.opening) .unit-block__title {
+:root[data-v="1"] body [data-home] .unit-block__title {
   margin-bottom: 2px;
   color: var(--ink);
   font-size: var(--type-ui);
   font-weight: 500;
 }
-:root[data-v="1"] body:has(.opening) .pics {
+:root[data-v="1"] body [data-home] .pics {
   gap: 14px;
 }
 
@@ -1185,7 +1190,7 @@
 /* ---- Fewer things asking for attention ---- */
 
 /* Two weights on the ground, 400 and 500; subject names keep theirs. */
-:root[data-v="1"] body:has(.opening, [id="role-story-title"]) :is(b, strong, .flow__label, .otc__k, .otc__week-day, .otc__media span, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k, .otc__week-day, .otc__media span, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
   font-weight: 500;
 }
 
