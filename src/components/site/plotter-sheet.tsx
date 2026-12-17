@@ -60,6 +60,8 @@ export function PlotterSheet({ description, art }: { description: string; art: S
   const aim = useRef(sheetStart.scale);
   /** Opens the run to a scale: under a hand (`held`) at once, let go with some weight. */
   const open = useRef<(scale: number, held?: boolean) => void>(() => {});
+  /** Whether the page's own run has been counted: once, however often this is set up again. */
+  const priced = useRef(false);
   const variant = useCalmVariant();
 
   useEffect(() => {
@@ -246,10 +248,9 @@ export function PlotterSheet({ description, art }: { description: string; art: S
     const unseed = onNewSeed(again);
 
     // The page's own run is counted once it has been seen whole.
-    let first = true;
     const arrived = () => {
-      if (first) pricePaths(WALKS);
-      first = false;
+      if (!priced.current) pricePaths(WALKS);
+      priced.current = true;
     };
     const laid = buildSheet(picture, paper, (progress) => {
       // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.

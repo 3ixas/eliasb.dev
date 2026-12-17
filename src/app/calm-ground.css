@@ -288,7 +288,7 @@
 
 /* ======== Links on the ground: one stroke of a pen ======== */
 
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
   color: var(--ink);
   text-decoration: none;
   border-radius: 0;
@@ -296,27 +296,18 @@
 :root[data-v="1"] body [data-home] .opening__to {
   padding-bottom: 0.04em;
 }
-:root[data-v="1"] body :is([data-home], [data-role-story]) .say-hello__word.say-hello__word {
-  padding-bottom: 4px;
-}
-/* Its box is 44 px tall for the finger, with the address on its middle line, level with Copy beside it. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) .say-hello__address.say-hello__address {
-  --pen-at: calc(50% - 1.02em);
-  padding-bottom: 0;
-  line-height: 44px;
-}
 /* A strand's link is as wide as its words, so its stroke is too. */
 :root[data-v="1"] body :is(.headed__link, .still__link, .scene__source, .story-back) {
   justify-self: start;
   width: fit-content;
 }
 /* One stroke of a pen under the words, pressed and lifted, in the colour of what it leads to. Hover draws it again. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
   position: relative;
   background: none;
   white-space: nowrap;
 }
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back)::after {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back)::after {
   content: "";
   position: absolute;
   right: -2px;
@@ -336,10 +327,7 @@
   --pen: 0.27em;
   --pen-at: -0.2em;
 }
-:root[data-v="1"] :is(.say-hello__word, .say-hello__address) {
-  --pen-at: -5px;
-}
-:root[data-v="1"] :is(.opening__own, .plate--b .plate__link, .plate--e .plate__link, .headed__parts li:nth-child(2) .headed__link, .say-hello__things li:nth-child(2) .say-hello__word) {
+:root[data-v="1"] :is(.opening__own, .plate--b .plate__link, .plate--e .plate__link, .headed__parts li:nth-child(2) .headed__link) {
   --stroke: var(--stroke-2);
 }
 :root[data-v="1"] :is(.opening__employer, .plate--a, .headed__parts li:nth-child(2)) {
@@ -362,20 +350,17 @@
   --pen-ink: light-dark(#6b4a36, #c39a80);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):focus-visible::after,
-  :root[data-v="1"] body .say-hello__thing:focus-visible .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):focus-visible::after {
     animation: pen-again 0.46s var(--out);
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):hover::after,
-  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):hover::after {
     height: calc(var(--pen, 0.5em) * 1.35);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):hover::after,
-  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):hover::after {
     animation: pen-again 0.46s var(--out);
   }
 }
@@ -409,25 +394,25 @@
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
     transition: none !important;
   }
 }
 @media (forced-colors: active) {
-  :root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
+  :root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
     text-decoration: underline;
     background: none;
   }
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back)::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back)::after {
     content: none;
   }
 }
 
 /* ======== Section headings ======== */
 
-/* The heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name and
-   the address step down to prose in ink, so nothing inside a section competes. (Where I'm headed's statement is its
-   section's main thing: headed.css.) */
+/* The heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name
+   steps down to prose in ink, so nothing inside a section competes. (Where I'm headed's statement is its section's main
+   thing, headed.css, and the address is Say hello's, ending.css.) */
 :root[data-v="1"] {
   --heading-gap: 22px;
 }
@@ -449,7 +434,7 @@
   width: 40px;
   height: 30px;
 }
-:root[data-v="1"] body :is(.plate__name, .say-hello__address) {
+:root[data-v="1"] body .plate__name {
   font-size: var(--type-prose);
   letter-spacing: 0;
 }

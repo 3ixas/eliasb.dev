@@ -76,13 +76,14 @@ function Thing({ id, label }: { id: LinkId; label: string }) {
  * 1280 px it is two columns. As it comes in (ScrollAssembly's --a) the light rises, the underline draws and the
  * objects are set down one by one; then the glows drift, the only motion that runs on its own, and hold still with
  * reduced motion. The server renders all of it: without script the email is a working link, Copy is not shown, and
- * everything is whole. No page has any other footer.
+ * everything is whole. No page has any other footer. Under the calm variant it is the address, large, over one row of
+ * Copy and the links (ending.css), and on the homepage the visitor's pass hangs beside them.
  */
-export function SayHello({ includeResume = true }: { includeResume?: boolean } = {}) {
+export function SayHello({ includeResume = true, pass }: { includeResume?: boolean; /** The homepage's, under the calm variant: the visitor's own pass. */ pass?: ReactNode } = {}) {
   const links = includeResume ? sayHello.links : sayHello.links.filter(({ id }) => id !== "resume");
 
   return (
-    <section id="say-hello" className="say-hello" aria-labelledby={headingId} tabIndex={-1}>
+    <section id="say-hello" className="say-hello" aria-labelledby={headingId} tabIndex={-1} data-pass={pass ? "" : undefined}>
       <div className="say-hello__air" aria-hidden="true" data-glow="" data-asm="0.75">
         <i />
         <i />
@@ -115,6 +116,7 @@ export function SayHello({ includeResume = true }: { includeResume?: boolean } =
             ))}
           </ul>
         </div>
+        {pass}
       </div>
     </section>
   );

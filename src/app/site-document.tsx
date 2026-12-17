@@ -19,6 +19,8 @@ import "./wind-up-timer.css";
 import "./crafted.css";
 import "./calm-ground.css";
 import "./headed.css";
+import "./ending.css";
+import { CountVisitor } from "@/components/site/count-visitor";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
 // Passes and panels (docs/design/DESIGN.md "Type"): Newsreader for headings, figures and prose, with its
@@ -79,6 +81,7 @@ export function SiteDocument({ children }: Readonly<{ children: React.ReactNode 
         {children}
         {/* Field Core Web Vitals from real visitors (Vercel Speed Insights, free tier). No cookies; loads from /_vercel/, after the page. */}
         <SpeedInsights />
+        <CountVisitor />
       </body>
     </html>
   );

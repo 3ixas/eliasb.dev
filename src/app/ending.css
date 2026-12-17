@@ -1,0 +1,252 @@
+/*
+ * Say hello, as it ends every page under the calm variant (docs/review/2026-12-14-calm-climb/VARIANTS.md; approved on
+ * board 5): the address, large, over one row of Copy and the links. On the homepage the visitor's pass hangs beside them
+ * (guest-pass.css) and `data-pass` is on the section. Everywhere else, and there if its code never comes, the address is
+ * set to the width of the page and closes it alone.
+ */
+
+:root[data-v="1"] body .say-hello {
+  overflow: clip visible;
+  padding-bottom: clamp(64px, 8vw, 112px);
+  border-top: 0;
+  background: none;
+}
+:root[data-v="1"] body .say-hello__inner {
+  display: block;
+}
+:root[data-v="1"] body .say-hello__scene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 28px;
+}
+:root[data-v="1"] body .say-hello__mail {
+  display: contents;
+}
+
+/* ======== The address ======== */
+
+:root[data-v="1"] body .say-hello__address {
+  /* Its 25 letters are a little under 11.7 of its own size across. */
+  --whole: calc((min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter)) / 11.7);
+  position: relative;
+  grid-area: auto / 1 / auto / -1;
+  justify-self: start;
+  min-height: 0;
+  margin: clamp(0px, 2vw - 8px, 20px) 0 clamp(16px, 2vw, 28px) -0.03em;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 var(--whole) / 1.06 var(--serif);
+  letter-spacing: -0.034em;
+  white-space: nowrap;
+}
+/* A finger's height, whatever its size. */
+:root[data-v="1"] body .say-hello__address::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* ======== Copy and the links ======== */
+
+:root[data-v="1"] body .say-hello .copy-button {
+  position: relative;
+  display: inline-grid;
+  grid-area: auto;
+  place-items: center;
+  min-width: 92px;
+  min-height: 44px;
+  padding: 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: 500 16px / 1.5 var(--sans);
+  transition: background-color 0.2s;
+}
+:root[data-v="1"] body .say-hello .copy-button[hidden] {
+  display: none;
+}
+:root[data-v="1"] body .say-hello .copy-button:active {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+/* Copied comes up as Copy goes: the button's two rooms are its two faces, and the word it changes is only there to be read. */
+:root[data-v="1"] body .say-hello .copy-button__word {
+  position: absolute;
+  opacity: 0;
+}
+:root[data-v="1"] body .say-hello .copy-button__room {
+  visibility: visible;
+  transition:
+    transform 0.34s var(--out),
+    opacity 0.2s;
+}
+:root[data-v="1"] body .say-hello .copy-button__check {
+  display: none;
+}
+:root[data-v="1"] body .say-hello .copy-button:not([data-copied]) .copy-button__room:last-child {
+  transform: translateY(130%);
+  opacity: 0;
+}
+:root[data-v="1"] body .say-hello .copy-button[data-copied] .copy-button__room:not(:last-child) {
+  transform: translateY(-130%);
+  opacity: 0;
+}
+
+:root[data-v="1"] body .say-hello__things {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  grid-area: auto;
+  align-self: center;
+  width: auto;
+  margin: 0;
+}
+:root[data-v="1"] body .say-hello__thing {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:root[data-v="1"] body .say-hello__object {
+  display: none;
+}
+:root[data-v="1"] body .say-hello__arrow {
+  position: static;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  transform: none;
+}
+:root[data-v="1"] body .say-hello__arrow::before {
+  content: " ";
+}
+:root[data-v="1"] body .say-hello__word,
+:root[data-v="1"] body .guest__seed {
+  position: relative;
+  color: var(--ink);
+  font: 500 16px / 1.5 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 1;
+}
+/* The same stroke of a pen that every link on the ground has (calm-ground.css). */
+:root[data-v="1"] body :is(.say-hello__word, .guest__seed)::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: calc(50% - 1.12em);
+  left: -2px;
+  height: 0.5em;
+  background: var(--ink);
+  -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+  mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+:root[data-v="1"] .say-hello__things li:nth-child(2) {
+  --stroke: var(--stroke-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-v="1"] body .say-hello .copy-button:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  :root[data-v="1"] body .say-hello__address:hover,
+  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word {
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] body .say-hello__thing:focus-visible .say-hello__word::after,
+  :root[data-v="1"] body .guest__seed:focus-visible::after {
+    animation: pen-again 0.46s var(--out);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after,
+  :root[data-v="1"] body .guest__seed:hover::after {
+    animation: pen-again 0.46s var(--out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-v="1"] body .say-hello .copy-button__room {
+    transition: none;
+  }
+}
+
+/* A phone, and a column beside the pass too narrow for the row: Copy, then the links under it. */
+@media (max-width: 720px) {
+  :root[data-v="1"] body .say-hello__address {
+    margin-top: 0;
+  }
+  :root[data-v="1"] body .say-hello :is(.copy-button, .say-hello__things) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  :root[data-v="1"] body .say-hello__things {
+    gap: 0 26px;
+    margin-top: 10px;
+  }
+}
+
+/* ======== With the pass beside it ======== */
+
+/* The words stand level with the card, and the address takes what the pass leaves it. */
+@media (min-width: 721px) {
+  :root[data-v="1"] body .say-hello[data-pass=""] .say-hello__inner {
+    position: relative;
+    min-height: 690px;
+  }
+  :root[data-v="1"] body .say-hello[data-pass=""] .say-hello__scene {
+    position: absolute;
+    top: 300px;
+  }
+  :root[data-v="1"] body .say-hello[data-pass=""] .say-hello__address {
+    margin-block: 0 22px;
+    font-size: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter) - var(--guest-in) - 284px - 40px) / 11.5);
+  }
+  :root[data-v="1"] body .say-hello[data-pass] {
+    --guest-in: clamp(0px, (100vw - 760px) * 0.12, 64px);
+  }
+}
+@media (min-width: 721px) and (max-width: 899px) {
+  :root[data-v="1"] body .say-hello[data-pass=""] :is(.copy-button, .say-hello__things) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  :root[data-v="1"] body .say-hello[data-pass=""] .say-hello__things {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] body .say-hello[data-pass=""] {
+    padding-bottom: 96px;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-v="1"] body :is(.say-hello__word, .guest__seed) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :root[data-v="1"] body :is(.say-hello__word, .guest__seed)::after {
+    content: none;
+  }
+}
+/* On paper it ends the page as it does on screen; only the Résumé's sheet is printed alone (say-hello.css). */
+@media print {
+  :root[data-v="1"] body :not([data-resume]) > main > .say-hello {
+    display: block;
+    break-inside: avoid;
+  }
+  :root[data-v="1"] body .say-hello .copy-button.copy-button {
+    display: none;
+  }
+}

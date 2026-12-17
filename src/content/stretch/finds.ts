@@ -31,9 +31,13 @@ export const objectNames = (subject: string) => ({ look: objectName(subject, fal
 /** Read when an object is found for the first time this visit: "Found the chip. 1 of 7." or, the last, "All 7 found." */
 export const foundLine = (name: string, count: number) => `Found the ${name}. ${count >= finds.length ? `All ${finds.length} found.` : `${count} of ${finds.length}.`}`;
 
+const visit = "This visit:";
+const priced = (count: string) => `${count} paths priced`;
 /** The receipt (DESIGN.md "The homepage, in order" 7): one line above Say hello that keeps the visit's count. */
 export const receiptCopy = {
-  paths: (count: string) => `This visit: ${count} paths priced`,
+  visit,
+  priced,
+  paths: (count: string) => `${visit} ${priced(count)}`,
   found: (count: number) => (count === 0 ? `${finds.length} to find` : count >= finds.length ? `All ${finds.length} found` : `${count} of ${finds.length} found`),
   flags: (count: string) => `${count} flags flipped`,
   seed: "New seed",

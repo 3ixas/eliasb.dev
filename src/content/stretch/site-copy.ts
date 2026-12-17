@@ -104,6 +104,14 @@ export const sayHello = {
   ],
 } as const;
 
+/** The visitor's own pass, at the end of the homepage (calm climb). Its counts and New seed are the receipt's words. */
+export const visitorPass = {
+  title: "Visitor",
+  /** Which visitor this is, in the order it is set: the number on a line of its own. */
+  nth: { before: "You were the", after: "visitor" },
+  clear: "Clear",
+} as const;
+
 /** The archive at /things-i-make. */
 export const workArchive = {
   heading: "Things I make",

@@ -83,17 +83,10 @@
 :root[data-v] .plate__name {
   font-size: var(--type-heading);
 }
-:root[data-v] .say-hello__address {
-  font-size: var(--type-opening);
-}
 /* A row's meta reads at the interface step, in the prose ink. */
 :root[data-v] body [data-home] .row .row__meta {
   font-size: var(--type-ui);
   color: var(--prose);
-}
-/* The receipt's parts are labels. */
-:root[data-v] body [data-home] .receipt > .receipt__part {
-  color: var(--muted);
 }
 :root[data-v] :is(.story-open__title) {
   font-size: var(--type-heading);
@@ -101,16 +94,12 @@
 :root[data-v] body :where(.plate__line b) {
   font-size: var(--type-prose);
 }
-:root[data-v] body :where(.pics__one *, .say-hello__arrow, .cal, .cal *) {
+:root[data-v] body :where(.pics__one *, .cal, .cal *) {
   font-size: var(--type-ui);
 }
-/* Figures beside a picture and the row's line sit on the prose step; Say hello's words on the interface step, so no
-   screen holds more than four sizes. */
+/* Figures beside a picture and the row's line sit on the prose step. */
 :root[data-v] body .iris-fig__v b {
   font-size: var(--type-prose);
-}
-:root[data-v] body .say-hello__word {
-  font-size: var(--type-ui);
 }
 :root[data-v] body :is(.pics__one, .unit-block__title) {
   font-size: var(--type-ui);
@@ -133,11 +122,11 @@
 :root[data-v] body :is([data-home], [data-role-story]) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *),
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *),
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
@@ -206,9 +195,6 @@
   margin-top: 0;
   row-gap: var(--inside-gap);
 }
-:root[data-v] .receipt {
-  padding-bottom: 0;
-}
 /* Say hello's band starts part of the way down the section gap; its heading sits a full gap below what came before. */
 :root[data-v] .say-hello {
   margin-top: calc(var(--section-gap) * 0.4);
@@ -246,7 +232,7 @@
   box-shadow: none;
   border: 0;
 }
-:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .say-hello__thing, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
+:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
   border-radius: var(--r-small);
 }
 :root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
@@ -261,7 +247,7 @@
   box-shadow: none;
   border: 1px solid var(--hair);
 }
-:root[data-v] body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row, .say-hello__thing) {
+:root[data-v] body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row) {
   border: 1px solid var(--hair);
   box-shadow: none;
 }
@@ -325,14 +311,6 @@
 /* On a phone the picture's name tucks into its corner on a page-coloured tab: the small radius, all round. */
 :root[data-v] .plate .plate__name {
   border-radius: var(--r-small);
-}
-:root[data-v] .say-hello__scene {
-  gap: var(--inside-gap) 72px;
-}
-@media (max-width: 720px) {
-  :root[data-v] .say-hello__scene {
-    gap: 16px;
-  }
 }
 
 /* ======== Fixes shared by every variant (run 3) ======== */
@@ -685,40 +663,6 @@
   }
 }
 
-/* ---- Say hello: the address on the title step with its Copy control, then Résumé, GitHub and LinkedIn as plain links ---- */
-
-:root[data-v="1"] body .say-hello__inner {
-  display: block;
-}
-:root[data-v="1"] body .say-hello__things {
-  gap: 8px 28px;
-  margin: 18px 0 0;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .say-hello__things {
-    margin-top: 0;
-  }
-}
-:root[data-v="1"] body .say-hello__things .say-hello__thing {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-:root[data-v="1"] body .say-hello__thing :is(.say-hello__object, .say-hello__drawing) {
-  display: none;
-}
-:root[data-v="1"] body .say-hello__thing .say-hello__word {
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0;
-}
-
 /* ---- The Role story's scenes follow the field switch ---- */
 
 :root[data-v="1"] .essay :is(.field--bnp, .field--joveen, .field--optegra) {
@@ -741,17 +685,9 @@
   --hi: light-dark(#07535b, #7fe3d8);
 }
 
-/* The visit's receipt on its own quiet line under history: the paths, the flags and New seed. The calm climb has nothing
-   to find, so the server's count of finds is not shown, and it leaves the page once the variant is known. */
-:root[data-v="1"] .receipt__found {
+/* The visit's receipt is on the visitor's pass (guest-pass.css); its line is the baseline's alone. */
+:root[data-v="1"] .receipt {
   display: none;
-}
-:root[data-v="1"] body .receipt {
-  align-items: baseline;
-  margin-top: var(--inside-gap);
-}
-:root[data-v="1"] body .receipt .receipt__part {
-  align-items: baseline;
 }
 
 /* ---- Threshold's notes at 1440: each on the top of its own note, the title sitting on its body ---- */
@@ -983,7 +919,7 @@
 /* ---- Fewer things asking for attention ---- */
 
 /* Two weights on the ground, 400 and 500; subject names keep theirs. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *) {
   font-weight: 500;
 }
 
@@ -996,25 +932,6 @@
 /* Section glyphs: no cobalt line under them. */
 :root[data-v="1"] .section-heading__mark::after {
   content: none;
-}
-
-/* Say hello's address is drawn as every link is (its cobalt rule was a second line under it), and Copy keeps its own
-   width. */
-:root[data-v="1"] body .say-hello__address {
-  background: none;
-}
-:root[data-v="1"] body .say-hello .copy-button {
-  /* Its two labels share one cell, so it is as wide as the longer. */
-  display: inline-grid;
-  justify-self: start;
-  width: auto;
-  flex: none;
-}
-
-/* Say hello on the same ground as the rest: no band, no hairline above. */
-:root[data-v="1"] body .say-hello {
-  border-top: 0;
-  background: none;
 }
 
 /* The pass on a phone: about 70% of the column, still hanging, still swinging in. */

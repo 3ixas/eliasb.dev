@@ -1,5 +1,7 @@
+import { BaselineOnly } from "@/components/parts/baseline-only";
 import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
+import { GuestPassSlot } from "@/components/site/guest-pass-slot";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock } from "@/components/site/off-the-clock";
 import { Opening } from "@/components/site/opening";
@@ -11,7 +13,7 @@ import { Work } from "@/components/site/work";
 
 /**
  * The homepage shell (DESIGN.md "The homepage, in order"): header, opening, Work, Things I make, Where I'm headed, Off
- * the clock, the visit's receipt, and Say hello. The four habits sit as notes on the pictures that prove them. No footer; complete from its
+ * the clock, the visit's receipt (under the calm variant, the visitor's pass in Say hello), and Say hello. The four habits sit as notes on the pictures that prove them. No footer; complete from its
  * first frame. The page's one ScrollAssembly brings its scenes in as they climb the screen.
  */
 export function Homepage() {
@@ -30,9 +32,11 @@ export function Homepage() {
 
         <OffTheClock />
 
-        <Receipt />
+        <BaselineOnly>
+          <Receipt />
+        </BaselineOnly>
 
-        <SayHello />
+        <SayHello pass={<GuestPassSlot />} />
       </main>
       <ScrollAssembly />
     </div>
