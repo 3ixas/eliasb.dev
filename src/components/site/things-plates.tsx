@@ -175,16 +175,35 @@ export function LinkKeys({ style }: { style: CSSProperties }) {
  * came from and that price's age. The ages count while the stream is on screen, and stop once every tick is stale
  * (Argus's rule: older than 5 seconds). New event brings the next price for the oldest, which runs in fresh, and says so.
  * The case study's picture keeps the same prices (argus-prices.ts). Under the calm variant the same prices print on swing
- * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks leave the page: the ages begin once the tags have
- * opened or been touched, and a new price is said once it has printed.
+ * tags (swing-tags.tsx), drawn from `art`, and the stream's own ticks leave the page. The tags rest as they were printed, only
+ * the third of them stale, until the visitor asks for a price, by New event or by a pull; from then every age counts, and a
+ * new price is said once it has printed. Once the whole picture has left the screen it is as it was printed again.
  */
 export function ArgusStream({ art }: { art: SwingTagArt }) {
   const box = useRef<HTMLDivElement>(null);
   const tags = useRef<SwingTagsHandle>(null);
   const variant = useCalmVariant();
-  const [opened, setOpened] = useState(false);
-  const { ticks, newEvent: nextPrice } = useArgusPrices(box, null, opened || variant === 0);
+  const [asked, setAsked] = useState(false);
+  const { ticks, newEvent: nextPrice, reset } = useArgusPrices(box, null, asked || variant === 0);
   const [said, setSaid] = useState("");
+
+  const rest = useRef(() => {});
+  useEffect(() => {
+    rest.current = () => {
+      setAsked(false);
+      setSaid("");
+      reset();
+      tags.current?.rest();
+    };
+  });
+  useEffect(() => {
+    const picture = box.current?.closest(".plate__pic");
+    if (!picture || variant <= 0) return;
+    // Past its own edge too: a tag swings, and its shadow falls, a little outside it.
+    const left = new IntersectionObserver(([entry]) => !entry.isIntersecting && rest.current(), { rootMargin: "80px 0px" });
+    left.observe(picture);
+    return () => left.disconnect();
+  }, [variant]);
 
   const say = (next: ArgusTick) => setSaid(argusCopy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
   const newEvent = (event: MouseEvent) => {
@@ -192,7 +211,7 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
     if (variant === 0) return say(next);
     // The key is worked, not pressed through to the picture behind it.
     event.stopPropagation();
-    setOpened(true);
+    setAsked(true);
     tags.current?.bring(next);
   };
 
@@ -214,7 +233,7 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
           })}
         </ul>
       )}
-      <SwingTags ref={tags} ticks={ticks} next={nextPrice} said={say} opened={() => setOpened(true)} art={art} />
+      <SwingTags ref={tags} ticks={ticks} next={nextPrice} said={say} asked={() => setAsked(true)} art={art} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
           {argusCopy.newEvent}

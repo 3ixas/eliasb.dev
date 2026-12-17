@@ -12,8 +12,6 @@ import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /** A press that moves less than this, in px, is a press. */
 const PRESS = 5;
-/** How far the build is when the tags are whole and their ages begin to count. */
-const OPEN = 0.97;
 /** Which way each tag is flicked and turns: the first out to the left, the others to the right; the turns alternate, as their strings were wound. */
 const WAYS = [-1, 1, 1] as const;
 const TURNS = [1, -1, 1] as const;
@@ -25,7 +23,7 @@ const degrees = (radians: number) => (radians * 180) / Math.PI;
 
 /** The drawn parts a tag is made of, from the server. */
 export type SwingTagArt = { rail: ReactNode; front: ReactNode; back: ReactNode; dark: ReactNode; lit: ReactNode; knot: ReactNode; near: ReactNode; far: ReactNode; edges: readonly string[] };
-export type SwingTagsHandle = { /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void };
+export type SwingTagsHandle = { /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void; /** Out of sight, the tags are as they were printed, fronts out and still. */ rest: () => void };
 
 /** The age a stamped tag keeps: what it was when Argus's rule came due. */
 const stampedAt = (tick: ArgusTick, index: number) => (tick.round === 0 ? Math.max(STALE_AFTER_S + 1, argusPositions[index].age) : STALE_AFTER_S + 1);
@@ -90,7 +88,7 @@ function Back({ tick }: { tick: ArgusTick }) {
  * press turns it to its source. A finger that sets off up or down scrolls the page. The prices, their ages and the stale
  * rule are the stream's (argus-prices.ts); the cards and the rail are the server's drawing (swing-tags-parts.tsx).
  */
-export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<SwingTagsHandle>; ticks: readonly ArgusTick[]; next: (symbol: string) => ArgusTick; said: (tick: ArgusTick) => void; opened: () => void; art: SwingTagArt }) {
+export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<SwingTagsHandle>; ticks: readonly ArgusTick[]; next: (symbol: string) => ArgusTick; said: (tick: ArgusTick) => void; /** The visitor has pulled for a price. */ asked: () => void; art: SwingTagArt }) {
   const object = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
@@ -114,9 +112,9 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
     setPrinted((all) => all.map((was, at) => (at === index ? tick : was)));
     said(tick);
   };
-  const latest = useRef({ print, opened });
+  const latest = useRef({ print, asked });
   useEffect(() => {
-    latest.current = { print, opened };
+    latest.current = { print, asked };
   });
 
   const bring = (tick: ArgusTick) => {
@@ -126,7 +124,15 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
     tags.current = flick(tags.current, index, WAYS[index]);
     go.current();
   };
-  useImperativeHandle(ref, () => ({ bring }));
+  const start = useRef(ticks);
+  const rest = () => {
+    waiting.current = ticks.map(() => null);
+    tags.current = tagsStart(ticks.length);
+    setPrinted(start.current);
+    setTurned(ticks.map(() => false));
+    go.current();
+  };
+  useImperativeHandle(ref, () => ({ bring, rest }));
 
   // Argus's rule stamps a price there and then, and the stamp moves its tag.
   const stale = shown.map(({ age }) => isStale(age)).join();
@@ -196,8 +202,8 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
         const away = Math.min(1, Math.abs(tag.swing) / 0.4 + tag.drop / 60);
         part.cast.style.transform = `translate(${(tag.swing * long * 0.035 + away * 4).toFixed(2)}px, ${(tag.drop + away * 9).toFixed(2)}px) rotate(${degrees(-tag.swing - tag.lean * 0.7).toFixed(3)}deg)`;
         part.castTurn.style.transform = `scaleX(${castOf(round).toFixed(3)})`;
-        part.near.style.opacity = (SHADE.near * (1 - away * 0.75)).toFixed(3);
-        part.far.style.opacity = (SHADE.far * (1 + away * 0.35)).toFixed(3);
+        part.near.style.opacity = `calc(${(SHADE.near * (1 - away * 0.75)).toFixed(3)} * var(--cast-more))`;
+        part.far.style.opacity = `calc(${(SHADE.far * (1 + away * 0.35)).toFixed(3)} * var(--cast-more))`;
       });
 
     /** Hanging still, and out of the hand: the tags are the scroll's again. */
@@ -220,7 +226,10 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
     go.current = () => {
       if (stillness()) moved(settle(tags.current));
       if (moving) return;
-      if (resting(tags.current)) return rested();
+      if (resting(tags.current)) {
+        show();
+        return rested();
+      }
       last = left = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -252,7 +261,6 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
       build.current = buildTags(row, (progress) => {
         // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
         mark.current?.style.setProperty("--a", progress.toFixed(3));
-        if (progress >= OPEN) latest.current.opened();
       });
       if (near) paint();
     };
@@ -323,8 +331,8 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
     event.currentTarget.closest(".sw__hung")!.removeAttribute("data-held");
     if (!grip?.pulling) return;
     pulledJustNow.current = true;
+    if (tags.current[grip.index].tugged) latest.current.asked();
     tags.current = letGo(tags.current, grip.index);
-    latest.current.opened();
     go.current();
   };
   const press = (event: MouseEvent, index: number) => {
@@ -334,7 +342,6 @@ export function SwingTags({ ref, ticks, next, said, opened, art }: { ref: Ref<Sw
     build.current?.hold();
     tags.current = turnOver(tags.current, index);
     setTurned((all) => all.map((on, at) => (at === index ? !on : on)));
-    latest.current.opened();
     go.current();
   };
 

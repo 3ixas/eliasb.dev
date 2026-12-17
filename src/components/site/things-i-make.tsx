@@ -12,6 +12,7 @@ import { SavingsJar } from "@/components/site/savings-jar";
 import { NotebookBack } from "@/components/site/savings-jar-parts";
 import { jarArt } from "@/components/site/jar-layers";
 import { CARD_EDGES, CardCast, CardFace, CardWash, SteelRail, SwingDefs, TagKnot, WiringCard } from "@/components/site/swing-tags-parts";
+import { TagWall } from "@/components/site/tag-wall";
 import { timerArt } from "@/components/site/timer-layers";
 import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
@@ -171,6 +172,7 @@ export function ArgusPlate(show: PlateShow) {
         names={objectNames(entry.name)}
         ms={1000}
         handle={{ "--x": "calc(4% - 2px)", "--y": "calc(8% - 4px)", "--r": "14deg" } as CSSProperties}
+        before={<TagWall />}
         front={
           <>
             <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 80vw, (max-width: 1024px) 84vw, 400px" loading={show.eager ? "eager" : undefined} />
