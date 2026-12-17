@@ -420,6 +420,27 @@
   :root[data-v="1"] body .otc {
     display: block;
   }
+  /* The whole year, however narrow the paper: on a screen it scrolls. */
+  :root[data-v="1"] body .gh-year {
+    overflow: visible;
+    -webkit-mask: none;
+    mask: none;
+  }
+  :root[data-v="1"] body .gh-year__sheet {
+    min-width: 0;
+  }
+  @media (max-width: 760px) {
+    :root[data-v="1"] body :is(.gh-year__days, .gh-year__months) {
+      gap: 1px;
+    }
+    :root[data-v="1"] body .gh-year__day {
+      border-radius: 1px;
+    }
+    /* The year opens part way through a month, whose name would run into the next. */
+    :root[data-v="1"] body .gh-year__months > :first-child {
+      visibility: hidden;
+    }
+  }
   .gh-year__day {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

@@ -479,20 +479,19 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
     const end: Point = [to[0] - radius * 0.5, to[1] + radius * 0.58];
     const far = end[0] - x;
     const slack = clamp((far - 4.5 * b) / (9 * b));
-    const by = (tight: number, loose: number) => tight + (loose - tight) * slack;
-    // Pulled short it hangs in one easy bend, from wherever across the needle today's last stitch is.
+    const sets = Math.min(0.9 * b, far * 0.14);
+    const loose: Point[] = [[x, y], [x + sets, y + 0.9 * b], [x + far * 0.34, 4.5 * b], [x + far * 0.56, 3.1 * b], [x + far * 0.8, 4.7 * b], end];
+    // Pulled short it hangs in one easy bend, from wherever across the needle today's last stitch is. From the first days
+    // of a week, with the ball across from it, it goes over in one slow S and in under the ball.
     const low = Math.max(3.95 * b, y + 1.1 * b);
-    const lies = curve(
-      [
-        [x, y],
-        [x + Math.min(0.9 * b, far * 0.14), y + 0.9 * b],
-        [x + far * 0.34, by((y + 0.9 * b + low) / 2, 4.5 * b)],
-        [x + far * 0.56, by(low, 3.1 * b)],
-        [x + far * by(0.76, 0.8), by(Math.max(3.85 * b, y + 0.7 * b), 4.7 * b)],
-        end,
-      ],
-      26,
-    );
+    const tight: Point[] =
+      y < 0.2 * b
+        ? [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => {
+            const [p, q, r, u] = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3];
+            return [x + far * (0.6 * q + 0.42 * r + u), y * p + (y + 0.3 * b) * q + to[1] * (r + u)];
+          })
+        : [[x, y], [x + sets, y + 0.9 * b], [x + far * 0.34, (y + 0.9 * b + low) / 2], [x + far * 0.56, low], [x + far * 0.76, Math.max(3.85 * b, y + 0.7 * b)], end];
+    const lies = curve(tight.map(([s, t], n): Point => [s + (loose[n][0] - s) * slack, t + (loose[n][1] - t) * slack]), 26);
     const whole = (pen: Pen) => {
       trace(pen, lies);
       pen.lineWidth = width;
@@ -536,16 +535,19 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
     };
     cast(on, block, throwing(0.1, 0.14, 0.16, 0.6));
     cast(on, block, throwing(0.24, 0.34, 0.5, 0.42));
-    // Light catches its edge, so it shows against wool as dark as its own. The keyboard's ring is the site's, on a pale line.
-    if (ringed) round(0.625, 0.24, dark ? "#0d0d0f" : "#fffdf6", 5.5);
-    else round(0.55, 0.18, light(dark ? 0.45 : 0.85), 1.5);
-    if (ringed) round(0.615, 0.23, getComputedStyle(document.documentElement).getPropertyValue("--cobalt"), 2.5);
     on.fillStyle = `rgb(${rgb(wool[kind(cell)].map((part) => part * 0.44))})`;
     block(on);
+    on.save();
     on.scale(LIFTED, LIFTED);
     on.translate(-x, -y);
     const first = Math.floor(cell / 7) * PER;
     for (let r = first; r < first + PER; r += 1) knitRow(on, cell, r);
+    // Drawn last, round the outside of its stitches, which stand past the block at its sides.
+    on.restore();
+    if (ringed) {
+      round(0.655, 0.24, dark ? "#0d0d0f" : "#fffdf6", 5.5);
+      round(0.645, 0.23, dark ? "#f4f4f2" : "#141416", 2.5);
+    } else round(0.6, 0.2, light(dark ? 0.6 : 0.95), 1.5);
     return [x - b * 0.08, y - b * 0.12];
   };
   const swatches: HTMLCanvasElement[] = [];
