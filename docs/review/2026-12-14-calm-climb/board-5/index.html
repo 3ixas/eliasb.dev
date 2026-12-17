@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board 5: the lower homepage</title>
+<meta name="claude:search" content="A live design board for the last three sections of a portfolio homepage. Three dyed cords are laid into one rope by the scroll, a still life of working objects (weight stack, tear-off calendar, paperback, cinema ticket, photo print) is set down, and a visitor pass can be signed. Switches compare alternatives in light and dark.">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;var t=q.get("theme");if(t)d.dataset.theme=t;else try{t=localStorage.getItem("board5:theme");if(t)d.dataset.theme=t}catch(e){}if(q.has("bare"))d.dataset.bare=""})()</script>
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="clock.css">
+<link rel="stylesheet" href="headed.css">
+<link rel="stylesheet" href="hello.css">
+</head>
+<body>
+<main>
+  <div class="frame leadin"><a class="pen pen--serif" href="#clock">Everything I’ve built (6) <span aria-hidden="true">→</span></a></div>
+
+  <section id="headed" class="section" aria-labelledby="headed-h">
+    <div class="frame">
+      <h2 id="headed-h" class="heading">
+        <svg class="heading__mark" viewBox="0 0 48 36" aria-hidden="true"><g fill="#07535b"><rect x="2" y="6" width="38" height="4" rx="2"/><circle cx="41" cy="8" r="3.6"/></g><g fill="#00965e"><rect x="2" y="16" width="26" height="4" rx="2"/><circle cx="29" cy="18" r="3.6"/></g><g fill="#c58f5e"><rect x="2" y="26" width="33" height="4" rx="2"/><circle cx="36" cy="28" r="3.6"/></g></svg>
+        Where I’m headed
+      </h2>
+      <!-- Placeholder: part 2 draws this section (headed.js, headed.css). The words are the live page's. -->
+      <div data-placeholder>
+        <p class="lead">I’m working towards the judgement, depth and range to be trusted to <strong>decide what to build</strong>, <strong>build it well</strong> and <strong>get it used</strong>.</p>
+        <ol class="ph-parts">
+          <li><h3>Close enough to users to know what’s worth building.</h3><p>At Optegra, split tests and dashboards guided what the engineers built next.</p><a class="pen" style="--pen-ink:light-dark(#07535b,#4fc4cd)" href="#headed">The Optegra story <span aria-hidden="true">→</span></a></li>
+          <li><h3>Knowing it well enough that people can rely on it.</h3><p>Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects.</p><a class="pen" style="--pen-ink:var(--green)" href="#headed">The BNP Paribas story <span aria-hidden="true">→</span></a></li>
+          <li><h3>All the way, from first idea to how it gets used.</h3><p>Threshold, from 57 user stories to a live site.</p><a class="pen" style="--pen-ink:light-dark(#a2683a,#d7a273)" href="#headed">The Threshold case study <span aria-hidden="true">→</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="clock" aria-labelledby="clock-h"></section>
+
+  <section id="hello" class="section" aria-labelledby="hello-h">
+    <div class="frame">
+      <h2 id="hello-h" class="heading">
+        <svg class="heading__mark" viewBox="0 0 48 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="2" y="3" width="44" height="30" rx="5"/><path d="M4 6l20 15L44 6"/></svg>
+        Say hello
+      </h2>
+      <!-- Placeholder: part 2 draws this section (hello.js, hello.css). The words are the live page's. -->
+      <div data-placeholder>
+        <p class="lead"><a class="pen pen--serif" href="mailto:eliasthebennett@gmail.com">eliasthebennett@gmail.com</a></p>
+        <p class="ph-links"><a class="pen" href="#hello">Résumé <span aria-hidden="true">→</span></a> <a class="pen" href="https://github.com/3ixas">GitHub <span aria-hidden="true">↗︎</span></a> <a class="pen" href="https://linkedin.com/in/elias-t-bennett/">LinkedIn <span aria-hidden="true">↗︎</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="board.js"></script>
+<script src="clock.js"></script>
+<script src="headed.js"></script>
+<script src="hello.js"></script>
+<script>Board.start();</script>
+</body>
+</html>

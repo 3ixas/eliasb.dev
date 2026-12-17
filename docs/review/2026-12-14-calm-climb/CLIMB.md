@@ -208,4 +208,19 @@ All six objects now open on the engine and do a real job by hand. **The Lead's w
 3. The receipt line's one remaining circle has no purpose now. It goes, with the finds count.
 4. Leftovers worth a visitor's notice: the lens's headline doubling mid-swing and its clipped "Top"; a band in its large shadow; the plain backs of the sheet and the lightbox; the tags' faint shadows in dark; `body:has(…)` restyling.
 
+## Checkpoint 10 (17 December 2026)
+
+**The polish is done (runs 24 and 25).** Preview: https://eliasb-za0njomh7-elias-projects-6b28dac4.vercel.app/?v=1 (commit `5e84814c`).
+
+**Board 5, the lower homepage (Lead):** https://claude.ai/artifact/QySqzkq8pRKvndL1ZmGLYh (private; brief `briefs/board-5.md`; code in `board-5/`, its fonts and pictures left out because they are the site's own or the live feeds'). Drawn by two fresh Opus agents, with a second pass on the Lead's seven notes. Nothing in `src/` has changed.
+
+- **Where I'm headed:** three dyed cords laid into one rope by the scroll; pull a cord, or press an end of the statement, and it comes out of the lay. Rival: Type only. The rope is a small WebGL shader, as the staff pass's lanyard is three.js; without WebGL a simpler finished rope is drawn.
+- **Off the clock:** one still life. A weight stack whose plates are his training week, a tear-off calendar for the week in history, the paperback, a cinema ticket, the run photo as a print. GitHub's year as punched tape, off by default.
+- **Say hello:** a visitor pass the visitor signs, carrying the receipt's line. Rival: a desk bell that copies the address.
+- **Words reused, for Elias to know:** "Visitor" from the 404's pass; "This visit", the paths and the flags from the receipt; the section names on the back of the pass.
+- **Measured on the board, headless:** worst frame 16.8 ms in three runs at 1432, after the shader's first draw moved to load, which costs about 100 ms of blocking there. Not tried: Safari, a real phone, ink under a finger.
+- **Known:** pulling the green cord near the join kinks; the book's cover is soft up close; 721 to 1024 px uses the phone's layout and is unchecked.
+
+**Asked of Elias:** rope or type only; the still life as drawn; visitor pass or bell; GitHub's year in or out. Nothing is built before his answers.
+
 ## Routing
