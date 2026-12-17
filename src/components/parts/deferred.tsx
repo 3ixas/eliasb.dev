@@ -26,27 +26,37 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let fetching: Promise<ComponentType<P>> | null = null;
   const fetch = () => (fetching ??= load().then((part) => (shown = part)));
   let release = () => {};
+  let spot: Element | null = null;
   const asked = new Promise<void>((done) => (release = done));
-  const ready = asked.then(fetch);
+  // Once its code has come, the object hydrates in its turn: one object a quiet moment, nearest the window first.
+  const ready = asked.then(fetch).then((part) => new Promise<ComponentType<P>>((show) => inTurn(() => spot, () => show(part))));
 
-  function Part({ store }: { store: Store<P> }) {
+  function Part({ store, later }: { store: Store<P>; later: boolean }) {
     const props = useSyncExternalStore(store.subscribe, store.now, store.first);
-    // The server waits for the code and renders the object; the browser waits until it is asked for.
-    const Shown = shown ?? use(typeof window === "undefined" ? fetch() : ready);
+    // The server waits for the code and renders the object; the browser, while hydrating, waits until it is asked for
+    // and its turn comes; on a page drawn in the browser (a client navigation) it waits for the code before the page shows.
+    const Shown = shown ?? use(typeof window === "undefined" || !later ? fetch() : ready);
     return <Shown {...props} />;
   }
 
   return function Deferred(props: P) {
     const [store] = useState(() => storeOf(props));
-    const [boundary] = useState(() => (
-      <Suspense>
-        <Part store={store} />
-      </Suspense>
-    ));
+    const hydrating = useSyncExternalStore(never, () => false, () => true);
+    // Hydrating, the boundary keeps the server's markup while the object waits. Drawn in the browser, there is no
+    // boundary of its own: the object suspends the navigation, which keeps the last page shown until the code has come.
+    const [boundary] = useState(() =>
+      hydrating ? (
+        <Suspense>
+          <Part store={store} later />
+        </Suspense>
+      ) : (
+        <Part store={store} later={false} />
+      ),
+    );
     useLayoutEffect(() => store.put(props));
     useEffect(() => {
       if (shown) return;
-      const here = document.querySelector(at);
+      const here = (spot = document.querySelector(at));
       // Not in the server markup (a page that mounted it in the browser): fetch at once.
       if (!here) return release();
       const now = () => {
@@ -83,6 +93,43 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     }, []);
     return boundary;
   };
+}
+
+const never = () => () => {};
+
+/** Objects whose code has come and that wait to hydrate, each shown when its turn comes. */
+const waiting: { spot: () => Element | null; show: () => void }[] = [];
+let turning = false;
+
+/**
+ * Hydrates the waiting objects one at a time, each in its own quiet moment after a frame has drawn, nearest the window
+ * first, so that no two hydrate in the same frame (run 32's objects all hydrated at the first scroll, in one long
+ * frame). One within a screen of the window goes at the next frame; the others wait for a quiet moment, at most a
+ * twentieth of a second, so on a fling each object is still whole before it enters.
+ */
+function inTurn(spot: () => Element | null, show: () => void) {
+  waiting.push({ spot, show });
+  if (!turning) next();
+}
+
+function next() {
+  turning = waiting.length > 0;
+  if (!turning) return;
+  requestAnimationFrame(() => {
+    const away = (item: (typeof waiting)[number]) => {
+      const box = item.spot()?.getBoundingClientRect();
+      return box ? Math.max(0, box.top - innerHeight, -box.bottom) : 0;
+    };
+    const nearest = () => waiting.sort((a, b) => away(a) - away(b))[0];
+    const go = () => {
+      nearest();
+      waiting.shift()?.show();
+      next();
+    };
+    // One within a screen of the window (or focused, or pressed) takes this frame; the rest wait for a quiet moment.
+    if (away(nearest()) < innerHeight || !("requestIdleCallback" in window)) go();
+    else requestIdleCallback(go, { timeout: 50 });
+  });
 }
 
 type Store<P> = { first: () => P; now: () => P; put: (next: P) => void; subscribe: (heard: () => void) => () => void };
