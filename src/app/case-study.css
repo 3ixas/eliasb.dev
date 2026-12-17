@@ -511,7 +511,7 @@
   font: 400 var(--type-body) / 1 var(--sans);
 }
 .thr-calc__box:focus-within {
-  outline: 2px solid #2443d6;
+  outline: 2px solid var(--ring-on-paper, #2443d6);
   outline-offset: 3px;
 }
 .thr-calc__box input {
@@ -540,7 +540,7 @@
   cursor: pointer;
 }
 .case-field .thr-calc :focus-visible {
-  outline-color: #2443d6;
+  outline-color: var(--ring-on-paper, #2443d6);
 }
 .thr-calc__picks {
   display: grid;

@@ -384,11 +384,11 @@
   overflow: visible;
 }
 /* Ringed round the tool itself, jaws and beam, wherever the hand has them. The paper is white by day and by night, so the
-   ring keeps the day's cobalt: the night's is 2.2:1 on it. The outline is forced colours' own. */
+   ring is black in both. The outline is forced colours' own. */
 :root[data-v="1"] .sheet__calliper:focus-visible {
-  --cobalt: #2443d6;
+  --ring: var(--ring-on-paper);
   outline: none;
-  filter: drop-shadow(1.5px 0 var(--cobalt)) drop-shadow(-1.5px 0 var(--cobalt)) drop-shadow(0 1.5px var(--cobalt)) drop-shadow(0 -1.5px var(--cobalt));
+  filter: drop-shadow(1.5px 0 var(--ring)) drop-shadow(-1.5px 0 var(--ring)) drop-shadow(0 1.5px var(--ring)) drop-shadow(0 -1.5px var(--ring));
 }
 :root[data-v="1"] .sheet__calliper:focus-visible .sheet__beam {
   filter: none;
@@ -396,8 +396,7 @@
 /* Forced colours drop the silhouette, so there it takes the plain ring. */
 @media (forced-colors: active) {
   :root[data-v="1"] .sheet__calliper:focus-visible {
-    --cobalt: Highlight;
-    outline: 2px solid var(--cobalt);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
     filter: none;
   }
@@ -526,7 +525,7 @@
   inset: -3.2% 0 0;
   z-index: auto;
   border-radius: 3px;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle[aria-expanded="true"]:focus-visible::after {

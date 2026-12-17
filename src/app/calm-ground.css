@@ -286,6 +286,40 @@
   }
 }
 
+/* ======== One arrow ======== */
+
+/* Neither typeface has an arrow, so each browser took one from another font, at its own size and weight. The page's are
+   three letters of its own, drawn in proportion to the words beside them (scripts/make-arrow-font.mjs). */
+@font-face {
+  font-family: Arrows;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMlGQKtYAAACsAAAAYGNtYXD8MmcEAAABDAAAAERnbHlmJ47IxgAAAVAAAAC0aGVhZGKaQyoAAAIEAAAANmhoZWEGfgLCAAACPAAAACRobXR4C3IAtAAAAmAAAAAUbG9jYQAAAhwAAAJ0AAAAGG1heHAABwAKAAACjAAAACBuYW1lAZsRjgAAAqwAAABCcG9zdAADAAAAAALwAAAAIAAEAtABkAAFAAACigJYAAAASwKKAlgAAAFeADIBLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgICAgAEAhkP4OAyD/OAAAAyAAyAAAAAEAAAAAAfQCvAAAACAAAQAAAAEAAwABAAAADAAEADgAAAAKAAgAAgACIZAhkiGX/g7//wAAIZAhkiGX/g7//95x3nDebAH2AAEAAAAAAAAAAAAAAAEAMgA8A1ICRAAIAAABAQEBAQEBAQEDUv2BAJ7/xf78AQQAO/9iAn8BFgAA/2H/xQEEAQT/xf9hAAAAAAEAMgA8A1ICRAAIAAABAQEBAQEBAQEAMgJ//2IAOwEE/vz/xQCe/YEBagAAAJ8AO/78/vwAOwCfAAAAAAEAUAA8AlgCRAAIAAABAQEBAQEBAQEAyAGQAAD/rAAA/of/xQF5/v8CRAAA/nAAAAEB/ocAOwF5AAAAAAEAAAABAADOlyyfXw889QADA+gAAAAAAAAAAAAAAAAAAAAAACgAAANcAkQAAAAIAAIAAQAAAAAAAQAAAyD/OAAAA4QAAAAAA1wAAQAAAAAAAAAAAAAAAAAAAAUB9AAAA4QAMgOEADICdgBQAAAAAAAAAAAAAAAAAAAAPAAAAHgAAAC0AAAAtAABAAAABQAJAAEAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABAA2AAMAAQQJAAEADAAAAAMAAQQJAAIADAAAAAMAAQQJAAQADAAAAAMAAQQJAAYADAAAAEEAcgByAG8AdwBzAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==") format("truetype");
+  unicode-range: U+2190, U+2192, U+2197, U+FE0E;
+}
+:root[data-v="1"] {
+  --sans: Arrows, var(--font-instrument-sans), system-ui, sans-serif;
+  --serif: Arrows, var(--font-newsreader), Georgia, serif;
+}
+
+/* ======== One ring ======== */
+
+/* Focus is ringed in the page's own ink, black on paper and white in the dark. What stays pale paper or bare metal in the
+   dark is ringed in black there too. */
+:root[data-v="1"] {
+  --ring: var(--ink);
+  --ring-on-paper: #141416;
+}
+:root[data-v="1"] :is(.guest__paper, .visitor__back) {
+  --ring: var(--ring-on-paper);
+}
+@media (forced-colors: active) {
+  :root[data-v="1"] {
+    --ring: Highlight;
+    --ring-on-paper: Highlight;
+  }
+}
+
 /* ======== Links on the ground: one stroke of a pen ======== */
 
 :root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {

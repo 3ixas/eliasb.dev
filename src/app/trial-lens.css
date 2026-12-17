@@ -476,7 +476,7 @@
 /* They lie on a picture's light and dark, so the one cobalt ring sits in a band of the page's own ground, which it holds
    3:1 against in both themes. */
 :root[data-v="1"] :is(.tl__grip, .tl__tab):focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--page);
 }

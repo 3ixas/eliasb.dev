@@ -10,7 +10,7 @@
   display: none;
 }
 .guest {
-  --guest-ring: var(--cobalt);
+  --guest-ring: var(--ring);
   width: 284px;
   height: 646px;
 }
@@ -223,7 +223,7 @@
 /* The whole holder is the button, with what is printed lying over it. */
 .guest__press {
   position: absolute;
-  --cobalt: var(--guest-ring); /* its ring stands on the page, not on the paper */
+  --ring: var(--guest-ring); /* its ring stands on the page, not on the paper */
   inset: -50px -15px -14px;
   border: 0;
   border-radius: 15px;
@@ -262,7 +262,7 @@
   font: 400 15px / 1.5 var(--sans);
 }
 .guest__count {
-  font-size: 17px;
+  font-size: var(--type-body);
   font-weight: 600;
   line-height: 1.42;
   font-variant-numeric: tabular-nums;
@@ -297,11 +297,11 @@
 [data-nth] .guest__did {
   top: 183px;
   color: #4b4943;
-  font-size: 13px;
+  font-size: var(--type-label);
   line-height: 1.42;
 }
 [data-nth] .guest__count {
-  font-size: 14px;
+  font-size: var(--type-small);
   font-weight: 500;
   line-height: 1.36;
 }
@@ -344,7 +344,7 @@
 }
 .guest .guest__type:focus-visible {
   border-radius: 6px;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 .guest__ink {

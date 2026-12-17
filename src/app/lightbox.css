@@ -513,7 +513,7 @@ html[data-v="1"]:has([data-home]) {
 :root[data-v="1"] .lb__grip[data-held] {
   cursor: grabbing;
 }
-/* Ringed round the whole glass they cross, clear of every word on it; on white, so the day's cobalt by night too. */
+/* Ringed round the whole glass they cross, clear of every word on it; on white, so black by night too. */
 :root[data-v="1"] .lb__grip:focus-visible::after {
   content: "";
   position: absolute;
@@ -522,8 +522,8 @@ html[data-v="1"]:has([data-home]) {
   width: calc(100cqi - var(--rail) * 2 - 8px);
   height: calc(var(--high) - var(--rail) - var(--foot) - 8px);
   border-radius: 2px;
-  --cobalt: #2443d6;
-  outline: 2px solid var(--cobalt);
+  --ring: var(--ring-on-paper);
+  outline: 2px solid var(--ring);
   box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
 }
 :root[data-v="1"] .lb__switch {
@@ -546,7 +546,7 @@ html[data-v="1"]:has([data-home]) {
   outline: none;
 }
 :root[data-v="1"] .lb__switch:focus-visible .lb__rocker {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 /* A neon beside it, in a drilled hole. */

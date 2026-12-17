@@ -26,7 +26,7 @@ html:has([data-site]) body,
 /* The one ring for anything that has no ring of its own (DESIGN.md "Controls"): 2 px cobalt at 3 px offset. No
  * specificity, so a part's own ring (the zoom dialog's white Close, a panel's ink, the Résumé sheet's) always wins. */
 :where([data-site] :focus-visible) {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring, var(--cobalt));
   outline-offset: 3px;
 }
 
@@ -70,7 +70,7 @@ html:has([data-site]) {
 
 /* The one ring (DESIGN.md "Controls"): 2 px cobalt at 3 px offset. */
 :is(.site-header, .say-hello) :focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring, var(--cobalt));
   outline-offset: 3px;
 }
 

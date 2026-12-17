@@ -275,7 +275,7 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
 }
 :root[data-v="1"] .wa__slide:has(:focus-visible) .wa__thumb {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 :root[data-v="1"] .wa__focus {
@@ -566,7 +566,7 @@
   position: absolute;
   inset: calc(99 * var(--u));
   border-radius: 50%;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 7px var(--page);
 }

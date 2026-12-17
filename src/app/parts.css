@@ -220,7 +220,7 @@
 
 /* One ring: 2 px cobalt at 3 px offset. */
 :where(.pill, .button, .text-link, .row):focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring, var(--cobalt));
   outline-offset: 3px;
 }
 

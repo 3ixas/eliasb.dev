@@ -77,7 +77,7 @@
 
 .pass:focus-visible .pass__card,
 .pass[aria-pressed="true"]:focus-visible .pass__back {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring, var(--cobalt));
   outline-offset: 3px;
 }
 
@@ -551,7 +551,7 @@
 
 .lanyard__ring path {
   fill: none;
-  stroke: var(--cobalt);
+  stroke: var(--ring, var(--cobalt));
   stroke-width: 2;
   stroke-linejoin: round;
 }

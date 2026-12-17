@@ -595,7 +595,7 @@
   font-weight: 500;
 }
 :root[data-v="1"] .ja__type input:focus-visible + span {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   border-radius: 2px;
 }
