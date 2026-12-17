@@ -53,7 +53,7 @@ function Book({ reading, now }: { reading: ReadingSignal; now: Date }) {
   if (!book) {
     return (
       <div className="still__item" data-item="book" data-none="">
-        <div className="still__words" data-otc="reading">
+        <div className="still__words">
           <Words label={label} name={fallback} />
         </div>
       </div>
@@ -73,7 +73,7 @@ function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
   if (!film) {
     return (
       <div className="still__item" data-item="ticket" data-none="">
-        <div className="still__words" data-otc="film">
+        <div className="still__words">
           <Words label={label} name={fallback} />
         </div>
       </div>
@@ -129,7 +129,7 @@ function leavesOf(history: HistorySignal): Leaf[] {
     year: String(event.year),
     born: event.kind === "birth",
     text: event.text,
-    source: event.image ? `${source}\n${copy.curiosity.imageCredit} ${event.image.creator}\u00a0· ${event.image.licenseName.replaceAll(" ", "\u00a0")}` : source,
+    source: event.image ? `${source}\n${copy.curiosity.imageCredit} ${event.image.creator}\u00a0· ${event.image.licenseName.replaceAll(" ", "\u00a0").replaceAll("-", "-\u2060")}` : source,
     image: event.image && { src: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height },
   }));
 }
@@ -146,10 +146,10 @@ export function StillLife({ heading, history, reading, film, now, trainingNow }:
   const leaves = leavesOf(history);
   return (
     <StillLifeScene heading={heading} paints={<StillPaints />} art={stackArt} now={trainingNow} script={trainingNow ? null : <script dangerouslySetInnerHTML={{ __html: todayFirst }} />}>
-      <Book reading={reading} now={now} />
-      <Film signal={film} now={now} />
-      {leaves.length > 0 && <TearOffCalendar leaves={leaves} tears={tears} />}
-      <StillThing thing="print">
+      <Book key="book" reading={reading} now={now} />
+      <Film key="ticket" signal={film} now={now} />
+      {leaves.length > 0 && <TearOffCalendar key="calendar" leaves={leaves} tears={tears} />}
+      <StillThing key="print" thing="print">
         <RunPrint
           writing={
             <svg className="print__words" viewBox="0 0 160 208" aria-hidden="true" focusable="false">

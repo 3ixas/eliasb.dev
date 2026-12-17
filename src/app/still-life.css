@@ -318,6 +318,9 @@
   text-shadow: 0 1px 2px rgb(20 10 0 / 0.75);
   transform: translate(-50%, -50%);
 }
+.book[data-edge="light"] .book__spine {
+  background: #d9c9a4;
+}
 .book[data-edge="light"] .book__spine > span {
   color: #33190a;
   text-shadow: 0 1px 0 rgb(255 244 220 / 0.5);
@@ -486,7 +489,7 @@
   background:
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 2.5px),
     repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 2.5px),
-    linear-gradient(135deg, #4d7077, #33555d 45%, #234047);
+    linear-gradient(135deg, #4d7077, #33555d 45%, #234047) #33555d;
   box-shadow:
     inset 1px 1px 0 rgb(255 255 255 / 0.45),
     inset -1.5px -1.5px 0 rgb(0 0 0 / 0.35),
@@ -549,7 +552,7 @@
   gap: calc(9 * var(--u));
   box-sizing: border-box;
   padding: calc(13 * var(--u)) calc(14 * var(--u));
-  background: linear-gradient(160deg, #fffdf6, #f8f3e6 60%, #eee7d5);
+  background: linear-gradient(160deg, #fffdf6, #f8f3e6 60%, #eee7d5) #f8f3e6;
   color: #201b14;
   text-align: left;
   transform-origin: 0 0;

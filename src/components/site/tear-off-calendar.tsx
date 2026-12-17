@@ -131,7 +131,7 @@ export function TearOffCalendar({ leaves, tears }: { leaves: readonly Leaf[]; te
         </p>
       }
     >
-      <div className="pad" data-otc="history">
+      <div className="pad">
         <h3 className="pad__label">{copy.label}</h3>
         <div className="pad__block">
           <div className="pad__deep" />

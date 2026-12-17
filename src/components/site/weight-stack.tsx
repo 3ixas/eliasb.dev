@@ -175,7 +175,7 @@ export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; ha
 
   return (
     <>
-      <div className="still__workout" data-part="workout" data-otc="training">
+      <div className="still__workout" data-part="workout">
         <h3 className="still__label">{says === null || says === today ? title : dayTitle(days[says].long)}</h3>
         <p className="still__session" data-session="" data-turning={turning || undefined} suppressHydrationWarning>
           {says === null ? "" : days[says].session}

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Thing } from "@/components/site/still-life-build";
 
 /** Each thing's shadow on the ground, on one 280 × 30 sheet: a dark line where it touches and a soft one thrown to the lower right, with the light a dark room's floor takes under it. */
@@ -13,7 +13,7 @@ const SHADES: Record<Thing, { floor: readonly [cx: number, rx: number]; soft: Re
  * One of Off the clock's things (calm climb): the thing itself, standing on the still life's ground line, its shadow, and
  * the words that come with it. The scroll sets each down (still-life-build.ts); the stylesheet says where, and how it leans.
  */
-export function StillThing({ thing, words, style, children }: { thing: Thing; words?: ReactNode; style?: CSSProperties; children: ReactNode }) {
+export function StillThing({ thing, words, children }: { thing: Thing; words?: ReactNode; children: ReactNode }) {
   const { floor, soft, touch } = SHADES[thing];
   return (
     <div className="still__item" data-item={thing}>
@@ -26,7 +26,7 @@ export function StillThing({ thing, words, style, children }: { thing: Thing; wo
           <path d={touch} fill="#0a0703" opacity=".64" filter="url(#sl-soft-1)" />
         </svg>
       </div>
-      <div className="still__thing" data-part={thing} data-thing={thing} style={style}>
+      <div className="still__thing" data-part={thing} data-thing={thing}>
         {children}
       </div>
       {words && (
