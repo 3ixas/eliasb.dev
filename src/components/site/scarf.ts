@@ -25,6 +25,11 @@ const SLICE_MS = { idle: 5, soon: 10 } as const;
 
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
+/** Says something new in the words' own text node: a node taken out and put in restyles the page, and this runs as it scrolls. */
+const write = (element: HTMLElement, words: string) => {
+  if (element.firstChild) element.firstChild.nodeValue = words;
+  else element.textContent = words;
+};
 
 /** What the scarf is given of the page: its stretch of it, what stands in it, the ground, and where the words say a day. */
 export type ScarfParts = { row: HTMLElement; stage: HTMLElement; ground: HTMLElement; hit: HTMLElement; total: HTMLElement; day: HTMLElement; swatch: HTMLElement; count: HTMLElement; date: HTMLElement };
@@ -69,9 +74,10 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     if (at === said || !scarf) return;
     said = at;
     const { count: many, date: on, level } = year.days[at];
-    count.textContent = grouped(many);
-    date.textContent = formatContributionDate(on, { month: drawnLie.across ? "long" : "short" });
-    if (showing !== level) swatch.replaceChildren(scarf.swatches[(showing = level)]);
+    write(count, grouped(many));
+    write(date, formatContributionDate(on, { month: drawnLie.across ? "long" : "short" }));
+    if (showing !== level) scarf.swatches.forEach((one, n) => (one.style.display = n === level ? "" : "none"));
+    showing = level;
   };
   /** Told to a screen reader only when someone chooses: what the scroll has reached is not news. */
   const tell = () => {
@@ -143,7 +149,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     day.style.opacity = beside && Math.min(window.innerHeight * DAY_ROOM, along) < DAY_PX ? "0" : "";
 
     now = whole ? today : newest(year, drawnLie, along);
-    total.textContent = grouped(counted(year, now));
+    write(total, grouped(counted(year, now)));
     if (chosen > now) choose(-1);
     say();
   };
@@ -170,6 +176,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     ball.style.setProperty("--r", `${next.ball - of.b * 0.03}px`);
     next.lift.canvas.style.visibility = "hidden";
     ground.append(next.lead.canvas, ball, next.pins.canvas, next.lift.canvas);
+    swatch.replaceChildren(...next.swatches);
     for (const month of months) month.style.setProperty("--drift", `${middle(of, Number(month.dataset.week) * of.b).toFixed(1)}px`);
     drawnTo = said = showing = chosen = -1;
     // Drawn where it stands even if that is out of sight, so nothing is first drawn as it comes into view.

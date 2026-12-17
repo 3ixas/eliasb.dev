@@ -179,25 +179,31 @@ export function strip(skein: Skein, width: number, colour: Colour, turn: number)
   return cut;
 }
 
-/** Lays yarn along a line: the line and the yarn's width in the pen's units, k device px to one of them. */
+/**
+ * Lays yarn along a line: the line and the yarn's width in the pen's units, k device px to one of them. Each straight of
+ * the line is one length of it, cut only where the twist comes round again, so a long lead is a hundred cuts and not a
+ * thousand; each runs on a pixel or two under the next, which closes the bends.
+ */
 export function yarn(g: Pen, skein: Skein, points: readonly Point[], width: number, colour: Colour, k: number, from = 0) {
-  const step = Math.max(1.2, width * 0.16);
   const base = g.getTransform();
-  let left = 0;
+  const lit: Strip[] = [];
   let run = from;
   for (let i = 1; i < points.length; i += 1) {
     const [[ax, ay], [bx, by]] = [points[i - 1], points[i]];
     const long = Math.hypot(bx - ax, by - ay);
     if (!long) continue;
     const [cos, sin] = [(bx - ax) / long, (by - ay) / long];
-    const { canvas, period } = strip(skein, width * k, colour, (Math.round((Math.atan2(sin, cos) / TAU) * 16) + 16) % 16);
-    let at = left;
-    for (; at < long; at += step) {
-      g.setTransform(base);
-      g.transform(cos, sin, -sin, cos, ax + cos * at, ay + sin * at);
-      g.drawImage(canvas, ((run + at) * k) % period, 0, step * k + 2, canvas.height, 0, -canvas.height / k / 2, step + 2 / k, canvas.height / k);
+    const turn = (Math.round((Math.atan2(sin, cos) / TAU) * 16) + 16) % 16;
+    const { canvas, period } = (lit[turn] ??= strip(skein, width * k, colour, turn));
+    const high = canvas.height / k;
+    g.setTransform(base);
+    g.transform(cos, sin, -sin, cos, ax, ay);
+    for (let at = 0; at < long; ) {
+      const twist = ((run + at) * k) % period;
+      const cut = Math.max(1 / k, Math.min(long - at, (period - twist) / k));
+      g.drawImage(canvas, twist, 0, cut * k + 2, canvas.height, at, -high / 2, cut + 2 / k, high);
+      at += cut;
     }
-    left = at - long;
     run += long;
   }
   g.setTransform(base);
