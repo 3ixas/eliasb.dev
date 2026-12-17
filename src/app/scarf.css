@@ -54,7 +54,7 @@
   line-height: 22px;
 }
 :root[data-v="1"] body [data-home] .scarf__making .still__line {
-  font-size: 15px;
+  font-size: var(--type-ui);
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
@@ -335,7 +335,7 @@
   }
   .scarf__date {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--type-ui);
   }
 }
 /* A window too low to hold it all lets it go by, and it is knitted on the way. */
@@ -374,7 +374,7 @@
   letter-spacing: -0.014em;
 }
 :root[data-v="1"] body [data-home] .scarf--none .scarf__making .still__line {
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 
 /* The scarf's code never came: its words, and the year in GitHub's own squares, as `main` has them. */

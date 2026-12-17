@@ -749,14 +749,14 @@
 :root[data-v="1"] body .still__words .still__named {
   padding-block: 3px 9px;
   color: var(--ink);
-  font-size: 16px;
+  font-size: var(--type-body);
   font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 :root[data-v="1"] body .still__words .still__line {
   color: var(--prose);
-  font-size: 15px;
+  font-size: var(--type-ui);
   line-height: 1.45;
 }
 :root[data-v="1"] body [data-home] .still__words .still__link {
@@ -994,7 +994,7 @@
   }
   /* A long title is set smaller, and who wrote it takes two lines at most, so the words end with the window. */
   :root[data-v="1"] body .still__words [data-long] {
-    font-size: 14px;
+    font-size: var(--type-small);
   }
   :root[data-v="1"] body .still__words [data-long] + .still__line {
     display: -webkit-box;

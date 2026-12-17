@@ -762,7 +762,7 @@ html[data-v="1"]:has([data-home]) {
   }
   :root[data-v="1"] .lb__label {
     padding-block: 0.16em 0.2em;
-    font-size: 13px;
+    font-size: var(--type-label);
   }
   /* Lower over its socket, clear of the label. */
   :root[data-v="1"] .lb__lifted {

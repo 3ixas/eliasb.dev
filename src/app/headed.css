@@ -152,13 +152,13 @@
 }
 :root[data-v="1"] body .headed__parts p {
   margin-top: 7px;
-  font-size: 15px;
+  font-size: var(--type-ui);
   line-height: 1.45;
   text-wrap: pretty;
 }
 :root[data-v="1"] body .headed__parts .headed__link {
   margin-top: 1px;
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 :root[data-v="1"] body .headed__parts > li > :is(h3, p, a) {
   transition: color 0.25s ease, transform 0.5s var(--out);
@@ -195,7 +195,7 @@
     font-size: 27px;
   }
   :root[data-v="1"] body .headed__parts :is(p, .headed__link) {
-    font-size: 16px;
+    font-size: var(--type-body);
   }
 }
 
@@ -241,7 +241,7 @@
     font-size: 23px;
   }
   :root[data-v="1"] body .headed__parts :is(p, .headed__link) {
-    font-size: 15px;
+    font-size: var(--type-ui);
   }
   :root[data-v="1"] body :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > :is(h3, p, a) {
     transform: translateX(8px);
@@ -253,16 +253,16 @@
 }
 @media (min-width: 900px) and (max-height: 780px) {
   :root[data-v="1"] body .headed__parts h3 {
-    font-size: 20px;
+    font-size: var(--type-lead);
   }
   :root[data-v="1"] body .headed__parts p {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: var(--type-small);
     line-height: 1.4;
   }
   :root[data-v="1"] body .headed__parts .headed__link {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--type-small);
   }
 }
 @media screen and (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {

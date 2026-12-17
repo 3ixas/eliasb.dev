@@ -209,7 +209,7 @@
   width: 100%;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 :root[data-v="1"] .wa p {
   margin: 0;
@@ -577,7 +577,7 @@
   height: 100%;
   aspect-ratio: auto;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--type-label);
   line-height: 1.36;
 }
 :root[data-v="1"] .wt--back :where(p, dl, dt, dd) {
@@ -704,7 +704,7 @@
 @media (max-width: 720px) {
   :root[data-v="1"] .wt__stamped--h {
     top: calc(49 * var(--u));
-    font-size: 15px;
+    font-size: var(--type-ui);
   }
   :root[data-v="1"] .wt__cards {
     --wide: calc(100cqi + 10px);
@@ -771,7 +771,7 @@
   :root[data-v="1"] .wt__stamped--h {
     top: calc(55 * var(--u));
     width: 142px;
-    font-size: 13px;
+    font-size: var(--type-label);
   }
   :root[data-v="1"] .wt__cards {
     top: calc(116 * var(--u));

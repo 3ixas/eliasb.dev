@@ -442,7 +442,7 @@
   rotate: -3deg;
   color: #2a1a0c;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--type-label);
   line-height: 1.26;
   text-decoration: none;
   pointer-events: auto;
@@ -551,7 +551,7 @@
 }
 :root[data-v="1"] .ja__where {
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 :root[data-v="1"] .ja__where b {
   margin-left: 0.4em;
@@ -571,7 +571,7 @@
   min-height: 44px;
   padding: 0 9px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--type-ui);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -603,7 +603,7 @@
 }
 :root[data-v="1"] .ja__big {
   margin-top: 22px !important;
-  font-size: 18px;
+  font-size: var(--type-row);
   line-height: 1.35;
 }
 :root[data-v="1"] .ja__big b {
@@ -620,7 +620,7 @@
 :root[data-v="1"] .ja__line {
   margin-top: 14px !important;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--type-ui);
   line-height: 1.6;
 }
 :root[data-v="1"] .ja__line span {
