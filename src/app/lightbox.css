@@ -322,6 +322,12 @@
   fill: light-dark(#1d1d21, #18181c);
 }
 
+/* Off the screen means off the glass: a scrollbar's room kept where no bar is drawn would stop the films short of it. The
+   homepage is always longer than the screen and opens nothing over itself, so it has none to keep (shell.css). */
+html[data-v="1"]:has([data-home]) {
+  scrollbar-gutter: auto;
+}
+
 /* ---- The films: from the screen's edge, over the glass, round into a curl past the box's other edge ---- */
 
 /* Open to the right as far as any screen goes (the section clips it there), shut where the films go round. */
