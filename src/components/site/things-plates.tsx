@@ -3,12 +3,11 @@
 import Image from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { useArgusPrices, type ArgusTick } from "@/components/site/argus-prices";
-import { GlassJar } from "@/components/site/glass-jar";
+import { GlassJar, SwingTags, WindUpTimer } from "@/components/site/deferred-objects";
 import { JarAnswer } from "@/components/site/jar-answer";
 import type { JarArt } from "@/components/site/jar-layers";
 import { PriceTick } from "@/components/site/price-tick";
-import { SwingTags, type SwingTagArt, type SwingTagsHandle } from "@/components/site/swing-tags";
-import { WindUpTimer } from "@/components/site/wind-up-timer";
+import type { SwingTagArt, SwingTagsHandle } from "@/components/site/swing-tags";
 import { useJar } from "@/components/site/use-jar";
 import { useTimer } from "@/components/site/use-timer";
 import { FocusDial } from "@/components/site/work-dials";

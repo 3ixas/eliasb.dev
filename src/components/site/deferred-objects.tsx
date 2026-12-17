@@ -8,3 +8,6 @@ import { deferred } from "@/components/parts/deferred";
 export const PlotterSheet = deferred(() => import("@/components/site/plotter-sheet").then((part) => part.PlotterSheet), ".sheet--front");
 export const Lightbox = deferred(() => import("@/components/site/lightbox").then((part) => part.Lightbox), ".lb--front");
 export const TrialLens = deferred(() => import("@/components/site/trial-lens").then((part) => part.TrialLens), ".tl--front");
+export const GlassJar = deferred(() => import("@/components/site/glass-jar").then((part) => part.GlassJar), ".gj--front");
+export const SwingTags = deferred(() => import("@/components/site/swing-tags").then((part) => part.SwingTags), ".sw--front");
+export const WindUpTimer = deferred(() => import("@/components/site/wind-up-timer").then((part) => part.WindUpTimer), ".wt--front");
