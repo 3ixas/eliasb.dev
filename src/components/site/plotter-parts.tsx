@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { EnginePlan } from "@/components/site/engine-plan";
 import { Engraved } from "@/components/site/engraved";
 import { workPictures } from "@/content/stretch/work-pictures";
 
@@ -10,6 +11,8 @@ import { workPictures } from "@/content/stretch/work-pictures";
  */
 
 const { back } = workPictures.bnp;
+/** What each phase has and what a pricer takes are the slip's; what the engine is stands beside its drawing. */
+const [eachPhase, engine, integrating] = back.labels;
 
 /** The gradients and filters every part shares: one set on the page, referenced by id. */
 export function PlotterDefs() {
@@ -305,16 +308,16 @@ function Stamp({ n, ring }: { n: number; ring: boolean }) {
 
 /**
  * The back: the sheet turned over, the plotted paths showing through faintly (the engine paints the ghost), and the
- * routing slip clipped on with one ink stamp per phase and the picture's labels. A drawing with its description, as the
- * back it replaces.
+ * routing slip clipped on with one ink stamp per phase. From the fifth stamp the route crosses the paper into the engine,
+ * drawn there by the same pen (engine-plan.tsx). A drawing with its description, as the back it replaces.
  */
 export function PlotterBack() {
   return (
     <div className="sheet sheet--back">
       <SheetPaper reverse />
       <canvas className="sheet__ghost" aria-hidden="true" />
-      <div className="slip" role="img" aria-label={back.description}>
-        <div aria-hidden="true">
+      <div className="sheet__reverse" role="img" aria-label={back.description}>
+        <div className="slip" aria-hidden="true">
           <p className="slip__h">{back.heading}</p>
           <ol className="slip__phases">
             {back.phases.map((phase, index) => {
@@ -333,7 +336,7 @@ export function PlotterBack() {
             })}
           </ol>
           <dl className="slip__labels">
-            {back.labels.map(([label, value]) => (
+            {[eachPhase, integrating].map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
@@ -341,6 +344,13 @@ export function PlotterBack() {
             ))}
           </dl>
         </div>
+        <div className="plan" aria-hidden="true">
+          <EnginePlan />
+          <p className="plan__name">
+            <b>{engine[0]}</b> {engine[1]}
+          </p>
+        </div>
+        <span className="sheet__route" aria-hidden="true" />
       </div>
       <BulldogClip />
     </div>

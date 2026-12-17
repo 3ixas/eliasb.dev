@@ -490,8 +490,49 @@
   }
 }
 
-/* ---- The back: the sheet turned over, the paths through the paper, the routing slip clipped on ---- */
+/* ---- The back: the sheet turned over, the paths through the paper, the routing slip clipped on, and the engine it leads to ---- */
 
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp {
+  /* How much longer the back is than the front. */
+  --longer: 0px;
+}
+/* Everything here hangs on the fifth stamp: the slip's parts have set heights, so where that stamp stands is known, and
+   the plan is placed for its new box to be on a level with it. */
+:root[data-v="1"] .sheet--back {
+  --slip-top: 5.4cqi;
+  --slip-pad: clamp(18px, 4.2cqi, 30px);
+  --slip-side: clamp(12px, 2.8cqi, 22px);
+  --slip-wide: 44cqi;
+  --slip-size: clamp(13px, 2cqi, 16px);
+  --slip-title: clamp(15px, 2.75cqi, 22px);
+  --slip-head: calc(var(--slip-title) * 2.4 + 12px);
+  --slip-row: clamp(26px, 5.2cqi, 42px);
+  --fifth: calc(var(--slip-top) + var(--slip-pad) + var(--slip-head) + 8px + var(--slip-row) * 4.5);
+  --plan-wide: 43.5cqi;
+  bottom: calc(var(--longer) * -1);
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp {
+    --longer: 28px;
+  }
+}
+/* The same press for the keyboard, ringed round the clip as well as the sheet. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle:focus-visible::after {
+  display: block;
+  inset: -3.2% 0 0;
+  z-index: auto;
+  border-radius: 3px;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #111113;
+}
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp > .handle[aria-expanded="true"]:focus-visible::after {
+  bottom: calc(var(--longer) * -1);
+}
 :root[data-v="1"] .sheet__ghost {
   position: absolute;
   inset: 12% 5.2% 6.5%;
@@ -499,31 +540,33 @@
   width: 89.6%;
   height: 81.5%;
   color: var(--paper-ink);
-  opacity: 0.22;
+  opacity: 0.12;
   filter: blur(0.4px);
   transform: scaleX(-1);
 }
 :root[data-v="1"] .slip {
   position: absolute;
-  top: 6%;
-  left: 7%;
-  width: min(64%, 520px);
-  padding: clamp(18px, 4.4cqi, 30px) clamp(14px, 3cqi, 22px) clamp(16px, 3.6cqi, 26px);
+  top: var(--slip-top);
+  left: 5cqi;
+  box-sizing: border-box;
+  width: var(--slip-wide);
+  padding: var(--slip-pad) var(--slip-side) clamp(12px, 2.8cqi, 22px);
   background:
     linear-gradient(#00965e, #00965e) 0 0 / 100% clamp(6px, 1.4cqi, 10px) no-repeat,
     #eaf2ea;
   box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.16), 0 10px 18px -8px rgb(20 40 30 / 0.3);
-  rotate: 1.2deg;
+  rotate: 0.8deg;
   font-family: var(--sans);
-  font-size: clamp(13px, 2cqi, 16px);
+  font-size: var(--slip-size);
   line-height: 1.25;
 }
 :root[data-v="1"] .slip__h {
-  margin: 0 0 0.6em;
-  padding-bottom: 0.55em;
+  box-sizing: border-box;
+  height: var(--slip-head);
+  margin: 0 0 8px;
   border-bottom: 1px solid var(--paper-ink, #0b6a45);
   font-family: var(--serif);
-  font-size: clamp(15px, 2.9cqi, 23px);
+  font-size: var(--slip-title);
   line-height: 1.2;
   color: #0c1a14;
 }
@@ -537,7 +580,8 @@
   display: grid;
   grid-template-columns: 1.4em 1fr auto;
   align-items: center;
-  min-height: clamp(26px, 5.6cqi, 44px);
+  box-sizing: border-box;
+  height: var(--slip-row);
   border-bottom: 1px solid rgb(11 106 69 / 0.3);
 }
 :root[data-v="1"] .slip__n {
@@ -547,8 +591,8 @@
 :root[data-v="1"] .slip__box {
   position: relative;
   display: block;
-  width: clamp(34px, 7.4cqi, 60px);
-  height: clamp(22px, 4.8cqi, 37px);
+  width: clamp(34px, 7cqi, 56px);
+  height: clamp(20px, 4.4cqi, 35px);
   border: 1px solid rgb(11 106 69 / 0.35);
 }
 :root[data-v="1"] .slip__ink {
@@ -583,6 +627,8 @@
   display: grid;
   gap: 0.2em;
   margin: 0.8em 0 0;
+  padding: 0;
+  border: 0;
   box-shadow: none;
   opacity: 1;
   transform: none;
@@ -608,20 +654,127 @@
   margin: 0;
   color: #1d2a24;
 }
+/* The engine, on the paper itself: its new box lies at 0.66 of its height. */
+:root[data-v="1"] .plan {
+  position: absolute;
+  top: calc(var(--fifth) - var(--plan-wide) * 148 / 128 * 0.66);
+  right: 3.4cqi;
+  width: var(--plan-wide);
+  color: var(--paper-ink);
+}
+:root[data-v="1"] .plan__drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-v="1"] .plan__drawing--narrow {
+  display: none;
+}
+:root[data-v="1"] .plan__link {
+  stroke-width: 0.3;
+  stroke-opacity: 0.5;
+}
+:root[data-v="1"] .plan__fine {
+  stroke-width: 0.3;
+  stroke-opacity: 0.6;
+}
+:root[data-v="1"] .plan__new {
+  fill: #00965e;
+  stroke: none;
+}
+:root[data-v="1"] .plan__added {
+  stroke: #00804f;
+  stroke-width: 0.95;
+}
+:root[data-v="1"] .plan__name {
+  margin: 1.2cqi 0 0;
+  font-family: var(--sans);
+  font-size: var(--slip-size);
+  line-height: 1.25;
+  color: #1d2a24;
+}
+:root[data-v="1"] .plan__name b {
+  margin-right: 0.35em;
+  color: #0b6a45;
+  font-weight: 500;
+}
+/* The route: one line of the same pen, off the slip by the fifth stamp, over the paper and into the new box. */
+:root[data-v="1"] .sheet__route {
+  --pen: max(1.75px, 0.36cqi);
+  position: absolute;
+  top: calc(var(--fifth) - var(--pen) / 2 + 0.2cqi);
+  right: calc(3.4cqi + var(--plan-wide) - 0.4cqi);
+  left: calc(5cqi + var(--slip-wide) - var(--slip-side) + 0.8cqi);
+  height: 0;
+  border-top: var(--pen) solid #00804f;
+}
 @media (max-width: 720px) {
+  :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp {
+    --longer: 40px;
+  }
+  :root[data-v="1"] .sheet--back {
+    --slip-top: 12px;
+    --slip-pad: 32px;
+    --slip-side: 13px;
+    --slip-wide: 87cqi;
+    --slip-title: 15.5px;
+    --slip-head: 44px;
+    --slip-row: 25px;
+    --plan-top: calc(var(--fifth) + 99px);
+  }
   :root[data-v="1"] .slip {
-    top: 4%;
-    left: 4%;
-    width: 90%;
-    padding: 36px 14px 16px;
-    rotate: 0.8deg;
+    left: 3cqi;
+    padding-bottom: 8px;
+    rotate: 0.5deg;
+  }
+  :root[data-v="1"] .slip__labels {
+    margin-top: 7px;
+    gap: 0;
+    line-height: 1.2;
+  }
+  :root[data-v="1"] .plan {
+    top: var(--plan-top);
+    right: 3cqi;
+    width: 93cqi;
+  }
+  :root[data-v="1"] .plan__drawing--wide {
+    display: none;
+  }
+  :root[data-v="1"] .plan__drawing--narrow {
+    display: block;
+    stroke-width: 0.55;
+  }
+  :root[data-v="1"] .plan__drawing--narrow :is(.plan__link, .plan__fine) {
+    stroke-width: 0.42;
+  }
+  :root[data-v="1"] .plan__name {
+    margin-top: 5px;
+  }
+  /* Off the slip to the paper's edge, down past it, and into the new box from above. */
+  :root[data-v="1"] .sheet__route {
+    right: 5.9cqi;
+    left: calc(90cqi - var(--slip-side) + 2px);
+    height: calc(var(--plan-top) - var(--fifth) + 3px);
+    border-right: var(--pen) solid #00804f;
+    border-top-right-radius: 5px;
   }
   :root[data-v="1"] .sheet__readout :is(dt, dd) {
     padding-inline: 0.42em;
   }
 }
+/* On the narrowest phones the back is as tall as its words and its drawing. */
+@media (max-width: 360px) {
+  :root[data-v="1"] body .plate__pic--crafted.plate__pic--bnp {
+    --longer: 84px;
+  }
+}
 :root[data-v="1"] .sheet--back .sheet__clip {
-  left: 30%;
+  left: 27%;
 }
 
 @media (forced-colors: active) {
