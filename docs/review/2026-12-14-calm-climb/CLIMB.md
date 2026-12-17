@@ -241,4 +241,12 @@ So the rope, the still life and the visitor pass are approved to build; Type onl
 
 **The build, one run each (Lead):** 26 the rope; 27 the still life; 28 the scarf; 29 Say hello, the pass and the counter; then a walk of the whole page and a polish run. The board's code is in `board-5/`; its fonts and pictures are the site's own or the live feeds'.
 
+## Checkpoint 11 (17 December 2026)
+
+The lower homepage is built: the rope, the still life, the scarf, Say hello with the visitor's pass, and a run on the joins (runs 26 to 30). Pushed for Elias to review on the preview.
+
+**Waiting on Elias:** his verdict on the built page, and the Redis store. The count's code is in and is off until the project has `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Upstash's free plan covers it (500,000 commands a month, by its pricing page; one is used per new browser). Upstash is already installed on his Vercel team. Making the store needs the dashboard or a `vercel` command, which the climb's limits rule out.
+
+**Next (Lead):** the pass's late frame; the script that loads with the page; the specs under `?v=1`; then the BNP story page, with a board first.
+
 ## Routing
