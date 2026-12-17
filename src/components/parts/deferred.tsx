@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
+import { calmVariant } from "@/components/parts/calm";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
 const NEAR = "100% 0px";
@@ -44,21 +45,22 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     const hydrating = useSyncExternalStore(never, () => false, () => true);
     // Hydrating, the boundary keeps the server's markup while the object waits. Drawn in the browser, there is no
     // boundary of its own: the object suspends the navigation, which keeps the last page shown until the code has come.
+    // Drawn in the browser under `main`'s page, which hides the objects, there is nothing to draw or wait for (run 34).
     const [boundary] = useState(() =>
       hydrating ? (
         <Suspense>
           <Part store={store} later />
         </Suspense>
-      ) : (
+      ) : calmVariant() > 0 ? (
         <Part store={store} later={false} />
-      ),
+      ) : null,
     );
     useLayoutEffect(() => store.put(props));
     useEffect(() => {
       if (shown) return;
       const here = (spot = document.querySelector(at));
-      // Not in the server markup (a page that mounted it in the browser): fetch at once.
-      if (!here) return release();
+      // Not in the server markup (a page that mounted it in the browser): fetch at once, unless `main`'s page hides it.
+      if (!here) return calmVariant() > 0 ? release() : undefined;
       const now = () => {
         release();
         stop();
@@ -77,6 +79,16 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         moved = true;
         if (ahead) now();
       };
+      // An object on the assembly engine reports how far its build is on a hidden mark (`data-asm="engine"`), which reads
+      // as whole until the engine writes it. Waiting below the window, its build has not begun: the mark says 0, as the
+      // engine will once laid, so the same place on the page reads the same before and after the code comes (run 34).
+      const marks = here.querySelectorAll<HTMLElement>('[data-asm="engine"]');
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const below = new IntersectionObserver(([entry]) => {
+        const waiting = !reduced.matches && !entry.isIntersecting && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? innerHeight);
+        marks.forEach((mark) => (waiting ? mark.style.setProperty("--a", "0") : mark.style.removeProperty("--a")));
+      });
+      if (marks.length) below.observe(here);
       near.observe(here);
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
@@ -85,6 +97,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       function stop() {
         near.disconnect();
         far.disconnect();
+        below.disconnect();
         window.removeEventListener("scroll", scrolled);
         here!.removeEventListener("focusin", now);
         here!.removeEventListener("pointerdown", now);
