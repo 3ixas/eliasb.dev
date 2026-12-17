@@ -384,7 +384,7 @@
   overflow: visible;
 }
 /* Ringed round the tool itself, jaws and beam, wherever the hand has them. The paper is white by day and by night, so the
-   ring is black in both. The outline is forced colours' own. */
+   ring keeps the day's cobalt in both: the night's is 2.2:1 on it. The outline is forced colours' own. */
 :root[data-v="1"] .sheet__calliper:focus-visible {
   --ring: var(--ring-on-paper);
   outline: none;

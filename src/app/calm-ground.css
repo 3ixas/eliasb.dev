@@ -304,14 +304,18 @@
 
 /* ======== One ring ======== */
 
-/* Focus is ringed in the page's own ink, black on paper and white in the dark. What stays pale paper or bare metal in the
-   dark is ringed in black there too. */
+/* Focus is ringed in cobalt (DESIGN.md "Focus"), the night's in the dark. What stays pale paper or bare metal in the dark
+   keeps the day's, which reads on it. */
 :root[data-v="1"] {
-  --ring: var(--ink);
-  --ring-on-paper: #141416;
+  --ring: var(--cobalt);
+  --ring-on-paper: #2443d6;
 }
 :root[data-v="1"] :is(.guest__paper, .visitor__back) {
   --ring: var(--ring-on-paper);
+}
+/* On the homepage Argus Risk's New event stands on the page's own ground, not on its picture's blue. */
+:root[data-v="1"] [data-home] .key--field:is(:focus-visible) {
+  outline-color: var(--ring);
 }
 @media (forced-colors: active) {
   :root[data-v="1"] {

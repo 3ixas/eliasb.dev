@@ -117,7 +117,7 @@ function splitTop(value) {
 }
 
 /**
- * Calm climb: under the variant the one ring is `--ring`, black and white (calm-ground.css), and `--ring-on-paper` where the
+ * Calm climb: under the variant the one ring is `--ring`, cobalt (calm-ground.css), and `--ring-on-paper` where the
  * ground is paper in both themes. Anywhere else a rule falls back to the colour it always had, and that is what is held here.
  */
 const withoutVariant = (value) => value?.replace(/var\(--ring(?:-on-paper)?, (.+)\)$/, '$1').replace(/var\(--ring\)$/, RING.colour);
