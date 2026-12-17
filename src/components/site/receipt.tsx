@@ -3,7 +3,7 @@
 import { ObjectArt } from "@/components/parts/object-art";
 import { useCalmVariant } from "@/components/parts/calm";
 import { newSeed, useVisit } from "@/components/parts/visit";
-import { calmFindKeys, findKeys, receiptCopy } from "@/content/stretch/finds";
+import { findKeys, receiptCopy } from "@/content/stretch/finds";
 
 const grouped = new Intl.NumberFormat("en-GB");
 
@@ -14,24 +14,25 @@ const grouped = new Intl.NumberFormat("en-GB");
  * sockets and pins. The server and the first frame show a fresh visit; the stored one follows on hydration.
  */
 export function Receipt() {
-  const { paths, found: all, flags } = useVisit();
-  // The calm variant's jar and timer hold nothing to find, so its set is the smaller one.
-  const keys = useCalmVariant() > 0 ? calmFindKeys : findKeys;
-  const found = keys.filter((key) => all.includes(key));
+  const { paths, found, flags } = useVisit();
+  // The calm climb has nothing to find, so its receipt counts the paths and the flags alone.
+  const finds = useCalmVariant() <= 0;
   const { paths: priced, found: finding, flags: flipped, seed } = receiptCopy;
   return (
     <p className="frame receipt">
       <span className="receipt__part">{priced(grouped.format(paths))}</span>
-      <span className="receipt__part receipt__found" data-all={found.length === keys.length || undefined}>
-        <span className="sockets" aria-hidden="true">
-          {keys.map((key) => (
-            <i key={key} data-on={found.includes(key) || undefined}>
-              {found.includes(key) && <ObjectArt kind={key} />}
-            </i>
-          ))}
+      {finds && (
+        <span className="receipt__part receipt__found" data-all={found.length === findKeys.length || undefined}>
+          <span className="sockets" aria-hidden="true">
+            {findKeys.map((key) => (
+              <i key={key} data-on={found.includes(key) || undefined}>
+                {found.includes(key) && <ObjectArt kind={key} />}
+              </i>
+            ))}
+          </span>
+          {finding(found.length)}
         </span>
-        {finding(found.length, keys.length)}
-      </span>
+      )}
       <span className="receipt__part">{flipped(grouped.format(flags))}</span>
       <span className="receipt__part">
         <button type="button" className="receipt__seed" onClick={newSeed}>

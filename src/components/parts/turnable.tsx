@@ -118,16 +118,16 @@ export function Turnable({
         box.style.setProperty("--hx", `${Math.round(at.left + at.width / 2 - frame.left)}px`);
         box.style.setProperty("--hy", `${Math.round(at.top + at.height / 2 - frame.top)}px`);
         box.style.setProperty("--ph", `${Math.round(frame.height)}px`);
-        // An engine's object is its own button: there is nothing beside it to find.
-        const counted = engine && calmVariant() > 0 ? undefined : finds.find(({ key }) => key === object);
-        const now = counted ? find(counted.key) : null;
-        if (counted && now) setSaid(foundLine(counted.name, now.count, now.all));
+        // The calm climb has nothing to find: an object turns its picture over and no one keeps count.
+        const counted = calmVariant() > 0 ? undefined : finds.find(({ key }) => key === object);
+        const count = counted ? find(counted.key) : null;
+        if (counted && count !== null) setSaid(foundLine(counted.name, count));
         go(1, ms, smooth, () => box.setAttribute("data-shown", ""));
       } else {
         go(0, ms * 0.5, easeOut);
       }
     },
-    [engine, go, ms, object],
+    [go, ms, object],
   );
 
   // A holder outside can turn this picture back.
