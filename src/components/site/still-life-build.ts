@@ -4,7 +4,8 @@ import { DAYS, plateTop } from "./weight-stack-state.ts";
 /*
  * How Off the clock's still life is set down (calm climb; board-5/clock.js), with no DOM (scripts/verify-still-life.mjs).
  * The weight stack comes first: each plate comes in over the tops of the rods, so nothing crosses a word, and is let down
- * them, Sunday's first; then the beam and the cable, and the pin goes in. The book, the ticket, the calendar and the print
+ * them, Sunday's first; then the beam and the cable, and the pin goes in. What today's workout is stands beside it from the
+ * first plates, so the rods never stand in an empty window. The book, the ticket, the calendar and the print
  * come in from the side, a little off the ground, are set down, and lean. Wide, all of it is one stretch of scroll while
  * the window stands still; narrower, each is set down as it comes up the window. Lengths are in px unless they say units.
  */
@@ -46,8 +47,8 @@ const BEAM_DROPS = 44;
 const CARRIED = 26;
 
 /** The order they are set down in, each starting before the last is still. */
-const TURNS: Record<Thing, Window> = { book: [0.5, 0.68], ticket: [0.62, 0.77], calendar: [0.7, 0.87], print: [0.82, 0.97] };
-const STACK_TURN: Window = [0.02, 0.6];
+const TURNS: Record<Thing, Window> = { book: [0.42, 0.62], ticket: [0.55, 0.72], calendar: [0.66, 0.84], print: [0.79, 0.95] };
+const STACK_TURN: Window = [0, 0.48];
 
 /** How many straight steps a movement is drawn in. */
 const STEPS = 20;
@@ -84,7 +85,7 @@ function stackTracks(window: Window, u: number, left: number): Track[] {
       return { transform: `translate3d(${r2(-x)}px, ${r2((ease(span(own, 0.6, 1)) - 1) * BEAM_DROPS * u)}px, 0)` };
     }),
   };
-  return [...plates, beam, { part: "workout", keys: [{ at: between(window, 0.8), opacity: 0 }, { at: between(window, 0.94), opacity: 1 }] }];
+  return [...plates, beam, { part: "workout", keys: [{ at: between(window, 0.12), opacity: 0 }, { at: between(window, 0.26), opacity: 1 }] }];
 }
 
 function thingTracks(thing: Thing, window: Window, { left, right, lean, from, flips }: Place, { u, wide }: Room): Track[] {
@@ -117,5 +118,5 @@ export function buildStill(room: Room): Still {
   const length = row + high;
   const share = (from: number, over: number): Window => [from / length, (from + over) / length];
   const windows = Object.fromEntries(placed.map(([thing, { top, height }]) => [thing, share(high * 0.04 + top + height * 0.35, high * 0.42)])) as Record<Thing, Window>;
-  return still(0, length, windows, share(high * 0.28 + stack.top, high * 0.5));
+  return still(0, length, windows, share(high * 0.14 + stack.top, high * 0.5));
 }

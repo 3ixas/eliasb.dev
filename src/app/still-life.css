@@ -124,9 +124,10 @@
   inset: -1px 0;
 }
 .stack__plate:focus-visible {
+  --ring: var(--ring-on-paper);
   z-index: 1;
   border-radius: 2px;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
@@ -680,8 +681,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 .pad__tear:focus-visible {
+  --ring: var(--ring-on-paper);
   border-radius: 2px;
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
@@ -923,6 +925,12 @@
   [data-item="calendar"] > .still__words { --x: 544; --y: 610; width: calc(264 * var(--u)); }
   [data-item="book"] > .still__words { --x: 372; --y: 880; width: calc(200 * var(--u)); }
   [data-item="ticket"] > .still__words { --x: 600; --y: 880; width: calc(200 * var(--u)); }
+  .still__scene:has([data-item="book"][data-none]) {
+    & .still__thing[data-thing="ticket"] { --x: 40; }
+    & [data-item="ticket"] > .still__shade { --x: 36; }
+    & [data-item="ticket"] > .still__words { --x: 180; }
+    & [data-item="book"] > .still__words { --x: 420; }
+  }
 }
 
 @media (min-width: 1000px) {
@@ -966,6 +974,18 @@
   [data-item="book"] > .still__words { --x: 450; --y: 690; width: calc(166 * var(--u)); }
   [data-item="ticket"] > .still__words { --x: 632; --y: 690; width: calc(230 * var(--u)); }
   [data-item="calendar"] > .still__words { --x: 960; --y: 690; width: calc(264 * var(--u)); }
+  /* With no book the others close up, each over its own words, and what he is between stands under the print. */
+  .still__scene:has([data-item="book"][data-none]) {
+    & .still__thing[data-thing="ticket"] { --x: 486; }
+    & [data-item="ticket"] > .still__shade { --x: 482; }
+    & [data-item="ticket"] > .still__words { --x: 482; width: calc(160 * var(--u)); }
+    & .still__thing[data-thing="print"] { --x: 656; }
+    & [data-item="print"] > .still__shade { --x: 648; }
+    & [data-item="book"] > .still__words { --x: 660; }
+    & .still__thing[data-thing="calendar"] { --x: 840; }
+    & [data-item="calendar"] > .still__shade { --x: 836; }
+    & [data-item="calendar"] > .still__words { --x: 840; }
+  }
   :root[data-v="1"] body .still__words .still__named {
     font-size: max(14px, calc(16 * var(--u)));
   }
