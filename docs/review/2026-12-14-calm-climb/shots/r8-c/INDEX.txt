@@ -1,0 +1,19 @@
+http://127.0.0.1:3107?v=1
+2026-12-17T22:46:45.011Z
+/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+home-390-light motion: 17 files, page 12931px
+home-390-light reduced: 15 files, page 11159px
+home-390-dark motion: 17 files, page 12931px
+home-390-dark reduced: 15 files, page 11159px
+home-1440-light motion: 17 files, page 13884px
+home-1440-light reduced: 11 files, page 8488px
+home-1440-dark motion: 17 files, page 13884px
+home-1440-dark reduced: 11 files, page 8488px
+bnp-390-light motion: 8 files, page 5588px
+bnp-390-light reduced: 8 files, page 5588px
+bnp-390-dark motion: 8 files, page 5588px
+bnp-390-dark reduced: 8 files, page 5588px
+bnp-1440-light motion: 7 files, page 5196px
+bnp-1440-light reduced: 7 files, page 5196px
+bnp-1440-dark motion: 7 files, page 5196px
+bnp-1440-dark reduced: 7 files, page 5196px
