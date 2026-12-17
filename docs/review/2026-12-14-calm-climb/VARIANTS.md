@@ -12,7 +12,7 @@
 
 - The header sits at the top of the page in its flow and scrolls away with it: no fixed bar, no hide-and-return, no pills, no shadow.
 - Steps through the type tokens; prose 19 at every width.
-- Cobalt only on links, buttons, focus and the current-section line. Links are ink with a cobalt underline.
+- Cobalt only on links, buttons and the current-section line (focus was cobalt too, until run 30). Links are ink with a cobalt underline.
 - Three inks, one job each: ink for names, headings and links; `--prose` (`#3b3a37` / `#cfcec8`) for prose; `--muted` for labels.
 - Gaps: 120 between sections at 1440 (80 on a phone), 12 under a heading, an inside gap of half a section gap or less.
 - Edges: one hairline; one raised frame (`--raised`); picture fields bare; three radii.
@@ -128,7 +128,7 @@ The top bar, the opening, the pass's rail, the links and the headings are in `sr
 - **The timer's slider** is drawn in: its track from the left end, its thumb from a point there out to the minutes. Only the words fade. The native range lies over it unseen, for the hand and the keyboard.
 - **The pass:** the strap's edges take the light of the face beside them and the card is printed to its edge, so neither shows as light specks or a broken line.
 - **Forced colours:** the sheet keeps its own ink on its pale paper.
-- **The lightbox's switch** is named "Joveen, page load". The sheet's focus ring is the site's one ring, in cobalt.
+- **The lightbox's switch** is named "Joveen, page load". The sheet's focus ring is the site's one ring (run 30).
 - **The jar's tag** comes forward by as much as the jar steps back, so its words stay at 13 px or more.
 
 ## The lower homepage (board 5)
@@ -188,3 +188,14 @@ The address is the section's main thing, at display size, over one row: Copy, R�
 - **Load:** the pass is about 9 KB compressed, fetched when the section is three screens away. The count is under 1 KB, with every page.
 - **Without it:** if the pass's code never comes, the homepage ends as every other page does. Reduced motion: it hangs still from the start and turns with no movement between. Forced colours: the pass keeps its colours and the words take the system's. In print it is whole, without Copy and New seed. With no script the page is the baseline's.
 - **To look at it** with any number, or none: `/fixtures/visitor-pass?v=1&visitor=1204` or `&visitor=none`, with `BOARD_FIXTURES=1`.
+
+### The lower page as one (run 30)
+
+- **To look at it whole:** `/fixtures/home?v=1`, with `BOARD_FIXTURES=1`, is the homepage itself with the scarf's fixture year in it (`src/app/fixtures/github-year.ts`).
+- **The pace:** the cords come in as the statement is read, not after it. The workout is said as the first plates arrive, and the book, ticket, calendar and print follow closer behind the stack. On a phone the stack starts as its heading arrives, and the rope is laid to its foot before its last bend is in the middle of the window.
+- **One focus ring** for the page, in `--ring`: ink on the page's own ground, so black by day and white by night, near-black on paper, and the system's highlight in forced colours. The handles that turn an object over keep theirs, white with a near-black halo, for they lie on any material. Nothing else uses cobalt for focus under the variant.
+- **One arrow.** Neither of the site's faces has → or ↗, so each system lent its own. `scripts/make-arrow-font.mjs` draws the three in the sans's own weight as a font of about 1 KB, held in `calm-ground.css`.
+- **The résumé** stands on Say hello's left line, and the light behind its sheet goes out over its last 560 px.
+- **The scarf:** pulled short, its yarn takes one easy bend whichever weekday the year ends on. The pointed day has a whole outline, drawn last. In print on narrow paper the whole year is there. While it is knitted its words change in place and its yarn is laid in whole lengths: taking nodes out and in restyled the page through `html:has(…)`, about 2 ms a frame, and the lead was cut a thousand times where a hundred does.
+- **With no book** the ticket and what follows it close up.
+- **Older ones:** on a phone the jar's label draws aside before it goes down past the tag, and comes back the same way (`--label-by`). At 360 px and under the lens's figures end their words' last line. On the archive under 1025 px the years' line crosses between two projects and runs down the margin beside them, never through their words.
