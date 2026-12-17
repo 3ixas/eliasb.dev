@@ -15,8 +15,8 @@ export type Stroke = Dot[];
 /** A name the hand has not the letters for, set in type. */
 export type Print = { text: string; at: number };
 
-/** Where a typed name starts, the room it keeps at the right, its baseline, and its size beside the hand's units. */
-const TYPED = { from: 24, spare: 8, baseline: 44, size: 1.52, space: 9, gap: 1.5, slant: 0.2 } as const;
+/** Where a typed name starts, the room it keeps at the right, the smallest a long one is written, its baseline, and its size beside the hand's units. */
+const TYPED = { from: 24, spare: 8, least: 0.5, baseline: 44, size: 1.52, space: 9, gap: 1.5, slant: 0.2 } as const;
 /** How a pen writes a letter: ms a step, more in the bends, and between strokes. */
 const PACE = { step: 4.2, bend: 14, lift: 40 } as const;
 /** The most dots kept, and the most characters of a name set in type. */
@@ -38,8 +38,12 @@ const letterOf = (ch: string) => {
 /** Whether the hand can write all of it. */
 export const inHand = (text: string) => [...text].every((ch) => ch === " " || letterOf(ch));
 const advance = (ch: string) => (ch === " " ? TYPED.space : ((letterOf(ch)?.[0] ?? 0) + TYPED.gap) * TYPED.size);
-/** Where the next letter would go after this text. */
-export const reach = (text: string) => [...text].reduce<number>((x, ch) => x + advance(ch), TYPED.from);
+/** Where the next letter would go after this text, at full size. */
+const reach = (text: string) => [...text].reduce<number>((x, ch) => x + advance(ch), TYPED.from);
+/** How small this text has to be written to keep to the line. */
+const fit = (text: string) => Math.min(1, (LINE.width - TYPED.spare - TYPED.from) / Math.max(1, reach(text) - TYPED.from));
+/** A stroke drawn smaller, about where the name starts; its pen is a little finer. */
+const smaller = (stroke: Stroke, size: number): Stroke => stroke.map(([x, y, half, at]) => [TYPED.from + (x - TYPED.from) * size, TYPED.baseline + (y - TYPED.baseline) * size, half * (0.35 + 0.65 * size), at]);
 
 /** A letter's path as lines, one for each time the pen goes down. Only M, L and C, absolute, as signature-hand.ts has them. */
 function lines(path: string): [number, number][][] {
@@ -134,24 +138,28 @@ export function createSignature(stored: string | null = null) {
   const kept = unpack(stored);
   const drawn: Stroke[] = kept.strokes.map((stroke) => stroke.map(([x, y, half]): Dot => [x, y, half, DRY]));
   let letters: Letter[] = [];
+  /** The typed name's size, and its strokes at that size. */
+  let size = 1;
+  let written: Stroke[] = [];
   let print: Print | null = null;
   let typed = "";
   let pen: { stroke: Stroke; last: number } | null = null;
   /** When the typing pen is free for the next letter. */
-  let free = 0;
+  let free = DRY;
   /** Raised when ink that may have dried is taken away, so that it is drawn again without it. */
   let version = 0;
 
   const type = (text: string, now: number, still = false): string => {
     let next = [...text.replace(/[\p{Cc}\p{Cs}]+/gu, " ").replace(/^ +/, "")];
     const hand = inHand(next.join(""));
-    if (hand) while (next.length && reach(next.join("")) > LINE.width - TYPED.spare) next.pop();
+    if (hand) while (next.length && fit(next.join("")) < TYPED.least) next.pop();
     else next = next.slice(0, MOST.print);
     const name = next.join("");
     if (name === typed) return typed;
     typed = name;
     if (!hand) {
       letters = [];
+      written = [];
       print = { text: name, at: now };
       version += 1;
       return typed;
@@ -170,10 +178,11 @@ export function createSignature(stored: string | null = null) {
       letters.push(letter);
       free = done;
     }
+    if (size !== (size = fit(name))) version += 1;
+    written = letters.flatMap(({ strokes }) => (size < 1 ? strokes.map((stroke) => smaller(stroke, size)) : strokes));
     return typed;
   };
   type(kept.typed, DRY, true);
-  free = 0;
 
   return {
     get typed() {
@@ -193,7 +202,7 @@ export function createSignature(stored: string | null = null) {
       return pen?.stroke ?? null;
     },
     /** Every stroke, the pen's and then the typed hand's, in the order they were begun. */
-    strokes: (): Stroke[] => [...drawn, ...letters.flatMap((letter) => letter.strokes)],
+    strokes: (): Stroke[] => [...drawn, ...written],
     /** Types the whole name; returns as much of it as the line has room for. */
     type,
 
@@ -244,10 +253,12 @@ export function createSignature(stored: string | null = null) {
     clear() {
       drawn.length = 0;
       letters = [];
+      written = [];
+      size = 1;
       print = null;
       typed = "";
       pen = null;
-      free = 0;
+      free = DRY;
       version += 1;
     },
     /** What to keep, or null for a line with nothing on it. */

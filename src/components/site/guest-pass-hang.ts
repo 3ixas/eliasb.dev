@@ -20,7 +20,7 @@ const LATE = 1.2;
 /** Where the signature is kept on this device. */
 const KEY = "eb-signature";
 
-export type Hung = { nudge: () => void; clear: () => void; stop: () => void };
+export type Hung = { nudge: () => void; clear: (byKey: boolean) => void; stop: () => void };
 
 export function hangPass(root: HTMLElement, { turn, signed }: { turn: () => void; signed: (on: boolean) => void }): Hung {
   const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`.guest__${name}`)!;
@@ -212,10 +212,12 @@ export function hangPass(root: HTMLElement, { turn, signed }: { turn: () => void
       swing.turning += NUDGE;
       go();
     },
-    clear: () => {
+    clear: (byKey) => {
       signature.clear();
       typing.value = "";
       keep();
+      // The cross goes with the name, so a keyboard that pressed it is given the line.
+      if (byKey) typing.focus({ preventScroll: true });
     },
     stop: () => {
       listening.abort();

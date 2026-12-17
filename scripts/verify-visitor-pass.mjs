@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { arriving, atRest, bars, hanging, held, swung } from "../src/components/site/guest-pass-state.ts";
-import { createSignature, inHand, LINE, reach } from "../src/components/site/signature-state.ts";
+import { createSignature, inHand, LINE } from "../src/components/site/signature-state.ts";
 import { counted, ordinal } from "../src/components/site/visitor-number.ts";
 import { addVisitor, countKey, fromThisSite, isRobot } from "../src/integrations/visitors.ts";
 
@@ -63,9 +63,12 @@ typed.type("Ada Byro", 9000);
 assert.equal(typed.strokes()[0], first, "what is already written stays as it was");
 typed.type("Ada Byrne", 9100);
 assert.equal(typed.typed, "Ada Byrne");
-assert.equal(typed.type("An extraordinarily long name that goes on", 0, true).startsWith("An extra"), true);
-assert.ok(reach(typed.typed) <= LINE.width, "a long name stops at the end of the line");
-assert.ok(typed.strokes().flat().every(([x, y, half, at]) => [x, y, half, at].every(Number.isFinite) && x < LINE.width && half > 0 && at === 0), "all of it at once with no movement");
+for (const name of ["Bartholomew Featherstone", "An extraordinarily long name that goes on and on and on"]) {
+  const long = createSignature();
+  const kept = long.type(name, 0, true);
+  assert.ok(name.startsWith(kept) && kept.length >= 24, `${name} is written smaller (${kept})`);
+  assert.ok(long.strokes().flat().every(([x, y, half, at]) => [x, y, half, at].every(Number.isFinite) && x < LINE.width && half > 0 && at === 0), "inside the line, and all at once with no movement");
+}
 
 // Every letter of the hand, and the ones it lacks.
 for (const ch of "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-'’.éÜñçŁ") {

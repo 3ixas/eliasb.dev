@@ -113,7 +113,7 @@ export function GuestPass({ visitor }: { visitor?: number | null }) {
               </svg>
               <input className="guest__type" type="text" aria-label={copy.title} autoComplete="off" autoCapitalize="words" autoCorrect="off" spellCheck={false} />
               <canvas className="guest__ink" aria-hidden="true" />
-              {signed && <button type="button" className="guest__clear" aria-label={copy.clear} onClick={() => hung.current?.clear()} />}
+              {signed && <button type="button" className="guest__clear" aria-label={copy.clear} onClick={(event) => hung.current?.clear(event.detail === 0)} />}
             </div>
           </Side>
           <Side name="back" away={!turned}>
