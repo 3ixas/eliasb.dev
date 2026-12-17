@@ -18,21 +18,20 @@
 - Edges: one hairline; one raised frame (`--raised`); picture fields bare; three radii.
 - Rules: the CPU/GPU underlines are gone.
 - Stillness: only pictures assemble; the header stays put; the current-section line lights in place; Say hello's glows are left out.
-- Where I'm headed's strands and Off the clock's photo, covers, week and year are pictures (`data-picture`): they assemble with `--a` both ways while the words beside them stay still.
+- Off the clock's photo, covers, week and year are pictures (`data-picture`): they assemble with `--a` both ways while the words beside them stay still.
 - Run 3 and 4's contrast fixes: dark contrast inside picture fields, Threshold's focus ring, the Role story's next panel keeping its own ink.
 
 ## Pale fields (round 3)
 
 The ground reads like the quiet sites: one reading size, two inks, space instead of lines. Take D's things sit on it: the pass, the brass objects, each subject's picture in its own colour, assembling as they come up the screen and coming apart the same way on the way back.
 
-- **Steps:** the opening line (38 at 1440, 30 at 390), the title step (subject names, Where I'm headed's statement, Say hello's address: 30, 26 on a phone), prose 19, the interface 16 (Instrument Sans), small 13.
+- **Steps:** the opening line (38 at 1440, 30 at 390), the title step (subject names, Say hello's address: 30, 26 on a phone), prose 19, the interface 16 (Instrument Sans), small 13.
 - **Section titles:** the section's word at the interface step, weight 500, in the sans, beside its drawn glyph; its content 12 px below.
-- **Two inks:** the opening line in ink and its paragraph in the prose grey; figure titles in ink with their words and values in the grey; Where I'm headed's six marked phrases in ink (they are its buttons, which keep their focus ring), the rest in grey; notes in grey on the prose step. Emphasis inside prose ("6 months", a figure's value, a note's title) stays in the prose ink with its weight, because the frozen Inks measure gives prose one ink.
+- **Two inks:** the opening line in ink and its paragraph in the prose grey; figure titles in ink with their words and values in the grey; notes in grey on the prose step. Emphasis inside prose ("6 months", a figure's value, a note's title) stays in the prose ink with its weight, because the frozen Inks measure gives prose one ink.
 - **Opening:** the header has no line. "BNP Paribas" carries a small rounded square in BNP green before it (part of the link, `aria-hidden`), with a cobalt underline like "products of my own."; "Work" and "Say hello" are text links with a 44 px tap area. The pass hangs from just under the header row and swings in. Under 900 px the menu button reads "Menu".
 - **Work and Things I make:** from 1025 px every subject has its words on columns 1 to 5 (name, role and dates, line, figures, story link, control) and its field on 6 to 12. Notes sit under the words, or under the field for "Measure whether it works." and Threshold's two notes. Narrower, the words come first, then the field across the column.
 - **Each field:** one radius (12 px), no border, no shadow. Its brass object rests in a paper tile (about 22% round, one soft shadow) held clear of the field's edges. `--a` drives the parts: the tint 0 to 0.3, the screen rising from the bottom edge 0.12 to 0.74, the object dropping in with a small turn 0.45 to 0.85, BNP Paribas's readout and chip 0.7 to 1. Each picture's own build (BNP's paths, Threshold's jar, Argus Risk's tickers, Flowtime's break screen) still reads `--a` as on `main`. Under reduced motion or with no script every field sits whole.
 - **Pale tints:** BNP `#d6ebe1` / `#13281f`, Joveen `#e2e2e5` / `#1e1e23`, Optegra `#d3e4e5` / `#11292c`, Threshold `#f0e1d2` / `#2c2219`, Argus Risk `#dce6fb` / `#141d33`, Flowtime `#ebe2da` / `#231c17`; inside a pale field the words take the page's ink, and BNP Paribas's paths a deep green (a pale one in dark).
-- **Where I'm headed:** the statement on the title step; each strand's rule is a short line ending in a dot in the strand's colour, drawn from `--a`; its line on the prose step, its sentence at the interface step. At 1440 the strands start at column 3.
 - **Off the clock:** the run photo in one frame (a 5 px paper well, a faint ring, one soft shadow), settling in from `--a`; the days as words with no boxes, the chosen day marked by an ink dot that hops to a pressed day.
 - **Things I make's other projects:** rows held by space, a small framed thumbnail, the name in ink, the line in grey, the year at the right; then "Everything I've built (6) →".
 - **Role story:** the same ground; its scenes keep the pale tints.
@@ -56,7 +55,6 @@ Checkpoint 3 kept the direction and asked for less shouting. On top of the above
 - **Flowtime:** in a pale field the dial has a light face (the page's ground), ink ticks, its focus arc in the subject's terracotta and a small shadow; full fields keep the dark face. The slider's thumb is 20 px on a 4 px track.
 - **Threshold:** "Write it down first." has its pencil at the heading's start, at the tile size, and the note is only as tall as the words it shows (the written page takes its place when pressed).
 - **Off the clock:** What I'm building now, its dot and its source spaced like the other labels; each day's cue on one line ("Zone 2"); in forced colours the chosen day is filled in the system highlight.
-- **Where I'm headed:** a pressed end lights its phrase and its noun in the strand's colour again.
 - **The header:** the greeting gives way under a visitor's own text spacing, so "Menu" never pushes the page sideways. The opening links' tap area leads them, so the heading's name has no stray space.
 - **The Role story's pass on a phone:** about 70% of the column, as on the homepage.
 
@@ -132,3 +130,20 @@ The top bar, the opening, the pass's rail, the links and the headings are in `sr
 - **Forced colours:** the sheet keeps its own ink on its pale paper.
 - **The lightbox's switch** is named "Joveen, page load". The sheet's focus ring is the site's one ring, in cobalt.
 - **The jar's tag** comes forward by as much as the jar steps back, so its words stay at 13 px or more.
+
+## The lower homepage (board 5)
+
+Drawn on a board and approved by Elias (17 December 2026) before it was built: `briefs/board-5.md`, `board-5/`.
+
+### Where I'm headed: the rope (run 26)
+
+Three cords in the subjects' colours, Optegra's teal, BNP Paribas's green and Threshold's copper, are laid into one rope that runs on off the window's right edge. Each has its yarns, stray fibres and a whipped end.
+
+- **The statement** is the section's main thing, in ink at display size (47 px at 1432, 31 at 390), its three ends underlined in their cords' colours by the site's pen. They are the buttons they were, with the names and `aria-controls` they had. The nouns no longer light.
+- **From 900 px** the words stand on the left and the rope lies beside them. The window stands still for a screen and a half: the cords run in, each bringing its words, and the lay comes back along them. The bar's link lands once the three have come in. A window under 600 px tall does not stand still: the rope is laid as the section passes.
+- **Under 900 px** the rope runs down beside the words, each part gives it a cord, and the lay follows the reader. From 721 px the same, at 1.4 times the size.
+- **Everything answers:** an end pointed at, focused or pressed draws its cord out of the lay, and its words come forward while the others step back to the muted ink. A cord can be pulled by pointer or finger, or pressed to stay out. Escape, or a press on the ground, lays it in. One at a time. A finger that sets off up or down scrolls the page; one that sets off sideways, or has rested 170 ms, takes hold.
+- **No cord kinks.** A pulled cord brings more of itself the further it goes, and no bend is left tighter than twice the cord's radius (`TIGHTEST`). On a phone it stops short of the words.
+- **How it is made:** `rope-build.ts` (where the cords lie) and `rope-state.ts` (how they move) have no DOM and are checked by `scripts/verify-rope.mjs`. `rope-ink.ts` draws them in raw WebGL 2. `rope.ts` puts them on the page, and `headed-scene.tsx` is the React part. The assembly engine gives it its place in the scroll through `paint`, new here, for what is painted and not moved.
+- **Load:** about 11 KB compressed, fetched when the section is three screens away. The shaders compile in parallel, and each pass is drawn once, in a frame of its own, when the page is still or the section is about a third of a screen off. Then it draws only when something has changed, and only near the window. It keeps its WebGL context while the page is open and gives it back when the page is left.
+- **Without it:** with no WebGL, or a lost context, the same rope is painted finished on a plain canvas, and still answers; without WebGL from the start there is no standing still. A lost context that comes back is drawn again. If its code never comes, and in print, the three parts stand side by side under their strands' lines. Reduced motion: laid from the start, and a cord is in or out with no movement between. Forced colours: the rope keeps its dyes and the ends are underlined in the system's ink. With no script the page is the baseline's.

@@ -91,12 +91,12 @@ export function HeadedScene({ heading, parts, titles, ...lead }: Lead & { titles
 
   return (
     <div ref={stage} className="headed__stage" data-out={out ?? undefined}>
-      <div ref={place} className="headed__rope" aria-hidden="true" />
       <div className="frame">
         {heading}
         <HeadedLead {...lead} lit={lit} status={status} press={press} point={point} />
         {parts}
       </div>
+      <div ref={place} className="headed__rope" aria-hidden="true" />
     </div>
   );
 }

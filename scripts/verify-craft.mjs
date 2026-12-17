@@ -66,6 +66,7 @@ const motionTransitions = [
   ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
+  [':root[data-v="1"] body .headed__parts > li > :is(h3, p, a)', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
   ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],

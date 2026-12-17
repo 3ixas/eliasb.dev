@@ -24,8 +24,10 @@
   position: relative;
   padding-block: var(--section-gap) 192px;
 }
+/* The words lie over the rope, and let a hand through to it. */
 :root[data-v="1"] .headed__stage > .frame {
   position: relative;
+  z-index: 1;
   pointer-events: none;
 }
 :root[data-v="1"] .headed__stage > .frame > *,
@@ -95,7 +97,7 @@
   -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat;
   mask: var(--stroke) 0 0 / 100% 100% no-repeat;
   transform-origin: 50% 100%;
-  transition: transform 0.35s var(--out);
+  transition: transform 0.25s var(--out);
   pointer-events: none;
 }
 /* Room for a finger over the line it stands on. */
@@ -106,7 +108,7 @@
 }
 :root[data-v="1"] .headed__lead .hw:focus-visible {
   border-radius: 6px;
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 :root[data-v="1"] .headed__lead .hw[data-s="0"] {
   --pen-ink: var(--pen-0);
@@ -159,14 +161,14 @@
   font-size: 15px;
 }
 :root[data-v="1"] body .headed__parts > li > :is(h3, p, a) {
-  transition: color 0.3s ease, transform 0.5s var(--out);
+  transition: color 0.25s ease, transform 0.5s var(--out);
 }
 /* One cord out: its words come forward and the others step back, still clear enough to read (4.5:1). */
 :root[data-v="1"] #how-i-work :is([data-out="0"] li:not(:nth-child(1)), [data-out="1"] li:not(:nth-child(2)), [data-out="2"] li:not(:nth-child(3))) > :is(h3, p, a) {
   color: var(--muted);
 }
 :root[data-v="1"] .headed__link::after {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
 :root[data-v="1"] :is([data-out="0"] li:not(:nth-child(1)), [data-out="1"] li:not(:nth-child(2)), [data-out="2"] li:not(:nth-child(3))) > .headed__link::after {
   opacity: 0.45;
