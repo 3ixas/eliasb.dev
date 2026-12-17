@@ -6,7 +6,6 @@ import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { frameStart, LOADS, paintFilm, PITCH } from "@/components/site/film-ink";
 import { buildLightbox, curlAt, type Gate } from "@/components/site/lightbox-build";
 import { caught, filmsStart, frameAt, FRAMES, grab, letGo, pull, put, resting, sendTo, step, switchLight, type Films } from "@/components/site/lightbox-state";
-import { howIWork } from "@/content/stretch/how-i-work";
 
 /** A press that moves less than this, in px, is a press: it turns the box over, and pulls nothing. */
 const PRESS = 5;
@@ -37,7 +36,7 @@ export type LightboxArt = { defs: ReactNode; cord: ReactNode; frame: ReactNode; 
  * Each film is painted once lit and once not (film-ink.ts); from then on its layers are only moved and their light
  * cross-faded, under the hand as on the scroll.
  */
-export function Lightbox({ description, name, shot, art }: { description: string; name: string; shot: string; art: LightboxArt }) {
+export function Lightbox({ description, of, name, shot, art }: { description: string; of: string; name: string; shot: string; art: LightboxArt }) {
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
@@ -325,7 +324,7 @@ export function Lightbox({ description, name, shot, art }: { description: string
         onPointerCancel={drop}
         onKeyDown={nudge}
       />
-      <button type="button" className="lb__switch" role="switch" aria-checked={lit} aria-label={howIWork.flag.on} onClick={flick}>
+      <button type="button" className="lb__switch" role="switch" aria-checked={lit} aria-label={`${of}, ${name}`} onClick={flick}>
         <span className="lb__neon" aria-hidden="true">
           <span data-lamp="">
             <span data-part="light" />

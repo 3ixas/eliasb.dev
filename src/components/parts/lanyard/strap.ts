@@ -82,7 +82,7 @@ export class Strap {
    * `layer` sets the two plies a hair apart in depth where they meet at the crimp, so they never show through each other.
    * `sided` winds each face to look the way its normal does, so the strap is lit alike from behind; `main`'s goes dark.
    */
-  constructor(material: MeshPhysicalMaterial, private readonly layer: number, sided = false) {
+  constructor(material: MeshPhysicalMaterial, private readonly layer: number, private readonly sided = false) {
     const index: number[] = [];
     for (let i = 0; i < SAMPLES - 1; i++) {
       for (let face = 0; face < FACES; face++) {
@@ -169,8 +169,11 @@ export class Strap {
       // Front and back: across the width, a face's thickness out. Edges: across the thickness, at either side.
       this.put(i, 0, centre, n, t, s, w, n, v, [0, 1]);
       this.put(i, 1, centre, n, -t, s, w, scale(n, -1), v, [0, 1]);
-      this.put(i, 2, centre, s, -w, n, t, scale(s, -1), v, [0, 0]);
-      this.put(i, 3, centre, s, w, n, t, s, v, [1, 1]);
+      // An edge is a hair wide, so it shows in some rows of pixels and not in others. Lit from the side it would glint there
+      // as light specks down the seam, so a sided strap's edges take the light of the face beside them.
+      const seen = n.z < 0 ? scale(n, -1) : n;
+      this.put(i, 2, centre, s, -w, n, t, this.sided ? seen : scale(s, -1), v, [0, 0]);
+      this.put(i, 3, centre, s, w, n, t, this.sided ? seen : s, v, [1, 1]);
     }
     for (const name of ["position", "normal", "uv"]) this.geometry.getAttribute(name).needsUpdate = true;
   }

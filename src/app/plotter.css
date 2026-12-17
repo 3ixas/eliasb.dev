@@ -777,12 +777,9 @@
   left: 27%;
 }
 
+/* The sheet is a picture on pale paper: it keeps its own ink, which is dark on it whatever the system's colours are. */
 @media (forced-colors: active) {
-  :root[data-v="1"] .sheet__paper {
-    filter: none;
-  }
-  :root[data-v="1"] :is(.sheet__readout, .sheet__axis, .sheet__price, .slip) {
-    background: Canvas;
-    color: CanvasText;
+  :root[data-v="1"] .sheet {
+    forced-color-adjust: none;
   }
 }

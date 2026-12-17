@@ -77,7 +77,7 @@ export class HangingPass {
     materials[FACE] = this.face;
     materials[BACK] = this.backFace;
     materials[EDGE] = shared.edge;
-    this.card = new Mesh(cardGeometry(this.aspect), materials);
+    this.card = new Mesh(cardGeometry(this.aspect, shared.roams), materials);
     this.card.castShadow = true;
     this.card.matrixAutoUpdate = false;
     this.clip = clipModel(shared.metal, shared.rivet);

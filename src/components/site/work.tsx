@@ -221,7 +221,7 @@ function JoveenPlate() {
               </b>
             </div>
             {/* Under the calm variant the picture is the lightbox, and the screens above are not shown. */}
-            {desktop && <Lightbox description={filmstrip.description} name={passRecords.joveen.headline.label} shot={desktop.src} art={lightboxArt} />}
+            {desktop && <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop.src} art={lightboxArt} />}
           </>
         }
         back={
