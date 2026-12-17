@@ -621,6 +621,17 @@
   }
 }
 
+/* Too narrow for a long word and its figure on one line: the figure ends the words' last. */
+@media (max-width: 360px) {
+  :root[data-v="1"] .rev__change p {
+    display: flow-root;
+    text-wrap: balance;
+  }
+  :root[data-v="1"] .rev__change b {
+    float: right;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root[data-v="1"] :is(.tl__lift, .tl__shades) {
     transition: none;

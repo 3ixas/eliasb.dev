@@ -75,7 +75,7 @@ function lean(roll: number): Track[] {
 }
 
 /** The label comes off its curve by degrees, each strip true to the curve it is on at every step. */
-function peel(out: { x: number; y: number; turn: number; scale: number }): Track[] {
+function peel(out: { x: number; y: number; turn: number; scale: number; by: number }): Track[] {
   const leaves = 0.1;
   const flat = 0.25;
   const wraps = 0.56;
@@ -90,9 +90,23 @@ function peel(out: { x: number; y: number; turn: number; scale: number }): Track
     const smooth = (t: number) => t * t * (3 - 2 * t);
     return { part: `strip-${k}`, keys: [...bend(leaves, flat, smooth), ...bend(wraps, on, (t) => 1 - smooth(t))] };
   });
+  const off = move(out.x, out.y, out.turn, out.scale);
+  // Where it goes down past the tag, it draws in and to the side first, and comes back the same way.
+  const aside = move(out.by, out.y * 0.12, 0, out.scale);
+  const label: Track = {
+    part: "label",
+    keys: [
+      { at: leaves, ...move(0, 0), ease: OPEN },
+      ...(out.by ? [{ at: 0.15, ...aside, ease: "cubic-bezier(.3,0,.2,1)" }] : []),
+      { at: 0.27, ...off, ease: "linear" },
+      { at: 0.53, ...off, ease: HOME },
+      ...(out.by ? [{ at: 0.65, ...aside, ease: "cubic-bezier(.4,0,.2,1)" }] : []),
+      { at: on, ...move(0, 0) },
+    ],
+  };
   return [
     ...strips,
-    trip("label", move(0, 0), move(out.x, out.y, out.turn, out.scale), [leaves, 0.27, 0.53, on]),
+    label,
     trip("curve", { opacity: 1 }, { opacity: 0 }, [leaves, leaves + 0.05, on - 0.05, on]),
   ];
 }
@@ -207,7 +221,7 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     },
     ...screw(),
     ...lean(number("--roll")),
-    ...peel({ x: number("--label-x"), y: number("--label-y"), turn: number("--label-turn"), scale: number("--label-scale") }),
+    ...peel({ x: number("--label-x"), y: number("--label-y"), turn: number("--label-turn"), scale: number("--label-scale"), by: number("--label-by") }),
     trip("twine", move(0, 0), move(number("--twine-x"), number("--twine-y"), 4, 1.26), [0.13, 0.28, 0.56, 0.7]),
     // As the jar steps back the tag comes forward by as much, in step with it, so its words keep their size.
     {

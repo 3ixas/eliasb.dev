@@ -57,6 +57,7 @@
   --label-y: 60;
   --label-turn: -2;
   --label-scale: 1;
+  --label-by: 0;
   --twine-x: 0;
   --twine-y: 74;
   --by-x: 68;
@@ -176,9 +177,10 @@
     --seal-x: 2;
     --seal-y: -44;
     --roll: -2;
-    --label-x: 8;
-    --label-y: 160;
-    --label-scale: 0.9;
+    --label-x: -14;
+    --label-y: 176;
+    --label-scale: 0.84;
+    --label-by: -20;
     --twine-y: 60;
     --by-x: 58;
     --by-y: -32;

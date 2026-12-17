@@ -111,10 +111,15 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
           } else {
             const left = entry.dataset.lane === "l";
             edge = left ? px : px + pw;
-            x = left ? px / 2 : (px + pw + width) / 2;
+            // Down the middle of the lane the picture leaves, or, where it leaves none, the page's own margin beside it.
+            const lane = left ? px : width - px - pw;
+            const off = lane > 0 ? lane / 2 : -10;
+            x = left ? off : width - off;
             bottom = pos(entry)[1] + entry.offsetHeight;
           }
-          nodes.push({ kind: "entry", yi, pi, x, top: py, bottom, knots: [{ pi, key, y: knotY, edge }] });
+          // Where the words stand over the picture, the strand is beside the project from its first word.
+          const top = wide ? py : Math.min(py, pos(q<HTMLElement>(".plate__text", entry))[1]);
+          nodes.push({ kind: "entry", yi, pi, x, top, bottom, knots: [{ pi, key, y: knotY, edge }] });
         });
       });
       if (!nodes.length) return;
