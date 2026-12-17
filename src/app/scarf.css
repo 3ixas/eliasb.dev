@@ -24,6 +24,9 @@
 
 /* ======== The words ======== */
 
+.scarf__side {
+  display: contents;
+}
 .scarf__total {
   margin: 14px 0 0;
   color: var(--ink);
@@ -32,6 +35,7 @@
 }
 .scarf__number {
   display: block;
+  contain: layout style;
   margin-left: -0.04em;
   font: 400 104px/0.92 var(--serif);
   font-variant-numeric: lining-nums;
@@ -83,6 +87,7 @@
 
 .scarf__ground {
   width: 0;
+  contain: layout style;
 }
 .scarf__ground > *,
 .scarf__ball > * {
@@ -188,17 +193,20 @@
     display: grid;
     grid-template-rows: calc(var(--run) + var(--drop) - var(--last)) auto;
   }
-  .scarf__words,
+  .scarf__side,
   .scarf__making,
   .scarf__ground {
     grid-column: 1;
+  }
+  /* The stretch the words and the day stay in: both go when what he is building now comes in. */
+  .scarf__side {
+    display: block;
+    grid-row: 1;
   }
   .scarf__words {
     position: sticky;
     z-index: 1;
     top: 14vh;
-    grid-row: 1;
-    align-self: start;
     box-sizing: border-box;
     width: 340px;
     height: calc(var(--words) + 100px);
@@ -230,6 +238,16 @@
   }
   .scarf__date {
     margin: 0;
+  }
+}
+
+/* A phone on its side has no height for the words to stay in: they go by, and the day stays. */
+@media (min-width: 721px) and (max-width: 999.98px) and (max-height: 619.98px) {
+  .scarf__words {
+    position: static;
+  }
+  .scarf__day {
+    top: 24px;
   }
 }
 
@@ -266,11 +284,16 @@
   .scarf__number {
     font-size: clamp(112px, 10.6cqw, 152px);
   }
+  /* Five figures keep clear of the day beside them, on the line four stand on. */
+  .scarf__total[data-long] .scarf__number {
+    font-size: clamp(92px, 8.8cqw, 126px);
+    line-height: calc(0.92 * 152 / 126);
+  }
   .scarf__making {
     position: absolute;
     top: var(--top);
     right: 0;
-    width: min(372px, 33.2cqw);
+    width: min(372px, 28cqw);
   }
   .scarf__ground {
     position: absolute;
@@ -290,7 +313,7 @@
   }
   .scarf__ground > .scarf__beside {
     top: calc(var(--top) + 78px - var(--middle));
-    left: calc(50cqw - min(var(--frame), 100cqw - 2 * var(--gutter)) / 2 + min(474px, 33.1cqw) - (100cqw - 65.4 * var(--b)) / 2 - 3.1 * var(--b));
+    left: calc(50cqw - min(var(--frame), 100cqw - 2 * var(--gutter)) / 2 + clamp(384px, 33.1cqw, 474px) - (100cqw - 65.4 * var(--b)) / 2 - 3.1 * var(--b));
   }
   .scarf__day {
     display: grid;

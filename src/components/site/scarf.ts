@@ -21,7 +21,7 @@ const FINISH_MS = 700;
 /** A finger this still for this long has taken hold of the cloth; one that moves sooner has the page, or the cloth if it sets off across. */
 const HOLD = { ms: 220, px: 8 } as const;
 /** How much of a frame the making takes: idle time up to this, and this when it is about to be seen. */
-const SLICE_MS = { idle: 8, soon: 12 } as const;
+const SLICE_MS = { idle: 5, soon: 10 } as const;
 
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const clamp = (value: number) => Math.min(1, Math.max(0, value));

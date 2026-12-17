@@ -65,7 +65,7 @@ export default async function ScarfFixture({ searchParams }: { searchParams: Pro
   return (
     <div data-site data-home="">
       <main id="main-content" tabIndex={-1}>
-        <div style={{ height: "400vh" }} />
+        <div style={{ height: "600vh" }} />
         <section id="off-the-clock" className="section" aria-labelledby="off-the-clock-heading">
           <h2 id="off-the-clock-heading" className="sr-only">
             Off the clock

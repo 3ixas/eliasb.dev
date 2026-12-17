@@ -479,8 +479,20 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
     const end: Point = [to[0] - radius * 0.5, to[1] + radius * 0.58];
     const far = end[0] - x;
     const slack = clamp((far - 4.5 * b) / (9 * b));
-    const by = (tight: number, loose: number) => (tight + (loose - tight) * slack) * b;
-    const lies = curve([[x, y], [x + Math.min(0.9 * b, far * 0.14), y + 0.9 * b], [x + far * 0.34, by(3.2, 4.5)], [x + far * 0.56, by(3.95, 3.1)], [x + (far * by(0.76, 0.8)) / b, by(3.85, 4.7)], end], 26);
+    const by = (tight: number, loose: number) => tight + (loose - tight) * slack;
+    // Pulled short it hangs in one easy bend, from wherever across the needle today's last stitch is.
+    const low = Math.max(3.95 * b, y + 1.1 * b);
+    const lies = curve(
+      [
+        [x, y],
+        [x + Math.min(0.9 * b, far * 0.14), y + 0.9 * b],
+        [x + far * 0.34, by((y + 0.9 * b + low) / 2, 4.5 * b)],
+        [x + far * 0.56, by(low, 3.1 * b)],
+        [x + far * by(0.76, 0.8), by(Math.max(3.85 * b, y + 0.7 * b), 4.7 * b)],
+        end,
+      ],
+      26,
+    );
     const whole = (pen: Pen) => {
       trace(pen, lies);
       pen.lineWidth = width;
@@ -513,18 +525,21 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
       pen.restore();
     };
     wipe(lift);
-    if (ringed) {
+    const round = (half: number, radius: number, style: string, width: number) => {
       on.save();
       on.rotate(angle);
-      box(0.56, 0.2);
-      // The ring is the site's own, in its focus colour.
-      on.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--cobalt");
-      on.lineWidth = 2.5;
+      box(half, radius);
+      on.strokeStyle = style;
+      on.lineWidth = width;
       on.stroke();
       on.restore();
-    }
+    };
     cast(on, block, throwing(0.1, 0.14, 0.16, 0.6));
     cast(on, block, throwing(0.24, 0.34, 0.5, 0.42));
+    // Light catches its edge, so it shows against wool as dark as its own. The keyboard's ring is the site's, on a pale line.
+    if (ringed) round(0.625, 0.24, dark ? "#0d0d0f" : "#fffdf6", 5.5);
+    else round(0.55, 0.18, light(dark ? 0.45 : 0.85), 1.5);
+    if (ringed) round(0.615, 0.23, getComputedStyle(document.documentElement).getPropertyValue("--cobalt"), 2.5);
     on.fillStyle = `rgb(${rgb(wool[kind(cell)].map((part) => part * 0.44))})`;
     block(on);
     on.scale(LIFTED, LIFTED);

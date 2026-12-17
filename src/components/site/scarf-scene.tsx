@@ -57,15 +57,17 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
     <div ref={row} className="scarf" style={{ "--weeks": year.weeks } as CSSProperties}>
       <div className="scarf__stage">
         <div className="frame">
-          <div className="scarf__words">
-            <h3 className="still__label">{copy.heading}</h3>
-            <p className="scarf__total">
-              <span className="sr-only">{copy.contributions(words.total)}</span>
-              <span aria-hidden="true">
-                <span className="scarf__number">{words.total}</span> {copy.contributions("").trim()}
-              </span>
-            </p>
-            {stale}
+          <div className="scarf__side">
+            <div className="scarf__words">
+              <h3 className="still__label">{copy.heading}</h3>
+              <p className="scarf__total" data-long={words.total.length > 5 ? "" : undefined}>
+                <span className="sr-only">{copy.contributions(words.total)}</span>
+                <span aria-hidden="true">
+                  <span className="scarf__number">{words.total}</span> {copy.contributions("").trim()}
+                </span>
+              </p>
+              {stale}
+            </div>
           </div>
           {children}
         </div>
