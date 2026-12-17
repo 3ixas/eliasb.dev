@@ -12,8 +12,7 @@
 .still__stage {
   display: contents;
 }
-:root:not([data-v="1"]) .still__scene,
-:root[data-v="1"] body .otc > :not(.otc__gh) {
+:root:not([data-v="1"]) .still__scene {
   display: none;
 }
 

@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { BookCell, FilmCell, GitHubCell, HistoryCell, OffTheClockPanel } from "@/components/site/off-the-clock-cells";
+import { GitHubScarf } from "@/components/site/github-scarf";
 import { StillLife } from "@/components/site/still-life";
 import { TrainingCell } from "@/components/site/training-today";
 import { offTheClock } from "@/content/stretch/off-the-clock";
@@ -12,8 +13,8 @@ import { getFilmSignal } from "@/integrations/letterboxd";
 /**
  * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7): its heading, then the running photo, the training week,
  * the book, the film, this week in history and the GitHub year. It reads the live signals, each of which falls back to
- * written copy, so the grid keeps its shape whatever the feeds do. Under the calm variant all but the GitHub year are a
- * still life under the heading (still-life.tsx).
+ * written copy, so the grid keeps its shape whatever the feeds do. Under the calm variant they are a still life under the
+ * heading (still-life.tsx) and then GitHub's year as a scarf (github-scarf.tsx).
  */
 export async function OffTheClock() {
   const now = new Date();
@@ -38,6 +39,9 @@ export async function OffTheClock() {
           film={film}
           now={now}
         />
+      </div>
+      <GitHubScarf github={github} latest={latest} now={now} />
+      <div className="frame">
         <OffTheClockPanel
           training={<TrainingCell />}
           book={<BookCell reading={reading} now={now} />}

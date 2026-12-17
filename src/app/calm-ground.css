@@ -288,7 +288,7 @@
 
 /* ======== Links on the ground: one stroke of a pen ======== */
 
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
   color: var(--ink);
   text-decoration: none;
   border-radius: 0;
@@ -305,21 +305,18 @@
   padding-bottom: 0;
   line-height: 44px;
 }
-:root[data-v="1"] body .otc__making-link {
-  margin-bottom: 6px;
-}
 /* A strand's link is as wide as its words, so its stroke is too. */
-:root[data-v="1"] body :is(.headed__link, .otc__making-link, .still__link, .scene__source, .story-back) {
+:root[data-v="1"] body :is(.headed__link, .still__link, .scene__source, .story-back) {
   justify-self: start;
   width: fit-content;
 }
 /* One stroke of a pen under the words, pressed and lifted, in the colour of what it leads to. Hover draws it again. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
   position: relative;
   background: none;
   white-space: nowrap;
 }
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back)::after {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back)::after {
   content: "";
   position: absolute;
   right: -2px;
@@ -365,19 +362,19 @@
   --pen-ink: light-dark(#6b4a36, #c39a80);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back):focus-visible::after,
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):focus-visible::after,
   :root[data-v="1"] body .say-hello__thing:focus-visible .say-hello__word::after {
     animation: pen-again 0.46s var(--out);
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back):hover::after,
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):hover::after,
   :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
     height: calc(var(--pen, 0.5em) * 1.35);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back):hover::after,
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .headed__link, .still__link, .scene__source, .story-back):hover::after,
   :root[data-v="1"] body .say-hello__thing:hover .say-hello__word::after {
     animation: pen-again 0.46s var(--out);
   }
@@ -412,16 +409,16 @@
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back) {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
     transition: none !important;
   }
 }
 @media (forced-colors: active) {
-  :root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back) {
+  :root[data-v="1"] body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back) {
     text-decoration: underline;
     background: none;
   }
-  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .otc__making-link, .still__link, .scene__source, .story-back)::after {
+  :root[data-v="1"] body :is(.opening__to, .plate__link, .text-link, .things__all, .say-hello__address, .say-hello__word, .headed__link, .still__link, .scene__source, .story-back)::after {
     content: none;
   }
 }

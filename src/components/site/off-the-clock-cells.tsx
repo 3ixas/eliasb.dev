@@ -205,7 +205,8 @@ export function GitHubCell({ github, latest, now }: { github: GitHubSignal; late
 /**
  * Off the clock's grid (the Take D prototype): the running photo and the training week, the book and the film, this
  * week in history, and the GitHub year, staggered across twelve columns from 1025 px and stacked narrower. Under the calm
- * variant all but the last are the still life's (still-life.tsx), above it.
+ * variant the still life and the scarf stand for them, above it, and the year is kept for when the scarf cannot be drawn
+ * and for print (scarf.css).
  */
 export function OffTheClockPanel({ training, book, film, history, year }: { training: ReactNode; book: ReactNode; film: ReactNode; history: ReactNode; year: ReactNode }) {
   return (

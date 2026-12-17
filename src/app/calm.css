@@ -133,11 +133,11 @@
 :root[data-v] body :is([data-home], [data-role-story]) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *),
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *),
+:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
@@ -176,9 +176,6 @@
 
 :root[data-v] .route-chip {
   border-color: var(--hair);
-}
-:root[data-v] .otc__dot {
-  background: var(--ink);
 }
 :root[data-v] .mark--envelope :is(rect, path) {
   stroke: var(--ink);
@@ -252,7 +249,7 @@
 :root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .say-hello__thing, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
   border-radius: var(--r-small);
 }
-:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .otc__dot, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
+:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
   border-radius: var(--r-pill);
 }
 :root[data-v] .section-heading__mark::after {
@@ -1084,13 +1081,6 @@
 }
 :root[data-v="1"] body .writ {
   position: relative;
-}
-
-/* ---- Off the clock: What I'm building now, its live dot and its source spaced like the other labels (the making
-   block's 2 px row gap was reaching the label's own row) ---- */
-
-:root[data-v="1"] body .otc__making .otc__now {
-  gap: 2px 10px;
 }
 
 /* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
