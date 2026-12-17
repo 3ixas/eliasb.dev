@@ -233,7 +233,7 @@
 }
 
 .resume__sheet :focus-visible {
-  outline-color: var(--sheet-focus);
+  outline-color: var(--ring-on-paper, var(--sheet-focus));
 }
 
 :where(.resume__sheet) a {
@@ -788,7 +788,7 @@
 
 /* Focus on the object itself (a screen reader moving to it): a ring round the thing, not its touch box. */
 .resume__obj:focus-visible .resume__obj-in {
-  outline: 2px solid var(--sheet-focus);
+  outline: 2px solid var(--ring-on-paper, var(--sheet-focus));
   outline-offset: 3px;
 }
 
@@ -1138,5 +1138,21 @@
   .resume__entry,
   .resume__project {
     break-inside: avoid;
+  }
+}
+
+/* ======== Calm climb: the sheet and Say hello on one line ======== */
+
+/* The sheet's left edge is the page's, so what follows it starts where it does, and the light behind it goes out before
+   Say hello comes, with no edge of its own. */
+@media screen {
+  :root[data-v="1"] .resume__frame {
+    justify-content: start;
+    width: min(100%, calc(var(--frame) + 2 * var(--gutter)));
+    padding-inline: var(--gutter);
+  }
+  :root[data-v="1"] .resume__air {
+    -webkit-mask: linear-gradient(#000 calc(100% - 560px), transparent);
+    mask: linear-gradient(#000 calc(100% - 560px), transparent);
   }
 }
