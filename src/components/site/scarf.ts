@@ -205,6 +205,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
 
   const measure = () => {
     const over = hit.getBoundingClientRect();
+    // On paper it has no box, and what is drawn stays for when the page is back.
+    if (!over.height) return;
     const across = getComputedStyle(row).getPropertyValue("--across").trim() === "1";
     lie = { b: (across ? over.width : over.height) / year.weeks, across, weeks: year.weeks };
     const box = ground.getBoundingClientRect();

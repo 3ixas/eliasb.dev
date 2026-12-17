@@ -380,15 +380,15 @@
 /* The scarf's code never came: its words, and the year in GitHub's own squares, as `main` has them. */
 :root[data-v="1"] body [data-scarf="none"] .scarf:not(.scarf--none) {
   height: auto;
-  padding-block: var(--section-gap) 32px;
+  padding-block: var(--section-gap) 0;
 }
 :root[data-v="1"] body [data-scarf="none"] .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
   position: static;
   display: block;
   height: auto;
 }
-:root[data-v="1"] body [data-scarf="none"] .scarf__making {
-  margin-top: 32px;
+:root[data-v="1"] body [data-scarf="none"] .scarf :is(.scarf__words, .scarf__making) {
+  margin: 0 0 32px;
 }
 :root[data-v="1"] body [data-scarf="none"] .scarf__ground,
 :root[data-v="1"] body [data-scarf="none"] .otc__gh > :not(.gh-year) {
@@ -402,13 +402,16 @@
 @media print {
   :root[data-v="1"] body .scarf:not(.scarf--none) {
     height: auto;
-    padding-block: 32px 16px;
+    padding-block: 32px 0;
     container-type: normal;
   }
   :root[data-v="1"] body .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
     position: static;
     display: block;
     height: auto;
+  }
+  :root[data-v="1"] body .scarf :is(.scarf__words, .scarf__making) {
+    margin: 0 0 32px;
   }
   .scarf__ground,
   :root[data-v="1"] body .otc__gh > :not(.gh-year) {
