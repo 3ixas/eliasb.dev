@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { startTransition, useEffect, useRef, useState, type ComponentType } from "react";
+import { whenIdle } from "@/components/parts/when-idle";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 
 /** The pass's code comes when the end of the page is this near, so it hangs there before it is seen. */
@@ -25,7 +26,8 @@ export function GuestPassSlot({ visitor }: { visitor?: number | null }) {
         if (!entry.isIntersecting) return;
         near.disconnect();
         import("@/components/site/guest-pass").then(
-          ({ GuestPass }) => gone || setPass(() => GuestPass),
+          // Mounted in a quiet moment and in a transition, three screens ahead, so building it never takes a frame of the scroll.
+          ({ GuestPass }) => whenIdle(() => gone || startTransition(() => setPass(() => GuestPass))),
           () => here.closest("section")?.setAttribute("data-pass", "none"),
         );
       },
