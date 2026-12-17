@@ -179,7 +179,7 @@
   :root[data-v="1"] .plate__pic--optegra {
     --back-x: 26.2;
     --back-y: 46;
-    --back-high: 262px;
+    --back-high: 281px;
     --lies-back: 0.8deg;
   }
   :root[data-v="1"] body .plate__pic--crafted.plate__pic--optegra > .handle[aria-expanded="true"] {
@@ -190,10 +190,10 @@
 @media (max-width: 360px) {
   :root[data-v="1"] .plate__pic--optegra {
     --back-y: 54;
-    --back-high: 296px;
+    --back-high: 311px;
   }
   :root[data-v="1"] body .gallery .plate .plate__pic--crafted.plate__pic--optegra {
-    margin-bottom: 96px;
+    margin-bottom: 116px;
   }
   :root[data-v="1"] .rev__side {
     margin-left: calc(57cqi - 12px);
