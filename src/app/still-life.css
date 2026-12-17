@@ -994,6 +994,8 @@
   :root[data-v="1"] .still__stage {
     position: sticky;
     top: calc((100vh - var(--stage)) / 2);
+    /* Its own layer from the start, so nothing is drawn again as it is held. */
+    will-change: transform;
   }
   /* The way here from the bar lands on it finished. */
   :root[data-v="1"] #off-the-clock {

@@ -55,6 +55,23 @@ function measure(row: HTMLElement, stage: HTMLElement): Room {
   };
 }
 
+/** Brings the pictures in before the scroll does: they stand outside the window until it moves them, where a lazy picture would wait. */
+function pictures(row: HTMLElement, stage: HTMLElement) {
+  const near = new IntersectionObserver(
+    ([{ isIntersecting }]) => {
+      if (!isIntersecting) return;
+      near.disconnect();
+      for (const image of stage.querySelectorAll("img")) {
+        image.loading = "eager";
+        image.decode().catch(() => {});
+      }
+    },
+    { rootMargin: "150% 0px" },
+  );
+  near.observe(row);
+  return near;
+}
+
 /**
  * Off the clock's still life (calm climb): what he puts down at the end of the day, on one ground line, set down by the
  * scroll (still-life-build.ts) on the assembly engine. Its things are the server's, but for the weight stack, which the
@@ -100,9 +117,11 @@ export function StillLifeScene({ heading, paints, art, now, script, children }: 
     };
     const watched = new ResizeObserver(resized);
     watched.observe(here);
+    const near = pictures(here, on);
     window.addEventListener("resize", resized);
     return () => {
       watched.disconnect();
+      near.disconnect();
       window.removeEventListener("resize", resized);
       assembly.stop();
       build.current = null;

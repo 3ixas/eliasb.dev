@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { calmVariant } from "@/components/parts/calm";
 import { printSize, spineSize } from "@/components/site/cover-lettering";
 
 /** The paperback's height in the scene's units, and the widths a real one comes in; a squarer cover makes a shorter book. */
@@ -33,23 +34,26 @@ export function Paperback({ title, author, cover }: { title: string; author: str
   const front = useRef<HTMLImageElement>(null);
   const lettering = spineSize(title);
 
+  // Read from the smallest file there is of the cover, off the page: asking the one that shows its size lays the page out again.
   useEffect(() => {
     const image = front.current;
-    if (!image || !book.current) return;
+    if (!image || !book.current || calmVariant() === 0) return;
     const { style, dataset } = book.current;
-    const take = () => {
-      if (!image.naturalWidth) return;
-      const wide = Math.min(WIDE.most, Math.max(WIDE.least, HIGH * (image.naturalWidth / image.naturalHeight)));
+    const small = new window.Image();
+    small.onload = () => {
+      const shape = small.naturalWidth / small.naturalHeight;
+      const wide = Math.min(WIDE.most, Math.max(WIDE.least, HIGH * shape));
+      const high = Math.min(HIGH, wide / shape);
       style.setProperty("--wide", wide.toFixed(1));
-      const high = Math.min(HIGH, (wide * image.naturalHeight) / image.naturalWidth);
       style.setProperty("--high", high.toFixed(1));
-      dataset.bare = "";
       if (spineSize(title, high / HIGH)) delete dataset.bare;
-      dataset.edge = lightEdge(image) ? "light" : "dark";
+      else dataset.bare = "";
+      dataset.edge = lightEdge(small) ? "light" : "dark";
     };
-    if (image.complete) take();
-    image.addEventListener("load", take);
-    return () => image.removeEventListener("load", take);
+    small.src = image.srcset.split(" ")[0] || image.src;
+    return () => {
+      small.onload = null;
+    };
   }, [cover?.src, title]);
 
   return (
