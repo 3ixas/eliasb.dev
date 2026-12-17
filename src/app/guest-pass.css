@@ -10,6 +10,7 @@
   display: none;
 }
 .guest {
+  --guest-ring: var(--cobalt);
   width: 284px;
   height: 646px;
 }
@@ -218,6 +219,7 @@
 /* The whole holder is the button, with what is printed lying over it. */
 .guest__press {
   position: absolute;
+  --cobalt: var(--guest-ring); /* its ring stands on the page, not on the paper */
   inset: -50px -15px -14px;
   border: 0;
   border-radius: 15px;
@@ -323,7 +325,7 @@
 }
 .guest__type {
   position: absolute;
-  inset: 5px -4px -4px;
+  inset: 8px -1px -1px;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -339,7 +341,7 @@
 .guest .guest__type:focus-visible {
   border-radius: 6px;
   outline: 2px solid var(--cobalt);
-  outline-offset: 0;
+  outline-offset: 3px;
 }
 .guest__ink {
   position: absolute;
@@ -420,6 +422,10 @@
   width: 34px;
   height: 26px;
 }
+/* The gap between a mark's tiles is the paper, not the page. */
+.guest__way .mark--tile {
+  stroke: #fffefb;
+}
 @media (hover: hover) {
   .guest__way a:hover {
     background: rgb(20 20 22 / 0.06);
@@ -474,6 +480,11 @@
   .guest__hang,
   .guest__peg {
     forced-color-adjust: none;
+  }
+  /* The paper stays paper, so its marks are printed in its ink (ground.css gives them the page's text colour). */
+  .guest__way .mark,
+  .guest__way .mark * {
+    fill: currentColor;
   }
 }
 @media print {

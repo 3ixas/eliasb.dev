@@ -53,6 +53,8 @@ const motionTransitions = [
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
   [':root[data-theme-changing]', 'the theme changes'],
   ['.section-heading__mark::after', "the current section's cobalt line draws under its heading (DESIGN.md \"Section headings\")"],
+  ['.guest__side', "the visitor's pass turns over on its strap"],
+  ['.copy-button__room', 'Copy rolls up and Copied rolls in under it, as on a departure board'],
   ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
   ['.plate__pic--threshold .plate__shot', "Threshold's screens give way to each other as its link is built"],
