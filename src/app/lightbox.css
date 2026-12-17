@@ -623,7 +623,7 @@ html[data-v="1"]:has([data-home]) {
   }
 }
 
-/* ---- The back: the underside, the cross-section card taped to it ---- */
+/* ---- The back: its plate off, the lamp and three trays inside ---- */
 
 /* Turned over, its feet point at you. */
 :root[data-v="1"] .lb--back .lb__foot {
@@ -633,134 +633,146 @@ html[data-v="1"]:has([data-home]) {
 .plate__pic--joveen[data-unlit] .lb--back .lb__glow {
   display: none;
 }
-/* Its underside: one steel plate inside the frame, vented, with a rubber pad at each corner. */
-:root[data-v="1"] .lb__under {
+/* White enamel inside, deep in its frame, and as bright as its lamp makes it. */
+:root[data-v="1"] .lb__inside {
   position: absolute;
   inset: var(--rail) var(--rail) var(--foot);
-  background: linear-gradient(160deg, light-dark(#b4b7bb, #2b2b31), light-dark(#92959a, #1c1c21));
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 1px 3px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+  background:
+    radial-gradient(90% 46% at 50% 17%, rgb(255 255 255 / 0.95), transparent),
+    linear-gradient(light-dark(#e9ecee, #c3c9cf), light-dark(#b9bec3, #7d838a));
 }
-:root[data-v="1"] .lb__pad {
+:root[data-v="1"] .plate__pic--joveen[data-unlit] .lb__inside {
+  background: linear-gradient(light-dark(#b9bdc1, #5f646a), light-dark(#989da2, #43474c));
+}
+/* The frame's own shadow, over everything in it. */
+:root[data-v="1"] .lb__inside::after {
+  content: "";
   position: absolute;
-  width: 6.4cqi;
-  height: 6.4cqi;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #0a0a0c 12%, #2c2c32 14% 18%, #1b1b1f 20% 60%, #2f2f36 72%, #0e0e10);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 9px 12px -4px rgb(0 0 0 / 0.5), inset 8px 0 11px -5px rgb(0 0 0 / 0.42), inset -5px 0 9px -5px rgb(0 0 0 / 0.3);
 }
-:root[data-v="1"] .lb__pad:is(.lb__pad--a, .lb__pad--b) {
-  top: 2.4cqi;
+:root[data-v="1"] .lb__inside > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1.6cqi 2.2cqi 1.8cqi;
 }
-:root[data-v="1"] .lb__pad:is(.lb__pad--c, .lb__pad--d) {
-  bottom: 2.4cqi;
-}
-:root[data-v="1"] .lb__pad:is(.lb__pad--a, .lb__pad--c) {
-  left: 2.4cqi;
-}
-:root[data-v="1"] .lb__pad:is(.lb__pad--b, .lb__pad--d) {
-  right: 2.4cqi;
-}
-:root[data-v="1"] .lb__vents {
-  position: absolute;
-  right: 12cqi;
-  bottom: 4cqi;
-  width: 24cqi;
-}
-
-:root[data-v="1"] .xcard {
-  position: absolute;
-  top: 13.5%;
-  left: 13%;
-  width: min(66%, 470px);
-  padding: clamp(12px, 3.4cqi, 22px) clamp(12px, 3cqi, 20px) clamp(12px, 3cqi, 18px);
-  background: #f4f2ec;
-  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.2), 0 12px 20px -10px rgb(0 0 0 / 0.5);
-  rotate: -0.8deg;
+/* Words are printed labels, stuck on. */
+:root[data-v="1"] :is(.lb__title, .lb__label) {
+  margin: 0;
+  padding: 0.28em 0.6em 0.32em;
+  border-radius: 2px;
+  background: linear-gradient(#fbf9f2, #efece1);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25), 0 1px 2px rgb(0 0 0 / 0.35);
   color: #1a1a1f;
-  font-family: var(--sans);
-  font-size: clamp(13px, 2.1cqi, 14px);
   line-height: 1.2;
 }
-:root[data-v="1"] .xcard__h {
-  margin: 0 0 0.7em;
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid #1a1a1f;
+:root[data-v="1"] .lb__title {
+  align-self: flex-start;
   font-family: var(--serif);
-  font-size: clamp(15px, 2.9cqi, 19px);
+  font-size: clamp(16px, 3cqi, 22px);
 }
-:root[data-v="1"] .xcard__bands {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-:root[data-v="1"] .xcard__bands li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 46%;
-  gap: 10px;
-  align-items: center;
-}
-:root[data-v="1"] .xcard__name {
+:root[data-v="1"] .lb__label {
+  position: relative;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--sans);
+  font-size: clamp(13px, 2.1cqi, 15px);
   font-weight: 500;
 }
-/* Each band of the cross-section, drawn in pencil on the card: the front end's blocks, the API's modules moving
-   across, the database's rows. */
-:root[data-v="1"] .xcard__band {
-  display: block;
-  height: clamp(16px, 3.6cqi, 24px);
-  border: 1px solid rgb(26 26 31 / 0.7);
-  border-radius: 2px 5px 3px 4px;
+:root[data-v="1"] .lb__lamp-tube {
+  flex: none;
+  width: 100%;
+  overflow: visible;
 }
-:root[data-v="1"] .xcard__band--plain {
+:root[data-v="1"] .lb__tube-glow {
+  fill: #fff;
+  filter: blur(9px);
+}
+:root[data-v="1"] .plate__pic--joveen[data-unlit] .lb__tube-glow {
+  display: none;
+}
+:root[data-v="1"] .plate__pic--joveen[data-unlit] .lb__tube {
+  filter: brightness(0.78);
+}
+/* A tray: folded steel, dark inside, its near lip bright, screwed to the box at either end. */
+:root[data-v="1"] .lb__tray {
+  position: relative;
+  display: grid;
+  grid-template-columns: max(24%, 10.9em) minmax(0, 1fr);
+  gap: 1.6cqi;
+  align-items: center;
+  padding: 1cqi 2.4cqi 1.6cqi 2.4cqi;
+  font-size: clamp(13px, 2.1cqi, 15px);
+  border-radius: 3px;
   background:
-    repeating-linear-gradient(90deg, rgb(26 26 31 / 0.22) 0 14%, transparent 14% 20%) 4px 50% / calc(100% - 8px) 46% no-repeat,
-    #ecebe6;
+    linear-gradient(#f4f5f6, #a9adb2 45%, #6d7177) 0 100% / 100% 0.75cqi no-repeat,
+    linear-gradient(#17181b, #2b2d32 30%, #33363c);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 2px 5px rgb(0 0 0 / 0.75), 0 1.1cqi 1.4cqi -0.4cqi rgb(0 0 0 / 0.42);
 }
-:root[data-v="1"] .xcard__band--hatch {
-  background:
-    repeating-linear-gradient(90deg, rgb(26 26 31 / 0.72) 0 12%, transparent 12% 17%) 4px 50% / 50% 56% no-repeat,
-    repeating-linear-gradient(45deg, rgb(26 26 31 / 0.3) 0 1px, transparent 1px 4px),
-    #d6d4cd;
-}
-:root[data-v="1"] .xcard__band--dots {
-  background:
-    linear-gradient(rgb(26 26 31 / 0.7), rgb(26 26 31 / 0.7)) 4px 60% / calc(100% - 8px) 1.5px no-repeat,
-    radial-gradient(circle, rgb(26 26 31 / 0.4) 0.9px, transparent 1.1px) 0 0 / 5px 5px,
-    #c4c1b8;
-}
-:root[data-v="1"] .xcard__tape {
+:root[data-v="1"] .lb__tray::before,
+:root[data-v="1"] .lb__tray::after {
+  content: "";
   position: absolute;
-  width: 54px;
-  height: 18px;
-  background: rgb(238 228 196 / 0.72);
-  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06);
+  top: 1.1cqi;
+  left: 0.7cqi;
+  width: 1.15cqi;
+  height: 1.15cqi;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 44%, #3c3f44 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #fff, #9da1a7);
 }
-:root[data-v="1"] .xcard__tape--a {
-  top: -8px;
-  left: -16px;
-  rotate: -32deg;
+:root[data-v="1"] .lb__tray::after {
+  right: 0.7cqi;
+  left: auto;
 }
-:root[data-v="1"] .xcard__tape--b {
-  right: -16px;
-  bottom: -6px;
-  rotate: -28deg;
+:root[data-v="1"] .lb__tray > svg {
+  width: 100%;
+  overflow: visible;
+}
+/* A request, from the page down to its row. */
+:root[data-v="1"] :is(.lb__request, .lb__request-shade) {
+  fill: none;
+  stroke: #e5401b;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+:root[data-v="1"] .lb__request-shade {
+  stroke: rgb(0 0 0 / 0.4);
+  translate: 2px 2px;
+}
+:root[data-v="1"] .lb__request--label {
+  display: none;
 }
 @media (max-width: 720px) {
-  :root[data-v="1"] .xcard {
-    top: 17%;
-    left: 10%;
-    width: 80%;
+  :root[data-v="1"] .lb__request--label {
+    display: block;
+  }
+  :root[data-v="1"] .lb__inside > div {
+    padding: 7px 8px 8px;
+  }
+  :root[data-v="1"] .lb__tray {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 5px 12px 8px;
+  }
+  :root[data-v="1"] .lb__label {
+    padding-block: 0.16em 0.2em;
+    font-size: 13px;
+  }
+  /* Lower over its socket, clear of the label. */
+  :root[data-v="1"] .lb__lifted {
+    translate: 0 14px;
   }
 }
 
 @media (forced-colors: active) {
   /* A picture, and its words are ink on white glass: it keeps its own colours, its rings' too. */
-  :root[data-v="1"] .lb--front {
+  :root[data-v="1"] :is(.lb--front, .lb--back) {
     forced-color-adjust: none;
-  }
-  :root[data-v="1"] .xcard {
-    background: Canvas;
-    color: CanvasText;
   }
 }
