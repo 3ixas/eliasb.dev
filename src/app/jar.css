@@ -153,7 +153,7 @@
     --seal-y: 6;
     --air-x: 92;
     --air-dx: 54;
-    --label-x: 160;
+    --label-x: 186;
     --label-scale: 0.8;
   }
 }
@@ -177,9 +177,9 @@
     --seal-y: -44;
     --roll: -2;
     --label-x: 8;
-    --label-y: 117;
+    --label-y: 160;
     --label-scale: 0.9;
-    --twine-y: 76;
+    --twine-y: 60;
     --by-x: 58;
     --by-y: -32;
     --air-x: 92;

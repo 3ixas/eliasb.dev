@@ -209,7 +209,16 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     ...lean(number("--roll")),
     ...peel({ x: number("--label-x"), y: number("--label-y"), turn: number("--label-turn"), scale: number("--label-scale") }),
     trip("twine", move(0, 0), move(number("--twine-x"), number("--twine-y"), 4, 1.26), [0.13, 0.28, 0.56, 0.7]),
-    trip("tag", { transform: "rotate(0deg) scale(1)" }, { transform: "rotate(9deg) scale(.8)" }, [0.13, 0.28, 0.56, 0.74], "cubic-bezier(.4,0,.3,1.3)"),
+    // As the jar steps back the tag comes forward by as much, in step with it, so its words keep their size.
+    {
+      part: "tag",
+      keys: [
+        { at: 0, transform: "rotate(0deg) scale(1)", ease: "cubic-bezier(.4,0,.3,1)" },
+        { at: 0.24, transform: `rotate(9deg) scale(${(1 / open).toFixed(3)})`, ease: "linear" },
+        { at: 0.5, transform: `rotate(9deg) scale(${(1 / open).toFixed(3)})`, ease: "cubic-bezier(.5,0,.2,1)" },
+        { at: 0.76, transform: "rotate(0deg) scale(1)" },
+      ],
+    },
     ...notes(feet, { byX: number("--by-x"), byY: number("--by-y"), x: number("--air-x"), y: number("--air-y"), dx: number("--air-dx"), dy: number("--air-dy"), scale: number("--air-scale"), fan: number("--air-fan"), most: number("--air-most") }),
     trip("bent", { opacity: 1 }, { opacity: 0 }, [0.15, 0.2, 0.55, 0.62]),
     { part: "stands", keys: [{ at: 0.05, opacity: 1 }, { at: 0.24, opacity: 0.8 }, { at: 0.5, opacity: 0.8 }, { at: 0.76, opacity: 1 }] },
