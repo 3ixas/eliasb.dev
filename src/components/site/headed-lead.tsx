@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */
 const never = () => () => {};
@@ -24,16 +24,17 @@ function runs(line: string, nouns: readonly string[], ends: readonly string[]): 
   return out;
 }
 
+/** What the lead says, and the ids its ends control. */
+export type Lead = { line: string; nouns: readonly string[]; ends: readonly string[]; controls: readonly string[] };
+
 /**
  * Where I'm headed's lead (DESIGN.md "Small finds", the strand phrases): its three ends are buttons. Pressing one lights
  * it, its noun and its strand below in the strand's colour, and a screen reader hears the strand's title; pressing it
  * again lets it go. Its words read in one by one as it assembles. On the server and without script the ends are plain
- * words, and nothing is lit.
+ * words, and nothing is lit. Which is lit, and what else pointing at one does, is the section's (headed-scene.tsx).
  */
-export function HeadedLead({ line, nouns, ends, titles, controls }: { line: string; nouns: readonly string[]; ends: readonly string[]; titles: readonly string[]; controls: readonly string[] }) {
+export function HeadedLead({ line, nouns, ends, controls, lit, status, press, point }: Lead & { lit: number | null; /** What a screen reader has just heard. */ status: string; press: (end: number) => void; /** An end is pointed at or has the keyboard's focus, or neither. */ point: (end: number | null) => void }) {
   const ready = useSyncExternalStore(never, () => true, () => false);
-  const [lit, setLit] = useState<number | null>(null);
-  const [status, setStatus] = useState("");
   let word = 0;
   /** Each word in its own span, numbered, so the words read in one at a time. */
   const words = (text: string): ReactNode =>
@@ -46,11 +47,6 @@ export function HeadedLead({ line, nouns, ends, titles, controls }: { line: stri
         part
       ),
     );
-  const press = (index: number) => {
-    const next = lit === index ? null : index;
-    setLit(next);
-    setStatus(next === null ? "" : titles[index]);
-  };
   return (
     <>
       <p className="headed__lead" data-asm="0.55" data-lit={lit ?? undefined} style={{ "--words": line.split(/\s+/).length } as CSSProperties}>
@@ -75,6 +71,10 @@ export function HeadedLead({ line, nouns, ends, titles, controls }: { line: stri
                 aria-pressed={ready ? lit === end : undefined}
                 aria-controls={ready ? controls[end] : undefined}
                 onClick={ready ? () => press(end) : undefined}
+                onPointerEnter={ready ? (event: PointerEvent) => event.pointerType === "mouse" && point(end) : undefined}
+                onPointerLeave={ready ? () => point(null) : undefined}
+                onFocus={ready ? (event: FocusEvent) => event.target.matches(":focus-visible") && point(end) : undefined}
+                onBlur={ready ? () => point(null) : undefined}
                 onKeyDown={
                   ready
                     ? (event) => {

@@ -24,6 +24,8 @@ export type Build = {
   tracks: readonly Track[];
   /** The scroll the build has, in px: where it starts, from the row's top reaching the foot of the screen, and its length. */
   range: () => { start: number; length: number };
+  /** For what is painted and not moved: hears how far the build is, once a frame as the page scrolls; held whole, 1. */
+  paint?: (progress: number) => void;
 };
 
 /** A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), and taken away. */
@@ -49,7 +51,7 @@ function keyframes({ keys }: Track): Keyframe[] {
  * Builds `row`'s object as the row crosses the screen; returns how to stop. `row` is the whole stretch of page the object
  * has to itself. `settled` hears how far the build is each time the scroll comes to rest, read off the animations.
  */
-export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (progress: number) => void): Assembly {
+export function assemble(row: HTMLElement, { tracks, range, paint }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
   const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
@@ -60,19 +62,21 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
 
   const drop = (animations: Animation[]) => animations.forEach((animation) => animation.cancel());
 
+  /** How far the build is, by the scroll. */
+  const scrolled = () => Math.min(1, Math.max(0, (window.innerHeight - row.getBoundingClientRect().top - at.start) / at.length));
   /** Sets every animation to its place in the scroll, where no timeline does. */
   const place = () => {
-    const come = window.innerHeight - row.getBoundingClientRect().top - at.start;
-    const time = Math.min(1, Math.max(0, come / at.length)) * SPAN;
+    const time = scrolled() * SPAN;
     running.forEach((animation) => {
       animation.currentTime = time;
     });
   };
+  const repaint = () => paint?.(reduced.matches || holds.length ? 1 : scrolled());
 
   const lay = () => {
     drop(running);
     running = [];
-    if (reduced.matches) return;
+    if (reduced.matches) return repaint();
     at = range();
     const timing: Ranged = Timeline
       ? { fill: "both", timeline: new Timeline({ subject: row, axis: "block" }), rangeStart: `cover ${at.start}px`, rangeEnd: `cover ${at.start + at.length}px` }
@@ -82,6 +86,7 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
       running.forEach((animation) => animation.pause());
       place();
     }
+    repaint();
     // The newest animation wins, so what is held whole is held again over the new lot, at once.
     if (!holds.length) return;
     drop(holds);
@@ -100,6 +105,7 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
         const whole = { ...track.keys[track.keys.length - 1], offset: 1 };
         return elements.map((element) => element.animate([whole],{ duration: HOLD_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }));
       });
+    repaint();
   };
   const focused = () => row.querySelector(":focus-visible") !== null;
   const letGo = () => {
@@ -110,6 +116,7 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
       animation.reverse();
       animation.onfinish = () => animation.cancel();
     });
+    if (leaving.length) repaint();
   };
 
   const onFocusIn = () => {
@@ -127,10 +134,11 @@ export function assemble(row: HTMLElement, { tracks, range }: Build, settled?: (
   const onScroll = () => {
     window.clearTimeout(rest);
     rest = window.setTimeout(report, 120);
-    if (Timeline || queued) return;
+    if ((Timeline && !paint) || queued) return;
     queued = requestAnimationFrame(() => {
       queued = 0;
-      place();
+      if (!Timeline) place();
+      repaint();
     });
   };
 

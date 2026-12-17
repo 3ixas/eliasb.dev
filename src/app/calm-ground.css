@@ -428,8 +428,9 @@
 
 /* ======== Section headings ======== */
 
-/* The heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name,
-   Where I'm headed's statement and the address step down to prose in ink, so nothing inside a section competes. */
+/* The heading is its section's one title: Newsreader 500 at the title step, its mark drawn to match. A subject's name and
+   the address step down to prose in ink, so nothing inside a section competes. (Where I'm headed's statement is its
+   section's main thing: headed.css.) */
 :root[data-v="1"] {
   --heading-gap: 22px;
 }
@@ -451,17 +452,13 @@
   width: 40px;
   height: 30px;
 }
-:root[data-v="1"] body :is(.plate__name, .headed__lead, .say-hello__address) {
+:root[data-v="1"] body :is(.plate__name, .say-hello__address) {
   font-size: var(--type-prose);
   letter-spacing: 0;
 }
 :root[data-v="1"] body .plate__name {
   font-weight: 500;
   line-height: 1.3;
-}
-:root[data-v="1"] body .headed__lead {
-  max-width: 38em;
-  line-height: 1.5;
 }
 
 /* A subject's role and dates, and the way back, read at the interface step, so no screen holds more than four sizes. */

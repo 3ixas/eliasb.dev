@@ -18,6 +18,7 @@ import "./swing-tags.css";
 import "./wind-up-timer.css";
 import "./crafted.css";
 import "./calm-ground.css";
+import "./headed.css";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
 // Passes and panels (docs/design/DESIGN.md "Type"): Newsreader for headings, figures and prose, with its
