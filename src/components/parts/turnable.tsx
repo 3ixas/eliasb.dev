@@ -39,6 +39,7 @@ export function Turnable({
   names,
   ms,
   handle,
+  before,
   front,
   between,
   back,
@@ -53,6 +54,8 @@ export function Turnable({
   ms: number;
   /** Where the object sits: --x, --y and --r. */
   handle: CSSProperties;
+  /** What stands before the object in reading order, and is not turned with it: an answer at its left. */
+  before?: ReactNode;
   front: ReactNode;
   /** Drawn layers the turn passes through (the chip's flipping cells, the eye's lids), never inert. */
   between?: ReactNode;
@@ -202,6 +205,7 @@ export function Turnable({
   const ride = engine ? "ride" : undefined;
   return (
     <div ref={picture} className={className} data-asm="picture" data-drift="" data-under={under} data-engine={engine ? "" : undefined}>
+      {before}
       <div className="turn__front" data-part={ride} inert={open} onClick={engine ? () => calmVariant() > 0 && turnTo(true) : undefined}>
         {front}
       </div>

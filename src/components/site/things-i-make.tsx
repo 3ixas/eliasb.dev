@@ -17,7 +17,7 @@ import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
-import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusSlider, LinkKeys, ThresholdAnswer, ThresholdFrame, ThresholdJar, ThresholdShots } from "@/components/site/things-plates";
+import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, FocusSlider, LinkKeys, ThresholdAnswer, ThresholdFrame, ThresholdJar, ThresholdShots } from "@/components/site/things-plates";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink, thingsPictures } from "@/content/stretch/things-pictures";
@@ -194,11 +194,17 @@ export function ArgusPlate(show: PlateShow) {
 
 /* ---- Flowtime ---- */
 
+/** Its words come first in the page, for reading aloud and the Tab key; off the calm variant its picture still shows before them. */
 export function FlowtimePlate(show: PlateShow) {
   const entry = show.project;
   const shot = entry.screenshot!;
   return (
     <FlowtimeFrame className="plate plate--f" id={entry.slug}>
+      <div className="plate__text" data-asm="0.55">
+        <PlateHead {...show} />
+        <FocusSlider style={order(after(show, 2))} />
+        <CaseStudyLink project={entry} at={after(show, 3)} />
+      </div>
       <Turnable
         className="plate__pic plate__pic--flowtime plate__pic--crafted"
         under="flowtime"
@@ -207,6 +213,7 @@ export function FlowtimePlate(show: PlateShow) {
         names={objectNames(entry.name)}
         ms={1100}
         handle={{ "--x": "calc(5% - 4px)", "--y": "calc(100% - 74px)", "--r": "-10deg" } as CSSProperties}
+        before={<FocusAnswer />}
         front={
           <>
             <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 52vw, (max-width: 1024px) 56vw, 320px" loading={show.eager ? "eager" : undefined} />
@@ -221,11 +228,6 @@ export function FlowtimePlate(show: PlateShow) {
           </>
         }
       />
-      <div className="plate__text" data-asm="0.55">
-        <PlateHead {...show} />
-        <FocusSlider style={order(after(show, 2))} />
-        <CaseStudyLink project={entry} at={after(show, 3)} />
-      </div>
     </FlowtimeFrame>
   );
 }

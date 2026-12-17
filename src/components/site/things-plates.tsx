@@ -283,41 +283,81 @@ export function FlowtimeDial({ art }: { art: ReactNode }) {
   );
 }
 
-/** How long you focused: a native range for the minutes, with the focus and the break it earns written beside it. */
+/** The minutes of focus as a native range, named by the label with `id`'s `htmlFor`. */
+function FocusRange({ id, state }: { id: string; state: Focus | null }) {
+  const focus = state?.focus ?? session;
+  const fill = ((focus - focusRange.min) / (focusRange.max - focusRange.min)) * 100;
+  return (
+    <input
+      id={id}
+      className="flow__range"
+      type="range"
+      min={focusRange.min}
+      max={focusRange.max}
+      step={1}
+      value={focus}
+      aria-valuetext={flowCopy.valueText(focus, breakMinutes(focus))}
+      onChange={(event) => state?.move(Number(event.currentTarget.value))}
+      onPointerDown={state?.grab}
+      onPointerUp={state?.release}
+      onPointerCancel={state?.release}
+      style={{ "--fill": `${fill.toFixed(1)}%` } as CSSProperties}
+    />
+  );
+}
+
+/**
+ * How long you focused: the range, with the focus and the break it earns written under it. Under the calm variant the
+ * answer stands beside the timer instead (FocusAnswer), and this leaves the page.
+ */
 export function FocusSlider({ style }: { style: CSSProperties }) {
   const state = useContext(FocusContext);
   const id = useId();
   const focus = state?.focus ?? session;
-  const rest = breakMinutes(focus);
-  // What is wound or running counts down; the other stands at its whole length.
-  const shown = state?.live ? { focus, rest, [state.timer.kind === "focus" ? "focus" : "rest"]: state.minutesLeft } : { focus, rest };
-  const fill = ((focus - focusRange.min) / (focusRange.max - focusRange.min)) * 100;
+  if (useCalmVariant() > 0) return null;
   return (
     <div className="flow" style={style}>
       <label className="flow__label" htmlFor={id}>
         {flowCopy.slider}
       </label>
-      <input
-        id={id}
-        className="flow__range"
-        type="range"
-        min={focusRange.min}
-        max={focusRange.max}
-        step={1}
-        value={focus}
-        aria-valuetext={flowCopy.valueText(focus, rest)}
-        onChange={(event) => state?.move(Number(event.currentTarget.value))}
-        onPointerDown={state?.grab}
-        onPointerUp={state?.release}
-        onPointerCancel={state?.release}
-        style={{ "--fill": `${fill.toFixed(1)}%` } as CSSProperties}
-      />
+      <FocusRange id={id} state={state} />
       <div className="flow__out">
         <p>
-          <span>{flowCopy.focus}</span> <b>{flowCopy.minutes(shown.focus)}</b>
+          <span>{flowCopy.focus}</span> <b>{flowCopy.minutes(focus)}</b>
         </p>
         <p>
-          <span>{flowCopy.break}</span> <b>{flowCopy.minutes(shown.rest)}</b>
+          <span>{flowCopy.break}</span> <b>{flowCopy.minutes(breakMinutes(focus))}</b>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The timer's answer, beside it in its row (calm climb): how long you focused, set small by its range, and the break that
+ * earns, set large. What is wound or running counts down on both; the other stands at its whole length.
+ */
+export function FocusAnswer() {
+  const state = useContext(FocusContext);
+  const id = useId();
+  const variant = useCalmVariant();
+  if (!state || variant === 0) return null;
+  const { focus, timer, minutesLeft } = state;
+  const shown = { focus, break: breakMinutes(focus), [timer.kind]: minutesLeft };
+  return (
+    <div className="wa__ride" data-part="ride">
+      <div className="wa" data-part="panel">
+        <label className="wa__label" htmlFor={id}>
+          {flowCopy.slider}
+        </label>
+        <div className="wa__set">
+          <FocusRange id={id} state={state} />
+          <p className="wa__focus">
+            {flowCopy.focus} <b>{flowCopy.minutes(shown.focus)}</b>
+          </p>
+        </div>
+        <p className="wa__break">
+          {flowCopy.break} {flowCopy.minutes(shown.break)}
         </p>
       </div>
     </div>

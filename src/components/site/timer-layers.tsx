@@ -114,6 +114,23 @@ function Paints() {
           <stop offset=".8" stopColor="#dcdddf" />
           <stop offset="1" stopColor="#94979b" />
         </linearGradient>
+        {/* The case back: darker than the ground it stands before, so its edge holds in the light. */}
+        <linearGradient id="wm-back" x1=".1" y1=".05" x2=".9" y2=".95">
+          <stop offset="0" stopColor="#d9dadc" />
+          <stop offset=".4" stopColor="#a7aaae" />
+          <stop offset=".68" stopColor="#85888d" />
+          <stop offset="1" stopColor="#63666b" />
+        </linearGradient>
+        <linearGradient id="wm-flange" x1=".1" y1=".05" x2=".9" y2=".95">
+          <stop offset="0" stopColor="#f3f3f4" />
+          <stop offset=".3" stopColor="#8f9297" />
+          <stop offset=".62" stopColor="#5d6065" />
+          <stop offset=".84" stopColor="#a9acb0" />
+          <stop offset="1" stopColor="#4a4d52" />
+        </linearGradient>
+        <filter id="wm-sheen" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
         <radialGradient id="wm-bell" cx=".34" cy=".28" r=".86">
           <stop offset="0" stopColor="#fffbe8" />
           <stop offset=".2" stopColor="#f3d68f" />
@@ -202,13 +219,24 @@ function CaseBack() {
     <Part part="back">
       <Body r={157} z={-96} deep={7} caps={2} metal="steel" />
       <Face r={157} z={-89}>
-        <circle r="157" fill="url(#wm-sheet)" />
-        <circle r="156" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="1.2" />
-        <circle r="148" fill="none" stroke="#3b3d42" strokeOpacity=".5" strokeWidth="1.1" />
-        <circle cx=".8" cy=".8" r="148" fill="none" stroke="#fff" strokeOpacity=".8" strokeWidth="1" />
+        <circle r="157" fill="url(#wm-flange)" />
+        <circle r="156.2" fill="none" stroke="#2f3136" strokeOpacity=".8" strokeWidth="1.6" />
+        <circle r="154.6" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1" />
+        <circle r="147" fill="url(#wm-back)" />
+        {/* Turned metal: its light lies in two narrow fans across the middle, and its shade between them. */}
+        <g filter="url(#wm-sheen)">
+          {[304, 124].map((way) => (
+            <path key={way} d={patch(70, 140, way - 13, way + 13)} fill="#fff" opacity=".85" />
+          ))}
+          {[34, 214].map((way) => (
+            <path key={way} d={patch(70, 140, way - 20, way + 20)} fill="#33363b" opacity=".42" />
+          ))}
+        </g>
         {Array.from({ length: 24 }, (_, k) => (
-          <circle key={k} r={72 + k * 3.1} fill="none" stroke={k % 2 ? "#fff" : "#2d3036"} strokeOpacity={k % 2 ? 0.34 : 0.1} strokeWidth="1" />
+          <circle key={k} r={72 + k * 3.1} fill="none" stroke={k % 2 ? "#fff" : "#1d1f24"} strokeOpacity={k % 2 ? 0.3 : 0.2} strokeWidth="1" />
         ))}
+        <circle r="147.4" fill="none" stroke="#22242a" strokeOpacity=".7" strokeWidth="1.5" />
+        <circle cx=".9" cy=".9" r="148.4" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1" />
         {around(137, [45, 135, 225, 315]).map(([x, y], k) => (
           <Screw key={k} x={x} y={y} r={6.4} turn={k * 47 + 20} paint="wm-screw" />
         ))}

@@ -8,7 +8,8 @@
  * the object's whole box; the lens's sizes are its own units (--u), 100 to its outer radius.
  */
 
-:is(.tl, .tl__defs) {
+/* Only in a picture: the Work archive's timeline is a .tl too (archive.css). */
+.plate__pic :is(.tl, .tl__defs) {
   display: none;
 }
 :root[data-v="1"] body .plate__pic--optegra :is(.plate__shot, .opt-fog, .opt-lens, .lids) {
@@ -18,6 +19,10 @@
 /* Optegra's words come first in the page, for reading aloud; off the variant its picture still shows before them. */
 :root:not([data-v="1"]) .plate--c > .plate__pic {
   order: -1;
+}
+/* And its words are still drawn over its picture's shadow. */
+:where(:root:not([data-v="1"]) .plate--c > .plate__text > *) {
+  z-index: 1;
 }
 
 /* ---- Its place: at the left, seven columns and a little past the text's edge, with its words at the right ---- */
@@ -102,7 +107,7 @@
 
 /* ---- The print ---- */
 
-:root[data-v="1"] .tl {
+:root[data-v="1"] :where(.plate__pic) .tl {
   position: relative;
   display: block;
   aspect-ratio: 110 / 72.5;

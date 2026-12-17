@@ -10,7 +10,17 @@
  * --u is one of the timer's units: the stand is 400 of them square, the shell 352 across.
  */
 
-.wt {
+/* Its words come first in the page, for reading aloud; off the variant its picture still shows before them. */
+:root:not([data-v="1"]) .plate--f > .plate__pic {
+  order: -1;
+}
+/* And its words are still drawn over its picture's shadow. */
+:where(:root:not([data-v="1"]) .plate--f > .plate__text > *) {
+  z-index: 1;
+}
+
+.wt,
+.wa__ride {
   display: none;
 }
 
@@ -18,9 +28,9 @@
   display: none;
 }
 
-/* The slider is its own thing under the line, not more of it. */
+/* How long you focused stands beside the timer, with its answer. */
 :root[data-v="1"] body .plate--f .plate__text > .flow {
-  margin-top: 18px;
+  display: none;
 }
 
 /* Its words stand over the timer and not beside a picture, so they start on their row's own line. */
@@ -35,9 +45,17 @@
   --stand: calc(400 * var(--u));
   /* Where the middle of the timer stands across its row. */
   --stands-at: 66%;
+  /* Where its answer stands: beside it, its middle level with the dial's. */
+  --answers-at: 8.5%;
+  --answers-y: 0px;
+  --answers-wide: 340px;
+  --answers-tall: calc(364 * var(--u));
+  --answers-rest: center;
+  /* Room in its row under the timer, for an answer that stands there. */
+  --below: 0px;
   /* How far it slips down its row as it builds. */
   --room: 0px;
-  height: calc(var(--stand) + var(--room));
+  height: calc(var(--stand) + var(--below) + var(--room));
   padding: 0;
   perspective: none;
   /* The line it opens along: its front parts come down and to the right. The axis it leans about lies across that. */
@@ -88,6 +106,14 @@
   border-radius: 12px;
   pointer-events: none;
 }
+/* Turned over, its cards stand out past the case, and the ring goes round them too. */
+:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
+  --around: 536px;
+  top: -6px;
+  left: calc(var(--stands-at) - var(--around) / 2) !important;
+  width: var(--around);
+  height: calc(var(--stand) + 12px);
+}
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::before,
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::after,
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle .handle__obj {
@@ -101,6 +127,8 @@
 }
 @media (max-width: 1024px) {
   :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --answers-at: 0%;
+    --answers-wide: min(340px, var(--stands-at) - 206 * var(--u));
     --open-x: -120;
     --open-scale: 0.6;
     --open-spread: 0.8;
@@ -111,6 +139,11 @@
   :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --u: min(0.86px, 0.22vw, 0.132vh);
     --stands-at: 54%;
+    --below: 190px;
+    --answers-wide: 100%;
+    --answers-y: calc(var(--stand) + 20px);
+    --answers-tall: calc(var(--below) - 20px);
+    --answers-rest: start;
     margin-top: 24px;
     --along: 78deg;
     --lean-x: -0.9781;
@@ -121,6 +154,11 @@
     --open-spread: 0.62;
     --lit: -1;
   }
+  /* Its cards go from one edge of the column to the other. */
+  :root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
+    left: -8px !important;
+    width: calc(100% + 16px);
+  }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
@@ -128,12 +166,20 @@
   }
 }
 
-/* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run. */
+/* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run, and its
+   answer stands under it. */
 :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
   --stands-at: 54%;
+  --below: 190px;
+  --answers-at: 0%;
+  --answers-wide: min(340px, 100%);
+  --answers-y: calc(var(--stand) + 20px);
+  --answers-tall: calc(var(--below) - 20px);
+  --answers-rest: start;
 }
 @media (min-width: 721px) {
   :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --answers-at: calc(54% - 176 * var(--u));
     --open-x: -120;
     --open-scale: 0.56;
     --open-spread: 0.72;
@@ -143,6 +189,66 @@
   :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
     --room: 44vh;
   }
+}
+
+/* ---- Its answer: the jar's sizes and spacing (jar.css), in the timer's colour ---- */
+
+:root[data-v="1"] .wa__ride {
+  position: absolute;
+  top: var(--answers-y);
+  left: var(--answers-at);
+  display: flex;
+  align-items: var(--answers-rest);
+  width: var(--answers-wide);
+  height: var(--answers-tall);
+}
+:root[data-v="1"] .plate__pic[data-open] .wa__ride {
+  opacity: calc(1 - var(--rv, 0) * 1.6);
+}
+:root[data-v="1"] .wa {
+  width: 100%;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 15px;
+}
+:root[data-v="1"] .wa p {
+  margin: 0;
+  padding: 0;
+}
+:root[data-v="1"] .wa__label {
+  display: block;
+}
+:root[data-v="1"] .wa__set {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+:root[data-v="1"] .wa__set .flow__range {
+  --fillc: #b0623c;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+:root[data-v="1"] .wa__focus {
+  /* As wide as its longest, so the slider keeps its length as it is drawn. */
+  min-width: 6.6em;
+  white-space: nowrap;
+}
+:root[data-v="1"] .wa__focus b {
+  margin-left: 0.2em;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-v="1"] .wa .wa__break {
+  margin-top: 14px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.9vw, 40px);
+  font-variant-numeric: lining-nums;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
 /* ---- The layers: each part a group in one space, each of its faces at its own height ---- */

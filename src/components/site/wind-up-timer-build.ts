@@ -1,4 +1,4 @@
-import { assemble, type Key, type Track } from "@/components/parts/assembly-engine";
+import { assemble, spareRoom, type Key, type Track } from "@/components/parts/assembly-engine";
 
 /*
  * How Flowtime's timer comes apart and goes back together (calm climb): whole in three-quarter view, it opens along its
@@ -85,8 +85,6 @@ const RISE = 0.43;
 export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void) {
   const style = getComputedStyle(object);
   const number = (name: string) => Number(style.getPropertyValue(name));
-  const room = () => row.clientHeight - object.offsetHeight;
-  const length = () => room() / (1 - RISE);
   // How far down its row it has slipped at each point, as a share of the room: none while it enters, then most of it.
   const slip = (share: number) => `0 calc(var(--room) * ${share})`;
   const ride: Track = {
@@ -125,9 +123,11 @@ export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.74, opacity: 0 },
           { at: DONE, opacity: 1 },
         ]),
+        // Its answer stands where its back and its shell did, once they are home.
+        { part: "panel", keys: [{ at: 0.66, opacity: 0, translate: "0 14px", ease: "cubic-bezier(.2,.6,.3,1)" }, { at: 0.8, opacity: 1, translate: "0 0" }] },
       ],
       // It starts opening with a quarter of it on the screen.
-      range: () => ({ start: object.offsetHeight / 4, length: length() }),
+      range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
     },
     settled,
   );
