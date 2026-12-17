@@ -19,7 +19,7 @@ export type Laid = { front: number; come: readonly number[] };
 
 type Line = { at: (s: number) => void; length: number };
 type Wide = { kind: "wide"; ends: readonly Point[]; rest: number; /** The words' right edge. */ words: number };
-type Down = { kind: "down"; gives: readonly { line: Line; s: number }[]; turn: number; start: number; off: number };
+type Down = { kind: "down"; gives: readonly { line: Line; s: number }[]; turn: number; start: number; off: number; /** Where the first two are a quarter turn into their lay. */ first: number };
 export type Rope = { r: number; lay: number; line: Line; width: number; height: number; step: number; spots: readonly number[]; shape: Wide | Down };
 
 const TAU = Math.PI * 2;
@@ -150,7 +150,7 @@ export function ropeDown({ wide, tall, left, right: edge, rows }: Room): Rope {
     height: tall,
     step: Math.max(0.186 * r, (centre.length + cords[0].line.length) / (MOST - 8)),
     spots: cords.map(({ s }) => s + r * 11),
-    shape: { kind: "down", gives: cords, turn, start: gives[0] + round, off: (-TAU * second) / lay },
+    shape: { kind: "down", gives: cords, turn, start: gives[0] + round, off: (-TAU * second) / lay, first: second + lay / 4 },
   };
 }
 
@@ -170,7 +170,9 @@ export function laid(rope: Rope, progress: number): Laid {
   }
   const y = progress * height;
   const past = y - shape.turn;
-  return { front: past > 0 ? shape.turn - shape.start + (past * (all + 60 - shape.turn + shape.start)) / (120 * (rope.r / 14)) : y - shape.start, come: [0, 0, 0] };
+  const front = past > 0 ? shape.turn - shape.start + (past * (all + 60 - shape.turn + shape.start)) / (120 * (rope.r / 14)) : y - shape.start;
+  // The second always comes in behind the first and out at its side: lying straight over it, it would cut through it.
+  return { front: Math.max(shape.first, front), come: [0, 0, 0] };
 }
 
 /** How a cord stands round the rope's middle, as an angle, before it is wound. */
@@ -249,7 +251,8 @@ function placeDown(rope: Rope, shape: Down, k: number, s: number, front: number)
   here.lies *= smooth(here.far / r);
   const turned = loose > 0 ? front + 1.2 * r * (1 - Math.exp(-loose / (1.2 * r))) : s;
   here.angle = stands(rope, k) + (TAU * turned) / rope.lay + (k === 1 ? (TAU / 6) * (1 - third) : 0);
-  here.under = (1 - here.wound) * reach * 0.9;
+  // Loose, the third lies under the other two here as well, so it comes in behind them however they have turned.
+  here.under = (1 - here.wound) * reach * 0.9 + (k === 2 ? open * r * 2.4 * (1 + Math.cos(here.angle)) : 0);
 }
 
 /** How a drawn-out cord, and the two easing apart round where it was, move this point: by how much, and how near it stays. */

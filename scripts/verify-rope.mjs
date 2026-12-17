@@ -85,6 +85,24 @@ for (const [name, rope] of Object.entries(ropes)) {
 }
 
 // It follows the scroll and comes to rest there, in about half a second, never passing it.
+// Down the page, a cord comes in behind those already there, however far the lay has come: it never cuts up through them.
+for (const name of ["phone", "upright"]) {
+  const rope = ropes[name];
+  for (let p = 0; p <= 1; p += 0.01) {
+    lieAll(rope, laid(rope, p));
+    for (const k of [1, 2])
+      for (let j = 0; j < cords[k].count; j++) {
+        const into = cords[k].s[j] - rope.shape.gives[k].s;
+        if (into < 0 || into > rope.r * 3) continue;
+        for (let other = 0; other < k; other++) {
+          const o = cords[other].s.subarray(0, cords[other].count).findIndex((s) => s >= cords[k].s[j]);
+          const [a, b] = [cords[k].points.subarray(j * 9), cords[other].points.subarray(o * 9)];
+          if (Math.hypot(a[0] - b[0], a[1] - b[1]) < rope.r * 0.5) assert.ok(a[2] < b[2], `${name}: cord ${k} cuts through cord ${other} as it joins, ${p.toFixed(2)} of the way`);
+        }
+      }
+  }
+}
+
 const asked = { laid: 1, out: null, held: null, leaves: () => 700 };
 const run = (state, ask, most = 240) => {
   for (let n = 1; n <= most; n++) {
