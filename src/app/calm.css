@@ -882,6 +882,11 @@
   background: none;
   color: var(--ink);
 }
+/* Threshold's Copy link stands on its copper field, which is copper by night too: there it takes the field's own ink,
+   as Open this scenario does beside it (run 34; the page's light ink was 2.45:1 on the copper). */
+:root[data-v="1"] body .essay .tlink .copy-button {
+  color: light-dark(var(--ink), #1a1714);
+}
 /* The flag toggle shrinks to the controls' height; on, its track is ink, not cobalt. */
 :root[data-v="1"] body .flag-switch {
   padding-left: 8px;
