@@ -223,4 +223,13 @@ All six objects now open on the engine and do a real job by hand. **The Lead's w
 
 **Asked of Elias:** rope or type only; the still life as drawn; visitor pass or bell; GitHub's year in or out. Nothing is built before his answers.
 
+**Answered (Elias, 17 December 2026, by question dialog):**
+
+- Where I'm headed: "The rope (Recommended)".
+- Off the clock: "Yes, as drawn (Recommended)".
+- Say hello: "Agreed on the visitor path. Also, if we're tracking how many visitors view my site, the visitor path could be updated with something like, "You were the X visitor"".
+- GitHub's year: "I'd want to keep the GitHub contributions, but how it's currently drawn looks very weak. It's hard to tell what it is or what's going on".
+
+So the rope, the still life and the visitor pass are approved to build; Type only, the bell and the punched tape are dropped. **The visitor number:** the site counts nobody today (no analytics, no database), so it needs a counter, which is his to approve once he has seen the line on the pass. **GitHub's year is drawn again** (`briefs/board-5b.md`) as a knitted scarf that keeps the green squares people know, with its name and its total beside it, and goes back to him before it is built.
+
 ## Routing
