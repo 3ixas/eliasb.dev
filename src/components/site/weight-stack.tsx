@@ -29,6 +29,8 @@ export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; ha
   const today = useWeekday(now);
   const [chosen, setChosen] = useState<number | null>(null);
   const [said, setSaid] = useState<number | null>(null);
+  /** The last day's words are on their way out, until the pin is nearly at the next. */
+  const [turning, setTurning] = useState(false);
   const day = chosen ?? today;
   const ready = day !== null;
   const says = said ?? day;
@@ -93,7 +95,10 @@ export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; ha
     const moved = (to: Stack) => {
       const was = stack.current;
       stack.current = to;
-      if (was?.says !== to.says) setSaid(to.says);
+      if (was?.says !== to.says) {
+        setSaid(to.says);
+        setTurning(false);
+      }
       show();
     };
     const frame = (time: number) => {
@@ -132,6 +137,7 @@ export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; ha
 
   const pick = (index: number, focus = false) => {
     setChosen(index);
+    setTurning(index !== says && !stillness());
     if (focus) plates.current[index]?.focus({ preventScroll: true });
     go.current((was) => choose(was, index));
   };
@@ -171,7 +177,7 @@ export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; ha
     <>
       <div className="still__workout" data-part="workout" data-otc="training">
         <h3 className="still__label">{says === null || says === today ? title : dayTitle(days[says].long)}</h3>
-        <p className="still__session" data-session="" data-turning={says !== day || undefined} suppressHydrationWarning>
+        <p className="still__session" data-session="" data-turning={turning || undefined} suppressHydrationWarning>
           {says === null ? "" : days[says].session}
         </p>
       </div>

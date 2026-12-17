@@ -91,10 +91,7 @@
   font-size: var(--type-ui);
   color: var(--prose);
 }
-/* Off the clock's fact is prose; the receipt's parts are labels. */
-:root[data-v] body [data-home] #off-the-clock .otc__hist-now .otc__fact {
-  color: var(--prose);
-}
+/* The receipt's parts are labels. */
 :root[data-v] body [data-home] .receipt > .receipt__part {
   color: var(--muted);
 }
@@ -107,12 +104,12 @@
 :root[data-v] body :where(.pics__one *, .say-hello__arrow, .cal, .cal *) {
   font-size: var(--type-ui);
 }
-/* Figures beside a picture, the day's session and the row's line sit on the prose step; Say hello's words and a
-   calendar leaf's day on the interface step, so no screen holds more than four sizes. */
-:root[data-v] body :is(.iris-fig__v b, .otc__session, .otc__session *) {
+/* Figures beside a picture and the row's line sit on the prose step; Say hello's words on the interface step, so no
+   screen holds more than four sizes. */
+:root[data-v] body .iris-fig__v b {
   font-size: var(--type-prose);
 }
-:root[data-v] body :is(.say-hello__word, .leaf__d) {
+:root[data-v] body .say-hello__word {
   font-size: var(--type-ui);
 }
 :root[data-v] body :is(.pics__one, .unit-block__title) {
@@ -121,7 +118,7 @@
 :root[data-v] body :is(.row__name, .things__all) {
   font-size: var(--type-prose);
 }
-:root[data-v] body :is(.route-chip, .otc__week-day, .otc__week-cue, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
+:root[data-v] body :is(.route-chip, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
   font-size: var(--type-label);
 }
 
@@ -144,7 +141,7 @@
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
-:root[data-v] body :is([data-home], [data-role-story]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__week-cue, .otc__k:not(h3), .otc__week-day, .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+:root[data-v] body :is([data-home], [data-role-story]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
   color: var(--muted);
 }
 :root[data-v] body :is([data-home], [data-role-story]) :is(.row__line) {
@@ -153,17 +150,11 @@
 
 /* Pressed and chosen states take an ink hairline and no fill, so their words stay in the three inks. The hairline is an
    outline over the control's own hairline border, so the page keeps one border value; focused, the focus ring takes it. */
-:root[data-v] :is(.otc__day[aria-checked="true"], .key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
+:root[data-v] :is(.key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
   background: none;
   color: var(--ink);
   outline: 1px solid var(--ink);
   outline-offset: -1px;
-}
-:root[data-v] .otc__day[aria-checked="true"] .otc__week-day {
-  color: var(--muted);
-}
-:root[data-v] .otc__day[aria-checked="true"] .otc__week-cue {
-  color: var(--muted);
 }
 
 /* The opening's two links; how every link on the ground looks is calm-ground.css's. */
@@ -258,13 +249,10 @@
   box-shadow: none;
   border: 0;
 }
-:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .row__thumb, .say-hello__thing, .leaf, .otc__media, .otc__cover-img, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
+:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .say-hello__thing, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
   border-radius: var(--r-small);
 }
-:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .otc__day::after, .otc__dot, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
-  border-radius: var(--r-pill);
-}
-:root[data-v] .otc__day::after {
+:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .otc__dot, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
   border-radius: var(--r-pill);
 }
 :root[data-v] .section-heading__mark::after {
@@ -276,11 +264,11 @@
   box-shadow: none;
   border: 1px solid var(--hair);
 }
-:root[data-v] body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .otc__day, .row, .say-hello__thing) {
+:root[data-v] body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row, .say-hello__thing) {
   border: 1px solid var(--hair);
   box-shadow: none;
 }
-:root[data-v] body :is(.otc__cover-img, .zoom > img, .zoom, .leaf, .story-fig__mat, .surface, .panel, .otc__media) {
+:root[data-v] body :is(.zoom > img, .zoom, .story-fig__mat, .surface, .panel) {
   box-shadow: none;
 }
 :root[data-v] .story-fig__mat::after,
@@ -376,26 +364,6 @@
 :root[data-v] .flow__out b {
   min-width: 0;
   text-align: left;
-}
-:root[data-v] body .otc__media .otc__title {
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-}
-
-/* ======== Off the clock, still until touched ======== */
-
-
-/* The week's chosen day is marked by its ink hairline alone; today wears no dot of its own. */
-:root[data-v] .otc__day::after {
-  content: none;
-}
-
-/* ======== Round 2 shared base: Off the clock is pictures ======== */
-
-/* The photo's own frame takes the clip the figure used to. */
-:root[data-v] .otc__run-pic[data-asm-state="assembling"] .zoom {
-  clip-path: inset(calc((1 - var(--a, 1)) * 22%) calc((1 - var(--a, 1)) * 12%) 0 round 24px);
 }
 
 /* ======== Variant 1, Pale fields (round 3) ======== */
@@ -673,36 +641,6 @@
   color: inherit;
 }
 
-/* ---- Off the clock: the run photo in one frame (Noé Chagué): a paper well, a faint ring, one soft shadow ---- */
-
-:root[data-v="1"] body .otc__run-pic .zoom {
-  padding: 5px;
-  border-radius: var(--r-small);
-  background: var(--tile);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 4px rgb(0 0 0 / 0.04), 0 10px 22px -14px rgb(0 0 0 / 0.35);
-}
-:root[data-v="1"] body .otc__run-pic .zoom img {
-  border-radius: 8px;
-}
-:root[data-v="1"] body .otc__run-pic {
-  translate: 0 calc((1 - var(--a, 1)) * 36px);
-  rotate: calc((1 - var(--a, 1)) * -3deg);
-}
-
-/* ---- Off the clock: the days are the page's quiet controls, the chosen one in an ink hairline ---- */
-
-:root[data-v="1"] body .otc .otc__day.otc__day.otc__day {
-  position: relative;
-  min-height: 52px;
-  border: 1px solid var(--hair);
-  border-radius: var(--r-small);
-  background: none;
-}
-:root[data-v="1"] body .otc .otc__day.otc__day:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
-
 /* ---- Things I make's other projects: rows held by space, a small framed thumbnail ---- */
 
 :root[data-v="1"] body .things__rows {
@@ -804,60 +742,6 @@
 :root[data-v="1"] .essay .field--optegra {
   --field: light-dark(#d3e4e5, #11292c);
   --hi: light-dark(#07535b, #7fe3d8);
-}
-
-/* ---- Off the clock at 1440: the photo on the left; today's workout and the week, the two covers, then the GitHub year
-   and what I'm building now on the right, evenly spaced; history on its own row beneath the photo ---- */
-
-@media (min-width: 1025px) {
-  :root[data-v="1"] body .otc {
-    grid-template-rows: auto auto 1fr auto;
-  }
-  :root[data-v="1"] body .otc .otc__run {
-    grid-column: 1 / 6;
-    grid-row: 1 / 4;
-  }
-  :root[data-v="1"] body .otc .otc__train {
-    grid-column: 7 / 13;
-    grid-row: 1;
-    padding-top: 0;
-  }
-  :root[data-v="1"] body .otc .otc__cover--reading {
-    grid-column: 7 / 10;
-    grid-row: 2;
-  }
-  :root[data-v="1"] body .otc .otc__cover--film {
-    grid-column: 10 / 13;
-    grid-row: 2;
-    margin-top: 0;
-  }
-  :root[data-v="1"] body .otc .otc__gh {
-    grid-column: 7 / 13;
-    grid-row: 3;
-    align-self: start;
-  }
-  :root[data-v="1"] body .otc .otc__hist {
-    grid-column: 1 / 9;
-    grid-row: 4;
-  }
-}
-
-/* The covers share the run photo's frame: a paper well, a faint ring, one soft shadow. */
-:root[data-v="1"] body .otc .otc__cover-img {
-  margin: 5px;
-  border-radius: 8px;
-  box-shadow: 0 0 0 5px var(--tile), 0 0 0 6px rgb(0 0 0 / 0.06), 0 12px 24px -12px rgb(0 0 0 / 0.4);
-}
-:root[data-v="1"] body .otc .otc__media {
-  align-items: center;
-}
-
-/* Fewer boxes: the history's date is words on the ground (still pressable, with the site's ring). */
-:root[data-v="1"] body .otc .leaf {
-  margin: 0;
-  padding: 0;
-  background: none;
-  box-shadow: none;
 }
 
 /* The visit's receipt on its own quiet line under history: the paths, the flags and New seed. The calm climb has nothing
@@ -1102,7 +986,7 @@
 /* ---- Fewer things asking for attention ---- */
 
 /* Two weights on the ground, 400 and 500; subject names keep theirs. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k, .otc__week-day, .otc__media span, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
+:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k, .receipt__seed):not(.plate__pic *, .field *, .next-panel *, .pass *) {
   font-weight: 500;
 }
 
@@ -1209,18 +1093,6 @@
   gap: 2px 10px;
 }
 
-/* ---- Off the clock's week on a phone: each cue keeps one line under its day ("Zone 2" was breaking in two), at the
-   small step, by giving the day its whole width ---- */
-
-:root[data-v="1"] body .otc__week-cue {
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .otc__day {
-    padding-inline: 0;
-  }
-}
-
 /* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
 
 @media (max-width: 719.98px) {
@@ -1243,22 +1115,6 @@
 }
 :root[data-v="1"] .greeting__words > span {
   align-self: center;
-}
-
-/* ---- Off the clock in forced colours: the chosen day is filled in the system's highlight, apart from the rest, whose
-   hairlines are all the same there ---- */
-
-@media (forced-colors: active) {
-  :root[data-v="1"] body .otc .otc__day.otc__day.otc__day[aria-checked="true"] {
-    forced-color-adjust: none;
-    border-color: Highlight;
-    background: Highlight;
-    color: HighlightText;
-  }
-  :root[data-v="1"] body .otc__day[aria-checked="true"] :is(.otc__week-day, .otc__week-cue) {
-    forced-color-adjust: none;
-    color: HighlightText;
-  }
 }
 
 /* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its

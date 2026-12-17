@@ -26,7 +26,7 @@ export function StillThing({ thing, words, style, children }: { thing: Thing; wo
           <path d={touch} fill="#0a0703" opacity=".64" filter="url(#sl-soft-1)" />
         </svg>
       </div>
-      <div className="still__thing" data-part={thing} data-thing={thing} data-picture="" style={style}>
+      <div className="still__thing" data-part={thing} data-thing={thing} style={style}>
         {children}
       </div>
       {words && (

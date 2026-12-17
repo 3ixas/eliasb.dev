@@ -126,10 +126,10 @@
 }
 .stack__plate:focus-visible {
   z-index: 1;
-  border-radius: 4px;
-  outline: 2px solid #fff;
-  outline-offset: -5px;
-  box-shadow: 0 0 0 2px var(--cobalt);
+  border-radius: 2px;
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .stack__stamp {
   font-family: var(--sans);
@@ -679,8 +679,9 @@
 }
 .pad__tear:focus-visible {
   border-radius: 2px;
-  outline: 2px solid #2443d6;
-  outline-offset: -5px;
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .pad__strip {
   position: absolute;
@@ -792,9 +793,13 @@
     width: calc(372 * var(--u));
     margin: -2px calc((100% - 372 * var(--u)) / 2) 0;
   }
+  .still {
+    /* The page's own left edge, from the scene's, which is 6 px from the window's. */
+    --edge: max(calc(14 * var(--u)), calc(var(--gutter) - 6px));
+  }
   .still__workout {
     grid-area: workout / 1 / auto / -1;
-    margin-left: calc(14 * var(--u));
+    margin-left: var(--edge);
   }
   .stack {
     grid-area: stack / 1 / auto / -1;
@@ -829,7 +834,7 @@
   [data-item="book"] > .still__words {
     grid-area: read / 1 / auto / -1;
     max-width: calc(340 * var(--u));
-    margin: calc(24 * var(--u)) 0 0 calc(18 * var(--u));
+    margin: calc(24 * var(--u)) 0 0 var(--edge);
   }
   .still__thing[data-thing="calendar"] {
     margin: calc(62 * var(--u)) 0 0 calc(104 * var(--u));
@@ -844,7 +849,7 @@
   }
   [data-item="ticket"] > .still__shade {
     z-index: 2;
-    margin: 0 0 calc(-19 * var(--u)) calc(-35 * var(--u));
+    margin: 0 0 calc(-19 * var(--u)) calc(71 * var(--u));
     scale: -1 1;
   }
   :is([data-item="ticket"], [data-item="calendar"]) > .still__words {
@@ -853,7 +858,7 @@
   }
   [data-item="ticket"] > .still__words {
     grid-column: 1;
-    margin-left: calc(14 * var(--u));
+    margin-left: var(--edge);
   }
   [data-item="calendar"] > .still__words {
     grid-column: 2;
@@ -874,7 +879,7 @@
   }
   [data-item="calendar"] > .still__words.still__words {
     grid-area: auto / 1 / auto / -1;
-    margin-left: calc(14 * var(--u));
+    margin-left: var(--edge);
   }
 }
 
@@ -1000,7 +1005,7 @@
 
 :root[data-v="1"] body .otc {
   display: block;
-  margin-top: var(--inside-gap);
+  margin-top: calc(var(--section-gap) * 0.6);
 }
 
 /* ======== Without movement, without colours of its own, and on paper ======== */

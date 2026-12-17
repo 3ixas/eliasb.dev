@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 /**
  * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md): the boot script sets `data-v` on the root for
  * `?v=1`. Under a variant only pictures assemble; everything else on the ground is still, in its end state. A
- * picture is a field, the pass, an object, or anything marked `data-picture` (Off the clock's photos, covers, week, day and year).
+ * picture is a field, the pass, an object, or anything marked `data-picture` (the GitHub year).
  */
 const PICTURE = ".plate__pic, .field, .next-panel, .pass, .lanyard, .handle, .under, [data-picture]";
 
