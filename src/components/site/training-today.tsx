@@ -1,42 +1,14 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useWeekday, weekSteps } from "@/components/site/training-week";
 import { ZoomableImage } from "@/components/site/zoomable-image";
 import { offTheClock } from "@/content/stretch/off-the-clock";
-import { londonWeekday } from "@/integrations/london-time";
 
 const { days, week, title, dayTitle, photo, photoCaption } = offTheClock.training;
 
 /** The longest session, which an invisible copy holds the line's height to: wrapped at a phone's width it is the tallest. */
 const longest = days.reduce((a, b) => (b.session.length > a.length ? b.session : a), "");
-
-function subscribe(onChange: () => void) {
-  const timer = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(timer);
-}
-
-/**
- * Today's weekday in London, counting from Monday (0). The page is cached, so the server never knows which day a visitor
- * sees it on: the server and the first browser render know nothing, and today is filled in after. `fixed` pins the moment
- * for the fixtures route, so server and browser agree and nothing waits.
- */
-function useWeekday(fixed?: string) {
-  return useSyncExternalStore(
-    subscribe,
-    () => londonWeekday(fixed ? new Date(fixed) : undefined),
-    () => (fixed ? londonWeekday(new Date(fixed)) : null),
-  );
-}
-
-/** The key that moves the choice, and where to: the next or previous day, or the week's first or last. */
-const steps: Record<string, (at: number) => number> = {
-  ArrowRight: (at) => (at + 1) % days.length,
-  ArrowDown: (at) => (at + 1) % days.length,
-  ArrowLeft: (at) => (at + days.length - 1) % days.length,
-  ArrowUp: (at) => (at + days.length - 1) % days.length,
-  Home: () => 0,
-  End: () => days.length - 1,
-};
 
 /**
  * Off the clock's running photo and training week (DESIGN.md "The homepage, in order" 6; the Take D prototype). The
@@ -58,7 +30,7 @@ export function TrainingCell({ now }: { now?: string }) {
     if (focus) tiles.current[index]?.focus();
   };
   const key = (event: KeyboardEvent<HTMLLIElement>, index: number) => {
-    const step = steps[event.key];
+    const step = weekSteps[event.key];
     if (!step) return;
     event.preventDefault();
     choose(step(index), true);

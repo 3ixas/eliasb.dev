@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { BookCell, FilmCell, GitHubCell, HistoryCell, OffTheClockPanel } from "@/components/site/off-the-clock-cells";
+import { StillLife } from "@/components/site/still-life";
 import { TrainingCell } from "@/components/site/training-today";
 import { offTheClock } from "@/content/stretch/off-the-clock";
 import { getGitHubSignal, getLatestRepositorySignal } from "@/integrations/github";
@@ -11,7 +12,8 @@ import { getFilmSignal } from "@/integrations/letterboxd";
 /**
  * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7): its heading, then the running photo, the training week,
  * the book, the film, this week in history and the GitHub year. It reads the live signals, each of which falls back to
- * written copy, so the grid keeps its shape whatever the feeds do.
+ * written copy, so the grid keeps its shape whatever the feeds do. Under the calm variant all but the GitHub year are a
+ * still life under the heading (still-life.tsx).
  */
 export async function OffTheClock() {
   const now = new Date();
@@ -25,9 +27,17 @@ export async function OffTheClock() {
   return (
     <section id="off-the-clock" className="section" aria-labelledby="off-the-clock-heading">
       <div className="frame">
-        <SectionHeading id="off-the-clock-heading" mark={sectionMarks["off-the-clock"]}>
-          {offTheClock.heading}
-        </SectionHeading>
+        <StillLife
+          heading={
+            <SectionHeading id="off-the-clock-heading" mark={sectionMarks["off-the-clock"]}>
+              {offTheClock.heading}
+            </SectionHeading>
+          }
+          history={history}
+          reading={reading}
+          film={film}
+          now={now}
+        />
         <OffTheClockPanel
           training={<TrainingCell />}
           book={<BookCell reading={reading} now={now} />}

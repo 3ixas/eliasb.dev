@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { BaselineOnly } from "@/components/parts/baseline-only";
 import { OUT } from "@/components/parts/panel";
 import { packContributionActivity } from "@/components/site/contribution-calendar-model";
 import { GitHubYear } from "@/components/site/github-year";
@@ -21,7 +22,7 @@ import type { FilmSignal, GitHubSignal, HistorySignal, LatestRepositorySignal, R
  */
 
 /** Saved data gone stale says so, dated: "From Goodreads, as of 2 Nov", heard with the full date. Live data says nothing. */
-function Stale({ source, status }: { source: string; status: PinStatus }) {
+export function Stale({ source, status }: { source: string; status: PinStatus }) {
   if (status.kind !== "stale") return null;
   return (
     <span className="otc__source">
@@ -34,7 +35,7 @@ function Stale({ source, status }: { source: string; status: PinStatus }) {
 }
 
 /** "↗", and what a screen reader hears for a link that opens elsewhere. */
-function Out({ href }: { href: string }) {
+export function Out({ href }: { href: string }) {
   return (
     <>
       {" "}
@@ -127,7 +128,7 @@ export function FilmCell({ signal, now }: { signal: FilmSignal; now: Date }) {
 }
 
 /** The oddity's date as written: "28 September 1924", or "Born 28 September 1852"; the year alone for the archive. */
-function printedDate(event: HistorySignal["events"][number], day: ReturnType<typeof asOfDate> | null) {
+export function printedDate(event: HistorySignal["events"][number], day: ReturnType<typeof asOfDate> | null) {
   const date = day ? `${day.long} ${event.year}` : String(event.year);
   return event.kind === "birth" ? copy.curiosity.born(date) : date;
 }
@@ -203,15 +204,18 @@ export function GitHubCell({ github, latest, now }: { github: GitHubSignal; late
 
 /**
  * Off the clock's grid (the Take D prototype): the running photo and the training week, the book and the film, this
- * week in history, and the GitHub year, staggered across twelve columns from 1025 px and stacked narrower.
+ * week in history, and the GitHub year, staggered across twelve columns from 1025 px and stacked narrower. Under the calm
+ * variant all but the last are the still life's (still-life.tsx), above it.
  */
 export function OffTheClockPanel({ training, book, film, history, year }: { training: ReactNode; book: ReactNode; film: ReactNode; history: ReactNode; year: ReactNode }) {
   return (
     <div className="otc">
-      {training}
-      {book}
-      {film}
-      {history}
+      <BaselineOnly>
+        {training}
+        {book}
+        {film}
+        {history}
+      </BaselineOnly>
       {year}
     </div>
   );
