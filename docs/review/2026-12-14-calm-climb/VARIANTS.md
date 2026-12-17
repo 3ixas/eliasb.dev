@@ -120,3 +120,15 @@ The top bar, the opening, the pass's rail, the links and the headings are in `sr
 
 - **The finds are gone.** Nothing under the variant counts what a visitor has found: no sockets or "to find" on the receipt, which keeps the paths, the flags and New seed; none on the pass or in its description; nothing said when a picture is turned. The data file on the BNP Paribas story still turns its own scene. Off the variant the seven finds are as they were.
 - **Nothing restyles the page.** The homepage says so on its outermost element (`data-home`), as a Role story does (`data-role-story`), and the ground's rules are scoped by those two, at the weight `body:has(…)` had. One empty element added on the homepage restyled about 9,300 boxes in 47 ms; it now restyles about 110 in 1 ms.
+
+## Polish (round 6, run 25)
+
+- **Optegra's lens** rests over the whole headline. It sharpens through five pictures of the same print, each a small step from the last (`BLURS`, `trial-lens-state.ts`), so no step shows two headlines at once. Turned over, the print turns beneath the lens, which is lifted clear and set down on the back.
+- **Joveen's films** run off the window's right edge at every width: the homepage under the variant keeps no gutter for a scrollbar (`lightbox.css`).
+- **Two backs.** The sheet's leads from its fifth stamp into the engine, drawn by the same pen (`engine-plan.tsx`). The lightbox's is the box open: its lamp, the page in parts, the rack of modules, the index drawer, and one red wire for a request's way down through them.
+- **The timer and the jar stand mid-window when they have closed,** object and answer together. The build starts later up the window by as much as that takes (`startToRestInTheMiddle`, `assembly-engine.ts`); how far each rides and how much scroll the build takes are as they were. The archive has the same.
+- **The timer's slider** is drawn in: its track from the left end, its thumb from a point there out to the minutes. Only the words fade. The native range lies over it unseen, for the hand and the keyboard.
+- **The pass:** the strap's edges take the light of the face beside them and the card is printed to its edge, so neither shows as light specks or a broken line.
+- **Forced colours:** the sheet keeps its own ink on its pale paper.
+- **The lightbox's switch** is named "Joveen, page load". The sheet's focus ring is the site's one ring, in cobalt.
+- **The jar's tag** comes forward by as much as the jar steps back, so its words stay at 13 px or more.
