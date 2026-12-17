@@ -9,6 +9,10 @@ import { getGitHubSignal, getLatestRepositorySignal } from "@/integrations/githu
 import { getReadingSignal } from "@/integrations/goodreads";
 import { getCachedHistorySignal } from "@/integrations/history-cache";
 import { getFilmSignal } from "@/integrations/letterboxd";
+import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types";
+
+/** GitHub's two signals, for a page that has them already. */
+export type Year = { github: GitHubSignal; latest: LatestRepositorySignal };
 
 /**
  * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7): its heading, then the running photo, the training week,
@@ -16,14 +20,14 @@ import { getFilmSignal } from "@/integrations/letterboxd";
  * written copy, so the grid keeps its shape whatever the feeds do. Under the calm variant they are a still life under the
  * heading (still-life.tsx) and then GitHub's year as a scarf (github-scarf.tsx).
  */
-export async function OffTheClock() {
+export async function OffTheClock({ year }: { year?: Year }) {
   const now = new Date();
   const [history, reading, film, latest, github] = await Promise.all([
     getCachedHistorySignal(),
     getReadingSignal(),
     getFilmSignal(),
-    getLatestRepositorySignal(),
-    getGitHubSignal(),
+    year?.latest ?? getLatestRepositorySignal(),
+    year?.github ?? getGitHubSignal(),
   ]);
   return (
     <section id="off-the-clock" className="section" aria-labelledby="off-the-clock-heading">
