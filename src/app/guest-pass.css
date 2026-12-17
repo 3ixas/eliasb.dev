@@ -78,22 +78,26 @@
   inset: 232px 0 auto;
   height: 384px;
   perspective: 1400px;
-  transform-style: preserve-3d;
 }
+/* One side takes over from the other as they stand edge on, a third of the way through the time. `backface-visibility` is
+   not asked: WebKit drew the back over the front, the wrong way round. */
 .guest__side {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.72s cubic-bezier(0.4, 0.1, 0.2, 1);
+  transition:
+    transform 0.72s cubic-bezier(0.4, 0.1, 0.2, 1),
+    opacity 0s 0.241s;
 }
 .guest__back {
+  opacity: 0;
   transform: rotateY(180deg);
 }
 [data-turned] > .guest__hang .guest__front {
+  opacity: 0;
   transform: rotateY(-180deg);
 }
 [data-turned] > .guest__hang .guest__back {
+  opacity: 1;
   transform: none;
 }
 .guest__film {
@@ -197,7 +201,7 @@
   position: absolute;
   inset: 50px 15px 14px;
   color-scheme: light;
-  background: linear-gradient(170deg, #fffefb, #faf8f1 60%, #f1eee4);
+  background: #faf8f1 linear-gradient(170deg, #fffefb, #faf8f1 60%, #f1eee4);
   box-shadow:
     0 0 0 0.5px rgb(40 34 20 / 0.3),
     1px 2px 3px rgb(30 30 50 / 0.28);

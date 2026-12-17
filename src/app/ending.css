@@ -33,7 +33,7 @@
   grid-area: auto / 1 / auto / -1;
   justify-self: start;
   min-height: 0;
-  margin: clamp(0px, 2vw - 8px, 20px) 0 clamp(16px, 2vw, 28px) -0.03em;
+  margin: clamp(0px, 1vw - 8px, 7px) 0 clamp(16px, 2vw, 28px) -0.03em;
   padding: 0;
   background: none;
   color: var(--ink);
