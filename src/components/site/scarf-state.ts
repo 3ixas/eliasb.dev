@@ -1,4 +1,4 @@
-import { contributionLevel, createContributionCalendar, unpackContributionActivity, type CompactActivity } from "./contribution-calendar-model.ts";
+import { createContributionCalendar, unpackContributionActivity, type CompactActivity } from "./contribution-calendar-model.ts";
 
 /*
  * GitHub's year as a scarf still on the needles (calm climb; approved on board 5): where each day is in the cloth, how far
@@ -21,11 +21,15 @@ export type Year = {
   total: number;
 };
 
+/** GitHub's own level for a day: which quarter of the busiest day's count it falls in, and none for a day with nothing. */
+export const githubLevel = (count: number, busiest: number) => (count > 0 ? Math.ceil((4 * count) / busiest) : 0);
+
 export function knit(activity: CompactActivity, total: number): Year | null {
   const calendar = createContributionCalendar(unpackContributionActivity(activity));
   if (!calendar) return null;
   const { days, startWeekday: before, weekCount: weeks } = calendar;
-  return { days: days.map((day) => ({ ...day, level: contributionLevel(day.count) })), before, weeks, last: before + days.length - (weeks - 1) * 7, total };
+  const busiest = Math.max(...days.map(({ count }) => count));
+  return { days: days.map((day) => ({ ...day, level: githubLevel(day.count, busiest) })), before, weeks, last: before + days.length - (weeks - 1) * 7, total };
 }
 
 /** The wool in a cell: its day's level, and nothing's where the year has not begun. */

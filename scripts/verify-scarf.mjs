@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { contributionLevel, createContributionCalendar, unpackContributionActivity } from "../src/components/site/contribution-calendar-model.ts";
-import { counted, dayAt, knit, lay, levelAt, middle, needles, newest, onNeedle, reach, stepped } from "../src/components/site/scarf-state.ts";
+import { createContributionCalendar, unpackContributionActivity } from "../src/components/site/contribution-calendar-model.ts";
+import { counted, dayAt, githubLevel, knit, lay, levelAt, middle, needles, newest, onNeedle, reach, stepped } from "../src/components/site/scarf-state.ts";
 
 // GitHub's year as a scarf: which day is where, how far the knitting has got, and which day is under a point.
 
@@ -10,6 +10,10 @@ const ending = (date, length = 365, count = (index) => (index * 7 + 3) % 6) => (
   start: new Date(Date.parse(`${date}T00:00:00Z`) - (length - 1) * DAY).toISOString().slice(0, 10),
   counts: Array.from({ length }, (_, index) => count(index)),
 });
+
+// His year on 17 December 2026, busiest day 119: GitHub's levels, checked against all 369 of its days.
+assert.deepEqual([0, 1, 29, 30, 59, 60, 89, 90, 119].map((count) => githubLevel(count, 119)), [0, 1, 1, 2, 2, 3, 3, 4, 4]);
+assert.equal(githubLevel(0, 0), 0, "an empty year has no greens");
 
 // 13 December 2026 is a Sunday: today is each weekday in turn, and the year starts on each in turn with it.
 for (let weekday = 0; weekday < 7; weekday += 1) {
@@ -21,7 +25,7 @@ for (let weekday = 0; weekday < 7; weekday += 1) {
   assert.equal(year.before, calendar.startWeekday);
   assert.equal(year.before + year.days.length, (year.weeks - 1) * 7 + year.last, "and the weeks between are whole");
   year.days.forEach((day, index) => {
-    assert.equal(day.level, contributionLevel(activity.counts[index]), "a day's wool is its level in the plain year");
+    assert.equal(day.level, githubLevel(activity.counts[index], Math.max(...activity.counts)), "a day's wool is GitHub's level for it");
     assert.equal(levelAt(year, index + year.before), day.level);
   });
   if (year.before) assert.equal(levelAt(year, 0), 0, "before the year there is nothing");
