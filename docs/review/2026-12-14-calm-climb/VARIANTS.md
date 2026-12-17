@@ -116,7 +116,7 @@ The top bar, the opening, the pass's rail, the links and the headings are in `sr
 
 ## Polish (round 6, run 24)
 
-- **The finds are gone.** Nothing under the variant counts what a visitor has found: no sockets or "to find" on the receipt, which keeps the paths, the flags and New seed; none on the pass or in its description; nothing said when a picture is turned. The data file on the BNP Paribas story still turns its own scene. Off the variant the seven finds are as they were.
+- **The finds are gone.** Nothing under the variant counts what a visitor has found: no sockets or "to find" (the paths, the flags and New seed are on the visitor's pass since run 29); none on the pass or in its description; nothing said when a picture is turned. The data file on the BNP Paribas story still turns its own scene. Off the variant the seven finds are as they were.
 - **Nothing restyles the page.** The homepage says so on its outermost element (`data-home`), as a Role story does (`data-role-story`), and the ground's rules are scoped by those two, at the weight `body:has(…)` had. One empty element added on the homepage restyled about 9,300 boxes in 47 ms; it now restyles about 110 in 1 ms.
 
 ## Polish (round 6, run 25)
@@ -174,3 +174,17 @@ The past year is a scarf still on the needles: 53 weeks by seven days, each day 
 - **Load:** about 11 KB compressed, fetched when the section is three screens away, and drawn in idle slices of 5 ms, in about two seconds and before it is seen. At twice the density it holds 3.2 megapixels at 1432 and 4.2 at 390. It is drawn again only when its size or the lights change.
 - **Without it:** with no year, What I'm building now stands alone and larger. Saved data gone stale is dated. If the scarf's code never comes, and in print, the year is in the baseline's squares under its words. Reduced motion: whole from the start, with no standing still. Forced colours: the wool keeps its colours and the words take the system's. With no script the page is the baseline's.
 - **Every state** is at `/fixtures/scarf?v=1&case=…` (its names are in the page's `cases`), with `BOARD_FIXTURES=1`.
+
+### Say hello: the visitor's pass and the count (run 29)
+
+The address is the section's main thing, at display size, over one row: Copy, Résumé, GitHub and LinkedIn, the links as the site's pen strokes. On the homepage a visitor's own pass hangs beside it on a strap from a peg. The receipt is gone from under the variant: the pass carries the paths, the flags and New seed.
+
+- **The pass** says "Visitor", today's date where the visitor is, how many have come, and what this visit has done. It swings in with the scroll and comes to rest. It can be held and let go, pressed (or Enter) to turn over, and turned back with a press or Escape. Its back lists the four sections above.
+- **Its line can be signed** with a pointer, a finger or the keyboard. Signing never turns or swings it, and a finger that sweeps up or down over it scrolls the page. A typed name is written in the pen's hand, smaller when it is long; a name with a letter the hand lacks is set whole in the site's italic. The name stays on this device under `eb-signature` and × clears it.
+- **The count** is "You were the 1,204th visitor". `POST /api/visitor` adds one in a Redis store over its REST address (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, server only), under `visitors:production` or `visitors:preview`, and sends nothing about the visitor. Each browser asks once, from any page, when the page is idle and looked at, and keeps its number in `eb-visitor`. Robots, other sites and browsers that refuse storage are not counted. With no store, a slow one (2 s), an error or an answer that is not a whole number, the line is left off and the pass closes up over it. A slow store may have counted a visitor who is shown no number.
+- **Every other page** ends on the same words and links, with the address as wide as the column, and fetches none of the pass. The 404 keeps its own pass.
+- **Under 721 px** the pass hangs below the links. **From 721 px** it hangs beside the address, which is as large as the room left allows; under 900 px Copy stands over the links.
+- **How it is made:** `guest-pass-state.ts` (the swing, the bars), `signature-state.ts` (the strokes, the typed letters, what is kept) and `visitor-number.ts` (the ordinal) have no DOM and are checked by `node --experimental-strip-types scripts/verify-visitor-pass.mjs`, with the count against a stand-in store. `signature-ink.ts` draws the ink, `guest-pass-hang.ts` moves the pass, `guest-pass.tsx` is the React part and `guest-pass-art.tsx` its drawings. `ending.css` is the ending on every page, `guest-pass.css` the pass.
+- **Load:** the pass is about 9 KB compressed, fetched when the section is three screens away. The count is under 1 KB, with every page.
+- **Without it:** if the pass's code never comes, the homepage ends as every other page does. Reduced motion: it hangs still from the start and turns with no movement between. Forced colours: the pass keeps its colours and the words take the system's. In print it is whole, without Copy and New seed. With no script the page is the baseline's.
+- **To look at it** with any number, or none: `/fixtures/visitor-pass?v=1&visitor=1204` or `&visitor=none`, with `BOARD_FIXTURES=1`.
