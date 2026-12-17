@@ -12,7 +12,7 @@ export function JarAnswer({ jar, reading, put }: { jar: Jar; reading: Reading; p
   const { big, small } = answerWords(reading.answer);
   const { still, month } = answerLines(reading.answer);
   return (
-    <div className="ja" data-part="panel">
+    <div className="ja" data-part="panel" data-answer="">
       <p className="ja__where">
         {calculator.district} <b>{london.find(([id]) => id === jar.district)![1]}</b>
       </p>

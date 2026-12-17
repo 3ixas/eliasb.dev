@@ -1,4 +1,4 @@
-import { assemble, spareRoom, type Key, type Track } from "@/components/parts/assembly-engine";
+import { assemble, spareRoom, startToRestInTheMiddle, type Key, type Track } from "@/components/parts/assembly-engine";
 
 /*
  * How Flowtime's timer comes apart and goes back together (calm climb): whole in three-quarter view, it opens along its
@@ -81,6 +81,8 @@ const fades = (part: string, keys: Key[]): Track => ({ part, keys });
  * the scroll's speed while it is open, and leaves with the page again. Over the range it rises at about 40% of it.
  */
 const RISE = 0.43;
+/** Midway through the part of the scroll where it stands whole and all but still, and how much of its room is behind it there. */
+const RESTS = { at: 0.865, slipped: 0.88 };
 
 export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void) {
   const style = getComputedStyle(object);
@@ -123,11 +125,18 @@ export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.74, opacity: 0 },
           { at: DONE, opacity: 1 },
         ]),
-        // Its answer stands where its back and its shell did, once they are home.
-        { part: "panel", keys: [{ at: 0.66, opacity: 0, translate: "0 14px", ease: "cubic-bezier(.2,.6,.3,1)" }, { at: 0.8, opacity: 1, translate: "0 0" }] },
+        // Its answer stands where its back and its shell did, once they are home: its words come in, and its slider is
+        // drawn from the left end, where the thumb starts as a point and runs out to the minutes it stands at.
+        { part: "words", keys: [{ at: 0.66, opacity: 0, translate: "0 14px", ease: "cubic-bezier(.2,.6,.3,1)" }, { at: 0.8, opacity: 1, translate: "0 0" }] },
+        { part: "track", keys: [{ at: 0.655, transform: "scaleX(0)", ease: "cubic-bezier(.4,0,.2,1)" }, { at: 0.785, transform: "scaleX(1)" }] },
+        { part: "run", keys: [{ at: 0.69, transform: "translateX(-100%)", ease: "cubic-bezier(.45,0,.2,1)" }, { at: DONE, transform: "translateX(0%)" }] },
+        { part: "fill", keys: [{ at: 0.69, transform: "scaleX(0)", ease: "cubic-bezier(.45,0,.2,1)" }, { at: DONE, transform: "scaleX(1)" }] },
+        { part: "thumb", keys: [{ at: 0.65, transform: "scale(0)", ease: "cubic-bezier(.3,0,.2,1.3)" }, { at: 0.69, transform: "scale(1)" }] },
       ],
-      // It starts opening with a quarter of it on the screen.
-      range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
+      range: () => {
+        const length = spareRoom(row) / (1 - RISE);
+        return { start: startToRestInTheMiddle(row, object, { ...RESTS, length }), length };
+      },
     },
     settled,
   );

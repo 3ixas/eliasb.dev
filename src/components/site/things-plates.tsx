@@ -301,10 +301,12 @@ export function FlowtimeDial({ art }: { art: ReactNode }) {
   );
 }
 
+/** Where the minutes stand along the range, from 0 to 1. */
+const focusShare = (focus: number) => (focus - focusRange.min) / (focusRange.max - focusRange.min);
+
 /** The minutes of focus as a native range, named by the label with `id`'s `htmlFor`. */
 function FocusRange({ id, state }: { id: string; state: Focus | null }) {
   const focus = state?.focus ?? session;
-  const fill = ((focus - focusRange.min) / (focusRange.max - focusRange.min)) * 100;
   return (
     <input
       id={id}
@@ -319,7 +321,7 @@ function FocusRange({ id, state }: { id: string; state: Focus | null }) {
       onPointerDown={state?.grab}
       onPointerUp={state?.release}
       onPointerCancel={state?.release}
-      style={{ "--fill": `${fill.toFixed(1)}%` } as CSSProperties}
+      style={{ "--fill": `${(focusShare(focus) * 100).toFixed(1)}%` } as CSSProperties}
     />
   );
 }
@@ -364,17 +366,27 @@ export function FocusAnswer() {
   const shown = { focus, break: breakMinutes(focus), [timer.kind]: minutesLeft };
   return (
     <div className="wa__ride" data-part="ride">
-      <div className="wa" data-part="panel">
-        <label className="wa__label" htmlFor={id}>
+      <div className="wa" data-answer="">
+        <label className="wa__label" data-part="words" htmlFor={id}>
           {flowCopy.slider}
         </label>
         <div className="wa__set">
-          <FocusRange id={id} state={state} />
-          <p className="wa__focus">
+          {/* Drawn, so it can be drawn in: the range itself lies over it unseen, for the hand and the keyboard. */}
+          <div className="wa__slide" style={{ "--at": focusShare(focus) } as CSSProperties}>
+            <FocusRange id={id} state={state} />
+            <span className="wa__track" data-part="track" />
+            <span className="wa__run">
+              <span className="wa__fill" data-part="fill" />
+              <span className="wa__runner" data-part="run">
+                <span className="wa__thumb" data-part="thumb" />
+              </span>
+            </span>
+          </div>
+          <p className="wa__focus" data-part="words">
             {flowCopy.focus} <b>{flowCopy.minutes(shown.focus)}</b>
           </p>
         </div>
-        <p className="wa__break">
+        <p className="wa__break" data-part="words">
           {flowCopy.break} {flowCopy.minutes(shown.break)}
         </p>
       </div>

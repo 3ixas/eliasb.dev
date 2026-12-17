@@ -224,11 +224,59 @@
   gap: 18px;
   margin-top: 6px;
 }
-:root[data-v="1"] .wa__set .flow__range {
-  --fillc: #b0623c;
+/* The slider, drawn: its track, the minutes up to the thumb, and the thumb at the end of them. The range lies over it unseen. */
+:root[data-v="1"] .wa__slide {
+  --thumb-wide: 20px;
+  position: relative;
   flex: 1;
   min-width: 0;
+  height: 44px;
+}
+:root[data-v="1"] .wa__slide .flow__range {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: 100%;
   margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+:root[data-v="1"] .wa__slide span {
+  position: absolute;
+  display: block;
+}
+:root[data-v="1"] :is(.wa__track, .wa__fill) {
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
+  transform-origin: 0 50%;
+}
+:root[data-v="1"] .wa__run {
+  inset: 0 auto 0 0;
+  width: calc((100% - var(--thumb-wide)) * var(--at) + var(--thumb-wide) / 2);
+}
+:root[data-v="1"] .wa__slide .wa__fill {
+  background: #b0623c;
+}
+/* As long as the thumb's way from the left end, so that it starts there. */
+:root[data-v="1"] .wa__runner {
+  inset: 0 0 0 calc(var(--thumb-wide) / 2);
+}
+:root[data-v="1"] .wa__thumb {
+  top: calc(50% - var(--thumb-wide) / 2);
+  right: calc(var(--thumb-wide) / -2);
+  width: var(--thumb-wide);
+  height: var(--thumb-wide);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+:root[data-v="1"] .wa__slide:has(:focus-visible) .wa__thumb {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
 }
 :root[data-v="1"] .wa__focus {
   /* As wide as its longest, so the slider keeps its length as it is drawn. */
@@ -735,6 +783,16 @@
 
 /* The timer keeps its drawing, as a picture of a thing; its cards and the plate's words take the system's colours. */
 @media (forced-colors: active) {
+  :root[data-v="1"] .wa__slide span {
+    forced-color-adjust: none;
+    box-shadow: none;
+  }
+  :root[data-v="1"] .wa__track {
+    background: GrayText;
+  }
+  :root[data-v="1"] .wa__slide :is(.wa__fill, .wa__thumb) {
+    background: Highlight;
+  }
   :root[data-v="1"] :is(.wt--front, .wt--front *, .wt .wt__stand, .wt .wt__bar) {
     forced-color-adjust: none;
   }

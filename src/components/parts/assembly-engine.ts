@@ -168,3 +168,15 @@ export function spareRoom(row: HTMLElement) {
   const bottom = Math.max(...[...row.querySelectorAll<HTMLElement>('[data-part="ride"]')].map((part) => part.offsetTop + part.offsetHeight));
   return row.clientHeight - bottom;
 }
+
+/**
+ * How far a row that rides has come up the window when its build starts, in px, so that the object and the answer with it
+ * stand in the middle of the window at `at`, when `slipped` of its room is behind it. It starts with a quarter of it on
+ * the screen at the soonest, and changes nothing about how far the page scrolls over the build.
+ */
+export function startToRestInTheMiddle(row: HTMLElement, object: HTMLElement, { at, slipped, length }: { at: number; slipped: number; length: number }) {
+  const answer = row.querySelector<HTMLElement>('[data-answer]');
+  const ride = answer?.closest<HTMLElement>('[data-part="ride"]');
+  const bottom = Math.max(object.offsetHeight, answer && ride ? ride.offsetTop + answer.offsetTop + answer.offsetHeight : 0);
+  return Math.max(object.offsetHeight / 4, (window.innerHeight + bottom) / 2 + slipped * spareRoom(row) - at * length);
+}

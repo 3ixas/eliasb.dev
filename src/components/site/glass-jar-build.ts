@@ -1,4 +1,4 @@
-import { assemble, spareRoom, type Key, type Pose, type Track } from "@/components/parts/assembly-engine";
+import { assemble, spareRoom, startToRestInTheMiddle, type Key, type Pose, type Track } from "@/components/parts/assembly-engine";
 import { handfuls } from "@/components/site/jar-state";
 import { FILM, LABEL, LEANS, lies, NOTE, PITCH, ringPose, RINGS, STANDS, stripPose, u, wallPose, type Ring } from "@/components/site/jar-geometry";
 
@@ -152,6 +152,8 @@ function notes(feet: readonly number[], air: Air): Track[] {
  * timer does.
  */
 const RISE = 0.43;
+/** Midway through the part of the scroll where it stands whole and all but still, and how much of its room is behind it there. */
+const RESTS = { at: 0.865, slipped: 0.88 };
 
 /** Builds the jar `object` in its `row`, with a note at each of `feet`. */
 export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly number[], settled: (progress: number) => void) {
@@ -219,8 +221,10 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     row,
     {
       tracks,
-      // It starts opening with a quarter of it on the screen.
-      range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
+      range: () => {
+        const length = spareRoom(row) / (1 - RISE);
+        return { start: startToRestInTheMiddle(row, object, { ...RESTS, length }), length };
+      },
     },
     settled,
   );
