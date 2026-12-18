@@ -198,6 +198,15 @@ export function RecordCards() {
 const STAGES = skip.phases.map((phase) => phase.replace(/^a /, ""));
 const TILT = [-9, 6, -3, 12, -14];
 
+/** The stamps' numerals, drawn as strokes: marks on the slip, not text (each number is read on its label). */
+const NUMERALS = [
+  "M-1.6 -2.4L.4 -4V4",
+  "M-2.5 -2.4C-2.5 -5 2.5 -5 2.5 -2.2C2.5 0 -2.5 1.5 -2.5 4H2.7",
+  "M-2.5 -3.8H2.4L-.2 -.6C2.8 -.6 3 4.2 -.2 4.2C-1.5 4.2 -2.5 3.5 -2.7 2.8",
+  "M1.2 4V-4L-2.8 1.8H3",
+  "M2.4 -4H-1.9L-2.3 -.4C1.6 -1.6 3.4 1 2.4 2.8C1.4 4.6 -1.8 4.6 -2.7 3",
+];
+
 /** A stage's stamp: a ringed, milled seal with its number, drawn. */
 function Stamp({ n }: { n: number }) {
   const mill = Array.from({ length: 24 }, (_, i) => {
@@ -210,9 +219,7 @@ function Stamp({ n }: { n: number }) {
         <circle r="10.4" strokeWidth="1.5" />
         <circle r="7.4" strokeWidth=".6" />
         <path d={mill} strokeWidth=".55" />
-        <text x="0" y="3.4" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9.5" fontWeight="600">
-          {n}
-        </text>
+        <path d={NUMERALS[n - 1]} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );
