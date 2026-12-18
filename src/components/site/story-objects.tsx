@@ -1,3 +1,4 @@
+import { CalmOnly } from "@/components/parts/calm-only";
 import { RunAgain, BnpEngine } from "@/components/site/bnp-engine";
 import { PlotterSheet } from "@/components/site/deferred-objects";
 import { FlagSwitch } from "@/components/site/story-deferred";
@@ -17,17 +18,23 @@ import { workPictures } from "@/content/stretch/work-pictures";
 /** The opening's plotter sheet: the homepage's own, whole on its clip from the first frame, and Run again under it. */
 export function StorySheet() {
   return (
-    <BnpEngine>
-      <div className="story-sheet" data-engine="" data-picture="">
-        <PlotterDefs />
-        <div className="story-sheet__paper">
-          <PlotterSheet description={workPictures.bnp.simulation.description} art={sheetArt} still />
+    <CalmOnly>
+      <BnpEngine>
+        <div className="story-sheet" data-engine="" data-picture="">
+          <PlotterDefs />
+          <div className="story-sheet__paper">
+            <PlotterSheet
+              description={workPictures.bnp.simulation.description}
+              art={sheetArt}
+              still
+            />
+          </div>
+          <div className="story-sheet__again">
+            <RunAgain />
+          </div>
         </div>
-        <div className="story-sheet__again">
-          <RunAgain />
-        </div>
-      </div>
-    </BnpEngine>
+      </BnpEngine>
+    </CalmOnly>
   );
 }
 
@@ -48,10 +55,17 @@ const TICKS = 70;
 const OUTLINE = `M1.5 3.2L${W - 2.4} .6L${W} ${H - 1.6}L.6 ${H}Z`;
 
 /** One walk through a lane, every `every` steps, in millimetres to a tenth. */
-function trace(walk: readonly number[], lane: (typeof LANES)[number], every: number) {
-  const y = (height: number) => lane.y0 + Math.min(1, Math.max(0, height / SIM.height)) * (lane.y1 - lane.y0);
+function trace(
+  walk: readonly number[],
+  lane: (typeof LANES)[number],
+  every: number,
+) {
+  const y = (height: number) =>
+    lane.y0 +
+    Math.min(1, Math.max(0, height / SIM.height)) * (lane.y1 - lane.y0);
   let d = "";
-  for (let step = 0; step <= SIM.steps; step += every) d += `${step ? "L" : "M"}${(X0 + ((X1 - X0) * step) / SIM.steps).toFixed(1)} ${y(walk[step]).toFixed(1)}`;
+  for (let step = 0; step <= SIM.steps; step += every)
+    d += `${step ? "L" : "M"}${(X0 + ((X1 - X0) * step) / SIM.steps).toFixed(1)} ${y(walk[step]).toFixed(1)}`;
   return d;
 }
 
@@ -61,11 +75,25 @@ const lanes = LANES.map((lane) => ({
   faint: run.walks.map((walk) => trace(walk, lane, 4)).join(""),
   bold: run.featured.map((walk) => trace(run.walks[walk], lane, 2)),
 }));
-const ticks = Array.from({ length: TICKS }, (_, k) => `M${(X0 + 1 + k * 1.9).toFixed(1)} 95V${k % 10 === 0 ? 101 : 98.6}`).join("");
+const ticks = Array.from(
+  { length: TICKS },
+  (_, k) => `M${(X0 + 1 + k * 1.9).toFixed(1)} 95V${k % 10 === 0 ? 101 : 98.6}`,
+).join("");
 
-function Strip({ layer, children }: { layer: string; children: React.ReactNode }) {
+function Strip({
+  layer,
+  children,
+}: {
+  layer: string;
+  children: React.ReactNode;
+}) {
   return (
-    <svg className={`rs__${layer}`} viewBox={`0 0 ${W * MM} ${H * MM}`} aria-hidden="true" focusable="false">
+    <svg
+      className={`rs__${layer}`}
+      viewBox={`0 0 ${W * MM} ${H * MM}`}
+      aria-hidden="true"
+      focusable="false"
+    >
       <g transform={`scale(${MM})`}>{children}</g>
     </svg>
   );
@@ -78,10 +106,17 @@ function Strip({ layer, children }: { layer: string; children: React.ReactNode }
  */
 export function RoleStrip() {
   const [cpu, gpu] = roleStoryScenes["bnp-paribas"].runs.paths;
-  const story = roleStories["bnp-paribas"].sections["the-role"].paragraphs?.[0] ?? "";
+  const story =
+    roleStories["bnp-paribas"].sections["the-role"].paragraphs?.[0] ?? "";
   const projects = story.match(/around 70 projects/)?.[0];
   return (
-    <figure className="rs" data-asm="picture" data-picture="" role="img" aria-label={`${cpu}, ${gpu}${projects ? `, ${projects}` : ""}`}>
+    <figure
+      className="rs"
+      data-asm="picture"
+      data-picture=""
+      role="img"
+      aria-label={`${cpu}, ${gpu}${projects ? `, ${projects}` : ""}`}
+    >
       <div className="rs__strip">
         <Strip layer="paper">
           <path d={OUTLINE} fill="#f7f5ee" />
@@ -91,20 +126,55 @@ export function RoleStrip() {
             <path d={OUTLINE} />
           </clipPath>
           <g clipPath="url(#rs-cut)">
-            <rect x="-2" y="-2" width={W + 4} height={H + 4} fill="url(#pl-grid)" />
-            <rect x="-2" y="-2" width={W + 4} height={H + 4} fill="url(#pl-grid25)" />
+            <rect
+              x="-2"
+              y="-2"
+              width={W + 4}
+              height={H + 4}
+              fill="url(#pl-grid)"
+            />
+            <rect
+              x="-2"
+              y="-2"
+              width={W + 4}
+              height={H + 4}
+              fill="url(#pl-grid25)"
+            />
           </g>
-          <path d={`M1.5 3.4L${W - 2.4} .8`} stroke="#fff" strokeOpacity=".85" strokeWidth=".5" />
+          <path
+            d={`M1.5 3.4L${W - 2.4} .8`}
+            stroke="#fff"
+            strokeOpacity=".85"
+            strokeWidth=".5"
+          />
           <g fill="none" stroke="#0b6a45" strokeOpacity=".8" strokeWidth=".4">
-            <path d={`M${X0} ${LANES[0].y1 + 2}H${X1}M${X0} ${LANES[1].y1 + 2}H${X1}M${X0} ${LANES[0].y0 - 2}V${LANES[1].y1 + 2}`} />
+            <path
+              d={`M${X0} ${LANES[0].y1 + 2}H${X1}M${X0} ${LANES[1].y1 + 2}H${X1}M${X0} ${LANES[0].y0 - 2}V${LANES[1].y1 + 2}`}
+            />
           </g>
         </Strip>
         <Strip layer="ink">
           {lanes.map((lane, index) => (
-            <g key={index} fill="none" strokeLinejoin="round" strokeLinecap="round">
-              <path d={lane.faint} stroke="#007a4c" strokeOpacity=".16" strokeWidth=".45" />
+            <g
+              key={index}
+              fill="none"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            >
+              <path
+                d={lane.faint}
+                stroke="#007a4c"
+                strokeOpacity=".16"
+                strokeWidth=".45"
+              />
               {lane.bold.map((d) => (
-                <path key={d} d={d} stroke="#06603c" strokeOpacity=".9" strokeWidth=".95" />
+                <path
+                  key={d}
+                  d={d}
+                  stroke="#06603c"
+                  strokeOpacity=".9"
+                  strokeWidth=".95"
+                />
               ))}
             </g>
           ))}
@@ -133,11 +203,22 @@ export function RoleStrip() {
 /** The flag beside Decisions: its switch on a steel plate, off by default, beside a strip with both paths drawn on it. */
 export function FlagObject() {
   const flag = roleStories["bnp-paribas"].figures?.decisions;
-  if (flag?.kind !== "flag") throw new Error('Role story "bnp-paribas": its decisions figure should be a flag');
+  if (flag?.kind !== "flag")
+    throw new Error(
+      'Role story "bnp-paribas": its decisions figure should be a flag',
+    );
   return (
-    <figure className="fs" data-asm="picture" data-picture="">
-      <FlagSwitch live={flag.live} toggled={flag.toggled} state={flag.state} on={roleStoryScenes["bnp-paribas"].flagOn} said={howIWork.flag.said} />
-      <figcaption className="fs__cap">{flag.caption}</figcaption>
-    </figure>
+    <CalmOnly>
+      <figure className="fs" data-asm="picture" data-picture="">
+        <FlagSwitch
+          live={flag.live}
+          toggled={flag.toggled}
+          state={flag.state}
+          on={roleStoryScenes["bnp-paribas"].flagOn}
+          said={howIWork.flag.said}
+        />
+        <figcaption className="fs__cap">{flag.caption}</figcaption>
+      </figure>
+    </CalmOnly>
   );
 }
