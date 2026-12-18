@@ -70,7 +70,8 @@
   --say: clamp(0, calc((var(--a, 1) - 0.5) / 0.4), 1);
   display: block;
   grid-column: 8 / 13;
-  align-self: center;
+  /* Its foot on its words' foot, turned a little: the gap to The problems is the section gap from whichever ends lower. */
+  align-self: end;
   min-width: 0;
   margin: 0;
 }
@@ -127,10 +128,13 @@
   --inked: clamp(0, calc((var(--a, 1) - 0.68) / 0.27), 1);
   --say: clamp(0, calc((var(--a, 1) - 0.55) / 0.35), 1);
   display: block;
-  grid-column: 8 / 13;
-  align-self: start;
+  /* After the decisions, where `main`'s flag scene stands, and as wide. */
+  grid-column: 5 / 13;
+  justify-self: end;
+  width: 100%;
+  max-width: 720px;
   min-width: 0;
-  margin: 64px 0 0;
+  margin: 0;
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj {
   position: relative;
@@ -262,13 +266,17 @@
   :root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rs, .fs) {
     grid-column: 1 / -1;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs {
-    margin-top: 0;
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
+    margin: 0;
   }
 }
 @media (max-width: 719.98px) {
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab {
     left: 34%;
+  }
+  /* The count under the ticks' end, clear of them, where the strip is narrow. */
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--count {
+    top: 89%;
   }
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
     left: 0;
