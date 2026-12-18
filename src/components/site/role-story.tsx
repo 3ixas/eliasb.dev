@@ -21,6 +21,7 @@ import {
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
 import { FlagObject, RoleStrip, StorySheet, TakenPrint } from "@/components/site/story-objects";
 import { PhaseTray, RecordCards, SteelRules } from "@/components/site/story-decisions";
+import { Cabinets, Catalogue, Cutaway, Devices, JoveenRules, PageProofs, StoryLightbox, TallyPad } from "@/components/site/joveen-objects";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
@@ -49,7 +50,9 @@ const pages: Record<RoleStorySlug, Step[]> = {
     scene(CertificateScene),
   ],
   joveen: [
+    // Under the calm variant the cutaway beside the role's words (board 7, run 38); under `main`'s page, the shop.
     prose("the-role", "l"),
+    scene(Cutaway),
     scene(ShopScene),
     prose("the-problems", "r"),
     prose("decisions", "l"),
@@ -105,7 +108,10 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
  * Under the calm variant BNP Paribas's decisions each sit in a row of their own beside their object (board 6, run 36):
  * the flag's switch, the records and the phase tray. `main`'s page hides the objects, and they leave it once it hydrates.
  */
-const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = { "bnp-paribas": [FlagObject, RecordCards, PhaseTray] };
+const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = {
+  "bnp-paribas": [FlagObject, RecordCards, PhaseTray],
+  joveen: [PageProofs, Cabinets, Devices, Catalogue],
+};
 
 /**
  * Under the calm variant two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two
@@ -113,6 +119,7 @@ const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = { "
  */
 const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () => ReactNode>>>> = {
   "bnp-paribas": { "what-changed": SteelRules, "what-i-took-with-me": TakenPrint },
+  joveen: { "what-changed": JoveenRules, "what-i-took-with-me": TallyPad },
 };
 
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
@@ -193,6 +200,8 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
           </PassLight>
           {/* Under the calm variant BNP Paribas's story opens on the homepage's plotter sheet, and its pass is not shown. */}
           {story.slug === "bnp-paribas" && <StorySheet />}
+          {/* And Joveen's on the homepage's lightbox (board 7, run 38). */}
+          {story.slug === "joveen" && <StoryLightbox />}
         </header>
         <div className="essay">
           {pages[story.slug].map((step, index) =>
