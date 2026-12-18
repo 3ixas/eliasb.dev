@@ -94,3 +94,20 @@ export const isStale = (seconds: number) => Math.floor(seconds) > STALE_AFTER_S;
  * same sequence. A price tick moves one position at a time, as Argus's simulator publishes them.
  */
 export const priceSteps = [0.004, -0.006, 0.009, -0.003, 0.005, -0.008] as const;
+
+/** A price tick on the tape: the event's number from 1, the position it priced, its new price, and every position's unrealised P&L after it. */
+export type ArgusEvent = { n: number; symbol: string; currency: ArgusCurrency; price: number; values: readonly number[] };
+
+/**
+ * The first `count` events as a new event brings them (argus-prices.ts): each the next price for the oldest position,
+ * one position at a time, by the fixed steps. Replay them and every position at any event is known.
+ */
+export function argusEvents(count: number): ArgusEvent[] {
+  const held = argusPositions.map((position) => ({ ...position, at: -position.age }));
+  return Array.from({ length: count }, (_, k) => {
+    const last = held.reduce((a, b) => (b.at < a.at ? b : a));
+    last.price = Math.round(last.price * (1 + priceSteps[k % priceSteps.length]) * 100) / 100;
+    last.at = k + 1;
+    return { n: k + 1, symbol: last.symbol, currency: last.currency, price: last.price, values: held.map(unrealisedUsd) };
+  });
+}

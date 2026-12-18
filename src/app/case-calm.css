@@ -1,6 +1,6 @@
 /*
- * Calm climb, board 8 (runs 40 and 41): what the product case studies share under the variant (`data-calm-case`, set by
- * case-study.tsx for the studies built so far). The opening's words beside the homepage's object; each decision in its
+ * Calm climb, board 8 (runs 40 to 42): what the product case studies share under the variant (`data-calm-case`, set by
+ * case-study.tsx). The opening's words beside the homepage's object; each decision in its
  * own row beside its object (`.case-obj`, case-rows.tsx); segmented choices; the steel rule (case-steel.tsx); On paper
  * the sheet on the ground; the next project a plain line. Each study's own objects are in its own sheet
  * (threshold-objects.css, flowtime-objects.css). Only under the variant; under `main`'s pages none of it shows.
@@ -327,9 +327,11 @@
 
 /* ---- The next project: a plain line on the ground ---- */
 
+/* A section gap above it, as between every other section; Say hello keeps its own gap below (run 42). */
 :root[data-v="1"] body:has([data-calm-case]) .case-next {
   display: block;
-  padding-block: 32px 72px;
+  /* Less the 6 px the last line of What's next already leaves below its words. */
+  padding-block: calc(var(--section-gap) - 6px) 0;
 }
 
 :root[data-v="1"] .case-next__link {

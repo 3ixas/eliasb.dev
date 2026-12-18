@@ -8,6 +8,7 @@ import "../../case-study.css";
 import "../../case-calm.css";
 import "../../threshold-objects.css";
 import "../../flowtime-objects.css";
+import "../../argus-objects.css";
 import { CaseStudyPage } from "@/components/site/case-study";
 import { pageTitle, siteName } from "@/content/site";
 import { projects } from "@/content/projects";

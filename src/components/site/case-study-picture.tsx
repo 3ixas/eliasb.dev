@@ -138,11 +138,11 @@ export function OpeningFigure({ labelledBy, caption, children }: { labelledBy?: 
 }
 
 /** A sentence that sets the picture: once the page is up, a control that shows it there, with a small picture after the words. */
-export function ReferBack({ command, chapter, section, pressable, calmPlain, children }: { command: PictureCommand; chapter: string; section: string; pressable?: boolean; calmPlain?: boolean; children: ReactNode }) {
+export function ReferBack({ command, chapter, section, pressable, children }: { command: PictureCommand; chapter: string; section: string; pressable?: boolean; children: ReactNode }) {
   const ready = useReady();
   const { show, active, describedBy } = usePicture();
-  // Under the calm variant a study whose opening picture is not shown (Threshold's, run 40) keeps these as words.
-  const plain = useCalmVariant() > 0 && calmPlain;
+  // Under the calm variant no study shows its opening picture (runs 40 to 42), so these stay words.
+  const plain = useCalmVariant() > 0;
   if (!ready || plain) return children;
   const press = (element: HTMLElement) => show(element, chapter, section, command);
   return (

@@ -12,7 +12,9 @@ import { ThresholdPicture } from "@/components/site/case-study-threshold";
 import { thresholdDecisions } from "@/components/site/threshold-rows";
 import { flowtimeDecisions, FlowtimeStore } from "@/components/site/flowtime-rows";
 import type { CaseRowObject } from "@/components/site/case-rows";
-import { FocusTimer } from "@/components/site/things-plates";
+import { ArgusStream, FocusTimer } from "@/components/site/things-plates";
+import { swingTagArt } from "@/components/site/things-i-make";
+import { argusDecisions, ArgusBuilt } from "@/components/site/argus-rows";
 import { timerArt } from "@/components/site/timer-layers";
 import { CalmOnly } from "@/components/parts/calm-only";
 import { CaseJar } from "@/components/site/case-jar";
@@ -67,6 +69,7 @@ const pages: Record<CaseStudySlug, Step[]> = {
     prose("decisions", "l"),
     scene(argusShot),
     prose("how-its-built", "r"),
+    scene(ArgusBuilt),
     prose("where-it-stands", "l"),
     prose("whats-next", "r"),
   ],
@@ -94,7 +97,7 @@ type Inline = { phrase: string; draw: (chapter: Chapter) => ReactNode };
 const refer = (command: PictureCommand, phrase: string, pressable?: boolean): Inline => ({
   phrase,
   draw: (chapter) => (
-    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable} calmPlain={command === "apart" || command.startsWith("answer") || command === "follows"}>
+    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable}>
       {phrase}
     </ReferBack>
   ),
@@ -151,12 +154,17 @@ function PrdSheet({ study }: { study: CaseStudy }) {
 }
 
 /**
- * The studies built under the calm variant (board 8, runs 40 and 41): each decision in a row of its own beside its object,
+ * The studies built under the calm variant (board 8, runs 40 to 42): each decision in a row of its own beside its object,
  * or set as type across its row when it has none; the opening's object from the homepage; the next project a plain line.
  */
-const decisionObjects: Partial<Record<CaseStudySlug, CaseRowObject[]>> = { threshold: thresholdDecisions, flowtime: flowtimeDecisions };
-const calmOpenings: Partial<Record<CaseStudySlug, () => ReactNode>> = {
+const decisionObjects: Record<CaseStudySlug, CaseRowObject[]> = { threshold: thresholdDecisions, "argus-risk": argusDecisions, flowtime: flowtimeDecisions };
+const calmOpenings: Record<CaseStudySlug, () => ReactNode> = {
   threshold: () => <CaseJar art={jarArt} newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
+  "argus-risk": () => (
+    <div className="case-tags plate__pic--argus" data-engine="" data-picture="">
+      <ArgusStream art={swingTagArt} />
+    </div>
+  ),
   flowtime: () => <FocusTimer art={timerArt} />,
 };
 
@@ -218,7 +226,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   );
 
   return (
-    <LongForm attrs={calmOpening ? { "data-case-study": study.slug, "data-calm-case": "" } : { "data-case-study": study.slug }}>
+    <LongForm attrs={{ "data-case-study": study.slug, "data-calm-case": "" }}>
       <ObjectDefs />
       <CaseStudyPicture>
         <article className="frame story" aria-labelledby="case-study-title">
@@ -252,24 +260,22 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               </div>
             </div>
             <OpeningFigure caption={opening.caption}>{opening.picture()}</OpeningFigure>
-            {/* Under the calm variant a built study opens on the homepage's own object, and its old picture is not shown (runs 40 and 41). */}
-            {calmOpening && <CalmOnly>{calmOpening()}</CalmOnly>}
+            {/* Under the calm variant a built study opens on the homepage's own object, and its old picture is not shown (runs 40 to 42). */}
+            <CalmOnly>{calmOpening()}</CalmOnly>
           </header>
           {study.slug === "threshold" ? <ThresholdLinkState>{essay}</ThresholdLinkState> : essay}
         </article>
       </CaseStudyPicture>
-      {/* Under the calm variant a built study's next project, or All projects on the last, is a plain line on the ground (board 8). */}
-      {calmOpening && (
-        <CalmOnly>
-          <nav className="frame case-next" aria-label={next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}>
-            <a className="case-next__link" href={next ? `/things-i-make/${next.slug}` : "/things-i-make"}>
-              <span className="case-next__label">{next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}</span>
-              <span className="case-next__name">{next ? next.name : workArchive.heading}</span>
-              <span className="case-next__line">{next ? next.outcome : workArchive.note}</span>
-            </a>
-          </nav>
-        </CalmOnly>
-      )}
+      {/* Under the calm variant the next project, or All projects on the last, is a plain line on the ground (board 8). */}
+      <CalmOnly>
+        <nav className="frame case-next" aria-label={next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}>
+          <a className="case-next__link" href={next ? `/things-i-make/${next.slug}` : "/things-i-make"}>
+            <span className="case-next__label">{next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}</span>
+            <span className="case-next__name">{next ? next.name : workArchive.heading}</span>
+            <span className="case-next__line">{next ? next.outcome : workArchive.note}</span>
+          </a>
+        </nav>
+      </CalmOnly>
       {next ? (
         <NextPanel label={caseStudyCopy.nextProject} href={`/things-i-make/${next.slug}`} name={next.name} line={next.outcome} colours={next.panel} transition={projectPanelTransition(next.slug)} />
       ) : (

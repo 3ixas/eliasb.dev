@@ -744,6 +744,13 @@
     --air-scale: 0.74;
   }
 }
+/* The five property tabs on one line beside the jar, as on the homepage, set a little closer (run 42). */
+:root[data-v="1"] [data-case-study="threshold"] .case-jar .ja__types {
+  margin-left: -7px !important;
+}
+:root[data-v="1"] [data-case-study="threshold"] .case-jar .ja__type {
+  padding: 0 7px;
+}
 /* At the top of the page the answer stands beside the jar from the start, whatever the jar's build has reached. */
 :root[data-v="1"] [data-case-study="threshold"] .case-jar .ja {
   opacity: 1 !important;

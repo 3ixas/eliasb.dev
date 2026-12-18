@@ -142,7 +142,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
 /* ---- Argus Risk ---- */
 
 /** The calm variant's rail and the parts of a tag, drawn here so the stream's script carries none of them. */
-const swingTagArt = {
+export const swingTagArt = {
   rail: (
     <>
       <SwingDefs />
