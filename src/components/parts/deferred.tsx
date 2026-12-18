@@ -30,10 +30,19 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let spot: Element | null = null;
   const asked = new Promise<void>((done) => (release = done));
   // A press on a control inside the object before its code has come (run 36): kept, and made once the object is live.
+  // Heard from the moment the code that names the object runs, before the page hydrates: a click (a press, or Space or
+  // Enter on a focused control) on markup with no handlers yet. It is heard on the window as it captures, before
+  // React's root, which stops a discrete event aimed at markup it has not hydrated.
   let pressed: HTMLElement | null = null;
-  let alive = false;
+  const keep = (event: Event) => {
+    const control = event.target instanceof Element ? event.target.closest<HTMLElement>("button, [role=switch]") : null;
+    if (!control?.closest(at)) return;
+    pressed = control;
+    release();
+  };
+  if (typeof window !== "undefined") window.addEventListener("click", keep, true);
   const live = () => {
-    alive = true;
+    window.removeEventListener("click", keep, true);
     const control = pressed;
     pressed = null;
     if (control?.isConnected) control.click();
@@ -102,19 +111,10 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       near.observe(here);
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
-      // A click (a press, or Space or Enter on a focused control) lands on markup with no handlers yet: keep it for later.
-      const keep = (event: Event) => {
-        const control = event.target instanceof Element ? event.target.closest<HTMLElement>("button, [role=switch]") : null;
-        if (alive || !control || !here.contains(control)) return;
-        pressed = control;
-        now();
-      };
-      // Heard on the window as it captures, before React's root: React stops a discrete event aimed at markup it has
-      // not hydrated yet, so a listener on the object itself never hears the press (run 36).
+      // Heard on the window as it captures, before React's root, which stops an event aimed at markup not yet hydrated.
       const inside = (event: Event) => event.target instanceof Node && here.contains(event.target) && now();
       window.addEventListener("focusin", inside, true);
       window.addEventListener("pointerdown", inside, true);
-      window.addEventListener("click", keep, true);
       function stop() {
         near.disconnect();
         far.disconnect();
@@ -123,12 +123,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         window.removeEventListener("focusin", inside, true);
         window.removeEventListener("pointerdown", inside, true);
       }
-      // The click is kept until the object is live, whatever stops the others.
-      const unkeep = () => window.removeEventListener("click", keep, true);
-      return () => {
-        stop();
-        unkeep();
-      };
+      return stop;
     }, []);
     return boundary;
   };
