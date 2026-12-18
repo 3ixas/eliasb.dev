@@ -268,3 +268,14 @@ The lower homepage is built: the rope, the still life, the scarf, Say hello with
 **Next (Lead):** the BNP story page's board.
 
 ## Routing
+
+## Board 6, the BNP Paribas story page (18 December 2026)
+
+Board: https://claude.ai/artifact/KfzmxxZnuuEjSUBu152mRW (private; brief `briefs/board-6.md`; code in `board-6/`, its fonts and picture left out of git). Drawn by one fresh Opus agent in about 18 minutes. Nothing in `src/` has changed.
+
+- **A. Take it apart:** the homepage's plotter sheet at the top; the role as a strip torn from it (CPU and GPU lanes, 70 ticks); the flag as a toggle switch on a steel plate beside a strip showing both paths, off by default; ten linked index cards whose check catches the orphan, 07; a five-bay roll-top tray that passes a slip through the phases in order; two steel rules measuring before and after; the certificate pinned. Every object works by hand and by keyboard.
+- **B. Type first:** the same page with only the sheet as an object and one hairline figure per decision.
+- **Words:** only the role story's. Wanted and not taken: names for the ten file types, "On" and "Off".
+- **Lead's view:** A is the stronger, and the switch is its best object. Weakest: the steel rules' green tape (flat, the least physical), the role strip's small paths, the tray's slip finishing late on a phone. The sheet keeps its "Illustrative." caption from the live page; Elias asked for the big stamp to go, and whether the caption stays is his call.
+
+**Asked of Elias:** A or B, by question dialog.
