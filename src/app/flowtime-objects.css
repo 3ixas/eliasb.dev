@@ -110,7 +110,7 @@
   height: 100%;
   border-right: 1px solid rgb(162 65 46 / 0.5);
   font: 600 13px/1 var(--sans);
-  color: #6f5f3e;
+  color: #4f4128;
 }
 :root[data-v="1"] [data-case-study="flowtime"] .ft-card__row > span + span {
   position: relative;
@@ -221,7 +221,9 @@
   display: flex;
   justify-content: flex-end;
 }
+/* The pencil lies beside the card, under its edge, so it never crosses the card's numbers. */
 :root[data-v="1"] [data-case-study="flowtime"] .fak__obj .ft-card {
+  z-index: 1;
   width: min(100%, 320px);
   transform: translate(calc((1 - var(--lay)) * 40px), calc((1 - var(--lay)) * 90px)) rotate(calc(1.8deg + (1 - var(--lay)) * 5deg));
 }
@@ -253,7 +255,7 @@
   width: 200px;
   height: 18px;
   transform-origin: 0 50%;
-  transform: translate(calc(150px + (1 - clamp(0, calc((var(--p) - 0.3) / 0.2), 1)) * -200px), calc(-24px - var(--draw) * 20px)) rotate(calc(-24deg + var(--draw) * 8deg));
+  transform: translate(calc(-48px + (1 - clamp(0, calc((var(--p) - 0.3) / 0.2), 1)) * -200px), calc(-24px - var(--draw) * 20px)) rotate(calc(-24deg + var(--draw) * 8deg));
   filter: drop-shadow(2px 4px 3px var(--case-cast));
   pointer-events: none;
 }
@@ -291,6 +293,7 @@
   right: 6%;
   top: -70px;
   bottom: 40px;
+  z-index: 0;
 }
 /* A divider: dropped in by the scroll one after another (lifted out going back up); pressed, its tab lifts it. */
 :root[data-v="1"] [data-case-study="flowtime"] .fsx__div {
@@ -308,6 +311,10 @@
 }
 :root[data-v="1"] [data-case-study="flowtime"] .fsx__div:nth-child(odd) {
   background: linear-gradient(180deg, #f6eccd, #ece0bb);
+}
+/* A divider whose tab has the keys comes to the front, so its ring is not under the next. */
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__div:has(:focus-visible) {
+  z-index: 5;
 }
 :root[data-v="1"] [data-case-study="flowtime"] .fsx__div[data-up] {
   transform: translateY(-56px);
@@ -332,6 +339,11 @@
   color: #3c3833;
   text-align: left;
   cursor: pointer;
+}
+/* Its ring is the one for paper, by day and by night: the tab stays paper in the dark. */
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__tab:focus-visible {
+  outline: 2px solid var(--ring-on-paper, var(--cobalt));
+  outline-offset: 3px;
 }
 :root[data-v="1"] [data-case-study="flowtime"] .fsx__tab[aria-pressed="true"] {
   text-decoration: underline;
