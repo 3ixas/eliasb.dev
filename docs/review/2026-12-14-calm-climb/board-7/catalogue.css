@@ -1,0 +1,8 @@
+/* Board 7, the card catalogue drawer. Oak, card and brass keep their colours in dark; the tally is the ground's pencil. */
+.cg__art{display:block;width:100%;height:auto;overflow:visible}
+.cg__art g{transform-box:view-box}
+.cg__card,.cg__drawer{will-change:transform}
+:root[data-theme=dark] .cg__tally{stroke:#a3a29c}
+.cg__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+:root[data-theme=dark] .cg__tally{stroke:#b9b8b1}

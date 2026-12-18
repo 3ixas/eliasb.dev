@@ -1,0 +1,39 @@
+/* Board 7, two page proofs and a steel rule. Paper, steel and brass keep their colours in dark. */
+.pf__desk{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:6px 0 0}
+.pf__sheet{position:relative;padding:9% 7% 11%;background:#f7f5ee;border-radius:1px;
+  box-shadow:0 .5px .6px var(--contact),2px 5px 7px var(--cast),6px 16px 26px var(--cast-far)}
+.pf__sheet::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(255 255 255/.5),rgb(255 255 255/0) 40%,rgb(0 0 0/.04));pointer-events:none}
+.pf__sheet--before{transform:rotate(-1.1deg)}
+.pf__sheet--after{transform:rotate(.7deg) translateY(10px)}
+.pf__key{position:absolute;left:7%;bottom:1.6%;font:500 13px/1.3 var(--sans);color:#5d5c55}
+.pf__page{position:relative;aspect-ratio:2/1;background:#fdfdfb;box-shadow:0 0 0 .5px rgb(60 58 50/.25)}
+.pf__pencil{position:absolute;box-shadow:inset 0 0 0 .7px rgb(110 108 100/.55);background:repeating-linear-gradient(135deg,transparent 0 5px,rgb(110 108 100/.12) 5px 5.7px)}
+.pf__part{position:absolute;background-image:url(img/home-desktop.webp);background-repeat:no-repeat;will-change:clip-path,transform}
+.pf__part--words{z-index:2}
+.pf__crop{position:absolute;width:12px;height:12px;border:0 solid #5f5e5a}
+.pf__crop--tl{left:calc(7% - 16px);top:calc(9% - 16px);border-width:0 .8px .8px 0}
+.pf__crop--tr{right:calc(7% - 16px);top:calc(9% - 16px);border-width:0 0 .8px .8px}
+.pf__crop--bl{left:calc(7% - 16px);bottom:calc(11% - 16px);border-width:.8px .8px 0 0}
+.pf__crop--br{right:calc(7% - 16px);bottom:calc(11% - 16px);border-width:.8px 0 0 .8px}
+.pf__rule{position:relative;margin:58px 0 40px}
+.pf__steel{position:relative;height:34px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,rgb(255 255 255/0) 0 2px,rgb(255 255 255/.12) 2px 3px,rgb(0 0 0/0) 3px 7px,rgb(0 0 0/.04) 7px 8px),linear-gradient(180deg,#f7f8f9,#d7dade 30%,#bfc3c8 75%,#8e9399);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(60 64 70/.6),0 .6px .6px var(--contact),3px 7px 9px var(--cast)}
+.pf__ticks{position:absolute;top:0;left:8px;width:calc(100% - 16px);height:14px}
+.pf__nums{position:absolute;inset:15px 8px 0}
+.pf__nums span{position:absolute;left:calc(var(--n)*100%);transform:translateX(-50%);font:600 13px/1.2 var(--sans);color:#24282d;text-shadow:.6px .6px 0 rgb(255 255 255/.8)}
+.pf__nums span:first-child{transform:translateX(2px)}
+.pf__nums span:last-child{transform:translateX(calc(-100% - 2px))}
+.pf__track{position:absolute;inset:0 8px;container-type:inline-size;pointer-events:none}
+.pf__needle{position:absolute;left:-.75px;top:-8px;bottom:-8px;width:1.5px;background:#b3261e;box-shadow:1px 1px 1px rgb(0 0 0/.25)}
+.pf__slide{position:absolute;left:-7px;width:14px;height:19px;transform:translateX(calc(var(--at,0)*100cqw))}
+.pf__slide i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,#fff1c2,#d9ad52 35%,#a77a2a 80%,#7a5518);
+  box-shadow:inset 0 1px 0 rgb(255 248 220/.9),inset 0 -1px 0 rgb(80 50 10/.6)}
+.pf__slide::before{content:"";position:absolute;inset:3px -2px -3px 2px;background:var(--cast);filter:blur(3px);z-index:-1}
+.pf__slide i::after{content:"";position:absolute;left:6.25px;top:2px;bottom:2px;width:1.5px;background:#b3261e}
+.pf__slide--before{top:-21px}.pf__slide--before i{clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.pf__slide--after{bottom:-21px}.pf__slide--after i{clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.pf__slide b{position:absolute;right:calc(100% + 8px);white-space:nowrap;font:500 13px/19px var(--sans);color:var(--muted)}
+.pf__slide--after b{right:auto;left:calc(100% + 8px);color:var(--ink)}
+.pf__cap{margin-top:14px}
+@media (max-width:760px){.pf__desk{gap:3%}.pf__sheet{padding:8% 6% 16%}}

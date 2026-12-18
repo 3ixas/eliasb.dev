@@ -1,0 +1,13 @@
+/* Board 7, two staff passes. White plastic keeps its colour in dark. */
+.ps{position:relative;height:300px}
+.ps__card{position:absolute;left:4%;top:10px;width:180px;height:250px;border-radius:12px;padding:46px 18px 18px;display:flex;flex-direction:column;gap:4px;will-change:transform;
+  background:linear-gradient(140deg,#ffffff,#f1f1ee 55%,#e4e4e0);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(0 0 0/.12),0 .6px .8px var(--contact),4px 9px 12px var(--cast),10px 24px 34px var(--cast-far)}
+.ps__slot{position:absolute;left:50%;top:12px;width:40px;height:8px;transform:translateX(-50%);border-radius:5px;background:var(--page);box-shadow:inset 0 1.5px 2px rgb(0 0 0/.35)}
+.ps__band{position:absolute;left:0;right:0;top:32px;height:6px}
+.ps__card--km .ps__band{background:#5f6b7a}
+.ps__card--op .ps__band{background:#006765}
+.ps__who{margin-top:auto;font:500 19px/1.2 var(--serif);color:#141416}
+.ps__when{font:400 13px/1.3 var(--sans);color:#55554f}
+.ps__bar{height:22px;margin-top:12px;background:repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 3px,#222 3px 5px,transparent 5px 6px,#222 6px 7px,transparent 7px 10px);opacity:.75}
+.ps{margin-bottom:30px}
+@media (max-width:760px){.ps{height:350px}}

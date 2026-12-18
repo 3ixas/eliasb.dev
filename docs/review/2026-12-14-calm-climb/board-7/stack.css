@@ -1,0 +1,21 @@
+/* Board 7, the role as a cutaway. The layers keep their own colours in dark; the shadows are the ground's. */
+.st{position:relative}
+.st__art{display:block;width:100%;height:auto;overflow:visible}
+.st__art g{transform-box:view-box}
+.st__layer{will-change:transform}
+.st__pull{transition:transform .5s var(--out)}
+.st__layer[data-out] .st__pull{transform:translate(-52px,30px)}
+.st__layer[data-out] .st__onto{opacity:0!important}
+:root[data-theme=dark] .st__shade{fill:#000}
+.st__names li{position:absolute;left:var(--x);top:var(--y);transform:translateY(-50%);max-width:calc(100% - var(--x))}
+.st__name{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;text-align:left;font:500 14px/1.3 var(--sans);color:var(--ink);opacity:var(--names,1)}
+.st__name::before{content:"";flex:none;width:22px;height:1px;background:var(--muted)}
+.st__name[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.st__pull{transition:none}}
+@media (max-width:760px){.st__name{font-size:13px}.st__name::before{width:12px}}
+.st__art{pointer-events:none}
+:root[data-theme=dark] .st__layer[data-k=db] .st__pull{filter:brightness(1.35)}
+@media (max-width:760px){
+  .st__names{display:flex;flex-direction:column;margin-top:8px}
+  .st__names li{position:static;transform:none;max-width:none}
+}

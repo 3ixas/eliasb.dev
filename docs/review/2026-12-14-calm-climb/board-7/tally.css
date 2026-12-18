@@ -1,0 +1,4 @@
+/* Board 7, the tally pad. Paper and pencil keep their colours in dark. */
+.ty__art{display:block;width:min(100%,460px);height:auto;overflow:visible;margin-left:6%}
+.ty__pad{transform-box:fill-box;transform-origin:50% 50%;will-change:transform}
+@media (max-width:760px){.ty__art{margin:0 auto}}

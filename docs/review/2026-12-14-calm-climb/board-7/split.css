@@ -1,0 +1,25 @@
+/* Board 7, the split test. Prints, tape and pencil keep their colours in dark. */
+.sp{position:relative;padding-top:8px}
+.sp__desk{display:grid;grid-template-columns:1fr 1fr;gap:5%;width:70%}
+.sp__col{position:relative}
+.sp__col--b{transform:translate(calc(var(--go,0)*var(--tox,0px)),calc(var(--go,0)*var(--toy,0px))) scale(calc(1 - var(--go,0)*.28));transform-origin:50% 0;z-index:2}
+.sp__col--b .sp__print{transform:translateY(calc(var(--in,0)*50px)) rotate(calc(1deg + var(--in,0)*5deg))}
+.sp__print{position:relative;padding:6% 6% 15%;background:#fbfaf6;box-shadow:0 .5px .6px var(--contact),2px 5px 7px var(--cast),6px 16px 24px var(--cast-far);will-change:transform}
+.sp__page{position:relative;aspect-ratio:1440/900;background:url(img/dry-amd-treatment.webp) 0 0/100% 100%}
+/* B: the callback form cut from the foot of the page and pasted higher. */
+.sp__paste{position:absolute;left:17.3%;top:55%;width:65.4%;height:24%;background:url(img/dry-amd-treatment.webp) 26.5% 100%/152.9% 416.7% no-repeat;box-shadow:0 .6px 1.2px rgb(0 0 0/.35),1px 2px 3px rgb(0 0 0/.18)}
+.sp__tape{position:absolute;width:13%;height:7%;background:rgb(244 238 214/.72);box-shadow:0 0 0 .5px rgb(150 140 110/.35)}
+.sp__tape--1{left:13%;top:52.5%;transform:rotate(-14deg)}
+.sp__tape--2{left:76%;top:76%;transform:rotate(-12deg)}
+.sp__letter{position:absolute;left:6%;bottom:3%;font:600 15px/1 var(--sans);color:#2b2a27}
+.sp__tally{display:block;width:60%;margin:16px 0 0 4%;overflow:visible}
+.sp__ring{position:absolute;left:-2%;bottom:-12px;width:70%;height:44px;overflow:visible}
+.sp__pile{position:absolute;right:0;top:14%;width:22%;aspect-ratio:3/2.4}
+.sp__pile i{position:absolute;inset:0;background:#f8f7f2;box-shadow:0 .5px .6px var(--contact),2px 4px 6px var(--cast)}
+.sp__pile i:nth-child(1){transform:rotate(-4deg) translate(-3px,6px)}
+.sp__pile i:nth-child(2){transform:rotate(3deg) translate(2px,3px)}
+.sp__pile i:nth-child(3){transform:rotate(-1deg);background:linear-gradient(#fbfaf6,#fbfaf6) 10% 14%/80% 6% no-repeat,#f8f7f2;background-image:repeating-linear-gradient(transparent 0 9px,rgb(110 108 100/.25) 9px 10px)}
+.sp .again{margin-top:30px}
+.sp__cap{margin-top:12px}
+@media (max-width:760px){.sp__desk{width:74%}}
+:root[data-theme=dark] .sp__tally g{stroke:#b9b8b1}
