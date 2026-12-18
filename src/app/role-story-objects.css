@@ -327,7 +327,8 @@
     grid-column: 1 / 13;
     grid-template-columns: subgrid;
     row-gap: clamp(88px, 9vw, 128px);
-    margin-top: 40px;
+    /* The first row straight under its heading, as any section's first words are; the rows keep the board's room between them. */
+    margin-top: 0;
   }
   :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision {
     display: grid;
