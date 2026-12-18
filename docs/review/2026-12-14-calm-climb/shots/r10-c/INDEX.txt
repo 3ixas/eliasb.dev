@@ -1,0 +1,4 @@
+Run 40 contact sheets (Threshold under ?v=1):
+contact-states-<w>-<theme>.jpg: top (jar), receipts at 3-bed, a stamp mid-press, short answer inked, Move now inked, Basel's 13 weeks laid, the folder, the plain next line.
+contact-arrival-<w>-<theme>.jpg: receipts, stamps, deposit, five scroll steps each.
+threshold-rest-rm-*.jpg: whole page at rest, reduced motion.
