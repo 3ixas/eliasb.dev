@@ -8,7 +8,7 @@
  * without script and with reduced motion it is not written, and every part reads 1: whole.
  */
 
-:is(.story-sheet, .rs, .fs) {
+:is(.story-sheet, .rs, .fs, .rc, .ph) {
   display: none;
 }
 
@@ -131,16 +131,24 @@
   --inked: clamp(0, calc((var(--a, 1) - 0.68) / 0.27), 1);
   --say: clamp(0, calc((var(--a, 1) - 0.55) / 0.35), 1);
   display: block;
-  /* After the decisions, where `main`'s flag scene stands, and as wide. */
-  grid-column: 5 / 13;
-  justify-self: end;
-  width: 100%;
-  max-width: 720px;
   min-width: 0;
   margin: 0;
 }
+/* The plate and the strip side by side, as one drawing; on a phone the plate larger, over the strip (below). */
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj {
   position: relative;
+  display: flex;
+  align-items: center;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.fs__plateBox, .fs__stripBox) {
+  position: relative;
+  min-width: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__plateBox {
+  flex: 0 0 calc(170 / 700 * 100%);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__stripBox {
+  flex: 1 1 0;
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__art {
   display: block;
@@ -209,7 +217,7 @@
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab {
   position: absolute;
-  left: 49%;
+  left: 32.6%;
   color: #5d5c55;
   font: 500 13px/1.3 var(--sans);
   white-space: nowrap;
@@ -217,11 +225,11 @@
   opacity: var(--say);
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab--live {
-  top: 26%;
+  top: 22.3%;
   transform: translateY(-100%);
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab--new {
-  top: 74%;
+  top: 77.7%;
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj:not([data-on]) .fs__lab--live,
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj[data-on] .fs__lab--new {
@@ -229,11 +237,11 @@
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__switch {
   position: absolute;
-  top: 20%;
-  left: 2.6%;
-  width: 17.4%;
+  top: 8%;
+  left: 10.6%;
+  width: 71.8%;
   min-width: 44px;
-  height: 65.3%;
+  height: 78.4%;
   min-height: 44px;
   margin: 0;
   padding: 0;
@@ -251,8 +259,8 @@
   position: absolute;
   /* Under the plate's shadow, on the ground, so it reads at AA on either. */
   top: calc(100% + 2px);
-  left: 2.6%;
-  width: 17.4%;
+  left: 10.6%;
+  width: 71.8%;
   color: var(--muted);
   font: 400 13px/1.3 var(--sans);
   text-align: center;
@@ -260,14 +268,14 @@
   opacity: var(--say);
 }
 :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
-  margin: 30px 0 0 23%;
+  margin: 30px 0 0 calc(170 / 700 * 100%);
   color: var(--ink);
   font: italic 400 18px/1.4 var(--serif);
   opacity: var(--say);
 }
 
 @media (max-width: 1024.98px) {
-  :root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rs, .fs) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
     grid-column: 1 / -1;
   }
   :root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
@@ -275,17 +283,23 @@
   }
 }
 @media (max-width: 719.98px) {
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab {
-    left: 34%;
+  /* The plate large enough to read as a switch, the strip full width under it. */
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__plateBox {
+    flex: none;
+    width: 46%;
+    margin-bottom: 30px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__stripBox {
+    flex: none;
+    width: 100%;
   }
   /* The count under the ticks' end, clear of them, where the strip is narrow. */
   :root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--count {
     top: 89%;
-  }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
-    left: 0;
-    width: auto;
-    text-align: left;
   }
   :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
     margin: 30px 0 0;
@@ -295,5 +309,369 @@
 @media (forced-colors: active) {
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__switch {
     border: 1px solid ButtonText;
+  }
+}
+
+/* ---- The decisions: each in a row of its own beside its object (run 36) ---- */
+
+@media (min-width: 1025px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__prose--decisions {
+    display: grid;
+    grid-column: 1 / 13;
+    grid-template-columns: subgrid;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__prose--decisions > :not(ul) {
+    grid-column: 2 / 8;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__prose--decisions > ul {
+    grid-column: 1 / 13;
+    grid-template-columns: subgrid;
+    row-gap: clamp(88px, 9vw, 128px);
+    margin-top: 40px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision {
+    display: grid;
+    grid-column: 1 / 13;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision > * {
+    grid-row: 1;
+  }
+  /* Words left and the object right, then the other way, then back, as the board lays them. */
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision:nth-child(odd) > .essay__words {
+    grid-column: 2 / 6;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision:nth-child(odd) > figure {
+    grid-column: 6 / 13;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision:nth-child(even) > figure {
+    grid-column: 1 / 8;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision:nth-child(even) > .essay__words {
+    grid-column: 9 / 13;
+  }
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision {
+  max-width: none;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .essay__words {
+  display: block;
+  max-width: 34em;
+}
+@media (max-width: 1024.98px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__prose--decisions > ul {
+    gap: 72px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .essay__decision > figure {
+    margin-top: 32px;
+  }
+}
+
+/* ---- Run again under an object, and the clock it runs from ---- */
+
+@property --run {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes story-run {
+  from {
+    --run: 0;
+  }
+  to {
+    --run: 1;
+  }
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .ph) .plate__again {
+  min-height: 44px;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .ph) .plate__again:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] [data-replay][data-run] {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ---- The records: ten cards tied by thread, checked along it ---- */
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__obj {
+  --p: var(--a, 1);
+  --tie: clamp(0, calc((var(--p) - 0.42) / 0.2), 1);
+  --chk: clamp(0, calc((var(--p) - 0.62) / 0.3), 1);
+  --ringed: clamp(0, calc((var(--p) - 0.9) / 0.1), 1);
+  position: relative;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__obj[data-run] {
+  --chk: clamp(0, calc(var(--run) / 0.8), 1);
+  --ringed: clamp(0, calc((var(--run) - 0.8) / 0.2), 1);
+  animation: story-run 2.6s linear both;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set {
+  position: relative;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set--narrow {
+  display: none;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__card {
+  --dealt: clamp(0, calc((var(--p) - var(--i) * 0.035) / 0.25), 1);
+  --eased: calc(var(--dealt) * (2 - var(--dealt)));
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--fx) + (var(--x) - var(--fx)) * var(--eased)), calc(var(--fy) + (var(--y) - var(--fy)) * var(--eased))) rotate(calc(var(--r) - (1 - var(--eased)) * 14deg));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__cast {
+  fill: light-dark(rgb(30 22 8 / 0.22), rgb(0 0 0 / 0.55));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__n {
+  fill: #5b5548;
+  font: 600 13px var(--sans);
+  letter-spacing: 0.04em;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__threads {
+  clip-path: inset(-20px calc((1 - var(--tie)) * 100%) -20px -20px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__tick {
+  clip-path: inset(-6px calc((1 - clamp(0, calc(var(--chk) * 9 - var(--k)), 1)) * 100%) -6px -6px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__ring {
+  clip-path: inset(-8px calc((1 - var(--ringed)) * 100%) -8px -8px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__lab {
+  position: absolute;
+  transform: translateX(-50%);
+  color: light-dark(#b0352a, #ff8a78);
+  font: italic 500 16px/1.2 var(--serif);
+  white-space: nowrap;
+  opacity: var(--ringed);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__again {
+  margin-top: 20px;
+}
+:root[data-v="1"] body [data-role-story="bnp-paribas"] .rc .rc__cap {
+  margin-top: 14px;
+  color: var(--muted);
+  font: 400 13px/1.4 var(--sans);
+}
+@media (max-width: 719.98px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set--wide {
+    display: none;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set--narrow {
+    display: block;
+  }
+}
+
+/* ---- The phases: a wooden tray of five roll-top bays, and a slip that passes through ---- */
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj {
+  --p: var(--a, 1);
+  --t: calc(clamp(0, calc((var(--p) - 0.2) / 0.8), 1) * 6);
+  --up: clamp(0, calc(var(--p) / 0.22), 1);
+  --u0: clamp(0, calc((var(--t) - 0.45) / 0.55), 1);
+  --u1: clamp(0, calc((var(--t) - 1.45) / 0.55), 1);
+  --u2: clamp(0, calc((var(--t) - 2.45) / 0.55), 1);
+  --u3: clamp(0, calc((var(--t) - 3.45) / 0.55), 1);
+  --u4: clamp(0, calc((var(--t) - 4.45) / 0.55), 1);
+  --u5: clamp(0, calc((var(--t) - 5.45) / 0.55), 1);
+  /* The slip's way: where it starts, then each step's move, across and down (wide here; a phone's below). */
+  --col: calc((100cqw - 68px) / 5);
+  --well: calc(var(--col) * 130 / 96);
+  --inbay: calc(14px + var(--well) / 2 - 75px);
+  --below: calc(var(--well) + 110px);
+  --x0: calc(14px + var(--col) / 2 - 58px);
+  --y0: var(--below);
+  --dx0: 10px;
+  --dy0: calc(var(--inbay) - var(--below));
+  --dx: calc(var(--col) + 10px);
+  --dy: 0px;
+  --dx5: 10px;
+  --dy5: calc(var(--below) - var(--inbay));
+  position: relative;
+  container-type: inline-size;
+  padding-bottom: 186px;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj[data-run] {
+  --t: calc(var(--run) * 6);
+  animation: story-run 4.2s linear both;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__tray {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(91deg, rgb(90 52 20 / 0) 0 7px, rgb(90 52 20 / 0.07) 7px 8px, rgb(90 52 20 / 0) 8px 19px, rgb(255 230 190 / 0.08) 19px 21px),
+    linear-gradient(180deg, #d9ae78, #c4925a 40%, #b07c45);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgb(255 236 200 / 0.65),
+    inset -1.5px -2px 0 rgb(80 45 15 / 0.45),
+    0 0.6px 0.8px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.6)),
+    5px 12px 16px light-dark(rgb(30 22 8 / 0.16), rgb(0 0 0 / 0.45)),
+    14px 30px 40px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.4));
+  transform: translateY(calc((1 - var(--up) * (2 - var(--up))) * 60px));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__bay {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__well {
+  position: relative;
+  aspect-ratio: 96 / 130;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #5e3c1d, #7a5129 60%, #8b5e31);
+  box-shadow:
+    inset 5px 7px 10px rgb(20 10 2 / 0.6),
+    inset -1px -1px 0 rgb(255 220 170 / 0.35);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__shutter {
+  --open: clamp(0, calc(1 - max(var(--t) - var(--i) - 0.15, var(--i) + 0.15 - var(--t)) * 1.8), 1);
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, #e2bb86 0 9px, #c9975e 9px 10.5px, #f1d3a6 10.5px 11.5px), #d6a96f;
+  box-shadow:
+    inset 0 -3px 4px rgb(60 30 5 / 0.35),
+    0 3px 6px rgb(30 15 2 / 0.5);
+  transform: translateY(calc(var(--open) * -100%));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__pull {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  width: 26px;
+  height: 7px;
+  margin-left: -13px;
+  border-radius: 4px;
+  background: linear-gradient(#f6dfa4, #b48a3e 60%, #7d5a20);
+  box-shadow: 1px 2px 2px rgb(40 20 0 / 0.5);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: linear-gradient(#fbf6e8, #efe6cf);
+  box-shadow:
+    0 0 0 2px #c6a15a,
+    0 0 0 3px #7d5a20,
+    1px 2px 3px 2px rgb(60 30 5 / 0.45);
+  color: #2b2418;
+  font: 500 13px/1.25 var(--sans);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label b {
+  color: #0b6a45;
+  font-weight: 700;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  aspect-ratio: 96 / 150;
+  filter: drop-shadow(0 0.5px 0.6px rgb(30 20 10 / 0.4)) drop-shadow(4px 8px 7px rgb(30 20 10 / 0.35));
+  transform: translate(
+      calc(var(--x0) + var(--dx0) * var(--u0) * (2 - var(--u0)) + var(--dx) * (var(--u1) * (2 - var(--u1)) + var(--u2) * (2 - var(--u2)) + var(--u3) * (2 - var(--u3)) + var(--u4) * (2 - var(--u4))) + var(--dx5) * var(--u5) * (2 - var(--u5))),
+      calc(var(--y0) + var(--dy0) * var(--u0) * (2 - var(--u0)) + var(--dy) * (var(--u1) * (2 - var(--u1)) + var(--u2) * (2 - var(--u2)) + var(--u3) * (2 - var(--u3)) + var(--u4) * (2 - var(--u4))) + var(--dy5) * var(--u5) * (2 - var(--u5)))
+    )
+    rotate(-2deg);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slipart {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamps {
+  position: absolute;
+  z-index: 1;
+  right: 4%;
+  bottom: 14%;
+  left: 4%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  color: #0b6a45;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamp {
+  clip-path: inset(0 calc((1 - clamp(0, calc((var(--t) - var(--i) + 0.05) / 0.25), 1)) * 100%) 0 0);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamp svg {
+  display: block;
+  width: 100%;
+  transform: rotate(var(--r));
+}
+@media (max-width: 719.98px) {
+  /* A phone: the bays down the tray, short enough that the slip is through them while the tray is still in the window. */
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj {
+    --x0: 230px;
+    --y0: 5.5px;
+    --dx0: -214px;
+    --dy0: 0px;
+    --dx: 0px;
+    --dy: 74px;
+    --dx5: 0px;
+    --dy5: 98.5px;
+    padding-bottom: 100px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__tray {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__bay {
+    flex-direction: row;
+    align-items: center;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__well {
+    flex: none;
+    width: 56px;
+    height: 64px;
+    aspect-ratio: auto;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__pull {
+    bottom: 6px;
+    width: 20px;
+    margin-left: -10px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+    flex: 1;
+    height: 44px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slip {
+    width: 52px;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+    border: 1px solid CanvasText;
   }
 }

@@ -29,6 +29,15 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let release = () => {};
   let spot: Element | null = null;
   const asked = new Promise<void>((done) => (release = done));
+  // A press on a control inside the object before its code has come (run 36): kept, and made once the object is live.
+  let pressed: HTMLElement | null = null;
+  let alive = false;
+  const live = () => {
+    alive = true;
+    const control = pressed;
+    pressed = null;
+    if (control?.isConnected) control.click();
+  };
   // Once its code has come, the object hydrates in its turn: one object a quiet moment, nearest the window first.
   const ready = asked.then(fetch).then((part) => new Promise<ComponentType<P>>((show) => inTurn(() => spot, () => show(part))));
 
@@ -37,6 +46,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     // The server waits for the code and renders the object; the browser, while hydrating, waits until it is asked for
     // and its turn comes; on a page drawn in the browser (a client navigation) it waits for the code before the page shows.
     const Shown = shown ?? use(typeof window === "undefined" || !later ? fetch() : ready);
+    useEffect(live, []);
     return <Shown {...props} />;
   }
 
@@ -92,8 +102,16 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       near.observe(here);
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
+      // A click (a press, or Space or Enter on a focused control) lands on markup with no handlers yet: keep it for later.
+      const keep = (event: Event) => {
+        const control = (event.target as Element | null)?.closest<HTMLElement>("button, [role=switch]");
+        if (alive || !control || !here.contains(control)) return;
+        pressed = control;
+        now();
+      };
       here.addEventListener("focusin", now);
       here.addEventListener("pointerdown", now);
+      here.addEventListener("click", keep);
       function stop() {
         near.disconnect();
         far.disconnect();
@@ -102,7 +120,12 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         here!.removeEventListener("focusin", now);
         here!.removeEventListener("pointerdown", now);
       }
-      return stop;
+      // The click is kept until the object is live, whatever stops the others.
+      const unkeep = () => here.removeEventListener("click", keep);
+      return () => {
+        stop();
+        unkeep();
+      };
     }, []);
     return boundary;
   };

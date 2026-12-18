@@ -32,9 +32,10 @@ function Screw({ x, y, turn }: { x: number; y: number; turn: number }) {
   );
 }
 
-function Drawing() {
+/** The plate, its own drawing so a phone can set it larger than the strip beside it. */
+function Plate() {
   return (
-    <svg className="fs__art" viewBox="0 0 700 300" aria-hidden="true" focusable="false">
+    <svg className="fs__art fs__art--plate" viewBox="0 40 170 250" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="fs-plate" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f4f5f6" />
@@ -64,45 +65,6 @@ function Drawing() {
           <feGaussianBlur stdDeviation="3" />
         </filter>
       </defs>
-      <g className="fs__strip">
-        <g transform={`translate(176 34) rotate(.5) scale(${K})`}>
-          <rect className="fs__cast" x="1.5" y="2.6" width="180" height="80" filter="url(#fs-blur)" />
-          <rect className="fs__contact" x=".2" y=".5" width="180" height="80" filter="url(#pl-soft)" />
-          <path d={PAPER} fill="#f7f5ee" />
-          <path d={PAPER} filter="url(#pl-grain)" opacity=".26" />
-          <path d={PAPER} filter="url(#pl-fibre)" opacity=".1" />
-          <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid)" />
-          <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid25)" />
-          <rect x="9" y="9" width="162" height="60" fill="none" stroke="#2f8a6a" strokeOpacity=".34" strokeWidth=".25" />
-          <path d="M180 59Q172 71 163 80L167 80Q174 72 180 64Z" fill="#000" opacity=".1" filter="url(#pl-soft)" />
-          <path d="M180 63Q174 73 165.5 80Q169.4 71.6 171.6 67.4Q175.6 65.2 180 63Z" fill="url(#pl-curl)" />
-          <path d="M0 .25H180" stroke="#fff" strokeOpacity=".85" strokeWidth=".5" />
-          <g className="fs__pencil" fill="none" stroke="#8b8a82" strokeWidth=".42" strokeLinecap="round">
-            <path d={COMMON} />
-            <path d={BRANCH.up} />
-            <path d={BRANCH.down} />
-            {/* The data file, no longer reliably there: drawn dashed on today's path. */}
-            <g transform="translate(87 16.5)" strokeDasharray="1 .8">
-              <path d="M0 0H6.2L9 2.8V11H0Z" fill="#f7f5ee" />
-              <path d="M6.2 0V2.8H9" />
-            </g>
-            {/* The cache, a drum on the new path. */}
-            <g transform="translate(91 58)">
-              <path d="M-5 -4V4A5 1.8 0 0 0 5 4V-4" fill="#f7f5ee" />
-              <ellipse cy="-4" rx="5" ry="1.8" fill="#f7f5ee" />
-              <path d="M-5 0A5 1.8 0 0 0 5 0" />
-            </g>
-          </g>
-          <g className="fs__ink" fill="none" stroke="#0b6a45" strokeWidth=".85" strokeLinecap="round" filter="url(#pl-ink)">
-            <path d={COMMON} />
-            <path className="fs__branch fs__branch--up" d={BRANCH.up} />
-            <path className="fs__branch fs__branch--down" d={BRANCH.down} />
-          </g>
-          <circle cx="12" cy="40" r="1.7" fill="#0b6a45" />
-          <circle cx="168" cy="40" r="2.2" fill="#f7f5ee" stroke="#0b6a45" strokeWidth=".7" />
-          <circle cx="168" cy="40" r=".8" fill="#0b6a45" />
-        </g>
-      </g>
       <g className="fs__plate">
         <rect className="fs__cast" x="26" y="74" width="122" height="196" rx="10" filter="url(#fs-blur)" transform="translate(7 10)" />
         <rect className="fs__contact" x="20" y="64" width="122" height="196" rx="10" filter="url(#pl-soft)" transform="translate(1 2)" />
@@ -142,6 +104,53 @@ function Drawing() {
   );
 }
 
+/** The strip with both paths. */
+function Paths() {
+  return (
+    <svg className="fs__art fs__art--strip" viewBox="170 20 530 260" aria-hidden="true" focusable="false">
+      <g className="fs__strip">
+        <g transform={`translate(176 34) rotate(.5) scale(${K})`}>
+          <rect className="fs__cast" x="1.5" y="2.6" width="180" height="80" filter="url(#pl-soft)" />
+          <rect className="fs__contact" x=".2" y=".5" width="180" height="80" filter="url(#pl-soft)" />
+          <path d={PAPER} fill="#f7f5ee" />
+          <path d={PAPER} filter="url(#pl-grain)" opacity=".26" />
+          <path d={PAPER} filter="url(#pl-fibre)" opacity=".1" />
+          <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid)" />
+          <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid25)" />
+          <rect x="9" y="9" width="162" height="60" fill="none" stroke="#2f8a6a" strokeOpacity=".34" strokeWidth=".25" />
+          <path d="M180 59Q172 71 163 80L167 80Q174 72 180 64Z" fill="#000" opacity=".1" filter="url(#pl-soft)" />
+          <path d="M180 63Q174 73 165.5 80Q169.4 71.6 171.6 67.4Q175.6 65.2 180 63Z" fill="url(#pl-curl)" />
+          <path d="M0 .25H180" stroke="#fff" strokeOpacity=".85" strokeWidth=".5" />
+          <g className="fs__pencil" fill="none" stroke="#8b8a82" strokeWidth=".42" strokeLinecap="round">
+            <path d={COMMON} />
+            <path d={BRANCH.up} />
+            <path d={BRANCH.down} />
+            {/* The data file, no longer reliably there: drawn dashed on today's path. */}
+            <g transform="translate(87 16.5)" strokeDasharray="1 .8">
+              <path d="M0 0H6.2L9 2.8V11H0Z" fill="#f7f5ee" />
+              <path d="M6.2 0V2.8H9" />
+            </g>
+            {/* The cache, a drum on the new path. */}
+            <g transform="translate(91 58)">
+              <path d="M-5 -4V4A5 1.8 0 0 0 5 4V-4" fill="#f7f5ee" />
+              <ellipse cy="-4" rx="5" ry="1.8" fill="#f7f5ee" />
+              <path d="M-5 0A5 1.8 0 0 0 5 0" />
+            </g>
+          </g>
+          <g className="fs__ink" fill="none" stroke="#0b6a45" strokeWidth=".85" strokeLinecap="round" filter="url(#pl-ink)">
+            <path d={COMMON} />
+            <path className="fs__branch fs__branch--up" d={BRANCH.up} />
+            <path className="fs__branch fs__branch--down" d={BRANCH.down} />
+          </g>
+          <circle cx="12" cy="40" r="1.7" fill="#0b6a45" />
+          <circle cx="168" cy="40" r="2.2" fill="#f7f5ee" stroke="#0b6a45" strokeWidth=".7" />
+          <circle cx="168" cy="40" r=".8" fill="#0b6a45" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 /**
  * Off by default, as it shipped. One button, the plate itself: Space and Enter throw it, as a press does; with reduced
  * motion the lever and the ink change without moving. Without script it is the still figure, drawn off.
@@ -158,17 +167,22 @@ export function FlagSwitch({ live, toggled, state, on: onState, said }: { live: 
   };
   return (
     <div className="fs__obj" data-on={on ? "" : undefined}>
-      <Drawing />
-      <span className="fs__lab fs__lab--live" aria-hidden="true">
-        {live}
-      </span>
-      <span className="fs__lab fs__lab--new" id={`${id}-name`}>
-        {toggled}
-      </span>
-      <button type="button" role="switch" className="fs__switch" aria-checked={on} aria-labelledby={`${id}-name`} aria-describedby={`${id}-state`} onClick={flip} />
-      <span className="fs__state" id={`${id}-state`}>
-        {on ? onState : state}
-      </span>
+      <div className="fs__plateBox">
+        <Plate />
+        <button type="button" role="switch" className="fs__switch" aria-checked={on} aria-labelledby={`${id}-name`} aria-describedby={`${id}-state`} onClick={flip} />
+        <span className="fs__state" id={`${id}-state`}>
+          {on ? onState : state}
+        </span>
+      </div>
+      <div className="fs__stripBox">
+        <Paths />
+        <span className="fs__lab fs__lab--live" aria-hidden="true">
+          {live}
+        </span>
+        <span className="fs__lab fs__lab--new" id={`${id}-name`}>
+          {toggled}
+        </span>
+      </div>
       <span className="sr-only" role="status">
         {status}
       </span>

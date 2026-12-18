@@ -20,6 +20,7 @@ import {
 } from "@/components/site/role-story-scenes";
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
 import { FlagObject, RoleStrip, StorySheet } from "@/components/site/story-objects";
+import { PhaseTray, RecordCards } from "@/components/site/story-decisions";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
@@ -35,13 +36,12 @@ const scene = (draw: () => ReactNode): Step => ({ scene: draw });
 /** Each story's chapters and scenes, as the prototypes lay them out. */
 const pages: Record<RoleStorySlug, Step[]> = {
   "bnp-paribas": [
-    // Under the calm variant the strip and the switch beside their words; under `main`'s page, the scenes after them.
+    // Under the calm variant the strip beside its words, and each decision beside its object; under `main`'s page, the scenes after them.
     prose("the-role", "l"),
     scene(RoleStrip),
     scene(SimulationScene),
     prose("the-problems", "r"),
     prose("decisions", "l"),
-    scene(FlagObject),
     scene(FlagScene),
     prose("what-changed", "r"),
     scene(SixScene),
@@ -101,11 +101,18 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
   );
 }
 
+/**
+ * Under the calm variant BNP Paribas's decisions each sit in a row of their own beside their object (board 6, run 36):
+ * the flag's switch, the records and the phase tray. `main`'s page hides the objects, and they leave it once it hydrates.
+ */
+const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = { "bnp-paribas": [FlagObject, RecordCards, PhaseTray] };
+
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
 function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Chapter; side: "l" | "r" }) {
   const { paragraphs, points } = story.sections[chapter];
+  const objects = chapter === "decisions" ? decisionObjects[story.slug] : undefined;
   return (
-    <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
+    <section className={`essay__prose essay__prose--${side}${objects ? " essay__prose--decisions" : ""}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
@@ -116,11 +123,21 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
       ))}
       {points && (
         <ul>
-          {points.map(({ lead, text }) => (
-            <li key={lead}>
-              <strong>{lead}</strong> <Said slug={story.slug} text={text} />
-            </li>
-          ))}
+          {points.map(({ lead, text }, index) => {
+            const Beside = objects?.[index];
+            return Beside ? (
+              <li key={lead} className="essay__decision">
+                <span className="essay__words">
+                  <strong>{lead}</strong> <Said slug={story.slug} text={text} />
+                </span>
+                <Beside />
+              </li>
+            ) : (
+              <li key={lead}>
+                <strong>{lead}</strong> <Said slug={story.slug} text={text} />
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>

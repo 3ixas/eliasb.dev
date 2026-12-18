@@ -1,0 +1,273 @@
+import type { CSSProperties } from "react";
+import { CalmOnly } from "@/components/parts/calm-only";
+import { RecordsAgain, TrayAgain } from "@/components/site/story-deferred";
+import { simulationCopy } from "@/content/stretch/simulation-copy";
+import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
+
+/*
+ * Two of BNP Paribas's decisions as the board draws them (calm climb, board 6 "Take it apart", run 36): the commodity
+ * loader's records as index cards tied by waxed thread, and the phased workflow as a wooden tray of five bays. Both are
+ * drawn on the server and built by the scroll, both ways, from --a (`data-asm="picture"`); Run again under each runs it
+ * once more from its own clock (story-replay.tsx). Without script or with reduced motion they rest finished. Styles in
+ * role-story-objects.css; only under the variant.
+ */
+
+const style = (props: Record<string, string | number>) => props as CSSProperties;
+const { back, skip } = roleStoryScenes["bnp-paribas"];
+const [[, linked], [, caught]] = back.labels;
+
+/* ---- The records ---- */
+
+const CW = 104;
+const CH = 64;
+/** The record the others never reach: tied to nothing. */
+const ORPHAN = 6;
+const LINKS = [
+  [0, 1],
+  [1, 2],
+  [0, 5],
+  [2, 3],
+  [3, 4],
+  [5, 7],
+  [7, 8],
+  [8, 9],
+  [2, 7],
+  [4, 9],
+] as const;
+/** The order the check reaches them: along the threads from the first card. */
+const ORDER = (() => {
+  const seen = [0];
+  for (let at = 0; at < seen.length; at++)
+    for (const [x, y] of LINKS) {
+      const other = x === seen[at] ? y : y === seen[at] ? x : -1;
+      if (other >= 0 && !seen.includes(other)) seen.push(other);
+    }
+  return seen;
+})();
+type Layout = { w: number; h: number; at: (readonly [number, number, number])[]; from: readonly [number, number] };
+const LAYOUTS: Record<"wide" | "narrow", Layout> = {
+  wide: {
+    w: 700,
+    h: 370,
+    at: [
+      [40, 36, -3],
+      [178, 22, 2],
+      [318, 40, -1.5],
+      [456, 26, 3],
+      [586, 46, -2],
+      [62, 186, 2.5],
+      [196, 290, -7],
+      [330, 192, -2],
+      [468, 206, 1.5],
+      [588, 196, -3],
+    ],
+    from: [330, 440],
+  },
+  narrow: {
+    w: 350,
+    h: 640,
+    at: [
+      [24, 20, -3],
+      [208, 30, 2],
+      [212, 126, -2],
+      [206, 222, 1.5],
+      [210, 318, -2],
+      [28, 124, 2],
+      [40, 512, -6],
+      [22, 226, -1.5],
+      [30, 326, 2.5],
+      [204, 420, -1],
+    ],
+    from: [175, 700],
+  },
+};
+
+/** A card's eyelet, where its threads tie, in the drawing's units. */
+function eyelet(layout: Layout, card: number) {
+  const [x, y, r] = layout.at[card];
+  const a = (r * Math.PI) / 180;
+  return [x + (CW / 2) * Math.cos(a) - 9 * Math.sin(a), y + (CW / 2) * Math.sin(a) + 9 * Math.cos(a)] as const;
+}
+
+function Card({ index, at, from }: { index: number; at: Layout["at"][number]; from: Layout["from"] }) {
+  const [x, y, r] = at;
+  return (
+    <g className="rc__card" style={style({ "--x": `${x}px`, "--y": `${y}px`, "--r": `${r}deg`, "--fx": `${from[0] - CW / 2}px`, "--fy": `${from[1]}px`, "--i": index })}>
+      <rect x="2.5" y="5" width={CW} height={CH} rx="2" className="rc__cast" filter="url(#pl-soft)" />
+      <rect width={CW} height={CH} rx="1.6" fill="#f6f1e1" />
+      <rect width={CW} height={CH} rx="1.6" filter="url(#pl-grain)" opacity=".22" />
+      <path d={`M0 .4H${CW}`} stroke="#fff" strokeOpacity=".9" strokeWidth=".8" />
+      <path d={`M4 21H${CW - 4}`} stroke="#d0685a" strokeWidth=".9" />
+      {[0, 1, 2, 3].map((k) => (
+        <path key={k} d={`M6 ${30 + k * 8}H${CW - 6}`} stroke="#8fb3cf" strokeWidth=".7" strokeOpacity=".8" />
+      ))}
+      <text x="8" y="16" className="rc__n">
+        {String(index + 1).padStart(2, "0")}
+      </text>
+      <circle cx={CW / 2} cy="9" r="4.2" fill="url(#rc-brass)" stroke="#6d4f1c" strokeWidth=".6" />
+      <circle cx={CW / 2} cy="9" r="1.9" fill="#3a3326" />
+      <path d={`M${CW / 2 - 2.6} 6.8a3.2 3.2 0 0 1 3.6 -1`} stroke="#fff6d8" strokeWidth=".8" fill="none" />
+      {index !== ORPHAN && (
+        <path
+          className="rc__tick"
+          style={style({ "--k": ORDER.indexOf(index) })}
+          d={`M${CW - 34} 40l7 8 15 -20`}
+          fill="none"
+          stroke="#0b6a45"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#pl-ink)"
+        />
+      )}
+    </g>
+  );
+}
+
+function Records({ mode }: { mode: keyof typeof LAYOUTS }) {
+  const layout = LAYOUTS[mode];
+  const threads = LINKS.map(([a, b]) => {
+    const [x1, y1] = eyelet(layout, a);
+    const [x2, y2] = eyelet(layout, b);
+    const sag = Math.max(14, Math.hypot(x2 - x1, y2 - y1) * 0.12);
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2 + sag).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }).join("");
+  const [ox, oy, or] = layout.at[ORPHAN];
+  const label = mode === "wide" ? { left: ((ox + CW + 120) / layout.w) * 100, top: ((oy + CH / 2 - 8) / layout.h) * 100 } : { left: ((ox + CW / 2) / layout.w) * 100, top: ((oy + CH + 40) / layout.h) * 100 };
+  return (
+    <div className={`rc__set rc__set--${mode}`}>
+      <svg className="rc__art" viewBox={`0 0 ${layout.w} ${layout.h}`} aria-hidden="true" focusable="false">
+        {layout.at.map((at, index) => (
+          <Card key={index} index={index} at={at} from={layout.from} />
+        ))}
+        <g className="rc__threads" fill="none" strokeLinecap="round">
+          <path d={threads} stroke="#000" strokeOpacity=".25" strokeWidth="2" transform="translate(2 3)" filter="url(#pl-soft)" />
+          <path d={threads} stroke="#9c4430" strokeWidth="1.7" />
+          <path d={threads} stroke="#e7a18c" strokeWidth=".5" strokeOpacity=".8" transform="translate(-.3 -.4)" />
+        </g>
+        <g transform={`translate(${ox + CW / 2} ${oy + CH / 2}) rotate(${or})`}>
+          <path
+            className="rc__ring"
+            d="M-66 4C-68 -26 -30 -44 8 -42C48 -40 70 -22 68 2C66 30 30 46 -6 44C-40 42 -64 28 -66 4C-65 -8 -60 -16 -54 -22"
+            fill="none"
+            stroke="#c0392b"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            filter="url(#pl-ink)"
+          />
+        </g>
+      </svg>
+      <span className="rc__lab" aria-hidden="true" style={{ left: `${label.left.toFixed(1)}%`, top: `${label.top.toFixed(1)}%` }}>
+        {caught}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The commodity loader's ten file types as ten index cards, ruled, a red head line, a brass eyelet, tied by waxed thread
+ * where one record links to another; card 07 is tied to nothing. Scroll deals the cards, ties the threads and runs the
+ * check, which ticks each card it reaches along the threads and rings 07: caught on load.
+ */
+export function RecordCards() {
+  return (
+    <CalmOnly>
+      <figure className="rc" data-asm="picture" data-picture="">
+        <div className="rc__obj" data-replay="" role="img" aria-label={`${back.labels[0][0]}: ${linked}. ${back.labels[1][0]}, ${caught}.`}>
+          <svg className="rc__defs" aria-hidden="true" focusable="false">
+            <radialGradient id="rc-brass" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stopColor="#fff2c4" />
+              <stop offset=".35" stopColor="#d6a84a" />
+              <stop offset=".8" stopColor="#8a6424" />
+              <stop offset="1" stopColor="#5b3f12" />
+            </radialGradient>
+          </svg>
+          <Records mode="wide" />
+          <Records mode="narrow" />
+        </div>
+        <RecordsAgain className="rc__again" label={`${simulationCopy.again}: check the links`} ms={2600} />
+        <figcaption className="rc__cap">{linked}</figcaption>
+      </figure>
+    </CalmOnly>
+  );
+}
+
+/* ---- The phases ---- */
+
+/** The stages as the tray's labels: the story's own words, without their article. */
+const STAGES = skip.phases.map((phase) => phase.replace(/^a /, ""));
+const TILT = [-9, 6, -3, 12, -14];
+
+/** A stage's stamp: a ringed, milled seal with its number, drawn. */
+function Stamp({ n }: { n: number }) {
+  const mill = Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2;
+    return `M${(Math.cos(a) * 8.2).toFixed(2)} ${(Math.sin(a) * 8.2).toFixed(2)}L${(Math.cos(a) * 9.6).toFixed(2)} ${(Math.sin(a) * 9.6).toFixed(2)}`;
+  }).join("");
+  return (
+    <svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false">
+      <g filter="url(#pl-ink)" fill="none" stroke="currentColor">
+        <circle r="10.4" strokeWidth="1.5" />
+        <circle r="7.4" strokeWidth=".6" />
+        <path d={mill} strokeWidth=".55" />
+        <text x="0" y="3.4" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9.5" fontWeight="600">
+          {n}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/** A slip of the plotter sheet: grid, a few faint paths, the level. */
+function Slip() {
+  return (
+    <svg className="ph__slipart" viewBox="0 0 96 150" aria-hidden="true" focusable="false">
+      <rect width="96" height="150" fill="#f7f5ee" />
+      <rect width="96" height="150" filter="url(#pl-grain)" opacity=".26" />
+      <rect x="6" y="6" width="84" height="138" fill="url(#pl-grid)" />
+      <path d="M10 40C24 34 30 46 44 30S70 40 86 22M10 40C26 44 36 34 50 48S74 44 86 56M10 40C22 40 40 36 54 40S76 36 86 38" fill="none" stroke="#0b6a45" strokeOpacity=".4" strokeWidth=".7" />
+      <path d="M6 40H86" stroke="#06120d" strokeOpacity=".5" strokeWidth=".4" strokeDasharray="1.4 1" />
+    </svg>
+  );
+}
+
+/**
+ * The phased workflow as a wooden tray of five roll-top bays, each with a brass label, and the work as a slip of the
+ * plotter sheet. The slip passes through the bays in order; only the bay it is in stands open, and each stamps its
+ * number on it. Scroll carries it, both ways; Run again carries it by hand.
+ */
+export function PhaseTray() {
+  return (
+    <CalmOnly>
+      <figure className="ph" data-asm="picture" data-picture="">
+        <div className="ph__obj" data-replay="" role="img" aria-label={skip.said}>
+          <div className="ph__tray">
+            {STAGES.map((stage, i) => (
+              <div key={stage} className="ph__bay" style={style({ "--i": i + 1 })}>
+                <div className="ph__well">
+                  <div className="ph__shutter">
+                    <span className="ph__pull" />
+                  </div>
+                </div>
+                <span className="ph__label">
+                  <b>{i + 1}</b> {stage}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="ph__slip">
+            <Slip />
+            <div className="ph__stamps">
+              {STAGES.map((stage, i) => (
+                <span key={stage} className="ph__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
+                  <Stamp n={i + 1} />
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <TrayAgain className="ph__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
+      </figure>
+    </CalmOnly>
+  );
+}
