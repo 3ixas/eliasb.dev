@@ -279,3 +279,5 @@ Board: https://claude.ai/artifact/KfzmxxZnuuEjSUBu152mRW (private; brief `briefs
 - **Lead's view:** A is the stronger, and the switch is its best object. Weakest: the steel rules' green tape (flat, the least physical), the role strip's small paths, the tray's slip finishing late on a phone. The sheet keeps its "Illustrative." caption from the live page; Elias asked for the big stamp to go, and whether the caption stays is his call.
 
 **Asked of Elias:** A or B, by question dialog.
+
+**Answered (Elias, 18 December 2026, by question dialog):** "Take it apart". Built under `?v=1` in three runs: 35 the sheet, the role strip and the flag switch; 36 the records and the phase tray; 37 what changed (the steel rules drawn again, more physical), the certificate and the joins.
