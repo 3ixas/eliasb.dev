@@ -1,0 +1,3 @@
+Run 39, Optegra's story under ?v=1 (commit 3732c3a, v1 build), reduced motion.
+contact-<width>-<theme>.jpg: rows are Optegra's passes, ticket rail, split test and rules, then Joveen's cutaway and catalogue; columns are --a at 0, 0.25, 0.5, 0.75, 1.
+optegra-rest-rm-1432.jpg (light) and optegra-rest-rm-390.jpg (dark): the whole page at rest.
