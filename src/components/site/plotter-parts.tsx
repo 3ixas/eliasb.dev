@@ -356,3 +356,14 @@ export function PlotterBack() {
     </div>
   );
 }
+
+/** The plotter sheet's parts, drawn on the server so its script carries none of them: the homepage's and the Role story's. */
+export const sheetArt = {
+  paper: <SheetPaper />,
+  clip: <BulldogClip />,
+  beam: <CalliperBeam />,
+  high: <CalliperJaw end="high" />,
+  low: <CalliperJaw end="low" />,
+  rail: <PlotterRail />,
+  pen: <PlotterPen />,
+};

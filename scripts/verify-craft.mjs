@@ -72,6 +72,7 @@ const motionTransitions = [
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
   [':root[data-v="1"] body .headed__parts > li > :is(h3, p, a)', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
+  ['.fs__branch', "BNP Paribas's Role story's flag: the ink leaves one path and runs the other as the switch is thrown (calm climb)"],
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
   ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],

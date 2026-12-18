@@ -1,0 +1,288 @@
+/*
+ * Calm climb, board 6 "Take it apart" (run 35): BNP Paribas's Role story under the variant, its objects in
+ * story-objects.tsx and flag-switch.tsx. The opening is the homepage's plotter sheet (plotter.css draws it), the role a
+ * strip torn from it, the flag a switch on a steel plate beside the strip it switches. Only under the variant; under
+ * `main`'s page none of them shows and the story is `main`'s exactly.
+ *
+ * The strip and the switch build from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`);
+ * without script and with reduced motion it is not written, and every part reads 1: whole.
+ */
+
+:is(.story-sheet, .rs, .fs) {
+  display: none;
+}
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] {
+  /* One light, high at the upper left, as the homepage's objects take it. */
+  --story-shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
+    drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
+}
+
+/* ---- The opening: the words beside the sheet, the pass not shown ---- */
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.story-open__rail, .scene--sim, .scene--flag) {
+  display: none;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet {
+  --shade: var(--story-shade);
+  display: block;
+  min-width: 0;
+  /* The wall of pins the homepage's build stands up lies past the sheet's right edge; whole and still, it is never stood up here. */
+  overflow-x: clip;
+  padding-top: 18px;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__paper {
+  position: relative;
+  aspect-ratio: 297 / 210;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__again {
+  display: flex;
+  margin-top: 24px;
+}
+@media (min-width: 1025px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .story-open {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 48px;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .story-open__lede {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1024.98px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .story-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a phone the sheet is cut squarer, as the homepage's is (plotter.css). */
+@media (max-width: 720px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__paper {
+    aspect-ratio: 210 / 236;
+  }
+}
+
+/* ---- The role: the strip, beside its words ---- */
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
+  --lay: clamp(0, calc(var(--a, 1) / 0.45), 1);
+  --draw: clamp(0, calc((var(--a, 1) - 0.3) / 0.65), 1);
+  --tick: clamp(0, calc((var(--a, 1) - 0.55) / 0.45), 1);
+  --say: clamp(0, calc((var(--a, 1) - 0.5) / 0.4), 1);
+  display: block;
+  grid-column: 8 / 13;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__strip {
+  position: relative;
+  aspect-ratio: 230 / 115;
+  transform: translate(calc((1 - var(--lay)) * 60px), calc((1 - var(--lay)) * -24px)) rotate(calc(-1.2deg + (1 - var(--lay)) * -4deg));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__strip > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__paper {
+  filter: var(--story-shade);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__ink {
+  clip-path: inset(-4px calc((1 - var(--draw)) * 100%) -4px -4px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__ticks {
+  clip-path: inset(-4px calc((1 - var(--tick)) * 100%) -4px -4px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab {
+  position: absolute;
+  color: #0b6a45;
+  font: 600 13px/1 var(--sans);
+  letter-spacing: 0.03em;
+  opacity: var(--say);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--cpu {
+  top: 10.4%;
+  left: 2.6%;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--gpu {
+  top: 47%;
+  left: 2.6%;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--count {
+  top: 83%;
+  right: 4%;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---- The flag: the switch on its plate beside the strip it switches ---- */
+
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs {
+  --slide: clamp(0, calc(var(--a, 1) / 0.4), 1);
+  --rise: clamp(0, calc((var(--a, 1) - 0.12) / 0.38), 1);
+  --pencil: clamp(0, calc((var(--a, 1) - 0.4) / 0.32), 1);
+  --inked: clamp(0, calc((var(--a, 1) - 0.68) / 0.27), 1);
+  --say: clamp(0, calc((var(--a, 1) - 0.55) / 0.35), 1);
+  display: block;
+  grid-column: 8 / 13;
+  align-self: start;
+  min-width: 0;
+  margin: 64px 0 0;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj {
+  position: relative;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__art g {
+  transform-box: view-box;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__cast {
+  fill: light-dark(rgb(30 22 8 / 0.2), rgb(0 0 0 / 0.55));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__contact {
+  fill: light-dark(rgb(30 22 8 / 0.28), rgb(0 0 0 / 0.6));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__strip {
+  transform: translate(calc((1 - var(--slide)) * 90px), calc((1 - var(--slide)) * 14px)) rotate(calc((1 - var(--slide)) * 3deg));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__plate {
+  transform: translateY(calc((1 - var(--rise)) * 70px));
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__pencil {
+  clip-path: inset(-4px calc((1 - var(--pencil)) * 100%) -4px -4px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__ink {
+  clip-path: inset(-4px calc((1 - var(--inked)) * 100%) -4px -4px);
+}
+/* The lever: up, off, where it rests; thrown, it flips through upright and its ball travels with the tip. */
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__flip {
+  transform-origin: 0 0;
+  transform: scaleY(1);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__tip {
+  transform: translateY(-58.5px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] [data-on] .fs__flip {
+  transform: scaleY(-1);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] [data-on] .fs__tip {
+  transform: translateY(58.5px);
+}
+/* The ink leaves one branch and runs the other. */
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__branch--up {
+  clip-path: inset(-4px -4px -4px -4px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__branch--down {
+  clip-path: inset(-4px 100% -4px -4px);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] [data-on] .fs__branch--up {
+  clip-path: inset(-4px -4px -4px 100%);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] [data-on] .fs__branch--down {
+  clip-path: inset(-4px -4px -4px -4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] :is(.fs__flip, .fs__tip) {
+    transition: transform 0.24s cubic-bezier(0.7, 0, 0.25, 1.35);
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__branch {
+    transition: clip-path 0.8s var(--out);
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] [data-on] .fs__branch--down {
+    transition-delay: 0.12s;
+  }
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab {
+  position: absolute;
+  left: 49%;
+  color: #5d5c55;
+  font: 500 13px/1.3 var(--sans);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: var(--say);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab--live {
+  top: 26%;
+  transform: translateY(-100%);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab--new {
+  top: 74%;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj:not([data-on]) .fs__lab--live,
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj[data-on] .fs__lab--new {
+  color: #0b6a45;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__switch {
+  position: absolute;
+  top: 20%;
+  left: 2.6%;
+  width: 17.4%;
+  min-width: 44px;
+  height: 65.3%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__switch:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
+  position: absolute;
+  top: 88.5%;
+  left: 2.6%;
+  width: 17.4%;
+  color: var(--muted);
+  font: 400 13px/1.3 var(--sans);
+  text-align: center;
+  white-space: nowrap;
+  opacity: var(--say);
+}
+:root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
+  margin: 22px 0 0 23%;
+  color: var(--ink);
+  font: italic 400 18px/1.4 var(--serif);
+  opacity: var(--say);
+}
+
+@media (max-width: 1024.98px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rs, .fs) {
+    grid-column: 1 / -1;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs {
+    margin-top: 0;
+  }
+}
+@media (max-width: 719.98px) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__lab {
+    left: 34%;
+  }
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
+    left: 0;
+    width: auto;
+    top: 92%;
+    text-align: left;
+  }
+  :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
+    margin: 30px 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__switch {
+    border: 1px solid ButtonText;
+  }
+}

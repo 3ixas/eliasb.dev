@@ -19,6 +19,7 @@ import {
   SixScene,
 } from "@/components/site/role-story-scenes";
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
+import { FlagObject, RoleStrip, StorySheet } from "@/components/site/story-objects";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
@@ -34,10 +35,13 @@ const scene = (draw: () => ReactNode): Step => ({ scene: draw });
 /** Each story's chapters and scenes, as the prototypes lay them out. */
 const pages: Record<RoleStorySlug, Step[]> = {
   "bnp-paribas": [
+    // Under the calm variant the strip and the switch beside their words; under `main`'s page, the scenes after them.
     prose("the-role", "l"),
+    scene(RoleStrip),
     scene(SimulationScene),
     prose("the-problems", "r"),
     prose("decisions", "l"),
+    scene(FlagObject),
     scene(FlagScene),
     prose("what-changed", "r"),
     scene(SixScene),
@@ -159,6 +163,8 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
           <PassLight className="story-open__rail">
             <StaffPass slug={story.slug} lead priority />
           </PassLight>
+          {/* Under the calm variant BNP Paribas's story opens on the homepage's plotter sheet, and its pass is not shown. */}
+          {story.slug === "bnp-paribas" && <StorySheet />}
         </header>
         <div className="essay">
           {pages[story.slug].map((step, index) =>

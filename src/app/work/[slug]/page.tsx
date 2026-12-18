@@ -5,6 +5,7 @@ import "../../story.css";
 import "../../simulation.css";
 import "../../objects.css";
 import "../../role-story.css";
+import "../../role-story-objects.css";
 import "../../story-finds.css";
 import { RoleStoryPage } from "@/components/site/role-story";
 import { pageTitle, siteName } from "@/content/site";

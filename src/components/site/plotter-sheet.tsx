@@ -48,7 +48,7 @@ export type SheetArt = { paper: ReactNode; clip: ReactNode; beam: ReactNode; hig
  *
  * Under a hand the ink is stretched and only drawn again when that would show, and nothing is painted as the page scrolls.
  */
-export function PlotterSheet({ description, art }: { description: string; art: SheetArt }) {
+export function PlotterSheet({ description, art, still = false }: { description: string; art: SheetArt; /** Whole from the first frame, with no build: the Role story's opening, where it is the first thing seen. */ still?: boolean }) {
   const engine = useContext(EngineContext);
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
@@ -72,7 +72,8 @@ export function PlotterSheet({ description, art }: { description: string; art: S
     const ink = find<HTMLCanvasElement>(".sheet__ink");
     const ends = find<HTMLCanvasElement>(".sheet__ends");
     const pins = find<HTMLCanvasElement>(".sheet__pins");
-    const ghost = find<HTMLCanvasElement>(".sheet__ghost");
+    // The run seen through the paper from its back, where the sheet has one to turn to (not on the Role story).
+    const ghost = picture.querySelector<HTMLCanvasElement>(".sheet__ghost");
     const label = find(".sheet__price");
     const taut = find(".sheet__taut");
     const table = find(".sheet__readout");
@@ -130,7 +131,7 @@ export function PlotterSheet({ description, art }: { description: string; art: S
           taut.style.top = `${at(plot.reading.price).toFixed(2)}px`;
         },
         ...LAYERS.flatMap((k) => [() => paintWires(wires[k], plot, k), () => paintShadow(shadows[k], plot, k)]),
-        () => paintInk(ghost, plot),
+        () => ghost && paintInk(ghost, plot),
       ];
       const next = () => {
         if (!alive || mine !== lifting) return;
@@ -252,13 +253,15 @@ export function PlotterSheet({ description, art }: { description: string; art: S
       if (!priced.current) pricePaths(WALKS);
       priced.current = true;
     };
-    const laid = buildSheet(picture, paper, (progress) => {
-      // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-      mark.current?.style.setProperty("--a", progress.toFixed(3));
-      if (progress > 0.6) arrived();
-    });
+    const laid = still
+      ? null
+      : buildSheet(picture, paper, (progress) => {
+          // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
+          mark.current?.style.setProperty("--a", progress.toFixed(3));
+          if (progress > 0.6) arrived();
+        });
     build.current = laid;
-    if (stillness()) arrived();
+    if (still || stillness()) arrived();
 
     const resized = new ResizeObserver(() => {
       plotH = ink.offsetHeight;
@@ -281,9 +284,9 @@ export function PlotterSheet({ description, art }: { description: string; art: S
       engine?.register(null);
       open.current = () => {};
       build.current = null;
-      laid.stop();
+      laid?.stop();
     };
-  }, [engine]);
+  }, [engine, still]);
 
   /* ---- The hand ---- */
 

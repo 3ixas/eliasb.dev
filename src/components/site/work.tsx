@@ -9,7 +9,7 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
-import { BulldogClip, CalliperBeam, CalliperJaw, PlotterBack, PlotterDefs, PlotterPen, PlotterRail, SheetPaper } from "@/components/site/plotter-parts";
+import { PlotterBack, PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
 import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { Lightbox, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
 import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-lens-parts";
@@ -72,17 +72,6 @@ function Pair({ before, after, draw }: { before: { name: string; value: string }
 }
 
 /* ---- BNP Paribas ---- */
-
-/** The plotter sheet's parts, drawn here so its script carries none of them. */
-const sheetArt = {
-  paper: <SheetPaper />,
-  clip: <BulldogClip />,
-  beam: <CalliperBeam />,
-  high: <CalliperJaw end="high" />,
-  low: <CalliperJaw end="low" />,
-  rail: <PlotterRail />,
-  pen: <PlotterPen />,
-};
 
 function BnpPlate() {
   const [pricer, load] = bnp.comparisons;
