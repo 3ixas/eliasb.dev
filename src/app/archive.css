@@ -989,3 +989,135 @@
     transition: none;
   }
 }
+
+/* ---- 6. The calm variant (?v=1; calm-climb run 43): one with the role stories and the homepage ---- */
+
+/* The title and its note as the role stories' opening: the title step, its weight and leading, the lede's ink. */
+:root[data-v="1"] [data-work-archive] .arc-top {
+  padding-top: clamp(72px, 7.55vw, 108px);
+  margin-bottom: 0;
+}
+:root[data-v="1"] [data-work-archive] .section-heading.arc-h {
+  margin: 8px 0 20px;
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+:root[data-v="1"] [data-work-archive] .arc-note {
+  max-width: 30ch;
+  margin: 0;
+  font-size: var(--type-prose);
+  line-height: 1.4;
+  color: var(--prose);
+}
+/* No year's coloured air behind its tag: the ground is bare. */
+:root[data-v="1"] [data-work-archive] .yr__head::before {
+  content: none;
+}
+/* The year as a quiet label on the strand: the numeral at the prose step in muted on the ground, no card, no tiles. */
+:root[data-v="1"] [data-work-archive] .yr__head,
+:root[data-v="1"] [data-work-archive] .yr:first-of-type .yr__head {
+  padding: 40px 0 32px;
+}
+:root[data-v="1"] [data-work-archive] .yr__swing {
+  padding-top: 0;
+  rotate: none;
+  animation: none;
+}
+:root[data-v="1"] [data-work-archive] .yr__swing::before,
+:root[data-v="1"] [data-work-archive] .yr__swing::after,
+:root[data-v="1"] [data-work-archive] .yr__card::before {
+  content: none;
+}
+:root[data-v="1"] [data-work-archive] .yr__card {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--page);
+  box-shadow: none;
+}
+:root[data-v="1"] [data-work-archive] .yr__n {
+  font-size: var(--type-prose);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+:root[data-v="1"] [data-work-archive] .yr__tiles {
+  display: none;
+}
+/* The rope: one hairline in the strand's grey, not six colours; its knots small and grey; no pin's red head. */
+:root[data-v="1"] [data-work-archive] .tl__ink {
+  stroke: var(--hair-strong);
+  stroke-width: 1.5;
+}
+:root[data-v="1"] [data-work-archive] .tl__bed {
+  stroke-width: 1.5;
+}
+:root[data-v="1"] [data-work-archive] .tl__ties g {
+  --s: var(--hair-strong);
+}
+:root[data-v="1"] [data-work-archive] .tl__ties circle {
+  stroke-width: 1.5;
+}
+:root[data-v="1"] [data-work-archive] .tl__ties line {
+  stroke-width: 1.5;
+}
+:root[data-v="1"] [data-work-archive] :is(.tl__pin, .tl__end) {
+  display: none;
+}
+/* Each project's name, line and link at the homepage's steps; one gap between projects, not two. */
+:root[data-v="1"] [data-work-archive] .tl .plate {
+  margin-bottom: 0;
+}
+:root[data-v="1"] [data-work-archive] .tl .entry,
+:root[data-v="1"] [data-work-archive] .yr__row {
+  margin-bottom: var(--inside-gap);
+}
+:root[data-v="1"] [data-work-archive] .tl .yr > :last-child,
+:root[data-v="1"] [data-work-archive] .tl .yr > .yr__row:last-child > :last-child {
+  margin-bottom: 0;
+}
+:root[data-v="1"] [data-work-archive] .yr__row .plate__name {
+  font-size: var(--type-prose);
+}
+:root[data-v="1"] [data-work-archive] .yr__row .plate__line {
+  font-size: var(--type-prose);
+}
+:root[data-v="1"] [data-work-archive] .arc .plate__meta {
+  font-size: var(--type-small);
+  font-weight: 400;
+}
+/* Narrower, each year is a label on the strand's side at its first project's name, taking no row of its own. */
+@media (max-width: 1024px) {
+  :root[data-v="1"] [data-work-archive] .yr__head,
+  :root[data-v="1"] [data-work-archive] .yr:first-of-type .yr__head {
+    position: absolute;
+    top: var(--yr-at, var(--inside-gap));
+    right: 0;
+    z-index: 2;
+    padding: 0;
+  }
+  :root[data-v="1"] [data-work-archive] .yr__tag {
+    margin: 0;
+  }
+  :root[data-v="1"] [data-work-archive] .yr__card {
+    padding: 0 0 0 10px;
+  }
+  :root[data-v="1"] [data-work-archive] .yr:first-of-type {
+    --yr-at: 40px;
+    padding-top: 40px;
+  }
+  :root[data-v="1"] [data-work-archive] .yr + .yr {
+    padding-top: var(--inside-gap);
+  }
+}
+/* Say hello a section gap below the last project, as on the homepage. */
+:root[data-v="1"] [data-work-archive] .arc {
+  padding-bottom: calc(5.9vw + 82px);
+}
+/* The strand ends with its last project: no room left for its end, which the variant does not draw. */
+:root[data-v="1"] [data-work-archive] .tl {
+  padding-bottom: 0;
+}

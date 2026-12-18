@@ -120,21 +120,21 @@
    page whenever one was added. The Role story's printed objects (the plotter sheet, the strip, the flag;
    role-story-objects.css) keep their own inks too. */
 
-:root[data-v] body :is([data-home], [data-role-story]) {
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .rc__obj *, .pt__obj *, .story-lb *, .st__obj *, .pf__obj *, .dw__obj *, .dv__obj *, .cg__obj *, .jr__obj *, .ty__obj *, .story-tl *, .ps__obj *, .rl__obj *, .sp__obj *) {
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .rc__obj *, .pt__obj *, .story-lb *, .st__obj *, .pf__obj *, .dw__obj *, .dv__obj *, .cg__obj *, .jr__obj *, .ty__obj *, .story-tl *, .ps__obj *, .rl__obj *, .sp__obj *) {
   color: var(--prose);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .story-lb *, .story-tl *),
-:root[data-v] body :is([data-home], [data-role-story]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .story-lb *, .story-tl *) {
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .story-lb *, .story-tl *),
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .rs__strip *, .fs__obj *, .story-lb *, .story-tl *) {
   color: var(--ink);
 }
 /* Labels and dates: the small step, in muted. */
-:root[data-v] body :is([data-home], [data-role-story]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
   color: var(--muted);
 }
-:root[data-v] body :is([data-home], [data-role-story]) :is(.row__line) {
+:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(.row__line) {
   font-size: var(--type-prose);
 }
 
@@ -835,7 +835,7 @@
   font-weight: 400;
   line-height: 1.45;
 }
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
+:root[data-v="1"] body :is([data-home], [data-role-story], [data-work-archive]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
   color: var(--prose);
 }
 :root[data-v="1"] body [data-home] :is(.pics__one, .iris-fig__v) b {
@@ -925,7 +925,7 @@
 /* ---- Fewer things asking for attention ---- */
 
 /* Two weights on the ground, 400 and 500; subject names keep theirs. */
-:root[data-v="1"] body :is([data-home], [data-role-story]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *) {
+:root[data-v="1"] body :is([data-home], [data-role-story], [data-work-archive]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *) {
   font-weight: 500;
 }
 
