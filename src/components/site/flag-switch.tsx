@@ -183,7 +183,7 @@ export function FlagSwitch({ live, toggled, state, on: onState, said }: { live: 
           {toggled}
         </span>
       </div>
-      <span className="sr-only" role="status">
+      <span className="sr-only" aria-live="polite">
         {status}
       </span>
     </div>
