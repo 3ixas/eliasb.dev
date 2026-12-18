@@ -296,3 +296,17 @@ Board: https://claude.ai/artifact/KfzmxxZnuuEjSUBu152mRW (private; brief `briefs
 
 **The visitor store (18 December 2026, 11:14):** Elias made an Upstash Redis store (free) and connected it to the project for Production and Preview. The project now has `KV_REST_API_URL` and `KV_REST_API_TOKEN` (plus `KV_URL`, `REDIS_URL` and a read-only token, unused), which are the names `src/integrations/visitors.ts` reads. Variables reach only deployments built after 11:14, so this push is the first preview that can count.
 Seen working at 11:17 by Elias on his phone: the preview of `bb87cff` showed "You were the 1st visitor" on the pass (the preview key). Production starts counting only when the climb reaches `main`.
+
+## Carrying it across the site (18 December 2026, 15:04)
+
+**Elias:** "the design so far is a good baseline so let's apply it to the rest of the site then we can go from there with what improvements to make".
+
+**Inventory under `?v=1`** (built `61a9885`, every page at 1440 light and 390 dark, `v=0` beside `v=1`): the shared ground (type, header, Say hello) already reaches every page. `/about`, `/lab` and `/library` are redirects to the homepage. `/things-i-make` already uses the homepage's objects. `/resume` and the 404 page differ only in the ground. The two remaining role stories (`/work/joveen`, `/work/optegra`) keep the old structure (framed picture panels, grey boxes), and so do the three case studies (`/things-i-make/threshold`, `argus-risk`, `flowtime`). Order: the two role stories (board 7), then the case studies (board 8), then the small pages.
+
+## Board 7, the Joveen and Optegra stories (18 December 2026)
+
+Board: https://claude.ai/artifact/Gx5b6twWggmkLpg4DLb6J2 (private; brief `briefs/board-7.md`; code in `board-7/`, commit `d94c702`). One fresh Opus agent, 23 minutes. The direction is the approved "take it apart"; the board is about the objects.
+
+- **Joveen:** the homepage lightbox at the top; the role as a three-layer cutaway (page, API plate, database block); page proofs laid in priority order on a steel rule; PHP and Spring Boot drawer cabinets, eight drawers crossing one at a time; five devices whose fault tags fall when fixed; a card-catalogue drawer, indexes against a scan; five steel rules; a tally pad of 1,000 reviews at 97%.
+- **Optegra:** the trial lens at the top; two staff passes; the problems as type; a ticket rail of five fixes; a split test of the dry AMD page; three steel rules; the closing story set large.
+- **Lead's view:** Joveen's cutaway, drawers and devices are good. Below the bar: the catalogue's lifted card is a blank sheet; the proofs are small; five stacked rules are monotonous; "The problems" crowds the cutaway at 1432. Optegra is weaker: generic passes and tickets, and the split test invents what was tested, its tallies and a winner (captioned "Illustrative."), which the story never says. Invented facts need Elias.
