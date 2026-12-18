@@ -11,6 +11,10 @@ import { LinkScene, ShotScene, TotalsScene } from "@/components/site/case-study-
 import { ThresholdPicture } from "@/components/site/case-study-threshold";
 import { thresholdDecisions } from "@/components/site/threshold-rows";
 import { CalmOnly } from "@/components/parts/calm-only";
+import { CaseJar } from "@/components/site/case-jar";
+import { jarArt } from "@/components/site/jar-layers";
+import { siteCopy } from "@/content/stretch/site-copy";
+import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 import { LongForm } from "@/components/site/long-form";
 import { OutLink } from "@/components/site/site-link";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
@@ -85,7 +89,7 @@ type Inline = { phrase: string; draw: (chapter: Chapter) => ReactNode };
 const refer = (command: PictureCommand, phrase: string, pressable?: boolean): Inline => ({
   phrase,
   draw: (chapter) => (
-    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable}>
+    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable} calmPlain={command === "apart" || command.startsWith("answer")}>
       {phrase}
     </ReferBack>
   ),
@@ -235,6 +239,12 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               </div>
             </div>
             <OpeningFigure caption={opening.caption}>{opening.picture()}</OpeningFigure>
+            {/* Under the calm variant Threshold's study opens on the homepage's savings jar, and its old picture is not shown (run 40). */}
+            {study.slug === "threshold" && (
+              <CalmOnly>
+                <CaseJar art={jarArt} newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />
+              </CalmOnly>
+            )}
           </header>
           {study.slug === "threshold" ? <ThresholdLinkState>{essay}</ThresholdLinkState> : essay}
         </article>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useCalmVariant } from "@/components/parts/calm";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { TurnBack } from "@/components/parts/turnable";
@@ -137,10 +138,12 @@ export function OpeningFigure({ labelledBy, caption, children }: { labelledBy?: 
 }
 
 /** A sentence that sets the picture: once the page is up, a control that shows it there, with a small picture after the words. */
-export function ReferBack({ command, chapter, section, pressable, children }: { command: PictureCommand; chapter: string; section: string; pressable?: boolean; children: ReactNode }) {
+export function ReferBack({ command, chapter, section, pressable, calmPlain, children }: { command: PictureCommand; chapter: string; section: string; pressable?: boolean; calmPlain?: boolean; children: ReactNode }) {
   const ready = useReady();
   const { show, active, describedBy } = usePicture();
-  if (!ready) return children;
+  // Under the calm variant a study whose opening picture is not shown (Threshold's, run 40) keeps these as words.
+  const plain = useCalmVariant() > 0 && calmPlain;
+  if (!ready || plain) return children;
   const press = (element: HTMLElement) => show(element, chapter, section, command);
   return (
     <span

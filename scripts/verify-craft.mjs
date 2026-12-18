@@ -77,6 +77,7 @@ const motionTransitions = [
   ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],
   ['.resume__art', "a Résumé object lifts, tips or turns on a spring under a hover or its text link's focus"],
+  ['.tro-dp__note', "Threshold's deposit notes are laid on their weeks, or lifted back to the pile, a note at a time"],
 ];
 
 const normal = (value) => value.replace(/\s+/g, '').replace(/(^|[^\d])0\./g, '$1.');

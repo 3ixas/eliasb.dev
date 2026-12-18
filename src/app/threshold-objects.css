@@ -296,6 +296,7 @@
   transform: translateX(-50%);
   font: 600 13px/1.2 var(--sans);
   color: #24282d;
+  white-space: nowrap;
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-steel__nums span:first-child {
   transform: none;
@@ -339,13 +340,27 @@
   width: calc(100% + 4px);
   height: 58px;
   margin: 0;
-  opacity: 0;
+  border-radius: 4px;
+  background: transparent;
+  appearance: none;
   cursor: ew-resize;
 }
-:root[data-v="1"] [data-case-study="threshold"] .tro-st__rule:has(.tro-steel__range:focus-visible) .tro-steel__slide {
+/* The control itself is clear: the brass slide under it is what shows, and its focus ring is the control's own. */
+:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-webkit-slider-thumb {
+  width: 18px;
+  height: 58px;
+  background: transparent;
+  appearance: none;
+}
+:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-moz-range-thumb {
+  opacity: 0;
+}
+:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline-offset: 3px;
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__desk {
   position: relative;
@@ -397,15 +412,14 @@
   outline-offset: 3px;
   text-align: center;
   color: #24489c;
-  mix-blend-mode: multiply;
   /* Ink only from a press: the scroll's first press puts it there as the stamp lifts. */
-  opacity: clamp(0, calc((var(--p) - 0.8) * 1000), 0.9);
+  opacity: clamp(0, calc((var(--p) - 0.8) * 1000), 1);
   transform: translate(-50%, -50%) rotate(-2.4deg);
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__mark[data-status="now"] { color: #0b6a45; }
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__mark[data-status="short"] { color: #b3261e; }
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__obj[data-own] .tro-st__mark {
-  opacity: 0.9;
+  opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-v="1"] [data-case-study="threshold"] .tro-st__mark[data-pressed] {
@@ -772,7 +786,7 @@
 }
 :root[data-v="1"] .case-next__link:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 :root[data-v="1"] [data-case-study="threshold"] .tro-rc__row span:last-child {
@@ -798,4 +812,95 @@
   :root[data-v="1"] [data-case-study="threshold"] .tro-rc__row span:last-child {
     align-self: flex-end;
   }
+}
+
+/* ---- The opening: the homepage's savings jar, whole and still, its answer beside it ---- */
+
+.case-jar {
+  display: none;
+}
+:root[data-v="1"] [data-case-study="threshold"] .case-pic {
+  display: none;
+}
+:root[data-v="1"] [data-case-study="threshold"] .case-jar {
+  --u: min(2.42px, 0.3vh);
+  --wide: calc(100 * var(--u));
+  --tall: calc(164 * var(--u));
+  --stands-at: 26%;
+  --answers-at: 54%;
+  --below: 0px;
+  --answers-y: 0px;
+  --answers-tall: var(--tall);
+  --answers-rest: center;
+  --room: 0px;
+  --open-x: 0;
+  --open-y: 0;
+  --open-scale: 0.86;
+  --lid-x: -76;
+  --lid-y: -30;
+  --lid-turn: -16;
+  --seal-x: -82;
+  --seal-y: 24;
+  --roll: -3;
+  --label-x: 262;
+  --label-y: 60;
+  --label-turn: -2;
+  --label-scale: 1;
+  --label-by: 0;
+  --twine-x: 0;
+  --twine-y: 74;
+  --by-x: 68;
+  --by-y: 16;
+  --air-x: 102;
+  --air-y: 52;
+  --air-dx: 95;
+  --air-dy: -11;
+  --air-scale: 0.86;
+  --air-fan: 5;
+  --air-most: 3;
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: calc(var(--tall) + var(--below));
+  margin-top: 28px;
+}
+:root[data-v="1"] [data-case-study="threshold"] .case-jar__stands {
+  position: absolute;
+  top: 0;
+  left: calc(var(--stands-at) - var(--wide) / 2);
+  width: var(--wide);
+  height: var(--tall);
+}
+:root[data-v="1"] [data-case-study="threshold"] .case-jar :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] [data-case-study="threshold"] .case-jar {
+    --u: min(1.62px, 0.44vw, 0.24vh);
+    --stands-at: 27%;
+    --below: 244px;
+    --answers-at: 0%;
+    --answers-y: calc(var(--tall) + 16px);
+    --answers-tall: calc(var(--below) - 16px);
+    --answers-rest: start;
+    --lid-x: 0;
+    --lid-y: -76;
+    --lid-turn: -7;
+    --seal-x: 2;
+    --seal-y: -44;
+    --label-x: -14;
+    --label-y: 176;
+    --label-scale: 0.84;
+    --air-x: 92;
+    --air-y: -46;
+    --air-dx: 5;
+    --air-dy: 43;
+    --air-scale: 0.74;
+  }
+}
+/* At the top of the page the answer stands beside the jar from the start, whatever the jar's build has reached. */
+:root[data-v="1"] [data-case-study="threshold"] .case-jar .ja {
+  opacity: 1 !important;
+  translate: none !important;
 }
