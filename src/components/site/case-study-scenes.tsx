@@ -1,10 +1,12 @@
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { CalmOnly } from "@/components/parts/calm-only";
 import { ThresholdLink } from "@/components/site/case-study-finds";
 import { ZoomableImage } from "@/components/site/zoomable-image";
 import { caseStudyPictures } from "@/content/stretch/case-study-pictures";
 import { pounds } from "@/content/stretch/threshold-calculator";
 import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
-import type { ProjectImage } from "@/content/projects";
+import { projects, type ProjectImage } from "@/content/projects";
 
 /*
  * The case studies' drawn scenes (DESIGN.md "Long-form pages"; Take D 8), from the prototypes
@@ -98,10 +100,21 @@ export function TotalsScene() {
   );
 }
 
-/** The link is the save file: every choice rewrites it, and the city finds above set its city. */
+/**
+ * The link is the save file: every choice rewrites it, and the city finds above set its city. Under the calm variant the field is a manila folder, the choices and the link on its label, a print of
+ * Threshold tucked inside (board 8, run 41).
+ */
 export function LinkScene() {
+  const print = projects.find(({ slug }) => slug === "threshold")?.screenshot;
   return (
     <Scene place="full" kind="link" field="threshold" caption={thresholdLinkCopy.caption} id="threshold-link">
+      {print && (
+        <CalmOnly>
+          <span className="tlink__print" aria-hidden="true">
+            <Image src={print.src} alt="" width={print.width} height={print.height} sizes="(min-width: 1025px) 320px, 46vw" />
+          </span>
+        </CalmOnly>
+      )}
       <ThresholdLink />
     </Scene>
   );

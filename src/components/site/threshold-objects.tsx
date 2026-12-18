@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Steel } from "@/components/site/case-steel";
 import { calculator } from "@/content/stretch/threshold-answer";
 import { calculateAffordability, calculateMonthly, calculateUpfront, pounds, propertyTypes, totalsScenario, thresholdScenario, type PropertyType } from "@/content/stretch/threshold-calculator";
 
@@ -32,7 +33,7 @@ const MONTHLY_ROWS = [
   ["food", "Food"],
 ] as const;
 
-/** The two totals for a property type, a receipt each, in the City of London, just you: the site's costs scenario. */
+/** The two totals for a property type, a receipt each, in the City of London, just you: the site's costs scenario. The property type is set on the receipts' own row, under them (run 41). */
 export function Receipts() {
   const [type, setType] = useState<PropertyType>(totalsScenario.type);
   const [printed, setPrinted] = useState(0);
@@ -44,21 +45,6 @@ export function Receipts() {
   ];
   return (
     <div className="tro-rc__obj">
-      <div className="tro-seg" role="group" aria-label={calculator.type}>
-        {propertyTypes.map((each) => (
-          <button
-            key={each}
-            type="button"
-            aria-pressed={each === type}
-            onClick={() => {
-              setType(each);
-              setPrinted((count) => count + 1);
-            }}
-          >
-            {calculator.types[each]}
-          </button>
-        ))}
-      </div>
       <div className="tro-rc__desk">
         {slips.map(({ label, total, rows }, index) => (
           <div key={label} className={`tro-rc__slip tro-rc__slip--${index}`} role="img" aria-label={`${label} ${pounds(total)}: ${rows.map(([name, value]) => `${name} ${pounds(value)}`).join(", ")}.`}>
@@ -83,6 +69,21 @@ export function Receipts() {
           </div>
         ))}
       </div>
+      <div className="case-seg" role="group" aria-label={calculator.type}>
+        {propertyTypes.map((each) => (
+          <button
+            key={each}
+            type="button"
+            aria-pressed={each === type}
+            onClick={() => {
+              setType(each);
+              setPrinted((count) => count + 1);
+            }}
+          >
+            {calculator.types[each]}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -101,19 +102,6 @@ function stampWords(status: Status, months?: number): [string, string] {
   if (status === "now") return [calculator.now, ""];
   if (status === "short") return ["Your income doesn’t cover", "the monthly costs"];
   return [months ? calculator.months(months) : "", calculator.until];
-}
-
-function Ticks({ max, marks }: { max: number; marks: readonly number[] }) {
-  const steps = Array.from({ length: 41 }, (_, k) => (k * max) / 40);
-  return (
-    <svg className="tro-steel__ticks" viewBox="0 0 1000 13" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <g stroke="#2c3035" strokeWidth="1.2" vectorEffect="non-scaling-stroke">
-        {steps.map((value) => (
-          <path key={value} d={`M${((value / max) * 1000).toFixed(1)} 0V${marks.includes(value) ? 12 : value % (max / 10) === 0 ? 8 : 5}`} vectorEffect="non-scaling-stroke" />
-        ))}
-      </g>
-    </svg>
-  );
 }
 
 /** A room in Hackney with two others, the site's own scenario: set the pay and the savings, and one stamp presses its answer. */
@@ -142,32 +130,15 @@ export function Stamps() {
             <label htmlFor={`tro-${part}`}>{label}</label>
             <b aria-hidden="true">{pounds(values[part])}</b>
           </p>
-          <div className="tro-steel">
-            <Ticks max={max} marks={marks} />
-            <div className="tro-steel__nums" aria-hidden="true">
-              {marks.map((mark) => (
-                <span key={mark} style={style({ "--n": mark / max })}>
-                  {mark ? `${mark / 1000}k` : 0}
-                </span>
-              ))}
-            </div>
-            <div className="tro-steel__track" aria-hidden="true">
-              <span className="tro-steel__slide" style={style({ "--v": Math.min(1, values[part] / max) })}>
-                <i />
-              </span>
-            </div>
-            <input
-              className="tro-steel__range"
-              id={`tro-${part}`}
-              type="range"
-              min={0}
-              max={max}
-              step={step}
-              value={values[part]}
-              aria-valuetext={pounds(values[part])}
-              onChange={(event) => setValues((last) => ({ ...last, [part]: Number(event.target.value) }))}
-            />
-          </div>
+          <Steel
+            max={max}
+            every={max / 40}
+            mid={max / 10}
+            marks={marks}
+            value={values[part]}
+            numeral={(mark) => (mark ? `${mark / 1000}k` : "0")}
+            range={{ id: `tro-${part}`, step, valueText: pounds(values[part]), onChange: (value) => setValues((last) => ({ ...last, [part]: value })) }}
+          />
         </div>
       ))}
       <div className="tro-st__desk">
@@ -237,13 +208,6 @@ export function Deposit() {
   const laid = CITY_WEEKS.find(([id]) => id === (city ?? "london"))![2];
   return (
     <div className="tro-dp__obj" data-own={city ? "" : undefined}>
-      <div className="tro-seg" role="group" aria-label="City">
-        {CITY_WEEKS.map(([id, name]) => (
-          <button key={id} type="button" aria-pressed={(city ?? "london") === id} onClick={() => setCity(id)}>
-            {name}
-          </button>
-        ))}
-      </div>
       <div className="tro-dp__desk" aria-hidden="true">
         <div className="tro-dp__strip">
           {Array.from({ length: WEEKS }, (_, week) => (
@@ -260,6 +224,13 @@ export function Deposit() {
             </span>
           ))}
         </div>
+      </div>
+      <div className="case-seg" role="group" aria-label="City">
+        {CITY_WEEKS.map(([id, name]) => (
+          <button key={id} type="button" aria-pressed={(city ?? "london") === id} onClick={() => setCity(id)}>
+            {name}
+          </button>
+        ))}
       </div>
     </div>
   );

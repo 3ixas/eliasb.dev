@@ -35,25 +35,28 @@ export function ThresholdLinkView({ choice, changed = [], choose, map }: { choic
 
   return (
     <div className="tlink" data-live={choose ? "" : undefined}>
-      <div className="tlink__choices">
-        <Choice id={`${ID}-city`} label={copy.city} value={choice.city} onChange={on("city")} options={thresholdCities.map(({ id, name }) => [id, name] as const)} />
-        <Choice id={`${ID}-district`} label={copy.district} value={choice.district} onChange={on("district")} options={city.districts} />
-        <Choice id={`${ID}-place`} label={copy.place} value={choice.place} onChange={on("place")} options={thresholdPlaces} />
-      </div>
-      {map}
-      <div className="tlink__bar">
-        <output id={`${ID}-address`} className="tlink__address" htmlFor={`${ID}-city ${ID}-district ${ID}-place`}>
-          <span className="tlink__host">{new URL(THRESHOLD_ORIGIN).host}</span>/{part("city")}
-          {thresholdQuery.district}
-          {part("district")}
-          {thresholdQuery.place}
-          {part("place")}
-        </output>
-        <div className="tlink__actions">
-          <CopyButton text={href} textId={`${ID}-address`} label={copy.copy} done={copy.copied} />
-          <OutLink href={href} label={copy.open} className="button tlink__open" />
+      {/* The choices and the link together: under the calm variant the folder's label (board 8, run 41); otherwise no box of its own. */}
+      <div className="tlink__label">
+        <div className="tlink__choices">
+          <Choice id={`${ID}-city`} label={copy.city} value={choice.city} onChange={on("city")} options={thresholdCities.map(({ id, name }) => [id, name] as const)} />
+          <Choice id={`${ID}-district`} label={copy.district} value={choice.district} onChange={on("district")} options={city.districts} />
+          <Choice id={`${ID}-place`} label={copy.place} value={choice.place} onChange={on("place")} options={thresholdPlaces} />
+        </div>
+        <div className="tlink__bar">
+          <output id={`${ID}-address`} className="tlink__address" htmlFor={`${ID}-city ${ID}-district ${ID}-place`}>
+            <span className="tlink__host">{new URL(THRESHOLD_ORIGIN).host}</span>/{part("city")}
+            {thresholdQuery.district}
+            {part("district")}
+            {thresholdQuery.place}
+            {part("place")}
+          </output>
+          <div className="tlink__actions">
+            <CopyButton text={href} textId={`${ID}-address`} label={copy.copy} done={copy.copied} />
+            <OutLink href={href} label={copy.open} className="button tlink__open" />
+          </div>
         </div>
       </div>
+      {map}
     </div>
   );
 }

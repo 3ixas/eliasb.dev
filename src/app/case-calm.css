@@ -1,0 +1,365 @@
+/*
+ * Calm climb, board 8 (runs 40 and 41): what the product case studies share under the variant (`data-calm-case`, set by
+ * case-study.tsx for the studies built so far). The opening's words beside the homepage's object; each decision in its
+ * own row beside its object (`.case-obj`, case-rows.tsx); segmented choices; the steel rule (case-steel.tsx); On paper
+ * the sheet on the ground; the next project a plain line. Each study's own objects are in its own sheet
+ * (threshold-objects.css, flowtime-objects.css). Only under the variant; under `main`'s pages none of it shows.
+ */
+
+:is(.case-obj, .case-next) {
+  display: none;
+}
+
+:root[data-v="1"] [data-calm-case] {
+  --case-contact: light-dark(rgb(30 22 8 / 0.35), rgb(0 0 0 / 0.6));
+  --case-cast: light-dark(rgb(30 22 8 / 0.18), rgb(0 0 0 / 0.5));
+  --case-far: light-dark(rgb(30 22 8 / 0.1), rgb(0 0 0 / 0.4));
+  --case-shade: 0 0.5px 0.5px var(--case-contact), 2px 4px 5px var(--case-cast), 8px 16px 22px var(--case-far);
+}
+
+:root[data-v="1"] body:has([data-calm-case]) .next-panel {
+  display: none;
+}
+
+:root[data-v="1"] [data-calm-case] .case-obj {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  --p: var(--a, 1);
+}
+
+:root[data-v="1"] [data-calm-case] .case-obj :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ---- The rows: each decision beside its object, words left then right ---- */
+
+:root[data-v="1"] [data-calm-case] #decisions {
+  grid-column: 1 / 13;
+}
+
+:root[data-v="1"] [data-calm-case] #decisions > :not(ul) {
+  max-width: 34em;
+  margin-left: calc(100% / 12);
+}
+
+:root[data-v="1"] [data-calm-case] #decisions > ul {
+  gap: clamp(88px, 9vw, 128px);
+  margin-top: 32px;
+}
+
+:root[data-v="1"] [data-calm-case] .case-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  max-width: none;
+  opacity: 1;
+  transform: none;
+  color: var(--muted);
+}
+
+:root[data-v="1"] [data-calm-case] .case-row__words {
+  display: block;
+  max-width: 30em;
+  padding-left: calc(100% / 12 * 0);
+}
+
+:root[data-v="1"] [data-calm-case] .case-row__words strong {
+  font-size: var(--type-hello, 21px);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+:root[data-v="1"] [data-calm-case] .case-row:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+
+:root[data-v="1"] [data-calm-case] .case-row:nth-child(even) > .case-row__words {
+  order: 2;
+}
+
+:root[data-v="1"] [data-calm-case] .case-row--type {
+  display: block;
+  max-width: 34em;
+  margin-left: calc(100% / 12);
+}
+:root[data-v="1"] [data-calm-case] .case-row--type > .case-row__words {
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  :root[data-v="1"] [data-calm-case] :is(.case-row, .case-row:nth-child(even)) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  :root[data-v="1"] [data-calm-case] .case-row:nth-child(even) > .case-row__words {
+    order: 0;
+  }
+  :root[data-v="1"] [data-calm-case] .case-row--type {
+    margin-left: 0;
+  }
+}
+
+/* ---- The opening, as the role stories': the words on the left at their title size, the homepage's object beside them ---- */
+
+:root[data-v="1"] [data-calm-case] .case-pic {
+  display: none;
+}
+:root[data-v="1"] [data-calm-case] .case-open {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "words obj";
+  column-gap: 48px;
+  align-items: start;
+  padding-top: clamp(28px, 5vw, 64px);
+  margin-bottom: clamp(40px, 6vw, 88px);
+}
+:root[data-v="1"] [data-calm-case] .case-open__words {
+  display: block;
+}
+:root[data-v="1"] [data-calm-case] .case-open__title {
+  margin: 8px 0 20px;
+  font-size: var(--type-heading);
+  text-wrap: balance;
+}
+:root[data-v="1"] [data-calm-case] .case-open__side {
+  padding-bottom: 0;
+}
+:root[data-v="1"] [data-calm-case] .case-open__meta {
+  margin-bottom: 22px;
+}
+:root[data-v="1"] [data-calm-case] .case-open > :is(.case-jar, .case-timer) {
+  grid-area: obj;
+  margin-top: 0;
+}
+@media (max-width: 1024.98px) {
+  :root[data-v="1"] [data-calm-case] .case-open {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "words" "obj";
+    row-gap: 32px;
+  }
+}
+@media (max-width: 899.98px) {
+  :root[data-v="1"] [data-calm-case] :is(.case-open__words, .case-open__side) {
+    display: block;
+  }
+  :root[data-v="1"] [data-calm-case] .case-open__lede {
+    margin: 0;
+  }
+}
+
+/* ---- Segmented choices ---- */
+
+:root[data-v="1"] [data-calm-case] .case-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-bottom: 8px;
+}
+
+:root[data-v="1"] [data-calm-case] .case-seg button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font: 500 15px/1 var(--sans);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+:root[data-v="1"] [data-calm-case] .case-seg button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+:root[data-v="1"] [data-calm-case] .case-seg button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: #c08a5a;
+}
+
+/* ---- The steel rule: ticks, numbers, a brass slide, and a clear range over it for the hand and the keys ---- */
+
+:root[data-v="1"] [data-calm-case] .case-steel {
+  position: relative;
+  height: 30px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 2px, rgb(255 255 255 / 0.12) 2px 3px, rgb(0 0 0 / 0) 3px 7px, rgb(0 0 0 / 0.04) 7px 8px), linear-gradient(180deg, #f7f8f9, #d7dade 30%, #bfc3c8 75%, #8e9399);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(60 64 70 / 0.6), 0 0.6px 0.6px var(--case-contact), 3px 7px 9px var(--case-cast);
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__ticks {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: calc(100% - 16px);
+  height: 13px;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__nums {
+  position: absolute;
+  inset: 14px 8px 0;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__nums span {
+  position: absolute;
+  left: calc(var(--n) * 100%);
+  transform: translateX(-50%);
+  font: 600 13px/1.2 var(--sans);
+  color: #24282d;
+  white-space: nowrap;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__nums span:first-child {
+  transform: none;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__nums span:last-child {
+  transform: translateX(-100%);
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__track {
+  position: absolute;
+  inset: -8px 8px;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__slide {
+  position: absolute;
+  left: -9px;
+  top: -6px;
+  width: 18px;
+  height: 58px;
+  transform: translateX(calc(var(--v) * 100cqw));
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__slide i {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7a5518, #d9ad52 30%, #fff1c2 50%, #d9ad52 70%, #a77a2a);
+  box-shadow: inset 0 1px 0 rgb(255 248 220 / 0.9), inset 0 -1px 0 rgb(80 50 10 / 0.6), 2px 4px 5px var(--case-cast);
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__slide i::after {
+  content: "";
+  position: absolute;
+  left: 8.25px;
+  top: 3px;
+  bottom: 3px;
+  width: 1.5px;
+  background: #b3261e;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__range {
+  position: absolute;
+  inset: -14px -2px;
+  width: calc(100% + 4px);
+  height: 58px;
+  margin: 0;
+  border-radius: 4px;
+  background: transparent;
+  appearance: none;
+  cursor: ew-resize;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__range::-webkit-slider-thumb {
+  width: 18px;
+  height: 58px;
+  background: transparent;
+  appearance: none;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__range::-moz-range-thumb {
+  opacity: 0;
+}
+
+:root[data-v="1"] [data-calm-case] .case-steel__range:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ---- On paper: the spec's line on a sheet lying on the ground, two punched holes ---- */
+
+:root[data-v="1"] [data-calm-case] .prd-sheet {
+  position: relative;
+  max-width: 560px;
+  padding: clamp(28px, 5%, 44px) clamp(26px, 7%, 52px) 34px clamp(44px, 11%, 72px);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(172deg, #fdfcf8, #f6f3ea 60%, #efebe0);
+  color: #1d1c19;
+  box-shadow: var(--case-shade);
+  transform: rotate(-1.4deg);
+}
+
+:root[data-v="1"] [data-calm-case] .prd-sheet::before,
+:root[data-v="1"] [data-calm-case] .prd-sheet::after {
+  content: "";
+  position: absolute;
+  left: clamp(14px, 4%, 24px);
+  top: 22%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 1px 1.5px 1.5px rgb(0 0 0 / 0.35);
+}
+
+:root[data-v="1"] [data-calm-case] .prd-sheet::after {
+  top: 72%;
+}
+
+:root[data-v="1"] [data-calm-case] .prd-sheet :is(blockquote, figcaption, p) {
+  color: #1d1c19;
+}
+
+/* ---- The next project: a plain line on the ground ---- */
+
+:root[data-v="1"] body:has([data-calm-case]) .case-next {
+  display: block;
+  padding-block: 32px 72px;
+}
+
+:root[data-v="1"] .case-next__link {
+  display: inline-grid;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+:root[data-v="1"] .case-next__label {
+  font: 500 13px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+:root[data-v="1"] .case-next__name {
+  font: 400 clamp(32px, 3vw + 16px, 52px)/1.05 var(--serif);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+:root[data-v="1"] .case-next__line {
+  font: 400 17px/1.5 var(--sans);
+  color: var(--muted);
+}
+
+:root[data-v="1"] .case-next__link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

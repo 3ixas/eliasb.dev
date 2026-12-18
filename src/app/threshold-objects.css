@@ -1,125 +1,15 @@
 /*
- * Calm climb, board 8 (run 40): Threshold's case study under the variant, its objects in threshold-objects.tsx. Each
- * decision in its own row beside its object; On paper the sheet lying on the ground; How it's built the link on a
- * manila folder; the next project a plain line. Only under the variant; under `main`'s page none of it shows.
+ * Calm climb, board 8 (runs 40 and 41): Threshold's own objects under the variant, in threshold-objects.tsx; what the
+ * case studies share is in case-calm.css. The receipts, the stamps, the deposit in weeks, the link on a manila folder
+ * and the jar at the top. Only under the variant; under `main`'s page none of it shows.
  *
  * Every object builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`); without
  * script and with reduced motion it is not written, and every part reads 1: whole. Paper, steel, wood, rubber and ink
  * keep their colours in dark.
  */
 
-:is(.tro, .case-next) {
-  display: none;
-}
-
-:root[data-v="1"] [data-case-study="threshold"] {
-  --tro-contact: light-dark(rgb(30 22 8 / 0.35), rgb(0 0 0 / 0.6));
-  --tro-cast: light-dark(rgb(30 22 8 / 0.18), rgb(0 0 0 / 0.5));
-  --tro-far: light-dark(rgb(30 22 8 / 0.1), rgb(0 0 0 / 0.4));
-  --tro-shade: 0 0.5px 0.5px var(--tro-contact), 2px 4px 5px var(--tro-cast), 8px 16px 22px var(--tro-far);
-}
 :root[data-v="1"] [data-case-study="threshold"] .scene--totals {
   display: none;
-}
-:root[data-v="1"] body:has([data-case-study="threshold"]) .next-panel {
-  display: none;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro {
-  display: block;
-  min-width: 0;
-  margin: 0;
-  --p: var(--a, 1);
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro :focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-
-/* ---- The rows: each decision beside its object, words left then right ---- */
-
-:root[data-v="1"] [data-case-study="threshold"] #decisions {
-  grid-column: 1 / 13;
-}
-:root[data-v="1"] [data-case-study="threshold"] #decisions > :not(ul) {
-  max-width: 34em;
-  margin-left: calc(100% / 12);
-}
-:root[data-v="1"] [data-case-study="threshold"] #decisions > ul {
-  gap: clamp(88px, 9vw, 128px);
-  margin-top: 32px;
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  column-gap: clamp(32px, 6vw, 96px);
-  align-items: center;
-  max-width: none;
-  opacity: 1;
-  transform: none;
-  color: var(--muted);
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row__words {
-  display: block;
-  max-width: 30em;
-  padding-left: calc(100% / 12 * 0);
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row__words strong {
-  font-size: var(--type-hello, 21px);
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row:nth-child(even) {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row:nth-child(even) > .case-row__words {
-  order: 2;
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row:not(:has(.tro)) {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-}
-:root[data-v="1"] [data-case-study="threshold"] .case-row:not(:has(.tro)) > .case-row__words {
-  order: 0;
-}
-@media (max-width: 760px) {
-  :root[data-v="1"] [data-case-study="threshold"] :is(.case-row, .case-row:nth-child(even)) {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 24px;
-  }
-  :root[data-v="1"] [data-case-study="threshold"] .case-row:nth-child(even) > .case-row__words {
-    order: 0;
-  }
-}
-
-/* ---- Segmented choices: property type, city ---- */
-
-:root[data-v="1"] [data-case-study="threshold"] .tro-seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 2px;
-  margin-bottom: 8px;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-seg button {
-  position: relative;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  background: none;
-  font: 500 15px/1 var(--sans);
-  color: var(--muted);
-  cursor: pointer;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-seg button[aria-pressed="true"] {
-  color: var(--ink);
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-seg button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 9px;
-  height: 3px;
-  border-radius: 2px;
-  background: #c08a5a;
 }
 
 /* ---- Upfront and monthly: two till receipts that start as one slip and are drawn apart ---- */
@@ -138,7 +28,7 @@
   position: relative;
   flex: none;
   width: min(46%, 280px);
-  filter: drop-shadow(0 0.5px 0.5px var(--tro-contact)) drop-shadow(3px 6px 6px var(--tro-cast)) drop-shadow(8px 16px 18px var(--tro-far));
+  filter: drop-shadow(0 0.5px 0.5px var(--case-contact)) drop-shadow(3px 6px 6px var(--case-cast)) drop-shadow(8px 16px 18px var(--case-far));
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-rc__slip--0 {
   transform: translateY(calc((1 - var(--lay)) * 90px)) rotate(calc(-1.6deg - (1 - var(--lay)) * 4deg));
@@ -272,96 +162,9 @@
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel {
-  position: relative;
-  height: 30px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 2px, rgb(255 255 255 / 0.12) 2px 3px, rgb(0 0 0 / 0) 3px 7px, rgb(0 0 0 / 0.04) 7px 8px), linear-gradient(180deg, #f7f8f9, #d7dade 30%, #bfc3c8 75%, #8e9399);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(60 64 70 / 0.6), 0 0.6px 0.6px var(--tro-contact), 3px 7px 9px var(--tro-cast);
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__ticks {
-  position: absolute;
-  left: 8px;
-  top: 0;
-  width: calc(100% - 16px);
-  height: 13px;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__nums {
-  position: absolute;
-  inset: 14px 8px 0;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__nums span {
-  position: absolute;
-  left: calc(var(--n) * 100%);
-  transform: translateX(-50%);
-  font: 600 13px/1.2 var(--sans);
-  color: #24282d;
-  white-space: nowrap;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__nums span:first-child {
-  transform: none;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__nums span:last-child {
-  transform: translateX(-100%);
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__track {
-  position: absolute;
-  inset: -8px 8px;
-  container-type: inline-size;
-  pointer-events: none;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__slide {
-  position: absolute;
-  left: -9px;
-  top: -6px;
-  width: 18px;
-  height: 58px;
-  transform: translateX(calc(var(--v) * 100cqw));
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__slide i {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #7a5518, #d9ad52 30%, #fff1c2 50%, #d9ad52 70%, #a77a2a);
-  box-shadow: inset 0 1px 0 rgb(255 248 220 / 0.9), inset 0 -1px 0 rgb(80 50 10 / 0.6), 2px 4px 5px var(--tro-cast);
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__slide i::after {
-  content: "";
-  position: absolute;
-  left: 8.25px;
-  top: 3px;
-  bottom: 3px;
-  width: 1.5px;
-  background: #b3261e;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range {
-  position: absolute;
-  inset: -14px -2px;
-  width: calc(100% + 4px);
-  height: 58px;
-  margin: 0;
-  border-radius: 4px;
-  background: transparent;
-  appearance: none;
-  cursor: ew-resize;
-}
+
 /* The control itself is clear: the brass slide under it is what shows, and its focus ring is the control's own. */
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-webkit-slider-runnable-track {
-  background: transparent;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-webkit-slider-thumb {
-  width: 18px;
-  height: 58px;
-  background: transparent;
-  appearance: none;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range::-moz-range-thumb {
-  opacity: 0;
-}
-:root[data-v="1"] [data-case-study="threshold"] .tro-steel__range:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
+
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__desk {
   position: relative;
   height: 360px;
@@ -378,7 +181,7 @@
   padding: 16px 22px;
   background: linear-gradient(176deg, #fdfcf8, #f3f0e6);
   color: #2a2925;
-  box-shadow: var(--tro-shade);
+  box-shadow: var(--case-shade);
   transform: translateY(calc((1 - var(--in)) * 70px)) rotate(calc(-0.8deg + (1 - var(--in)) * 3deg));
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-st__figs {
@@ -487,7 +290,7 @@
   bottom: -8px;
   height: 22px;
   border-radius: 50%;
-  background: var(--tro-cast);
+  background: var(--case-cast);
   filter: blur(6px);
 }
 /* The handle: a turned wooden knob on a neck, over a wooden block, the rubber under it. */
@@ -599,10 +402,9 @@
   display: grid;
   grid-template-columns: repeat(13, 1fr);
   height: 120px;
-  margin-right: 70px;
   background: linear-gradient(180deg, #fbfaf6, #f1eee5);
   color: #4b4840;
-  box-shadow: var(--tro-shade);
+  box-shadow: var(--case-shade);
   transform: translateY(calc((1 - var(--in)) * 60px));
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-dp__wk {
@@ -620,20 +422,24 @@
   pointer-events: none;
   transform: translateY(calc((1 - var(--in)) * 60px));
 }
-/* A note: a paper rectangle with a printed border, an oval for its portrait, a numeral and a guilloche line. */
+/*
+ * A note: a paper rectangle with a printed border, an oval for its portrait and a numeral, laid inside its week's
+ * square under the week's number, turned a little. Only the city's weeks have one; the scroll drops each into its
+ * square in turn (and lifts it going back up). Nothing lies off the strip.
+ */
 :root[data-v="1"] [data-case-study="threshold"] .tro-dp__note {
-  --cell: calc((100cqw - 70px) / 13);
+  --cell: calc(100cqw / 13);
   --l: 0;
   position: absolute;
   left: 0;
-  top: 34px;
-  width: calc(var(--cell) * 1.16);
+  top: 32px;
+  width: calc(var(--cell) - 8px);
   height: 62px;
   border-radius: 2px;
   background: repeating-linear-gradient(115deg, rgb(30 100 60 / 0.08) 0 1px, transparent 1px 4px), linear-gradient(180deg, #dcecd6, #c3dbbd);
-  box-shadow: inset 0 0 0 2px #edf6ea, inset 0 0 0 3px rgb(40 110 70 / 0.45), inset 0 0 0 5px #edf6ea, inset 0 0 0 5.5px rgb(40 110 70 / 0.25), 0 0.5px 0.5px var(--tro-contact), 1px 2px 3px var(--tro-cast);
-  transform: translate(calc((1 - var(--l)) * (100cqw - 62px + var(--k) * 1.5px) + var(--l) * var(--k) * var(--cell)), calc((1 - var(--l)) * var(--k) * -1.2px + var(--l) * var(--y) * 1px)) rotate(calc((1 - var(--l)) * -1deg + var(--l) * var(--j) * 1deg));
-  z-index: calc(30 - var(--k));
+  box-shadow: inset 0 0 0 2px #edf6ea, inset 0 0 0 3px rgb(40 110 70 / 0.45), inset 0 0 0 5px #edf6ea, inset 0 0 0 5.5px rgb(40 110 70 / 0.25), 0 0.5px 0.5px var(--case-contact), 1px 2px 3px var(--case-cast);
+  opacity: var(--l);
+  transform: translate(calc(var(--k) * var(--cell) + 4px), calc((1 - var(--l)) * -36px + var(--y) * 0.5px)) rotate(calc(var(--j) * 0.7deg + (1 - var(--l)) * 6deg));
 }
 :root[data-v="1"] [data-case-study="threshold"] .tro-dp__oval {
   position: absolute;
@@ -662,19 +468,18 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-v="1"] [data-case-study="threshold"] .tro-dp__obj[data-own] .tro-dp__note {
-    transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--k) * 0.03s);
+    transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--k) * 0.03s), opacity 0.3s ease calc(var(--k) * 0.03s);
   }
 }
 @media (max-width: 760px) {
   :root[data-v="1"] [data-case-study="threshold"] .tro-dp__strip {
     height: 96px;
-    margin-right: 40px;
   }
   :root[data-v="1"] [data-case-study="threshold"] .tro-dp__note {
-    --cell: calc((100cqw - 40px) / 13);
+    width: calc(var(--cell) - 4px);
     height: 46px;
     top: 30px;
-    transform: translate(calc((1 - var(--l)) * (100cqw - 34px + var(--k) * 1.5px) + var(--l) * var(--k) * var(--cell)), calc((1 - var(--l)) * var(--k) * -1.2px + var(--l) * var(--y) * 1px)) rotate(calc((1 - var(--l)) * -1deg + var(--l) * var(--j) * 1deg));
+    transform: translate(calc(var(--k) * var(--cell) + 2px), calc((1 - var(--l)) * -28px + var(--y) * 0.4px)) rotate(calc(var(--j) * 0.5deg + (1 - var(--l)) * 6deg));
   }
   :root[data-v="1"] [data-case-study="threshold"] .tro-dp__wk {
     padding-left: 2px;
@@ -685,47 +490,24 @@
   }
 }
 
-/* ---- On paper: the spec's line on a sheet lying on the ground, two punched holes ---- */
+/*
+ * ---- How it's built: a manila folder on the ground, the working choices and the typed link on its label, a print of
+ * Threshold tucked inside and the city's map as a small print on its front (run 41). No panel: the folder is the field.
+ */
 
-:root[data-v="1"] [data-case-study="threshold"] .prd-sheet {
-  position: relative;
-  max-width: 560px;
-  padding: clamp(28px, 5%, 44px) clamp(26px, 7%, 52px) 34px clamp(44px, 11%, 72px);
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(172deg, #fdfcf8, #f6f3ea 60%, #efebe0);
-  color: #1d1c19;
-  box-shadow: var(--tro-shade);
-  transform: rotate(-1.4deg);
+:root[data-v="1"] [data-case-study="threshold"] .scene--link {
+  grid-column: 4 / 12;
+  padding-top: 40px;
 }
-:root[data-v="1"] [data-case-study="threshold"] .prd-sheet::before,
-:root[data-v="1"] [data-case-study="threshold"] .prd-sheet::after {
-  content: "";
-  position: absolute;
-  left: clamp(14px, 4%, 24px);
-  top: 22%;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: inset 1px 1.5px 1.5px rgb(0 0 0 / 0.35);
-}
-:root[data-v="1"] [data-case-study="threshold"] .prd-sheet::after {
-  top: 72%;
-}
-:root[data-v="1"] [data-case-study="threshold"] .prd-sheet :is(blockquote, figcaption, p) {
-  color: #1d1c19;
-}
-
-/* ---- How it's built: the link on a manila folder ---- */
-
 :root[data-v="1"] [data-case-study="threshold"] .scene--link .field {
   position: relative;
+  padding: clamp(120px, 17cqw, 168px) clamp(18px, 4cqw, 40px) clamp(22px, 4cqw, 40px);
   border-radius: 4px;
   background: linear-gradient(170deg, #e9cf98, #dcbd80 60%, #cfac6b);
   color: #22211e;
-  box-shadow: var(--tro-shade);
+  box-shadow: var(--case-shade);
 }
+/* The back's tab, and the front leaf over the print's foot. */
 :root[data-v="1"] [data-case-study="threshold"] .scene--link .field::before {
   content: "";
   position: absolute;
@@ -736,16 +518,78 @@
   border-radius: 7px 7px 0 0;
   background: linear-gradient(180deg, #ecd4a0, #e2c68b);
 }
-:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__address {
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .field::after {
+  content: "";
+  position: absolute;
+  inset: clamp(96px, 14cqw, 136px) 0 0;
+  z-index: 1;
+  border-radius: 3px 3px 4px 4px;
+  background: linear-gradient(172deg, #f0d9a6, #e4c589 55%, #d7b574);
+  box-shadow: 0 -1px 0 rgb(255 240 200 / 0.8), 0 -2px 6px rgb(80 50 10 / 0.18);
+  pointer-events: none;
+}
+:root[data-v="1"] [data-case-study="threshold"] .tlink__print {
+  position: absolute;
+  right: 5%;
+  top: -30px;
+  width: 42%;
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 0.5px 0.5px var(--case-contact), 2px 4px 6px var(--case-cast);
+  transform: rotate(3.5deg);
+}
+:root[data-v="1"] [data-case-study="threshold"] .tlink__print img {
   display: block;
-  padding: 14px 16px 15px;
+  width: 100%;
+  height: auto;
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 150px);
+  grid-template-areas: "label map";
+  align-items: end;
+  gap: clamp(16px, 3cqw, 32px);
+}
+/* The label: white card, a copper band across its head, the choices typed on it and the link under them. */
+:root[data-v="1"] [data-case-study="threshold"] .tlink__label {
+  grid-area: label;
+  display: grid;
+  gap: 16px;
+  padding: 18px clamp(14px, 3cqw, 22px) 18px;
   border-top: 5px solid #c08a5a;
   border-radius: 2px;
   background: #fffdf7;
-  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.18), 0 1px 1px rgb(0 0 0 / 0.12);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.18), 0 1px 1px rgb(0 0 0 / 0.12), 1px 3px 5px rgb(80 50 10 / 0.18);
+  transform: rotate(-0.6deg);
+}
+:root[data-v="1"] [data-case-study="threshold"] .tlink__label > * {
+  grid-area: auto;
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink select {
+  border-color: #8a7a62;
+  background-color: #fffdf7;
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__bar {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 14px;
+  border-top: 1px solid rgb(41 77 140 / 0.28);
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__address {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   font: 500 15px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
   color: #1f2a5a;
-  overflow-wrap: anywhere;
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink .copy-button {
+  width: auto;
+  min-width: 0;
+}
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__host {
+  color: #1f2a5a;
 }
 :root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__part {
   color: #2443d6;
@@ -754,39 +598,43 @@
 :root[data-v="1"] [data-case-study="threshold"] .scene--link :is(label, .tlink__count) {
   color: #3c3a35;
 }
-
-/* ---- The next project: a plain line on the ground ---- */
-
-:root[data-v="1"] body:has([data-case-study="threshold"]) .case-next {
-  display: block;
-  padding-block: 32px 72px;
+/* The map: a small print on the front leaf, the chosen area inked. */
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__map {
+  grid-area: map;
+  padding: 10px 10px 8px;
+  background: #fbfaf6;
+  box-shadow: 0 0.5px 0.5px var(--case-contact), 1px 3px 4px var(--case-cast);
+  transform: rotate(2deg);
 }
-:root[data-v="1"] .case-next__link {
-  display: inline-grid;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--ink);
-  text-decoration: none;
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__cells {
+  gap: 2px;
 }
-:root[data-v="1"] .case-next__label {
-  font: 500 13px/1.2 var(--sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__cells i {
+  border-radius: 1px;
 }
-:root[data-v="1"] .case-next__name {
-  font: 400 clamp(32px, 3vw + 16px, 52px)/1.05 var(--serif);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+:root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__count {
+  font-size: 13px;
+  line-height: 1.25;
 }
-:root[data-v="1"] .case-next__line {
-  font: 400 17px/1.5 var(--sans);
-  color: var(--muted);
-}
-:root[data-v="1"] .case-next__link:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
+@media (max-width: 760px) {
+  :root[data-v="1"] [data-case-study="threshold"] .scene--link {
+    grid-column: 1 / -1;
+  }
+  :root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "map";
+  }
+  :root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__map {
+    width: 150px;
+    justify-self: end;
+  }
+  :root[data-v="1"] [data-case-study="threshold"] .tlink__print {
+    width: 52%;
+    top: -22px;
+  }
+  :root[data-v="1"] [data-case-study="threshold"] .scene--link .tlink__address {
+    font-size: 13px;
+  }
 }
 
 :root[data-v="1"] [data-case-study="threshold"] .tro-rc__row span:last-child {
@@ -819,15 +667,12 @@
 .case-jar {
   display: none;
 }
-:root[data-v="1"] [data-case-study="threshold"] .case-pic {
-  display: none;
-}
 :root[data-v="1"] [data-case-study="threshold"] .case-jar {
   --u: min(2.42px, 0.3vh);
   --wide: calc(100 * var(--u));
   --tall: calc(164 * var(--u));
-  --stands-at: 26%;
-  --answers-at: 54%;
+  --stands-at: 20%;
+  --answers-at: 56%;
   --below: 0px;
   --answers-y: 0px;
   --answers-tall: var(--tall);

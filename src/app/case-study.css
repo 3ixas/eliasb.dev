@@ -1347,6 +1347,10 @@
   gap: clamp(20px, 3cqw, 36px) clamp(20px, 4cqw, 48px);
   color: #1a1714;
 }
+/* The choices and the link sit in the grid as if unwrapped; under the calm variant they are the folder's label. */
+.tlink__label {
+  display: contents;
+}
 .essay .tlink__choices {
   grid-area: choices;
   display: grid;

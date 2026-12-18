@@ -1,0 +1,423 @@
+/*
+ * Calm climb, board 8 (run 41): Flowtime's own objects under the variant, in flowtime-objects.tsx; what the case studies
+ * share is in case-calm.css. The time card stamped at your arrival, focus and break on two steel rules, the unfinished
+ * card, the card index box and its CSV sheet, and the homepage's timer at the top. Only under the variant.
+ *
+ * Every object builds from --p (--a, written by the page's scroll assembly both ways); without script and with reduced
+ * motion it reads 1: whole. Card, steel, wood and paper keep their colours in dark.
+ */
+
+:root[data-v="1"] [data-case-study="flowtime"] .scene--shot {
+  display: none;
+}
+
+/* ---- The opening: the homepage's wind-up timer, whole and still, its answer beside it ---- */
+
+.case-timer {
+  display: none;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .case-timer {
+  --u: min(1.12px, 0.132vh, 0.09vw);
+  --stand: calc(400 * var(--u));
+  --stands-at: 30%;
+  --answers-at: 68%;
+  --answers-y: 0px;
+  --answers-wide: min(300px, 34%);
+  --answers-tall: calc(364 * var(--u));
+  --answers-rest: center;
+  --below: 0px;
+  --room: 0px;
+  --along: 17deg;
+  --across: calc(var(--along) + 90deg);
+  --lean-x: -0.2924;
+  --lean-y: 0.9563;
+  --open-x: -226;
+  --open-y: 2;
+  --open-scale: 0.76;
+  --open-spread: 1;
+  --lit: 1;
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: calc(var(--stand) + var(--below));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .case-timer__stands {
+  position: absolute;
+  top: 0;
+  left: calc(var(--stands-at) - 200 * var(--u));
+  width: calc(400 * var(--u));
+  height: var(--stand);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .case-timer .wa__ride {
+  opacity: 1;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .case-timer :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] [data-case-study="flowtime"] .case-timer {
+    --u: min(0.86px, 0.22vw, 0.132vh);
+    --stands-at: 50%;
+    --below: 190px;
+    --answers-at: 0%;
+    --answers-wide: 100%;
+    --answers-y: calc(var(--stand) + 20px);
+    --answers-tall: calc(var(--below) - 20px);
+    --answers-rest: start;
+  }
+}
+
+/* ---- A time card: buff board, a red band, ruled lines; the stamp in a time clock's purple ---- */
+
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card {
+  position: relative;
+  display: block;
+  width: min(100%, 300px);
+  padding: 0 0 18px;
+  background: linear-gradient(176deg, #f3e8cb, #eadbb5 70%, #e2d0a6);
+  color: #5a4a2c;
+  box-shadow: var(--case-shade);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__notch {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 34px;
+  height: 12px;
+  margin-left: -17px;
+  border-radius: 0 0 17px 17px;
+  background: var(--page);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__band {
+  display: block;
+  height: 44px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #a2412e;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgb(162 65 46 / 0.08) 7px 8px);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  align-items: center;
+  height: 34px;
+  border-bottom: 1px solid rgb(41 77 140 / 0.28);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__row > span:first-child {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-right: 1px solid rgb(162 65 46 / 0.5);
+  font: 600 13px/1 var(--sans);
+  color: #6f5f3e;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__row > span + span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 10px;
+  border-right: 1px solid rgb(41 77 140 / 0.2);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__ink {
+  font: 700 16px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.03em;
+  color: #4a2f86;
+  font-variant-numeric: tabular-nums;
+  clip-path: inset(0 calc((1 - clamp(0, calc((var(--p) - 0.5) / 0.25), 1)) * 100%) 0 0);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__total {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 16px 0;
+  padding-top: 10px;
+  border-top: 2px solid #a2412e;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ft-card__total b {
+  font: 400 40px/1 var(--serif);
+  color: #2a2418;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root[data-v="1"] [data-case-study="flowtime"] :is(.ftc__obj, .fak__obj) {
+  --lay: clamp(0, calc(var(--p) / 0.5), 1);
+  position: relative;
+  padding: 20px 6px 26px;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .ftc__obj .ft-card {
+  transform: translate(calc((1 - var(--lay)) * -30px), calc((1 - var(--lay)) * 90px)) rotate(calc(-1.5deg - (1 - var(--lay)) * 5deg));
+}
+
+/* ---- The break follows the focus: two steel rules to one scale ---- */
+
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__obj {
+  --grow: clamp(0, calc((var(--p) - 0.35) / 0.6), 1);
+  position: relative;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__big {
+  margin: 0 0 22px;
+  font: 400 clamp(32px, 2vw + 14px, 44px)/1 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__rule {
+  position: relative;
+  margin-bottom: 30px;
+  transform: translateX(calc((1 - clamp(0, calc(var(--p) / 0.4), 1)) * -56px));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__rule--break {
+  transform: translateX(calc((1 - clamp(0, calc((var(--p) - 0.1) / 0.4), 1)) * -56px));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__say {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: none;
+  margin: 0 0 10px;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--muted);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__say b {
+  font: 500 18px/1 var(--sans);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* Until the hand moves it, the scroll carries the focus out to its minutes, and the break with it. */
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__obj:not([data-own]) .case-steel__slide {
+  transform: translateX(calc(var(--v) * var(--grow) * 100cqw));
+}
+/* A Pomodoro's 25 and 5: a red hairline across the steel. */
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__pom {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: calc(8px + var(--n) * (100% - 16px));
+  width: 2px;
+  margin-left: -1px;
+  background: #b3261e;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__pom i {
+  position: absolute;
+  bottom: -20px;
+  left: 4px;
+  font: 500 12px/1 var(--sans);
+  font-style: normal;
+  color: light-dark(#b3261e, #ff8a80);
+  white-space: nowrap;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__ratios {
+  margin: 8px 0 0;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fbk__ratios button {
+  min-width: 44px;
+  font-size: 18px;
+}
+
+/* ---- Ask, don't assume: the unfinished card, a question pencilled where its end should be ---- */
+
+:root[data-v="1"] [data-case-study="flowtime"] .fak__obj {
+  --draw: clamp(0, calc((var(--p) - 0.5) / 0.35), 1);
+  display: flex;
+  justify-content: flex-end;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fak__obj .ft-card {
+  width: min(100%, 320px);
+  transform: translate(calc((1 - var(--lay)) * 40px), calc((1 - var(--lay)) * 90px)) rotate(calc(1.8deg + (1 - var(--lay)) * 5deg));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fak__q {
+  position: absolute;
+  right: 12px;
+  top: -4px;
+  width: 30px;
+  height: 42px;
+  overflow: visible;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fak__q path {
+  fill: none;
+  stroke: #3d3a36;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fak__q .fak__dot {
+  stroke-dasharray: none;
+  opacity: clamp(0, calc((var(--p) - 0.88) * 20), 1);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fak__pencil {
+  position: absolute;
+  right: min(320px, 100%);
+  bottom: 0;
+  width: 200px;
+  height: 18px;
+  transform-origin: 0 50%;
+  transform: translate(calc(150px + (1 - clamp(0, calc((var(--p) - 0.3) / 0.2), 1)) * -200px), calc(-24px - var(--draw) * 20px)) rotate(calc(-24deg + var(--draw) * 8deg));
+  filter: drop-shadow(2px 4px 3px var(--case-cast));
+  pointer-events: none;
+}
+
+/* ---- How it's built: a card index box on the ground, four dividers, the CSV sheet leaning on it ---- */
+
+:root[data-v="1"] [data-case-study="flowtime"] .case-obj--sx {
+  grid-column: 2 / 8;
+  margin-top: -24px;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__obj {
+  position: relative;
+  height: 360px;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__box {
+  position: absolute;
+  left: 0;
+  bottom: 34px;
+  width: min(72%, 430px);
+  height: 250px;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__back {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 0;
+  height: 60px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #8a5a32, #6e4524);
+  box-shadow: inset 0 2px 0 rgb(255 220 180 / 0.3);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__cards {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -70px;
+  bottom: 40px;
+}
+/* A divider: dropped in by the scroll one after another (lifted out going back up); pressed, its tab lifts it. */
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__div {
+  --in: clamp(0, calc((var(--p) - 0.1 - var(--i) * 0.12) / 0.3), 1);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc((3 - var(--i)) * 7px);
+  height: 150px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #fbf9f3, #efeadf);
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.06), 0 -3px 6px rgb(0 0 0 / 0.12);
+  opacity: var(--in);
+  transform: translateY(calc((1 - var(--in)) * -160px));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__div:nth-child(odd) {
+  background: linear-gradient(180deg, #f6eccd, #ece0bb);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__div[data-up] {
+  transform: translateY(-56px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-v="1"] [data-case-study="flowtime"] .fsx__obj[data-own] .fsx__div {
+    transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.45, 1);
+  }
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__tab {
+  position: absolute;
+  top: -30px;
+  left: calc(var(--i) * 24%);
+  min-width: 96px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: inherit;
+  box-shadow: 0 -2px 4px rgb(0 0 0 / 0.08);
+  font: 600 13px/1 var(--sans);
+  color: #3c3833;
+  text-align: left;
+  cursor: pointer;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__tab[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__lines {
+  position: absolute;
+  inset: 30px 12px 0;
+  background: repeating-linear-gradient(180deg, transparent 0 21px, rgb(41 77 140 / 0.22) 21px 22px);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 150px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #c48a52, #a8703d 50%, #8b5a2e);
+  box-shadow: inset 0 2px 0 rgb(255 225 185 / 0.55), inset 0 -2px 0 rgb(60 30 10 / 0.4), var(--case-shade);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__pull {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 84px;
+  height: 30px;
+  margin-left: -42px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fff1c2, #d9ad52 40%, #a77a2a);
+  box-shadow: inset 0 1px 0 rgb(255 248 220 / 0.9), 1px 2px 3px rgb(0 0 0 / 0.35);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__pull::after {
+  content: "";
+  position: absolute;
+  inset: 8px 10px;
+  border-radius: 2px;
+  background: #fbf7ea;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__csv {
+  --lean: clamp(0, calc((var(--p) - 0.6) / 0.35), 1);
+  position: absolute;
+  right: 2%;
+  bottom: 30px;
+  width: min(26%, 160px);
+  aspect-ratio: 1 / 1.3;
+  padding: 16px 14px;
+  background: linear-gradient(176deg, #fff, #f4f3ee);
+  box-shadow: var(--case-shade);
+  opacity: var(--lean);
+  transform-origin: 50% 100%;
+  transform: translateX(calc((1 - var(--lean)) * 80px)) rotate(calc(6deg + (1 - var(--lean)) * 20deg));
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__csv b {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 14px/1 var(--sans);
+  letter-spacing: 0.08em;
+  color: #2b2a27;
+}
+:root[data-v="1"] [data-case-study="flowtime"] .fsx__csv i {
+  display: block;
+  height: 7px;
+  margin-top: 7px;
+  background: repeating-linear-gradient(90deg, #c9c6bd 0 22%, transparent 22% 26%);
+}
+@media (max-width: 760px) {
+  :root[data-v="1"] [data-case-study="flowtime"] .case-obj--sx {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  :root[data-v="1"] [data-case-study="flowtime"] .fsx__box {
+    width: 80%;
+  }
+  :root[data-v="1"] [data-case-study="flowtime"] .fsx__tab {
+    min-width: 0;
+    max-width: 25%;
+    left: calc(var(--i) * 25%);
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  :root[data-v="1"] [data-case-study="flowtime"] .fsx__csv {
+    width: 30%;
+  }
+  :root[data-v="1"] [data-case-study="flowtime"] .ft-card {
+    width: 100%;
+  }
+}

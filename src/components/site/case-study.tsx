@@ -10,6 +10,10 @@ import { CaseStudyPicture, OpeningFigure, ReferBack, type PictureCommand } from 
 import { LinkScene, ShotScene, TotalsScene } from "@/components/site/case-study-scenes";
 import { ThresholdPicture } from "@/components/site/case-study-threshold";
 import { thresholdDecisions } from "@/components/site/threshold-rows";
+import { flowtimeDecisions, FlowtimeStore } from "@/components/site/flowtime-rows";
+import type { CaseRowObject } from "@/components/site/case-rows";
+import { FocusTimer } from "@/components/site/things-plates";
+import { timerArt } from "@/components/site/timer-layers";
 import { CalmOnly } from "@/components/parts/calm-only";
 import { CaseJar } from "@/components/site/case-jar";
 import { jarArt } from "@/components/site/jar-layers";
@@ -71,6 +75,7 @@ const pages: Record<CaseStudySlug, Step[]> = {
     prose("written-down-first", "r"),
     prose("decisions", "l"),
     prose("how-its-built", "r"),
+    scene(FlowtimeStore),
     prose("where-it-stands", "l"),
     scene(flowtimeShot),
     prose("whats-next", "r"),
@@ -89,7 +94,7 @@ type Inline = { phrase: string; draw: (chapter: Chapter) => ReactNode };
 const refer = (command: PictureCommand, phrase: string, pressable?: boolean): Inline => ({
   phrase,
   draw: (chapter) => (
-    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable} calmPlain={command === "apart" || command.startsWith("answer")}>
+    <ReferBack command={command} chapter={caseStudySectionLabels[chapter]} section={chapter} pressable={pressable} calmPlain={command === "apart" || command.startsWith("answer") || command === "follows"}>
       {phrase}
     </ReferBack>
   ),
@@ -145,8 +150,15 @@ function PrdSheet({ study }: { study: CaseStudy }) {
   );
 }
 
-/** Under the calm variant a study's decisions each sit in a row of their own beside their object (board 8, run 40). */
-const decisionObjects: Partial<Record<CaseStudySlug, (() => ReactNode)[]>> = { threshold: thresholdDecisions };
+/**
+ * The studies built under the calm variant (board 8, runs 40 and 41): each decision in a row of its own beside its object,
+ * or set as type across its row when it has none; the opening's object from the homepage; the next project a plain line.
+ */
+const decisionObjects: Partial<Record<CaseStudySlug, CaseRowObject[]>> = { threshold: thresholdDecisions, flowtime: flowtimeDecisions };
+const calmOpenings: Partial<Record<CaseStudySlug, () => ReactNode>> = {
+  threshold: () => <CaseJar art={jarArt} newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
+  flowtime: () => <FocusTimer art={timerArt} />,
+};
 
 /** A chapter: its heading beside its own drawing, its lead line, then its paragraphs or its points (On paper: the sheet). */
 function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Chapter; side: "l" | "r" }) {
@@ -165,7 +177,7 @@ function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Cha
           {points.map(({ lead, text }, index) => {
             const Beside = objects?.[index];
             return objects ? (
-              <li key={lead} className="case-row">
+              <li key={lead} className={Beside ? "case-row" : "case-row case-row--type"}>
                 <span className="case-row__words">
                   <strong>{said(lead)}</strong> {said(text)}
                 </span>
@@ -196,6 +208,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const next = study.next ? projectFor(study.next) : null;
   const titleName = projectTitleTransition(study.slug);
   const opening = openings[study.slug];
+  const calmOpening = calmOpenings[study.slug];
   const essay = (
     <div className="essay">
       {pages[study.slug].map((step, index) =>
@@ -205,7 +218,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   );
 
   return (
-    <LongForm attrs={{ "data-case-study": study.slug }}>
+    <LongForm attrs={calmOpening ? { "data-case-study": study.slug, "data-calm-case": "" } : { "data-case-study": study.slug }}>
       <ObjectDefs />
       <CaseStudyPicture>
         <article className="frame story" aria-labelledby="case-study-title">
@@ -239,24 +252,20 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               </div>
             </div>
             <OpeningFigure caption={opening.caption}>{opening.picture()}</OpeningFigure>
-            {/* Under the calm variant Threshold's study opens on the homepage's savings jar, and its old picture is not shown (run 40). */}
-            {study.slug === "threshold" && (
-              <CalmOnly>
-                <CaseJar art={jarArt} newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />
-              </CalmOnly>
-            )}
+            {/* Under the calm variant a built study opens on the homepage's own object, and its old picture is not shown (runs 40 and 41). */}
+            {calmOpening && <CalmOnly>{calmOpening()}</CalmOnly>}
           </header>
           {study.slug === "threshold" ? <ThresholdLinkState>{essay}</ThresholdLinkState> : essay}
         </article>
       </CaseStudyPicture>
-      {/* Under the calm variant Threshold's next project is a plain line on the ground (board 8, run 40). */}
-      {next && study.slug === "threshold" && (
+      {/* Under the calm variant a built study's next project, or All projects on the last, is a plain line on the ground (board 8). */}
+      {calmOpening && (
         <CalmOnly>
-          <nav className="frame case-next" aria-label={caseStudyCopy.nextProject}>
-            <a className="case-next__link" href={`/things-i-make/${next.slug}`}>
-              <span className="case-next__label">{caseStudyCopy.nextProject}</span>
-              <span className="case-next__name">{next.name}</span>
-              <span className="case-next__line">{next.outcome}</span>
+          <nav className="frame case-next" aria-label={next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}>
+            <a className="case-next__link" href={next ? `/things-i-make/${next.slug}` : "/things-i-make"}>
+              <span className="case-next__label">{next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}</span>
+              <span className="case-next__name">{next ? next.name : workArchive.heading}</span>
+              <span className="case-next__line">{next ? next.outcome : workArchive.note}</span>
             </a>
           </nav>
         </CalmOnly>

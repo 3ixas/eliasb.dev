@@ -300,6 +300,29 @@ export function FlowtimeDial({ art }: { art: ReactNode }) {
   );
 }
 
+/**
+ * The same timer and its answer on their own, for Flowtime's case study under the calm variant (calm climb, board 8, run
+ * 41): one timer shared by the two (use-timer.ts), built by its own engine in this row (`data-engine`), whole and still.
+ * Styles in flowtime-objects.css and wind-up-timer.css.
+ */
+export function FocusTimer({ art }: { art: ReactNode }) {
+  const clock = useTimer(session);
+  const move = (minutes: number) => clock.wind(minutes, "focus");
+  return (
+    <FocusContext value={{ ...clock, focus: clock.live ? clock.timer.focus : session, move }}>
+      <div className="case-timer" data-engine="" data-picture="">
+        <div className="case-timer__stands">
+          <WindUpTimer timer={clock.timer} wind={clock.wind} release={clock.release} grab={clock.grab} art={art} />
+        </div>
+        <FocusAnswer />
+        <span className="sr-only" role="status">
+          {clock.said}
+        </span>
+      </div>
+    </FocusContext>
+  );
+}
+
 /** Where the minutes stand along the range, from 0 to 1. */
 const focusShare = (focus: number) => (focus - focusRange.min) / (focusRange.max - focusRange.min);
 
