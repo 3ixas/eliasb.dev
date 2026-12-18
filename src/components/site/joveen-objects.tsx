@@ -3,7 +3,7 @@ import { CalmOnly } from "@/components/parts/calm-only";
 import { Lightbox } from "@/components/site/deferred-objects";
 import { FilmCurl, FilmTape, GlassWords, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { PlotterDefs } from "@/components/site/plotter-parts";
-import { CabinetsAgain, CatalogueAgain, CutawayAgain, DevicesAgain, JoveenRulesAgain, ProofsAgain } from "@/components/site/story-deferred";
+import { CabinetsAgain, CatalogueAgain, CutawayAgain, DevicesAgain, JoveenRulesAgain, ProofsAgain, TallyAgain } from "@/components/site/story-deferred";
 import { roleStories } from "@/content/stretch/role-stories";
 import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
@@ -615,7 +615,7 @@ const tallyRows = (() => {
   });
 })();
 
-/** The thousand code items as a ruled pad tallied in pencil, two hundred gates of five, and the count and its precision at the foot, the precision ringed. */
+/** The thousand code items as a ruled pad tallied in pencil, two hundred gates of five, and the count and its precision at the foot, the precision ringed. Run again tallies it afresh. */
 export function TallyPad() {
   const said = story.sections["what-i-took-with-me"].paragraphs?.[0] ?? "";
   const count = scenes.items.phrase.split(" ")[0];
@@ -625,7 +625,7 @@ export function TallyPad() {
   return (
     <CalmOnly>
       <figure className="ty" data-asm="picture" data-picture="">
-        <div className="ty__obj" role="img" aria-label={`${scenes.items.phrase}, ${precision} QA precision`}>
+        <div className="ty__obj" data-replay="" role="img" aria-label={`${scenes.items.phrase}, ${precision} QA precision`}>
           <svg className="ty__art" viewBox="-30 -20 420 600" aria-hidden="true" focusable="false">
             <g className="ty__pad">
               <rect x="6" y="10" width="340" height="536" className="ty__cast" filter="url(#pl-soft)" />
@@ -664,6 +664,7 @@ export function TallyPad() {
             </g>
           </svg>
         </div>
+        <TallyAgain className="ty__again" label={`${simulationCopy.again}: ${scenes.items.phrase}`} ms={2600} />
       </figure>
     </CalmOnly>
   );

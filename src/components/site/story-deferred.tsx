@@ -17,3 +17,4 @@ export const CabinetsAgain = deferred(() => import("@/components/site/story-repl
 export const DevicesAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".dv__again");
 export const CatalogueAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".cg__again");
 export const JoveenRulesAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".jr__again");
+export const TallyAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".ty__again");

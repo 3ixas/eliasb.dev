@@ -32,11 +32,11 @@
   min-width: 0;
   margin: 0;
 }
-:root[data-v="1"] [data-role-story="joveen"] :is(.st, .pf, .dw, .dv, .cg, .jr) .plate__again {
+:root[data-v="1"] [data-role-story="joveen"] :is(.st, .pf, .dw, .dv, .cg, .jr, .ty) .plate__again {
   min-height: 44px;
   margin-top: 22px;
 }
-:root[data-v="1"] [data-role-story="joveen"] :is(.st, .pf, .dw, .dv, .cg, .jr) .plate__again:focus-visible {
+:root[data-v="1"] [data-role-story="joveen"] :is(.st, .pf, .dw, .dv, .cg, .jr, .ty) .plate__again:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
@@ -895,7 +895,12 @@
   --le: calc(1 - var(--laid) * (2 - var(--laid)));
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__obj {
+  --p: var(--a, 1);
   display: block;
+}
+:root[data-v="1"] [data-role-story="joveen"] .ty__obj[data-run] {
+  --p: var(--run);
+  animation: story-run 2.6s linear both;
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__art {
   display: block;
@@ -912,7 +917,7 @@
   fill: light-dark(rgb(30 22 8 / 0.25), rgb(0 0 0 / 0.6));
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__row {
-  --k: clamp(0, calc((var(--a, 1) - 0.2 - var(--i) * 0.025) / 0.03), 1);
+  --k: clamp(0, calc((var(--p) - 0.2 - var(--i) * 0.025) / 0.03), 1);
   clip-path: inset(-10px calc((1 - var(--k)) * 100%) -10px -10px);
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__words text {
@@ -923,10 +928,10 @@
   fill: #a3271f;
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__words {
-  opacity: clamp(0, calc((var(--a, 1) - 0.72) / 0.08), 1);
+  opacity: clamp(0, calc((var(--p) - 0.72) / 0.08), 1);
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__ring {
-  clip-path: inset(-6px calc((1 - clamp(0, (var(--a, 1) - 0.8) / 0.15, 1)) * 100%) -6px -6px);
+  clip-path: inset(-6px calc((1 - clamp(0, (var(--p) - 0.8) / 0.15, 1)) * 100%) -6px -6px);
 }
 
 /* ---- Where the two chapters hold their objects ---- */
