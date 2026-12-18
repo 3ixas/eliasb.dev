@@ -984,3 +984,9 @@
     margin-left: -7%;
   }
 }
+
+/* The lightbox's films and switch take the site's cobalt ring here as they do on the homepage. */
+:root[data-v="1"] [data-role-story="joveen"] .story-lb :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

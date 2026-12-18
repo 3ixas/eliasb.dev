@@ -664,7 +664,7 @@ export function TallyPad() {
             </g>
           </svg>
         </div>
-        <TallyAgain className="ty__again" label={`${simulationCopy.again}: ${scenes.items.phrase}`} ms={2600} />
+        <TallyAgain className="ty__again" label={`${simulationCopy.again}: ${precision} QA precision`} ms={2600} />
       </figure>
     </CalmOnly>
   );
