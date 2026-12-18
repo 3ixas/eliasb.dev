@@ -731,8 +731,8 @@
   padding: 10% 8% 0;
   border-radius: 2px;
   background:
-    /* The punched hole shows the ground through it, its cut edge shaded on the side away from the light. */
-    radial-gradient(circle at 50% 88%, var(--page) 0 3.6%, rgb(60 52 40 / 0.5) 3.9%, rgb(255 255 255 / 0.95) 4.3%, rgb(60 52 40 / 0.1) 4.8%, transparent 5.3%),
+    /* The punched hole: the ground through it, a rod's width, its cut edge shaded and then bright where the paper turns. */
+    radial-gradient(circle at 50% 88%, var(--page) 0 2.8%, color-mix(in srgb, var(--page) 50%, #7d7567) 3.5%, rgb(255 255 255 / 0.9) 4%, rgb(60 52 40 / 0.12) 4.5%, transparent 5%),
     linear-gradient(transparent calc(30% - 1px), #d0685a calc(30% - 1px) 30%, transparent 30%),
     repeating-linear-gradient(transparent 0 calc(15% - 1px), rgb(143 179 207 / 0.8) calc(15% - 1px) 15%) 0 30% / 100% 100% no-repeat,
     #fbf9f2;
