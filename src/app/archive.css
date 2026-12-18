@@ -1030,14 +1030,6 @@
 :root[data-v="1"] [data-work-archive] .yr__card::before {
   content: none;
 }
-:root[data-v="1"] [data-work-archive] .yr__card {
-  display: inline-block;
-  padding: 2px 12px;
-  border: 0;
-  border-radius: 0;
-  background: var(--page);
-  box-shadow: none;
-}
 :root[data-v="1"] [data-work-archive] .yr__n {
   font-size: var(--type-prose);
   font-weight: 400;
@@ -1047,25 +1039,36 @@
 :root[data-v="1"] [data-work-archive] .yr__tiles {
   display: none;
 }
-/* The rope: one hairline in the strand's grey, not six colours; its knots small and grey; no pin's red head. */
-:root[data-v="1"] [data-work-archive] .tl__ink {
-  stroke: var(--hair-strong);
-  stroke-width: 1.5;
-}
-:root[data-v="1"] [data-work-archive] .tl__bed {
-  stroke-width: 1.5;
-}
-:root[data-v="1"] [data-work-archive] .tl__ties g {
-  --s: var(--hair-strong);
-}
-:root[data-v="1"] [data-work-archive] .tl__ties circle {
-  stroke-width: 1.5;
-}
-:root[data-v="1"] [data-work-archive] .tl__ties line {
-  stroke-width: 1.5;
-}
-:root[data-v="1"] [data-work-archive] :is(.tl__pin, .tl__end) {
-  display: none;
+/* Forced colours keep the timeline's own system lines and the year's edge (section 5). */
+@media (forced-colors: none) {
+  :root[data-v="1"] [data-work-archive] .yr__card {
+    display: inline-block;
+    padding: 2px 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--page);
+    box-shadow: none;
+  }
+  /* The rope: one hairline in the strand's grey, not six colours; its knots small and grey; no pin's red head. */
+  :root[data-v="1"] [data-work-archive] .tl__ink {
+    stroke: var(--hair-strong);
+    stroke-width: 1.5;
+  }
+  :root[data-v="1"] [data-work-archive] .tl__bed {
+    stroke-width: 1.5;
+  }
+  :root[data-v="1"] [data-work-archive] .tl__ties g {
+    --s: var(--hair-strong);
+  }
+  :root[data-v="1"] [data-work-archive] .tl__ties circle {
+    stroke-width: 1.5;
+  }
+  :root[data-v="1"] [data-work-archive] .tl__ties line {
+    stroke-width: 1.5;
+  }
+  :root[data-v="1"] [data-work-archive] :is(.tl__pin, .tl__end) {
+    display: none;
+  }
 }
 /* Each project's name, line and link at the homepage's steps; one gap between projects, not two. */
 :root[data-v="1"] [data-work-archive] .tl .plate {

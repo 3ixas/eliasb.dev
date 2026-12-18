@@ -1163,23 +1163,17 @@
 :root[data-v="1"] [data-resume] .resume__air {
   display: none;
 }
-/* Download PDF as the ground's one quiet control (calm.css): a hairline at the interface step, 34 px tall, a 44 px tap area. */
+/* Download PDF as Say hello's Copy under the variant: a hairline at the interface step, 44 px tall, no fill. */
 :root[data-v="1"] body [data-resume] .resume__download {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--hair);
   border-radius: var(--r-small);
   background: none;
   color: var(--ink);
-  font: 500 var(--type-ui) / 1.2 var(--sans);
+  font: 500 var(--type-ui) / 1.5 var(--sans);
   box-shadow: none;
-}
-:root[data-v="1"] body [data-resume] .resume__download::before {
-  content: "";
-  position: absolute;
-  inset: -6px 0;
 }

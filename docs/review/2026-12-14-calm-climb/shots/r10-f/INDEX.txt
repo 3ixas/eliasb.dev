@@ -1,0 +1,3 @@
+Run 43, built at 1c4c3f6 with NEXT_PUBLIC_CALM_V=1, reduced motion.
+<page>-<width>-v0-v1.jpg: the full page, ?v=0 on the left, ?v=1 on the right (1432 light, 390 dark), for /things-i-make, /resume and the 404.
+argus-<width>-<theme>-tape-fresh.jpg: Argus Risk under ?v=1, the event tape at rest (head at the start, readouts the tags') and the freshness tag turned to its age.
