@@ -52,10 +52,13 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
 
   function Part({ store, later }: { store: Store<P>; later: boolean }) {
     const props = useSyncExternalStore(store.subscribe, store.now, store.first);
+    useEffect(live, []);
     // The server waits for the code and renders the object; the browser, while hydrating, waits until it is asked for
     // and its turn comes; on a page drawn in the browser (a client navigation) it waits for the code before the page shows.
+    // `use` is called only while the code has not come, so it is the last hook (run 37, React #467): when the code comes
+    // in the middle of a render that waited for it, React replays the render, and `shown` is set by then, so `use` is
+    // skipped; a hook after it would then be a hook the first pass never made, on a first render, which React refuses.
     const Shown = shown ?? use(typeof window === "undefined" || !later ? fetch() : ready);
-    useEffect(live, []);
     return <Shown {...props} />;
   }
 
