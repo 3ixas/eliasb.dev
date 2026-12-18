@@ -1,0 +1,8 @@
+/* Board 8, Flowtime: focus and break on two steel rules to one scale (stamp.css's steel and slide). */
+.bk__rule{position:relative;margin-bottom:30px;will-change:transform}
+.bk__rule--break .st__steel{width:calc(var(--len,1)*100%)}
+.bk__mark{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#b3261e;opacity:.85;left:calc(8px + var(--n)*(100% - 16px))}
+.bk__ratios{display:flex;flex-wrap:wrap;align-items:center;gap:0 0;margin:-4px 0 18px}
+.bk__ratios .label{margin:0 8px 0 0}
+.bk__ratios .seg{padding:0 8px;font-size:14px}
+.bk__big{font:400 clamp(32px,2vw + 14px,44px)/1 var(--serif);color:var(--ink);letter-spacing:-.015em;margin:0 0 22px!important}

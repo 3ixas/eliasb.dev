@@ -1,0 +1,7 @@
+/* Board 8, Flowtime: the unfinished session's card, the question pencilled where the end should be (card.css's card). */
+.ak{position:relative;padding:20px 6px 26px;display:flex;justify-content:flex-end}
+.ak .tc__card{width:min(64%,320px)}
+.ak__q{position:absolute;right:16px;top:44px;width:54px;height:76px;overflow:visible}
+.ak__q path{fill:none;stroke:#3d3a36;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#b8-soft)}
+.ak__pencil{position:absolute;left:-40px;bottom:-36px;width:240px;height:22px;transform-origin:0 50%;will-change:transform;filter:drop-shadow(2px 4px 3px var(--cast))}
+@media (max-width:760px){.ak{justify-content:center}.ak .tc__card{width:100%}}

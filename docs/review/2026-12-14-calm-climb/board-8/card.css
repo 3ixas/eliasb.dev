@@ -1,0 +1,17 @@
+/* Board 8, Flowtime: a time card stamped when you arrived, its total worked from that stamp. Card and ink keep their colours in dark. */
+.tc{position:relative;display:flex;gap:clamp(20px,5%,48px);align-items:flex-start;padding:20px 6px 26px}
+.tc__card{position:relative;flex:none;width:min(58%,300px);padding:0 0 18px;background:linear-gradient(176deg,#f3e8cb,#eadbb5 70%,#e2d0a6);color:#5a4a2c;will-change:transform;
+  box-shadow:0 .5px .5px var(--contact),2px 4px 5px var(--cast),8px 16px 24px var(--cast-far)}
+.tc__card::before{content:"";position:absolute;inset:0;background:#000;filter:url(#b8-fibre);opacity:.16;pointer-events:none}
+.tc__notch{position:absolute;left:50%;top:-1px;width:34px;height:12px;margin-left:-17px;background:var(--page);border-radius:0 0 17px 17px}
+.tc__band{height:44px;margin-bottom:6px;border-bottom:2px solid #a2412e;background:repeating-linear-gradient(90deg,transparent 0 7px,rgb(162 65 46/.08) 7px 8px)}
+.tc__row{position:relative;display:grid;grid-template-columns:28px 1fr 1fr;height:34px;border-bottom:1px solid rgb(41 77 140/.28);align-items:center}
+.tc__row>span:first-child{font:600 13px/1 var(--sans);color:#8a7650;text-align:center;border-right:1px solid rgb(162 65 46/.5);height:100%;display:grid;place-items:center}
+.tc__row>span+span{border-right:1px solid rgb(41 77 140/.2);height:100%;display:flex;align-items:center;padding-left:10px}
+.tc__ink{font:700 16px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;color:#4a2f86;filter:url(#b8-ink);font-variant-numeric:tabular-nums}
+.tc__total{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin:14px 16px 0;padding-top:10px;border-top:2px solid #a2412e}
+.tc__total b{font:500 40px/1 var(--serif);color:#2a2418;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tc__side{flex:1;min-width:0;padding-top:34px}
+.tc__side p{font:400 14px/1.5 var(--sans)!important;color:var(--muted)}
+.tc__side b{display:block;font:400 clamp(40px,3vw + 10px,56px)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 18px}
+@media (max-width:760px){.tc{flex-direction:column;gap:6px}.tc__card{width:100%}.tc__side{padding-top:10px}}

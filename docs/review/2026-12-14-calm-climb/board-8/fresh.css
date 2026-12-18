@@ -1,0 +1,20 @@
+/* Board 8, Argus: one swing tag with its age next to its value, stamped Stale past 5 seconds. Card and ink keep their colours in dark. */
+.fr{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 0 10px}
+.fr__hook{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9bcc1 55%,#6d7177);box-shadow:1px 2px 2px rgb(0 0 0/.3)}
+.fr__swing{position:relative;transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column;align-items:center;margin-top:-15px}
+.fr__string{width:2px;height:70px;background:repeating-linear-gradient(180deg,#bfa46a 0 3px,#a88d55 3px 5px)}
+.fr__tag{position:relative;width:250px;padding:44px 18px 18px;background:linear-gradient(176deg,#f7f3e6,#ece5d2);color:#1d2230;transform-style:preserve-3d;
+  clip-path:polygon(22% 0,78% 0,100% 12%,100% 100%,0 100%,0 12%)}
+.fr__swing{filter:drop-shadow(0 .5px .5px var(--contact)) drop-shadow(3px 6px 6px var(--cast)) drop-shadow(10px 18px 18px var(--cast-far))}
+.fr__shadow{position:absolute;left:12%;right:-6%;bottom:-18px;height:30px;border-radius:50%;background:var(--cast-far);filter:blur(10px);z-index:-1}
+.fr__tag::before{content:"";position:absolute;inset:0;background:#000;filter:url(#b8-fibre);opacity:.14}
+.fr__eye{position:absolute;left:50%;top:12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle,var(--page) 0 38%,#8aa8f0 40% 60%,#4f86f7 62%);box-shadow:0 0 0 1px rgb(0 0 0/.12)}
+.fr__band{margin:0 -18px 12px;padding:6px 18px;background:#6b9cf8;font:700 16px/1 var(--sans);color:#0b1226;letter-spacing:.01em}
+.fr__lab{font:400 13px/1.3 var(--sans);color:#4b5060}
+.fr__val{font:700 40px/1.05 var(--sans);letter-spacing:-.02em;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.fr__line{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid #cbc4b0;font:400 13px/1.3 var(--sans);color:#4b5060}
+.fr__line b{font:600 15px/1 var(--sans);color:#1d2230;font-variant-numeric:tabular-nums}
+.fr__topic{font:400 13px/1.35 var(--sans)!important;color:#4b5060;margin-top:6px!important}
+.fr__stamp{position:absolute;right:58px;bottom:47px;padding:4px 10px;border:3px solid #b3261e;border-radius:5px;font:800 22px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#b3261e;filter:url(#b8-ink);transform:rotate(-7deg);transform-origin:50% 50%}
+.fr__stamp[hidden]{display:block;visibility:hidden}
+.fr .chip{margin-top:30px}

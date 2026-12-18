@@ -1,0 +1,15 @@
+/* Board 8, On paper: the spec's line on a real sheet, lying on the ground. Paper and ink keep their colours in dark. */
+.sh{position:relative;padding:28px 10px 40px}
+.sh__sheet{position:relative;max-width:560px;aspect-ratio:1/1.08;margin-left:auto;padding:clamp(28px,5%,44px) clamp(26px,7%,52px) 34px clamp(44px,11%,72px);
+  background:linear-gradient(172deg,#fdfcf8,#f6f3ea 60%,#efebe0);color:#1d1c19;transform-origin:30% 80%;will-change:transform;
+  box-shadow:0 .5px .5px var(--contact),2px 4px 5px var(--cast),10px 18px 28px var(--cast-far);display:flex;flex-direction:column}
+.sh__sheet::before{content:"";position:absolute;inset:0;filter:url(#b8-fibre);background:#000;opacity:.14;pointer-events:none}
+.sh__sheet::after{content:"";position:absolute;left:0;right:0;top:46%;height:28px;background:linear-gradient(180deg,rgb(0 0 0/0),rgb(0 0 0/.035) 48%,rgb(255 255 255/.5) 52%,rgb(255 255 255/0));pointer-events:none}
+.sh__hole{position:absolute;left:clamp(14px,4%,24px);width:13px;height:13px;border-radius:50%;background:var(--page);box-shadow:inset 1px 1.5px 1.5px rgb(0 0 0/.35)}
+.sh__from{font:600 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6b675e}
+.sh__q{margin-top:auto!important;font:400 clamp(22px,1.2vw + 13px,30px)/1.32 var(--serif)!important;letter-spacing:-.01em;color:#1d1c19;text-wrap:pretty;max-width:none!important}
+.sh__date{margin-top:auto!important;align-self:flex-end;font:400 14px/1.4 var(--sans)!important;color:#5e5a51;padding-top:24px}
+.sh__line{position:absolute;left:clamp(44px,11%,72px);right:clamp(26px,7%,52px);top:clamp(58px,13%,80px);height:1px;background:#c9c2b0}
+.paper__lead{margin-top:6px}
+:root[data-theme=dark] .sh__sheet{background:linear-gradient(172deg,#f2efe6,#e6e1d4 60%,#ddd7c8);box-shadow:0 .5px .5px var(--contact),2px 4px 6px var(--cast),12px 22px 36px var(--cast-far),-1px -1px 0 rgb(255 255 255/.06)}
+@media (max-width:760px){.sh{padding:12px 0 24px}.sh__sheet{aspect-ratio:auto;min-height:340px;margin-inline:auto}}

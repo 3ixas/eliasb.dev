@@ -1,0 +1,12 @@
+/* Board 8, Argus: two printed columns, history replayed and the live state, ticked off line by line in pencil. */
+.rn{position:relative;padding:14px 0 10px}
+.rn__sheet{position:relative;max-width:520px;padding:24px 26px 26px;background:linear-gradient(176deg,#fdfcf8,#f3f0e6);color:#232220;will-change:transform;
+  box-shadow:0 .5px .5px var(--contact),2px 4px 5px var(--cast),8px 16px 24px var(--cast-far)}
+.rn__sheet::before{content:"";position:absolute;inset:0;background:#000;filter:url(#b8-fibre);opacity:.12;pointer-events:none}
+.rn__row{display:grid;grid-template-columns:1fr 1fr 1fr 34px;align-items:center;height:44px;border-bottom:1px solid #d9d3c4;font:500 15px/1 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.rn__row span:first-child{font:700 13px/1 var(--sans);letter-spacing:.06em;color:#4b4840}
+.rn__head{height:34px;font:600 13px/1 var(--sans)!important;color:#7a7568}
+.rn__tick{width:26px;height:22px;overflow:visible}
+.rn__tick path{fill:none;stroke:#3d3a36;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#b8-soft)}
+.rn__rings{position:absolute;inset:0;pointer-events:none}
+.rn .chip{margin-top:22px}

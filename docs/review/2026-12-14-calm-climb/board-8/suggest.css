@@ -1,0 +1,15 @@
+/* Board 8, Threshold: three suggestions, each a steel rule of the month's cost, before above and after below (stamp.css's steel). */
+.sg__row{position:relative;padding-top:2px;will-change:transform}
+.sg__row+.sg__row{margin-top:30px}
+.sg__what{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font:500 17px/1.3 var(--serif);color:var(--ink)}
+.sg__what b{font:600 17px/1 var(--sans);color:var(--green-ink);font-variant-numeric:tabular-nums;clip-path:inset(0 calc((1 - var(--k,1))*100%) 0 0)}
+.sg__track{position:absolute;inset:0 8px;container-type:inline-size;pointer-events:none}
+.sg__slide{position:absolute;left:-7px;width:14px;height:19px;transform:translateX(calc(var(--v)*100cqw))}
+.sg__slide::before{content:"";position:absolute;inset:3px -2px -3px 2px;background:var(--cast);filter:blur(3px)}
+.sg__slide i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,#fff1c2,#d9ad52 35%,#a77a2a 80%,#7a5518);box-shadow:inset 0 1px 0 rgb(255 248 220/.9),inset 0 -1px 0 rgb(80 50 10/.6)}
+.sg__slide i::after{content:"";position:absolute;left:6.25px;top:2px;bottom:2px;width:1.5px;background:#b3261e}
+.sg__slide--b{top:-21px}.sg__slide--b i{clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.sg__slide--a{bottom:-21px;transform:translateX(calc((var(--b) + (var(--v) - var(--b))*var(--k,1))*100cqw))}.sg__slide--a i{clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.sg__gap{position:absolute;bottom:-12px;height:3px;left:calc(var(--v)*100cqw);width:calc((var(--b) - var(--v))*var(--k,1)*100cqw);margin-left:calc((var(--b) - var(--v))*(1 - var(--k,1))*100cqw);background:#b3261e;border-radius:2px}
+.sg__say{display:flex;justify-content:space-between;margin-top:26px;font:400 13px/1.4 var(--sans);color:var(--muted)}
+.sg .again{margin-top:34px}

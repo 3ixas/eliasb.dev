@@ -1,0 +1,15 @@
+/* Board 8, Threshold: the deposit laid out in weeks of rent, note by note, from the savings pile. */
+.dp__desk{position:relative;margin-top:14px;padding:26px 0 18px;--cell:calc((100% - 70px)/13)}
+.dp__strip{position:relative;display:grid;grid-template-columns:repeat(13,1fr);margin-right:70px;height:120px;background:linear-gradient(180deg,#fbfaf6,#f1eee5);color:#4b4840;will-change:transform;
+  box-shadow:0 .5px .5px var(--contact),2px 4px 5px var(--cast),6px 12px 20px var(--cast-far)}
+.dp__strip::before{content:"";position:absolute;inset:0;background:#000;filter:url(#b8-fibre);opacity:.12;pointer-events:none}
+.dp__wk{position:relative;border-left:1px solid #d9d3c4;font:600 13px/1 var(--sans);padding:8px 0 0 6px;font-variant-numeric:tabular-nums}
+.dp__wk:first-child{border-left:0}
+.dp__wk--m{border-left:2px solid #9d9584}
+.dp__notes{position:absolute;inset:26px 0 18px 0;pointer-events:none}
+.dp__note{position:absolute;left:0;top:34px;width:calc((100% - 70px)/13*1.18);height:62px;border-radius:2px;will-change:transform;
+  background:radial-gradient(circle at 70% 55%,rgb(0 80 40/.16) 0 22%,transparent 23%),repeating-linear-gradient(115deg,rgb(30 100 60/.1) 0 1px,transparent 1px 4px),linear-gradient(180deg,#d9ebd5,#c4dcbf);
+  box-shadow:inset 0 0 0 2px #eaf4e7,inset 0 0 0 3px rgb(40 110 70/.35),0 .5px .5px var(--contact),1px 2px 3px var(--cast)}
+.dp__note::after{content:"";position:absolute;right:22%;top:10%;bottom:10%;border-left:1.5px dashed rgb(40 110 70/.35)}
+.dp__cities{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+@media (max-width:760px){.dp__strip{height:96px}.dp__note{height:48px;top:30px}.dp__wk{font-size:13px;padding-left:2px;letter-spacing:-.04em}}

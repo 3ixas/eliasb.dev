@@ -1,0 +1,8 @@
+/* Board 8, Argus: four services on a steel board, joined by one stream; a pulse a second. Steel and brass keep their colours in dark. */
+.sr{position:relative;padding:16px 0 10px}
+.sr svg{display:block;width:100%;height:auto;overflow:visible}
+.sr__plate{will-change:transform}
+.sr__pulse{offset-rotate:0deg}
+@media (prefers-reduced-motion:no-preference){.sr--on .sr__pulse{animation:sr-run 1s linear infinite;animation-delay:var(--d,0s)}}
+@keyframes sr-run{from{offset-distance:0%}to{offset-distance:100%}}
+.sr__lamp{transition:fill .15s}
