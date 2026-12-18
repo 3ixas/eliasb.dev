@@ -1,0 +1,16 @@
+/* Board 6, the records. Card stock and thread keep their colours in dark. */
+.rc{position:relative}
+.rc__art{display:block;width:100%;height:auto;overflow:visible}
+.rc__card{transform-box:view-box;transform-origin:0 0;will-change:transform}
+.rc__tick,.rc__ring,.rc__threads{transform-box:fill-box}
+.rc__n{font:600 13px var(--sans);fill:#5b5548;letter-spacing:.04em}
+.rc__lab{position:absolute;transform:translateX(-50%);font:italic 500 15px/1.2 var(--serif);color:#b0352a;white-space:nowrap}
+:root[data-theme=dark] .rc__lab{color:#ff8a78}
+.rc__foot{display:flex;align-items:center;gap:18px;margin-top:18px}
+@keyframes rc-tick{from{clip-path:inset(-6px 100% -6px -6px)}to{clip-path:inset(-6px -6px -6px -6px)}}
+@keyframes rc-ring{0%,70%{clip-path:inset(-8px 100% -8px -8px)}100%{clip-path:inset(-8px -8px -8px -8px)}}
+[data-run] .rc__tick{animation:rc-tick .22s calc(var(--k) * .17s + .15s) both linear}
+[data-run] .rc__ring{animation:rc-ring 2.2s both}
+@media (prefers-reduced-motion:reduce){[data-run] .rc__tick,[data-run] .rc__ring{animation-duration:.01s;animation-delay:0s}}
+@keyframes rc-lab{0%,80%{opacity:0}100%{opacity:1}}
+[data-run] .rc__lab{animation:rc-lab 2.2s both}

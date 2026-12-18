@@ -1,0 +1,22 @@
+/* Board 6, the pinned print. The print is paper in both themes; the shadow is the ground's. */
+.pr{position:relative;padding-top:12px}
+.pr__print{display:block;width:100%;cursor:zoom-in;transform-origin:50% 4%;will-change:transform;border-radius:2px}
+.pr__paper{display:block;padding:3.2%;background:#fbfaf6;border-radius:1px;
+  box-shadow:inset 0 1px 0 #fff,0 .5px .6px var(--contact),0 0 0 .5px rgb(0 0 0/.06);
+  filter:drop-shadow(calc(5px + var(--lift,0) * 20px) calc(12px + var(--lift,0) * 28px) calc(12px + var(--lift,0) * 18px) var(--cast))}
+.pr__paper img{display:block;width:100%;height:auto}
+/* The lower corners lift off the ground: their shadow reaches further than the middle's. */
+.pr__print{position:relative}
+.pr__paper{position:relative}
+.pr__print::before,.pr__print::after{content:"";position:absolute;bottom:6px;width:38%;height:22%;z-index:-1;background:var(--cast);filter:blur(9px)}
+.pr__print::before{left:3%;transform:translate(4px,12px) rotate(-4deg)}
+.pr__print::after{right:3%;transform:translate(10px,14px) rotate(4deg)}
+.pr__pin{position:absolute;left:50%;top:0;width:34px;margin-left:-17px;will-change:transform;pointer-events:none}
+.pr__pin svg{display:block;overflow:visible}
+.pr__cap{margin-top:22px}
+.pr__dlg{border:0;padding:0;background:none;max-width:min(1100px,94vw);width:100%;overflow:visible}
+.pr__dlg::backdrop{background:rgb(13 13 15/.72)}
+.pr__dlg img{display:block;width:100%;height:auto;padding:2.2%;background:#fbfaf6;box-shadow:0 30px 60px rgb(0 0 0/.45)}
+.pr__close{position:absolute;right:0;top:-54px;width:44px;height:44px;border-radius:50%;background:#fbfaf6;color:#141416;font:400 26px/1 var(--sans)}
+@media (prefers-reduced-motion:no-preference){.pr__dlg[open] img{animation:pr-up .5s var(--out)}}
+@keyframes pr-up{from{transform:translateY(40px) scale(.9)}}

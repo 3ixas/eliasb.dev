@@ -1,0 +1,28 @@
+/* Board 6, the plotter sheet. Printed matter: the same colours in both themes; the shadow is the page's. */
+.sh{position:relative;padding-top:18px}
+.sh__body{position:relative;aspect-ratio:297/210;width:100%;
+  filter:drop-shadow(0 .6px .6px var(--contact)) drop-shadow(5px 12px 14px var(--cast)) drop-shadow(14px 30px 40px var(--cast-far))}
+.sh__paper,.sh__ink{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sh__lab{position:absolute;font:500 13px/1 var(--sans);color:#0b6a45}
+.sh__pricename{position:absolute;transform:translateY(-100%);padding:3px 8px;border-radius:99px;background:#fbfaf5;box-shadow:inset 0 0 0 1px rgb(11 106 69/.6);font:500 13px/1 var(--sans);color:#06120d;white-space:nowrap}
+.sh__readout{position:absolute;left:7.4%;top:12.4%;display:flex;gap:0;font:500 13px/1 var(--sans);color:#06120d}
+.sh__readout div{display:flex;box-shadow:inset 0 0 0 1px rgb(11 106 69/.45)}
+.sh__readout div+div{margin-left:-1px}
+.sh__readout dt{padding:6px 8px;background:#e4efe8;color:#0b6a45}
+.sh__readout dd{padding:6px 8px;background:#fbfaf5;font-variant-numeric:tabular-nums}
+.sh__pen{position:absolute;left:0;top:0;width:7.5%;aspect-ratio:48/40;margin:-3.1% 0 0 -3.75%;will-change:transform;pointer-events:none}
+.sh__pen svg{display:block;width:100%;height:100%;overflow:visible}
+.clip{position:absolute;left:41%;top:-5.4%;width:19%;overflow:visible}
+.sh__foot{display:flex;align-items:center;gap:18px;margin-top:22px;padding-left:2px}
+.sh__foot .cap{max-width:32em}
+/* Arrives on load: dropped onto the ground from just above, its shadow tightening as it lands. */
+@media (prefers-reduced-motion:no-preference){
+  .sh__body{transform:translate(18px,-46px) rotate(-1.6deg);transition:transform .8s var(--out)}
+  [data-arrived] .sh__body{transform:none}
+}
+@media (max-width:760px){
+  .sh__readout{left:0;top:calc(100% + 16px);flex-wrap:wrap;gap:6px 0}
+  .sh__readout dt,.sh__readout dd{padding:5px 7px}
+  .sh__foot{flex-wrap:wrap;gap:10px;margin-top:78px}
+  .clip{width:24%;left:38%;top:-7%}
+}

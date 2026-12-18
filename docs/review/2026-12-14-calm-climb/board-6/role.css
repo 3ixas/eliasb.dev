@@ -1,0 +1,5 @@
+/* Board 6, the role's strip: the sheet's stock, small. */
+.rl__strip{position:relative;aspect-ratio:200/104;width:100%;max-width:520px;margin-left:auto;will-change:transform}
+.rl__paper,.rl__ink{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.rl__lane{position:absolute;left:2.6%;margin-top:-2px;font:600 13px/1 var(--sans);color:#0b6a45;letter-spacing:.04em}
+.rl__count{position:absolute;right:5%;top:91%;font:500 13px/1 var(--sans);color:#0b6a45}

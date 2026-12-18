@@ -1,0 +1,34 @@
+/* Board 6, the flag. The switch and the strip keep their own colours in dark; the shadows are the ground's. */
+.fl{position:relative}
+.fl__art{display:block;width:100%;height:auto;overflow:visible}
+.fl__art g{transform-box:view-box}
+.fl__strip,.fl__plate{will-change:transform}
+.fl__flip{transform-origin:0 0;transform:scaleY(1)}
+.fl__tip{transform:translateY(-58.5px)}
+[data-on] .fl__flip{transform:scaleY(-1)}
+[data-on] .fl__tip{transform:translateY(58.5px)}
+.fl__ink{transition:clip-path .8s var(--out)}
+.fl__ink--up{clip-path:inset(-4px -4px -4px -4px)}
+.fl__ink--down{clip-path:inset(-4px 100% -4px -4px)}
+[data-on] .fl__ink--up{clip-path:inset(-4px -4px -4px 100%)}
+[data-on] .fl__ink--down{clip-path:inset(-4px -4px -4px -4px);transition-delay:.12s}
+@media (prefers-reduced-motion:no-preference){
+  .fl__flip,.fl__tip{transition:transform .24s cubic-bezier(.7,0,.25,1.35)}
+}
+@media (prefers-reduced-motion:reduce){.fl__ink{transition:none}}
+.fl__lab{position:absolute;left:49%;font:500 13px/1.3 var(--sans);color:#0b6a45;white-space:nowrap;pointer-events:none;transition:color .3s}
+.fl__lab--up{top:26%;transform:translateY(-100%)}
+.fl__lab--down{top:74%;color:#5d5c55}
+[data-on] .fl__lab--up{color:#5d5c55}
+[data-on] .fl__lab--down{color:#0b6a45}
+.fl__switch{position:absolute;left:2.6%;top:20%;width:17.4%;height:65.3%;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl__switch:focus-visible{outline-offset:4px}
+.fl__default{position:absolute;left:2.6%;width:17.4%;top:88.5%;text-align:center;font:400 13px/1.3 var(--sans);color:var(--muted);white-space:nowrap}
+.fl__cap{margin:22px 0 0 23%;font:italic 400 18px/1.4 var(--serif);color:var(--ink)}
+@media (max-width:760px){
+  .fl__lab{left:34%}
+  .fl__lab--up{top:27%}
+  .fl__lab--down{top:74.5%}
+  .fl__default{left:0;width:auto;text-align:left;top:92%}
+  .fl__cap{margin:30px 0 0}
+}
