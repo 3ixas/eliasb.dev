@@ -37,7 +37,10 @@
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__again {
   display: flex;
-  margin-top: 24px;
+  margin-top: 20px;
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__again .plate__again {
+  min-height: 44px;
 }
 @media (min-width: 1025px) {
   :root[data-v="1"] [data-role-story="bnp-paribas"] .story-open {
@@ -246,7 +249,8 @@
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
   position: absolute;
-  top: 88.5%;
+  /* Under the plate's shadow, on the ground, so it reads at AA on either. */
+  top: calc(100% + 2px);
   left: 2.6%;
   width: 17.4%;
   color: var(--muted);
@@ -256,7 +260,7 @@
   opacity: var(--say);
 }
 :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
-  margin: 22px 0 0 23%;
+  margin: 30px 0 0 23%;
   color: var(--ink);
   font: italic 400 18px/1.4 var(--serif);
   opacity: var(--say);
@@ -281,7 +285,6 @@
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__state {
     left: 0;
     width: auto;
-    top: 92%;
     text-align: left;
   }
   :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
