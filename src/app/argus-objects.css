@@ -135,7 +135,8 @@
   left: -9px;
   width: 18px;
   height: 80px;
-  transform: translateX(calc(var(--v) * var(--run) * 100cqw));
+  /* Unmoved, it comes off the roll onto the tape's start as the scroll runs; moved, it is where the hand left it. */
+  transform: translateX(calc((var(--run) - 1) * var(--roll) * 0.64));
   filter: drop-shadow(2px 4px 3px var(--case-cast));
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .atp__obj[data-own] .atp__head {
@@ -205,7 +206,7 @@
   }
   :root[data-v="1"] [data-case-study="argus-risk"] .atp__head {
     height: 60px;
-    transform: translate(calc(var(--pv) * var(--run) * 100cqw), calc(var(--pr) * 48px));
+    transform: translateX(calc((var(--run) - 1) * var(--roll) * 0.64));
   }
   :root[data-v="1"] [data-case-study="argus-risk"] .atp__obj[data-own] .atp__head {
     transform: translate(calc(var(--pv) * 100cqw), calc(var(--pr) * 48px));
@@ -250,50 +251,69 @@
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__tag {
   position: relative;
-  width: 250px;
-  padding: 44px 18px 16px;
-  background: linear-gradient(176deg, #f7f3e6, #ece5d2);
+  width: min(340px, calc(100vw - 48px));
+  padding: 44px 20px 16px;
+  /* The back of the card: plain stock, no printed band, the grain a shade darker than the front. */
+  background: linear-gradient(176deg, #f1ead6, #e4dbc2);
   color: #1d2230;
-  clip-path: polygon(22% 0, 78% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  clip-path: polygon(18% 0, 82% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__tag p {
   max-width: none;
   margin: 0;
 }
+/* A plain brass eyelet: the back shows the ring's other side, not the front's blue. */
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__eye {
   position: absolute;
   left: 50%;
   top: 12px;
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
   border-radius: 50%;
-  background: radial-gradient(circle, #f7f3e6 0 38%, #8aa8f0 40% 60%, #4f86f7 62%);
+  background: radial-gradient(circle, #e4dbc2 0 40%, #c9a45a 42% 62%, #8c6a2c 64%);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
 }
+/* The symbol written on the back, as a clerk would, not printed. */
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__band {
-  margin: 0 -18px 12px;
-  padding: 6px 18px;
-  background: #6b9cf8;
-  font: 700 16px/1 var(--sans);
-  color: #0b1226;
+  margin: 0 0 12px;
+  font: 600 15px/1.2 var(--sans);
+  letter-spacing: 0.04em;
+  color: #2c3550;
 }
-:root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__lab {
+/* The value and its age side by side at one size, a ruled line between them. */
+:root[data-v="1"] [data-case-study="argus-risk"] .afr__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border-top: 1px solid #cbc4b0;
+  border-bottom: 1px solid #cbc4b0;
+}
+:root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0 12px;
+}
+:root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__cell--age {
+  padding-left: 16px;
+  border-left: 1px solid #cbc4b0;
+}
+:root[data-v="1"] [data-case-study="argus-risk"] .afr__lab {
   font: 400 13px/1.3 var(--sans);
   color: #4b5060;
 }
-:root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__val {
-  margin: 4px 0 12px;
-  font: 700 38px/1.05 var(--sans);
+:root[data-v="1"] [data-case-study="argus-risk"] .afr__val {
+  font: 700 34px/1.05 var(--sans);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   padding: 8px 0;
-  border-top: 1px solid #cbc4b0;
   font: 400 13px/1.3 var(--sans);
   color: #4b5060;
 }
@@ -303,22 +323,24 @@
   font-variant-numeric: tabular-nums;
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__tag .afr__topic {
-  margin-top: 6px;
+  margin-top: 2px;
   font: 400 13px/1.35 var(--sans);
   color: #4b5060;
 }
+/* Stale, stamped by the age it judges, the age still read through it. */
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__stamp {
   position: absolute;
-  right: 58px;
-  bottom: 38px;
-  padding: 4px 10px;
-  border: 3px solid #b3261e;
-  border-radius: 5px;
-  font: 800 22px/1 var(--sans);
+  right: 0;
+  top: 8px;
+  padding: 2px 6px;
+  border: 2px solid #b3261e;
+  border-radius: 4px;
+  font: 800 15px/1 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #b3261e;
-  transform: rotate(-7deg);
+  background: rgb(241 234 214 / 0.55);
+  transform: rotate(-8deg);
   visibility: hidden;
 }
 :root[data-v="1"] [data-case-study="argus-risk"] .afr__stamp[data-on] {

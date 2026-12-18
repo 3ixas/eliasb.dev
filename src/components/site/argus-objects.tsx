@@ -22,10 +22,14 @@ const EVENTS = argusEvents(12);
 const OPENING = argusPositions.map(unrealisedUsd);
 const HALF = EVENTS.length / 2;
 
-/** The tape of twelve price ticks; the head at an event shows every position's unrealised P&L as it stood after it. */
+/**
+ * The tape of twelve price ticks; the head at an event shows every position's unrealised P&L as it stood after it. Until
+ * it is moved, the head rests at the tape's start, the positions as the tags above show them, and the scroll brings it
+ * there off the roll; the readouts are the head's at every step.
+ */
 export function EventTape({ name }: { /** The range's name: the decision's own words. */ name: string }) {
   const [at, setAt] = useState<number | null>(null);
-  const shown = at ?? EVENTS.length;
+  const shown = at ?? 0;
   const values = shown === 0 ? OPENING : EVENTS[shown - 1].values;
   const said = (k: number) => (k === 0 ? `${argusPositions.map(pricedAt).join(", ")}` : `${k}: ${pricedAt(EVENTS[k - 1])}`);
   return (
@@ -73,7 +77,7 @@ export function EventTape({ name }: { /** The range's name: the decision's own w
   );
 }
 
-/* ---- Freshness sits next to the value: one swing tag, its age counting, stamped Stale past 5 seconds ---- */
+/* ---- Freshness sits next to the value: TTE.PA's tag turned over, its age beside its value, stamped Stale past 5 seconds ---- */
 
 const FRESH = "TTE.PA";
 
@@ -96,23 +100,28 @@ export function FreshTag() {
       <span className="afr__hook" aria-hidden="true" />
       <div ref={swing} className="afr__swing">
         <span className="afr__string" aria-hidden="true" />
+        {/* The tag's back, turned to its age: the value and the age it stands on, side by side at one size. */}
         <div className="afr__tag">
           <span className="afr__eye" aria-hidden="true" />
           <p className="afr__band">{tick.symbol}</p>
-          <p className="afr__lab">{copy.label}</p>
-          <p className="afr__val">{formatUsd(unrealisedUsd(tick))}</p>
+          <div className="afr__pair">
+            <p className="afr__cell">
+              <span className="afr__lab">{copy.label}</span>
+              <span className="afr__val">{formatUsd(unrealisedUsd(tick))}</span>
+            </p>
+            <p className="afr__cell afr__cell--age">
+              <span className="afr__lab">{copy.age}</span>
+              <span className="afr__val">{ageText(tick.age)}</span>
+              <span className="afr__stamp" data-on={stale ? "" : undefined} aria-hidden={!stale}>
+                {copy.stale}
+              </span>
+            </p>
+          </div>
           <p className="afr__line">
             <span>{copy.from}</span>
             <b>{priceText(tick)}</b>
           </p>
-          <p className="afr__line">
-            <span>{copy.age}</span>
-            <b>{ageText(tick.age)}</b>
-          </p>
           <p className="afr__topic">{copy.topic}</p>
-          <span className="afr__stamp" data-on={stale ? "" : undefined} aria-hidden={!stale}>
-            {copy.stale}
-          </span>
         </div>
       </div>
       <button type="button" className="afr__key" onClick={bring}>
