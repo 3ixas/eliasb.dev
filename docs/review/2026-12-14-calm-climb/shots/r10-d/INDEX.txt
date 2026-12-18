@@ -1,0 +1,4 @@
+Run 41 (Threshold put right, Flowtime), v1 build of the final code, reduced motion unless said.
+*-rest-rm-*: full pages at rest, Threshold and Flowtime, 1432 light/dark, 390 dark/light.
+contact-arrival-*: each object's arrival in five scroll steps (motion on) and one step back up: receipts, deposit, time card, rules, unfinished card, card index.
+contact-states-*: folder set to Basel, deposit London and Zurich, the break at a third with 60 min focus, a divider lifted, a tab focused.
