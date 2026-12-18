@@ -61,7 +61,7 @@ const LAYOUTS: Record<"wide" | "narrow", Layout> = {
       [468, 206, 1.5],
       [588, 196, -3],
     ],
-    from: [330, 440],
+    from: [330, 400],
   },
   narrow: {
     w: 350,
@@ -78,7 +78,7 @@ const LAYOUTS: Record<"wide" | "narrow", Layout> = {
       [30, 326, 2.5],
       [204, 420, -1],
     ],
-    from: [175, 700],
+    from: [175, 660],
   },
 };
 
@@ -221,7 +221,7 @@ function Stamp({ n }: { n: number }) {
 /** A slip of the plotter sheet: grid, a few faint paths, the level. */
 function Slip() {
   return (
-    <svg className="ph__slipart" viewBox="0 0 96 150" aria-hidden="true" focusable="false">
+    <svg className="pt__slipart" viewBox="0 0 96 150" aria-hidden="true" focusable="false">
       <rect width="96" height="150" fill="#f7f5ee" />
       <rect width="96" height="150" filter="url(#pl-grain)" opacity=".26" />
       <rect x="6" y="6" width="84" height="138" fill="url(#pl-grid)" />
@@ -239,34 +239,34 @@ function Slip() {
 export function PhaseTray() {
   return (
     <CalmOnly>
-      <figure className="ph" data-asm="picture" data-picture="">
-        <div className="ph__obj" data-replay="" role="img" aria-label={skip.said}>
-          <div className="ph__tray">
+      <figure className="pt" data-asm="picture" data-picture="">
+        <div className="pt__obj" data-replay="" role="img" aria-label={skip.said}>
+          <div className="pt__tray">
             {STAGES.map((stage, i) => (
-              <div key={stage} className="ph__bay" style={style({ "--i": i + 1 })}>
-                <div className="ph__well">
-                  <div className="ph__shutter">
-                    <span className="ph__pull" />
+              <div key={stage} className="pt__bay" style={style({ "--i": i + 1 })}>
+                <div className="pt__well">
+                  <div className="pt__shutter">
+                    <span className="pt__pull" />
                   </div>
                 </div>
-                <span className="ph__label">
+                <span className="pt__label">
                   <b>{i + 1}</b> {stage}
                 </span>
               </div>
             ))}
           </div>
-          <div className="ph__slip">
+          <div className="pt__slip">
             <Slip />
-            <div className="ph__stamps">
+            <div className="pt__stamps">
               {STAGES.map((stage, i) => (
-                <span key={stage} className="ph__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
+                <span key={stage} className="pt__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
                   <Stamp n={i + 1} />
                 </span>
               ))}
             </div>
           </div>
         </div>
-        <TrayAgain className="ph__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
+        <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
       </figure>
     </CalmOnly>
   );

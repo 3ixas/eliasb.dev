@@ -8,7 +8,7 @@
  * without script and with reduced motion it is not written, and every part reads 1: whole.
  */
 
-:is(.story-sheet, .rs, .fs, .rc, .ph) {
+:is(.story-sheet, .rs, .fs, .rc, .pt) {
   display: none;
 }
 
@@ -383,10 +383,10 @@
     --run: 1;
   }
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .ph) .plate__again {
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .pt) .plate__again {
   min-height: 44px;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .ph) .plate__again:focus-visible {
+:root[data-v="1"] [data-role-story="bnp-paribas"] :is(.rc, .pt) .plate__again:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
@@ -483,12 +483,12 @@
 
 /* ---- The phases: a wooden tray of five roll-top bays, and a slip that passes through ---- */
 
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt {
   display: block;
   min-width: 0;
   margin: 0;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__obj {
   --p: var(--a, 1);
   --t: calc(clamp(0, calc((var(--p) - 0.2) / 0.8), 1) * 6);
   --up: clamp(0, calc(var(--p) / 0.22), 1);
@@ -515,11 +515,11 @@
   container-type: inline-size;
   padding-bottom: 186px;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj[data-run] {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__obj[data-run] {
   --t: calc(var(--run) * 6);
   animation: story-run 4.2s linear both;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__tray {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__tray {
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -537,13 +537,13 @@
     14px 30px 40px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.4));
   transform: translateY(calc((1 - var(--up) * (2 - var(--up))) * 60px));
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__bay {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__bay {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__well {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__well {
   position: relative;
   aspect-ratio: 96 / 130;
   overflow: hidden;
@@ -553,7 +553,7 @@
     inset 5px 7px 10px rgb(20 10 2 / 0.6),
     inset -1px -1px 0 rgb(255 220 170 / 0.35);
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__shutter {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__shutter {
   --open: clamp(0, calc(1 - max(var(--t) - var(--i) - 0.15, var(--i) + 0.15 - var(--t)) * 1.8), 1);
   position: absolute;
   inset: 0;
@@ -563,7 +563,7 @@
     0 3px 6px rgb(30 15 2 / 0.5);
   transform: translateY(calc(var(--open) * -100%));
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__pull {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__pull {
   position: absolute;
   bottom: 9px;
   left: 50%;
@@ -574,7 +574,7 @@
   background: linear-gradient(#f6dfa4, #b48a3e 60%, #7d5a20);
   box-shadow: 1px 2px 2px rgb(40 20 0 / 0.5);
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+:root[data-v="1"] body [data-role-story="bnp-paribas"] .pt__label {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -589,11 +589,11 @@
   color: #2b2418;
   font: 500 13px/1.25 var(--sans);
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label b {
+:root[data-v="1"] body [data-role-story="bnp-paribas"] .pt__label b {
   color: #0b6a45;
   font-weight: 700;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slip {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__slip {
   position: absolute;
   top: 0;
   left: 0;
@@ -606,14 +606,14 @@
     )
     rotate(-2deg);
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slipart {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__slipart {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamps {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__stamps {
   position: absolute;
   z-index: 1;
   right: 4%;
@@ -623,17 +623,17 @@
   grid-template-columns: repeat(5, 1fr);
   color: #0b6a45;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamp {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__stamp {
   clip-path: inset(0 calc((1 - clamp(0, calc((var(--t) - var(--i) + 0.05) / 0.25), 1)) * 100%) 0 0);
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .ph__stamp svg {
+:root[data-v="1"] [data-role-story="bnp-paribas"] .pt__stamp svg {
   display: block;
   width: 100%;
   transform: rotate(var(--r));
 }
 @media (max-width: 719.98px) {
   /* A phone: the bays down the tray, short enough that the slip is through them while the tray is still in the window. */
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__obj {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__obj {
     --x0: 230px;
     --y0: 5.5px;
     --dx0: -214px;
@@ -644,34 +644,34 @@
     --dy5: 98.5px;
     padding-bottom: 100px;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__tray {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__tray {
     grid-template-columns: minmax(0, 1fr);
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__bay {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__bay {
     flex-direction: row;
     align-items: center;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__well {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__well {
     flex: none;
     width: 56px;
     height: 64px;
     aspect-ratio: auto;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__pull {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__pull {
     bottom: 6px;
     width: 20px;
     margin-left: -10px;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+  :root[data-v="1"] body [data-role-story="bnp-paribas"] .pt__label {
     flex: 1;
     height: 44px;
   }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__slip {
+  :root[data-v="1"] [data-role-story="bnp-paribas"] .pt__slip {
     width: 52px;
   }
 }
 @media (forced-colors: active) {
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .ph__label {
+  :root[data-v="1"] body [data-role-story="bnp-paribas"] .pt__label {
     border: 1px solid CanvasText;
   }
 }
