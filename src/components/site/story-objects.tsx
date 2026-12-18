@@ -3,6 +3,8 @@ import { RunAgain, BnpEngine } from "@/components/site/bnp-engine";
 import { PlotterSheet } from "@/components/site/deferred-objects";
 import { FlagSwitch } from "@/components/site/story-deferred";
 import { PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
+import { columnImageSizes } from "@/components/site/story-parts";
+import { ZoomableImage } from "@/components/site/zoomable-image";
 import { SIM, simulate } from "@/components/site/simulation-model";
 import { howIWork } from "@/content/stretch/how-i-work";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -218,6 +220,42 @@ export function FlagObject() {
           said={howIWork.flag.said}
         />
         <figcaption className="fs__cap">{flag.caption}</figcaption>
+      </figure>
+    </CalmOnly>
+  );
+}
+
+/**
+ * The Take Ownership certificate as a print held to the ground by one drawing pin, its lower corners lifting off, under
+ * the homepage's light (board 6, run 37). The print is the site's zoomable image: pressing it opens it large in place
+ * and back, Escape too. Scroll lays the print and then the pin (`data-asm="picture"`); reduced motion rests it.
+ */
+export function TakenPrint() {
+  const certificate = roleStories["bnp-paribas"].figures?.["what-i-took-with-me"];
+  if (certificate?.kind !== "certificate") throw new Error('Role story "bnp-paribas": what I took with me should be a certificate');
+  return (
+    <CalmOnly>
+      <figure className="tp" data-asm="picture" data-picture="">
+        <div className="tp__obj">
+          <div className="tp__paper">
+            <ZoomableImage src={certificate.src} alt={certificate.alt} width={certificate.width} height={certificate.height} sizes={columnImageSizes} />
+          </div>
+          <svg className="tp__pin" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="tp-pin" cx=".36" cy=".32" r=".75">
+                <stop offset="0" stopColor="#5fd3a1" />
+                <stop offset=".45" stopColor="#0f8a5c" />
+                <stop offset="1" stopColor="#024a30" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="7" cy="9" rx="9" ry="6" fill="#000" opacity=".35" filter="url(#pl-soft)" />
+            <path d="M2 3L12 15" stroke="#000" strokeOpacity=".3" strokeWidth="1.4" filter="url(#pl-soft)" />
+            <circle r="9.5" fill="url(#tp-pin)" />
+            <circle r="9.5" fill="none" stroke="#023322" strokeWidth=".6" />
+            <ellipse cx="-3.4" cy="-3.8" rx="3.4" ry="2.4" fill="#fff" opacity=".75" transform="rotate(-30 -3.4 -3.8)" />
+          </svg>
+        </div>
+        <figcaption className="tp__cap">{certificate.caption}</figcaption>
       </figure>
     </CalmOnly>
   );

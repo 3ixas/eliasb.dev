@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
 import { CalmOnly } from "@/components/parts/calm-only";
-import { RecordsAgain, TrayAgain } from "@/components/site/story-deferred";
+import { MeasuresAgain, RecordsAgain, TrayAgain } from "@/components/site/story-deferred";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
+import { roleStories } from "@/content/stretch/role-stories";
 import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
+import { workPictures } from "@/content/stretch/work-pictures";
 
 /*
  * Two of BNP Paribas's decisions as the board draws them (calm climb, board 6 "Take it apart", run 36): the commodity
@@ -44,6 +46,7 @@ const ORDER = (() => {
     }
   return seen;
 })();
+/** `from` is where the deck lies before it is dealt: the drawing's middle, so no card ever leaves its own drawing (run 37). */
 type Layout = { w: number; h: number; at: (readonly [number, number, number])[]; from: readonly [number, number] };
 const LAYOUTS: Record<"wide" | "narrow", Layout> = {
   wide: {
@@ -61,7 +64,7 @@ const LAYOUTS: Record<"wide" | "narrow", Layout> = {
       [468, 206, 1.5],
       [588, 196, -3],
     ],
-    from: [330, 400],
+    from: [350, 150],
   },
   narrow: {
     w: 350,
@@ -78,7 +81,7 @@ const LAYOUTS: Record<"wide" | "narrow", Layout> = {
       [30, 326, 2.5],
       [204, 420, -1],
     ],
-    from: [175, 660],
+    from: [175, 280],
   },
 };
 
@@ -274,6 +277,89 @@ export function PhaseTray() {
           </div>
         </div>
         <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
+      </figure>
+    </CalmOnly>
+  );
+}
+
+/* ---- What changed: the measures on steel rules ---- */
+
+/** Each rule's graduations: a mark every unit, labelled ones long, every fifth a little longer where there are many. */
+const RULES = [
+  { every: 1, labels: [0, 5, 10] },
+  { every: 1, labels: [0, 10, 20, 30, 40], big: 5 },
+];
+
+/** A rule's engraved graduations: each mark cut dark with a bright edge beside it, as light catches a cut in steel. */
+function Graduations({ max, labels, big }: { max: number; labels: number[]; big?: number }) {
+  const marks = Array.from({ length: max + 1 }, (_, i) => {
+    const x = (i / max) * 1000;
+    const long = labels.includes(i);
+    const mid = big !== undefined && i % big === 0;
+    return `M${x.toFixed(1)} 0V${long ? 14 : mid ? 10 : 6}`;
+  }).join("");
+  return (
+    <svg className="mr__ticks" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={marks} stroke="#fff" strokeOpacity=".85" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="translate(1.6 .6)" />
+      <path d={marks} stroke="#24282d" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/**
+ * What changed, measured (board 6, run 37): the pricer in working days and the data load in minutes, each on a steel
+ * rule of its own, engraved to scale. A brass slide above the rule is carried by the scroll to the before value, one
+ * below it to the after; 30–40 is a slide that spans its two marks, and under 5 stops at 5 with its bound cut on it.
+ * Scroll carries them both ways (`data-asm="picture"`); Run again carries them by hand; reduced motion rests them set.
+ */
+export function SteelRules() {
+  const scale = roleStories["bnp-paribas"].figures?.["what-changed"];
+  if (scale?.kind !== "scale") throw new Error('Role story "bnp-paribas": what changed should be a scale');
+  return (
+    <CalmOnly>
+      <figure className="mr" data-asm="picture" data-picture="">
+        <div className="mr__obj" data-replay="">
+          {scale.rows.map((row, index) => {
+            const named = workPictures.bnp.comparisons[index];
+            const max = Math.max(row.before.amount, row.after.amount);
+            const { labels, big } = RULES[index];
+            const slide = (side: "before" | "after") => {
+              const { amount, least } = row[side];
+              return style({ "--to": amount / max, "--from": (least ?? amount) / max });
+            };
+            return (
+              <div key={row.what} className="mr__row" style={style({ "--row": index })}>
+                <p className="mr__what">
+                  {row.what}
+                  {index === 1 && " "}
+                  {index === 1 && <small className="mr__when">{roleStoryScenes["bnp-paribas"].won}</small>}
+                </p>
+                <p className="mr__say mr__say--before">
+                  <span>{named.before.name}</span> <b>{row.before.label}</b>
+                </p>
+                <div className="mr__rule" aria-hidden="true">
+                  <div className="mr__steel">
+                    <Graduations max={max} labels={labels} big={big} />
+                    <span className="mr__nums">
+                      {labels.map((n) => (
+                        <span key={n} style={style({ "--n": n / max })}>
+                          {n}
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                  <span className={`mr__slide mr__slide--before${row.before.least !== undefined ? " mr__slide--span" : ""}`} style={slide("before")} />
+                  <span className={`mr__slide mr__slide--after${row.after.under ? " mr__slide--under" : ""}`} style={slide("after")} />
+                </div>
+                <p className="mr__say mr__say--after">
+                  <span>{named.after.name}</span> <b>{row.after.label}</b>
+                </p>
+              </div>
+            );
+          })}
+        </div>
+        <MeasuresAgain className="mr__again" label={`${simulationCopy.again}: ${scale.rows[0].what}`} ms={3200} />
+        <figcaption className="mr__cap">{scale.caption}</figcaption>
       </figure>
     </CalmOnly>
   );

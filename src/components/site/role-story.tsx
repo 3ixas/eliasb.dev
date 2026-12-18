@@ -19,8 +19,8 @@ import {
   SixScene,
 } from "@/components/site/role-story-scenes";
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
-import { FlagObject, RoleStrip, StorySheet } from "@/components/site/story-objects";
-import { PhaseTray, RecordCards } from "@/components/site/story-decisions";
+import { FlagObject, RoleStrip, StorySheet, TakenPrint } from "@/components/site/story-objects";
+import { PhaseTray, RecordCards, SteelRules } from "@/components/site/story-decisions";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
@@ -107,12 +107,22 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
  */
 const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = { "bnp-paribas": [FlagObject, RecordCards, PhaseTray] };
 
+/**
+ * Under the calm variant two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two
+ * steel rules beside its words, and the certificate a pinned print beside What I took with me, its closing habit large.
+ */
+const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () => ReactNode>>>> = {
+  "bnp-paribas": { "what-changed": SteelRules, "what-i-took-with-me": TakenPrint },
+};
+
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
 function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Chapter; side: "l" | "r" }) {
   const { paragraphs, points } = story.sections[chapter];
   const objects = chapter === "decisions" ? decisionObjects[story.slug] : undefined;
+  const Held = chapterObjects[story.slug]?.[chapter];
+  const modifier = objects ? " essay__prose--decisions" : Held ? " essay__prose--beside" : "";
   return (
-    <section className={`essay__prose essay__prose--${side}${objects ? " essay__prose--decisions" : ""}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
+    <section className={`essay__prose essay__prose--${side}${modifier}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
@@ -121,6 +131,7 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
           <Said slug={story.slug} text={paragraph} />
         </p>
       ))}
+      {Held && <Held />}
       {points && (
         <ul>
           {points.map(({ lead, text }, index) => {

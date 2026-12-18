@@ -8,3 +8,4 @@ export const FlagSwitch = deferred(() => import("@/components/site/flag-switch")
 /** Run again under the records and under the phase tray: each its own, as each is found by its own root. */
 export const RecordsAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".rc__again");
 export const TrayAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".pt__again");
+export const MeasuresAgain = deferred(() => import("@/components/site/story-replay").then((part) => part.Replay), ".mr__again");
