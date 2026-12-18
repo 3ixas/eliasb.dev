@@ -266,3 +266,8 @@ The address is the section's main thing, at display size, over one row: Copy, RÃ
 - **Joveen** (the allowed exception): on a phone the cutaway's names sit right under the drawing (up over the empty foot of its widened frame); the catalogue card's hole is a rod's width, the ground through it, with a shaded cut and a bright turned edge.
 - **The trial lens** now waits while it has no width (a page grown to its whole height for a full-page picture set it to 0 for a frame, and painting threw); behaviour otherwise unchanged.
 - Every Run again is its own deferred `Replay`; a press before its code arrives counts (8 of 8, mouse and key, passes, rail, split test, rules).
+
+### Run 40 (Threshold's case study, partly taken apart; board 8)
+
+- **Threshold under `?v=1`:** each decision in its own row beside its object: two till receipts worked by `threshold-calculator.ts` that reprint by property type and are drawn apart by scroll; pay and savings on two steel rules with three rubber stamps (wooden knob, block, rubber), the answer inked only by a press, the scroll giving the first; the deposit laid in weeks by city (notes with a border, oval and numeral). The suggestions row has no object (no product suggestion logic in the repository). On paper is a sheet with two punched holes; How it's built is the working link on a manila folder; the next project a plain line; the totals scene and the coloured next band hidden. Objects' code deferred (`threshold-deferred.tsx`); nothing drawn under variant 0.
+- **Not done:** the homepage's jar at the opening (the old calculator panel stays), suggestions, full proof set.

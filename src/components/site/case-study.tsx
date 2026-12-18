@@ -9,6 +9,8 @@ import { caseStudyMarks } from "@/components/site/case-study-marks";
 import { CaseStudyPicture, OpeningFigure, ReferBack, type PictureCommand } from "@/components/site/case-study-picture";
 import { LinkScene, ShotScene, TotalsScene } from "@/components/site/case-study-scenes";
 import { ThresholdPicture } from "@/components/site/case-study-threshold";
+import { thresholdDecisions } from "@/components/site/threshold-rows";
+import { CalmOnly } from "@/components/parts/calm-only";
 import { LongForm } from "@/components/site/long-form";
 import { OutLink } from "@/components/site/site-link";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
@@ -139,10 +141,14 @@ function PrdSheet({ study }: { study: CaseStudy }) {
   );
 }
 
+/** Under the calm variant a study's decisions each sit in a row of their own beside their object (board 8, run 40). */
+const decisionObjects: Partial<Record<CaseStudySlug, (() => ReactNode)[]>> = { threshold: thresholdDecisions };
+
 /** A chapter: its heading beside its own drawing, its lead line, then its paragraphs or its points (On paper: the sheet). */
 function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Chapter; side: "l" | "r" }) {
   const { heading, paragraphs, points } = study.sections[chapter];
   const said = (text: string) => <Said slug={study.slug} chapter={chapter} text={text} />;
+  const objects = chapter === "decisions" ? decisionObjects[study.slug] : undefined;
   return (
     <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={caseStudyMarks[study.slug][chapter]}>
@@ -152,11 +158,21 @@ function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Cha
       {paragraphs?.map((paragraph) => <p key={paragraph}>{said(paragraph)}</p>)}
       {points && (
         <ul>
-          {points.map(({ lead, text }) => (
-            <li key={lead}>
-              <strong>{said(lead)}</strong> {said(text)}
-            </li>
-          ))}
+          {points.map(({ lead, text }, index) => {
+            const Beside = objects?.[index];
+            return objects ? (
+              <li key={lead} className="case-row">
+                <span className="case-row__words">
+                  <strong>{said(lead)}</strong> {said(text)}
+                </span>
+                {Beside && <Beside />}
+              </li>
+            ) : (
+              <li key={lead}>
+                <strong>{said(lead)}</strong> {said(text)}
+              </li>
+            );
+          })}
         </ul>
       )}
       {chapter === "written-down-first" && <PrdSheet study={study} />}
@@ -223,6 +239,18 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           {study.slug === "threshold" ? <ThresholdLinkState>{essay}</ThresholdLinkState> : essay}
         </article>
       </CaseStudyPicture>
+      {/* Under the calm variant Threshold's next project is a plain line on the ground (board 8, run 40). */}
+      {next && study.slug === "threshold" && (
+        <CalmOnly>
+          <nav className="frame case-next" aria-label={caseStudyCopy.nextProject}>
+            <a className="case-next__link" href={`/things-i-make/${next.slug}`}>
+              <span className="case-next__label">{caseStudyCopy.nextProject}</span>
+              <span className="case-next__name">{next.name}</span>
+              <span className="case-next__line">{next.outcome}</span>
+            </a>
+          </nav>
+        </CalmOnly>
+      )}
       {next ? (
         <NextPanel label={caseStudyCopy.nextProject} href={`/things-i-make/${next.slug}`} name={next.name} line={next.outcome} colours={next.panel} transition={projectPanelTransition(next.slug)} />
       ) : (
