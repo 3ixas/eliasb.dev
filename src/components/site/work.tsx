@@ -235,7 +235,7 @@ function JoveenPlate() {
 /* ---- Optegra ---- */
 
 /** The lever's two stops, as it speaks them: the words the pass rate's figure has. */
-const lensRates = {
+export const lensRates = {
   before: { rate: optegra.vitals.rate.before, words: optegra.vitals.before },
   after: { rate: optegra.vitals.rate.after, words: `${optegra.vitals.after.name} ${optegra.vitals.after.value}` },
 };

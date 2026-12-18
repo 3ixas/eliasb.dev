@@ -55,10 +55,14 @@ export function PassCard({ id, name, record, hang, role, dates, panel, lead = fa
  */
 export function PassPicture({ slug }: { slug: RoleStorySlug }) {
   const { role, dates, panel } = roleStories[slug];
-  const hang = passHang[slug];
+  return <PassStill id={`still-${slug}`} record={passRecords[slug]} hang={passHang[slug]} role={role} dates={dates} panel={panel} />;
+}
+
+/** A still pass from the values it prints: an employer's other pass, printed by the same markup (Optegra's Role story). */
+export function PassStill({ id, record, hang, role, dates, panel, className }: Omit<PassCardProps, "name" | "lead" | "priority"> & { className?: string }) {
   return (
-    <span className="pass pass--still" style={passStyle(passRecords[slug], hang, panel)} data-state={hang.state} aria-hidden="true">
-      <PassPrint id={`still-${slug}`} record={passRecords[slug]} state={hang.state} role={role} dates={dates} />
+    <span className={`pass pass--still${className ? ` ${className}` : ""}`} style={passStyle(record, hang, panel)} data-state={hang.state} aria-hidden="true">
+      <PassPrint id={id} record={record} state={hang.state} role={role} dates={dates} />
     </span>
   );
 }

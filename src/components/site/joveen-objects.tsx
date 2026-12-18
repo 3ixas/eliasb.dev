@@ -3,7 +3,7 @@ import { CalmOnly } from "@/components/parts/calm-only";
 import { Lightbox } from "@/components/site/deferred-objects";
 import { FilmCurl, FilmTape, GlassWords, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { PlotterDefs } from "@/components/site/plotter-parts";
-import { CabinetsAgain, CatalogueAgain, CutawayAgain, DevicesAgain, JoveenRulesAgain, ProofsAgain, TallyAgain } from "@/components/site/story-deferred";
+import { CabinetsAgain, CatalogueAgain, CutawayAgain, DevicesAgain, ProofsAgain, RulesAgain, TallyAgain } from "@/components/site/story-deferred";
 import { roleStories } from "@/content/stretch/role-stories";
 import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
@@ -518,28 +518,25 @@ const cloud = (() => {
   return { what: "Cloud costs", label: `−${fell[1]}%`, amount: 100 - Number(fell[1]) };
 })();
 
+/** A measure in its own units, on a steel rule of its own: 0 to `max`, marked every `every`, longer every `big`. */
+export type OwnRule = { row: ScaleRow; max: number; every: number; big: number; labels: readonly number[] };
+/** A change in per cent, carried on the rule from 100 to where it landed. */
+export type Change = { what: string; label: string; amount: number };
+type ScaleRow = ReturnType<typeof figureOf>["rows"][number];
+
 /**
- * What changed, measured: the key API in milliseconds and the deploy in minutes, each on a steel rule of its own, a
- * brass slide above to the before value and one below to the after; then one rule drawn from 100 for the three changes in
- * per cent, a red hairline at 100 and a slide each for page load, mobile retention and cloud costs, carried from 100 to
- * where each landed. Scroll carries them, both ways; Run again carries them by hand.
+ * What changed, measured: each absolute measure on a steel rule of its own, a brass slide above to the before value and
+ * one below to the after; then one rule drawn from 100 for the changes in per cent, a red hairline at 100 and a slide
+ * each, carried from 100 to where it landed. Scroll carries them, both ways; Run again carries them by hand. Joveen's and
+ * Optegra's What changed are both this instrument, each with its own rules.
  */
-export function JoveenRules() {
-  const absolute = [
-    { row: api, max: 600, every: 10, big: 50, labels: [0, 200, 400, 600] },
-    { row: deploy, max: 10, every: 0.5, big: 1, labels: [0, 5, 10] },
-  ];
-  const changes = [
-    { what: load.what, label: load.after.label, amount: load.after.amount },
-    { what: retention.what, label: retention.after.label, amount: retention.after.amount },
-    cloud,
-  ];
+export function MeasureRules({ own, changes, said, again }: { own: readonly OwnRule[]; changes: readonly Change[]; said: string; again: string }) {
   const MAX = 140;
   return (
     <CalmOnly>
       <figure className="jr" data-asm="picture" data-picture="">
         <div className="jr__obj" data-replay="">
-          {absolute.map(({ row, max, every, big, labels }, index) => (
+          {own.map(({ row, max, every, big, labels }, index) => (
             <div key={row.what} className="jr__row" role="img" aria-label={row.description} style={style({ "--row": index })}>
               <p className="jr__what" aria-hidden="true">
                 {row.what}
@@ -555,9 +552,9 @@ export function JoveenRules() {
               </div>
             </div>
           ))}
-          <div className="jr__row jr__row--pct" role="img" aria-label={`${changes.map(({ what, label }) => `${what} ${label}`).join(", ")}. ${fromHundred}`} style={style({ "--row": 2 })}>
+          <div className="jr__row jr__row--pct" role="img" aria-label={`${changes.map(({ what, label }) => `${what} ${label}`).join(", ")}. ${said}`} style={style({ "--row": own.length })}>
             <p className="jr__what" aria-hidden="true">
-              {fromHundred}
+              {said}
             </p>
             <div className="jr__rule jr__rule--pct" aria-hidden="true">
               <Steel max={MAX} every={5} big={10} labels={[0, 50, 100]} />
@@ -572,9 +569,28 @@ export function JoveenRules() {
             </div>
           </div>
         </div>
-        <JoveenRulesAgain className="jr__again" label={`${simulationCopy.again}: ${api.what}`} ms={3200} />
+        <RulesAgain className="jr__again" label={again} ms={3200} />
       </figure>
     </CalmOnly>
+  );
+}
+
+/** Joveen's What changed: the key API in milliseconds and the deploy in minutes, and page load, mobile retention and cloud costs from 100. */
+export function JoveenRules() {
+  return (
+    <MeasureRules
+      own={[
+        { row: api, max: 600, every: 10, big: 50, labels: [0, 200, 400, 600] },
+        { row: deploy, max: 10, every: 0.5, big: 1, labels: [0, 5, 10] },
+      ]}
+      changes={[
+        { what: load.what, label: load.after.label, amount: load.after.amount },
+        { what: retention.what, label: retention.after.label, amount: retention.after.amount },
+        cloud,
+      ]}
+      said={fromHundred}
+      again={`${simulationCopy.again}: ${api.what}`}
+    />
   );
 }
 

@@ -22,6 +22,7 @@ import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/comp
 import { FlagObject, RoleStrip, StorySheet, TakenPrint } from "@/components/site/story-objects";
 import { PhaseTray, RecordCards, SteelRules } from "@/components/site/story-decisions";
 import { Cabinets, Catalogue, Cutaway, Devices, JoveenRules, PageProofs, StoryLightbox, TallyPad } from "@/components/site/joveen-objects";
+import { OptegraRules, Passes, SplitTest, StoryLens, TicketRail } from "@/components/site/optegra-objects";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
@@ -62,7 +63,9 @@ const pages: Record<RoleStorySlug, Step[]> = {
     prose("what-i-took-with-me", "l"),
   ],
   optegra: [
+    // Under the calm variant the two passes beside the role's words (board 7, run 39); under `main`'s page, the homepage.
     prose("the-role", "l"),
+    scene(Passes),
     scene(HomepageScene),
     prose("the-problems", "r"),
     prose("decisions", "l"),
@@ -111,6 +114,7 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
 const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = {
   "bnp-paribas": [FlagObject, RecordCards, PhaseTray],
   joveen: [PageProofs, Cabinets, Devices, Catalogue],
+  optegra: [TicketRail, SplitTest],
 };
 
 /**
@@ -120,6 +124,7 @@ const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = {
 const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () => ReactNode>>>> = {
   "bnp-paribas": { "what-changed": SteelRules, "what-i-took-with-me": TakenPrint },
   joveen: { "what-changed": JoveenRules, "what-i-took-with-me": TallyPad },
+  optegra: { "what-changed": OptegraRules },
 };
 
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
@@ -202,6 +207,8 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
           {story.slug === "bnp-paribas" && <StorySheet />}
           {/* And Joveen's on the homepage's lightbox (board 7, run 38). */}
           {story.slug === "joveen" && <StoryLightbox />}
+          {/* And Optegra's on the homepage's trial lens over its print (board 7, run 39). */}
+          {story.slug === "optegra" && <StoryLens />}
         </header>
         <div className="essay">
           {pages[story.slug].map((step, index) =>

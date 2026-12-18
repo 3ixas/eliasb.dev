@@ -161,6 +161,8 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
 
     /** Everything at this size and in this light: how far the glass goes, the print, and what the glass looks at. */
     const fit = () => {
+      // Not laid out for a moment (a page grown to its whole height for a picture of it): nothing to fit to yet.
+      if (here.offsetWidth === 0) return;
       const root = document.documentElement;
       const page = getComputedStyle(document.body).backgroundColor;
       const dark = getComputedStyle(here).colorScheme.startsWith("dark") || getComputedStyle(root).colorScheme === "dark";

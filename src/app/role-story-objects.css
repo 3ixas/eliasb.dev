@@ -316,54 +316,54 @@
 /* ---- The decisions: each in a row of its own beside its object (run 36) ---- */
 
 @media (min-width: 1025px) {
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__prose--decisions {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions {
     display: grid;
     grid-column: 1 / 13;
     grid-template-columns: subgrid;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__prose--decisions > :not(ul) {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > :not(ul) {
     grid-column: 2 / 8;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__prose--decisions > ul {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
     grid-column: 1 / 13;
     grid-template-columns: subgrid;
     row-gap: clamp(88px, 9vw, 128px);
     /* The first row straight under its heading, as any section's first words are; the rows keep the board's room between them. */
     margin-top: 0;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision {
     display: grid;
     grid-column: 1 / 13;
     grid-template-columns: subgrid;
     align-items: center;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision > * {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > * {
     grid-row: 1;
   }
   /* Words left and the object right, then the other way, then back, as the board lays them. */
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision:nth-child(odd) > .essay__words {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > .essay__words {
     grid-column: 2 / 6;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision:nth-child(odd) > figure {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > figure {
     grid-column: 6 / 13;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision:nth-child(even) > figure {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > figure {
     grid-column: 1 / 8;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision:nth-child(even) > .essay__words {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > .essay__words {
     grid-column: 9 / 13;
   }
 }
-:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision {
+:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision {
   max-width: none;
 }
-:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__words {
+:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__words {
   display: block;
   max-width: 34em;
 }
 /* Each decision's lead at the board's size: the site's 21 px step, --type-hello in tokens.css, which the variant's five
    steps fold into prose (calm.css); here it is the site's own again (run 37). */
-:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__words > strong {
+:root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__words > strong {
   --type-hello: 21px;
   max-width: 20em;
   margin-bottom: 10px;
@@ -374,10 +374,10 @@
   text-wrap: balance;
 }
 @media (max-width: 1024.98px) {
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__prose--decisions > ul {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
     gap: 72px;
   }
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) .essay__decision > figure {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > figure {
     margin-top: 32px;
   }
 }
@@ -405,7 +405,7 @@
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"]) [data-replay][data-run] {
+  :root[data-v="1"] :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) [data-replay][data-run] {
     animation-duration: 1ms !important;
   }
 }
