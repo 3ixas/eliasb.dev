@@ -36,6 +36,10 @@
 :root[data-v="1"] [data-case-study="argus-risk"] .case-tags .stream__src {
   padding-top: 28px;
 }
+/* A 44 px target, as every control on the page. */
+:root[data-v="1"] [data-case-study="argus-risk"] .case-tags .stream__src .key {
+  min-height: 44px;
+}
 :root[data-v="1"] [data-case-study="argus-risk"] .case-tags :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
