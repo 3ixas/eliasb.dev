@@ -158,14 +158,15 @@
     margin-left: var(--bar-gap);
   }
   /* The greeting's scene and words share one row 44 px tall; what does not fit wraps onto rows above it, out of
-     sight, the words before the scene (an empty first item lets the scene go too). London's time still hangs below. */
+     sight, the words before the scene (an empty first item lets the scene go too). The clip leaves room for the focus
+     ring above, where the hidden row's padding is empty, and London's time still hangs below. */
   :root[data-v="1"][data-script] .site-header .greeting {
     flex-wrap: wrap-reverse;
     align-content: flex-start;
     height: 44px;
     padding: 0;
     gap: 0 8px;
-    clip-path: inset(0 -24px -100vh -24px);
+    clip-path: inset(-6px -24px -100vh -24px);
   }
   :root[data-v="1"][data-script] .site-header .greeting::before {
     content: "";
