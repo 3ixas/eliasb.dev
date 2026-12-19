@@ -128,24 +128,85 @@
     inset: 0 -10px;
   }
 }
-/* On a phone the greeting is its words; its small scene has no room beside the pass's strap. */
+/* On a phone the pass hangs at the left and its strap runs up through the bar. One measure places both: --strap-x, from
+   the frame's left edge to the strap's middle. The bar lays out a track of --strap-room round it between the name and
+   the greeting, and the pass hangs so its strap's middle is at --strap-x (the openings below), so the strap passes in
+   the bar's own gap whatever the fonts' widths. The name has the track before it; the greeting takes what is left
+   before Menu and the sun, and gives way inside that: its words first, then its scene. */
 @media (max-width: 479px) {
-  :root[data-v="1"] .greeting .scene {
-    display: none;
+  :root[data-v="1"] {
+    --pass-card: min(264px, calc((100vw - 2 * var(--gutter)) * 0.66));
+    --strap-room: 44px;
+    --strap-x: max(132px, var(--pass-card) / 2);
   }
-  :root[data-v="1"] .greeting {
-    margin-left: calc(34px - var(--bar-gap));
+  :root[data-v="1"][data-script] .site-header__inner {
+    display: grid;
+    grid-template-columns: calc(var(--strap-x) - var(--strap-room) / 2) var(--strap-room) minmax(0, 1fr) auto;
+    gap: 0;
   }
-}
-
-/* Narrower than most phones, the name, the strap, Menu and the sun take the whole bar. */
-@media (max-width: 374px) {
-  :root[data-v="1"] .greeting {
-    display: none;
+  :root[data-v="1"][data-script] .site-header__name {
+    grid-column: 1;
+    justify-self: start;
   }
-  /* And the narrower pass moves over, so its strap still clears the name. */
-  :root[data-v="1"] :is(.opening__rail, .story-open__rail).pass-rail {
-    padding-left: 28px;
+  :root[data-v="1"][data-script] .site-header .greeting {
+    grid-column: 3;
+    justify-self: stretch;
+    margin: 0;
+  }
+  :root[data-v="1"][data-script] .site-header__tools {
+    grid-column: 4;
+    margin-left: var(--bar-gap);
+  }
+  /* The greeting's scene and words share one row 44 px tall; what does not fit wraps onto rows above it, out of
+     sight, the words before the scene (an empty first item lets the scene go too). London's time still hangs below. */
+  :root[data-v="1"][data-script] .site-header .greeting {
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    height: 44px;
+    padding: 0;
+    gap: 0 8px;
+    clip-path: inset(0 -24px -100vh -24px);
+  }
+  :root[data-v="1"][data-script] .site-header .greeting::before {
+    content: "";
+    width: 0;
+    height: 44px;
+    margin-right: -8px;
+  }
+  :root[data-v="1"][data-script] .site-header .greeting .scene {
+    display: block;
+    box-sizing: content-box;
+    width: 30px;
+    height: 22px;
+    padding-block: 11px;
+  }
+  :root[data-v="1"][data-script] .site-header .greeting__words {
+    flex: none;
+    align-items: center;
+    height: 44px;
+  }
+  :root[data-v="1"][data-script] .site-header .greeting__words,
+  :root[data-v="1"][data-script] .site-header .greeting__words > span {
+    white-space: nowrap;
+  }
+  /* Menu is its drawing again, the page in miniature, with "Menu" its name. */
+  :root[data-v="1"][data-script] .menu-button {
+    width: 44px;
+    padding: 0;
+  }
+  :root[data-v="1"] .menu-button svg {
+    display: block;
+  }
+  :root[data-v="1"] .menu-button .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  :root[data-v="1"] .menu-button::before {
+    content: none;
   }
 }
 
@@ -256,6 +317,16 @@
   :root[data-v="1"] .story-open__rail.pass-rail .pass {
     --card: min(264px, calc((100vw - 2 * var(--gutter)) * 0.66));
     --drop: 76px;
+  }
+}
+
+/* On a phone both passes hang from the bar's one measure: the strap's middle at --strap-x, in the track the bar keeps for it. */
+@media (max-width: 479px) {
+  :root[data-v="1"] :is(.opening__rail, .story-open__rail).pass-rail {
+    padding-left: calc(var(--strap-x) - var(--pass-card) / 2);
+  }
+  :root[data-v="1"] :is(.opening__rail, .story-open__rail).pass-rail .pass {
+    --card: var(--pass-card);
   }
 }
 
