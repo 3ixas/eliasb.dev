@@ -16,6 +16,7 @@ import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-l
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
+import { simulationCopy } from "@/content/stretch/simulation-copy";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passRecords } from "@/content/stretch/staff-pass";
@@ -79,40 +80,52 @@ function BnpPlate() {
     <BnpEngine>
       <HeldScene>
         <article className="plate plate--a" id={bnp.slug}>
-          <Turnable
-            className="plate__pic plate__pic--bnp plate__pic--crafted"
-            under="bnp"
-            engine
-            object={workObjects["bnp-paribas"].find}
-            names={objectNames(workObjects["bnp-paribas"].subject)}
-            ms={1150}
-            handle={{ "--x": "calc(50% - 30px)", "--y": "calc(100% - 64px)", "--r": "-12deg" } as CSSProperties}
-            front={
-              <>
-                <AssemblyCells />
-                <BnpSimulation description={bnp.simulation.description} />
-                <p className="readout-mark">{bnp.simulation.mark}</p>
-                {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
-                <PlotterDefs />
-                <PlotterSheet description={bnp.simulation.description} art={sheetArt} />
-              </>
-            }
-            between={
-              <>
-                <Drawn part="bnp-turn" />
-                {/* Under the calm variant Run again is under the sheet it draws on, and not among the words. */}
-                <div className="sheet__again" data-part="ride">
-                  <RunAgain />
-                </div>
-              </>
-            }
-            back={
-              <>
-                <Drawn part="bnp" />
-                <PlotterBack />
-              </>
-            }
-          />
+          {/* The track and its stage (plotter-stage.ts): no boxes but under `?stage`, where the stage holds the sheet and its
+              lines, and the words beside it, while the scroll runs through the track. */}
+          <div className="stage__track">
+          <div className="stage">
+            <Turnable
+              className="plate__pic plate__pic--bnp plate__pic--crafted"
+              under="bnp"
+              engine
+              object={workObjects["bnp-paribas"].find}
+              names={objectNames(workObjects["bnp-paribas"].subject)}
+              ms={1150}
+              handle={{ "--x": "calc(50% - 30px)", "--y": "calc(100% - 64px)", "--r": "-12deg" } as CSSProperties}
+              front={
+                <>
+                  <AssemblyCells />
+                  <BnpSimulation description={bnp.simulation.description} />
+                  <p className="readout-mark">{bnp.simulation.mark}</p>
+                  {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
+                  <PlotterDefs />
+                  <PlotterSheet description={bnp.simulation.description} art={sheetArt} />
+                </>
+              }
+              between={
+                <>
+                  <Drawn part="bnp-turn" />
+                  {/* Under the calm variant Run again is under the sheet it draws on, and not among the words. */}
+                  <div className="sheet__again" data-part="ride">
+                    <RunAgain />
+                  </div>
+                </>
+              }
+              back={
+                <>
+                  <Drawn part="bnp" />
+                  <PlotterBack />
+                </>
+              }
+            />
+            {(["a", "b"] as const).map((pacing) => (
+              <ol key={pacing} className={`stage__lines stage__lines--${pacing}`}>
+                {simulationCopy.stage[pacing].map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            ))}
+          </div>
           <div className="plate__text" data-asm="0.55">
             <Head slug={bnp.slug} />
             <p className="plate__line" style={order(2)}>
@@ -136,6 +149,8 @@ function BnpPlate() {
               <StoryLink slug={bnp.slug} />
               <RunAgain />
             </div>
+          </div>
+          <div className="stage__room" aria-hidden="true" />
           </div>
           <ShipNote />
         </article>

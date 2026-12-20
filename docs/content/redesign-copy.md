@@ -401,6 +401,18 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | 06 What’s next, point | Shown | *Move between devices.* · Sync or transfer sessions between devices while keeping local storage as the default. |
 | 06 What’s next, point | Shown | *See when you focus best.* · Show the time of day you tend to focus longest. |
 
+## Stage captions, draft, awaiting Elias
+
+The homepage's BNP Paribas stage (`?v=1`, `?stage=a` or `?stage=b`; run 45): one line beside the sheet for each beat, in ink, at the prose step. Every row is a DRAFT until Elias approves the words.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Stage a, beat 1: the sheet on the desk, its run in ink | DRAFT | Simulated paths, from today to the horizon. |
+| Stage a, beat 2: the layers lift into the wall of pins | DRAFT | Ten, then a hundred, then a thousand paths. |
+| Stage a and b, beat 3: one price draws taut, the readout fills | DRAFT | Their average is one price. |
+| Stage a and b, last beat: the sheet faces you, then turns to its back | DRAFT | A pricer, a phase at a time, into the engine. |
+| Stage b, beat 1: from the desk into the wall of pins | DRAFT | Ten, then a hundred, then a thousand paths, from today to the horizon. |
+
 ## Role stories
 
 The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends on ← Work. Each opens with its employer, its meta line in printed order and its lede beside its hanging Staff pass (the pass's words are Site-wide's); then its chapters' prose, set off-centre between drawn scenes, with small finds in the words. The phrases a find sits on are the story's own words. The evidence strip and the chapter rail are gone (D3).

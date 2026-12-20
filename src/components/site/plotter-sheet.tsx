@@ -6,6 +6,7 @@ import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { EngineContext, grouped, readout } from "@/components/site/bnp-engine";
 import { buildSheet } from "@/components/site/plotter-sheet-build";
+import { paced, pacingOf, stagePainter } from "@/components/site/plotter-stage";
 import { PLOT_MS, paintEnds, paintInk, paintPins, paintShadow, paintWires, plotAgain, type Plot } from "@/components/site/sheet-ink";
 import { openTo, REACH, read, runAgain, runOf, scaleAt, sheetStart, spreadAt, STEPS, WALKS, type Sheet } from "@/components/site/sheet-state";
 import { simulationCopy as copy } from "@/content/stretch/simulation-copy";
@@ -253,13 +254,30 @@ export function PlotterSheet({ description, art, still = false }: { description:
       if (!priced.current) pricePaths(WALKS);
       priced.current = true;
     };
+    // The homepage's stage, where the root asks for one and the row has its track.
+    const pacing = pacingOf(document.documentElement);
+    const plate = picture.closest<HTMLElement>(".plate");
+    const room = plate?.querySelector<HTMLElement>(".stage__room");
+    const stage =
+      pacing && plate && room
+        ? {
+            subject: room,
+            pace: paced(pacing),
+            paint: stagePainter(pacing, { picture, room, words: plate.querySelector<HTMLElement>(".plate__text"), lines: [...plate.querySelectorAll<HTMLElement>(`.stage__lines--${pacing} li`)] }),
+          }
+        : undefined;
     const laid = still
       ? null
-      : buildSheet(picture, paper, (progress) => {
-          // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-          mark.current?.style.setProperty("--a", progress.toFixed(3));
-          if (progress > 0.6) arrived();
-        });
+      : buildSheet(
+          picture,
+          paper,
+          (progress) => {
+            // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
+            mark.current?.style.setProperty("--a", progress.toFixed(3));
+            if (progress > 0.6) arrived();
+          },
+          stage,
+        );
     build.current = laid;
     if (still || stillness()) arrived();
 
@@ -348,7 +366,7 @@ export function PlotterSheet({ description, art, still = false }: { description:
   // Outside the variant the canvas engine runs, and the sheet leaves the page.
   if (variant === 0) return null;
   return (
-    <div ref={box} className="sheet sheet--front" onPointerDown={hold} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop} onClick={press}>
+    <div ref={box} className="sheet sheet--front" data-part="camera" onPointerDown={hold} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop} onClick={press}>
       <div className="sheet__stage" data-part="turn">
         {art.paper}
         <div className="sheet__print">
