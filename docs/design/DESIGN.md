@@ -107,7 +107,8 @@ Under `?v=1` only, until it ships. Most visitors open the site, scan and scroll 
 
 - **The takeaway is on the first screen.** The homepage says how fast he got here; a Role story gives its three results under its lede, before anything has to be scrolled.
 - **Bold leads and headings carry the point**, so a page read by them alone still says it. No paragraph runs past 35 words, and nothing is said twice on a page.
-- **One thing is emphasised a screen**, the fact to remember: what he built, or what changed. It is in ink at 600 against softer words, or a result's figure set large, about as strong as the path's ruler: seen without looking for it, and never competing. Adjectives and skill names never get it, and a heading already large needs none beside it. Read on their own, the emphasised words still tell his story (Elias, 24 December 2026).
+- **One thing is emphasised a paragraph, and one is loud a screen**: the fact to remember, what he built or what changed, said first where it can be. It is in ink at 500 against softer words, about as strong as the path's ruler: seen without looking for it, and never competing. A figure keeps its meaning inside the emphasis. Adjectives and skill names never get it, and a heading already large needs none beside it. Read on their own, the emphasised words still tell his story (Elias, 24 December 2026).
+- **Where I’m headed** says only what he wants to get better at next, as the path has told the rest.
 - **Short forms** live in `src/content/stretch/glance.ts`, each standing for longer words that `main`'s page keeps. They cut words and never add a fact.
 - **A hold is only as long as its scene needs.** An empty shelf says nothing.
 

@@ -2,8 +2,8 @@
  * The site for a glance (docs/design/DESIGN.md "Read at a glance"): the short form of long words, and each Role story's
  * results under its lede. Only under the calm variant; elsewhere the baseline is `main` exactly.
  */
-:root:not([data-v="1"]) :is(.brief-short, .results),
-:root[data-v="1"] :is(.brief-full, .note--c, .note__start) {
+:root:not([data-v="1"]) :is(.brief-short, .results, .plate__result),
+:root[data-v="1"] :is(.brief-full, .note--c, .note__start, .plate .pics, .lap-fig, .iris-fig, .headed__link) {
   display: none;
 }
 :root[data-v="1"] .story .essay p:not(:has(.brief-short:not(:empty))):has(.brief-short) {
@@ -16,23 +16,35 @@
     font-size: clamp(20px, 1.8vw, 27px);
   }
 }
-/* What to notice on a screen: in ink and a little heavier, against words a shade softer, as the path's ruler is. */
-:root[data-v="1"] body b.noticed.noticed.noticed {
+/* What to notice: in ink and a step heavier, against softer words, as strong as the path's ruler and no stronger. A lead
+   is the same, and what stands beside it keeps the page's own colour. */
+:root[data-v="1"] body :is(b.noticed.noticed.noticed, .essay__prose.essay__prose li strong) {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
-:root[data-v="1"] .path__now p {
-  color: var(--path-soft);
+:root[data-v="1"] body :is(.path__now p, .opening__support, .essay__prose > p:not(.essay__lead), .essay__prose > ul > li) {
+  color: var(--path-soft, var(--muted));
 }
-/* On Work's plates it is the result, as a Role story's results are set. */
-:root[data-v="1"] body [data-home] .plate .pics__one b {
-  font-weight: 400;
+:root[data-v="1"] body .essay__prose .essay__words ~ * {
+  color: var(--prose);
 }
-:root[data-v="1"] body [data-home] .plate :is(.pics__one:not(.pics__one--soft), .iris-fig__v) b {
-  display: block;
+/* On Work's plates it is what the job changed, the first thing to read after its name. */
+:root[data-v="1"] body [data-home] .plate__result {
+  max-width: 13em;
+  margin: 14px 0 0;
   color: var(--ink);
-  font: 400 clamp(28px, 2.4vw, 34px) / 1.15 var(--serif);
-  letter-spacing: -0.02em;
+  font: 400 clamp(22px, 1.9vw, 27px) / 1.25 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* What he wants to get better at next, a few words each, so they are set larger than the lines they stand for. */
+:root[data-v="1"] body .headed__parts.headed__parts h3 {
+  font-size: clamp(23px, 2vw, 29px);
+}
+:root[data-v="1"] body .headed__parts.headed__parts > li > p {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 400 clamp(17px, 1.35vw, 19px) / 1.4 var(--serif);
 }
 /* Nothing on the shelf, nothing said. */
 :root[data-v="1"] .still__item[data-none] {

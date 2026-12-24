@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { BaselineOnly } from "@/components/parts/baseline-only";
+import { CalmOnly } from "@/components/parts/calm-only";
 import { HeldScene } from "@/components/parts/held-scene";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { TitleTransition, employerPanelTransition, employerTitleTransition, titleLinkTypes } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
+import { homeGlance } from "@/content/stretch/glance";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
@@ -72,6 +74,17 @@ function Pair({ before, after, draw }: { before: { name: string; value: string }
   );
 }
 
+/** Under the calm variant, what a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
+function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
+  return (
+    <CalmOnly>
+      <p className="plate__result" style={order(at)}>
+        {homeGlance.results[slug]}
+      </p>
+    </CalmOnly>
+  );
+}
+
 /* ---- BNP Paribas ---- */
 
 function BnpPlate() {
@@ -110,22 +123,23 @@ function BnpPlate() {
                 <b>{bnp.figure.value}</b> {bnp.figure.label}
               </p>
             </BaselineOnly>
-            <div className="pics" style={order(3)}>
-              <BaselineOnly>
+            <BaselineOnly>
+              <div className="pics" style={order(3)}>
                 <div className="pics__block" role="img" aria-label={pricer.description}>
                   <p className="unit-block__title" aria-hidden="true">
                     {pricer.title}
                   </p>
                   <Pair before={pricer.before} after={pricer.after} draw={(side) => <Calendar days={side === "before" ? 10 : 2} />} />
                 </div>
-              </BaselineOnly>
-              <div className="pics__block" role="img" aria-label={load.description}>
-                <p className="unit-block__title" aria-hidden="true">
-                  {load.title}
-                </p>
-                <Pair before={load.before} after={load.after} draw={(side) => (side === "before" ? <Clock least={30} most={40} /> : <Clock least={3} most={5} />)} />
+                <div className="pics__block" role="img" aria-label={load.description}>
+                  <p className="unit-block__title" aria-hidden="true">
+                    {load.title}
+                  </p>
+                  <Pair before={load.before} after={load.after} draw={(side) => (side === "before" ? <Clock least={30} most={40} /> : <Clock least={3} most={5} />)} />
+                </div>
               </div>
-            </div>
+            </BaselineOnly>
+            <Result slug={bnp.slug} at={3} />
             <div className="plate__links" style={order(4)}>
               <StoryLink slug={bnp.slug} />
               <RunAgain />
@@ -214,12 +228,15 @@ function JoveenPlate() {
       />
       <div className="plate__text" data-asm="0.55">
         <Head slug={joveen.slug} />
-        <div className="plate__unit lap-fig" style={order(2)} role="img" aria-label={latency.description}>
-          <p className="unit-block__title" aria-hidden="true">
-            {latency.title}
-          </p>
-          <Pair before={latency.before} after={latency.after} draw={(side) => <Lap ms={latency.ms[side]} />} />
-        </div>
+        <BaselineOnly>
+          <div className="plate__unit lap-fig" style={order(2)} role="img" aria-label={latency.description}>
+            <p className="unit-block__title" aria-hidden="true">
+              {latency.title}
+            </p>
+            <Pair before={latency.before} after={latency.after} draw={(side) => <Lap ms={latency.ms[side]} />} />
+          </div>
+        </BaselineOnly>
+        <Result slug={joveen.slug} at={2} />
         <StoryLink slug={joveen.slug} at={3} />
       </div>
     </article>
@@ -242,18 +259,21 @@ function OptegraPlate() {
       {/* The words come first: under the calm variant they stand at the picture's right, and are still read before it. */}
       <div className="plate__text" data-asm="0.55">
         <Head slug={optegra.slug} />
-        <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
-          <Iris was={vitals.rate.before} now={vitals.rate.after} />
-          <div aria-hidden="true">
-            <p className="unit-block__title">{vitals.title}</p>
-            <p className="iris-fig__v">
-              <span>{vitals.before}</span>
-              <span>
-                {vitals.after.name} <b>{vitals.after.value}</b>
-              </span>
-            </p>
+        <BaselineOnly>
+          <div className="plate__unit iris-fig" style={order(2)} role="img" aria-label={vitals.description}>
+            <Iris was={vitals.rate.before} now={vitals.rate.after} />
+            <div aria-hidden="true">
+              <p className="unit-block__title">{vitals.title}</p>
+              <p className="iris-fig__v">
+                <span>{vitals.before}</span>
+                <span>
+                  {vitals.after.name} <b>{vitals.after.value}</b>
+                </span>
+              </p>
+            </div>
           </div>
-        </div>
+        </BaselineOnly>
+        <Result slug={optegra.slug} at={2} />
         <StoryLink slug={optegra.slug} at={3} />
       </div>
       <Turnable

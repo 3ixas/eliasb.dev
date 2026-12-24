@@ -14,7 +14,7 @@ const NEAR = "300% 0px";
  * (headed.css); elsewhere a pressed end lights its strand, as it always has. Escape, or a press on the ground, lays a
  * pressed cord back in.
  */
-export function HeadedScene({ heading, parts, titles, ...lead }: Lead & { titles: readonly string[]; heading: ReactNode; parts: ReactNode }) {
+export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { titles: readonly string[]; /** The same under the calm variant. */ aims: readonly string[]; heading: ReactNode; parts: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const place = useRef<HTMLDivElement>(null);
   const rope = useRef<HungRope | null>(null);
@@ -26,7 +26,7 @@ export function HeadedScene({ heading, parts, titles, ...lead }: Lead & { titles
 
   const light = (next: number | null) => {
     setLit(next);
-    setStatus(next === null ? "" : titles[next]);
+    setStatus(next === null ? "" : (calmVariant() ? aims : titles)[next]);
   };
   const press = (end: number) => {
     const next = lit === end ? null : end;

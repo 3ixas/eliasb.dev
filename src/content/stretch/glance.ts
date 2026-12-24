@@ -2,8 +2,8 @@
  * The site for a glance (docs/design/DESIGN.md "Read at a glance"), under the calm variant: each story's results first,
  * and the short form of any words longer than a visitor skimming will read. A story keeps its full words in its own
  * module, which `main`'s page still shows. Copy is from docs/content/redesign-copy.md ("At a glance"); verify:copy
- * checks it, and that every short form still has long words to stand for. The **starred** words are the one thing on the
- * screen to remember, and they read as his story on their own.
+ * checks it, and that every short form still has long words to stand for. The **starred** words are the one thing in their
+ * paragraph to remember, and they read as his story on their own.
  */
 import type { CaseStudySlug } from "../projects";
 import type { CaseStudySectionKey } from "./case-study";
@@ -15,9 +15,20 @@ type Glance<Section extends string> = { lede: string; sections: Partial<Record<S
 /** A result: its figure, and what it is of. */
 export type Result = { value: string; label: string };
 
-/** The homepage's words: the line under the opening's, and the one habit whose note is long. */
+/** The homepage's words: the line under the opening's, each job's result in a line, the one habit whose
+ * note is long, and what he wants to get better at next, in Where I'm headed's order: the path has told what he has done. */
 export const homeGlance = {
   support: "I started coding in early 2024. **Now I’m the team’s only C# engineer.**",
+  results: {
+    "bnp-paribas": "Cut a 30–40 minute data load to under 5",
+    joveen: "Cut a key API from 520 ms to 230 ms",
+    optegra: "Took the Core Web Vitals pass rate from 62% to 88%",
+  },
+  headed: [
+    { title: "Get closer to users.", text: "So I know what’s worth building." },
+    { title: "Go deeper into what I build.", text: "So people can rely on it." },
+    { title: "Take things all the way.", text: "From first idea to how they get used." },
+  ],
   ship: { before: "The new path into live pricing sits behind a flag that ", after: "." },
 } as const;
 
@@ -48,8 +59,8 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
       },
       "what-changed": {
         paragraphs: [
-          "Integrating a pricer usually takes about two weeks. **With the workflow it took me a couple of days.**",
-          "The dashboard we built for the competition cut a 30–40 minute data load to under 5.",
+          "**With the workflow, integrating a pricer took me a couple of days.** It usually takes about two weeks.",
+          "**We cut a 30–40 minute data load to under 5**, with the dashboard we built for the competition.",
         ],
       },
       "what-i-took-with-me": {
@@ -65,10 +76,10 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
       { value: "230 ms", label: "key API p95, down from 520 ms" },
     ],
     sections: {
-      "the-role": { paragraphs: ["It was **my first job as a software engineer**, and I did a coding bootcamp alongside it."] },
+      "the-role": { paragraphs: ["**It was my first job as a software engineer**, and I did a coding bootcamp alongside it."] },
       "the-problems": { paragraphs: ["Pages were slow, layouts broke on some phones and browsers, and some modules were still in PHP."] },
-      "what-changed": { paragraphs: ["**Deploys also went from 10 minutes to under 2**, and cloud costs fell by 18%."] },
-      "what-i-took-with-me": { paragraphs: ["Alongside the job **I reviewed 1,000 code items for AI training**, at 97% QA precision. It was my first sustained work with AI on code."] },
+      "what-changed": { paragraphs: ["**Deploys went from 10 minutes to under 2**, and cloud costs fell by 18%."] },
+      "what-i-took-with-me": { paragraphs: ["**I reviewed 1,000 code items for AI training** alongside the job, at 97% QA precision. It was my first sustained work with AI on code."] },
     },
   },
   optegra: {
@@ -79,7 +90,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
       { value: "+15%", label: "consultation conversion" },
     ],
     sections: {
-      "the-role": { paragraphs: ["I did campaign analysis, split tests and dashboards, and **scoped website fixes with the engineers**."] },
+      "the-role": { paragraphs: ["**I scoped website fixes with the engineers**, alongside campaign analysis, split tests and dashboards."] },
       "the-problems": { points: ["Only 62% passed Core Web Vitals.", undefined] },
       "what-changed": { paragraphs: [null] },
       "what-i-took-with-me": {
@@ -94,15 +105,15 @@ export const caseGlance: Record<CaseStudySlug, Glance<CaseStudySectionKey>> = {
     lede: "What a move to London, Basel or Zurich costs, and how long until you can afford it.",
     sections: {
       "where-it-started": { paragraphs: ["**My friends had no clear idea what renting would cost.** Most calculators stop at the rent, but you also need a deposit, moving costs and furniture before you get the keys."] },
-      "how-its-built": { paragraphs: ["Everything you choose lives in the URL, so **there’s no account and no backend**."] },
+      "how-its-built": { paragraphs: ["**There’s no account and no backend**, because everything you choose lives in the URL."] },
       "whats-next": { points: ["Refresh the April 2026 figures on a schedule.", "Link every default to its source.", "Use its 19 Wohnviertel rather than seven areas."] },
     },
   },
   "argus-risk": {
     lede: "A risk simulator where every number shows where it came from and how old it is.",
     sections: {
-      "where-it-started": { paragraphs: ["I work on pricing and risk systems at the bank, and I wanted to **build one of my own, end to end**. Its prices and trades are generated."] },
-      "how-its-built": { paragraphs: ["Two simulators feed Kafka, **the risk engine publishes a snapshot every second**, and SignalR pushes it to the dashboard. History replays at up to 60 times speed."] },
+      "where-it-started": { paragraphs: ["**I wanted to build a risk system of my own, end to end**, because I work on them at the bank. Its prices and trades are generated."] },
+      "how-its-built": { paragraphs: ["**The risk engine publishes a snapshot every second.** Two simulators feed it through Kafka, and SignalR pushes it to the dashboard. History replays at up to 60 times speed."] },
       "whats-next": { points: ["Add a benchmark and publish the result.", "Add a recorded replay or a hosted demo.", "Shock a currency and watch the portfolio react."] },
     },
   },
@@ -110,7 +121,7 @@ export const caseGlance: Record<CaseStudySlug, Glance<CaseStudySectionKey>> = {
     lede: "A focus timer that counts up, then sets a break in proportion.",
     sections: {
       "where-it-started": { paragraphs: ["**Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up while you focus, then sets a break in proportion."] },
-      "how-its-built": { paragraphs: ["Your sessions live on your device, and **it works offline**."] },
+      "how-its-built": { paragraphs: ["**It works offline**, and your sessions live on your device."] },
       "whats-next": { points: ["Keep local storage as the default.", "Show the time of day you focus longest."] },
     },
   },
