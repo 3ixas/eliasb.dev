@@ -23,8 +23,8 @@ export const workPictures = {
   heading: "Work",
   bnp: {
     slug: "bnp-paribas",
-    /** "6 months" over "from never writing C# to shipping production code": BNP Paribas's evidence item. */
-    figure: { value: "6 months", label: "from never writing C# to shipping production code" },
+    /** "6 months" over "from never writing production C# to shipping it": BNP Paribas's evidence item. */
+    figure: { value: "6 months", label: "from never writing production C# to shipping it" },
     simulation: {
       description:
         "Illustrative simulated paths from today to the horizon. As the page scrolls the engine runs ten, a hundred, then a thousand paths, and the dashed line at their average, labelled one price, settles.",

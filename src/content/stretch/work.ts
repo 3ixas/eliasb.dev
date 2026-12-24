@@ -102,8 +102,8 @@ export const work = {
         label: "Depth",
         title: "Knowing it well enough that people can rely on it.",
         soFar: {
-          text: "Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects.",
-          restates: ["from never writing C# to shipping production code", "around 70 projects"],
+          text: "Six months from never writing production C# to shipping it, in a pricing engine of around 70 projects.",
+          restates: ["from never writing production C# to shipping it", "around 70 projects"],
         },
         source: { story: "bnp-paribas" },
       },
