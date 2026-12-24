@@ -10,7 +10,7 @@ const never = () => () => {};
  * The feature flag on Ship it's note, on BNP Paribas's picture (DESIGN.md "The picture", Habits): named by the new
  * path's words and described by the note's "defaults to off". Renders as a still Off figure on the server and without
  * script, then upgrades to a working `role="switch"` on hydration.
- * Switched, it reads its new state (D2, S10) and counts on the visit's receipt.
+ * Switched, it reads its new state (D2, S10) and counts on the visitor's pass.
  */
 export function HowFlagSwitch({
   off,

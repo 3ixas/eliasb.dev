@@ -23,6 +23,7 @@ import "./price-line.css";
 import "./glance.css";
 import "./headed.css";
 import "./ending.css";
+import "./shared.css";
 import { CountVisitor } from "@/components/site/count-visitor";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
@@ -49,7 +50,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 // Boot script run synchronously in <head> before paint:
-// - Sets data-script so header links may wait behind Menu on phones (shell.css); without script they show.
+// - Sets data-script so the path and the objects may wait for it (path.css, pass.css); without script they show whole.
 // - Restores remembered theme (elias-theme) and sets data-lights so the theme controller decides when the room changes.
 // - On a fresh visit to the homepage with motion (no hash, no return through history, no scroll), sets data-arrive for
 //   the opening's arrival (opening.css), lifted after 3 s, once everything has played, or at the first key press.

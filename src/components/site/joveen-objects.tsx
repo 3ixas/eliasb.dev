@@ -519,6 +519,8 @@ type ScaleRow = ReturnType<typeof figureOf>["rows"][number];
  */
 export function MeasureRules({ own, changes, said, again }: { own: readonly OwnRule[]; changes: readonly Change[]; said: string; again: string }) {
   const MAX = 140;
+  /** The further along the rule, the lower its slide hangs, so no stem crosses another's words. */
+  const depth = (amount: number) => changes.filter((other) => other.amount < amount).length;
   return (
     <figure className="jr" data-asm="picture" data-picture="">
       <div className="jr__obj" data-replay="">
@@ -545,8 +547,8 @@ export function MeasureRules({ own, changes, said, again }: { own: readonly OwnR
           <div className="jr__rule jr__rule--pct" aria-hidden="true">
             <Steel max={MAX} every={5} big={10} labels={[0, 50, 100]} />
             <i className="jr__hundred" style={style({ "--to": 100 / MAX })} />
-            {changes.map(({ what, label, amount }, index) => (
-              <span key={what} className="jr__slide jr__slide--pct" style={style({ "--to": amount / MAX, "--from": 100 / MAX, "--k": index })}>
+            {changes.map(({ what, label, amount }) => (
+              <span key={what} className="jr__slide jr__slide--pct" style={style({ "--to": amount / MAX, "--from": 100 / MAX, "--k": depth(amount) })}>
                 <b>
                   {what} <em>{label}</em>
                 </b>

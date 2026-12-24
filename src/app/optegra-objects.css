@@ -17,17 +17,13 @@
 }
 
 @layer calm {
-  [data-role-story="optegra"] :is(.story-open__rail, .scene--homepage, .scene--amd, .scene--results) {
+  [data-role-story="optegra"] :is(.scene--homepage, .scene--amd, .scene--results) {
     display: none;
   }
   [data-role-story="optegra"] :is(.ps, .rl, .sp) {
     display: block;
     min-width: 0;
     margin: 0;
-  }
-  [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again {
-    min-height: 44px;
-    margin-top: 22px;
   }
   [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again:focus-visible,
   [data-role-story="optegra"] .story-tl :focus-visible {
@@ -107,9 +103,9 @@
     background: #fff;
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
   }
-  /* Its longer name on one line under the clip. */
+  /* Its longer name on one line under the clip, never under the 13 px floor on the phone's smaller card. */
   [data-role-story="optegra"] .ps__pass--plain .pass__band span {
-    font-size: 1.06em;
+    font-size: max(13px, 1.06em);
     white-space: nowrap;
   }
   @media (max-width: 1024.98px) {

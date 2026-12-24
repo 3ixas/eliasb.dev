@@ -134,7 +134,7 @@ function leavesOf(history: HistorySignal): Leaf[] {
     year: String(event.year),
     born: event.kind === "birth",
     text: event.text,
-    source: event.image ? `${source}\n${copy.curiosity.imageCredit} ${event.image.creator}\u00a0· ${event.image.licenseName.replaceAll(" ", "\u00a0").replaceAll("-", "-\u2060")}` : source,
+    source: event.image ? `${source}\n${copy.curiosity.imageCredit} ${event.image.creator} · ${event.image.licenseName.replaceAll(" ", "\u00a0").replaceAll("-", "-\u2060")}` : source,
     image: event.image && { src: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height },
   }));
 }

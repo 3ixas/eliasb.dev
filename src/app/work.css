@@ -18,7 +18,7 @@
     border-radius: 999px;
     background: var(--paper);
     color: var(--ink);
-    font: 500 14px var(--sans);
+    font: 500 var(--type-note) var(--sans);
     cursor: pointer;
   }
   .plate__again:active {
@@ -250,7 +250,7 @@
     .iris {
       forced-color-adjust: none;
     }
-    :is(.clock, .lap, .iris) line {
+    :is(.clock, .iris) line {
       stroke: GrayText;
     }
   }

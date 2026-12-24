@@ -3,7 +3,7 @@
  * results under its lede. Only; elsewhere the baseline is `main` exactly.
  */
 @layer calm {
-  :is(.brief-full, .note--c, .note__start, .plate .pics, .lap-fig, .iris-fig, .headed__link) {
+  :is(.plate .pics) {
     display: none;
   }
   .story .essay p:not(:has(.brief-short:not(:empty))):has(.brief-short) {
@@ -13,7 +13,7 @@
   @media (min-width: 721px) {
     body .opening__text .opening__support {
       max-width: 32em;
-      font-size: clamp(20px, 1.8vw, 27px);
+      font-size: var(--type-takeaway);
     }
   }
   /* What to notice: in ink and a step heavier, against softer words, as strong as the path's ruler and no stronger. A lead
@@ -33,18 +33,9 @@
     max-width: 13em;
     margin: 14px 0 0;
     color: var(--ink);
-    font: 400 clamp(22px, 1.9vw, 27px) / 1.25 var(--serif);
+    font: 400 var(--type-takeaway) / 1.25 var(--serif);
     letter-spacing: -0.01em;
     text-wrap: balance;
-  }
-  /* What he wants to get better at next, a few words each, so they are set larger than the lines they stand for. */
-  body .headed__parts.headed__parts h3 {
-    font-size: clamp(23px, 2vw, 29px);
-  }
-  body .headed__parts.headed__parts > li > p {
-    margin-top: 4px;
-    color: var(--muted);
-    font: 400 clamp(17px, 1.35vw, 19px) / 1.4 var(--serif);
   }
   /* Nothing on the shelf, nothing said. */
   .still__item[data-none] {
@@ -67,15 +58,23 @@
   .results dd {
     margin: 0;
     color: var(--ink);
-    font: 400 clamp(30px, 2.6vw, 38px) / 1.1 var(--serif);
+    font: 400 clamp(30px, 2.4vw, 34px) / 1.1 var(--serif);
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
   .results dt {
     margin-top: 6px;
     color: var(--muted);
-    font: 400 15px / 1.35 var(--sans);
+    font: 400 var(--type-note) / 1.35 var(--sans);
     text-wrap: pretty;
+  }
+  /* The last of these has twice the words of the others, so it takes the widest column and all three run to three lines. */
+  @media (min-width: 1200px) {
+    [data-role-story="bnp-paribas"] .results {
+      display: grid;
+      grid-template-columns: 126fr 136fr 184fr;
+      column-gap: 20px;
+    }
   }
   @media (max-width: 720px) {
     .results {
@@ -85,10 +84,10 @@
       margin-top: 20px;
     }
     .results dd {
-      font-size: clamp(22px, 6.6vw, 28px);
+      font-size: clamp(24px, 6.6vw, 28px);
     }
     .results dt {
-      font-size: 13px;
+      font-size: var(--type-label);
     }
   }
 }

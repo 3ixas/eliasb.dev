@@ -93,7 +93,7 @@ const HOME_MAX = 10;
 const HOME_K = 80;
 
 /**
- * A card that roams (calm climb) comes off its clip once the hand is UNCLIP card widths past the strap's length. From then
+ * The card comes off its clip once the hand is UNCLIP card widths past the strap's length. From then
  * it is a free body the hand carries: the held point follows on a tight spring (GRIP, rad/s), and the card trails the
  * movement, leaning, tipping and turning on a loose one (TRAIL, rad/s, with its damping ratio). Let go, it flies to where
  * it hangs on a spring (FLY) that tightens as it goes, so it cannot dawdle; the clip catches it as it arrives, at CATCH
@@ -154,8 +154,6 @@ export class Lanyard {
   private recoil = GIVE_OUT;
   private homing = false;
 
-  /** Whether the card may come off its clip (calm climb); off, the strap always holds it. */
-  roams = false;
   private body: Body | null = null;
   /** Where the clip's loop is: in the slot, or with no card on it, hanging free. */
   private readonly loop: number;
@@ -571,7 +569,7 @@ export class Lanyard {
   }
 
   step() {
-    if (this.roams && this.grab && !this.body && this.strained(this.grab) > UNCLIP) {
+    if (this.grab && !this.body && this.strained(this.grab) > UNCLIP) {
       const [slot, left, right, front] = this.grab.weights;
       const at = [slot, left, right, front].reduce((sum, weight, i) => add(sum, scale(this.local[i], weight)), { x: 0, y: 0, z: 0 });
       this.unclip(at);
@@ -638,7 +636,7 @@ export class Lanyard {
     this.yawLast = now;
     this.yaw += delta;
     if (this.grab) {
-      if (this.roams) this.upright();
+      this.upright();
       return;
     }
     let target = this.side;

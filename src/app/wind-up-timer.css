@@ -18,9 +18,6 @@
 }
 
 @layer calm {
-  body .plate__pic--flowtime :is(.plate__shot, .dial, .asm-sweep) {
-    display: none;
-  }
 
   /* Its words stand over the timer and not beside a picture, so they start on their row's own line. */
   body .things .plate--f .plate__text {

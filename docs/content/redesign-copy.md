@@ -21,7 +21,7 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Greeting, London time: under the greeting on hover, and read when it is pressed | Shown · Announced | It’s {14:28} here in London |
 | A link that opens a new tab, read after its name | Name | opens {host label} in a new tab |
 | Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
-| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
+| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}. |
 | Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
 | Objects: each one (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
 | Social image (home) | Shown | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
@@ -44,7 +44,7 @@ From the Take D deck, "404". The Visitor pass hangs beside the words and turns o
 | Visitor pass, a button that turns over; without script a picture with no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
 | Visitor pass, its back: the section names, as links | Shown | Work · Things I make · Where I’m headed · Off the clock · Say hello |
 | Section title, note | Shown | Try one of these · The homepage, a section at a time. |
-| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · Judgement, depth and range · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
+| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
 
 ## Opening
 
@@ -192,11 +192,9 @@ From the Take D deck ("Where I’m headed and the four habits"): the section is 
 | Where | Kind | Copy |
 | --- | --- | --- |
 | Heading | Shown | Where I’m headed |
-| Lead | Shown | I’m working towards the judgement, depth and range to be trusted to decide what to build, build it well and get it used. |
-| The lead’s three nouns, each taking its strand’s colour when lit, and its three ends, each a button that lights its strand and reads the strand’s title | Shown | judgement · depth · range · decide what to build · build it well · get it used |
-| Judgement: title, line and link | Shown | Close enough to users to know what’s worth building. · At Optegra, split tests and dashboards guided what the engineers built next. · The Optegra story → |
-| Depth: title, line and link | Shown | Knowing it well enough that people can rely on it. · Six months from never writing production C# to shipping it, in a pricing engine of around 70 projects. · The BNP Paribas story → |
-| Range: title, line and link | Shown | All the way, from first idea to how it gets used. · Threshold, from 57 user stories to a live site. · The Threshold case study → |
+| Line | Shown | I want to understand software all the way down, and build great things with it. |
+| Over the three points | Shown | What I’m working towards: |
+| The three points; the bold words of each are a button that draws its cord out of the rope | Shown | **Knowing how computers, networks and databases work** underneath · **Designing whole systems**, and finding the real cause when one breaks · **Building products people would miss** |
 
 ### The four habits
 
@@ -442,7 +440,6 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | Work, the result beside BNP Paribas | DRAFT | Cut a 30–40 minute data load to under 5 |
 | Work, the result beside Joveen | DRAFT | Cut a key API from 520 ms to 230 ms |
 | Work, the result beside Optegra | DRAFT | Took the Core Web Vitals pass rate from 62% to 88% |
-| Where I’m headed, what each strand is next | DRAFT | Get closer to users. · So I know what’s worth building. · Go deeper into what I build. · So people can rely on it. · Take things all the way. · From first idea to how they get used. |
 | BNP Paribas’s note, around "defaults to off" | DRAFT | The new path into live pricing sits behind a flag that defaults to off. |
 | BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
 | BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
@@ -646,7 +643,6 @@ What only a machine or a screen reader is given (`src/content/markdown.ts`, `src
 | /index.md | ## Off the clock |
 | /index.md | My usual training week: |
 | /index.md | The page also shows what I’m reading, the last film I watched, an odd fact from this week in history, what I’m building now and my GitHub year, live from Goodreads, Letterboxd, Wikipedia and GitHub. |
-| /index.md, Where I’m headed | Judgement · Depth · Range |
 | /index.md, How I work | How I work |
 | /index.md, How I work | Threshold started because my friends had no clear idea what renting would cost by area. Flowtime started because Pomodoro kept cutting me off mid-flow. |
 | /index.md, How I work | Before I build, I write down the problem, who it’s for, and what’s out of scope. Threshold had 57 user stories before any code. |

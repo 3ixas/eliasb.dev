@@ -8,7 +8,7 @@ import { flipFlag } from "@/components/parts/visit";
  * brushed steel plate, beside a strip cut from the plotter sheet with both paths drawn on it. Up, where it rests, feeds
  * live pricing along today's path, through the data file drawn dashed (no longer reliably there). Thrown down, the ink
  * leaves that branch and runs the new path, through the cache. The whole plate is one switch, named by the new path and
- * described by its state; each throw is read out and counts on the visit's receipt. Styles in role-story-objects.css.
+ * described by its state; each throw is read out and counts on the visitor's pass. Styles in role-story-objects.css.
  */
 
 /** The strip's millimetres to the drawing's units. */
@@ -186,7 +186,7 @@ export function FlagSwitch({ live, toggled, state, on: onState, said }: { live: 
           {toggled}
         </span>
       </div>
-      <span className="sr-only" aria-live="polite">
+      <span className="sr-only" role="status">
         {status}
       </span>
     </div>

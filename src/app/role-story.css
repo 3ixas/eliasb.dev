@@ -16,8 +16,6 @@
     column-gap: 24px;
     row-gap: clamp(48px, 7vw, 104px);
     padding-bottom: 56px;
-    /* The headings slide in from the side as they assemble; they never widen the page. */
-    overflow-x: clip;
   }
   .essay__prose--l {
     grid-column: 2 / 8;
@@ -260,8 +258,8 @@
   .essay [data-open] > .under {
     visibility: visible;
   }
-  /* A back without a heading gives its drawing the first row, clear of the handle. */
-  .essay .under:not(:has(.under__h)) {
+  /* A back gives its drawing the first row, clear of the handle. */
+  .essay .under {
     grid-template-rows: minmax(0, 1fr) auto;
   }
   .essay .under dl {
@@ -616,25 +614,7 @@
       --cobalt: LinkText;
       --mk: Highlight;
     }
-    .essay
-      :is(
-        .ud-load__files i,
-        .ud-load__links,
-        .months i,
-        .ud-shop__cards i,
-        .ud-shop__mods i,
-        .ud-shop__devs i,
-        .ud-shop__tree,
-        .film__frames i,
-        .keep__phones i,
-        .query__track,
-        .ten,
-        .lane-100__track,
-        .books__cards i,
-        .ud-months__strip i,
-        .rate .iris,
-        .homepage__lens svg
-      ),
+    .essay :is(.months i, .ten, .rate .iris),
     .essay .section-heading__mark svg {
       forced-color-adjust: none;
     }

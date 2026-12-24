@@ -57,37 +57,6 @@ test.describe("The 404", () => {
     for (const content of robots) expect(content).toMatch(/noindex/);
   });
 
-  test("shows the shared header: the name leading home, the greeting, the links to the homepage's sections and the theme control", async ({ page }) => {
-    await page.goto("/nothing-here");
-    const header = page.locator("[data-site-header]");
-    const home = header.getByRole("link", { name: "Elias Bennett", exact: true });
-    await expect(home).toHaveAttribute("href", "/");
-    expect((await home.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    await expect(header.locator("img")).toHaveCount(0);
-    await expect(header.locator("[data-eclipse]")).toBeVisible();
-    expect(await header.getByRole("navigation", { includeHidden: true }).locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(
-      siteCopy.menu.map(({ id }) => `/#${id}`),
-    );
-    await home.click();
-    await expect(page).toHaveURL(/\/$/);
-  });
-
-  test("London's time hangs under the greeting, clear of the sections and the theme control", async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) < 900, "Where the sections share the bar with it");
-    await page.goto("/nothing-here");
-    await expect(page.locator("[data-eclipse]")).toHaveAttribute("aria-pressed", /^(true|false)$/);
-    const greeting = page.locator("[data-greeting]");
-    await greeting.hover();
-    const pill = page.locator(".greeting__time > span");
-    await expect(page.locator(".greeting__time")).toHaveCSS("opacity", "1");
-    const [time, said, nav, eclipse] = await Promise.all(
-      [pill, greeting, page.locator(".site-nav"), page.locator("[data-eclipse]")].map(async (locator) => (await locator.boundingBox())!),
-    );
-    expect(time.y).toBeGreaterThanOrEqual(said.y + said.height);
-    expect(time.x + time.width).toBeLessThanOrEqual(nav.x);
-    expect(time.x + time.width).toBeLessThanOrEqual(eclipse.x);
-  });
-
   test("the pass prints Visitor, the address asked for struck through and Not on file, and is a button named by its print", async ({ page }) => {
     await page.goto("/nothing-here/at-all");
     await expect(turn(page)).toBeVisible();
@@ -106,8 +75,8 @@ test.describe("The 404", () => {
     await page.goto("/nothing-here");
     const width = page.viewportSize()!.width;
     const box = (await card(page).boundingBox())!;
-    expect(box.width).toBeCloseTo(width >= 900 ? 288 : Math.min(304, width - 56), 0);
-    await expect(page.locator(".visitor__lanyard i")).toHaveCount(2);
+    expect(box.width).toBeCloseTo(width > 720 ? 288 : 284, 0);
+    await expect(page.locator(".visitor__lanyard > i")).toHaveCount(2);
     const clip = (await page.locator(".visitor__clip").boundingBox())!;
     expect(clip.y).toBeLessThan(box.y);
     expect(clip.y + clip.height).toBeGreaterThan(box.y);
@@ -134,17 +103,31 @@ test.describe("The 404", () => {
     }
   });
 
-  test("the words, the pass and the list read in that order, at every width", async ({ page }) => {
+  test("its lanyard runs up through the top bar without crossing a word", async ({ page }) => {
+    await page.goto("/nothing-here");
+    const width = page.viewportSize()!.width;
+    const clip = (await page.locator(".visitor__clip").boundingBox())!;
+    const middle = clip.x + clip.width / 2;
+    // At the bar the two plies stand some 18 px each side of the clip's middle.
+    const words = await page.locator(".site-header :is(.site-header__name, .site-nav a):visible").evaluateAll((all) =>
+      all.map((element) => {
+        const text = document.createRange();
+        text.selectNodeContents(element);
+        const { left, right } = text.getBoundingClientRect();
+        return [left, right];
+      }),
+    );
+    expect(words.length).toBeGreaterThan(width > 720 ? 3 : 2);
+    for (const [left, right] of words) expect(middle + 20 < left || middle - 20 > right, `${left} to ${right}, the lanyard at ${middle}`).toBe(true);
+  });
+
+  test("the words and the list, with the pass beside them, or first on a phone", async ({ page }) => {
     await page.goto("/nothing-here");
     const top = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const [title, pass, tryTitle] = await Promise.all([".not-found__title", ".visitor .pass__card", ".not-found__try-title"].map(top));
-    if (page.viewportSize()!.width >= 900) {
-      expect(pass.x).toBeGreaterThan(title.x + title.width / 2);
-      expect(tryTitle.y).toBeGreaterThan(title.y);
-    } else {
-      expect(pass.y).toBeGreaterThan(title.y + title.height);
-      expect(tryTitle.y).toBeGreaterThan(pass.y + pass.height);
-    }
+    if (page.viewportSize()!.width > 720) expect(pass.x).toBeGreaterThan(title.x + title.width / 2);
+    else expect(title.y).toBeGreaterThan(pass.y + pass.height);
+    expect(tryTitle.y).toBeGreaterThan(title.y + title.height);
     // The tab order follows: the pass before the list.
     const order = await page.locator(".not-found :is(button, a)").evaluateAll((elements) => elements.map((element) => element.className || element.getAttribute("href")));
     expect(order[0]).toBe("visitor__turn");
@@ -290,7 +273,7 @@ test.describe("The 404", () => {
     }
     // The renamed section's row (S1).
     await expect(list(page).nth(2)).toContainText("Where I’m headed");
-    await expect(list(page).nth(2)).toContainText("Judgement, depth and range");
+    await expect(list(page).nth(2)).toContainText("What I’m working towards");
     await expect.poll(() => list(page).evaluateAll((rows) => rows.filter((row) => row.scrollWidth > row.clientWidth).length)).toBe(0);
     await list(page).nth(2).click();
     await expect(page).toHaveURL(/\/#how-i-work$/);

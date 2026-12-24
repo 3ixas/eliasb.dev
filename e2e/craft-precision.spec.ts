@@ -10,16 +10,9 @@ const width = (page: Page) => page.viewportSize()?.width ?? 0;
 // Interrupting a closer look retired with the closer looks in #420; a panel's interrupted arrival is parts.spec's.
 
 test.describe("Nothing is blank", () => {
-  test("the first screen of the Work archive has its screenshots", async ({ page }) => {
-    await page.goto("/things-i-make");
-    const shots = page.locator("#threshold .plate__shot");
-    await expect(shots).toHaveCount(3);
-    for (const shot of await shots.all()) await expect(shot).toHaveAttribute("loading", "eager");
-  });
-
-  test("an expanded screenshot has started loading before it opens, and opens on the picture", async ({ page }) => {
-    await page.goto("/things-i-make/argus-risk");
-    const button = page.locator(".scene--shot .zoom").first();
+  test("the certificate has started loading before it opens, and opens on the picture", async ({ page }) => {
+    await page.goto("/work/bnp-paribas");
+    const button = page.locator(".tp__paper .zoom").first();
     await expect.poll(() => button.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     const dialog = page.locator(".zoom__dialog").first();
     await expect(dialog.locator("img")).toHaveCount(0);
@@ -35,8 +28,8 @@ test.describe("Nothing is blank", () => {
   });
 
   test("opening waits for the image to decode, even for a click with nothing before it", async ({ page }) => {
-    await page.goto("/things-i-make/argus-risk");
-    const button = page.locator(".scene--shot .zoom").first();
+    await page.goto("/work/bnp-paribas");
+    const button = page.locator(".tp__paper .zoom").first();
     await expect.poll(() => button.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
     // A click from assistive technology: no pointer or focus first, so nothing has asked for the large image yet.
     await button.evaluate((element) => {
@@ -58,11 +51,6 @@ test.describe("Nothing is blank", () => {
     const calls = await page.evaluate(() => (window as unknown as { calls: string[] }).calls);
     expect(calls.indexOf("decode")).toBeGreaterThanOrEqual(0);
     expect(calls.indexOf("decode")).toBeLessThan(calls.indexOf("showModal"));
-  });
-
-  test("a full-width scene's screenshot asks for a full-width file", async ({ page }) => {
-    await page.goto("/work/optegra");
-    await expect(page.locator(".essay .homepage__shot")).toHaveAttribute("sizes", "(max-width: 1024px) 90vw, 1100px");
   });
 
   test("the site declares a touch icon", async ({ page }) => {
@@ -104,7 +92,7 @@ test.describe("Reading on a phone", () => {
   test("a role and its dates on a Work picture each stay whole", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const parts = page.locator("#work .plate__meta span");
+    const parts = page.locator("#work .plate__meta .dot-line__part");
     await expect(parts).toHaveCount(6);
     for (const part of await parts.all()) {
       const lines = await part.evaluate((element) => new Set([...element.getClientRects()].map((rect) => Math.round(rect.top))).size);
@@ -122,16 +110,6 @@ test.describe("Reading on a phone", () => {
 });
 
 test.describe("Alignment and consistency", () => {
-  test("a list's metadata keeps one edge, whichever arrow is beside it", async ({ page }) => {
-    test.skip(width(page) < 761, "Phones hide the metadata");
-    for (const route of ["/"]) {
-      await page.goto(route);
-      const lefts = await page.locator("#things-i-make .row__meta").evaluateAll((all) => all.map((element) => element.getBoundingClientRect().left));
-      expect(lefts.length).toBeGreaterThan(1);
-      expect(Math.max(...lefts) - Math.min(...lefts)).toBeLessThan(0.5);
-    }
-  });
-
   for (const route of ["/work/joveen", "/work/optegra"]) {
     test(`every link leaving the site from ${route} opens in a new tab`, async ({ page }) => {
       await page.goto(route);
@@ -148,35 +126,6 @@ test.describe("Alignment and consistency", () => {
 });
 
 test.describe("Colour", () => {
-  const luminance = ([r, g, b]: number[]) => {
-    const [x, y, z] = [r, g, b].map((value) => {
-      const channel = value / 255;
-      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * x + 0.7152 * y + 0.0722 * z;
-  };
-
-  test("a to-scale figure's before side holds 3:1 on its field", async ({ page }) => {
-    await page.goto("/work/bnp-paribas");
-    const bar = page.locator('.scene--six .measure--days[data-side="before"] i').first();
-    await bar.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    const colours = await bar.evaluate((element) => {
-      const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-      const field = getComputedStyle(element.closest(".field")!).backgroundColor;
-      // The bar is painted over the panel, so a translucent bar is read as the colour it composites to there.
-      const pixel = (...layers: string[]) => {
-        for (const colour of layers) {
-          canvas.fillStyle = colour;
-          canvas.fillRect(0, 0, 1, 1);
-        }
-        return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
-      };
-      return { bar: pixel(field, getComputedStyle(element).backgroundColor), card: pixel(field) };
-    });
-    const [lighter, darker] = [luminance(colours.bar), luminance(colours.card)].sort((a, b) => b - a);
-    expect((lighter + 0.05) / (darker + 0.05)).toBeGreaterThanOrEqual(3);
-  });
-
   test("a theme change crossfades the palette, the GitHub year and the sun with the page", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");

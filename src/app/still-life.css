@@ -16,10 +16,6 @@
 }
 
 @layer calm {
-  #off-the-clock {
-    /* The things come in from the window's sides, and a leaf falls past the section's foot. */
-    overflow-x: clip;
-  }
   :is(.still, .still__stage) {
     display: block;
     position: relative;
@@ -1152,10 +1148,9 @@
       top: calc((var(--stage) - 850 * var(--u)) / 2 + 46 * var(--u));
       left: calc(50% - 608 * var(--u));
     }
-    /* Smaller than the page's other titles: the weights are lifted on just under it. */
+    /* As large as the page's other titles, and clear above the pulley the weights are lifted on. */
     body [data-home] .still__stage > .section-heading {
-      top: calc((var(--stage) - 850 * var(--u)) / 2 + 30 * var(--u));
-      font-size: calc(60 * var(--u));
+      top: calc((var(--stage) - 850 * var(--u)) / 2 + 4 * var(--u));
     }
     .still__scene {
       position: absolute;

@@ -1,10 +1,9 @@
 /*
- * Calm climb: Where I'm headed, its statement, its three parts and the rope they are laid into
- * (src/components/site/headed-scene.tsx; the rope is drawn by rope.ts). Only; elsewhere the rope has no
- * box and the baseline is `main` exactly.
+ * Where I'm headed (src/components/site/headed-scene.tsx): its line, what he is working towards, and the rope the three
+ * points are laid into (drawn by rope.ts).
  *
  * Everything here is the section finished. From 900 px the rope lies beside the words and the window stands still while
- * the scroll lays it; under that it runs down beside them. Where no rope can be drawn, each part has its strand's line.
+ * the scroll lays it; under that it runs down beside them. Where no rope can be drawn, each point has its strand's line.
  */
 
 @layer site {
@@ -16,10 +15,6 @@
 
 @layer calm {
   .headed {
-    /* Each strand's pen stroke: its subject's. */
-    --pen-0: light-dark(#07535b, #4fc4cd);
-    --pen-1: var(--green);
-    --pen-2: light-dark(#a2683a, #d7a273);
     position: relative;
     padding-top: 0;
   }
@@ -33,12 +28,10 @@
     z-index: 1;
     pointer-events: none;
   }
-  .headed__stage > .frame > *,
+  .headed__stage > .frame > :not(.headed__towards),
+  .headed__intro,
   .headed__parts > li > * {
     pointer-events: auto;
-  }
-  .headed__parts.headed__parts {
-    pointer-events: none;
   }
 
   /* ---- The rope ---- */
@@ -74,106 +67,86 @@
 }
 
 @layer calm {
-  /* ---- The statement: the section's main thing ---- */
+  /* ---- The line: the section's main thing ---- */
 
-  body .headed__lead {
-    max-width: none;
+  .headed__lead {
     margin: 8px 0 0;
+    font-family: var(--serif);
     font-size: clamp(26px, 7.95vw, 46px);
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  body .headed__lead .hw {
-    position: relative;
+  #how-i-work .headed__lead {
+    color: var(--ink);
+  }
+
+  /* ---- What he is working towards ---- */
+
+  .headed__intro {
+    margin: 0;
+    font: 400 var(--type-ui) / 1.45 var(--sans);
+  }
+  #how-i-work .headed__intro {
+    color: var(--muted);
+  }
+  .headed__towards {
+    margin-top: 28px;
+  }
+  .headed__parts {
+    display: grid;
+    gap: 84px;
+    margin: 88px 0 0;
+    padding: 0 0 0 80px;
+    list-style: none;
+  }
+  .headed__parts > li:nth-child(1) {
+    --c: light-dark(#007680, #4fc4cd);
+  }
+  .headed__parts > li:nth-child(2) {
+    --c: var(--green);
+  }
+  .headed__parts > li:nth-child(3) {
+    --c: light-dark(#a2683a, #d7a273);
+  }
+  .headed__parts p {
+    margin: 0;
+    font: 400 var(--type-takeaway) / 1.25 var(--serif);
+    letter-spacing: -0.008em;
+    text-wrap: pretty;
+    transition: transform 0.5s var(--out);
+  }
+  #how-i-work .headed__parts p {
+    color: var(--prose);
+  }
+  /* What to remember of each, and what draws its cord out of the lay: a phrase in running text, so each line of it is its
+   own touch area. A line in its cord's colour runs under it while the cord is out. */
+  .headed__aim {
+    border-radius: 6px;
+    background: linear-gradient(var(--c), var(--c)) 0 100% / 0 2px no-repeat;
     font-weight: 500;
-    white-space: nowrap;
+    transition: background-size 0.3s var(--out);
     -webkit-tap-highlight-color: transparent;
   }
-  /* All of it in ink, over the ground's rules for what is said and what is pressed (calm.css, "Inks"). */
-  #how-i-work :is(.headed__lead, .headed__lead *) {
+  #how-i-work .headed__aim {
     color: var(--ink);
     text-decoration: none;
   }
-  /* An end's stroke is its cord's colour, pressed harder while its cord is out. */
-  .headed__lead .hw::after {
-    content: "";
-    position: absolute;
-    inset: auto -0.04em -0.07em;
-    height: 0.2em;
-    background: var(--pen-ink);
-    -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat;
-    mask: var(--stroke) 0 0 / 100% 100% no-repeat;
-    transform-origin: 50% 100%;
-    transition: transform 0.25s var(--out);
-    pointer-events: none;
+  .headed__aim[role="button"] {
+    cursor: pointer;
   }
-  /* Room for a finger over the line it stands on. */
-  .headed__lead .hw[role="button"]::before {
-    content: "";
-    position: absolute;
-    inset: -5px -4px;
-  }
-  .headed__lead .hw:focus-visible {
-    border-radius: 6px;
+  .headed__aim:focus-visible {
     outline-offset: 3px;
   }
-  .headed__lead .hw[data-s="0"] {
-    --pen-ink: var(--pen-0);
-  }
-  .headed__lead .hw[data-s="1"] {
-    --pen-ink: var(--pen-1);
-    --stroke: var(--stroke-2);
-  }
-  .headed__lead .hw[data-s="2"] {
-    --pen-ink: var(--pen-2);
-  }
-  :is([data-out="0"] .hw[data-s="0"], [data-out="1"] .hw[data-s="1"], [data-out="2"] .hw[data-s="2"])::after {
-    transform: scaleY(1.9);
-  }
-
-  /* ---- The three parts ---- */
-
-  body .headed__parts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 104px;
-    max-width: none;
-    margin: 118px 0 0;
-    padding-left: 80px;
-  }
-  body .headed__parts > li {
-    gap: 0;
-    padding: 0;
-  }
-  .headed__parts > li::before {
-    content: none;
-  }
-  body .headed__parts > li > * {
-    opacity: 1;
-    transform: none;
-  }
-  body .headed__parts h3 {
-    font-size: 23px;
-    line-height: 1.2;
-    letter-spacing: -0.008em;
-    text-wrap: balance;
-  }
-  body .headed__parts p {
-    margin-top: 7px;
-    font-size: var(--type-ui);
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-  body .headed__parts > li > :is(h3, p, a) {
-    transition:
-      color 0.25s ease,
-      transform 0.5s var(--out);
+  :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) .headed__aim {
+    border-radius: 0;
+    background-size: 100% 2px;
   }
   /* One cord out: its words come forward and the others step back, still clear enough to read (4.5:1). */
-  #how-i-work :is([data-out="0"] li:not(:nth-child(1)), [data-out="1"] li:not(:nth-child(2)), [data-out="2"] li:not(:nth-child(3))) > :is(h3, p, a) {
+  #how-i-work :is([data-out="0"] li:not(:nth-child(1)), [data-out="1"] li:not(:nth-child(2)), [data-out="2"] li:not(:nth-child(3))) :is(p, .headed__aim) {
     color: var(--muted);
   }
-  body :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > :is(h3, p, a) {
+  :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > p {
     transform: translateX(5px);
   }
 
@@ -183,19 +156,16 @@
     .headed__stage {
       padding-bottom: 250px;
     }
-    body .headed__parts {
-      gap: 138px;
-      margin-top: 150px;
+    .headed__towards {
+      margin-top: 36px;
+    }
+    .headed__parts {
+      gap: 112px;
+      margin-top: 116px;
       padding-left: 124px;
     }
-    body .headed__parts > li {
+    .headed__parts > li {
       max-width: 440px;
-    }
-    body .headed__parts h3 {
-      font-size: 27px;
-    }
-    body .headed__parts :is(p, .headed__link) {
-      font-size: var(--type-body);
     }
   }
 
@@ -221,44 +191,36 @@
       min-height: min(max(100vh, 640px), 900px);
       padding-block: var(--over-it) clamp(16px, 4vh, 46px);
     }
-    body .headed__lead {
+    .headed__lead {
+      max-width: 24em;
       margin: 0 0 24px;
-      font-size: min(clamp(32px, 3.28vw, 47px), 5.55vh);
+      font-size: clamp(26px, min(3.28vw, 5.55vh), 47px);
       line-height: 1.13;
     }
-    body .headed__parts {
+    .headed__towards {
       display: flex;
+      flex: 1;
+      flex-direction: column;
+      width: min(360px, 25.2vw, 42.4vh);
+      min-width: 286px;
+      margin: 0;
+    }
+    .headed__parts {
+      display: flex;
+      flex: 1;
       flex-direction: column;
       gap: 22px;
       justify-content: space-between;
-      width: min(360px, 25.2vw, 42.4vh);
-      min-width: 286px;
-      min-height: min(59vh, 516px);
-      margin: auto 0 0;
+      margin-top: 32px;
       padding: 0;
     }
-    body .headed__parts h3 {
-      font-size: 23px;
-    }
-    body .headed__parts :is(p, .headed__link) {
-      font-size: var(--type-ui);
-    }
-    body :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > :is(h3, p, a) {
+    :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > p {
       transform: translateX(8px);
-    }
-    body :is([data-out="0"] li:nth-child(1), [data-out="1"] li:nth-child(2), [data-out="2"] li:nth-child(3)) > h3 {
-      transform: translateX(8px) scale(1.06);
-      transform-origin: 0 50%;
     }
   }
   @media (min-width: 900px) and (max-height: 780px) {
-    body .headed__parts h3 {
+    .headed__parts p {
       font-size: var(--type-lead);
-    }
-    body .headed__parts p {
-      margin-top: 4px;
-      font-size: var(--type-small);
-      line-height: 1.4;
     }
   }
   @media screen and (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
@@ -279,20 +241,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body .headed__parts > li > :is(h3, p, a),
-    .headed__lead .hw::after {
+    .headed__parts p,
+    .headed__aim {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    #how-i-work .headed__lead .hw[role="button"],
-    #how-i-work .headed__lead .hw[role="button"] .w {
+    #how-i-work .headed__aim[role="button"] {
       text-decoration: underline;
       text-underline-offset: 0.14em;
-    }
-    .headed__lead .hw::after {
-      content: none;
     }
   }
 
@@ -308,13 +266,15 @@
   .headed[data-rope="none"] .headed__stage > .frame {
     min-height: 0;
   }
-  body .headed[data-rope="none"] .headed__parts {
+  .headed[data-rope="none"] .headed__towards {
+    width: auto;
+    margin-top: 56px;
+  }
+  .headed[data-rope="none"] .headed__parts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 40px 32px;
-    width: auto;
-    min-height: 0;
-    margin-top: 56px;
+    margin-top: 24px;
     padding: 0;
   }
   .headed[data-rope="none"] .headed__strand {
@@ -353,17 +313,18 @@
       display: block;
       min-height: 0;
     }
-    body .headed .headed__parts {
+    .headed .headed__towards {
+      width: auto;
+      margin-top: 40px;
+    }
+    .headed .headed__parts {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      width: auto;
-      min-width: 0;
-      min-height: 0;
-      margin-top: 40px;
+      margin-top: 24px;
       padding: 0;
     }
-    body .headed__parts > li {
+    .headed__parts > li {
       opacity: 1 !important;
       break-inside: avoid;
     }

@@ -6,8 +6,7 @@
  * `data-asm-state="assembling"` only mid-assembly. Everything here reads var(--a, 1), so without script, before it runs
  * and with reduced motion each part is in its end state from the first frame.
  *
- * Every page loads it (site-document.tsx): Say hello, which ends every page, opens with a section heading, and the
- * header's menu draws each section with its miniature.
+ * Every page loads it (site-document.tsx): Say hello, which ends every page, opens with a section heading.
  */
 
 @layer site {

@@ -1,7 +1,8 @@
+import { DotLine } from "@/components/parts/dot-line";
 import { Fragment, type ReactNode } from "react";
 import { Brief, shortened } from "@/components/parts/brief";
 import { SectionHeading } from "@/components/parts/section-heading";
-import { projectTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
+import { projectPanelTransition, projectTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { CityFind, Cut, Deposit, Latency, Sleep, Speed, ThresholdLinkState, Wohnviertel } from "@/components/site/case-study-finds";
 import { caseStudyMarks } from "@/components/site/case-study-marks";
 import { LinkScene } from "@/components/site/case-study-scenes";
@@ -18,7 +19,7 @@ import { siteCopy } from "@/content/stretch/site-copy";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 import { LongForm } from "@/components/site/long-form";
 import { OutLink } from "@/components/site/site-link";
-import { StoryBack } from "@/components/site/story-parts";
+import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { projects, type CaseStudySlug, type Project } from "@/content/projects";
 import { caseStudyCopy, caseStudySectionLabels, type CaseStudy, type CaseStudySectionKey as Chapter } from "@/content/stretch/case-study";
 import { caseGlance } from "@/content/stretch/glance";
@@ -107,14 +108,11 @@ function PrdSheet({ study }: { study: CaseStudy }) {
   return (
     <figure className="prd-sheet">
       {lead && <p className="prd-sheet__around">{lead}</p>}
-      <blockquote className="prd-sheet__quote">
-        <span className="prd-sheet__mark" aria-hidden="true">
-          “
-        </span>
-        {quote}”
-      </blockquote>
+      <blockquote className="prd-sheet__quote">“{quote}”</blockquote>
       {after && <p className="prd-sheet__around">{after}</p>}
-      <figcaption>{date ? `${caseStudyCopy.fromPrd} · ${date}` : caseStudyCopy.fromPrd}</figcaption>
+      <figcaption>
+        <DotLine facts={date ? `${caseStudyCopy.fromPrd} · ${date}` : caseStudyCopy.fromPrd} />
+      </figcaption>
     </figure>
   );
 }
@@ -173,6 +171,9 @@ function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Cha
   );
 }
 
+/** The next project's panel is the one dark panel on every study: the projects' own colours belong to their pictures. */
+const nextColours = { field: "#1a1a1f", ink: "#f7f7f5" };
+
 /**
  * A case study (GLOSSARY.md; DESIGN.md "Long-form pages"; Take D 8): "← Things I make", the project's name, its type
  * and year, its outcome, stack and links, above its homepage picture grown and working, with an object of its own that
@@ -204,11 +205,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             </TitleTransition>
             <div className="case-open__side">
               <p className="story-open__meta case-open__meta">
-                {[...project.type.split(" · "), String(project.year)].map((part) => (
-                  <span key={part} className="story-open__part">
-                    {part}
-                  </span>
-                ))}
+                <DotLine facts={`${project.type} · ${project.year}`} />
               </p>
               <p className="case-open__lede">
                 <Brief short={caseGlance[study.slug].lede} />
@@ -229,13 +226,14 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         </header>
         {study.slug === "threshold" ? <ThresholdLinkState>{essay}</ThresholdLinkState> : essay}
       </article>
-      <nav className="frame case-next" aria-label={next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}>
-        <a className="case-next__link" href={next ? `/things-i-make/${next.slug}` : "/things-i-make"}>
-          <span className="case-next__label">{next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}</span>
-          <span className="case-next__name">{next ? next.name : workArchive.heading}</span>
-          <span className="case-next__line">{next ? next.outcome : workArchive.note}</span>
-        </a>
-      </nav>
+      <NextPanel
+        label={next ? caseStudyCopy.nextProject : caseStudyCopy.allProjects}
+        href={next ? `/things-i-make/${next.slug}` : "/things-i-make"}
+        name={next ? next.name : workArchive.heading}
+        line={next ? next.outcome : workArchive.note}
+        colours={nextColours}
+        transition={next ? projectPanelTransition(next.slug) : undefined}
+      />
     </LongForm>
   );
 }

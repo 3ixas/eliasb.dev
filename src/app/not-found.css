@@ -1,6 +1,6 @@
 /*
  * The 404 (docs/design/DESIGN.md "The 404", R-25; components/site/not-found-view.tsx and visitor-pass.tsx), loaded by the
- * 404 alone. The title and its line, the Visitor pass hanging on its lanyard, then "Try one of these" over the homepage's
+ * 404 alone. The title and its line, the Visitor pass hanging on its lanyard (first, on a phone), then "Try one of these" over the homepage's
  * five sections as a list, each with the menu's drawing of its section. Its print is pass.css's.
  *
  * The pass (parts/visitor-hang.ts): --sw swings the whole about the lanyard's anchor, --pl tugs the card down (a
@@ -161,8 +161,7 @@
     display: flex;
     justify-content: center;
     height: calc(var(--drop) + var(--pc) + 96px);
-    /* Swung or tugged, the card may pass the stage's sides and foot; the lanyard runs out of view at its top. */
-    clip-path: inset(0 -100vw -400px -100vw);
+    /* The lanyard runs up and off the top of the page: it is never seen to start. */
   }
 
   .visitor__hang {
@@ -189,7 +188,7 @@
     bottom: 0;
     left: -9px;
     width: 18px;
-    height: calc(100% + 40px);
+    height: calc(100% + 100vh);
     transform-origin: 50% 100%;
     background:
       repeating-linear-gradient(45deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px),
@@ -409,35 +408,39 @@
 }
 
 @layer site {
-  /* ---- Under 900 px: the words, the pass hanging from a hairline, then the list ---- */
+  /* ---- Under 900 px: no room beside the card, so its number goes under it ---- */
 
   @media (max-width: 899.98px) {
     .not-found {
-      --pc: min(304px, calc(100vw - 56px));
-      --drop: 112px;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      grid-template-areas: "title" "line" "pass" "try";
+      grid-template-columns: minmax(0, 1fr) var(--pc);
+      column-gap: 32px;
     }
 
-    .not-found__title {
-      padding-top: 40px;
+    /* On a phone the pass comes first, hung from the top bar's one measure (--strap-x, calm-ground.css): its lanyard runs
+     up between the name and Work, and its card starts on the words' own left edge. */
+    @media (max-width: 720px) {
+      .not-found {
+        --pc: calc(2 * var(--strap-x));
+        --drop: 84px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "pass" "title" "line" "try";
+      }
+
+      .visitor {
+        justify-content: flex-start;
+        height: calc(var(--drop) + var(--pc) + 52px);
+      }
+
+      .not-found__title,
+      .not-found__try {
+        padding-top: 40px;
+      }
     }
 
-    .visitor {
-      height: calc(var(--drop) + var(--pc) + 52px);
-      margin-top: 28px;
-      border-top: 1px solid var(--hair);
-    }
-
-    .not-found__try {
-      padding-top: 40px;
-    }
-
-    /* "404" under the card's right corner, so the larger pass leaves it room. */
     .visitor__404 {
       top: calc(var(--drop) + var(--pc) + 18px);
-      right: calc(50% - var(--pc) / 2);
+      right: calc(100% - var(--pc));
       left: auto;
     }
   }
@@ -474,11 +477,11 @@
 }
 
 @layer calm {
-  /* ---- The calm variant (?v=1; calm-climb run 43): the list bare on the ground, in the calm steps ---- */
+  /* ---- The list bare on the ground, in the calm steps ---- */
 
   .not-found__try-title {
     margin: 0 0 12px;
-    font-size: var(--step-b);
+    font-size: var(--type-section);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.01em;
@@ -502,11 +505,5 @@
   }
   .not-found__row-line {
     font-size: var(--type-ui);
-  }
-  /* On a phone the pass hangs on the ground, no rule above it. */
-  @media (max-width: 899.98px) {
-    .visitor {
-      border-top: 0;
-    }
   }
 }

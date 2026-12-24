@@ -24,7 +24,6 @@
     --s-apl: light-dark(#7a5236, #d2a37a);
     --s-yr: light-dark(#5f5d57, #a9a79f);
     --tag-brass: light-dark(#9b7432, #d6aa5c);
-    overflow-x: clip;
     padding-bottom: clamp(72px, 8vw, 120px);
   }
 
@@ -55,10 +54,6 @@
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 28px;
-  }
-  .archive__filters .pill[aria-pressed="true"] {
-    background: var(--ink);
-    color: var(--page);
   }
   .arc .plate__meta {
     font-size: var(--type-ui);
@@ -324,9 +319,10 @@
     left: 16%;
     top: 62%;
     width: 72%;
-    aspect-ratio: 1732 / 362;
+    aspect-ratio: 1732 / 370;
     overflow: visible;
-    clip-path: inset(-12px -12px calc((1 - var(--k3)) * 100%) -12px);
+    /* Whole once it is back, its shadow with it. */
+    clip-path: inset(-12px -40px calc((1 - var(--k3)) * 100% - var(--k3) * 60px) -40px);
   }
   .ret-w {
     position: absolute;
@@ -398,15 +394,21 @@
   /* 201, ringed once it comes back. */
   .ret-201 {
     position: absolute;
-    left: 0.4%;
-    top: 1%;
-    width: 8%;
-    height: 14%;
-    border: 2.5px solid #0f7a4f;
+    /* Round the 201 alone: the word under it stays clear. */
+    left: 1.6%;
+    top: 1.5%;
+    width: 4.6%;
+    height: 12%;
+    border: 2px solid #0f7a4f;
     border-radius: 999px;
     opacity: var(--k4);
     transform: scale(calc(1.5 - var(--k4) * 0.5));
     pointer-events: none;
+  }
+
+  /* The three pictures lie on the page itself, so nothing in them is cut at a frame: the board's shadow, the quill's tip. */
+  :is(.plate__pic--hs, .plate__pic--ret, .plate__pic--apl):not([data-asm-state="assembling"]) {
+    overflow: visible;
   }
 
   /* Ask Professor Past: in the professor's study, you ask; the answer is written out a line at a time with a quill. */
@@ -447,6 +449,8 @@
       0 0 0 1px rgb(0 0 0 / 0.16),
       0 22px 40px -18px rgb(0 0 0 / 0.55);
     clip-path: inset(0 0 calc(76% - var(--k2) * 46% - var(--k3) * 30%) 0 round 10px);
+    /* His answer goes on past the picture, so its last lines fade out: it never stops part of the way through a sentence. */
+    mask: linear-gradient(#000 62%, transparent 96%);
   }
   /* The quill follows the line being written, then rests by its inkwell. */
   .apl-quill {
@@ -946,7 +950,7 @@
   }
 }
 @layer calm {
-  /* ---- 6. The calm variant (?v=1; calm-climb run 43): one with the role stories and the homepage ---- */
+  /* ---- 6. One with the role stories and the homepage ---- */
 
   /* The title and its note as the role stories' opening: the title step, its weight and leading, the lede's ink. */
   [data-work-archive] .arc-top {

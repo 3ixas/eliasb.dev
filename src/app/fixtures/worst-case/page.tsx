@@ -36,7 +36,7 @@ const field = roleStories.joveen.panel;
 const sentence = "Reconciling intraday settlement exposure across counterparties, venues and currencies before the cut-off";
 const identifier = "PricingEngineConfigurationDependencyInjection";
 
-const bars = work.headed.bars.map((bar) => ({ ...bar, title: `${sentence}.`, soFar: { ...bar.soFar, text: `${sentence}, ${sentence.toLowerCase()}.` } }));
+const towards = work.headed.towards.map((_, index) => ({ aim: `${index + 1}. ${sentence}`, rest: `, ${sentence.toLowerCase()}` }));
 
 /** Threshold's longest real link: the choices come from Threshold's own lists. */
 const longChoice: ThresholdChoice = { city: "london", district: "hammersmith-fulham", place: "studio" };
@@ -70,7 +70,7 @@ export default async function WorstCaseFixtures() {
         </section>
 
         <div data-case="headed">
-          <WhereImHeaded bars={bars} />
+          <WhereImHeaded towards={towards} />
         </div>
 
         <section className="section essay" aria-labelledby="figures-working" data-case="working">

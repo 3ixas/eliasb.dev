@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -33,14 +33,10 @@ function Thing({ id, label }: { id: LinkId; label: string }) {
 }
 
 /**
- * Say hello, the closing scene of every page (docs/design/DESIGN.md "Say hello"): on a ground of soft glows in cobalt,
- * brass and pale light, the heading, the email at display size with its cobalt underline, and Copy; then Résumé
- * (left out on `/resume`, where `includeResume={false}`), GitHub and LinkedIn, each under a small drawn object. From
- * 1280 px it is two columns. As it comes in (ScrollAssembly's --a) the light rises, the underline draws and the
- * objects are set down one by one; then the glows drift, the only motion that runs on its own, and hold still with
- * reduced motion. The server renders all of it: without script the email is a working link, Copy is not shown, and
- * everything is whole. No page has any other footer. it is the address, large, over one row of
- * Copy and the links (ending.css), and on the homepage the visitor's pass hangs beside them.
+ * Say hello, the end of every page (docs/design/DESIGN.md "Say hello"): the address, large, over one row of Copy, Résumé
+ * (left out on `/resume`, where `includeResume={false}`), GitHub and LinkedIn; on the homepage the visitor's pass hangs
+ * beside them, and the page's foot closes it (SiteFoot). It is still. The server renders all of it: without script the
+ * address is a working link and Copy is not shown.
  */
 export function SayHello({ includeResume = true, pass }: { includeResume?: boolean; /** The homepage's: the visitor's own pass. */ pass?: ReactNode } = {}) {
   const links = includeResume ? sayHello.links : sayHello.links.filter(({ id }) => id !== "resume");
@@ -52,15 +48,15 @@ export function SayHello({ includeResume = true, pass }: { includeResume?: boole
           {sectionLabel["say-hello"]}
         </SectionHeading>
         <div className="say-hello__scene">
-          <div className="say-hello__mail" data-asm="0.5">
+          <div className="say-hello__mail">
             <a id={addressId} className="say-hello__address" href={profile.links.email}>
               {address}
             </a>
             <CopyButton text={address} textId={addressId} label={sayHello.copy} srSuffix={sayHello.copySrSuffix} done={sayHello.copied} />
           </div>
-          <ul className="say-hello__things" data-asm="0.42">
-            {links.map(({ id, label }, index) => (
-              <li key={id} style={{ "--k": index } as CSSProperties}>
+          <ul className="say-hello__things">
+            {links.map(({ id, label }) => (
+              <li key={id}>
                 {id === "resume" ? (
                   <Link className="say-hello__thing" href={profile.links[id]}>
                     <Thing id={id} label={label} />

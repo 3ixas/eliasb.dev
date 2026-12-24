@@ -1,19 +1,15 @@
 // Fingerprints the inputs that produce the committed share-card stills in public/share/ (DESIGN.md "Share cards and
-// favicon"): the three Staff passes, and the four objects the other cards carry, each captured from its Take D page
-// (Threshold's jar, Argus Risk's price ticks and Flowtime's dial from the homepage, and the newest year's tag from the
-// Work archive). Shared by scripts/render-share-assets.mjs and scripts/verify-share-assets.mjs.
+// favicon"): the three Staff passes, and the three objects the other cards carry, each captured from its own page
+// (Threshold's jar, Argus Risk's swing tag and Flowtime's timer; Things I make's card holds all three). The Résumé's small
+// stills of them (public/work/objects) are cut from the same captures. Shared by scripts/render-share-assets.mjs and scripts/verify-share-assets.mjs.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { catalogue, projectIndex } from "../src/content/projects.ts";
-import { argusPositions } from "../src/content/stretch/argus-provenance.ts";
-import { breakMinutes, focusRange } from "../src/content/stretch/flowtime-break.ts";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories.ts";
 import { passHang, passRecords, passStatus } from "../src/content/stretch/staff-pass.ts";
-import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
 
 export const SHARE_ASSET_DIR = "public/share";
 export const SHARE_MANIFEST_PATH = `${SHARE_ASSET_DIR}/manifest.json`;
-export const RENDER_VERSION = 2;
+export const RENDER_VERSION = 3;
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
@@ -32,65 +28,50 @@ const sha256 = (parts) => {
   return hash.digest("hex");
 };
 
-/** The newest year on the Work archive's timeline and its projects, newest first, as the archive orders them. */
-export function newestYear(list = catalogue) {
-  const year = Math.max(...list.map((project) => project.year));
-  return { year, slugs: projectIndex(list, []).filter((project) => project.year === year).map((project) => project.slug) };
-}
+/** Where the Résumé's stills live, and how tall each is. */
+export const RESUME_STILL_DIR = "public/work/objects";
+export const RESUME_STILL_HEIGHT = 420;
 
-/** The share card's file name for the newest year's tag, so a new year asks for a new still. */
-export const yearTagName = (year) => `tag-${year}.png`;
-
-const homepageObjects = ["src/app/tokens.css", "src/app/things.css", "src/app/things-objects.css", "src/components/site/things-plates.tsx"];
+const drawn = (parts, styles) => ["src/app/tokens.css", ...styles.map((name) => `src/app/${name}.css`), ...parts.map((name) => `src/components/site/${name}`)];
 
 /**
- * The objects captured from their pages: where each is, what to leave out of the picture, and the files and content
- * that draw it. The capture records the object's own box in the still (`frame`, the target unless named: its shadow
- * aside), which a card places it by; `anchor` asks it to record where a point inside the object lands too (the year
- * tag's loop, which the card's string meets).
+ * The objects captured from their pages: where each is, what to leave out of the picture, and the files that draw it. The
+ * capture records the object's own box in the still (`frame` within it, or the whole: its shadow aside), which a card
+ * places it by. `room` widens the shot where a part reaches further than a shadow does, and `resume` names the Résumé's
+ * still of the same object.
  */
-function objectStills({ list, read }) {
-  const newest = newestYear(list);
+function objectStills({ read }) {
   return [
     {
-      name: "jar-home.png",
-      path: "/",
-      target: ".plate--d .plate__pic .jar",
-      sources: [...homepageObjects, "src/components/site/savings-jar.tsx"],
-      data: thingsPictures.threshold.jar,
+      name: "jar.png",
+      path: "/things-i-make/threshold",
+      target: ".case-jar__stands",
+      // Its lid's card swings at the side of the page's own words; the jar alone is the object here.
+      hide: [".gj__tag", ".gj__string", ".gj__hang"],
+      resume: "jar.webp",
+      sources: drawn(["glass-jar.tsx", "glass-jar-build.ts", "jar-layers.tsx", "jar-geometry.ts", "savings-jar-parts.tsx"], ["jar"]),
     },
     {
-      name: "argus-stream.png",
-      path: "/",
-      target: ".plate--e .stream__tags",
-      hide: [".plate--e .stream__tags li:nth-child(n + 3)"],
-      frame: ".plate--e .stream__tags li:nth-child(-n + 2)",
-      sources: [...homepageObjects, "src/components/site/price-tick.tsx"],
-      data: argusPositions.slice(0, 2),
+      name: "swing-tag.png",
+      path: "/things-i-make/argus-risk",
+      target: ".sw__hung:has(.sw__card)",
+      frame: ".sw__card",
+      room: { top: 130 },
+      resume: "tag.webp",
+      sources: drawn(["swing-tags.tsx", "swing-tags-build.ts", "swing-tags-parts.tsx"], ["swing-tags"]),
     },
     {
-      name: "dial-flowtime.png",
-      path: "/",
-      target: ".plate--f .plate__pic .dial",
-      // Its ticks are drawn once the page has hydrated.
-      ready: ".plate--f .plate__pic .dial line:nth-child(20)",
-      sources: [...homepageObjects, "src/components/site/work-dials.tsx"],
-      data: { session: thingsPictures.flowtime.session, rest: breakMinutes(thingsPictures.flowtime.session), most: focusRange.max },
-    },
-    {
-      name: yearTagName(newest.year),
-      path: "/things-i-make",
-      target: `#yr-${newest.year}`,
-      frame: `#yr-${newest.year} .yr__card`,
-      anchor: { within: `#yr-${newest.year} .yr__swing`, left: "50%", top: "0px" },
-      sources: ["src/app/tokens.css", "src/app/archive.css", "src/components/site/work-archive.tsx", "src/components/site/archive-layout.ts"],
-      data: newest,
+      name: "timer.png",
+      path: "/things-i-make/flowtime",
+      target: ".case-timer__stands",
+      resume: "timer.webp",
+      sources: drawn(["wind-up-timer.tsx", "wind-up-timer-build.ts", "wind-up-timer-parts.tsx", "timer-layers.tsx"], ["wind-up-timer"]),
     },
   ].map((still) => ({
     kind: "object",
     ...still,
     file: `${SHARE_ASSET_DIR}/${still.name}`,
-    fingerprint: sha256([String(RENDER_VERSION), ...still.sources.map(read), JSON.stringify(still.data)]),
+    fingerprint: sha256([String(RENDER_VERSION), ...still.sources.map(read)]),
   }));
 }
 
@@ -99,7 +80,6 @@ export function expectedShareAssets({
   stories = roleStories,
   records = passRecords,
   hangs = passHang,
-  list = catalogue,
   read = repoFile,
 } = {}) {
   const passTemplate = [
@@ -136,7 +116,7 @@ export function expectedShareAssets({
     };
   }
 
-  for (const still of objectStills({ list, read })) assets[still.name] = still;
+  for (const still of objectStills({ read })) assets[still.name] = still;
 
   return assets;
 }
@@ -162,8 +142,8 @@ export function shareAssetProblems(manifest, expected, filesOnDisk) {
     if (spec.kind === "object" && !recorded.box) {
       problems.push(`${spec.file} has no box in ${SHARE_MANIFEST_PATH}.`);
     }
-    if (spec.anchor && !recorded.anchor) {
-      problems.push(`${spec.file} has no anchor in ${SHARE_MANIFEST_PATH}.`);
+    if (spec.resume && !filesOnDisk.has(spec.resume)) {
+      problems.push(`${RESUME_STILL_DIR}/${spec.resume} does not exist on disk.`);
     }
     const disk = filesOnDisk.get(name);
     if (!disk) {

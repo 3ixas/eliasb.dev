@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
+import { DotLine } from "@/components/parts/dot-line";
 import { StillThing } from "@/components/site/still-thing";
 import { fall, FALLS_MS, landed, nextLeaf, padStart, pulled, shownFact, tear } from "@/components/site/tear-off-state";
 import { offTheClock } from "@/content/stretch/off-the-clock";
@@ -71,7 +72,11 @@ function Face({ leaf: { day, month, year, born, text, image } }: { leaf: Leaf })
  * script, it is a leaf and no more. Every leaf's credit holds the same place, so a tear moves nothing.
  */
 export function TearOffCalendar({ leaves, tears }: { leaves: readonly Leaf[]; tears: Tears }) {
-  const ready = useSyncExternalStore(never, () => true, () => false);
+  const ready = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
   const [pad, setPad] = useState(padStart);
   const pages = useRef<(HTMLDivElement | null)[]>([]);
   const falling = useRef<Animation | null>(null);
@@ -134,7 +139,9 @@ export function TearOffCalendar({ leaves, tears }: { leaves: readonly Leaf[]; te
         <p className="still__credits">
           {leaves.map(({ source }, index) => (
             <span key={index} data-shown={index === shown ? "" : undefined} aria-hidden={index === shown ? undefined : true}>
-              {source}
+              {source.split("\n").map((line) => (
+                <DotLine key={line} facts={line} />
+              ))}
             </span>
           ))}
         </p>

@@ -13,10 +13,10 @@ import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types"
 export type Year = { github: GitHubSignal; latest: LatestRepositorySignal };
 
 /**
- * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7): its heading, then the running photo, the training week,
- * the book, the film, this week in history and the GitHub year. It reads the live signals, each of which falls back to
- * written copy, so the grid keeps its shape whatever the feeds do. they are a still life under the
- * heading (still-life.tsx) and then GitHub's year as a scarf (github-scarf.tsx).
+ * Off the clock (DESIGN.md "The homepage, in order" 6): its heading, then a still life of the running photo, the training
+ * week, the book, the film and this week in history (still-life.tsx), then GitHub's year as a scarf (github-scarf.tsx),
+ * with the year as plain squares for a visitor the scarf cannot be drawn for. It reads the live signals, each of which
+ * falls back to written copy, so it is whole whatever the feeds do.
  */
 export async function OffTheClock({ year }: { year?: Year }) {
   const now = new Date();

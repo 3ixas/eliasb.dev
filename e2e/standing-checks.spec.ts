@@ -138,34 +138,18 @@ test.describe("axe on every page and open state", () => {
     }
   });
 
-  test("open states (Menu, switches and a turned object) have no axe violations", async ({ page }) => {
+  test("open states (switches and a turned object) have no axe violations", async ({ page }) => {
     test.setTimeout(perPage * 4);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const isNarrow = (page.viewportSize()?.width ?? 0) < 900;
 
-    await test.step("/: Menu and Ship it's flag", async () => {
+    await test.step("/: Ship it's flag", async () => {
       await open(page, "/");
       const howSwitch = page.locator("#bnp-paribas [role='switch']");
       await expect(howSwitch).toHaveCount(1);
       await howSwitch.click();
       await expect(howSwitch).toHaveAttribute("aria-checked", "true");
 
-      if (isNarrow) {
-        const menu = page.locator("button.menu-button");
-        // The switch is down the page, where the bar has gone away; a little way back up brings it back.
-        await page.mouse.wheel(0, -120);
-        await expect(menu).toBeInViewport();
-        await waitForHydration(menu);
-        await menu.click();
-        await expect(menu).toHaveAttribute("aria-expanded", "true");
-      }
-
-      soft(await axeViolations(page), "/ (Menu and switch): axe").toEqual([]);
-
-      if (isNarrow) {
-        await page.keyboard.press("Escape");
-        await expect(page.locator("button.menu-button")).toHaveAttribute("aria-expanded", "false");
-      }
+      soft(await axeViolations(page), "/ (switch): axe").toEqual([]);
     });
 
     await test.step("/work/bnp-paribas: flag switch", async () => {

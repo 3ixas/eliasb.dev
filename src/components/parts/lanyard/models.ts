@@ -19,16 +19,16 @@ export const CLIP = 2.65 * em;
 
 /**
  * The card, centred on its origin: CR80 with 0.8 em corners and the punched slot, extruded to its thickness. Printed to its
- * edge (`bleeds`), each half of its sides carries the colour of the face beside it: a hair wide and pale, they showed on a dark page as
+ * edge, each half of its sides carries the colour of the face beside it: a hair wide and pale, they showed on a dark page as
  * a broken light line along the top.
  */
-export function cardGeometry(height: number, bleeds = false) {
+export function cardGeometry(height: number) {
   const width = 1;
   const outline = roundedRect(new Shape(), -width / 2, -height / 2, width, height, 0.8 * em);
   const slotTop = height / 2 - SLOT;
   outline.holes.push(roundedRect(new Shape(), -1.45 * em, slotTop - 0.8 * em, 2.9 * em, 0.8 * em, 0.4 * em));
   const bevel = THICKNESS * 0.18;
-  const geometry = new ExtrudeGeometry(outline, { depth: THICKNESS - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 12, steps: bleeds ? 2 : 1 });
+  const geometry = new ExtrudeGeometry(outline, { depth: THICKNESS - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 12, steps: 2 });
   geometry.translate(0, 0, -(THICKNESS - 2 * bevel) / 2);
   // ExtrudeGeometry lays both lids in its first group, the back's half first, and the sides in its second.
   const [lids, sides] = geometry.groups;
@@ -36,21 +36,17 @@ export function cardGeometry(height: number, bleeds = false) {
   geometry.clearGroups();
   geometry.addGroup(lids.start, half, BACK);
   geometry.addGroup(lids.start + half, half, FACE);
-  const behind = bleeds ? backFirst(geometry, sides.start, sides.count) : 0;
-  if (bleeds) {
-    geometry.addGroup(sides.start, behind, BACK);
-    geometry.addGroup(sides.start + behind, sides.count - behind, FACE);
-  } else geometry.addGroup(sides.start, sides.count, EDGE);
+  const behind = backFirst(geometry, sides.start, sides.count);
+  geometry.addGroup(sides.start, behind, BACK);
+  geometry.addGroup(sides.start + behind, sides.count - behind, FACE);
   // The face's print covers the whole card.
   const position = geometry.getAttribute("position");
   const uv = geometry.getAttribute("uv");
   for (let i = lids.start + half; i < lids.start + lids.count; i++) uv.setXY(i, position.getX(i) + width / 2, (position.getY(i) + height / 2) / height);
   // The back is printed too, read from behind, so its print runs the other way across.
   for (let i = lids.start; i < lids.start + half; i++) uv.setXY(i, width / 2 - position.getX(i), (position.getY(i) + height / 2) / height);
-  if (bleeds) {
-    const within = (share: number) => Math.min(0.998, Math.max(0.002, share));
-    for (let i = sides.start; i < sides.start + sides.count; i++) uv.setXY(i, within(i < sides.start + behind ? width / 2 - position.getX(i) : position.getX(i) + width / 2), within((position.getY(i) + height / 2) / height));
-  }
+  const within = (share: number) => Math.min(0.998, Math.max(0.002, share));
+  for (let i = sides.start; i < sides.start + sides.count; i++) uv.setXY(i, within(i < sides.start + behind ? width / 2 - position.getX(i) : position.getX(i) + width / 2), within((position.getY(i) + height / 2) / height));
   uv.needsUpdate = true;
   return geometry;
 }

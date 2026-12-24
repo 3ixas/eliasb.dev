@@ -7,21 +7,13 @@ import { renderedContrast } from "./support/rendered-contrast";
 
 type Scheme = "light" | "dark";
 
-/** An object's brass, paper and edge (DESIGN.md "Tokens"): printed colours, the same in both themes. */
-const objectColours = {
-  "brass-light": "rgb(247, 230, 168)",
-  brass: "rgb(209, 165, 70)",
-  "brass-glint": "rgb(242, 214, 133)",
-  "brass-deep": "rgb(148, 112, 31)",
-  "brass-line": "rgb(58, 42, 8)",
-  "object-paper": "rgb(246, 244, 238)",
-  "object-edge": "rgb(11, 8, 3)",
-};
+/** An object's brass (DESIGN.md "Tokens"): a printed colour, the same in both themes. */
+const objectColours = { brass: "rgb(209, 165, 70)" };
 
 /** DESIGN.md's table, as the browser computes each colour. */
 const colours: Record<Scheme, Record<string, string>> = {
   light: {
-    page: "rgb(238, 237, 233)",
+    page: "rgb(247, 247, 245)",
     band: "rgb(228, 225, 218)",
     paper: "rgb(251, 251, 249)",
     ink: "rgb(20, 20, 22)",
@@ -71,22 +63,16 @@ const readColours = (page: Page) =>
   }, Object.keys(colours.light));
 
 /** DESIGN.md "Type": the scale's sizes at a given viewport width. */
-const clamp = (least: number, vw: number, most: number, width: number) => Math.min(most, Math.max(least, (vw / 100) * width));
+const clamp = (least: number, fluid: number, most: number) => Math.min(most, Math.max(least, fluid));
 const scale = (width: number): Record<string, number> => ({
-  // The section heading's h2: clamp(40px, 2.2vw + 26px, 58px).
-  heading: Math.min(58, Math.max(40, 0.022 * width + 26)),
-  opening: clamp(32, 3, 44, width),
-  title: clamp(40, 4.4, 64, width),
-  section: clamp(28, 2.4, 36, width),
-  panel: clamp(22, 2, 28, width),
-  employer: clamp(36, 3.6, 52, width),
-  figure: clamp(28, 2.6, 38, width),
-  prose: width <= 720 ? 18 : 19,
-  row: 18,
-  link: 18,
-  body: 16,
-  ui: 15,
-  small: 14.5,
+  heading: clamp(30, 0.0076 * width + 27, 38),
+  section: clamp(26, 0.0038 * width + 24.5, 30),
+  takeaway: clamp(22, 0.019 * width, 27),
+  aside: clamp(18, 0.016 * width, 23),
+  name: 20,
+  prose: 19,
+  ui: 16,
+  note: 15,
   label: 13,
 });
 
@@ -128,7 +114,7 @@ test.describe("Text", () => {
     test.skip(browserName !== "chromium", "Measured in Chromium");
     await page.goto("/fixtures/tokens");
     const readings = await renderedContrast(page);
-    // Six pairs, twelve type samples and their labels, and the swatches' names.
+    // Nine pairs, nine type samples and their labels, and the swatches' names.
     expect(readings.length).toBeGreaterThanOrEqual(30);
     expect(readings.filter((reading) => reading.blended)).toEqual([]);
     expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);

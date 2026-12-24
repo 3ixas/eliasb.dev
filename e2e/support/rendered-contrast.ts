@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
 
 export type ContrastReading = {
   text: string;
@@ -84,32 +84,14 @@ async function settlePage(page: Page) {
     );
   });
 
-  let scrolled = false;
-  const center = async (locator: ReturnType<Page["locator"]>) => {
-    await locator.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    scrolled = true;
-  };
-
-  for (const plot of await page.locator(".sim__plot:visible").all()) {
-    if ((await plot.getAttribute("data-drawn")) !== null) continue;
-    await center(plot);
-    await expect(plot).toHaveAttribute("data-drawn", /.+/);
-  }
-  const armed = page.locator("[data-armed]:visible");
-  while ((await armed.count()) > 0) {
-    const before = await armed.count();
-    await center(armed.first());
-    await expect.poll(() => armed.count()).toBeLessThan(before);
-  }
-
-  await page.evaluate(async (resetScroll) => {
-    if (resetScroll || scrollY !== 0) scrollTo({ top: 0, behavior: "instant" });
+  await page.evaluate(async () => {
+    if (scrollY !== 0) scrollTo({ top: 0, behavior: "instant" });
     // A web font that swaps in after the boxes are measured moves them off the
     // pixels they are compared with.
     await document.fonts.ready;
     // Two frames let scroll listeners (chapter rail / section nav) and layout commit cleanly.
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-  }, scrolled);
+  });
 }
 
 async function measureOnce(page: Page, seen: boolean, within: string | undefined): Promise<ContrastReading[]> {

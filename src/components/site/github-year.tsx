@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { Count } from "@/components/parts/on-view";
 import { contributionLevel, createContributionCalendar, unpackContributionActivity, type CompactActivity } from "@/components/site/contribution-calendar-model";
 import { offTheClock } from "@/content/stretch/off-the-clock";
 
@@ -11,8 +10,7 @@ const copy = offTheClock.github;
 const grouped = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 /**
- * The GitHub year (DESIGN.md "Accessibility"; S6): its total, which rolls up the first time it is on screen, and the
- * year as squares in GitHub's own greens with today ringed in cobalt, one picture named by its total. On a phone the
+ * The GitHub year (DESIGN.md "Accessibility"; S6): its total, and the year as squares in GitHub's own greens with today ringed in cobalt, one picture named by its total. On a phone the
  * picture scrolls sideways inside itself, opening on today, and takes focus so the keyboard can scroll it.
  */
 export function GitHubYear({ activity, total }: { activity: CompactActivity; total: number }) {
@@ -32,7 +30,7 @@ export function GitHubYear({ activity, total }: { activity: CompactActivity; tot
   return (
     <>
       <p className="otc__count">
-        <Count value={totalText} /> {copy.contributions(totalText).slice(totalText.length + 1)}
+        {copy.contributions(totalText)}
       </p>
       <div ref={scroller} className="gh-year" data-asm="picture" data-picture="" role="img" aria-label={copy.name(totalText)} tabIndex={0} data-github-scroll>
         <div className="gh-year__sheet" style={{ "--weeks": weekCount } as CSSProperties}>

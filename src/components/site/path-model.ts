@@ -14,6 +14,8 @@ export const mix = (from: number, to: number, t: number) => from + (to - from) *
 
 const START = Date.UTC(2021, 8, 1);
 const MONTH = (365.25 / 12) * 86_400_000;
+/** The months as every date on the site prints them: three letters. */
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** A date in the drawing's months. */
 export const monthOf = (date: number) => (date - START) / MONTH;
 

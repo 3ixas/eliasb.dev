@@ -1,7 +1,6 @@
 /*
- * Say hello, as it ends every page (docs/review/2026-12-14-calm-climb/VARIANTS.md; approved on
- * board 5): the address, large, over one row of Copy and the links. On the homepage the visitor's pass hangs beside them
- * (guest-pass.css) and `data-pass` is on the section. Everywhere else, and there if its code never comes, the address is
+ * Say hello, as it ends every page (docs/design/DESIGN.md "Say hello"): the address, large, over one row of Copy
+ * and the links. On the homepage the visitor's pass hangs beside them (guest-pass.css) and `data-pass` is on the section. Everywhere else, and there if its code never comes, the address is
  * set to the width of the page and closes it alone.
  */
 
@@ -25,11 +24,16 @@
     display: contents;
   }
 
+  /* A large letter's own margin, taken off: the title starts on the edge the address and the button stand on. */
+  body [data-home] .say-hello__title {
+    text-indent: -0.04em;
+  }
+
   /* ======== The address ======== */
 
   body .say-hello__address {
     /* Its 25 letters are a little under 11.7 of its own size across. */
-    --whole: calc((min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter)) / 11.7);
+    --whole: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter)) / 11.7);
     position: relative;
     grid-area: auto / 1 / auto / -1;
     justify-self: start;
@@ -38,7 +42,7 @@
     padding: 0;
     background: none;
     color: var(--ink);
-    font: 400 var(--whole) / 1.06 var(--serif);
+    font: 400 clamp(24px, var(--whole), 68px) / 1.06 var(--serif);
     letter-spacing: -0.034em;
     white-space: nowrap;
   }
@@ -65,7 +69,7 @@
     background: none;
     box-shadow: none;
     color: var(--ink);
-    font: 500 16px / 1.5 var(--sans);
+    font: 500 var(--type-ui) / 1.5 var(--sans);
     transition: background-color 0.2s;
   }
   body .say-hello .copy-button[hidden] {
@@ -131,7 +135,7 @@
   body .guest__seed {
     position: relative;
     color: var(--ink);
-    font: 500 16px / 1.5 var(--sans);
+    font: 500 var(--type-ui) / 1.5 var(--sans);
     letter-spacing: 0;
     white-space: nowrap;
     opacity: 1;
@@ -153,12 +157,17 @@
     --stroke: var(--stroke-2);
   }
   @media (hover: hover) and (pointer: fine) {
-    body .say-hello .copy-button:hover {
-      background: color-mix(in srgb, var(--ink) 5%, transparent);
+    body .say-hello__address:hover {
+      color: var(--ink);
+      text-decoration: underline 2px;
+      text-underline-offset: 0.16em;
     }
-    body .say-hello__address:hover,
     body .say-hello__thing:hover .say-hello__word {
       color: var(--ink);
+    }
+    body .say-hello__thing:hover .say-hello__word::after,
+    body .guest__seed:hover::after {
+      height: 0.675em;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -226,6 +235,10 @@
   @media (max-width: 720px) {
     body .say-hello[data-pass=""] {
       padding-bottom: 96px;
+    }
+    /* The pass's New seed hangs under the card: the foot keeps a gap from it. */
+    body .say-hello[data-pass=""] .site-foot {
+      margin-top: 88px;
     }
   }
 

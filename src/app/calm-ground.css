@@ -1,7 +1,6 @@
 /*
- * Calm climb prototype, round 5 (docs/review/2026-12-14-calm-climb/VARIANTS.md): the parts of the ground every section
- * shares: the top bar, the opening and the pass that hangs across both, how a link is drawn and how a section's
- * heading holds its section. All under `:root[data-v="1"]`.
+ * The parts of the ground every section shares (docs/design/DESIGN.md): the header, the opening and the pass that hangs
+ * across both, how a link is drawn and how a section's heading holds its section.
  */
 
 @layer calm {
@@ -14,26 +13,8 @@
     /* The E's stem stands on the frame's left edge. */
     margin: 0 0 0 -1.2px;
     padding: 0;
-    font-size: 20px;
+    font-size: var(--type-name);
     letter-spacing: 0;
-  }
-  .site-header :is(.greeting, .theme-control, .menu-button, .site-nav__mark, .site-nav li:is([data-to="how-i-work"], [data-to="off-the-clock"])) {
-    display: none;
-  }
-  .site-header__tools {
-    margin: 0;
-    padding: 0;
-  }
-  .site-header .site-nav {
-    position: static;
-    display: block;
-    width: auto;
-    max-height: none;
-    padding: 0;
-    overflow: visible;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
   }
   .site-header .site-nav ul {
     display: flex;
@@ -47,26 +28,21 @@
     padding: 0;
     border-radius: 6px;
     color: var(--ink);
-    font: 500 16px / 1.25 var(--sans);
+    font: 500 var(--type-ui) / 1.25 var(--sans);
   }
-  .site-header .site-nav a::after {
-    content: none;
-  }
-  /* The section being read, and the one a mouse is on, are underlined. */
+  /* The one a mouse is on is underlined. */
   .site-nav a > span:last-child {
     padding-block: 2px;
     background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat;
     transition: background-size 0.24s var(--out);
   }
-  .site-nav a[aria-current] > span:last-child {
-    background-size: 100% 1px;
-  }
   @media (hover: hover) and (pointer: fine) {
-    .site-nav a:hover {
-      background: none;
-    }
     .site-nav a:hover > span:last-child {
       background-size: 100% 1px;
+    }
+    body .site-header__name:hover {
+      text-decoration: underline 1px;
+      text-underline-offset: 5px;
     }
   }
   .site-header a:focus-visible {
@@ -111,16 +87,27 @@
     gap: 0 32px;
     margin-top: clamp(40px, 6vw, 88px);
     color: var(--ink);
-    font: 500 16px / 1.25 var(--sans);
+    font: 500 var(--type-ui) / 1.25 var(--sans);
   }
   body .site-foot :is(.greeting, .greeting__words, .greeting__words *) {
     margin: 0;
     padding: 0;
     color: var(--ink);
-    font: 500 16px / 1.25 var(--sans);
+    font: 500 var(--type-ui) / 1.25 var(--sans);
   }
   .site-foot .greeting {
-    gap: 10px;
+    gap: 6px;
+  }
+  /* The words follow the drawing, and the next link follows them, whatever the hour's greeting is; the drawing's own margin
+     hangs past the edge the links stand on. */
+  .site-foot .greeting__words {
+    justify-items: start;
+  }
+  .site-foot .greeting__words::after {
+    content: none;
+  }
+  .site-foot .greeting > svg {
+    margin-left: -4px;
   }
   /* Nothing is under it to hang over, so London's time stands above. */
   .site-foot .greeting__time {
@@ -142,7 +129,9 @@
     text-decoration: none;
     white-space: nowrap;
   }
+  /* Its 44 px target runs past the page's edge, so the sun itself stands on it. */
   .site-foot .theme-control {
+    margin-right: -12px;
     margin-left: auto;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -166,7 +155,7 @@
   body .opening__support {
     max-width: 24em;
     margin-top: 26px;
-    font-size: clamp(18px, 1.5vw, 21px);
+    font-size: var(--type-aside);
   }
   /* The pass hangs from above the window: its strap runs up behind the bar and out of the top, in 3D and flat. */
   .pass-rail {
@@ -236,10 +225,10 @@
 
   /* On a phone both passes hang from the bar's one measure: the strap's middle at --strap-x, in the track the bar keeps for it. */
   @media (max-width: 720px) {
-    :is(.opening__rail, .story-open__rail).pass-rail {
+    .opening__rail.pass-rail {
       padding-left: calc(var(--strap-x) - var(--pass-card) / 2);
     }
-    :is(.opening__rail, .story-open__rail).pass-rail .pass {
+    .opening__rail.pass-rail .pass {
       --card: var(--pass-card);
       --drop: clamp(40px, 8svh - 10px, 66px);
     }
@@ -247,11 +236,6 @@
 
   /* ---- The pass in the hand: free to go anywhere (parts/lanyard) ---- */
 
-  /* A finger moving up or down over it is the page's; resting on it, or setting off sideways, takes hold (press.ts). */
-  .lanyard__hit,
-  .lanyard:not([data-lanyard="3d"]) :is(.pass__card, .pass__back) {
-    touch-action: pan-y;
-  }
   /* The flat card comes off its clip on its own; the strap and the clip stay, the clip's loop whole once no card is on it. */
   .lanyard[data-free] .pass__clip {
     clip-path: none;
@@ -299,7 +283,7 @@
     --ring: var(--cobalt);
     --ring-on-paper: #2443d6;
   }
-  :is(.guest__paper, .visitor__back) {
+  :is(.guest__paper, .visitor__back, .tp__paper) {
     --ring: var(--ring-on-paper);
   }
   /* On the homepage Argus Risk's New event stands on the page's own ground, not on its picture's blue. */
@@ -315,26 +299,24 @@
 
   /* ======== Links on the ground: one stroke of a pen ======== */
 
-  body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
+  body :is(.opening__to, .plate__link, .text-link, .things__all, .still__link, .story-back) {
     color: var(--ink);
     text-decoration: none;
     border-radius: 0;
   }
-  body [data-home] .opening__to {
-    padding-bottom: 0.04em;
-  }
   /* A strand's link is as wide as its words, so its stroke is too. */
-  body :is(.headed__link, .still__link, .scene__source, .story-back) {
+  body :is(.still__link, .story-back) {
     justify-self: start;
     width: fit-content;
   }
   /* One stroke of a pen under the words, pressed and lifted, in the colour of what it leads to. Hover draws it again. */
-  body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
+  body :is(.opening__to, .plate__link, .text-link, .things__all, .still__link, .story-back) {
     position: relative;
     background: none;
     white-space: nowrap;
   }
-  body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back)::after {
+  body :is(.plate__link, .text-link, .things__all, .still__link, .story-back)::after,
+  body .opening__to::before {
     content: "";
     position: absolute;
     right: -2px;
@@ -350,24 +332,27 @@
     --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1.2 6.5C20 4.6 55 3 96 3.1c40 .1 74 1 102 2.6 1.6.1 1.4 1-.2 1C166 5.9 132 5.5 98 6 60 6.5 28 7.6 2.6 8.9.4 9-.4 6.7 1.2 6.5Z'/%3E%3C/svg%3E");
     --stroke-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M.9 4.6C30 3.4 62 4.8 100 5c36 .2 66-1.4 98-2.6 1.6 0 1.8 1.5.2 1.8C170 6.600 138 8 101 8 64 8 32 6.400 2 6.700.300 6.700-.4 4.700.9 4.600Z'/%3E%3C/svg%3E");
   }
+  /* The heading's two links draw theirs before the words: an out-of-flow box after them puts a space in the heading's name
+   ahead of the comma. The padding makes a short line of words a 44 px target and moves nothing, since the link is inline. */
   .opening__to {
+    --tap: max(0px, calc((44px - 1em) / 2));
+    padding-block: var(--tap);
     --pen: 0.27em;
-    --pen-at: -0.2em;
+    --pen-at: calc(var(--tap) - 0.24em);
   }
-  :is(.opening__own, .plate--b .plate__link, .plate--e .plate__link, .headed__parts li:nth-child(2) .headed__link) {
+  :is(.opening__own, .plate--b .plate__link, .plate--e .plate__link) {
     --stroke: var(--stroke-2);
   }
-  :is(.opening__employer, .plate--a, .headed__parts li:nth-child(2)) {
+  :is(.opening__employer, .plate--a) {
     --pen-ink: var(--green);
   }
-  :is(.opening__own, .plate--d, .headed__parts li:nth-child(3)) {
+  :is(.opening__own, .plate--d) {
     --pen-ink: light-dark(#a2683a, #d7a273);
   }
   .plate--b {
     --pen-ink: light-dark(#2c2c34, #a3a3bd);
   }
-  .plate--c,
-  .headed__parts li:nth-child(1) {
+  .plate--c {
     --pen-ink: light-dark(#07535b, #4fc4cd);
   }
   .plate--e {
@@ -377,17 +362,20 @@
     --pen-ink: light-dark(#6b4a36, #c39a80);
   }
   @media (prefers-reduced-motion: no-preference) {
-    body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):focus-visible::after {
+    body :is(.plate__link, .text-link, .things__all, .still__link, .story-back):focus-visible::after,
+    body .opening__to:focus-visible::before {
       animation: pen-again 0.46s var(--out);
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):hover::after {
+    body :is(.plate__link, .text-link, .things__all, .still__link, .story-back):hover::after,
+    body .opening__to:hover::before {
       height: calc(var(--pen, 0.5em) * 1.35);
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back):hover::after {
+    body :is(.plate__link, .text-link, .things__all, .still__link, .story-back):hover::after,
+    body .opening__to:hover::before {
       animation: pen-again 0.46s var(--out);
     }
   }
@@ -401,21 +389,18 @@
   }
 }
 @layer calm {
-  /* A source's name can take two lines on a phone: it wraps as words do, a line under each. */
-  body [data-home] .opening__employer::after {
-    content: none;
-  }
   @media (prefers-reduced-motion: reduce) {
-    body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
+    body :is(.opening__to, .plate__link, .text-link, .things__all, .still__link, .story-back) {
       transition: none !important;
     }
   }
   @media (forced-colors: active) {
-    body :is([data-home], [data-role-story]) :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back) {
+    body :is(.opening__to, .plate__link, .text-link, .things__all, .still__link, .story-back) {
       text-decoration: underline;
       background: none;
     }
-    body :is(.opening__to, .plate__link, .text-link, .things__all, .headed__link, .still__link, .scene__source, .story-back)::after {
+    body :is(.plate__link, .text-link, .things__all, .still__link, .story-back)::after,
+    body .opening__to::before {
       content: none;
     }
   }
@@ -437,7 +422,7 @@
     gap: 14px;
     font-family: var(--serif);
     font-optical-sizing: auto;
-    font-size: var(--step-b);
+    font-size: var(--type-section);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.012em;
@@ -476,7 +461,7 @@
   }
 
   /* A subject's role and dates, and the way back, read at the interface step, so no screen holds more than four sizes. */
-  body :is([data-home], [data-role-story]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *, .story-back.story-back) {
+  body :is([data-home], [data-role-story]) :is(.plate__meta.plate__meta, .plate__meta.plate__meta *) {
     font-size: var(--type-ui);
   }
   body :is([data-home], [data-role-story]) :is(.plate__meta.plate__meta.plate__meta, .plate__meta.plate__meta.plate__meta *) {
@@ -503,7 +488,7 @@
   }
   .pass__punch :is(b, em) > span {
     display: block;
-    font-size: max(13px, 0.74em);
+    font-size: var(--type-label);
   }
   .pass__span.pass__span--foot {
     top: auto;

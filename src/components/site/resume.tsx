@@ -1,27 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { DotLine } from "@/components/parts/dot-line";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { PassPicture } from "@/components/parts/staff-pass";
-import { PriceTick } from "@/components/site/price-tick";
-import { SavingsJar } from "@/components/site/savings-jar";
 import { SayHello } from "@/components/site/say-hello";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteLink } from "@/components/site/site-link";
-import { FocusDial } from "@/components/site/work-dials";
 import { resumeCopy, resumePdf, resumeSheet } from "@/content/resume";
-import { argusPositions } from "@/content/stretch/argus-provenance";
-import { breakMinutes, focusRange } from "@/content/stretch/flowtime-break";
 import { dateEnds } from "@/content/stretch/staff-pass";
-import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /**
  * The Résumé (GLOSSARY.md; DESIGN.md "The Résumé"), from its final prototype (docs/review/2026-12-07-resume/final): an A4
  * sheet of white paper set down on the desk, with Download PDF on its top edge, or beside it from 1100 px. The sheet holds
  * only what the PDF holds, and each subject's own object in its rail, on screen only: the employers' passes hang from
- * the strand under their date tags, and Threshold's jar, Argus Risk's tag and Flowtime's dial stand by their projects.
+ * the strand under their date tags, and Threshold's jar, Argus Risk's tag and Flowtime's timer stand by their projects.
  * Each object is a link to its story, named by its subject and out of the Tab order: the text link is the keyboard's
- * stop, and answers for it. The objects are the live components (resume.css sizes them down). The sheet arrives as it is
- * put down, on its own clock (resume.css); the projects, the awards and Say hello assemble as they are scrolled to.
+ * stop, and answers for it. The passes are the live component and the projects' objects are stills (resume.css sizes
+ * them). The sheet arrives as it is put down, on its own clock (resume.css); the projects, the awards and Say hello
+ * assemble as they are scrolled to.
  */
 export function ResumePage() {
   const sheet = resumeSheet();
@@ -120,7 +117,10 @@ export function ResumePage() {
                           </SubjectObject>
                         )}
                         <p className="resume__link">
-                          <span className="resume__meta">{project.meta}</span> <Link href={project.study.href}>{project.study.label}</Link>
+                          <span className="resume__meta">
+                            <DotLine facts={project.meta} />
+                          </span>{" "}
+                          <Link href={project.study.href}>{project.study.label}</Link>
                         </p>
                       </li>
                     ))}
@@ -135,7 +135,10 @@ export function ResumePage() {
                     {sheet.awards.map(({ label, detail }, i) => (
                       <li key={label} style={{ "--i": i } as CSSProperties}>
                         <i className="resume__pin" aria-hidden="true" />
-                        <strong>{label}</strong> <span className="resume__award-detail">{detail}</span>
+                        <strong>{label}</strong>{" "}
+                        <span className="resume__award-detail">
+                          <DotLine facts={detail} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -190,11 +193,11 @@ function Heading({ id, mark, children }: { id: string; mark: string; children: R
   );
 }
 
-type ObjectKind = "pass" | "jar" | "tag" | "dial";
+type ObjectKind = "pass" | "jar" | "tag" | "timer";
 
 /**
  * A subject's object in its rail: a link to the subject's story, named by the subject and out of the Tab order, holding
- * the live component as a drawing. `mark` sits under it, on screen only and hidden from assistive technology.
+ * its drawing. `mark` sits under it, on screen only and hidden from assistive technology.
  */
 function SubjectObject({ kind, name, href, mark, children }: { kind: ObjectKind; name: string; href: string; mark?: string; children: ReactNode }) {
   return (
@@ -215,20 +218,10 @@ function SubjectObject({ kind, name, href, mark, children }: { kind: ObjectKind;
   );
 }
 
-const [firstTick] = argusPositions;
-const { session } = thingsPictures.flowtime;
-
-/** The projects' objects: Threshold's jar with its answer, Argus Risk's first price tick, Flowtime's dial at its session. */
+/** The projects' objects as they stand on their own pages, photographed there by `pnpm share:assets`. */
+const still = (kind: ObjectKind, width: number): ReactNode => <Image src={`/work/objects/${kind}.webp`} alt="" width={width} height={420} sizes="64px" />;
 const projectObjects: Record<string, { kind: ObjectKind; art: ReactNode; mark?: string }> = {
-  threshold: { kind: "jar", art: <SavingsJar /> },
-  "argus-risk": {
-    kind: "tag",
-    mark: resumeCopy.illustrative,
-    art: (
-      <span className="tick">
-        <PriceTick tick={firstTick} />
-      </span>
-    ),
-  },
-  flowtime: { kind: "dial", art: <FocusDial focus={session} rest={breakMinutes(session)} most={focusRange.max} /> },
+  threshold: { kind: "jar", art: still("jar", 261) },
+  "argus-risk": { kind: "tag", mark: resumeCopy.illustrative, art: still("tag", 186) },
+  flowtime: { kind: "timer", art: still("timer", 379) },
 };

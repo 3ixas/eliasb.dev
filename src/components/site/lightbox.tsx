@@ -102,7 +102,8 @@ export function Lightbox({ description, of, name, shot, art }: { description: st
     /** The films at this box's size: where they go, and painted afresh. */
     const lay = () => {
       const size = `${here.offsetWidth}:${document.documentElement.clientWidth}:${window.devicePixelRatio}`;
-      if (size === laidAt) return;
+      // Not drawn (a copy waiting to be swapped in, or a hidden page): there is no size to lay the films to yet.
+      if (size === laidAt || !gateBox.offsetWidth) return;
       laidAt = size;
       const wide = gateBox.offsetWidth;
       // As much before the first frame as fits on the glass, so with that frame in register the film's cut end lies in the light.

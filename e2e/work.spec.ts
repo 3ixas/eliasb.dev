@@ -54,7 +54,7 @@ test.describe("Work", () => {
       const job = work(page).getByRole("article").nth(index);
       const { role, dates } = roleStories[slug];
       await expect(job.getByRole("heading", { level: 3 })).toHaveText(passRecords[slug].short);
-      await expect(job).toContainText(`${role} · ${dates}`);
+      await expect(job.locator(".dot-line").filter({ hasText: role }).locator(".dot-line__part")).toHaveText([role, dates]);
       await expect(job).toContainText(homeGlance.results[slug]);
       await expect(job.getByRole("link", { name: storyLink(passRecords[slug].short) })).toHaveAttribute("href", `/work/${slug}`);
     }

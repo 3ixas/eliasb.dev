@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/parts/section-heading";
@@ -36,7 +37,7 @@ function Head({ slug }: { slug: RoleStorySlug }) {
         <h3 className="plate__name">{passRecords[slug].short}</h3>
       </TitleTransition>
       <p className="plate__meta" style={order(1)}>
-        <span>{role}</span> · <span>{dates}</span>
+        <DotLine facts={[role, dates]} />
       </p>
     </>
   );

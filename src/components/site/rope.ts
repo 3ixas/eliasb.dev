@@ -168,7 +168,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
     const top = beside ? Math.max(0, words.bottom - box.top - 6) : 0;
     const rows = parts.map((part) => {
       const row = part.getBoundingClientRect();
-      const title = part.querySelector("h3")!.getBoundingClientRect();
+      const title = part.querySelector("p")!.getBoundingClientRect();
       return { top: row.top - box.top - top, bottom: row.bottom - box.top - top, mid: (title.top + title.bottom) / 2 - box.top - top };
     });
     const room = { wide, high: window.innerHeight, tall: box.height - top, left: list.left, right: list.right, rows };

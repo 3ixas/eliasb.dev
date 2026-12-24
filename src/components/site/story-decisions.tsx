@@ -117,7 +117,7 @@ function Card({ index, at, from }: { index: number; at: Layout["at"][number]; fr
       {[0, 1, 2, 3].map((k) => (
         <path key={k} d={`M6 ${30 + k * 8}H${CW - 6}`} stroke="#8fb3cf" strokeWidth=".7" strokeOpacity=".8" />
       ))}
-      <text x="8" y="16" className="rc__n">
+      <text x="8" y="59" className="rc__n">
         {String(index + 1).padStart(2, "0")}
       </text>
       <circle cx={CW / 2} cy="9" r="4.2" fill="url(#rc-brass)" stroke="#6d4f1c" strokeWidth=".6" />

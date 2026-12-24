@@ -10,7 +10,6 @@
 @layer site {
   .gallery {
     --hair-strong: color-mix(in srgb, var(--ink) 28%, transparent);
-    overflow-x: clip;
   }
   .gallery .section-heading {
     margin-bottom: clamp(28px, 4vw, 48px);

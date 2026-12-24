@@ -6,10 +6,9 @@ import { homeGlance } from "@/content/stretch/glance";
 import { howIWork, shortPrdDate } from "@/content/stretch/how-i-work";
 
 /*
- * The four habits as notes beside the pictures that prove them (DESIGN.md "The picture", Habits; the Take D deck):
- * Ship it on BNP Paribas with its flag, Measure on Optegra, and Start and Write it down on Threshold with the pencil.
- * Measure and Start are not shown: the path says both (glance.css).
- * Each note assembles with the scroll (`data-asm`); its rule draws and its words rise. Styles are in habits.css.
+ * Two of the four habits, as notes beside the pictures that prove them (DESIGN.md "The picture", Habits): Ship it on BNP
+ * Paribas with its flag, and Write it down on Threshold with the pencil. The path says the other two. Styles are in
+ * habits.css.
  */
 
 const { ship, write, flag, prd, pencil } = howIWork;
@@ -22,7 +21,7 @@ export function ShipNote() {
   const at = ship.note.indexOf(flag.describedBy);
   if (at < 0) throw new Error(`Ship it's note does not say "${flag.describedBy}", which describes its flag`);
   return (
-    <div className="note note--a" data-asm="">
+    <div className="note note--a">
       <h4>{ship.habit}</h4>
       <p>
         <Brief short={homeGlance.ship.before} />
@@ -34,12 +33,12 @@ export function ShipNote() {
   );
 }
 
-/** Start from a real problem, and Write it down first, where a pencil writes out the first line Threshold's PRD put down. */
+/** Write it down first, where a pencil writes out the first line Threshold's PRD put down. */
 export function ThresholdNotes() {
   const { quote, date } = caseStudies.threshold.prd;
   if (!date) throw new Error("The Threshold PRD has no date for the pencil's link to show");
   return (
-    <div className="note note--d" data-asm="">
+    <div className="note note--d">
       <HabitPencil habit={write.habit} note={write.note} name={pencil.name} quote={quote} link={{ label: `${prd.title}, ${shortPrdDate(date)}`, href: prd.href }} said={pencil.said(quote, date)} />
     </div>
   );

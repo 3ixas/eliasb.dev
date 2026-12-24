@@ -1,15 +1,17 @@
 // Renders the committed stills for share cards under public/share/ (DESIGN.md "Share cards and favicon"):
 // 1. Each employer's StaffPass, captured from the dev fixture `/fixtures/share-passes` (transparent background, the
 //    punched slot kept transparent behind the metal clip so the pass sits cleanly on any field).
-// 2. The objects the other cards carry, captured where they live on their Take D pages with reduced motion (so each shows
-//    its end state): Threshold's jar, Argus Risk's first two price ticks and Flowtime's dial from the homepage, and the
-//    newest year's tag from the Work archive. Everything but the object is hidden, the page is shot on a transparent
+// 2. The objects the other cards carry, captured where they live on their own pages with reduced motion (so each shows
+//    its end state): Threshold's jar, Argus Risk's swing tag and Flowtime's timer. Each is also cut down for the
+//    Résumé, so an object redrawn is redrawn in both. Everything but the object is hidden, the page is shot on a transparent
 //    ground with room for its shadow, and the still is trimmed to what was drawn.
 // Run against a running site started with `BOARD_FIXTURES=1`: `SHARE_BASE_URL=http://127.0.0.1:3115 pnpm share:assets`.
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import {
   RENDER_VERSION,
+  RESUME_STILL_DIR,
+  RESUME_STILL_HEIGHT,
   SHARE_ASSET_DIR,
   SHARE_MANIFEST_PATH,
   expectedShareAssets,
@@ -34,57 +36,59 @@ const OBJECT_ROOM = 72;
 /**
  * Shoots one object where it sits: everything else on the page is hidden (visibility only, so nothing moves), the ground
  * is transparent, and the shot keeps OBJECT_ROOM around the object for its shadow. Then it is trimmed to its drawn
- * pixels. `box` is the object's own box in the trimmed still (its `frame`, shadow aside), and `anchor`, when asked, where a
- * point inside it lands, both in the still's pixels.
+ * pixels. `box` is the object's own box in the trimmed still (its `frame`, shadow aside),
+ * in the still's pixels.
  */
 async function captureObject(page, spec) {
   const measured = await page.evaluate(
-    async ({ target, frame, hide, anchor, room }) => {
+    async ({ target, frame, hide, room }) => {
       const element = document.querySelector(target);
       if (!(element instanceof Element)) throw new Error(`No element matches "${target}".`);
       element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      // What the page itself hides in the object stays hidden once everything but the object is.
+      for (const part of element.querySelectorAll("*")) {
+        if (getComputedStyle(part).visibility === "hidden") part.setAttribute("data-share-out", "");
+      }
+      element.setAttribute("data-share-object", "");
       const style = document.createElement("style");
       style.id = "share-object-only";
       style.textContent = [
         "html, body { background: transparent !important; }",
         "body * { visibility: hidden !important; transition: none !important; animation: none !important; }",
-        `${target}, ${target} * { visibility: visible !important; }`,
-        ...hide.map((selector) => `${selector}, ${selector} * { visibility: hidden !important; }`),
+        "[data-share-object], [data-share-object] * { visibility: visible !important; }",
+        ...[...hide, "[data-share-out]"].map((selector) => `${selector}, ${selector} * { visibility: hidden !important; }`),
       ].join("\n");
       document.head.append(style);
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-      const box = element.getBoundingClientRect();
+      const own = (frame ? element.querySelector(frame) : element).getBoundingClientRect();
       const clip = {
-        x: Math.max(0, Math.floor(box.left - room)),
-        y: Math.max(0, Math.floor(box.top - room)),
-        right: Math.min(innerWidth, Math.ceil(box.right + room)),
-        bottom: Math.min(innerHeight, Math.ceil(box.bottom + room)),
+        x: Math.max(0, Math.floor(own.left - room.side)),
+        y: Math.max(0, Math.floor(own.top - room.top)),
+        right: Math.min(innerWidth, Math.ceil(own.right + room.side)),
+        bottom: Math.min(innerHeight, Math.ceil(own.bottom + room.side)),
       };
-      const framed = [...document.querySelectorAll(frame)].map((part) => part.getBoundingClientRect());
-      if (!framed.length) throw new Error(`No element matches "${frame}".`);
-      const edges = {
-        left: Math.min(...framed.map((rect) => rect.left)),
-        top: Math.min(...framed.map((rect) => rect.top)),
-        right: Math.max(...framed.map((rect) => rect.right)),
-        bottom: Math.max(...framed.map((rect) => rect.bottom)),
-      };
-      const own = { x: edges.left - clip.x, y: edges.top - clip.y, width: edges.right - edges.left, height: edges.bottom - edges.top };
-      let point = null;
-      if (anchor) {
-        const marker = document.createElement("span");
-        marker.style.cssText = `position: absolute; left: ${anchor.left}; top: ${anchor.top}; width: 0; height: 0;`;
-        document.querySelector(anchor.within).append(marker);
-        const mark = marker.getBoundingClientRect();
-        point = { x: mark.left - clip.x, y: mark.top - clip.y };
-        marker.remove();
-      }
-      return { clip: { x: clip.x, y: clip.y, width: clip.right - clip.x, height: clip.bottom - clip.y }, own, point };
+      return { clip: { x: clip.x, y: clip.y, width: clip.right - clip.x, height: clip.bottom - clip.y }, own: { x: own.x - clip.x, y: own.y - clip.y, width: own.width, height: own.height } };
     },
-    { target: spec.target, frame: spec.frame ?? spec.target, hide: spec.hide ?? [], anchor: spec.anchor ?? null, room: OBJECT_ROOM },
+    { target: spec.target, frame: spec.frame ?? null, hide: spec.hide ?? [], room: { top: OBJECT_ROOM, side: OBJECT_ROOM, ...spec.room } },
   );
-  const raw = await page.screenshot({ clip: measured.clip, omitBackground: true });
-  await page.evaluate(() => document.querySelector("#share-object-only")?.remove());
+  const shoot = () => page.screenshot({ clip: measured.clip, omitBackground: true });
+  // An object's drawing arrives in parts once its code has loaded: it is whole when two looks a second apart are the same.
+  let raw = await shoot();
+  for (let look = 0, same = false; !same; look += 1) {
+    if (look === 30) throw new Error(`${spec.file}: "${spec.target}" was still changing after 30 s.`);
+    await page.waitForTimeout(1000);
+    const next = await shoot();
+    same = next.equals(raw);
+    raw = next;
+  }
+  await page.evaluate(() => {
+    document.querySelector("#share-object-only")?.remove();
+    for (const part of document.querySelectorAll("[data-share-object], [data-share-out]")) {
+      part.removeAttribute("data-share-object");
+      part.removeAttribute("data-share-out");
+    }
+  });
 
   // Trim to the drawn pixels; an object that reaches the shot's edge has lost part of its shadow.
   const trimmed = await page.evaluate(async (base64) => {
@@ -113,10 +117,42 @@ async function captureObject(page, spec) {
     return { left, top, touches: left === 0 || top === 0 || right === width - 1 || bottom === height - 1, png: out.toDataURL("image/png").split(",")[1] };
   }, raw.toString("base64"));
   if (trimmed.empty) throw new Error(`${spec.file}: nothing was drawn at "${spec.target}".`);
-  if (trimmed.touches) console.warn(`${spec.file}: the object reaches the edge of its shot; its shadow may be cut.`);
+  if (trimmed.touches && !spec.room) console.warn(`${spec.file}: the object reaches the edge of its shot; its shadow may be cut.`);
   const inStill = ({ x, y }) => ({ x: Math.round(x * OBJECT_SCALE - trimmed.left), y: Math.round(y * OBJECT_SCALE - trimmed.top) });
   const box = { ...inStill(measured.own), width: Math.round(measured.own.width * OBJECT_SCALE), height: Math.round(measured.own.height * OBJECT_SCALE) };
-  return { png: Buffer.from(trimmed.png, "base64"), box, anchor: measured.point && inStill(measured.point) };
+  return { png: Buffer.from(trimmed.png, "base64"), box };
+}
+
+/** The Résumé's still of an object: the capture cut to what is drawn (a shadow's faintest reach aside), at one height. */
+async function saveResumeStill(page, name, png) {
+  const webp = await page.evaluate(
+    async ({ base64, height }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let [left, top, right, bottom] = [canvas.width, canvas.height, 0, 0];
+      for (let y = 0; y < canvas.height; y += 1) {
+        for (let x = 0; x < canvas.width; x += 1) {
+          if (data[(y * canvas.width + x) * 4 + 3] <= 14) continue;
+          [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x + 1), Math.max(bottom, y + 1)];
+        }
+      }
+      const cut = document.createElement("canvas");
+      [cut.width, cut.height] = [Math.round(((right - left) * height) / (bottom - top)), height];
+      const small = cut.getContext("2d");
+      small.imageSmoothingQuality = "high";
+      small.drawImage(canvas, left, top, right - left, bottom - top, 0, 0, cut.width, height);
+      return cut.toDataURL("image/webp", 0.82).split(",")[1];
+    },
+    { base64: png.toString("base64"), height: RESUME_STILL_HEIGHT },
+  );
+  await writeFile(new URL(`../${RESUME_STILL_DIR}/${name}`, import.meta.url), Buffer.from(webp, "base64"));
+  console.log(`Wrote ${RESUME_STILL_DIR}/${name}.`);
 }
 
 await mkdir(new URL(`../${SHARE_ASSET_DIR}`, import.meta.url), { recursive: true });
@@ -289,7 +325,8 @@ try {
     }
     await objectPage.locator(spec.ready ?? spec.target).first().waitFor({ state: "attached" });
     const shot = await captureObject(objectPage, spec);
-    await saveSharePng(name, spec, shot.png, { box: shot.box, ...(shot.anchor ? { anchor: shot.anchor } : {}) });
+    await saveSharePng(name, spec, shot.png, { box: shot.box });
+    if (spec.resume) await saveResumeStill(objectPage, spec.resume, shot.png);
   }
   await objectContext.close();
 

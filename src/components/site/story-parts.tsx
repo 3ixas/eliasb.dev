@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import Link from "next/link";
 import { Arrow, panelSurface } from "@/components/parts/panel";
 import { titleLinkTypes, TitleTransition, type PanelTitleTransition } from "@/components/parts/title-transition";
@@ -29,7 +30,7 @@ export function NextPanel({ label, href, name, line, colours, transition }: { la
     <nav className="frame story-next" aria-label={label}>
       <Link className={`${surface.className} next-panel`} href={href} style={surface.style} transitionTypes={transition ? titleLinkTypes(transition.name) : undefined}>
         <span className="next-panel__line">
-          <span>{label}</span> <span>{line}</span>
+          <span>{label}</span> <DotLine facts={line} />
         </span>
         <span className="next-panel__name">
           {transition ? (

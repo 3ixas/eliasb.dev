@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { stillOnGround } from "@/components/parts/ground";
 import { bakeAssemblies } from "@/components/parts/scroll-bake";
-import { readingIndex } from "@/components/site/use-section-in-view";
+import { readingIndex } from "@/components/parts/reading-index";
 
 /**
  * The page's scroll assembly (DESIGN.md "Motion"), mounted once by a page that has `[data-asm]` elements or section
@@ -11,8 +11,7 @@ import { readingIndex } from "@/components/site/use-section-in-view";
  * by scroll-bake.ts, so nothing is written as the page scrolls; an object on the assembly engine (`data-engine`,
  * assembly-engine.ts) builds itself. Without script, before it runs and with reduced motion everything is whole.
  *
- * It also marks the section heading being read with `data-here`, by the rule the header's links use (`readingIndex`), so
- * the two always agree.
+ * It also marks the section heading being read with `data-here` (`readingIndex`).
  */
 export function ScrollAssembly() {
   useEffect(() => {

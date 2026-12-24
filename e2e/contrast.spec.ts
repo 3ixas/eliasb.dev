@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { caseStudies } from "../src/content/stretch/case-studies";
+import { homeGlance } from "../src/content/stretch/glance";
+import { pathCopy } from "../src/content/stretch/path-copy";
 import { roleStorySlugs } from "../src/content/stretch/role-stories";
 import { passRecords } from "../src/content/stretch/staff-pass";
 import { work } from "../src/content/stretch/work";
@@ -31,7 +33,7 @@ test.describe("Contrast, measured from the rendered page", () => {
     });
   }
 
-  test("Work's rows, History and strands are among the text measured on /", async ({ page }) => {
+  test("the path's end, Work's results and the strands are among the text measured on /", async ({ page }) => {
     await page.goto("/");
     const readings = await renderedContrast(page);
     // A long run is recorded by its opening words, so match each long line by its first 30 characters.
@@ -41,15 +43,10 @@ test.describe("Contrast, measured from the rendered page", () => {
       ...work.employers.map((employer) => passRecords[employer.slug].short),
       "Software Engineer",
       work.headed.line.slice(0, 30),
-      ...work.headed.bars.map((bar) => bar.title.slice(0, 30)),
-      "London",
-      "threshold-beta.vercel.app",
-      "Home Secretary",
-      "Today’s path",
-      "New cached path",
+      ...work.headed.towards.map(({ aim }) => aim.slice(0, 20)),
+      ...Object.values(homeGlance.results).map((result) => result.slice(0, 20)),
+      pathCopy.now.heading,
       "Write it down first.",
-      "GitHub, the past year",
-      "Out on a run, central London.",
     ];
     for (const text of targets) expect(measured, `"${text}" is measured`).toContain(normal(text));
     const ofTargets = readings.filter((reading) => targets.some((text) => normal(reading.text).includes(normal(text)) || normal(text).includes(normal(reading.text))));
@@ -59,6 +56,8 @@ test.describe("Contrast, measured from the rendered page", () => {
 
   for (const route of routes) {
     test(`every focus ring on ${route} stands out at 3:1`, async ({ page }) => {
+      // Up to seventy stops, photographed one by one.
+      test.slow();
       await page.goto(route);
       const { readings, complete } = await focusContrast(page);
       expect(complete, "tabbed all the way round").toBe(true);

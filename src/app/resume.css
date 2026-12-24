@@ -11,7 +11,6 @@
  */
 
 @import "./pass.css";
-@import "./things-objects.css";
 
 @property --ra {
   syntax: "<number>";
@@ -34,7 +33,6 @@
   .resume__desk {
     --sheet-edge: light-dark(#84837e, #ffffff);
     position: relative;
-    overflow-x: clip;
     scroll-margin-top: 80px;
   }
 
@@ -535,9 +533,7 @@
 
   .resume__sheet {
     --pass-zoom: 0.266;
-    --jar-zoom: 0.25;
-    --tag-zoom: 0.547;
-    --dial: 56px;
+    --object: 66px;
   }
 
   .resume__rail {
@@ -617,27 +613,11 @@
     transform: scaleX(min(1, calc(var(--p) * 2.5)));
   }
 
-  /* Threshold's jar, with its answer: what is saved, then the surplus twice. */
-  .resume__rail--jar .resume__obj {
-    padding-top: 1px;
-  }
-
-  .resume__rail--jar .resume__art {
-    zoom: var(--jar-zoom);
-    transform-origin: 50% 100%;
-  }
-
-  .resume__rail--jar .jar {
-    --deep: #33210f;
-    width: 104px;
-    height: 320px;
-  }
-
-  /* Argus Risk's first price tick, on its string, with "Illustrative" under it: its figures are the stream's. */
-  .resume__rail--tag .resume__art {
-    zoom: var(--tag-zoom);
-    padding-top: 16px;
-    transform-origin: 50% 0;
+  /* The projects' objects, all one height in the rail; the tag's string goes up out of its row. */
+  .resume__rail:is(.resume__rail--jar, .resume__rail--tag, .resume__rail--timer) img {
+    display: block;
+    width: auto;
+    height: var(--object);
   }
 
   .resume__ill {
@@ -647,17 +627,6 @@
     font-size: var(--type-label);
     font-weight: 500;
     line-height: 1.2;
-  }
-
-  /* Flowtime's dial at its session, an SVG drawn to the rail's size. */
-  .resume__rail--dial .resume__obj {
-    padding-top: 1px;
-  }
-
-  .resume__rail--dial .dial {
-    display: block;
-    width: var(--dial);
-    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
   }
 
   /* Arrival: the cord reaches out first, then the pass drops a short way onto it (never over its date tag) and swings to
@@ -689,8 +658,8 @@
     translate: 0 -5px;
   }
 
-  .resume__project:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__rail--dial .resume__art {
-    rotate: 28deg;
+  .resume__project:has(.resume__obj:hover, .resume__obj:focus-visible, .resume__link a:hover, .resume__link a:focus-visible) .resume__rail--timer .resume__art {
+    rotate: 4deg;
     translate: 0 -2px;
   }
 
@@ -842,9 +811,7 @@
     .resume__sheet {
       --rail: 94px;
       --pass-zoom: 0.282;
-      --jar-zoom: 0.244;
-      --tag-zoom: 0.507;
-      --dial: 58px;
+      --object: 66px;
       min-height: 0;
       padding: 24px 16px;
       border-radius: 3px;
@@ -1090,7 +1057,7 @@
     }
   }
 
-  /* ---- The calm variant (?v=1; calm-climb run 43): the ground around the sheet only; the sheet is the PDF's ---- */
+  /* ---- The ground around the sheet only; the sheet is the PDF's ---- */
   /* Download PDF as Say hello's Copy: a hairline at the interface step, 44 px tall, no fill. */
   body [data-resume] .resume__download {
     display: inline-flex;

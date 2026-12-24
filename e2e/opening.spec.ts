@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { roleStories } from "../src/content/stretch/role-stories";
+import { homeGlance } from "../src/content/stretch/glance";
 import { opening } from "../src/content/stretch/opening";
 import { passName } from "../src/content/stretch/pass-name";
 import { passHang, passRecords, passStatus } from "../src/content/stretch/staff-pass";
@@ -8,15 +9,15 @@ import { expectEndState } from "./support/reduced-motion";
 import { withoutScene } from "./support/scene";
 
 /*
- * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" 2 and "The staff pass", R-11, R-12 and R-44):
- * the opening line as the page's one h1, its supporting line, primary actions (`Work` and `Say hello`), and one Staff
- * pass — the current BNP Paribas pass — hanging from the header's hairline at the right on desktop and from a quiet
- * rail hairline below the actions at 1024 px and under. No Work picture carries a pass.
+ * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" and "The staff pass"): the opening line as the
+ * page's one h1, with its two links; its supporting line; and one Staff pass, the current BNP Paribas one, hanging at
+ * the right, or first and at the left on a phone, its strap running up between the name and Work.
  */
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const passes = (page: Page) => page.locator(".opening .pass");
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
+const supportLine = homeGlance.support.replaceAll("**", "");
 const settled = (page: Page) => page.evaluate(() => document.fonts.ready.then(() => true));
 
 test.describe("The opening line", () => {
@@ -24,76 +25,43 @@ test.describe("The opening line", () => {
     await page.goto("/");
   });
 
-  test("the page has one h1, the approved opening line, with BNP Paribas pen-underlined in green and its tail in cobalt", async ({ page }) => {
+  test("the page has one h1, the approved line, whose two marked phrases lead to Work's BNP Paribas and to Things I make", async ({ page }) => {
     await expect(heading(page)).toHaveCount(1);
-    await expect(heading(page)).toHaveAccessibleName(opening.headline);
+    // Read exactly, spaces included: a drawn stroke must not put a gap in what a screen reader says.
+    await expect(heading(page)).toMatchAriaSnapshot(`- heading "${opening.headline}" [level=1]`);
     await expect(heading(page)).toHaveText(opening.headline);
-    const employer = heading(page).locator(".opening__employer");
-    await expect(employer).toHaveText("BNP Paribas");
-    await expect(heading(page).locator(".opening__own")).toHaveText("products of my own.");
-    const token = (name: string) =>
-      page.evaluate((property) => {
-        const probe = document.createElement("i");
-        probe.style.color = getComputedStyle(document.documentElement).getPropertyValue(property);
-        document.body.append(probe);
-        const colour = getComputedStyle(probe).color;
-        probe.remove();
-        return colour;
-      }, name);
-    // The pen line: a drawn stroke (an SVG mask) in the bank's green under the name.
-    const green = await token("--green");
-    await expect
-      .poll(() =>
-        employer.evaluate((element) => {
-          const pen = getComputedStyle(element.querySelector(".opening__pen")!);
-          return [pen.backgroundColor, /svg/.test(pen.maskImage || pen.webkitMaskImage)];
-        }),
-      )
-      .toEqual([green, true]);
-    await expect(employer).toHaveCSS("white-space", width(page) >= 360 ? "nowrap" : "normal");
-    await expect(heading(page).locator(".opening__own")).toHaveCSS("color", await token("--cobalt"));
-    expect(await heading(page).evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Newsreader/);
-  });
-
-  test("the supporting line and primary actions follow in order, with 44 px targets and no bottom metadata baseline", async ({ page }) => {
-    const support = page.locator(".opening__support");
-    await expect(support).toHaveText(opening.support);
-    expect(parseFloat(await support.evaluate((element) => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(18);
-    const actions = page.locator(".opening__actions a");
-    await expect(actions).toHaveCount(2);
-    await expect(actions.nth(0)).toHaveText("Work");
-    await expect(actions.nth(0)).toHaveAttribute("href", "#work");
-    await expect(actions.nth(1)).toHaveText("Say hello");
-    await expect(actions.nth(1)).toHaveAttribute("href", "#say-hello");
-    // Say hello is the page's cobalt link, not a second pill.
-    await expect(actions.nth(1)).toHaveCSS("text-decoration-line", "underline");
-    await expect(actions.nth(1)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    const [h1, line, actionsBox] = await Promise.all([
-      heading(page).boundingBox(),
-      support.boundingBox(),
-      page.locator(".opening__actions").boundingBox(),
-    ]);
-    expect(line!.y, "under the opening line").toBeGreaterThanOrEqual(h1!.y + h1!.height);
-    expect(actionsBox!.y, "actions under supporting line").toBeGreaterThanOrEqual(line!.y + line!.height);
-    for (const action of await actions.all()) {
-      expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    const links = heading(page).getByRole("link");
+    await expect(links).toHaveText(["BNP Paribas", "products of my own."]);
+    await expect(links.nth(0)).toHaveAttribute("href", "#bnp-paribas");
+    await expect(links.nth(1)).toHaveAttribute("href", "#things-i-make");
+    for (const link of await links.all()) {
+      // One stroke of a pen, drawn by a mask, under the words.
+      const pen = await link.evaluate((element) => {
+        const style = getComputedStyle(element, "::before");
+        return { drawn: /svg/.test(style.maskImage), inked: style.backgroundColor !== "rgba(0, 0, 0, 0)", wide: Number.parseFloat(style.width) > 40 };
+      });
+      expect(pen).toEqual({ drawn: true, inked: true, wide: true });
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
     }
-    await expect(page.locator(".opening__meta, .opening__scroll, .opening__baseline")).toHaveCount(0);
+    expect(await heading(page).evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/(^|, )newsreader,/i);
   });
 
-  test("the opening line, supporting line, actions and single BNP Paribas pass are in the page with no script", async ({ page }) => {
+  test("the supporting line follows under it, and nothing else does", async ({ page }) => {
+    const support = page.locator(".opening__support");
+    await expect(support).toHaveText(supportLine);
+    expect(parseFloat(await support.evaluate((element) => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(18);
+    const [h1, line] = [(await heading(page).boundingBox())!, (await support.boundingBox())!];
+    expect(line.y, "under the opening line").toBeGreaterThanOrEqual(h1.y + h1.height);
+    await expect(page.locator(".opening__text > *")).toHaveCount(2);
+  });
+
+  test("the opening line, supporting line and the BNP Paribas pass are in the page with no script", async ({ page }) => {
     await page.route("**/*.js", (route) => route.abort());
     await page.reload();
     await expect(heading(page)).toHaveText(opening.headline);
-    await expect(page.locator(".opening__support")).toHaveText(opening.support);
-    await expect(page.locator(".opening__actions a")).toHaveCount(2);
+    await expect(page.locator(".opening__support")).toHaveText(supportLine);
     await expect(passes(page)).toHaveCount(1);
     await expect(passes(page).first()).toBeVisible();
-  });
-
-  test("the old opening's reacting employer, mini pass, reveal words and hero are gone", async ({ page }) => {
-    await expect(page.locator(".stretch-hero, .stretch-name, .stretch-portrait, .stretch-hero__role")).toHaveCount(0);
-    await expect(page.getByText("Based in London")).toHaveCount(0);
   });
 
   test("a visitor's wider letter spacing does not push the page sideways", async ({ page }) => {
@@ -116,31 +84,22 @@ test.describe("The first screen", () => {
     });
   }
 
-  test("from 1025 px the pass hangs from the header hairline at the right; at 1024 px and under it hangs from a quiet rail hairline below the actions, with 324 px kept for it and about 150 px of strap above the card", async ({ page }) => {
+  test("the pass hangs from the top of the page, at the right, or first and at the left on a phone, clear of every word", async ({ page }) => {
     await page.goto("/");
     await settled(page);
-    const [header, text, actions, rail, section, card] = await Promise.all([
-      page.locator("[data-site-header]").boundingBox(),
-      page.locator(".opening__text").boundingBox(),
-      page.locator(".opening__actions").boundingBox(),
-      page.locator(".opening__rail").boundingBox(),
-      page.locator(".opening").boundingBox(),
-      passes(page).first().locator(".pass__card").boundingBox(),
-    ]);
-    if (width(page) >= 1025) {
-      expect(rail!.x).toBeGreaterThanOrEqual(text!.x + text!.width);
-      expect(Math.abs(rail!.y - section!.y)).toBeLessThanOrEqual(1);
-      expect(rail!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
+    const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+    const [header, text, card, strap, name] = [await box("[data-site-header]"), await box(".opening__text"), await box(".opening .pass__card"), await box(".opening .pass__lanyard"), await box(".site-header__name")];
+    expect(card.y, "the card is under the header").toBeGreaterThan(header.y + header.height);
+    if (width(page) > 720) {
+      expect(card.x).toBeGreaterThanOrEqual(text.x + text.width);
     } else {
-      expect(rail!.y).toBeGreaterThanOrEqual(text!.y + text!.height - 1);
-      expect(rail!.y).toBeGreaterThanOrEqual(actions!.y + actions!.height);
-      expect(card!.y, "card sits cleanly below the rail hairline").toBeGreaterThan(rail!.y);
-      await expect(page.locator(".opening__rail")).toHaveCSS("border-top-width", "1px");
-      expect(rail!.height).toBeGreaterThanOrEqual(324);
-      expect(card!.y - rail!.y, "about 150 px of strap above the card").toBeGreaterThan(130);
-      expect(card!.y - rail!.y).toBeLessThan(170);
+      // The card hangs a degree off true, so its outer box reaches a little lower than it does.
+      expect(text.y, "the words read beneath the card").toBeGreaterThanOrEqual(card.y + card.height - 4);
+      const work = await box('.site-nav a[href="#work"]');
+      const middle = strap.x + strap.width / 2;
+      expect(middle).toBeGreaterThan(name.x);
+      expect(middle).toBeLessThan(work.x);
     }
-    await expect(page.locator(".opening__rail")).toHaveCSS("clip-path", /^inset\(0px /);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 });
@@ -158,7 +117,7 @@ test.describe("The staff pass", () => {
     await expect(bnp).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator("#work .pass, .work__pass")).toHaveCount(0);
     const passWidth = await bnp.evaluate((element) => (element as HTMLElement).offsetWidth);
-    expect(passWidth).toBeGreaterThanOrEqual(248);
+    expect(passWidth).toBeGreaterThanOrEqual(width(page) > 720 ? 248 : 180);
     expect(passWidth).toBeLessThanOrEqual(264);
     // Work's pictures keep their visible name at every width, including phones.
     for (const slug of ["bnp-paribas", "joveen", "optegra"] as const) {
@@ -178,9 +137,8 @@ test.describe("The staff pass", () => {
     await expect(card.locator(".pass__photo")).toHaveAttribute("src", /elias-evening-pass/);
     await expect(card.locator(".pass__who")).toHaveText(`Elias Bennett${role}${dates}`);
     await expect(card.locator(".pass__points")).toHaveCount(0);
-    await expect(card.locator(".pass__status")).toHaveText(passStatus(passHang[slug].state));
+    await expect(card.locator(".pass__status")).toHaveText(passStatus(passHang[slug].state).split(" · ").join(""));
     await expect(card.locator(".pass__holo")).toHaveCount(1);
-    await expect(card.locator(".pass__status")).toHaveText("Valid · present");
     await expect(card.locator(".pass__photo")).toHaveCSS("filter", "none");
     await expect(card.locator(".pass__code")).toBeVisible();
     await expect(card).toHaveAttribute("aria-hidden", "true");
@@ -288,7 +246,7 @@ test.describe("The staff pass", () => {
       await page.evaluate(() => document.querySelectorAll(".opening [aria-hidden='true']").forEach((element) => element.removeAttribute("aria-hidden")));
       const texts = (await page.locator(".opening").evaluateAll((elements) => elements.map((element) => (element as HTMLElement).innerText))).join("\n");
       const readings = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text));
-      for (const expected of [opening.support.slice(0, 20), "Work", "Say hello", "Valid · present", roleStories["bnp-paribas"].role]) {
+      for (const expected of [supportLine.slice(0, 20), "BNP Paribas", "Valid", roleStories["bnp-paribas"].role]) {
         expect(readings.some((reading) => reading.text.includes(expected)), expected).toBe(true);
       }
       expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
@@ -297,37 +255,22 @@ test.describe("The staff pass", () => {
 });
 
 /*
- * The arrival (DESIGN.md "Motion"; Take D 4): on a fresh visit to the homepage with motion, the boot script sets
- * `data-arrive` before the first paint; the header's rule draws, the line reads in a word at a time and the pass drops
- * and swings. It lifts after 3 s or at the first key press, and never plays on a return, a hash or with reduced motion.
+ * The arrival (DESIGN.md "Motion"): on a fresh visit to the homepage with motion, the boot script sets `data-arrive`
+ * before the first paint. The words paint whole and only the pass drops and swings. It lifts after 3 s or at the first
+ * key press, and never plays on a return, a hash or with reduced motion.
  */
 test.describe("The arrival", () => {
   const arriving = (page: Page) => page.evaluate(() => document.documentElement.hasAttribute("data-arrive"));
 
-  test("plays on a fresh visit, a word at a time, and lifts within 3 s", async ({ browser }) => {
+  test("on a fresh visit the pass drops and swings, the words paint whole, and it lifts within 3 s", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "no-preference" });
     await withoutScene(context);
     const page = await context.newPage();
     // Read as soon as the document is in: the arrival lifts 3 s after the boot script runs, whatever is still loading.
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    const words = page.locator(".opening h1 .opening__word");
-    expect(await words.count()).toBeGreaterThan(8);
-    await expect(words.first()).toHaveCSS("animation-name", "arrive-fade");
-    await expect(page.locator(".opening__pen")).toHaveCSS("animation-name", "arrive-line");
-    // The supporting line, the page's largest text, rises without fading, so it paints with the first frame (#612).
-    const support = page.locator(".opening__support");
-    await expect(support).toHaveCSS("animation-name", "arrive-lift");
-    // Read from the keyframes themselves, which stay put once the animation has run.
-    const lift = await page.evaluate(() => {
-      const rule = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).find((each) => each instanceof CSSKeyframesRule && each.name === "arrive-lift") as CSSKeyframesRule | undefined;
-      return rule && [...rule.cssRules].map((frame) => (frame as CSSKeyframeRule).style.opacity);
-    });
-    expect(lift, "the arrive-lift keyframes are in the page's styles").toBeDefined();
-    expect(lift!.filter(Boolean), "arrive-lift moves the line without fading it").toEqual([]);
-    // The words are the line, read as one sentence.
-    await expect(heading(page)).toHaveAccessibleName(opening.headline);
+    await expect(passes(page).first()).toHaveCSS("animation-name", /arrive-drop/);
+    for (const words of [heading(page), page.locator(".opening__support"), page.locator(".site-header__name")]) await expect(words).toHaveCSS("animation-name", "none");
     await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
-    await expect(words.first()).toHaveCSS("opacity", "1");
     await context.close();
   });
 
@@ -360,7 +303,7 @@ test.describe("The arrival", () => {
     const opening_ = reduced.locator(".opening");
     await expectEndState(
       opening_,
-      () => opening_.locator(".opening__word, .opening__support, .opening__actions").evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).opacity))]),
+      () => opening_.locator(".opening__line, .opening__support").evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).opacity))]),
       ["1"],
     );
     await still.close();

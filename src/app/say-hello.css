@@ -1,13 +1,8 @@
 /*
- * Say hello, the closing scene of every page (docs/design/DESIGN.md "Say hello"), from the final prototype
- * (docs/review/2026-12-07-endings/final/hello). Each stage reads ScrollAssembly's --a, 0 to 1, as var(--a, 1), so
- * without script, before it runs and with reduced motion the scene is whole from the first frame.
+ * Say hello, the end of every page (docs/design/DESIGN.md "Say hello"): its box, its links and what they do under a
+ * pointer. How it stands on the page is ending.css's.
  */
 @layer site {
-  /* ---- Say hello: the closing scene ---- */
-
-  /* The glows' and the objects' values are the final prototype's (2026-12-07-endings/final/NOTES.md): text over the
- * brightest glow holds 9:1, and the objects' edges and brass 3:1. */
   .say-hello {
     position: relative;
     overflow: clip;
@@ -30,10 +25,6 @@
     margin: 0 0 22px;
   }
 
-  /* The only motion that runs on its own: each glow drifts over 19 to 29 s. Still with reduced motion. */
-}
-
-@layer site {
   .say-hello__scene {
     display: flex;
     flex-wrap: wrap;
@@ -41,15 +32,11 @@
     gap: 36px 72px;
   }
 
-  /* The email and Copy: the email rises in and its cobalt underline draws (--u). */
   .say-hello__mail {
-    --u: clamp(0, calc((var(--a, 1) - 0.3) / 0.6), 1);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 22px;
-    opacity: clamp(0, calc(var(--a, 1) * 3), 1);
-    transform: translateY(calc((1 - var(--a, 1)) * 16px));
   }
 
   .say-hello__address {
@@ -65,7 +52,6 @@
     letter-spacing: -0.022em;
     text-decoration: none;
     overflow-wrap: anywhere;
-    background: linear-gradient(var(--cobalt), var(--cobalt)) 0 100% / calc(var(--u) * 100%) max(1.5px, 0.045em) no-repeat;
     transition: color 0.2s ease;
   }
 
@@ -73,17 +59,13 @@
     border-radius: 4px;
   }
 
-  /* Résumé, GitHub and LinkedIn, each under its object, set down one by one (--l). */
+  /* Résumé, GitHub and LinkedIn. */
   .say-hello__things {
     display: flex;
     gap: 8px 16px;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .say-hello__things li {
-    --l: clamp(0, calc((var(--a, 1) - var(--k) * 0.2) / 0.5), 1);
   }
 
   .say-hello__thing {
@@ -99,7 +81,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* The word is centred under its object and its arrow hangs beside it, so the two share one axis. */
+  /* The arrow hangs beside its word. */
   .say-hello__word {
     position: relative;
     display: block;
@@ -108,7 +90,6 @@
     font-size: var(--type-hello);
     line-height: 1.1;
     letter-spacing: -0.01em;
-    opacity: clamp(0, calc(var(--l) * 2 - 0.4), 1);
   }
 
   .say-hello__arrow {

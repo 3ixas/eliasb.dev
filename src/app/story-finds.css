@@ -185,7 +185,7 @@
     mask-composite: intersect;
   }
   .essay .sf__items-all {
-    background: color-mix(in srgb, var(--ink) 22%, transparent);
+    background: color-mix(in srgb, var(--ink) 48%, transparent);
   }
   .essay .sf__items-lit {
     background: var(--cobalt);

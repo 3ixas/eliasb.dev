@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BEATS, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
+import { BEATS, MONTHS, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
 import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
 import { roleStories } from "../src/content/stretch/role-stories.ts";
 
@@ -25,6 +25,11 @@ for (const { name, from, left } of pathLines.filter(({ left }) => left !== undef
   assert.ok(pathLines[left].from < from, `${name} leaves a line that had begun`);
   assert.ok(Math.abs(placeOf(line(name), from) - placeOf(pathLines[left], from)) < 1e-9, `${name} starts on the line it leaves`);
 }
+
+for (const { dates } of Object.values(roleStories)) {
+  for (const [month] of dates.matchAll(/[A-Z][a-z]+(?= \d)/g)) assert.ok(MONTHS.includes(month), `The ruler prints months as the Role stories do (${month})`);
+}
+assert.ok(MONTHS.every((month) => month.length === 3), "and all in three letters");
 
 const now = monthOf(Date.now());
 assert.equal(width(now), pathLines.length, "Every line has its full place by now");

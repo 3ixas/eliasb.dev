@@ -48,7 +48,7 @@ export function ArchiveTimeline({ items }: { items: readonly ArchiveItem[] }) {
       {filtered && (
         <div className="archive__filters" role="group" aria-label={workArchive.filtersLabel}>
           {workArchive.filters.map((filter) => (
-            <button key={filter.label} type="button" className="pill pill--outline" aria-pressed={category === filter.category} onClick={() => setCategory(filter.category)}>
+            <button key={filter.label} type="button" className="key" aria-pressed={category === filter.category} onClick={() => setCategory(filter.category)}>
               {filter.label}
             </button>
           ))}

@@ -122,7 +122,7 @@
 
   /* ---- The header ---- */
 
-  /* It keeps its 68 px and hairline in the page; once script runs its bar is fixed over them, so fixing it moves nothing. */
+  /* In the page's flow, 69 px tall: it scrolls away with the page. */
   .site-header {
     position: relative;
     z-index: 50;
@@ -133,37 +133,9 @@
     line-height: 1.2;
   }
 
-  .site-header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--hair);
-  }
-
-  .site-header__bar,
-  .site-header__inner {
-    height: 68px;
-  }
-
-  :root[data-script] .site-header__bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    pointer-events: none;
-    transition: transform 0.34s var(--out);
-  }
-
-  :root[data-script] .site-header__inner > * {
-    pointer-events: auto;
-  }
-
   .site-header__inner {
     display: flex;
+    height: 68px;
     align-items: center;
     gap: 6px;
   }
@@ -186,47 +158,6 @@
     white-space: nowrap;
   }
 
-  .site-header__tools {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    margin-left: auto;
-    margin-right: -4px;
-    padding: 0 4px;
-    border-radius: 999px;
-  }
-
-  /* Once the page moves under it, the name and the tools each sit on a paper pill, and the greeting steps away. */
-  .site-header__name,
-  .site-header__tools {
-    transition:
-      background-color 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
-    background-color: var(--paper);
-    box-shadow:
-      0 0 0 1px var(--hair),
-      0 12px 26px -14px rgb(0 0 0 / 0.5);
-  }
-
-  .site-header[data-scrolled] .greeting {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  /* Away on the way down and while the held scene holds; back while the menu is open or anything in the bar has focus. */
-  .site-header[data-away] .site-header__bar,
-  :root[data-held] .site-header__bar {
-    transform: translateY(-110%);
-  }
-
-  .site-header .site-header__bar:focus-within,
-  .site-header:has(.site-nav[data-open]) .site-header__bar {
-    transform: none;
-  }
-
   .site-nav ul {
     display: flex;
     gap: 2px;
@@ -236,45 +167,12 @@
   }
 
   .site-nav a {
-    position: relative;
-    display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 999px;
-    color: var(--muted);
     text-decoration: none;
     white-space: nowrap;
-    transition:
-      color 150ms var(--out),
-      background-color 150ms var(--out);
   }
 
-  /* Just above the menu, the five links are the row's tightest fit: they close up so the Eclipse stays inside the gutter. */
-  @media (min-width: 900px) and (max-width: 1023px) {
-    .site-nav a {
-      padding: 0 6px;
-    }
-  }
-
-  .site-nav a[aria-current] {
-    color: var(--ink);
-  }
-
-  /* The section being read: a cobalt dot under its link. */
-  .site-nav a[aria-current]::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 5px;
-    width: 4px;
-    height: 4px;
-    margin-left: -2px;
-    border-radius: 50%;
-    background: var(--cobalt);
-  }
-
-  /* The menu and the Eclipse: 44 px, with no ground of their own at rest. */
+  /* The Eclipse: 44 px, with no ground of its own at rest. */
   .theme-control {
     position: relative;
     display: inline-grid;
@@ -333,22 +231,13 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :is(.menu-button, .theme-control):active {
+    :is(.theme-control):active {
       transform: scale(0.97);
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .site-nav a:hover {
-      color: var(--ink);
-      background-color: var(--tint);
-    }
-
-    /* The Eclipse takes the accent and turns a little: the sun forwards, the moon back. */
-    .theme-control:hover {
-      color: var(--cobalt);
-    }
-
+    /* The Eclipse turns a little, and takes the accent (shared.css): the sun forwards, the moon back. */
     .theme-control:hover svg {
       rotate: calc(22.5deg - 36.5deg * var(--dark));
     }
@@ -594,147 +483,15 @@
     color: var(--page);
   }
 
-  /* ---- Under 900 px: the links behind the page's miniature ---- */
-
   @media (max-width: 899px) {
-    :root[data-script] .site-nav {
-      display: none;
-      position: absolute;
-      top: 62px;
-      right: var(--gutter);
-      width: min(340px, calc(100vw - 2 * var(--gutter)));
-      /* On a short screen (a phone on its side, a zoomed window) the rows scroll within the menu, so each stays in reach. */
-      max-height: calc(100dvh - 62px - 12px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 8px;
-      border-radius: 24px;
-      background-color: var(--paper);
-      box-shadow:
-        0 0 0 1px var(--hair),
-        0 28px 56px -24px rgb(0 0 0 / 0.55),
-        0 2px 8px rgb(0 0 0 / 0.08);
-    }
-
-    :root[data-script] .site-nav[data-open] {
-      display: block;
-    }
-
-    :root[data-script] .site-nav ul {
-      flex-direction: column;
-      gap: 0;
-    }
-
-    /* Each section a row, with its small drawing. */
-    :root[data-script] .site-nav a {
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1fr);
-      gap: 16px;
-      width: 100%;
-      min-height: 56px;
-      padding: 0 14px 0 10px;
-      border-radius: 16px;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-optical-sizing: auto;
-      font-size: var(--type-hello);
-    }
-
-    :root[data-script] .site-nav a[aria-current] {
-      color: var(--cobalt);
-    }
-
-    :root[data-script] .site-nav a[aria-current]::after {
-      left: auto;
-      right: 16px;
-      bottom: auto;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      margin: -3px 0 0;
-    }
-
     .greeting {
       padding: 0 6px;
     }
-
-    /* Without script there is no menu: the links wrap onto a row of their own under the name. */
-    :root:not([data-script]) :is(.site-header, .site-header__bar, .site-header__inner) {
-      height: auto;
-    }
-
-    :root:not([data-script]) .site-header__inner {
-      flex-wrap: wrap;
-      min-height: 68px;
-    }
-
-    :root:not([data-script]) .site-header__tools {
-      flex: 1 0 100%;
-      min-width: 0;
-      margin-left: 0;
-    }
-
-    :root:not([data-script]) .site-nav {
-      flex: 1;
-      min-width: 0;
-    }
-
-    :root:not([data-script]) .site-nav ul {
-      flex-wrap: wrap;
-    }
-  }
-
-  /* The sections unfold from the miniature, and each row's drawing comes together. */
-  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-    :root[data-script] .site-nav[data-open] {
-      transform-origin: calc(100% - 66px) 0;
-      animation: menu-unfold 0.3s var(--out);
-    }
-
-    :root[data-script] .site-nav[data-open] .mark {
-      animation: menu-piece 0.36s var(--out) backwards;
-      animation-delay: calc(60ms + var(--r, 0) * 45ms);
-    }
-
-    .site-nav li:nth-child(2) {
-      --r: 1;
-    }
-
-    .site-nav li:nth-child(3) {
-      --r: 2;
-    }
-
-    .site-nav li:nth-child(4) {
-      --r: 3;
-    }
-
-    .site-nav li:nth-child(5) {
-      --r: 4;
-    }
-  }
-}
-
-@keyframes menu-unfold {
-  from {
-    opacity: 0;
-    transform: scale(0.96) translateY(-6px);
-    clip-path: inset(0 0 70% 0 round 24px);
-  }
-
-  to {
-    clip-path: inset(0 round 24px);
-  }
-}
-
-@keyframes menu-piece {
-  from {
-    opacity: 0;
-    transform: translateY(-5px) scale(0.85);
   }
 }
 
 @layer site {
-  /* Under 420 px the header tightens, so the name, the greeting and both tools keep one row. */
+  /* Under 420 px the header tightens, so the name and the links keep one row. */
   @media (max-width: 420px) {
     .site-header__inner {
       gap: 2px;
@@ -771,7 +528,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .site-header__bar,
     .eclipse__disc,
     .eclipse__shadow,
     .eclipse__rays,
@@ -787,19 +543,9 @@
   }
 
   @media (forced-colors: active) {
-    .site-header::after {
-      forced-color-adjust: none;
-      background: CanvasText;
-    }
-
-    /* Resting outlines for the pills and the open menu, at no specificity, so the focus ring always wins over them. */
-    :where(.site-header[data-scrolled] :is(.site-header__name, .site-header__tools), .greeting__time > span, :root[data-script] .site-nav[data-open]) {
+    /* A resting outline for the pill of London's time, at no specificity, so the focus ring always wins over it. */
+    :where(.greeting__time > span) {
       outline: 1px solid CanvasText;
-    }
-
-    .site-nav a[aria-current]::after {
-      forced-color-adjust: none;
-      background: Highlight;
     }
 
     .copy-button[data-copied] {

@@ -11,9 +11,9 @@ test.beforeEach(({ page, browserName }) => {
 });
 
 test("opening a dialog does not move the column", async ({ page }) => {
-  await page.goto("/things-i-make/argus-risk");
+  await page.goto("/work/bnp-paribas");
   const before = await column(page);
-  const button = page.locator(".scene--shot .zoom").first();
+  const button = page.locator(".tp__paper .zoom").first();
   await expect.poll(() => button.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
   await button.click();
   await expect(page.locator(".zoom__dialog").first()).toBeVisible();

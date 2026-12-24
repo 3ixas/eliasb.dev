@@ -10,10 +10,28 @@ type Range = { id: string; min?: number; step: number; valueText: string; onChan
  * numeral at each of `marks`, and a brass slide at `value`. With `range` it is set by hand and by keys; without, it only
  * reads. `children` are laid on the steel, under the slide (a Pomodoro's hairline). Styles in case-calm.css.
  */
-export function Steel({ max, every, mid, marks, value, numeral = String, range, children }: { max: number; every: number; mid: number; marks: readonly number[]; value: number; numeral?: (mark: number) => string; range?: Range; children?: ReactNode }) {
+export function Steel({
+  max,
+  every,
+  mid,
+  marks,
+  value,
+  numeral = String,
+  range,
+  children,
+}: {
+  max: number;
+  every: number;
+  mid: number;
+  marks: readonly number[];
+  value: number;
+  numeral?: (mark: number) => string;
+  range?: Range;
+  children?: ReactNode;
+}) {
   const steps = Array.from({ length: Math.round(max / every) + 1 }, (_, k) => k * every);
   return (
-    <div className="case-steel">
+    <div className="case-steel" style={style({ "--v": Math.min(1, value / max) })}>
       <svg className="case-steel__ticks" viewBox="0 0 1000 13" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <g stroke="#2c3035" strokeWidth="1.2" vectorEffect="non-scaling-stroke">
           {steps.map((at) => (
@@ -30,7 +48,7 @@ export function Steel({ max, every, mid, marks, value, numeral = String, range, 
       </div>
       {children}
       <div className="case-steel__track" aria-hidden="true">
-        <span className="case-steel__slide" style={style({ "--v": Math.min(1, value / max) })}>
+        <span className="case-steel__slide">
           <i />
         </span>
       </div>

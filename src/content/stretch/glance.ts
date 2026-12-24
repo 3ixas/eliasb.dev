@@ -1,5 +1,5 @@
 /*
- * The site for a glance (docs/design/DESIGN.md "Read at a glance"),: each story's results first,
+ * The site for a glance (docs/design/DESIGN.md "Read at a glance"): each story's results first,
  * and the short form of any words longer than a visitor skimming will read. A story keeps its full words in its own
  * module, which `main`'s page still shows. Copy is from docs/content/redesign-copy.md ("At a glance"); verify:copy
  * checks it, and that every short form still has long words to stand for. The **starred** words are the one thing in their
@@ -15,8 +15,8 @@ type Glance<Section extends string> = { lede: string; sections: Partial<Record<S
 /** A result: its figure, and what it is of. */
 export type Result = { value: string; label: string };
 
-/** The homepage's words: the line under the opening's, each job's result in a line, the one habit whose
- * note is long, and what he wants to get better at next, in Where I'm headed's order: the path has told what he has done. */
+/** The homepage's words: the line under the opening's, each job's result in a line, and the one
+ * habit whose note is long. */
 export const homeGlance = {
   support: "I started coding in early 2024. **Now I’m the team’s only C# engineer.**",
   results: {
@@ -24,11 +24,6 @@ export const homeGlance = {
     joveen: "Cut a key API from 520 ms to 230 ms",
     optegra: "Took the Core Web Vitals pass rate from 62% to 88%",
   },
-  headed: [
-    { title: "Get closer to users.", text: "So I know what’s worth building." },
-    { title: "Go deeper into what I build.", text: "So people can rely on it." },
-    { title: "Take things all the way.", text: "From first idea to how they get used." },
-  ],
   ship: { before: "The new path into live pricing sits behind a flag that ", after: "." },
 } as const;
 

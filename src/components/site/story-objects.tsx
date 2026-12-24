@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import { RunAgain, BnpEngine } from "@/components/site/bnp-engine";
 import { PlotterSheet } from "@/components/site/deferred-objects";
 import { FlagSwitch } from "@/components/site/story-deferred";
@@ -75,7 +76,9 @@ export function TakenPrint() {
           <ellipse cx="-3.4" cy="-3.8" rx="3.4" ry="2.4" fill="#fff" opacity=".75" transform="rotate(-30 -3.4 -3.8)" />
         </svg>
       </div>
-      <figcaption className="tp__cap">{certificate.caption}</figcaption>
+      <figcaption className="tp__cap">
+        <DotLine facts={certificate.caption} />
+      </figcaption>
     </figure>
   );
 }

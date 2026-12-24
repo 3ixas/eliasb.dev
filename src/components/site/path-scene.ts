@@ -1,4 +1,4 @@
-import { ease, placeOf, width, type Shot } from "@/components/site/path-model";
+import { ease, MONTHS, placeOf, width, type Shot } from "@/components/site/path-model";
 import type { PathKind, PathLine } from "@/content/stretch/path-copy";
 
 /** The page's colours, and the family its small words are set in. */
@@ -114,7 +114,6 @@ function fillRibbons(g: CanvasRenderingContext2D, runs: readonly Bead[][], edge:
   }
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
 const yearOf = (month: number) => 2021 + Math.floor((month + 8) / 12);
 
 /**

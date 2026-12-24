@@ -3,11 +3,8 @@
  * (take-d/take.css): Threshold, Argus Risk and Flowtime as plates D to F in the gallery's run (plates.css), then the other
  * projects as rows and the archive link. Each picture reads --a, --p and --rv as Work's do; Threshold's plate also reads
  * its link's step (`data-step`, things-plates.tsx). Without script, before it runs and with reduced motion, each picture
- * shows its end: the whole link and the answer in the jar, the ticks as first priced, the dial at 38 minutes. The jar,
- * the ticks and the dial are drawn in things-objects.css; this places them in the plates.
+ * shows its end: the whole link and the answer in the jar, the ticks as first priced, the dial at 38 minutes.
  */
-
-@import "./things-objects.css";
 
 @layer site {
   .things .section-heading {
@@ -112,38 +109,6 @@
     transform: translateY(calc((1 - var(--k0)) * 30px)) rotate(calc((1 - var(--k0)) * -1.6deg));
   }
 
-  /* The jar (things-objects.css) stands in the picture's corner; its fills drop in at the answer. */
-  .plate__pic .jar {
-    position: absolute;
-    right: 7%;
-    top: 27%;
-    bottom: 10%;
-    z-index: 2;
-    width: 14%;
-  }
-  .plate__pic .jar__fill {
-    opacity: 0;
-    transform: translateY(-140%);
-    transition:
-      transform 0.2s ease,
-      opacity 0.15s ease;
-  }
-  .plate--d[data-step="2"] .jar__fill {
-    opacity: 1;
-    transform: none;
-    transition:
-      transform 0.7s var(--spring),
-      opacity 0.2s ease;
-    transition-delay: calc(0.3s + var(--k) * 0.55s);
-  }
-  .plate__pic--threshold[data-asm-state="assembling"] .jar__glass {
-    clip-path: inset(calc((1 - var(--j1)) * 100%) -4px -4px);
-  }
-  .plate__pic--threshold[data-asm-state="assembling"] .jar__lid {
-    opacity: var(--j2);
-    transform: translateY(calc((1 - var(--j2)) * -20px)) rotate(calc((1 - var(--j2)) * -9deg));
-  }
-
   /* ---- Argus Risk: price ticks hang on the stream with what they priced, and age ---- */
 
   .plate__pic--argus[data-asm-state="assembling"] {
@@ -192,16 +157,6 @@
   .plate__pic--flowtime[data-asm-state="assembling"] {
     opacity: var(--k0);
   }
-  .plate__pic .dial {
-    position: absolute;
-    right: 5%;
-    bottom: 5%;
-    z-index: 1;
-    width: 33%;
-  }
-  .plate__pic--flowtime[data-asm-state="assembling"] .dial {
-    opacity: clamp(0, calc((var(--a, 1) - 0.15) / 0.3), 1);
-  }
   .flow__range {
     --track: linear-gradient(90deg, var(--fillc) var(--fill), var(--trackc) var(--fill));
     --fillc: light-dark(#a5694c, #c0876a);
@@ -244,41 +199,6 @@
 
   /* ---- The objects: each turns its picture the way its subject would, and stirs as the picture comes whole ---- */
 
-  [data-obj="key"] {
-    --hint: hint-turn;
-  }
-  [data-obj="hourglass"] {
-    --hint: hint-tip;
-  }
-  [data-obj="tomato"] {
-    --hint: hint-wobble;
-  }
-  /* The object leans at rest (--r) and turns as its picture does; the round button stays square on, so its ring is round
-   the object and not round a tilted box. */
-  .handle:is([data-obj="key"], [data-obj="hourglass"], [data-obj="tomato"]) {
-    transform: none;
-  }
-}
-@keyframes hint-turn {
-  45% {
-    transform: rotate(38deg);
-  }
-}
-@keyframes hint-tip {
-  from {
-    transform: rotate(-180deg);
-  }
-}
-@keyframes hint-wobble {
-  20% {
-    transform: rotate(-14deg);
-  }
-  45% {
-    transform: rotate(11deg);
-  }
-  70% {
-    transform: rotate(-5deg);
-  }
 }
 @layer site {
   /* ---- The other projects: bordered paper strips with a 60 × 40 px thumbnail, drawn in as they arrive ---- */
@@ -385,30 +305,11 @@
     .plate--f .plate__text > :not(.plate__name) {
       max-width: 85%;
     }
-    .plate__pic .jar {
-      right: 6%;
-      top: 24%;
-      bottom: 15%;
-      width: 20%;
-    }
-    .jar__lid {
-      height: 10px;
-    }
     .stream {
       inset: 45% 4% 9%;
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       align-content: start;
-    }
-    .tag__ring {
-      width: 16px;
-      height: 16px;
-    }
-    .tag__dot {
-      display: none;
-    }
-    .tag__age {
-      flex-basis: 100%;
     }
     .stream__src {
       grid-area: 2 / 1;
@@ -420,9 +321,6 @@
     .plate__pic--argus .handle[aria-expanded="false"] {
       --x: calc(100% - 60px) !important;
       --y: calc(100% - 58px) !important;
-    }
-    .plate__pic--flowtime .dial {
-      bottom: 17%;
     }
     .things__rows .row {
       grid-template-columns: 60px minmax(0, 1fr) auto;
@@ -454,8 +352,7 @@
 
   /* Reduced motion: the jar, the tags and the link change at once, and a key keeps its place when pressed. */
   @media (prefers-reduced-motion: reduce) {
-    .key,
-    .plate--d[data-step] .jar__fill {
+    .key {
       transition: none;
     }
     .key:active {
@@ -465,7 +362,7 @@
   /* With motion, the newest part of the link is lit a moment, and a new tick runs in along the stream. */
 }
 @layer site {
-  /* Forced colours: the assembly's pieces step aside (the objects' own colours are things-objects.css); the slider keeps
+  /* Forced colours: the assembly's pieces step aside; the slider keeps
    its parts apart in the system's colours; the pressed key and the parts to come stay distinct. */
   @media (forced-colors: active) {
     .stream::before {

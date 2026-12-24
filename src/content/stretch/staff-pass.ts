@@ -73,21 +73,14 @@ export const unbrokenEnds = (dates: string) => dates.replace(/ (?=\d)/g, "\u00a0
 /** What a pass says its status is: "Valid · present" while the job is current, otherwise "Returned". */
 export const passStatus = (state: PassState) => (state === "current" ? currentPassStatus : "Returned");
 
-/** How many things there are to find on the site: a pass's back has a socket for each. */
-export const findCount = 7;
-
 /** A pass's dates as its two ends, as its back prints them under the holes: "Jul 2025 – now" is "Jul 2025" and "now". */
 export const dateEnds = (dates: string): readonly [string, string] => {
   const [from = "", to = ""] = dates.split(/\s+–\s+/);
   return [from, to];
 };
 
-/**
- * What a pass's back holds, for assistive technology (its description): from its dates, and how many things are found.
- * The calm climb's back is the punch card alone, so its description says nothing of finds.
- */
-export const passBackNote = (from: string, to: string, found?: number | string) =>
-  `On its back: a hole punched for each month, ${from} to ${to}${found === undefined ? "." : `, and sockets for the ${findCount} things to find on this site, ${found} found.`}`;
+/** What a pass's back holds, for assistive technology (its description). */
+export const passBackNote = (from: string, to: string) => `On its back: a hole punched for each month, ${from} to ${to}.`;
 
 /** The years a role spans, each with which of its twelve months were worked: a pass's punch card, a row a year. */
 export function punchedYears(first: number, last: number): { year: number; worked: boolean[] }[] {

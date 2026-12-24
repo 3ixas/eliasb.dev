@@ -1,11 +1,7 @@
 /*
- * The parts every page shares (docs/design/DESIGN.md "Layout", "Controls" and "Motion"): the page frame and section
- * rhythm, the lit surface the next-page panel and the certificate's mat wear, one set of controls, the figures that
- * grow and roll into view, and the hanging pass's rail. Values are DESIGN.md's; tokens.css holds the colours, type and
- * curves.
- *
- * A panel sets --field and --panel-ink for everything inside it, and --line, the ink at 30%, for its outlines. On the
- * page they fall back to the page's own ink and hairline, so a control means the same thing anywhere.
+ * The parts every page shares (docs/design/DESIGN.md "Layout" and "Controls"): the page frame and section rhythm, the
+ * next page's panel, one set of controls, and the hanging pass's rail. Values are DESIGN.md's; tokens.css holds the
+ * colours, type and curves, and shared.css what no page may draw another way.
  */
 @layer site {
   /* ---- Layout ---- */
@@ -21,82 +17,24 @@
     padding-top: var(--section-gap);
   }
 
-  /* ---- The surface (#458, #476) ---- */
-
-  /*
- * Every panel and card is lit from above, in both themes. Its edges catch the light, a highlight along the top inside
- * and a shade along the bottom, over an exact 1 px edge (in light its own ink; in dark a faint white rim, so a field
- * with dark ink keeps its edge on the dark page); its field is a touch lighter at the top and deeper at the foot; and
- * it sits on the page with a close contact shadow and a soft, wide one tinted by its own field, so a green panel casts
- * green, not grey. In dark the shadows are black and deeper, and nothing glows in its own colour (#493).
- *
- * Whatever wears it tunes the knobs, never the shadows: --rim (the dark rim), --edge (the light one), --cast (the tinted
- * shadow), --lit and --foot (the field at its top and foot).
- */
-  .surface {
-    --field: var(--paper);
-    --panel-ink: var(--ink);
-    --rim: rgb(255 255 255 / 0.16);
-    --edge: color-mix(in srgb, var(--panel-ink) 14%, transparent);
-    --cast: light-dark(color-mix(in srgb, var(--field) 42%, transparent), rgb(0 0 0 / 0.55));
-    --lit: light-dark(color-mix(in srgb, var(--field), #fff 5%), color-mix(in srgb, var(--field), #fff 7%));
-    --foot: color-mix(in srgb, var(--field), #000 8%);
-    position: relative;
-    isolation: isolate;
-    background-color: var(--field);
-    background-image: linear-gradient(180deg, var(--lit) 0%, var(--field) 55%, var(--foot) 100%);
-    color: var(--panel-ink);
-    box-shadow:
-      0 1px 2px light-dark(rgb(20 20 18 / 0.08), rgb(0 0 0 / 0.5)),
-      0 6px 14px -6px var(--cast),
-      0 28px 56px -28px var(--cast);
-  }
-
-  /* The edges sit over whatever fills the surface, so an image to its edge still has them. */
-  .surface::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow:
-      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.3)),
-      inset 0 -1px 0 rgb(0 0 0 / 0.14),
-      inset 0 0 0 1px light-dark(var(--edge), var(--rim));
-    pointer-events: none;
-  }
-
-  /* ---- The panel: a surface in a panel's shape (the next page at a long-form page's end) ---- */
+  /* ---- The next page's panel: a field in its page's colour, a touch lighter at the top ---- */
 
   .panel {
-    --line: color-mix(in srgb, var(--panel-ink) 30%, transparent);
+    --field: var(--paper);
+    --panel-ink: var(--ink);
+    --foot: color-mix(in srgb, var(--field), #000 8%);
     overflow: hidden;
-    padding: 44px;
-    border-radius: 28px;
+    background-color: var(--field);
+    background-image: linear-gradient(180deg, light-dark(color-mix(in srgb, var(--field), #fff 5%), color-mix(in srgb, var(--field), #fff 7%)) 0%, var(--field) 55%, var(--foot) 100%);
+    color: var(--panel-ink);
   }
-
-  /* ---- A surface's kinds (after the panel, so paper's --line wins over the panel's) ---- */
-
-  /*
- * A field whose ink is darker than it (panelSurface marks it) is a bright field: never deepened at its foot, where its text
- * would fall under AA (BNP Paribas: 4.46:1), and given a stronger dark rim, since a faint one vanishes on it.
- */
-  .surface--bright {
+  /* A field whose ink is darker than it is never deepened at its foot, where its words would fall under AA. */
+  .panel--bright {
     --foot: var(--field);
-    --rim: rgb(255 255 255 / 0.42);
-  }
-
-  /* A surface that follows the theme: paper, its edge the page's hairline in both themes and its shadow neutral, not paper-white. */
-  .surface--paper {
-    --line: var(--hair);
-    --edge: var(--hair);
-    --rim: var(--hair);
-    --cast: light-dark(rgb(20 20 18 / 0.12), rgb(0 0 0 / 0.55));
-    --foot: light-dark(color-mix(in srgb, var(--field), #000 3%), color-mix(in srgb, var(--field), #000 8%));
   }
 
   /* ---- Controls ---- */
 
-  .pill,
   .button {
     display: inline-flex;
     align-items: center;
@@ -106,7 +44,6 @@
     max-width: 100%;
     padding: 12px 20px;
     border: 0;
-    border-radius: 999px;
     font-family: var(--sans);
     font-size: var(--type-ui);
     font-weight: 500;
@@ -120,18 +57,6 @@
       transform 150ms var(--out),
       background-color 200ms var(--out),
       color 200ms var(--out);
-  }
-
-  /* In a field: its ink as the fill and its field as the text; on the page, ink on the page. */
-  .pill {
-    background: var(--panel-ink, var(--ink));
-    color: var(--field, var(--page));
-  }
-
-  .pill--outline {
-    background: transparent;
-    color: var(--panel-ink, var(--ink));
-    box-shadow: inset 0 0 0 1px var(--line, var(--hair));
   }
 
   /* On the page: an ink outline that fills with ink. */
@@ -168,7 +93,6 @@
     transition: transform 200ms var(--out);
   }
 
-  .pill .arrow,
   .button .arrow {
     margin-left: 0;
   }
@@ -222,28 +146,19 @@
   }
 
   /* One ring: 2 px cobalt at 3 px offset. */
-  :where(.pill, .button, .text-link, .row):focus-visible {
+  :where(.button, .text-link, .row):focus-visible {
     outline: 2px solid var(--ring, var(--cobalt));
     outline-offset: 3px;
   }
 
   /* Hover is feedback for a hovering fine pointer only: it never sticks after a tap. Arrows move 4 px. */
   @media (hover: hover) and (pointer: fine) {
-    :is(.pill, .button, .text-link, .row):hover .arrow {
+    :is(.button, .text-link, .row):hover .arrow {
       transform: translateX(4px);
     }
 
-    :is(.pill, .button, .text-link, .row):hover .arrow--out {
+    :is(.button, .text-link, .row):hover .arrow--out {
       transform: translate(3px, -3px);
-    }
-
-    .pill--outline:hover {
-      background: color-mix(in srgb, var(--panel-ink, var(--ink)) 10%, transparent);
-    }
-
-    .button:hover {
-      background: var(--ink);
-      color: var(--page);
     }
 
     .text-link:hover {
@@ -256,125 +171,13 @@
   }
 
   /* Press: 0.97 over 150 ms, released from wherever it has reached. */
-  .pill:active,
   .button:active {
     transform: scale(0.97);
-  }
-
-  /* ---- Figures arriving ---- */
-
-  /*
- * A figure arms only when it starts below the fold (components/parts/on-view.tsx sets data-armed), and is let go once,
- * when it is 15% into the viewport. The server, a browser without script, a visitor who prefers reduced motion and
- * anything already in view get the finished state, so nothing is ever held back.
- */
-  /* Bars to scale grow from their left edge, the after bar 300 ms behind the before. */
-  [data-grow] .bar {
-    transform-origin: left center;
-    transition: transform 1s var(--out) 150ms;
-  }
-
-  [data-grow] .bar--after {
-    transition-delay: 450ms;
-  }
-
-  [data-grow][data-armed] .bar {
-    transform: scaleX(0);
-  }
-
-  /*
- * Arming is instant: only the release is a transition. Otherwise the arm itself starts one towards zero, and a release
- * inside its delay reverses it, which the browser shortens to nothing.
- */
-  [data-grow][data-armed] :is(.bar, .measure--days i, .measure--minutes i) {
-    transition-property: none;
-  }
-
-  /* ---- Rolling figures (#456) ---- */
-
-  /*
- * A figure that rolls (components/parts/on-view.tsx `Count`): each digit is a strip of 0 to 9, a line and a gap apart
- * (--roll-step; the gap is wider than the fade, so no neighbour shows at rest), seen through a window a line tall that
- * fades at its top and bottom, so the digits passing it read as a roll. The strip
- * stands at its digit (`--to`); armed below the fold it stands at the start's (`--from`) and the digits the start does
- * not reach are unseen. Arming is instant; the release rolls every digit together over 1.2 s.
- */
-  .roll__face {
-    --roll-step: calc(1lh + 0.4em);
-    display: inline-flex;
-    font-variant-numeric: lining-nums tabular-nums;
-    user-select: none;
-  }
-
-  .roll__face > span {
-    display: block;
-    height: 1lh;
-    white-space: pre;
-    transition: opacity 600ms var(--out);
-  }
-
-  .roll__face > .roll__digit {
-    height: calc(1lh + 0.3em);
-    margin-block: -0.15em;
-    padding-block: 0.15em;
-    overflow: hidden;
-    mask-image: linear-gradient(transparent, #000 0.15em, #000 calc(100% - 0.15em), transparent);
-  }
-
-  .roll__strip {
-    display: block;
-    transform: translateY(calc(var(--to) * -1 * var(--roll-step)));
-    transition: transform 1.2s var(--out);
-  }
-
-  .roll__strip > span {
-    display: block;
-    height: 1lh;
-    margin-bottom: calc(var(--roll-step) - 1lh);
-  }
-
-  [data-armed] .roll__strip {
-    transform: translateY(calc(var(--from) * -1 * var(--roll-step)));
-  }
-
-  [data-armed] .roll__face > [data-lead] {
-    opacity: 0;
-  }
-
-  [data-armed] :is(.roll__strip, .roll__face > span) {
-    transition-property: none;
-  }
-
-  /* ---- Comparisons in their own units (#456) ---- */
-
-  /*
- * Every comparison is drawn in its unit by components/parts/measure.tsx. Whatever holds one sets --soft (before) and
- * --solid (after), and may set --thin and --thick, the before and after weights. A bar (`.bar`, with --share, its
- * length as a share of the pair's scale) draws a latency, a rate or a change; working days are squares; minutes are
- * ticks.
- */
-  .bar {
-    display: block;
-    width: calc(var(--share) * 100%);
-    height: var(--thin, 6px);
-    border-radius: calc(var(--thin, 6px) / 2);
-    background: var(--soft);
-  }
-
-  .bar--after {
-    height: var(--thick, 12px);
-    border-radius: calc(var(--thick, 12px) / 2);
-    background: var(--solid);
   }
 
   /* ---- Phone ---- */
 
   @media (max-width: 719.98px) {
-    .panel {
-      padding: 26px 22px;
-      border-radius: 22px;
-    }
-
     .row {
       grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -386,7 +189,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pill:active,
     .button:active {
       transform: none;
     }
@@ -423,47 +225,19 @@
     }
   }
 
-  /* Forced colours keep the data: before in the text colour, after in the highlight, the scales in grey (R-29). Shadows are dropped there, so a surface keeps its edge as an outline. */
+  /* Forced colours drop fields and shadows, so the panel and a button keep their edges as lines. */
   @media (forced-colors: active) {
-    .surface {
+    .panel {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
 
-    /* The inset box-shadow edge is dropped here, so a pill or button keeps its edge as a real border. */
-    .pill,
     .button {
       border: 1px solid ButtonText;
     }
 
     .pass-rail {
       border-color: CanvasText;
-    }
-
-    .bar,
-    .measure {
-      forced-color-adjust: none;
-    }
-
-    .bar {
-      background: CanvasText;
-    }
-
-    .bar--after {
-      background: Highlight;
-    }
-  }
-
-  /* A printed page has no viewport to arrive in. */
-  @media print {
-    [data-armed],
-    [data-armed] :is(.bar, .measure--days i, .measure--minutes i, .roll__face > span) {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
-    [data-armed] .roll__strip {
-      transform: translateY(calc(var(--to) * -1 * var(--roll-step))) !important;
     }
   }
 }

@@ -22,7 +22,7 @@ import { calculateUpfront } from "../src/content/stretch/threshold-calculator.ts
 import { filmLine } from "../src/content/stretch/film-line.ts";
 import { habits, howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
-import { shownSource, work } from "../src/content/stretch/work.ts";
+import { work } from "../src/content/stretch/work.ts";
 import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { resumeCopy, resumeSheet, resumeText } from "../src/content/resume.ts";
@@ -85,7 +85,9 @@ const studyWords = Object.values(caseStudies).map(({ description, stack, note, s
   sections: Object.values(sections).map(({ heading, paragraphs, points }) => ({ heading, paragraphs, points })),
   prd,
 }));
-const studyMeta = Object.keys(caseStudies).map((slug) => projects.find((project) => project.slug === slug)).map(({ type, year }) => `${type} · ${year}`);
+const studyMeta = Object.keys(caseStudies)
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .map(({ type, year }) => `${type} · ${year}`);
 const { threshold: thresholdPicture, "argus-risk": argusPicture, flowtime: flowtimePicture } = caseStudyPictures;
 // The calculator's words; its months are said through `months`, built below.
 const calculatorWords = Object.fromEntries(Object.entries(thresholdPicture.calculator).filter(([, value]) => typeof value !== "function"));
@@ -93,14 +95,27 @@ const pictureWords = {
   threshold: {
     calculator: calculatorWords,
     box: { look: thresholdPicture.box.look, back: thresholdPicture.box.back, heading: thresholdPicture.box.heading, keys: thresholdPicture.box.keys },
-    totals: { caption: thresholdPicture.totals.caption, piles: thresholdPicture.totals.piles.map(({ label, rows }) => [label, rows.map((row) => row.label)]), description: thresholdPicture.totals.description },
+    totals: {
+      caption: thresholdPicture.totals.caption,
+      piles: thresholdPicture.totals.piles.map(({ label, rows }) => [label, rows.map((row) => row.label)]),
+      description: thresholdPicture.totals.description,
+    },
     deposit: thresholdPicture.finds.deposit.said,
     link: thresholdLinkCopy,
   },
   argus: {
     object: argusPicture.object,
     heading: argusPicture.back.heading,
-    figure: [argusProvenanceCopy.label, argusProvenanceCopy.from, argusProvenanceCopy.topic, argusProvenanceCopy.age, argusProvenanceCopy.stale, argusProvenanceCopy.newEvent, argusProvenanceCopy.caption, argusProvenanceCopy.description],
+    figure: [
+      argusProvenanceCopy.label,
+      argusProvenanceCopy.from,
+      argusProvenanceCopy.topic,
+      argusProvenanceCopy.age,
+      argusProvenanceCopy.stale,
+      argusProvenanceCopy.newEvent,
+      argusProvenanceCopy.caption,
+      argusProvenanceCopy.description,
+    ],
     shot: { alt: caseStudies["argus-risk"].sections.decisions.figure.alt, caption: caseStudies["argus-risk"].sections.decisions.figure.caption },
   },
   flowtime: {
@@ -120,7 +135,13 @@ export const copySurfaces = {
   "Site-wide": {
     on: true,
     modules: { titleHome, description, menu, header, greeting, notFound, larger: siteCopy.larger },
-    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), siteCopy.larger.name("{its description}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
+    built: [
+      siteCopy.title("{Page}"),
+      header.londonTime("{14:28}"),
+      siteCopy.newTab("{host label}"),
+      siteCopy.larger.name("{its description}"),
+      passName("bnp-paribas"),
+      passBackNote("{Jul 2025}", "{now}"),
       objectName("{subject}", false),
       objectName("{subject}", true),
       notFound.passName("{address}"),
@@ -136,8 +157,6 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/site-header.tsx",
-      "src/components/site/header-bar.tsx",
-      "src/components/site/section-links.tsx",
       "src/components/site/site-greeting.tsx",
       "src/components/site/greeting-scene.tsx",
       "src/components/site/eclipse-toggle.tsx",
@@ -198,24 +217,22 @@ export const copySurfaces = {
     ],
     files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx"],
   },
-  // Take D 6: Where I'm headed, whose ends light its strands, and the four habits as notes on the pictures that prove them.
+  // Where I'm headed, and the four habits as notes on the pictures that prove them.
   "Where I’m headed and the four habits": {
     on: true,
     modules: {
-      headed: { heading: headed.heading, line: headed.line, nouns: headed.nouns, ends: headed.ends },
-      strands: headed.bars.map(({ title, soFar }) => [title, soFar.text]),
+      headed: { heading: headed.heading, line: headed.line, intro: headed.intro, towards: headed.towards.map(({ aim, rest }) => `**${aim}**${rest}`) },
       habits: habits.map(({ habit, note }) => [habit, note]),
       flag: howIWork.flag,
       pencil: howIWork.pencil.name,
     },
     built: [
-      ...headed.bars.map(({ source }) => shownSource(source).link.label),
       `${howIWork.prd.title}, ${shortPrdDate(caseStudies.threshold.prd.date)}`,
       howIWork.pencil.said("{quote}", "{16 April 2026}"),
     ],
     files: [
       "src/components/site/where-im-headed.tsx",
-      "src/components/site/headed-lead.tsx",
+      "src/components/site/headed-scene.tsx",
       "src/components/site/habit-notes.tsx",
       "src/components/site/habit-pencil.tsx",
       "src/components/site/how-flag-switch.tsx",
@@ -245,11 +262,7 @@ export const copySurfaces = {
       github.contributions("{1,221}"),
       github.name("{1,221}"),
     ],
-    files: [
-      "src/components/site/off-the-clock.tsx",
-      "src/components/site/off-the-clock-cells.tsx",
-      "src/components/site/github-year.tsx",
-    ],
+    files: ["src/components/site/off-the-clock.tsx", "src/components/site/off-the-clock-cells.tsx", "src/components/site/github-year.tsx"],
   },
   Receipt: {
     on: true,
@@ -336,23 +349,15 @@ export const copySurfaces = {
       simulationCopy.settled("{10}", 0, 0.871),
       siteCopy.newTab("{host label}"),
     ],
-    files: [
-      "src/components/site/role-story.tsx",
-      "src/components/site/role-story-marks.tsx",
-      "src/components/site/story-finds.tsx",
-    ],
+    files: ["src/components/site/role-story.tsx", "src/components/site/role-story-marks.tsx", "src/components/site/story-finds.tsx"],
   },
   // Take D 11: the sheet, word for word as its PDF holds it (resumeText), the desk's one button, and each subject's
   // object's name and Argus Risk's Illustrative, on screen only.
   Résumé: {
     on: true,
     modules: { resumeCopy },
-    built: [
-      ...resumeText(resumeSheet()),
-      ...resumeSheet().experience.map(({ object }) => object),
-      ...resumeSheet().projects.map(({ object }) => object),
-    ],
-    files: ["src/components/site/resume.tsx", "src/components/site/price-tick.tsx", "src/components/site/savings-jar.tsx"],
+    built: [...resumeText(resumeSheet()), ...resumeSheet().experience.map(({ object }) => object), ...resumeSheet().projects.map(({ object }) => object)],
+    files: ["src/components/site/resume.tsx"],
   },
   // Take D 6: llms.txt, unchanged, and what /index.md says that the page does not (S2); the host labels.
   "Machine surfaces": {
@@ -360,7 +365,6 @@ export const copySurfaces = {
     built: [
       ...lines(llms.slice(0, llms.indexOf("## Work")) + llms.slice(llms.indexOf("## Contact"))),
       ...indexOffTheClock,
-      headed.bars.map(({ label }) => label).join(" · "),
       howIWork.heading,
       ...habits.map(({ proof }) => proof),
       ...Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")),

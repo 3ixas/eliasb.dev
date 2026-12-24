@@ -5,13 +5,12 @@ import { Lanyard, STEP, UNCLIP, distance } from '../src/components/parts/lanyard
 // past it the clip lets go and the card follows the hand anywhere; let go, it always comes home to the clip; and only a
 // card still clipped may switch the theme. Run: node --experimental-strip-types scripts/verify-lanyard.mjs
 const TOP = 1.9;
-const hang = (roams = true, facing = 0) => {
+const hang = (facing = 0) => {
   const centre = { x: 0, y: 0, z: 0 };
   const hangY = 0.44;
   const crimp = { x: 0, y: hangY + 0.2, z: 0 };
   const anchors = [-0.06, 0.06].map((x) => ({ x, y: TOP, z: 0 }));
   const lanyard = new Lanyard({ anchors, crimp, centre }, { width: 1, height: 1, hangY }, facing);
-  lanyard.roams = roams;
   return lanyard;
 };
 const run = (lanyard, seconds, each) => {
@@ -49,7 +48,7 @@ const offHome = (lanyard) => distance(lanyard.cardCentre(), lanyard.home);
 const corners = [[-4, 1.6], [1.2, 1.6], [-4, -3], [1.2, -3]];
 for (const facing of [0, 1]) {
   for (const [x, y] of corners) {
-    const pass = hang(true, facing);
+    const pass = hang(facing);
     const side = pass.settlesOn;
     const name = `to (${x}, ${y}) on face ${facing}`;
     pass.hold(origin, origin);
@@ -127,13 +126,5 @@ for (const facing of [0, 1]) {
   unclicked.hold(origin, origin);
   carry(unclicked, origin, { x: 0, y: -0.2, z: 0 }, 0.2);
   assert.equal(unclicked.release(0), false, 'nor with no click');
-}
-// The baseline's pass (?v=0) never leaves its strap.
-{
-  const pass = hang(false);
-  pass.hold(origin, origin);
-  carry(pass, origin, { x: -4, y: -3, z: 0 }, 0.5);
-  run(pass, 0.5);
-  assert.equal(pass.free, false, 'without `roams` the clip holds');
 }
 console.log('The lanyard: clipped within the stretch, free past it, always home, the theme only on the clip.');

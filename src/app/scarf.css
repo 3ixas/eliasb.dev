@@ -388,24 +388,24 @@
     font-size: var(--type-body);
   }
 
-  /* The scarf's code never came: its words, and the year in GitHub's own squares, as `main` has them. */
-  body [data-scarf="none"] .scarf:not(.scarf--none) {
+  /* No script, or the scarf's code never came: its words, and the year in GitHub's own squares. */
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .scarf:not(.scarf--none) {
     height: auto;
     padding-block: var(--section-gap) 0;
   }
-  body [data-scarf="none"] .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
     position: static;
     display: block;
     height: auto;
   }
-  body [data-scarf="none"] .scarf :is(.scarf__words, .scarf__making) {
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .scarf :is(.scarf__words, .scarf__making) {
     margin: 0 0 32px;
   }
-  body [data-scarf="none"] .scarf__ground,
-  body [data-scarf="none"] .otc__gh > :not(.gh-year) {
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .scarf__ground,
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .otc__gh > :not(.gh-year) {
     display: none;
   }
-  body [data-scarf="none"] .otc {
+  :is(body [data-scarf="none"], :root:not([data-script]) body) .otc {
     display: block;
   }
 }

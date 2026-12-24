@@ -9,8 +9,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 /** tokens.css's colours, in the order DESIGN.md's table gives them. */
 const colours = ["page", "band", "paper", "ink", "muted", "hair", "tint", "cobalt", "green"] as const;
 const yearLevels = ["year-0", "year-1", "year-2", "year-3", "year-4"] as const;
-/** An object's printed colours, the same in both themes. */
-const objectColours = ["brass-light", "brass", "brass-glint", "brass-deep", "brass-line", "object-paper", "object-edge"] as const;
+/** An object's own colour, the same in both themes. */
+const objectColours = ["brass"] as const;
 
 /** Every text colour on each surface that follows the theme. Hair and tint are never text, and green on the page is only an underline. */
 const pairs = (["page", "band", "paper"] as const).flatMap((surface) =>
@@ -23,19 +23,14 @@ const figures: CSSProperties = { fontVariantNumeric: "lining-nums tabular-nums" 
 
 /** The scale in DESIGN.md "Type", each step in its face with its notes. */
 const scale: { token: string; style: CSSProperties; text: string; measure?: true }[] = [
-  { token: "heading", style: { ...serif, fontWeight: 500, lineHeight: 1.04, letterSpacing: "-0.026em" }, text: "Things I make" },
-  { token: "opening", style: { ...serif, lineHeight: 1.05, letterSpacing: "-0.028em", textWrap: "balance" }, text: opening.headline },
-  { token: "title", style: { ...serif, lineHeight: 0.95, letterSpacing: "-0.04em" }, text: "BNP Paribas" },
-  { token: "section", style: { ...serif, lineHeight: 1 }, text: "Work" },
-  { token: "panel", style: serif, text: "Joveen" },
-  { token: "employer", style: { ...serif, lineHeight: 0.95, letterSpacing: "-0.035em" }, text: "Optegra" },
-  { token: "figure", style: { ...serif, ...figures, fontWeight: 500, lineHeight: 1 }, text: "−40%" },
+  { token: "heading", style: { ...serif, fontWeight: 500, lineHeight: 1.18, letterSpacing: "-0.008em" }, text: "Where I’m headed" },
+  { token: "section", style: { ...serif, ...figures, fontWeight: 500, lineHeight: 1.15 }, text: "Things I make" },
+  { token: "takeaway", style: { ...serif, lineHeight: 1.25 }, text: "Take things all the way." },
+  { token: "aside", style: { ...serif, lineHeight: 1.4 }, text: "Home Secretary" },
+  { token: "name", style: { ...serif, fontWeight: 500 }, text: "Elias Bennett" },
   { token: "prose", style: { ...serif, lineHeight: 1.5 }, text: opening.support, measure: true },
-  { token: "row", style: { ...serif, fontWeight: 500, letterSpacing: "-0.015em" }, text: "Home Secretary" },
-  { token: "link", style: serif, text: "Everything I’ve built" },
-  { token: "body", style: { ...sans, lineHeight: 1.5 }, text: opening.support, measure: true },
-  { token: "ui", style: { ...sans, fontWeight: 500 }, text: "The BNP Paribas story" },
-  { token: "small", style: sans, text: "Software Engineer · Jul 2025 – now" },
+  { token: "ui", style: { ...sans, lineHeight: 1.5 }, text: opening.support, measure: true },
+  { token: "note", style: sans, text: "Software Engineer · Jul 2025 – now" },
   { token: "label", style: sans, text: "Valid · present" },
 ];
 

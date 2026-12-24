@@ -21,7 +21,7 @@ import { greetingKey, greetingLine } from "../src/content/stretch/greeting.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
-import { headedProblems, shownSource, work } from "../src/content/stretch/work.ts";
+import { work } from "../src/content/stretch/work.ts";
 import { workPairs, workPictureProblems } from "../src/content/stretch/work-picture-facts.ts";
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
 import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
@@ -55,10 +55,10 @@ const leaves = (value, path = "") => {
 };
 const modules = {
   simulationCopy,
-  // The homepage's path under the calm variant: its words, its rows and its lines' names.
+  // The homepage's path: its words, its rows and its lines' names.
   pathCopy,
   pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
-  // The site for a glance, under the calm variant.
+  // The site for a glance.
   homeGlance,
   problemsLine,
   roleGlance,
@@ -187,27 +187,9 @@ assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headl
   }
 }
 
-// Where I'm headed: its words are held by the two-way gate; here, its links and what each strand restates.
-const { headed } = work;
 
 assert.equal(work.heading, workPictures.heading, "Work's pictures keep Work's heading");
 
-// Every link goes to a Role story or Case study that exists, and every "So far" restates a fact its source tells.
-for (const { source } of headed.bars) {
-  const { href } = shownSource(source).link;
-  assert.ok(roleStorySlugs.some((slug) => href === `/work/${slug}`) || Object.keys(caseStudies).some((slug) => href === `/things-i-make/${slug}`), `Work links to "${href}", which does not exist`);
-}
-assert.deepEqual(headedProblems(headed.bars), []);
-assert.match(headedProblems([{ ...headed.bars[0], soFar: { ...headed.bars[0].soFar, restates: ["decided what the engineers built next"] } }])[0], /Judgement strand.*decided what the engineers built next/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, restates: ["58 user stories"] } }])[0], /Range strand.*58 user stories/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, text: "Threshold, a live site." } }])[0], /Range strand.*no longer shows "57 user stories"/);
-// The lead's nouns and ends are its own words, in its order: each end lights the strand of the noun before it.
-for (const words of [headed.nouns, headed.ends]) {
-  const at = words.map((word) => headed.line.indexOf(word));
-  assert.ok(at.every((index, n) => index >= 0 && (n === 0 || index > at[n - 1])), `Where I’m headed: the lead says ${words.join(", ")}, in that order`);
-}
-assert.equal(headed.nouns.length, headed.bars.length, "Where I’m headed: a noun and an end for each strand");
-assert.equal(headed.ends.length, headed.bars.length, "Where I’m headed: an end for each strand");
 // Work has a row for every Role story exactly once, the current job first.
 assert.deepEqual([...work.employers.map((employer) => employer.slug)].sort(), [...roleStorySlugs].sort(), "Work has a row for every Role story exactly once");
 assert.equal(work.employers[0].slug, roleStorySlugs[0], "Work starts with the newest Role story");
@@ -371,11 +353,9 @@ for (const [href, expected] of [
   const index = homepageMarkdown();
   const offTheClockLines = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello")));
   assert.deepEqual(offTheClockLines.filter((line) => !line.startsWith("- ")), listed("/index.md"), "/index.md: its Off the clock lines");
-  // /index.md keeps "## How I work" with the four habits and their live proofs, and the strands' labels (S2).
+  // /index.md keeps "## How I work" with the four habits and their live proofs, (S2).
   assert.deepEqual([howIWork.heading, ...habits.map(({ proof }) => proof)], listed("/index.md, How I work"), "/index.md: How I work");
   assert.ok(index.includes(`## ${howIWork.heading}\n\n${habits.map(({ habit, proof }, n) => `${n + 1}. **${habit}** ${proof}`).join("\n")}`), "/index.md lists the four habits with their proofs");
-  assert.deepEqual([headed.bars.map(({ label }) => label).join(" · ")], listed("/index.md, Where I’m headed"), "/index.md: the strands' labels");
-  for (const { label, title } of headed.bars) assert.ok(index.includes(`- ${label}: ${title}`), `/index.md labels the ${label} strand`);
   assert.deepEqual(Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")), listed("Host label"), "Host labels");
 }
 

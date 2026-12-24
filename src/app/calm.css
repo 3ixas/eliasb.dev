@@ -1,41 +1,12 @@
 /*
- * Calm climb prototype (docs/review/2026-12-14-calm-climb/VARIANTS.md). The boot script sets `data-v` on the root only
- * for `?v=1`, so `:root[data-v]` is the shared calm base and `:root[data-v="1"]` is the variant: each subject's
- * picture an object on the page's ground, with no panel. Without `data-v` nothing here applies: the baseline is `main` exactly.
- *
- * Everything here is ground: pictures, the Staff pass and objects keep their insides.
+ * The ground every page stands on (docs/design/DESIGN.md "Principle"): near-white, quiet, with each subject an object on
+ * the page's own ground. Everything here is ground: pictures, the Staff pass and objects keep their insides.
  */
 
 @layer calm {
-  /* ---- Tokens: five steps, three inks, one hairline, one raised frame, three radii ---- */
+  /* ---- Tokens (the type scale is in tokens.css): three inks, one hairline, one raised frame, three radii ---- */
 
   :root {
-    /* Steps. Title and section heading above prose; prose 19 at every width; one interface size; one small size. */
-    --step-a: clamp(40px, 2.2vw + 26px, 58px);
-    --step-b: clamp(28px, 1.6vw + 21.76px, 44px);
-    --step-prose: 19px;
-    --step-ui: 15px;
-    --step-small: 13px;
-
-    --type-heading: var(--step-a);
-    --type-title: var(--step-a);
-    --type-opening: var(--step-b);
-    --type-section: var(--step-b);
-    --type-panel: var(--step-b);
-    --type-figure: var(--step-b);
-    --type-prose: var(--step-prose);
-    --type-lede: var(--step-prose);
-    --type-lead: var(--step-prose);
-    --type-quote: var(--step-prose);
-    --type-row: var(--step-prose);
-    --type-hello: var(--step-prose);
-    --type-name: var(--step-prose);
-    --type-link: var(--step-prose);
-    --type-body: var(--step-ui);
-    --type-ui: var(--step-ui);
-    --type-small: var(--step-small);
-    --type-label: var(--step-small);
-
     /* The page, near white (#656); the dark page is the tokens' own. */
     --page: light-dark(#f7f7f5, #0d0d0f);
 
@@ -45,6 +16,10 @@
     /* Edges: one raised frame (hairline, then one soft shadow), three radii. */
     --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(20 20 22 / 0.45);
     --r-small: 12px;
+    --r-thumb: 6px;
+
+    /* A button's height, everywhere: a finger's (shared.css). */
+    --control: 44px;
     --r-pill: 999px;
 
     /* Gaps: 120 between sections at 1440, a quarter or less under a heading, half or less inside. */
@@ -55,7 +30,6 @@
 
   @media (max-width: 720px) {
     :root {
-      --type-prose: var(--step-prose);
       --section-gap: 80px;
     }
   }
@@ -82,7 +56,7 @@
     font-size: var(--type-ui);
     color: var(--prose);
   }
-  :is(.story-open__title) {
+  .story-open__title {
     font-size: var(--type-heading);
   }
   body :where(.plate__line b) {
@@ -120,7 +94,6 @@
       .lanyard *,
       .handle *,
       .under *,
-      .say-hello__object *,
       .still__scene *,
       .scarf *,
       .guest *,
@@ -155,7 +128,6 @@
       .lanyard *,
       .handle *,
       .under *,
-      .say-hello__object *,
       .still__scene *,
       .scarf *,
       .guest *,
@@ -180,7 +152,6 @@
       .lanyard *,
       .handle *,
       .under *,
-      .say-hello__object *,
       .still__scene *,
       .scarf *,
       .guest *,
@@ -195,18 +166,10 @@
   /* Labels and dates: the small step, in muted. */
   body
     :is([data-home], [data-role-story], [data-work-archive])
-    :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(
-      .plate__pic *,
-      .field *,
-      h3,
-      a,
-      button,
-      a *,
-      button *
-    ) {
+    :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, figcaption, figcaption *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
     color: var(--muted);
   }
-  body :is([data-home], [data-role-story], [data-work-archive]) :is(.row__line) {
+  body :is([data-home], [data-role-story], [data-work-archive]) .row__line {
     font-size: var(--type-prose);
   }
 
@@ -226,14 +189,7 @@
     text-decoration: none;
     border-radius: var(--r-small);
   }
-  .opening__to::before {
-    /* A 44 px tap area around words that are shorter than that. It leads the link: an out-of-flow box adds a space to
-     the heading's name where it sits, and before the words that space joins the one already there. */
-    content: "";
-    position: absolute;
-    inset: calc((44px - 1em) / -2) 0;
-    min-height: 44px;
-  }
+
   /* ---- Cobalt only on what can be pressed ---- */
 
   .route-chip {
@@ -277,8 +233,9 @@
   .essay > .essay__prose:not(:first-child) {
     margin-top: calc(var(--section-gap) - var(--inside-gap));
   }
+  /* The way on is an ending of its own, so it stands clear of the last section. */
   .story-next {
-    margin-top: var(--inside-gap);
+    margin-top: calc(var(--section-gap) * 0.7);
   }
   @media (max-width: 720px) {
     .say-hello {
@@ -297,19 +254,10 @@
     box-shadow: none;
     border: 0;
   }
-  body
-    :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(
-      .plate__pic *,
-      .field *,
-      .next-panel *
-    ) {
+  body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .route-chip, .row, .row__thumb, .zoom, .zoom > img):not(.plate__pic *, .field *, .next-panel *) {
     border-radius: var(--r-small);
   }
-  body
-    :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(
-      .plate__pic *,
-      .field *
-    ) {
+  body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-nav a):not(.plate__pic *, .field *) {
     border-radius: var(--r-pill);
   }
   .section-heading__mark::after {
@@ -321,22 +269,15 @@
     box-shadow: none;
     border: 1px solid var(--hair);
   }
-  body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row) {
+  body :is(.route-chip, .row) {
     border: 1px solid var(--hair);
     box-shadow: none;
   }
-  body :is(.zoom > img, .zoom, .story-fig__mat, .surface, .panel) {
-    box-shadow: none;
-  }
-  .surface::after {
+  body :is(.zoom > img, .zoom) {
     box-shadow: none;
   }
   body :is(.runs, .skip, .ph) {
     border-radius: var(--r-small);
-  }
-  .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
-    background-color: transparent;
-    box-shadow: none;
   }
 
   /* ---- Rules: no row rules ---- */
@@ -348,26 +289,6 @@
 
   /* ---- Stillness: only pictures assemble on scroll ---- */
 
-  /* The header sits at the top of the page in its flow and scrolls away with it: no fixed bar, no hide-and-return, no
-   pills. Its parts, the menu and the Eclipse are as they are. */
-  :root[data-script] .site-header__bar {
-    position: absolute;
-  }
-  @media (forced-colors: active) {
-    .site-header[data-scrolled] :is(.site-header__name, .site-header__tools):not(:focus-visible) {
-      outline: 0;
-    }
-  }
-  .site-header .site-header__bar,
-  .site-header[data-away] .site-header__bar,
-  :root[data-held] .site-header__bar {
-    transform: none;
-    transition: none;
-  }
-  .site-header[data-scrolled] .greeting {
-    opacity: 1;
-    visibility: visible;
-  }
   /* The current-section line lights rather than draws. */
   .section-heading__mark::after {
     transform: none;
@@ -405,10 +326,6 @@
   /* ---- Steps: the opening line, the title step, prose, the interface, small ---- */
 
   :root {
-    --step-a: clamp(30px, 0.76vw + 27px, 38px);
-    --step-b: clamp(26px, 0.38vw + 24.5px, 30px);
-    --step-ui: 16px;
-    --type-section: var(--step-ui);
     --inside-gap: clamp(24px, 3.6vw, 52px);
     /* The tile an object rests in: paper, about a fifth of its width round, one soft shadow. */
     --tile: #fff;
@@ -449,13 +366,6 @@
 
   /* ---- Opening ---- */
 
-  /* The header is in flow, with no line, and scrolls away. */
-  .site-header::after {
-    display: none;
-  }
-
-  /* Under 900 px the menu button says its name, "Menu", as a word. */
-
   /* ---- Work and Things I make: words on columns 1 to 5, the field on 6 to 12 ---- */
 
   .plate {
@@ -465,17 +375,17 @@
     gap: 0;
     padding: 0;
   }
-  body .plate__text > :is(.plate__meta) {
+  body .plate__text > .plate__meta {
     margin-top: 8px;
   }
-  body .plate__text > :is(.plate__line, .link__bar) {
+  body .plate__text > .plate__line {
     margin-top: 18px;
     max-width: 30ch;
   }
-  body .plate__text > :is(.pics, .plate__unit) {
+  body .plate__text > .pics {
     margin-top: 22px;
   }
-  body .plate__text > :is(.plate__links, .plate__link, .flow-ctl, .city, div:last-child) {
+  body .plate__text > :is(.plate__links, .plate__link, .city, div:last-child) {
     margin-top: 18px;
   }
   @media (min-width: 1025px) {
@@ -496,7 +406,7 @@
       grid-row: 2;
       margin: 0;
     }
-    body .gallery .plate :is(.note--c, .note--d) {
+    body .gallery .plate .note--d {
       grid-column: 6 / 13;
     }
   }
@@ -803,10 +713,10 @@
 
   /* ---- The figures read as words: the title in ink, then each side on its own line ---- */
 
-  body [data-home] :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
+  body [data-home] .pics :is(.clock, .iris) {
     display: none;
   }
-  body :is([data-home], [data-role-story], [data-work-archive]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
+  body :is([data-home], [data-role-story], [data-work-archive]) :is(span.route-chip):not(.plate__pic *, .field *) {
     color: var(--prose);
   }
   body [data-home] .pics {
@@ -875,7 +785,7 @@
   /* ---- Fewer things asking for attention ---- */
 
   /* Two weights on the ground, 400 and 500; subject names keep theirs. */
-  body :is([data-home], [data-role-story], [data-work-archive]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *, .path__pin *) {
+  body :is([data-home], [data-role-story], [data-work-archive]) :is(b, strong, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *, .path__pin *) {
     font-weight: 500;
   }
 
@@ -898,11 +808,6 @@
     .opening__rail {
       min-height: 300px;
     }
-  }
-
-  /* The opening paints whole: only the pass swings in (`data-arrive="pass"`; `?arrive=1` shows the old arrival). */
-  :root[data-arrive="pass"] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__support, .opening__actions) {
-    animation: none;
   }
 
   /* The Role story's pass on a phone: its 3D card hangs further than the printed one it measures (it bleeds below the

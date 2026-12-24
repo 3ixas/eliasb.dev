@@ -54,10 +54,12 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
       for (const stale of document.querySelectorAll("[data-focus-ring]")) stale.removeAttribute("data-focus-ring");
       const ringed =
         // A pass rings its card or back; Threshold's amount rings the box it is typed in.
-        [element, ...element.querySelectorAll<HTMLElement>(".pass__card, .pass__back"), element.closest<HTMLElement>(".thr-calc__box")].filter((part) => part !== null).find((part) => {
-          const style = getComputedStyle(part);
-          return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
-        }) ?? element;
+        [element, ...element.querySelectorAll<HTMLElement>(".pass__card, .pass__back"), element.closest<HTMLElement>(".thr-calc__box")]
+          .filter((part) => part !== null)
+          .find((part) => {
+            const style = getComputedStyle(part);
+            return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+          }) ?? element;
       ringed.setAttribute("data-focus-ring", "");
       const { left, top, width, height } = ringed.getBoundingClientRect();
       return { focused: element.matches(":focus-visible"), x: left, y: top, w: width, h: height };
@@ -90,7 +92,48 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
     }, saved);
     // The control's box within the clip; the ring is drawn just outside it.
     const control = { left: box.x - left, top: box.y - top, right: box.x - left + box.w, bottom: box.y - top + box.h };
-    const reading = await page.evaluate(async ({ focused, plain, control, ringReach, ringDepth, unchangedBelow }) => {
+    const reading = await compare(page, focused, plain, control);
+    readings.push(reading.changed >= minimumChanged && reading.contrasting >= minimumShare ? { name, ...reading } : { name, ...(await elsewhere(page)) });
+  }
+  return { readings, complete: false };
+}
+
+/**
+ * What focus changes anywhere on or about the control, for one whose ring is not an outline round its own box: a slider
+ * rings its thumb, a radio button its word, and the calliper on BNP Paribas's sheet the outline of its steel. The control
+ * and its nearest few hundred pixels are photographed with focus and with it let go; then it is given back.
+ */
+async function elsewhere(page: Page): Promise<Omit<FocusReading, "name">> {
+  const viewport = page.viewportSize()!;
+  const box = await page.evaluate(() => {
+    const element = document.activeElement as HTMLElement;
+    // An unseen control is drawn by its label's words or by what stands beside it.
+    const drawn = Number(getComputedStyle(element).opacity) === 0 ? (element.parentElement ?? element) : element;
+    const { left, top, width, height } = drawn.getBoundingClientRect();
+    return { left, top, width, height };
+  });
+  const x = Math.max(0, box.left - 14);
+  const y = Math.max(0, box.top - 14);
+  const clip = { x, y, width: Math.min(box.left + box.width + 14, viewport.width) - x, height: Math.min(box.top + box.height + 14, viewport.height) - y };
+  if (clip.width < 4 || clip.height < 4) return { changed: 0, contrasting: 0 };
+  const focused = await page.screenshot({ clip });
+  const held = await page.evaluateHandle(() => {
+    const element = document.activeElement as HTMLElement;
+    element.blur();
+    return element;
+  });
+  await page.waitForTimeout(120);
+  const plain = await page.screenshot({ clip });
+  await held.evaluate((element) => element.focus({ preventScroll: true }));
+  return compare(page, focused, plain, null);
+}
+
+type Edges = { left: number; top: number; right: number; bottom: number };
+
+/** The pixels that differ between two photographs, in the ring's band about `control` or, without one, anywhere. */
+const compare = (page: Page, focused: Buffer, plain: Buffer, control: Edges | null) =>
+  page.evaluate(
+    async ({ focused, plain, control, ringReach, ringDepth, unchangedBelow }) => {
       const pixels = async (png: string) => {
         const image = new Image();
         image.src = `data:image/png;base64,${png}`;
@@ -104,7 +147,7 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
       };
       const [{ data: on, width }, { data: off }] = await Promise.all([pixels(focused), pixels(plain)]);
       // Screenshot pixels are CSS pixels times the device pixel ratio.
-      const inRing = (index: number) => {
+      const inRing = (control: Edges, index: number) => {
         const x = ((index / 4) % width) / devicePixelRatio;
         const y = Math.floor(index / 4 / width) / devicePixelRatio;
         const outside = Math.max(control.left - x, x - control.right, control.top - y, y - control.bottom);
@@ -118,7 +161,7 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
       let changed = 0;
       let contrasting = 0;
       for (let i = 0; i < on.length; i += 4) {
-        if (!inRing(i)) continue;
+        if (control && !inRing(control, i)) continue;
         if (Math.abs(on[i] - off[i]) + Math.abs(on[i + 1] - off[i + 1]) + Math.abs(on[i + 2] - off[i + 2]) <= unchangedBelow) continue;
         changed += 1;
         const a = luminance(on, i);
@@ -126,8 +169,6 @@ export async function focusContrast(page: Page, maxStops = 150): Promise<{ readi
         if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 3) contrasting += 1;
       }
       return { changed, contrasting: changed ? contrasting / changed : 0 };
-    }, { focused: focused.toString("base64"), plain: plain.toString("base64"), control, ringReach, ringDepth, unchangedBelow });
-    readings.push({ name, ...reading });
-  }
-  return { readings, complete: false };
-}
+    },
+    { focused: focused.toString("base64"), plain: plain.toString("base64"), control, ringReach, ringDepth, unchangedBelow },
+  );

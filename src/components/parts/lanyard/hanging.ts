@@ -20,8 +20,6 @@ export type Shared = {
   rivet: Material;
   environment: Texture;
   anisotropy: number;
-  /** The calm variant's pass: it roams, and its strap is lit alike from both sides. */
-  roams: boolean;
   /** The generated hologram foil texture when any pass in the stage carries a hologram (#486). */
   foil: HTMLImageElement | null;
   /** The strap's fabric, dyed the pass's lanyard colour. */
@@ -77,13 +75,13 @@ export class HangingPass {
     materials[FACE] = this.face;
     materials[BACK] = this.backFace;
     materials[EDGE] = shared.edge;
-    this.card = new Mesh(cardGeometry(this.aspect, shared.roams), materials);
+    this.card = new Mesh(cardGeometry(this.aspect), materials);
     this.card.castShadow = true;
     this.card.matrixAutoUpdate = false;
     this.clip = clipModel(shared.metal, shared.rivet);
     this.clip.matrixAutoUpdate = false;
     const fabric = shared.fabric(getComputedStyle(pass).getPropertyValue("--lanyard").trim() || "#0b6b47");
-    this.plies = [new Strap(fabric, -0.6, shared.roams), new Strap(fabric, 0.6, shared.roams)];
+    this.plies = [new Strap(fabric, -0.6), new Strap(fabric, 0.6)];
     this.holo = print.holo ? holoDisc(print.holo, this.aspect, shared) : null;
     if (this.holo) this.card.add(this.holo);
   }
@@ -95,7 +93,7 @@ export class HangingPass {
   /** Hangs the pass at rest with its card's centre at `centre`, `size` units wide, its plies leaving the view at `top`. */
   layout(centre: Vec3, size: number, top: number, facing: 0 | 1 = 0) {
     this.size = size;
-    // The calm variant closes the plies up, so they pass between two of the top bar's links (calm.css).
+    // The plies close up, so they pass between two of the top bar's links (calm.css).
     const spread = parseFloat(getComputedStyle(this.pass).getPropertyValue("--splay")) || SPREAD;
     const height = size * this.aspect;
     const hangY = height / 2 - SLOT * size;

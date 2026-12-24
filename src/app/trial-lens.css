@@ -14,7 +14,7 @@
   }
 }
 @layer calm {
-  body .plate__pic--optegra :is(.plate__shot, .opt-fog, .opt-lens, .lids) {
+  body .plate__pic--optegra .lids {
     display: none;
   }
 

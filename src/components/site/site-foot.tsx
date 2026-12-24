@@ -1,20 +1,18 @@
 import { EclipseToggle } from "@/components/site/eclipse-toggle";
-import { sectionLabel, type SectionAnchor } from "@/components/site/sections";
+import { sectionLabel } from "@/components/site/sections";
+import { atTheFoot } from "@/components/site/site-header";
 import { SiteGreeting } from "@/components/site/site-greeting";
 
-/** The two sections the header leaves out. */
-const rest: readonly SectionAnchor[] = ["how-i-work", "off-the-clock"];
-
 /**
- * The page's foot,: what the header no longer carries (docs/design/DESIGN.md "The header"), so
- * its four links read at a glance: the greeting, the way to the two sections it leaves out, and the light and dark.
+ * The page's foot: what the header leaves out (docs/design/DESIGN.md "The header"), so
+ * its links read at a glance: the greeting, the way to the two sections it leaves out, and the light and dark.
  */
 export function SiteFoot({ home }: { home: boolean }) {
   return (
     <div className="frame site-foot">
       <SiteGreeting />
       <ul>
-        {rest.map((id) => (
+        {atTheFoot.map((id) => (
           <li key={id}>
             <a href={home ? `#${id}` : `/#${id}`}>{sectionLabel[id]}</a>
           </li>

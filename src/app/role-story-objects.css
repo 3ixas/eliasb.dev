@@ -22,15 +22,13 @@
 
   /* ---- The opening: the words beside the sheet, the pass not shown ---- */
 
-  [data-role-story="bnp-paribas"] :is(.story-open__rail, .scene--sim, .scene--flag) {
+  [data-role-story="bnp-paribas"] :is(.scene--sim, .scene--flag) {
     display: none;
   }
   [data-role-story="bnp-paribas"] .story-sheet {
     --shade: var(--story-shade);
     display: block;
     min-width: 0;
-    /* The wall of pins the homepage's build stands up lies past the sheet's right edge; whole and still, it is never stood up here. */
-    overflow-x: clip;
     padding-top: 18px;
   }
   [data-role-story="bnp-paribas"] .story-sheet__paper {
@@ -39,10 +37,6 @@
   }
   [data-role-story="bnp-paribas"] .story-sheet__again {
     display: flex;
-    margin-top: 20px;
-  }
-  [data-role-story="bnp-paribas"] .story-sheet__again .plate__again {
-    min-height: 44px;
   }
   @media (min-width: 1025px) {
     [data-role-story="bnp-paribas"] .story-open {
@@ -171,11 +165,12 @@
     opacity: var(--say);
   }
   [data-role-story="bnp-paribas"] .fs__lab--live {
-    top: 22.3%;
-    transform: translateY(-100%);
+    top: 40%;
   }
+  /* Both between the paths, each beside the one it names; on a phone the second goes in the sheet's own margin. */
   [data-role-story="bnp-paribas"] .fs__lab--new {
-    top: 77.7%;
+    top: 60%;
+    transform: translateY(-100%);
   }
   [data-role-story="bnp-paribas"] .fs__obj:not([data-on]) .fs__lab--live,
   [data-role-story="bnp-paribas"] .fs__obj[data-on] .fs__lab--new {
@@ -216,7 +211,7 @@
   body [data-role-story="bnp-paribas"] .fs .fs__cap {
     margin: 30px 0 0 calc(170 / 700 * 100%);
     color: var(--ink);
-    font: italic 400 18px/1.4 var(--serif);
+    font: 400 18px/1.4 var(--serif);
     opacity: var(--say);
   }
 
@@ -234,6 +229,14 @@
     [data-role-story="bnp-paribas"] .fs__stripBox {
       flex: none;
       width: 100%;
+    }
+    [data-role-story="bnp-paribas"] .fs__lab--live {
+      top: 40.5%;
+    }
+    [data-role-story="bnp-paribas"] .fs__lab--new {
+      top: 83.8%;
+      left: 8%;
+      transform: none;
     }
     body [data-role-story="bnp-paribas"] .fs .fs__cap {
       margin: 30px 0 0;
@@ -332,9 +335,6 @@
   }
 }
 @layer calm {
-  [data-role-story="bnp-paribas"] :is(.rc, .pt) .plate__again {
-    min-height: 44px;
-  }
   [data-role-story="bnp-paribas"] :is(.rc, .pt) .plate__again:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
@@ -428,12 +428,9 @@
     position: absolute;
     transform: translateX(-50%);
     color: light-dark(#b0352a, #ff8a78);
-    font: italic 500 16px/1.2 var(--serif);
+    font: 500 16px/1.2 var(--serif);
     white-space: nowrap;
     opacity: var(--ringed);
-  }
-  [data-role-story="bnp-paribas"] .rc__again {
-    margin-top: 20px;
   }
   body [data-role-story="bnp-paribas"] .rc .rc__cap {
     margin-top: 14px;
@@ -625,7 +622,7 @@
       --dy5: 120px;
       --hx: 30px;
       --hy: 0px;
-      padding-bottom: 130px;
+      padding-bottom: 164px;
     }
     [data-role-story="bnp-paribas"] .pt__tray {
       grid-template-columns: minmax(0, 1fr);
@@ -711,7 +708,8 @@
       0 0 0 0.5px rgb(0 0 0 / 0.06);
     filter: drop-shadow(calc(5px + var(--lay) * 20px) calc(12px + var(--lay) * 28px) calc(12px + var(--lay) * 18px) light-dark(rgb(30 22 8 / 0.2), rgb(0 0 0 / 0.5)));
   }
-  [data-role-story="bnp-paribas"] .tp__paper img {
+  /* The print itself, not the large copy its dialog holds, which sizes itself (zoom.css). */
+  [data-role-story="bnp-paribas"] .tp__paper .zoom img {
     display: block;
     width: 100%;
     height: auto;
@@ -915,12 +913,6 @@
   }
   [data-role-story="bnp-paribas"] .mr__slide--under::after {
     right: 6.25px;
-  }
-  [data-role-story="bnp-paribas"] .mr__again {
-    margin-top: 26px;
-  }
-  [data-role-story="bnp-paribas"] .mr .plate__again {
-    min-height: 44px;
   }
   [data-role-story="bnp-paribas"] .mr .plate__again:focus-visible {
     outline: 2px solid var(--ring);

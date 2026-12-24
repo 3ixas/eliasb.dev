@@ -356,13 +356,6 @@
   }
 }
 
-@keyframes socket-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
 @layer site {
   /* A pass as a picture (PassPicture, the Résumé's objects): still, never turned; whatever holds it moves it. */
   .pass.pass--still {
@@ -433,8 +426,8 @@
    through and past it to the window's sides and 320 px below (the scene sets its size), and once it has drawn, the printed passes under it are kept for their names, their
    boxes and the keyboard but not seen. Their arrival swing and lean stop, so each box stays where its card was laid.
    Handling (DESIGN.md "The staff pass"): only the card as drawn and a band along each strap take a pointer, the scene's
-   hit targets or, without the scene, the flat card (or its back); each takes every touch that starts on it
-   (`touch-action: none`), so a pull never scrolls the page, and the page scrolls everywhere else. */
+   hit targets or, without the scene, the flat card (or its back). A finger moving up or down over them is still the
+   page's; resting on them, or setting off sideways, takes hold (press.ts). */
   .lanyard {
     position: relative;
   }
@@ -460,7 +453,8 @@
     left: 0;
     z-index: 2;
     cursor: grab;
-    touch-action: none;
+    pointer-events: auto;
+    touch-action: pan-y;
     -webkit-touch-callout: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -509,7 +503,7 @@
   .lanyard:not([data-lanyard="3d"]) :is(.pass__card, .pass__back) {
     cursor: grab;
     pointer-events: auto;
-    touch-action: none;
+    touch-action: pan-y;
     -webkit-touch-callout: none;
     user-select: none;
   }

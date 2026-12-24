@@ -103,11 +103,6 @@
     background: var(--ink);
     color: var(--page);
   }
-  @media (hover: hover) {
-    .case-open__act:not(.case-open__act--main):hover {
-      background: color-mix(in srgb, var(--ink) 8%, transparent);
-    }
-  }
   .case-open__note {
     margin: 0;
     color: var(--muted);
@@ -144,42 +139,7 @@
     --panel-ink: #ece4d8;
     background: radial-gradient(110% 120% at 0% 0%, #4a3a2e 0%, rgb(42 33 27 / 0) 58%), radial-gradient(90% 36% at 55% 104%, rgb(0 0 0 / 0.3), transparent 72%), #2a211b;
   }
-
-  /* The objects: each stirs in its own way as its picture comes whole, and does its own small thing as it turns. */
-  [data-obj="box"] {
-    --hint: case-hint-lid;
-  }
-  [data-obj="tag"] {
-    --hint: case-hint-wobble;
-  }
-  [data-obj="cup"] {
-    --hint: case-hint-steam;
-  }
 }
-@keyframes case-hint-lid {
-  30% {
-    transform: translateY(-6px) rotate(-8deg);
-  }
-  60% {
-    transform: translateY(1px);
-  }
-}
-@keyframes case-hint-wobble {
-  25% {
-    transform: rotate(-9deg);
-  }
-  55% {
-    transform: rotate(6deg);
-  }
-}
-@keyframes case-hint-steam {
-  40% {
-    transform: translateY(-3px) rotate(4deg);
-  }
-}
-
-/* ---- Flowtime: the dial and the slider ---- */
-
 @property --sw {
   syntax: "<angle>";
   inherits: false;
@@ -223,13 +183,6 @@
   .essay .prd-sheet__quote + .prd-sheet__around,
   .essay .prd-sheet__around + .prd-sheet__quote {
     margin-top: 12px;
-  }
-  .essay .prd-sheet__mark {
-    display: block;
-    height: 26px;
-    color: #33210f;
-    font-size: 56px;
-    line-height: 0.6;
   }
   .essay .prd-sheet figcaption {
     margin-top: 14px;
@@ -383,6 +336,9 @@
 }
 @layer site {
   .essay .tlink__actions {
+    /* They are printed on the paper, which is pale in both themes. */
+    --ink: #141416;
+    --hair: rgb(20 20 22 / 0.24);
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -774,7 +730,7 @@
       --fi: CanvasText;
       --field: Canvas;
     }
-    .essay :is(.pile__stack i, .tlink__cells i) {
+    .essay :is(.tlink__cells i) {
       forced-color-adjust: none;
       background: Canvas;
       box-shadow: none;

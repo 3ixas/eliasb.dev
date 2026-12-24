@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -49,7 +50,7 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
       </p>
       {meta && (
         <p className="plate__meta" style={order(2)}>
-          {meta}
+          <DotLine facts={meta} />
         </p>
       )}
     </>

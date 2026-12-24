@@ -13,7 +13,7 @@ const FEEDBACK_MS = [100, 250];
  * The one ring (DESIGN.md "Controls"): 2 px cobalt at 3 px offset, taking a field's ink where it sits on a field. The page-wide
  * rule in shell.css gives it to anything without its own; parts.css gives it to the controls.
  */
-const RING = { colour: 'var(--cobalt)', offset: '3px', page: ':where([data-site] :focus-visible)', controls: ':where(.pill, .button, .text-link, .row):focus-visible' };
+const RING = { colour: 'var(--cobalt)', offset: '3px', page: ':where([data-site] :focus-visible)', controls: ':where(.button, .text-link, .row):focus-visible' };
 
 /** Selectors whose focus ring differs, and exactly how. */
 const ringExceptions = [
@@ -31,15 +31,11 @@ const ringExceptions = [
  * specs and the interruption walk instead. A new transition outside 100 to 250 ms fails until it is brought in or named here.
  */
 const motionTransitions = [
-  ['.site-header__bar', 'the header goes away on the way down and returns on the way up (DESIGN.md "The header")'],
   ['.theme-control svg', 'the Eclipse turns a little under a hovering pointer'],
   ['.scene__moon', 'the late scene arrives'],
   ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],
   ['.pass__sheen', 'a staff pass catches the light'],
-  ['[data-grow] .bar', 'bars to scale grow from the left'],
-  ['.roll__strip', 'a figure rolls its digits to its value'],
-  ['.roll__face > span', 'the digits a rolling figure gains fade in'],
   ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
   ['::view-transition-group(zoom-shot)', 'a screenshot grows from where it sits and returns there (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],
@@ -50,16 +46,14 @@ const motionTransitions = [
   ['.copy-button__room', 'Copy rolls up and Copied rolls in under it, as on a departure board'],
   ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
-  ['.jar__fill', "Threshold's jar fills a month at a time, on a spring"],
   ['.gj__hop', "the lid of Threshold's glass jar lifts clear for its notes, or leans off it when nothing more is needed (calm climb)"],
   ['.book__box', "Off the clock's book turns a little to its pointer (calm climb)"],
   ['.ticket', "Off the clock's ticket is drawn up a little from its ground (calm climb)"],
   ['.print__paper', "Off the clock's print comes up large from where it leans, and goes back (calm climb)"],
-  ['.tag__ring .tag__left', "a tick's ring empties a second at a time"],
   ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
-  ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
-  ['body .headed__parts > li > :is(h3, p, a)', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
+  ['.headed__aim', "a phrase of Where I'm headed is underlined in its cord's colour as the cord is drawn out"],
+  ['.headed__parts p', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
   ['.fs__branch', "BNP Paribas's Role story's flag: the ink leaves one path and runs the other as the switch is thrown (calm climb)"],
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],

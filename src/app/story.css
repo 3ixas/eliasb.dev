@@ -59,32 +59,11 @@
     line-height: 1;
   }
 
-  /*
- * Role, dates and setting on one line, wrapping between parts and never inside one. Each dot sits in the gap before
- * its part, so a part that starts a new line takes its dot past the line's left edge, where the line clips it.
- */
   .story-open__meta {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1em;
     margin: 0 0 22px;
-    overflow: clip;
     color: var(--muted);
     font-size: var(--type-ui);
     line-height: 1.5;
-  }
-
-  .story-open__part {
-    position: relative;
-    white-space: nowrap;
-  }
-
-  .story-open__part + .story-open__part::before {
-    content: "·" / ", ";
-    position: absolute;
-    right: 100%;
-    width: 1em;
-    text-align: center;
   }
 
   .story-open__lede {
@@ -131,13 +110,13 @@
     transition: opacity 0.2s var(--out);
   }
 
-  .lanes[data-on] .lane:not(.lane--new) i {
+  .lanes[data-on] .lane i {
     grid-column: 2;
     border-top: 2px dashed var(--panel-ink);
     opacity: 0.55;
   }
 
-  .lanes[data-on] .lane:not(.lane--new) i {
+  .lanes[data-on] .lane i {
     grid-column: 1 / -1;
   }
 

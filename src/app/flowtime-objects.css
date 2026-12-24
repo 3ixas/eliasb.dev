@@ -57,7 +57,7 @@
   [data-case-study="flowtime"] .case-timer .wa__ride {
     opacity: 1;
   }
-  [data-case-study="flowtime"] .case-timer :focus-visible {
+  [data-case-study="flowtime"] .case-timer :focus-visible:not(.wt__grip) {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
@@ -184,7 +184,8 @@
     justify-content: space-between;
     align-items: baseline;
     max-width: none;
-    margin: 0 0 10px;
+    /* Clear of the brass slide, which stands 14 px above its steel. */
+    margin: 0 0 22px;
     font: 400 14px/1.4 var(--sans);
     color: var(--muted);
   }
@@ -209,7 +210,8 @@
   }
   [data-case-study="flowtime"] .fbk__pom i {
     position: absolute;
-    bottom: -20px;
+    /* Under the slide's foot, so it is read wherever the slide stands. */
+    bottom: -28px;
     left: 4px;
     font: 500 13px/1 var(--sans);
     font-style: normal;
@@ -217,7 +219,7 @@
     white-space: nowrap;
   }
   [data-case-study="flowtime"] .fbk__ratios {
-    margin: 8px 0 0;
+    margin: 8px 0 0 -14px;
   }
   [data-case-study="flowtime"] .fbk__ratios button {
     min-width: 44px;

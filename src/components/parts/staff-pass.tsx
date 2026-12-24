@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { siteName } from "@/content/site";
@@ -103,7 +104,7 @@ function PassPrint({ id, record, state, role, dates, priority = false }: PassPri
         <span className="pass__foot">
           <span className="pass__status">
             {state === "current" && <i className="pass__holo" />}
-            {passStatus(state)}
+            <DotLine facts={passStatus(state)} />
           </span>
           <i className="pass__code" />
         </span>

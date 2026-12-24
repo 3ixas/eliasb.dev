@@ -27,8 +27,12 @@ const round = (value: number) => Math.round(value * 100) / 100;
  */
 export function PassBack({ id, from, to, field, current }: { id: string; from: string; to: string; field: string; current: boolean }) {
   const now = useSyncExternalStore(unchanging, thisMonth, () => null);
-  if (now === null) return <span className="pass__back" aria-hidden="true" />;
-  return <PunchCard id={id} from={from} to={to} field={field} first={monthOf(from)} last={current ? now : monthOf(to)} current={current} />;
+  // One element, empty and then drawn: it takes the pass's presses from the first (lanyard.ts), so it is never replaced.
+  return (
+    <span className="pass__back" aria-hidden="true">
+      {now !== null && <PunchCard id={id} from={from} to={to} field={field} first={monthOf(from)} last={current ? now : monthOf(to)} current={current} />}
+    </span>
+  );
 }
 
 /** The punch card's grid, in the art's units: its columns' middles, the ground it is centred on, and its rows' step. */
@@ -49,7 +53,7 @@ function PunchCard({ id, from, to, field, first, last, current }: { id: string; 
   const url = (name: string) => `url(#${id}-${name})`;
   const r = CARD.hole;
   return (
-    <span className="pass__back" aria-hidden="true">
+    <>
       <svg className="pass__back-art" viewBox="0 0 145 145" focusable="false">
         <defs>
           <pattern id={`${id}-lines`} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -115,7 +119,7 @@ function PunchCard({ id, from, to, field, first, last, current }: { id: string; 
         <span>{from}</span>
         <span>{to}</span>
       </span>
-    </span>
+    </>
   );
 }
 

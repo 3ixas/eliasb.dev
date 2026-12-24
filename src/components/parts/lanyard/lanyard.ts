@@ -29,7 +29,7 @@ const FLAT_UNCLIP = 0.6;
  * Each pass is a button that turns over: a click, Enter or Space (and a tap, read by ../press.ts) turns it to its back
  * and again turns it back, the scene's card or, without the scene, the flat pass, which then shows its drawn back. The
  * arrow keys turn the scene's card one way or the other. Held and pulled down far enough, either switches the theme.
- * Under a calm variant the card also comes off its clip and goes wherever it is taken (scene.ts); the flat card does the
+ * The card also comes off its clip and goes wherever it is taken (scene.ts); the flat card does the
  * same by itself (`data-free`), and the theme then switches only as a card still clipped is let go.
  */
 export function useLanyard(stage: RefObject<HTMLElement | null>) {
@@ -72,7 +72,6 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     element.style.setProperty("--home-ease", passHome.easing);
     element.style.setProperty("--home-time", `${passHome.duration}ms`);
     const pull = (px: number) => pass.style.setProperty("--pull", `${px.toFixed(1)}px`);
-    const roams = true;
     let clicked = false;
     const carry = (dx: number, dy: number) => {
       pass.style.setProperty("--carry-x", `${dx.toFixed(1)}px`);
@@ -87,7 +86,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           element.dataset.pulling = "";
         },
         move: (press) => {
-          if (roams && (element.dataset.free !== undefined || Math.hypot(press.dx, press.dy) > FLAT_UNCLIP * card.offsetWidth)) {
+          if (element.dataset.free !== undefined || Math.hypot(press.dx, press.dy) > FLAT_UNCLIP * card.offsetWidth) {
             element.dataset.free = "";
             pull(0);
             return carry(press.dx, press.dy);
@@ -95,8 +94,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           pull(Math.min(FLAT_REACH * card.offsetWidth, Math.max(0, press.dy) ** 0.82));
         },
         pull: () => {
-          if (roams) clicked = true;
-          else flipLights();
+          clicked = true;
         },
         tap: () => flip(),
         release: (_press, lifted) => {
@@ -104,10 +102,10 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           delete element.dataset.pulling;
           delete element.dataset.free;
           pull(0);
-          if (roams) carry(0, 0);
+          carry(0, 0);
         },
       },
-      roams ? ROAMING_PRESS : {},
+      ROAMING_PRESS,
     );
 
     // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`, or

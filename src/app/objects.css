@@ -2,8 +2,7 @@
  * The pictures' objects (DESIGN.md "Pictures", "Finds"; Take D 4), from the Take D prototype (take-d/take.css): an
  * object sits in its picture and, pressed, turns it the way its subject would (Turnable): --rv runs 0 to 1, `data-open`
  * is on from the turn's first moment and `data-shown` once the back is round. The back's frame is here; its drawings
- * are work-backs.css, which loads with them after the page is up. The homepage and the Role stories load it; the
- * visit's receipt, above Say hello, is receipt.css.
+ * are work-backs.css, which loads with them after the page is up. The homepage and the Role stories load it.
  */
 
 @layer site {
@@ -61,18 +60,6 @@
     transform: scale(0.94);
   }
 
-  /* As its picture comes whole, the object catches the light once and stirs, one object at a time (ScrollAssembly). */
-  [data-obj="chip"] {
-    --hint: hint-pop;
-  }
-  [data-obj="eye"] {
-    --hint: hint-blink;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    [data-stir] .handle[aria-expanded="false"] svg {
-      animation: var(--hint, none) 0.9s var(--out) 0.75s backwards;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .handle,
     .handle svg {
@@ -81,22 +68,6 @@
     .handle:active svg {
       transform: none;
     }
-  }
-}
-@keyframes hint-pop {
-  35% {
-    transform: translateY(-5px) scale(1.1) rotate(-6deg);
-  }
-}
-@keyframes hint-blink {
-  0%,
-  30%,
-  60%,
-  100% {
-    transform: none;
-  }
-  45% {
-    transform: scaleY(0.12);
   }
 }
 @layer site {

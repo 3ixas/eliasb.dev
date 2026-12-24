@@ -1,3 +1,4 @@
+import { DotLine } from "@/components/parts/dot-line";
 import type { ReactNode } from "react";
 import { Brief, noticed, shortened } from "@/components/parts/brief";
 import { SectionHeading } from "@/components/parts/section-heading";
@@ -148,11 +149,7 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
               </h1>
             </TitleTransition>
             <p className="story-open__meta">
-              {meta.map((part) => (
-                <span key={part} className="story-open__part">
-                  {part}
-                </span>
-              ))}
+              <DotLine facts={meta} />
             </p>
             <p className="story-open__lede">
               <Brief short={glance.lede} />
