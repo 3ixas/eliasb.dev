@@ -430,7 +430,7 @@ The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' n
 | Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
 | The end | DRAFT | What I do now |
 | The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it. |
-| The end, at his own | DRAFT | In my own time · I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also doing a computing degree, due to finish in 2027. |
+| The end, at his own | DRAFT | In my own time · I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also doing a computing degree remotely, part-time and separate from my job, due to finish in 2027. |
 | The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
 
 ## Role stories

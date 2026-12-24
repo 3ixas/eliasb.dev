@@ -50,9 +50,9 @@ export function placeOf(line: PathLine, month: number): number {
   return line.left === undefined || joined >= 1 ? y : mix(placeOf(pathLines[line.left], month), y, joined);
 }
 
-/** The month the drawing has reached at `p` of the scroll. It slows for each beat. */
+/** The month the drawing has reached at `p` of the scroll. It slows for each beat, and a caption that names a month comes in it. */
 export function monthAt(p: number, now: number) {
-  const told = [[0, 13], [LEFT, 16], [0.2, 25], [0.3, 34], [0.43, 43.4], [0.55, 50], [0.675, 56], [0.79, now]];
+  const told = [[0, 13], [LEFT, 16], [0.2, 25], [0.3, 33.2], [0.345, 35.6], [0.43, 42.4], [0.475, 46.1], [0.55, 50], [0.675, 56], [0.79, now]];
   for (let i = 1; i < told.length; i++) {
     const [before, after] = [told[i - 1], told[i]];
     if (p <= after[0]) return mix(before[1], after[1], (p - before[0]) / (after[0] - before[0]));
@@ -60,8 +60,8 @@ export function monthAt(p: number, now: number) {
   return now;
 }
 
-/** How far down the screen the two he follows now end. */
-const NOW_AT = { bank: 0.32, own: 0.6 };
+/** How far down the screen the two he follows now end: his own words are the longer, and longest on an upright one. */
+const NOW_AT = { tall: { bank: 0.27, own: 0.545 }, wide: { bank: 0.32, own: 0.6 } };
 const FOCAL = 1 / Math.tan(0.33);
 
 export type Shot = ReturnType<typeof shotAt>;
@@ -99,6 +99,6 @@ export function shotAt(p: number, { width: W, height: H }: { width: number; heig
   const tip = place(month, 0);
   /** Where a line stands: its own place in the bundle, until it bends to the one of the two it is part of now. */
   const stand = (kind: PathKind, at: number, y: number) =>
-    gathered > 0 ? mix(y, ((kind === "own" ? NOW_AT.own : NOW_AT.bank) * H - tip.y) / (apart * tip.scale), gathered * ease(now - 13, now - 2, at)) : y;
+    gathered > 0 ? mix(y, (NOW_AT[tall ? "tall" : "wide"][kind === "own" ? "own" : "bank"] * H - tip.y) / (apart * tip.scale), gathered * ease(now - 13, now - 2, at)) : y;
   return { p, W, H, tall, apart, month, gathered, still, now, place, stand };
 }

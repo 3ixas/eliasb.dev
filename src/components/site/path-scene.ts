@@ -83,28 +83,61 @@ export function drawPath(g: CanvasRenderingContext2D, shot: Shot, tracks: readon
   });
 }
 
-/** The months along the foot, each January with its year. */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
+const yearOf = (month: number) => 2021 + Math.floor((month + 8) / 12);
+
+/**
+ * The time scale along the foot: a rule of months with its years under it, in ink as far as the story has got and faint
+ * from there to today. A stem drops to it from where the lines have got to, and the month they have reached stands there.
+ */
 function drawMonths(g: CanvasRenderingContext2D, { W, H, p, tall, month, still, now, place }: Shot, inks: Inks) {
-  const shown = still ? 1 : ease(0.1, 0.15, p) * (1 - ease(0.77, 0.8, p));
+  const shown = still ? 1 : ease(0.1, 0.13, p) * (1 - ease(0.77, 0.8, p));
   if (shown <= 0) return;
-  const y = still ? Math.min(H - 30, place(0, width(now) / 2).y + (tall ? 46 : 58)) : H - 24;
-  // On an upright screen the whole line's years are too close for four figures.
-  const short = tall && still;
-  g.lineWidth = 1;
-  g.strokeStyle = g.fillStyle = inks.soft;
-  g.font = `500 13px ${inks.family}`;
-  for (let at = 0; at <= month; at++) {
+  const y = still ? Math.min(H - 30, place(0, width(now) / 2).y + (tall ? 46 : 58)) : H - 38;
+  const [begins, reached, ends] = [0, month, now].map((at) => place(at, 0).x);
+  const rule = (from: number, to: number, alpha: number) => {
+    g.globalAlpha = alpha * shown;
+    g.beginPath();
+    g.moveTo(Math.max(-10, from), y);
+    g.lineTo(Math.min(W + 10, to), y);
+    g.stroke();
+  };
+  g.strokeStyle = g.fillStyle = inks.ink;
+  g.lineWidth = 1.5;
+  rule(reached, ends, 0.25);
+  rule(begins, reached, 1);
+
+  g.font = `500 ${still ? 13 : 15}px ${inks.family}`;
+  for (let at = 0; at <= now; at++) {
     const { x } = place(at, 0);
     if (x < -60 || x > W + 10) continue;
     const january = (at + 8) % 12 === 0;
-    g.globalAlpha = (january ? 0.9 : 0.35) * shown;
+    // A year gives way to the month the story is in, which says it too.
+    const told = !january ? 0 : still ? 1 : 1 - ease(-76, -52, x - reached) * (1 - ease(104, 128, x - reached));
+    const alpha = at > month ? 0.3 : 1;
+    g.globalAlpha = alpha * (january ? 1 : 0.6) * shown;
     g.beginPath();
     g.moveTo(x, y);
-    g.lineTo(x, y - (january ? 12 : 5));
+    g.lineTo(x, y + 7 + 13 * told);
     g.stroke();
-    if (!january) continue;
-    const year = String(2021 + (at + 8) / 12);
-    g.fillText(short ? `’${year.slice(2)}` : year, x + 5, y - (short ? 9 : 3));
+    if (!told) continue;
+    g.globalAlpha = alpha * told * shown;
+    // On an upright screen the whole line's years are too close for four figures.
+    g.fillText(tall && still ? `’${yearOf(at) % 100}` : String(yearOf(at)), x + 6, y + 21);
   }
+  if (still) return;
+
+  g.lineWidth = 1;
+  g.globalAlpha = 0.3 * shown;
+  g.beginPath();
+  g.moveTo(reached, place(month, width(month) / 2).y);
+  g.lineTo(reached, y);
+  g.stroke();
+  g.globalAlpha = shown;
+  g.beginPath();
+  g.arc(reached, y, 4.5, 0, 7);
+  g.fill();
+  g.font = `600 ${tall ? 17 : 19}px ${inks.family}`;
+  g.fillText(`${MONTHS[(Math.floor(month) + 8) % 12]} ${yearOf(Math.floor(month))}`, reached - 4, y + 25);
   g.globalAlpha = 1;
 }

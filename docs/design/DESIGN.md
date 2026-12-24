@@ -108,6 +108,7 @@ Under `?v=1` only, until it ships. The homepage holds for 8.6 screens (8 on a ph
 - **What it says**: how fast he learns. Everything in it is real: the dates are the Role stories', each line's length is its true length, and `verify:path` checks both.
 - **In order**: a caption a beat, with what that step led to beside it, as large as the page allows, out of the line's tip and back into it; then a row a line, each leading to its story; then the lines gather into the two he follows now, the bank's and his own, each ending at what he does there today.
 - **The line's colours**: marketing in the soft ink, Joveen in ink, the bank in green, his own work in brown. An ended job's line goes on, thin and faint. The opening's two pen strokes are in the bank's green and the brown.
+- **The time scale** runs along the foot: a rule of months with its years, in ink as far as the story has got and faint from there to today. A stem drops to it from the lines' tips, and the month they have reached stands there in the page's boldest small type. A caption that names a month comes in that month.
 - **The scroll is the only clock.** It runs both ways and stops when the visitor does. Nothing plays by itself.
 - **Focus** on a row takes the page to where the rows stand. What is not shown takes no press.
 - **Still** (reduced motion, or a screen under 600 px tall): nothing holds. The captions, the finished drawing, the rows and what he does now stand in order.

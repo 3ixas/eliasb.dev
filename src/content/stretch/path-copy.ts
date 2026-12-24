@@ -63,7 +63,7 @@ export const pathCopy = {
   now: {
     heading: "What I do now",
     bank: { where: "At BNP Paribas", text: "I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it." },
-    own: { where: "In my own time", text: "I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also doing a computing degree, due to finish in 2027." },
+    own: { where: "In my own time", text: "I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also doing a computing degree remotely, part-time and separate from my job, due to finish in 2027." },
   },
   description: "A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end.",
 } as const;
