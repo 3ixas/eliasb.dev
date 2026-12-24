@@ -22,50 +22,28 @@ const dotOf = ({ tall, still }: Shot, scale: number) => Math.min(9, Math.max(tal
 
 /** Draws the shot, and says where each line's tip came to on the screen (null for one that has not begun). */
 export function drawPath(g: CanvasRenderingContext2D, shot: Shot, tracks: readonly Track[], inks: Inks): readonly (Tip | null)[] {
-  const { W, H, tall, month, gathered, still, place, stand } = shot;
+  const { W, H, month, gathered, still, place, stand } = shot;
   g.clearRect(0, 0, W, H);
   g.lineCap = g.lineJoin = "round";
   drawMonths(g, shot, inks);
 
-  const stroke = ({ line, points }: Track, halo: number) => {
-    // One stroke for as long as the line keeps its width, to a quarter of a pixel: thousands of short ones cost a phone its frame.
-    let pressed = -1;
-    let from = place(points[0][0], stand(line.kind, points[0][0], points[0][1]));
-    const press = (thick: number, faint: boolean) => {
-      if (pressed >= 0) g.stroke();
-      pressed = thick;
-      // The work he has left goes, as the rest gathers.
-      g.globalAlpha = faint ? 0.28 * (1 - gathered) : 1;
-      g.lineWidth = thick;
-      g.beginPath();
-      g.moveTo(from.x, from.y);
-    };
-    const reach = (month: number, y: number) => {
-      const to = place(month, stand(line.kind, month, y));
-      // After a job ended its line goes on, faint and thin: what it taught did.
-      const over = line.until !== undefined && month > line.until;
-      if (from.depth < 0.5 || to.depth < 0.5 || (from.x < -40 && to.x < -40) || (over && halo)) {
-        if (pressed >= 0) g.stroke();
-        pressed = -1;
-      } else {
-        const thick = over ? 1.2 : Math.round(4 * (Math.min(9, Math.max(tall ? 1.7 : 2.2, (0.13 * (from.scale + to.scale)) / 2)) + halo * 2)) / 4;
-        if (thick !== pressed) press(thick, over);
-        g.lineTo(to.x, to.y);
-      }
-      from = to;
-    };
-    for (const [at, y] of points) if (at < month) reach(at, y);
-    reach(month, placeOf(line, month));
-    if (pressed >= 0) g.stroke();
-    g.globalAlpha = 1;
-  };
   // The newest is drawn first, so the line it left lies over it, and the page's colour round each keeps them apart.
   for (const track of [...tracks].sort((a, b) => b.line.from - a.line.from)) {
     if (track.line.from >= month) continue;
-    g.strokeStyle = inks.page;
-    stroke(track, (still ? 1 : 2.4) * (1 - gathered));
-    g.strokeStyle = inks[track.line.kind];
-    stroke(track, 0);
+    const { strong, faint } = traced(track, shot);
+    const edge = (still ? 1 : 2.4) * (1 - gathered);
+    if (edge > 0.05) fillRibbons(g, strong, edge, inks.page);
+    fillRibbons(g, strong, 0, inks[track.line.kind]);
+    if (gathered < 1) {
+      // The work he has left goes, as the rest gathers.
+      g.globalAlpha = 0.28 * (1 - gathered);
+      g.strokeStyle = inks[track.line.kind];
+      g.lineWidth = 1.2;
+      g.beginPath();
+      for (const run of faint) run.forEach(({ x, y }, i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.stroke();
+      g.globalAlpha = 1;
+    }
   }
 
   return tracks.map(({ line }) => {
@@ -81,6 +59,59 @@ export function drawPath(g: CanvasRenderingContext2D, shot: Shot, tracks: readon
     const tip = place(month, stand(line.kind, month, placeOf(line, month)));
     return { x: tip.x, y: tip.y, scale: tip.scale, radius, ended };
   });
+}
+
+type Bead = { x: number; y: number; half: number };
+
+/** A line's course on the screen, in the runs that can be seen. After a job ended its line goes on, faint: what it taught did. */
+function traced({ line, points }: Track, { tall, month, place, stand }: Shot) {
+  const runs = { strong: [] as Bead[][], faint: [] as Bead[][] };
+  let run: Bead[] | undefined;
+  let last: Bead | undefined;
+  let faded = false;
+  const reach = (at: number, y: number, tip: boolean) => {
+    const { x, y: down, scale, depth } = place(at, stand(line.kind, at, y));
+    const over = line.until !== undefined && at > line.until;
+    if (depth < 0.5 || x < -40) return void (run = last = undefined);
+    // Points a pixel or two apart add work and no shape.
+    if (!tip && last && over === faded && Math.abs(x - last.x) + Math.abs(down - last.y) < 2) return;
+    const bead = { x, y: down, half: Math.min(9, Math.max(tall ? 1.7 : 2.2, 0.13 * scale)) / 2 };
+    if (!run || over !== faded) {
+      run = last ? [last] : [];
+      runs[over ? "faint" : "strong"].push(run);
+      faded = over;
+    }
+    run.push(bead);
+    last = bead;
+  };
+  for (const [at, y] of points) if (at < month) reach(at, y, false);
+  reach(month, placeOf(line, month), true);
+  return runs;
+}
+
+/**
+ * Fills each run as one shape, as wide at every point as the line is there. Stroking it piece by piece took over 250
+ * strokes a frame where the lines gather, and that is what made it stutter.
+ */
+function fillRibbons(g: CanvasRenderingContext2D, runs: readonly Bead[][], edge: number, colour: string) {
+  g.fillStyle = colour;
+  for (const run of runs) {
+    if (run.length < 2) continue;
+    const headings = run.map((_, i) => {
+      const [before, after] = [run[Math.max(0, i - 1)], run[Math.min(run.length - 1, i + 1)]];
+      return Math.atan2(after.y - before.y, after.x - before.x);
+    });
+    const quarter = Math.PI / 2;
+    g.beginPath();
+    // Out along one side, round the end, back along the other, and round the start.
+    const side = (i: number, turn: number) => g.lineTo(run[i].x + (run[i].half + edge) * Math.cos(headings[i] + turn), run[i].y + (run[i].half + edge) * Math.sin(headings[i] + turn));
+    const round = (i: number, from: number) => g.arc(run[i].x, run[i].y, run[i].half + edge, headings[i] + from, headings[i] + from + Math.PI);
+    for (let i = 0; i < run.length; i++) side(i, -quarter);
+    round(run.length - 1, -quarter);
+    for (let i = run.length - 1; i >= 0; i--) side(i, quarter);
+    round(0, quarter);
+    g.fill();
+  }
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];

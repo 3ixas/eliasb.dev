@@ -17,7 +17,8 @@
 :root[data-v="1"] .pl-defs {
   display: block;
 }
-:root[data-v="1"] body .gallery .plate--a .plate__pic--bnp,
+:root[data-v="1"] body .gallery .plate--a .plate__pic--bnp:not(.plate__pic--crafted),
+:root:not([data-v="1"]) .gallery .plate--a .plate__pic--crafted,
 :root[data-v="1"] body .plate--a .plate__links .plate__again {
   display: none;
 }

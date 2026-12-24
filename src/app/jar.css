@@ -79,7 +79,7 @@
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
-    --room: 52vh;
+    --room: 88vh;
   }
 }
 :root[data-v="1"] body .plate__pic--crafted.plate__pic--threshold > :is(.turn__front, .under) {
@@ -194,7 +194,7 @@
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   :root[data-v="1"] body .plate--d .plate__pic--crafted.plate__pic--threshold {
-    --room: 44vh;
+    --room: 70vh;
   }
 }
 
@@ -227,7 +227,7 @@
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   :root[data-v="1"] body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
-    --room: 32vh;
+    --room: 44vh;
   }
 }
 

@@ -21,7 +21,7 @@
   --path-edge: max(var(--gutter), (100% - var(--frame)) / 2);
   position: relative;
   display: grid;
-  height: 640svh;
+  height: 810svh;
   /* The header's own height is part of the first screen. */
   margin-top: -69px;
 }
@@ -111,6 +111,7 @@
   list-style: none;
 }
 :root[data-v="1"] .path__captions li {
+  will-change: opacity;
   position: absolute;
   inset: 0 0 auto;
   opacity: 0;
@@ -142,6 +143,8 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
+  /* Drawn once at its own size and then only moved. */
+  will-change: transform, opacity;
   visibility: hidden;
   pointer-events: none;
 }
@@ -187,6 +190,7 @@
   left: 0;
   transform: translateX(-300vw);
   opacity: 0;
+  will-change: transform, opacity;
 }
 :root[data-v="1"] .path__rows a {
   display: flex;
@@ -279,7 +283,7 @@
 }
 @media (max-width: 720px) {
   :root[data-v="1"] .path {
-    height: 600svh;
+    height: 765svh;
   }
   :root[data-v="1"] .path > .opening .opening__text {
     margin-top: 0;

@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { noticed } from "@/components/parts/brief";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
-import { BEATS, LEFT, ROWS, ease, mix, monthOf, placeOf, shotAt, width, type Shot } from "@/components/site/path-model";
+import { BEATS, LEFT, ROWS, ease, mix, monthOf, paced, placeOf, scrollFor, shotAt, width, type Shot } from "@/components/site/path-model";
 import { drawPath, layTracks, type Inks, type Tip } from "@/components/site/path-scene";
 import { pathCopy as copy, pathLines, type PathLine } from "@/content/stretch/path-copy";
 
 /** How quickly the drawing closes on the scroll, in ms: two thirds of the way in this long, whatever the frame rate. */
-const CLOSE = 90;
+const CLOSE = 110;
 /** The shortest screen the story is told on, in px: under it the words and the drawing cannot share one. */
 const SHORT = 600;
 
@@ -106,6 +106,11 @@ export function PathStory() {
         names: wide(names),
         marks: wide(marks),
       };
+      // As wide as they are where they come to rest, so their words keep their lines while the drawing turns.
+      const rest = shotAt(ROWS, laid, now, false);
+      const beyond = laid.width - rest.place(now, 0).x;
+      for (const row of rows) row.style.width = still() ? "" : `${Math.round(beyond - (rest.tall ? 18 : 40))}px`;
+      for (const part of nows) part.style.width = still() ? "" : `${Math.round(beyond - (rest.tall ? 32 : 60))}px`;
       const sharp = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = laid.width * sharp;
       canvas.height = laid.height * sharp;
@@ -116,12 +121,12 @@ export function PathStory() {
     const scrolled = () => {
       const screens = -track.getBoundingClientRect().top / element.offsetHeight;
       const { leaves, room } = laid;
-      return Math.min(1, Math.max(0, screens < leaves ? (LEFT * screens) / leaves : LEFT + ((1 - LEFT) * (screens - leaves)) / (room - leaves)));
+      return Math.min(1, Math.max(0, screens < leaves ? (LEFT * screens) / leaves : paced((screens - leaves) / (room - leaves))));
     };
     /** Takes the page to a place in the story, past the opening. */
     const goTo = (p: number) => {
       const { leaves, room } = laid;
-      const screens = leaves + ((p - LEFT) / (1 - LEFT)) * (room - leaves);
+      const screens = leaves + scrollFor(p) * (room - leaves);
       window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + screens * element.offsetHeight, behavior: "instant" });
     };
 
@@ -162,7 +167,6 @@ export function PathStory() {
         row.style.opacity = listed.toFixed(3);
         if (listed > 0) {
           row.style.transform = shift(tip.x + (tall ? 10 : 18), tip.y - 22);
-          row.style.width = `${Math.round(W - tip.x - (tall ? 18 : 40))}px`;
         }
       });
       list.toggleAttribute("data-ready", p > 0.835 && p < 0.895);
@@ -173,14 +177,13 @@ export function PathStory() {
 
       captions.forEach((caption, k) => {
         const [on, off] = BEATS[k];
-        caption.style.opacity = (ease(on, on + 0.02, p) * (1 - ease(off, off + 0.016, p))).toFixed(3);
+        caption.style.opacity = (ease(on, on + 0.026, p) * (1 - ease(off - 0.004, off + 0.018, p))).toFixed(3);
       });
-      present.style.opacity = ease(0.93, 0.96, p).toFixed(3);
+      present.style.opacity = ease(0.918, 0.948, p).toFixed(3);
       nows.forEach((now, k) => {
         const tip = tips[ends[k]];
         if (!tip) return;
         now.style.transform = shift(tip.x + (tall ? 16 : 28), tip.y);
-        now.style.width = `${Math.round(W - tip.x - (tall ? 32 : 60))}px`;
       });
     };
 
@@ -300,9 +303,11 @@ export function PathStory() {
 
 /** Stands a figure at its size and place, `p` of the way through the story. */
 function raise(part: HTMLElement, { on, off, ratio, beside }: (typeof figures)[number], tip: Tip | null, p: number, { W, H, tall }: Shot) {
-  const up = ease(on, on + 0.03, p) * (1 - ease(off - 0.012, off + 0.02, p));
-  part.style.visibility = tip && up > 0.001 ? "visible" : "hidden";
-  if (!tip || up <= 0.001) return;
+  const up = ease(on, on + 0.036, p) * (1 - ease(off - 0.016, off + 0.024, p));
+  // It is there a little before it is seen, so its picture is decoded and drawn by the time it moves.
+  const soon = p > on - 0.05 && p < off + 0.04;
+  part.style.visibility = tip && soon ? "visible" : "hidden";
+  if (!tip || !soon) return;
   const together = beside !== undefined;
   const wide = (tall ? Math.min(W * 0.86, H * 0.27 * ratio) : Math.min(W * 0.46, 620, H * 0.47 * ratio)) * (together ? 0.62 : 1);
   const high = wide / ratio;
@@ -316,7 +321,7 @@ function raise(part: HTMLElement, { on, off, ratio, beside }: (typeof figures)[n
   part.style.width = `${wide.toFixed(1)}px`;
   part.style.height = `${high.toFixed(1)}px`;
   part.style.transform = `${shift(mix(tip.x, x, up), mix(tip.y - high * 0.06, y, up))} scale(${mix(0.12, 1, up).toFixed(4)}) perspective(1400px) rotateY(${turned.toFixed(2)}deg)`;
-  part.style.opacity = Math.min(1, up * 2.2).toFixed(3);
+  part.style.opacity = Math.max(0.002, Math.min(1, up * 2.2)).toFixed(3);
 }
 
 /** A screenshot, or the figure itself where the bank's work cannot be shown. */

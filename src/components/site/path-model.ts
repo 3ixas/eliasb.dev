@@ -25,7 +25,7 @@ export const BEATS = [
   [0.455, 0.565],
   [0.58, 0.68],
   [0.695, 0.79],
-  [0.82, 0.895],
+  [0.8, 0.895],
 ] as const;
 /** The first caption waits for the opening's words to have left the screen, wherever that is on this one. */
 export const LEFT = BEATS[0][0];
@@ -50,15 +50,28 @@ export function placeOf(line: PathLine, month: number): number {
   return line.left === undefined || joined >= 1 ? y : mix(placeOf(pathLines[line.left], month), y, joined);
 }
 
-/** The month the drawing has reached at `p` of the scroll. It slows for each beat, and a caption that names a month comes in it. */
-export function monthAt(p: number, now: number) {
-  const told = [[0, 13], [LEFT, 16], [0.2, 25], [0.3, 33.2], [0.345, 35.6], [0.43, 42.4], [0.475, 46.1], [0.55, 50], [0.675, 56], [0.79, now]];
-  for (let i = 1; i < told.length; i++) {
-    const [before, after] = [told[i - 1], told[i]];
-    if (p <= after[0]) return mix(before[1], after[1], (p - before[0]) / (after[0] - before[0]));
+/** Reads a value off a line of straight pieces: what stands at `at`, between the points either side of it. */
+function along(points: readonly (readonly [at: number, value: number])[], at: number) {
+  for (let i = 1; i < points.length; i++) {
+    const [before, after] = [points[i - 1], points[i]];
+    if (at <= after[0]) return mix(before[1], after[1], (at - before[0]) / (after[0] - before[0]));
   }
-  return now;
+  return points[points.length - 1][1];
 }
+
+/**
+ * How far through the story the scroll has got, once the opening's words have left. The two moments where every line
+ * moves at once, the turn to the rows and the gathering, take over twice the scroll the rest does: less of the drawing
+ * changes from one frame to the next.
+ */
+const PACE = [[0, LEFT], [0.654, 0.785], [0.77, 0.845], [0.818, 0.895], [0.957, 0.955], [1, 1]] as const;
+export const paced = (scrolled: number) => along(PACE, scrolled);
+/** The scroll that takes the story to a place in it. */
+export const scrollFor = (p: number) => along(PACE.map(([scrolled, at]) => [at, scrolled] as const), p);
+
+/** The month the drawing has reached at `p` of the scroll. It slows for each beat, and a caption that names a month comes in it. */
+export const monthAt = (p: number, now: number) =>
+  along([[0, 13], [LEFT, 16], [0.2, 25], [0.3, 33.2], [0.345, 35.6], [0.43, 42.4], [0.475, 46.1], [0.55, 50], [0.675, 56], [0.79, now]], p);
 
 /** How far down the screen the two he follows now end: his own words are the longer, and longest on an upright one. */
 const NOW_AT = { tall: { bank: 0.24, own: 0.505 }, wide: { bank: 0.32, own: 0.6 } };

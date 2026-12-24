@@ -12,9 +12,9 @@ import { homeGlance } from "@/content/stretch/glance";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
-import { PlotterDefs } from "@/components/site/plotter-parts";
+import { PlotterBack, PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
 import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
-import { Lightbox, TrialLens } from "@/components/site/deferred-objects";
+import { Lightbox, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
 import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-lens-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
@@ -93,7 +93,6 @@ function BnpPlate() {
     <BnpEngine>
       <HeldScene>
         <article className="plate plate--a" id={bnp.slug}>
-          {/* Under the calm variant the path above has told the six months and the two days (path-story.tsx). */}
           {/* The papers' grain and shading, which the flag switch below uses too. */}
           <PlotterDefs />
           <BaselineOnly>
@@ -116,6 +115,25 @@ function BnpPlate() {
               back={<Drawn part="bnp" />}
             />
           </BaselineOnly>
+          {/* Under the calm variant the picture is the plotter sheet, as its story's is. */}
+          <CalmOnly>
+            <Turnable
+              className="plate__pic plate__pic--bnp plate__pic--crafted"
+              under="bnp"
+              engine
+              object={workObjects["bnp-paribas"].find}
+              names={objectNames(workObjects["bnp-paribas"].subject)}
+              ms={1150}
+              handle={{ "--x": "calc(50% - 30px)", "--y": "calc(100% - 64px)", "--r": "-12deg" } as CSSProperties}
+              front={<PlotterSheet description={bnp.simulation.description} art={sheetArt} />}
+              between={
+                <div className="sheet__again" data-part="ride">
+                  <RunAgain />
+                </div>
+              }
+              back={<PlotterBack />}
+            />
+          </CalmOnly>
           <div className="plate__text" data-asm="0.55">
             <Head slug={bnp.slug} />
             <BaselineOnly>

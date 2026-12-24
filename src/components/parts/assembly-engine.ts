@@ -33,6 +33,8 @@ export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: r
 
 /** A fallback animation's length: any number, since only its place is ever set. */
 const SPAN = 1000;
+/** How near the window a row is, in windows, when its animations are laid; further off they are taken away. */
+const NEAR = 1.5;
 /** How long focus takes to bring the object whole, in ms. */
 const HOLD_MS = 320;
 
@@ -60,6 +62,10 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
   let holds: Animation[] = [];
   let at = { start: 0, length: 1 };
 
+  // Every animation laid is stepped on every frame, wherever its object is, so only an object near the window has any.
+  const box = row.getBoundingClientRect();
+  let near = box.top < window.innerHeight * (1 + NEAR) && box.bottom > -window.innerHeight * NEAR;
+
   const drop = (animations: Animation[]) => animations.forEach((animation) => animation.cancel());
 
   /** How far the build is, by the scroll. */
@@ -78,6 +84,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
     running = [];
     if (reduced.matches) return repaint();
     at = range();
+    if (!near && !holds.length) return repaint();
     const timing: Ranged = Timeline
       ? { fill: "both", timeline: new Timeline({ subject: row, axis: "block" }), rangeStart: `cover ${at.start}px`, rangeEnd: `cover ${at.start + at.length}px` }
       : { fill: "both", duration: SPAN };
@@ -148,6 +155,16 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
     report();
   });
   resized.observe(row);
+  const nearing = new IntersectionObserver(
+    (entries) => {
+      const comes = entries[entries.length - 1].isIntersecting;
+      if (comes === near) return;
+      near = comes;
+      lay();
+    },
+    { rootMargin: `${NEAR * 100}% 0px` },
+  );
+  nearing.observe(row);
   reduced.addEventListener("change", lay);
   row.addEventListener("focusin", onFocusIn);
   row.addEventListener("focusout", onFocusOut);
@@ -155,6 +172,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
   onFocusIn();
   const stop = () => {
     resized.disconnect();
+    nearing.disconnect();
     reduced.removeEventListener("change", lay);
     row.removeEventListener("focusin", onFocusIn);
     row.removeEventListener("focusout", onFocusOut);

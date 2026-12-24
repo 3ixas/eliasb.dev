@@ -111,16 +111,18 @@ Under `?v=1` only, until it ships. Most visitors open the site, scan and scroll 
 - **Where I’m headed** says only what he wants to get better at next, as the path has told the rest.
 - **Short forms** live in `src/content/stretch/glance.ts`, each standing for longer words that `main`'s page keeps. They cut words and never add a fact.
 - **A hold is only as long as its scene needs.** An empty shelf says nothing.
+- **Every employer and project in the homepage's gallery has its object.** BNP Paribas's is the plotter sheet, the one its story opens with.
 
 ## The path
 
-Under `?v=1` only, until it ships. The homepage holds for 6.4 screens (6 on a phone) under the opening while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
+Under `?v=1` only, until it ships. The homepage holds for 8.1 screens (7.7 on a phone) under the opening while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
 
 - **What it says**: how fast he learns. Everything in it is real: the dates are the Role stories', each line's length is its true length, and `verify:path` checks both.
 - **In order**: a caption a beat, with what that step led to beside it, as large as the page allows, out of the line's tip and back into it; then a row a line, each leading to its story; then the lines gather into the two he follows now, the bank's and his own, each ending at what he does there today.
 - **The line's colours**: marketing in the soft ink, Joveen in ink, the bank in green, his own work in brown. An ended job's line goes on, thin and faint. The opening's two pen strokes are in the bank's green and the brown.
 - **The time scale** runs along the foot: a rule of months with its years, in ink as far as the story has got and faint from there to today. A stem drops to it from the lines' tips, and the month they have reached stands there in the page's boldest small type. A caption that names a month comes in that month.
 - **The scroll is the only clock.** It runs both ways and stops when the visitor does. Nothing plays by itself.
+- **Smooth before anything else.** An effect that can't glide on a phone is made simpler or taken out. Each line is filled as one shape, never stroked piece by piece; words have their resting width before they move; the turn to the rows and the gathering take twice the scroll of the other beats (`PACE`, path-model.ts); and only the objects near the screen hold running animations (assembly-engine.ts).
 - **Focus** on a row takes the page to where the rows stand. What is not shown takes no press.
 - **Still** (reduced motion, or a screen under 600 px tall): nothing holds. The captions, the finished drawing, the rows and what he does now stand in order.
 
