@@ -26,7 +26,7 @@ function Did({ day }: { day: Date }) {
     <>
       <div className="guest__did">
         <p>{receiptCopy.visit}</p>
-        <p className="guest__count">{receiptCopy.priced(grouped.format(paths))}</p>
+        {paths > 0 && <p className="guest__count">{receiptCopy.priced(grouped.format(paths))}</p>}
         <p className="guest__count">{receiptCopy.flags(grouped.format(flags))}</p>
       </div>
       <svg className="guest__bars" viewBox="0 0 97 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">

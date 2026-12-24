@@ -81,7 +81,7 @@ export function SectionLinks({ home, label, menuLabel, sections }: Props) {
       <nav ref={nav} id={navId} aria-label={label} className="site-nav" data-open={open || undefined}>
         <ul>
           {sections.map(({ id, label: name }) => (
-            <li key={id}>
+            <li key={id} data-to={id}>
               <a href={home ? `#${id}` : `/#${id}`} aria-current={current === id ? "location" : undefined} onClick={() => setOpen(false)}>
                 <span className="site-nav__mark" aria-hidden="true">
                   {sectionMarks[id]}

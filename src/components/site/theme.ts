@@ -21,6 +21,9 @@ export const THEME_STORAGE_KEY = "elias-theme";
 /** The page background in each theme: `--page` in tokens.css. */
 export const TOOLBAR_COLOUR: Record<Theme, string> = { light: "#eeede9", dark: "#0d0d0f" };
 
+/** The light page under the calm variant (calm.css). */
+const CALM_PAGE = "#f7f7f5";
+
 /**
  * Sets the browser's toolbar colour to the page's. The boot script in the root
  * layout makes the meta before first paint; this keeps it current.
@@ -32,7 +35,7 @@ export function syncToolbarColour(theme: Theme) {
     meta.name = "theme-color";
     document.head.appendChild(meta);
   }
-  meta.content = TOOLBAR_COLOUR[theme];
+  meta.content = theme === "light" && document.documentElement.dataset.v ? CALM_PAGE : TOOLBAR_COLOUR[theme];
 }
 
 const ROOM_CHANGE_MS = 300;

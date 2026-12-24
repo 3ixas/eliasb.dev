@@ -26,11 +26,6 @@ export const simulationCopy = {
   formatSpread,
   formatPrice,
   settled: (paths, change, spread) => `${paths} paths: one price, ${formatPrice(change)}; 10th–90th spread ${formatSpread(spread)}.`,
-  // The homepage's stage (`?stage=a|b`): one line a beat. Draft, awaiting Elias.
-  stage: {
-    a: ["Simulated paths, from today to the horizon.", "Ten, then a hundred, then a thousand paths.", "Their average is one price.", "A pricer, a phase at a time, into the engine."],
-    b: ["Ten, then a hundred, then a thousand paths, from today to the horizon.", "Their average is one price.", "A pricer, a phase at a time, into the engine."],
-  },
 } as const satisfies {
   title: string;
   start: string;
@@ -44,5 +39,4 @@ export const simulationCopy = {
   formatSpread: (spread: number) => string;
   formatPrice: (change: number) => string;
   settled: (paths: string, change: number, spread: number) => string;
-  stage: { a: readonly string[]; b: readonly string[] };
 };

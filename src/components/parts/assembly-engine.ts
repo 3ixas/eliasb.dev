@@ -24,14 +24,8 @@ export type Build = {
   tracks: readonly Track[];
   /** The scroll the build has, in px: where it starts, from the row's top reaching the foot of the screen, and its length. */
   range: () => { start: number; length: number };
-  /** For what is painted and not moved: hears how far the build is, once a frame as the page scrolls; held whole, 1. A staged build hears how far the scroll is through its range instead, always. */
+  /** For what is painted and not moved: hears how far the build is, once a frame as the page scrolls; held whole, 1. */
   paint?: (progress: number) => void;
-  /**
-   * A staged build (the homepage's stage, `?stage`): the element whose place on the screen drives it, in place of the
-   * row, and how far the build is for how far the scroll is through the range. Its parts are then placed by script each
-   * frame, eased toward the scroll and never past it, so it can hold still between beats and still run both ways.
-   */
-  staged?: { subject: HTMLElement; pace: (scroll: number) => number };
 };
 
 /** A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), and taken away. */
@@ -39,8 +33,6 @@ export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: r
 
 /** A fallback animation's length: any number, since only its place is ever set. */
 const SPAN = 1000;
-/** How quickly a staged build closes on the scroll, in ms: two thirds of the way in this long, whatever the frame rate. */
-const EASE_MS = 80;
 /** How long focus takes to bring the object whole, in ms. */
 const HOLD_MS = 320;
 
@@ -59,10 +51,9 @@ function keyframes({ keys }: Track): Keyframe[] {
  * Builds `row`'s object as the row crosses the screen; returns how to stop. `row` is the whole stretch of page the object
  * has to itself. `settled` hears how far the build is each time the scroll comes to rest, read off the animations.
  */
-export function assemble(row: HTMLElement, { tracks, range, paint, staged }: Build, settled?: (progress: number) => void): Assembly {
+export function assemble(row: HTMLElement, { tracks, range, paint }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const Timeline = staged ? undefined : (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
-  const subject = staged?.subject ?? row;
+  const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
   const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
   let parts = cast(tracks);
   let running: Animation[] = [];
@@ -72,26 +63,15 @@ export function assemble(row: HTMLElement, { tracks, range, paint, staged }: Bui
   const drop = (animations: Animation[]) => animations.forEach((animation) => animation.cancel());
 
   /** How far the build is, by the scroll. */
-  const scrolled = () => Math.min(1, Math.max(0, (window.innerHeight - subject.getBoundingClientRect().top - at.start) / at.length));
-  /** Where a staged build has got to on its way to the scroll; -1 before it is first placed. */
-  let eased = -1;
-  let easedAt = 0;
-  /** Sets every animation to its place in the scroll, where no timeline does; says whether a staged build is still on its way. */
+  const scrolled = () => Math.min(1, Math.max(0, (window.innerHeight - row.getBoundingClientRect().top - at.start) / at.length));
+  /** Sets every animation to its place in the scroll, where no timeline does. */
   const place = () => {
-    const scroll = scrolled();
-    if (staged) {
-      const now = performance.now();
-      const share = 1 - Math.exp(-Math.min(100, now - easedAt) / EASE_MS);
-      easedAt = now;
-      eased = eased < 0 || Math.abs(scroll - eased) < 0.0005 ? scroll : eased + (scroll - eased) * share;
-    }
-    const time = (staged ? staged.pace(eased) : scroll) * SPAN;
+    const time = scrolled() * SPAN;
     running.forEach((animation) => {
       animation.currentTime = time;
     });
-    return staged !== undefined && eased !== scroll;
   };
-  const repaint = () => paint?.(staged ? Math.max(0, eased) : reduced.matches || holds.length ? 1 : scrolled());
+  const repaint = () => paint?.(reduced.matches || holds.length ? 1 : scrolled());
 
   const lay = () => {
     drop(running);
@@ -155,14 +135,11 @@ export function assemble(row: HTMLElement, { tracks, range, paint, staged }: Bui
     window.clearTimeout(rest);
     rest = window.setTimeout(report, 120);
     if ((Timeline && !paint) || queued) return;
-    queued = requestAnimationFrame(frame);
-  };
-  const frame = () => {
-    queued = 0;
-    // A staged build eases on toward the scroll for as many frames as it takes, and has settled when it gets there.
-    if (!Timeline && place()) queued = requestAnimationFrame(frame);
-    else if (staged) report();
-    repaint();
+    queued = requestAnimationFrame(() => {
+      queued = 0;
+      if (!Timeline) place();
+      repaint();
+    });
   };
 
   // The row's own size sets the range, so a changed width, a turned phone or late faces lay the build again.

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { BaselineOnly } from "@/components/parts/baseline-only";
 import { HeldScene } from "@/components/parts/held-scene";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -9,14 +10,13 @@ import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { AssemblyCells, BnpEngine, BnpSimulation, RunAgain } from "@/components/site/bnp-engine";
 import { Drawn } from "@/components/site/drawn";
-import { PlotterBack, PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
+import { PlotterDefs } from "@/components/site/plotter-parts";
 import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
-import { Lightbox, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
+import { Lightbox, TrialLens } from "@/components/site/deferred-objects";
 import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-lens-parts";
 import { MeasureNote, ShipNote } from "@/components/site/habit-notes";
 import { Clock, Iris, Lap, Lens } from "@/components/site/work-dials";
 import { Calendar, Filmstrip } from "@/components/site/work-figures";
-import { simulationCopy } from "@/content/stretch/simulation-copy";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passRecords } from "@/content/stretch/staff-pass";
@@ -80,12 +80,12 @@ function BnpPlate() {
     <BnpEngine>
       <HeldScene>
         <article className="plate plate--a" id={bnp.slug}>
-          {/* The track and its stage (plotter-stage.ts): no boxes but under `?stage`, where the stage holds the sheet and its
-              lines, and the words beside it, while the scroll runs through the track. */}
-          <div className="stage__track">
-          <div className="stage">
+          {/* Under the calm variant the path above has told the six months and the two days (path-story.tsx). */}
+          {/* The papers' grain and shading, which the flag switch below uses too. */}
+          <PlotterDefs />
+          <BaselineOnly>
             <Turnable
-              className="plate__pic plate__pic--bnp plate__pic--crafted"
+              className="plate__pic plate__pic--bnp"
               under="bnp"
               engine
               object={workObjects["bnp-paribas"].find}
@@ -97,47 +97,28 @@ function BnpPlate() {
                   <AssemblyCells />
                   <BnpSimulation description={bnp.simulation.description} />
                   <p className="readout-mark">{bnp.simulation.mark}</p>
-                  {/* Under the calm variant the picture is the plotter sheet, and the canvas above is not shown. */}
-                  <PlotterDefs />
-                  <PlotterSheet description={bnp.simulation.description} art={sheetArt} />
                 </>
               }
-              between={
-                <>
-                  <Drawn part="bnp-turn" />
-                  {/* Under the calm variant Run again is under the sheet it draws on, and not among the words. */}
-                  <div className="sheet__again" data-part="ride">
-                    <RunAgain />
-                  </div>
-                </>
-              }
-              back={
-                <>
-                  <Drawn part="bnp" />
-                  <PlotterBack />
-                </>
-              }
+              between={<Drawn part="bnp-turn" />}
+              back={<Drawn part="bnp" />}
             />
-            {(["a", "b"] as const).map((pacing) => (
-              <ol key={pacing} className={`stage__lines stage__lines--${pacing}`}>
-                {simulationCopy.stage[pacing].map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ol>
-            ))}
-          </div>
+          </BaselineOnly>
           <div className="plate__text" data-asm="0.55">
             <Head slug={bnp.slug} />
-            <p className="plate__line" style={order(2)}>
-              <b>{bnp.figure.value}</b> {bnp.figure.label}
-            </p>
+            <BaselineOnly>
+              <p className="plate__line" style={order(2)}>
+                <b>{bnp.figure.value}</b> {bnp.figure.label}
+              </p>
+            </BaselineOnly>
             <div className="pics" style={order(3)}>
-              <div className="pics__block" role="img" aria-label={pricer.description}>
-                <p className="unit-block__title" aria-hidden="true">
-                  {pricer.title}
-                </p>
-                <Pair before={pricer.before} after={pricer.after} draw={(side) => <Calendar days={side === "before" ? 10 : 2} />} />
-              </div>
+              <BaselineOnly>
+                <div className="pics__block" role="img" aria-label={pricer.description}>
+                  <p className="unit-block__title" aria-hidden="true">
+                    {pricer.title}
+                  </p>
+                  <Pair before={pricer.before} after={pricer.after} draw={(side) => <Calendar days={side === "before" ? 10 : 2} />} />
+                </div>
+              </BaselineOnly>
               <div className="pics__block" role="img" aria-label={load.description}>
                 <p className="unit-block__title" aria-hidden="true">
                   {load.title}
@@ -149,8 +130,6 @@ function BnpPlate() {
               <StoryLink slug={bnp.slug} />
               <RunAgain />
             </div>
-          </div>
-          <div className="stage__room" aria-hidden="true" />
           </div>
           <ShipNote />
         </article>

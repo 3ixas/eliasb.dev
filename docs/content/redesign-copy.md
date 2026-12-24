@@ -401,17 +401,36 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | 06 What’s next, point | Shown | *Move between devices.* · Sync or transfer sessions between devices while keeping local storage as the default. |
 | 06 What’s next, point | Shown | *See when you focus best.* · Show the time of day you tend to focus longest. |
 
-## Stage captions, draft, awaiting Elias
+## The path
 
-The homepage's BNP Paribas stage (`?v=1`, `?stage=a` or `?stage=b`; run 45): one line beside the sheet for each beat, in ink, at the prose step. Every row is a DRAFT until Elias approves the words.
+The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' names, a row a line, then the end. Elias chose the end's words on 24 December 2026. Every row marked DRAFT is awaiting his yes.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Stage a, beat 1: the sheet on the desk, its run in ink | DRAFT | Simulated paths, from today to the horizon. |
-| Stage a, beat 2: the layers lift into the wall of pins | DRAFT | Ten, then a hundred, then a thousand paths. |
-| Stage a and b, beat 3: one price draws taut, the readout fills | DRAFT | Their average is one price. |
-| Stage a and b, last beat: the sheet faces you, then turns to its back | DRAFT | A pricer, a phase at a time, into the engine. |
-| Stage b, beat 1: from the desk into the wall of pins | DRAFT | Ten, then a hundred, then a thousand paths, from today to the horizon. |
+| Beat 1: the line begins | DRAFT | I started out in marketing. · The best part was working with the engineers who built our website. |
+| Beat 2: the second line leaves it | DRAFT | In early 2024 I started coding in my spare time. · A friend loved his work so much that even a hectic week sounded exciting, and I wanted that from mine. |
+| Beat 3: Joveen | DRAFT | That August I got my first job as a software engineer. · It was at Joveen, an online shop, and I did a coding bootcamp alongside it. |
+| Beat 4: BNP Paribas | DRAFT | In July 2025 I joined BNP Paribas. · I’d never written production C#, only a practice API to get ready. Now I’m the team’s only C# engineer. |
+| Beat 5: the workflow leaves it | DRAFT | I built an AI workflow that makes the work quicker. · Several teams across the department use it now. |
+| Beat 6: his own work | DRAFT | I also build products of my own. · I started Threshold because my friends had no clear idea what renting would cost. |
+| Beat 7: beside the rows | DRAFT | What I’ve worked on so far |
+| The figure beside beat 4 | DRAFT | 6 months · from never writing production C# to shipping it. |
+| The figure beside beat 5, counting down | DRAFT | 2 weeks · {2} days · or so to add a new pricing model to the bank’s engine. It usually takes about two weeks. |
+| The lines' names, at their tips | DRAFT | Marketing · Coding · Pricing engines · AI workflow · Digitisation competition · Risk Event Tracker · Threshold · Argus Risk · Flowtime · Ask Professor Past |
+| The names over the whole line | DRAFT | Marketing · Coding · Joveen · BNP Paribas |
+| Row: Optegra | DRAFT | Optegra · Google speed checks: 62% to 88% |
+| Row: Joveen | DRAFT | Joveen · We cut page load by 40% |
+| Row: BNP Paribas | DRAFT | BNP Paribas · Production C# within six months · 6 mo |
+| Row: the workflow | DRAFT | My AI workflow · A two-week job in a couple of days · Days |
+| Row: the competition | DRAFT | The bank’s competition · I led a team of four and we won · 1st |
+| Row: Risk Event Tracker | DRAFT | Risk Event Tracker · My C# practice before the bank |
+| Row: Threshold | DRAFT | Threshold · A clearer view of what moving could cost |
+| Row: Argus Risk | DRAFT | Argus Risk · Shows where its numbers come from |
+| Row: Flowtime | DRAFT | Flowtime · Breaks that match how long you focused |
+| Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
+| The end | Shown | I love building things, and I want to be the best engineer I can be. · I’m doing a computing degree alongside my job at the bank, and I’m due to finish in 2027. The first time round, I studied history. |
+| The end's links | Shown | See my résumé · Say hello |
+| The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
 
 ## Role stories
 

@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { CopyButton } from "@/components/site/copy-button";
 import { hostLabel } from "@/components/site/host-label";
+import { SiteFoot } from "@/components/site/site-foot";
 import { sectionLabel } from "@/components/site/sections";
 import { profile } from "@/content/site";
 import { sayHello, siteCopy } from "@/content/stretch/site-copy";
@@ -118,6 +119,7 @@ export function SayHello({ includeResume = true, pass }: { includeResume?: boole
         </div>
         {pass}
       </div>
+      <SiteFoot home={Boolean(pass)} />
     </section>
   );
 }

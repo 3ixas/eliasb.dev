@@ -30,6 +30,7 @@ import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes.ts";
 import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
+import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
@@ -53,6 +54,9 @@ const leaves = (value, path = "") => {
 };
 const modules = {
   simulationCopy,
+  // The homepage's path under the calm variant: its words, its rows and its lines' names.
+  pathCopy,
+  pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
   // The working link's own words; its cities, districts and places are Threshold's data.
   thresholdLinkCopy,
   // Argus's working figure's words; its symbols, prices and rates are illustrative data.

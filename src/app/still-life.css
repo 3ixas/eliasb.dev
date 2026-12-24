@@ -950,6 +950,11 @@
     top: calc((var(--stage) - 850 * var(--u)) / 2 + 46 * var(--u));
     left: calc(50% - 608 * var(--u));
   }
+  /* Smaller than the page's other titles: the weights are lifted on just under it. */
+  :root[data-v="1"] body [data-home] .still__stage > .section-heading {
+    top: calc((var(--stage) - 850 * var(--u)) / 2 + 30 * var(--u));
+    font-size: calc(60 * var(--u));
+  }
   :root[data-v="1"] .still__scene {
     position: absolute;
     top: calc((var(--stage) - 850 * var(--u)) / 2);

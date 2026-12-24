@@ -17,7 +17,7 @@
 :root[data-v="1"] .pl-defs {
   display: block;
 }
-:root[data-v="1"] body .plate__pic--bnp :is(.plate__sim, .readout, .readout-mark, .asm-cells, .flip-cells, .ud-bnp),
+:root[data-v="1"] body .gallery .plate--a .plate__pic--bnp,
 :root[data-v="1"] body .plate--a .plate__links .plate__again {
   display: none;
 }

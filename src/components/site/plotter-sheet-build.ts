@@ -75,33 +75,7 @@ function turn(desk: { x: number; y: number; scale: number; back: number; round: 
 /** The row is taller than the sheet by the room it gains, as the timer's is: over the range it rises at about 40% of the scroll's speed. */
 const RISE = 0.43;
 
-/**
- * On the homepage's stage (plotter-stage.ts) the build is re-timed so each beat rests whole: the price draws only once
- * the wall of pins stands, and the readout fills while it hangs taut; and the camera comes a little closer for the price.
- */
-type Stage = { subject: HTMLElement; pace: (scroll: number) => number; paint: (scroll: number) => void };
-const staging = {
-  taut: [
-    { at: 0.33, transform: `${leaning(PRICE_LEAN)} scaleX(0)`, opacity: 1, ease: "cubic-bezier(.6,0,.2,1)" },
-    { at: 0.45, transform: `${leaning(PRICE_LEAN)} scaleX(1)`, opacity: 1 },
-    { at: 0.5, transform: `${leaning(PRICE_LEAN)} scaleX(1)`, opacity: 1, ease: LIE },
-    { at: 0.64, transform: `${FLAT} scaleX(1)`, opacity: 1, ease: "linear" },
-    { at: 0.68, transform: `${FLAT} scaleX(1)`, opacity: 0 },
-  ],
-  readout: [
-    { at: 0, opacity: 0 },
-    { at: 0.38, opacity: 0 },
-    { at: 0.46, opacity: 1 },
-  ],
-  camera: [
-    { at: 0.32, transform: "translate(0%, 0%) scale(1)", ease: LIFT },
-    { at: 0.45, transform: "translate(-3%, 2%) scale(1.06)" },
-    { at: 0.5, transform: "translate(-3%, 2%) scale(1.06)", ease: LIE },
-    { at: 0.66, transform: "translate(0%, 0%) scale(1)" },
-  ],
-} satisfies Record<string, Key[]>;
-
-export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void, stage?: Stage) {
+export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (progress: number) => void) {
   const style = getComputedStyle(object);
   const number = (name: string) => Number(style.getPropertyValue(name));
   // Folded, the wall is squeezed until its beads lie on the dots they are in ink.
@@ -146,15 +120,14 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: 0.655, opacity: 0 },
           { at: 0.69, opacity: 1 },
         ]),
-        ...(stage ? [part("camera", staging.camera)] : []),
-        part("taut", stage ? staging.taut : [
+        part("taut", [
           { at: 0.27, transform: `${leaning(PRICE_LEAN)} scaleX(0)`, opacity: 1, ease: "cubic-bezier(.6,0,.2,1)" },
           { at: 0.39, transform: `${leaning(PRICE_LEAN)} scaleX(1)`, opacity: 1 },
           { at: 0.5, transform: `${leaning(PRICE_LEAN)} scaleX(1)`, opacity: 1, ease: LIE },
           { at: 0.64, transform: `${FLAT} scaleX(1)`, opacity: 1, ease: "linear" },
           { at: 0.68, transform: `${FLAT} scaleX(1)`, opacity: 0 },
         ]),
-        part("readout", stage ? staging.readout : [
+        part("readout", [
           { at: 0, opacity: 0 },
           { at: 0.66, opacity: 0 },
           { at: 0.76, opacity: 1 },
@@ -180,12 +153,8 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: DONE, transform: "translateY(0%)" },
         ]),
       ],
-      // It starts opening with a quarter of it on the screen; on the stage, half a screen before the stage holds (its track
-      // is the stage's own screen and the hold), and it ends as the stage lets go.
-      range: stage
-        ? () => ({ start: window.innerHeight / 2, length: stage.subject.offsetHeight - window.innerHeight / 2 })
-        : () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
-      ...(stage && { staged: { subject: stage.subject, pace: stage.pace }, paint: stage.paint }),
+      // It starts opening with a quarter of it on the screen.
+      range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
     },
     settled,
   );

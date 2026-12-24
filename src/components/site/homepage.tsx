@@ -1,6 +1,7 @@
 import { BaselineOnly } from "@/components/parts/baseline-only";
 import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
+import { PathStory } from "@/components/site/deferred-objects";
 import { GuestPassSlot } from "@/components/site/guest-pass-slot";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock, type Year } from "@/components/site/off-the-clock";
@@ -22,7 +23,11 @@ export function Homepage({ year }: { year?: Year }) {
       <ObjectDefs />
       <SiteHeader home />
       <main id="main-content" tabIndex={-1}>
-        <Opening />
+        {/* Under the calm variant the opening scrolls off the path, which holds behind it (path.css). */}
+        <div className="path">
+          <Opening />
+          <PathStory />
+        </div>
 
         <Work />
 

@@ -11,7 +11,6 @@ import "./ground.css";
 import "./say-hello.css";
 import "./calm.css";
 import "./plotter.css";
-import "./plotter-stage.css";
 import "./lightbox.css";
 import "./trial-lens.css";
 import "./jar.css";
@@ -19,6 +18,7 @@ import "./swing-tags.css";
 import "./wind-up-timer.css";
 import "./crafted.css";
 import "./calm-ground.css";
+import "./path.css";
 import "./headed.css";
 import "./ending.css";
 import { CountVisitor } from "@/components/site/count-visitor";
@@ -59,11 +59,9 @@ const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
 // One checkpoint switch, carried the same way: `arrive=0` paints the opening whole. Under the variant the opening paints
 // whole by default and only the pass swings in (`data-arrive="pass"`); `arrive=1` shows the word-by-word arrival.
 // Where I'm headed and Off the clock assemble under every variant.
-// Run 45: under the variant `stage=a` (the default) or `stage=b` holds BNP Paribas's sheet on a stage in two pacings;
-// `stage=0` is the run before (plotter-stage.ts).
-const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(v==='1')r.dataset.v=v;else delete r.dataset.v;const w=k('arrive');const a=w!=='0';const ap=v==='1'&&w!=='1'?'pass':'';const st=k('stage');if(v==='1'&&st!=='0')r.dataset.stage=st==='b'?'b':'a';else delete r.dataset.stage;`;
+const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(v==='1')r.dataset.v=v;else delete r.dataset.v;const w=k('arrive');const a=w!=='0';const ap=v==='1'&&w!=='1'?'pass':'';`;
 
-const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive=ap;const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
+const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive=ap;const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':r.dataset.v?'#f7f7f5':'#eeede9';document.head.appendChild(m);}catch(_){}`;
 
 /**
  * The document every page is drawn in: the shared stylesheets, the two faces and the theme boot script. The root layout

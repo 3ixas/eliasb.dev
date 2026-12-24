@@ -11,3 +11,5 @@ export const TrialLens = deferred(() => import("@/components/site/trial-lens").t
 export const GlassJar = deferred(() => import("@/components/site/glass-jar").then((part) => part.GlassJar), ".gj--front");
 export const SwingTags = deferred(() => import("@/components/site/swing-tags").then((part) => part.SwingTags), ".sw--front");
 export const WindUpTimer = deferred(() => import("@/components/site/wind-up-timer").then((part) => part.WindUpTimer), ".wt--front");
+/** The homepage's path, under its opening. */
+export const PathStory = deferred(() => import("@/components/site/path-story").then((part) => part.PathStory), ".path__pin");

@@ -101,6 +101,17 @@ The block that holds one subject on the homepage, the case studies and the archi
 
 Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each picture in Work keeps its employer's slug as its id.
 
+## The path
+
+Under `?v=1` only, until it ships. The homepage holds for 8.6 screens (8 on a phone) under the opening while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
+
+- **What it says**: how fast he learns. Everything in it is real: the dates are the Role stories', each line's length is its true length, and `verify:path` checks both.
+- **In order**: a caption a beat, with what that step led to beside it, as large as the page allows, out of the line's tip and back into it; then a row a line, each leading to its story; then the whole line under what he wants next, with a dotted line past today to an open ring.
+- **The line's colours**: marketing in the soft ink, Joveen in ink, the bank in green, his own work in brown. An ended job's line goes on, thin and faint. The opening's two pen strokes are in the bank's green and the brown.
+- **The scroll is the only clock.** It runs both ways and stops when the visitor does. Nothing plays by itself.
+- **Focus** on a row or on the end's links takes the page to where they stand. What is not shown takes no press.
+- **Still** (reduced motion, or a screen under 600 px tall): nothing holds. The captions, the finished drawing, the rows and the end stand in order.
+
 ## Finds, objects and the receipt
 
 - **Seven objects** count: one on each of the six homepage pictures, and the data file on the BNP Paribas Role story. Finding one fills its socket on the receipt and on the Staff pass's back; with all seven found they are pins on the pass. The count lasts for the visit, across both pages.
