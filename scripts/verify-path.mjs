@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BEATS, END, LEFT, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
+import { BEATS, LEFT, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
 import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
 import { roleStories } from "../src/content/stretch/role-stories.ts";
 
@@ -34,6 +34,6 @@ for (const [beat, name] of [[1, "Coding"], [3, "Pricing engines"], [4, "AI workf
   assert.ok(monthAt(BEATS[beat][1], now) > line(name).from, `${name} has begun before its caption goes`);
 }
 assert.equal(BEATS.length, pathCopy.beats.length, "A place in the scroll for every caption");
-assert.ok(LEFT < ROWS && ROWS < END && ROWS > BEATS.at(-1)[0] && ROWS < BEATS.at(-1)[1], "The rows stand while their caption does");
+assert.ok(ROWS > BEATS.at(-1)[0] && ROWS < BEATS.at(-1)[1], "The rows stand while their caption does");
 
 console.log(`Path checks passed: ${pathLines.length} lines over ${now.toFixed(1)} months.`);

@@ -52,18 +52,18 @@ export const pathCopy = {
   months: { figure: "6 months", text: "from never writing production C# to shipping it." },
   /** The figure counts down from two weeks to two days. */
   pricer: { from: "2 weeks", days: (count: number) => `${count} days`, text: "or so to add a new pricing model to the bank’s engine. It usually takes about two weeks." },
-  /** Names on the whole line, at the end. */
+  /** Names on the whole line, where the page does not hold. */
   marks: [
     { name: "Marketing", at: 0 },
     { name: "Coding", at: 29 },
     { name: "Joveen", at: 35 },
     { name: "BNP Paribas", at: 46 },
   ],
-  end: {
-    heading: "I love building things, and I want to be the best engineer I can be.",
-    text: "I’m doing a computing degree alongside my job at the bank, and I’m due to finish in 2027. The first time round, I studied history.",
-    resume: "See my résumé",
-    hello: "Say hello",
+  /** The end: what the bank's lines and his own come to today. */
+  now: {
+    heading: "What I do now",
+    bank: { where: "At BNP Paribas", text: "I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it." },
+    own: { where: "In my own time", text: "I’m rebuilding Ask Professor Past, and I’m doing a computing degree that I’m due to finish in 2027." },
   },
   description: "A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end.",
 } as const;

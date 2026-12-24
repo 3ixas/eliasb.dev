@@ -403,7 +403,7 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 
 ## The path
 
-The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' names, a row a line, then the end. Elias chose the end's words on 24 December 2026. Every row marked DRAFT is awaiting his yes.
+The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' names, a row a line, then what he does now (his idea for the end, 24 December 2026). Every row marked DRAFT is awaiting his yes.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -428,8 +428,9 @@ The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' n
 | Row: Argus Risk | DRAFT | Argus Risk · Shows where its numbers come from |
 | Row: Flowtime | DRAFT | Flowtime · Breaks that match how long you focused |
 | Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
-| The end | Shown | I love building things, and I want to be the best engineer I can be. · I’m doing a computing degree alongside my job at the bank, and I’m due to finish in 2027. The first time round, I studied history. |
-| The end's links | Shown | See my résumé · Say hello |
+| The end | DRAFT | What I do now |
+| The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it. |
+| The end, at his own | DRAFT | In my own time · I’m rebuilding Ask Professor Past, and I’m doing a computing degree that I’m due to finish in 2027. |
 | The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
 
 ## Role stories

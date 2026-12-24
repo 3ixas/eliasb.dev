@@ -199,8 +199,7 @@
   font: 400 15px / 1.3 var(--sans);
   text-decoration: none;
 }
-/* They share the screen, a turn each: one that is not shown takes no press meant for what is under it. */
-:root[data-v="1"] .path__pin:not([data-still]) :is(.path__rows, .path__end):not([data-ready]) {
+:root[data-v="1"] .path__pin:not([data-still]) .path__rows:not([data-ready]) {
   pointer-events: none;
 }
 :root[data-v="1"] .path__rows :is(img, i) {
@@ -229,66 +228,52 @@
   text-underline-offset: 4px;
 }
 
-/* ---- The end, over the whole line ---- */
+/* ---- What he does now, at the ends of the two the lines gather into ---- */
 
-:root[data-v="1"] .path__end {
+:root[data-v="1"] .path__now {
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-v="1"] .path__now h2 {
   position: absolute;
   top: 15svh;
   left: var(--path-edge);
-  max-width: calc(100% - 2 * var(--gutter));
-  opacity: 0;
-}
-:root[data-v="1"] .path__end h2 {
-  max-width: 12.5em;
+  max-width: 4em;
   margin: 0;
-  font: 400 clamp(38px, min(5.2vw, 8.6svh), 78px) / 1.04 var(--serif);
+  font: 400 clamp(31px, 4.1vw, 60px) / 1.06 var(--serif);
   letter-spacing: -0.018em;
-  text-wrap: balance;
 }
-:root[data-v="1"] .path__end p {
-  max-width: 30em;
-  margin: 0.9em 0 1em;
-  color: var(--path-soft);
-  font: 400 clamp(18px, 1.6vw, 23px) / 1.4 var(--serif);
+:root[data-v="1"] .path__now section {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* The line's end meets the middle of the name. */
+:root[data-v="1"] .path__now h3 {
+  margin: -0.55em 0 0;
+  color: var(--path-green);
+  font: 400 clamp(28px, 2.9vw, 42px) / 1.1 var(--serif);
+  letter-spacing: -0.015em;
+}
+:root[data-v="1"] .path__now section + section h3 {
+  color: var(--path-brown);
+}
+:root[data-v="1"] .path__now p {
+  max-width: 21em;
+  margin: 0.5em 0 0;
+  color: var(--ink);
+  font: 400 clamp(18px, 1.7vw, 24px) / 1.4 var(--serif);
   text-wrap: pretty;
 }
-:root[data-v="1"] .path__end a {
-  display: inline-block;
-  padding: 0 24px;
-  border: 1px solid var(--ink);
-  border-radius: 24px;
-  color: var(--ink);
-  font: 500 16px / 46px var(--sans);
-  text-decoration: none;
-}
-:root[data-v="1"] .path__end a + a {
-  padding: 0 14px;
-  border-color: transparent;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-v="1"] .path__end a:hover {
-    background: var(--ink);
-    color: var(--page);
-  }
-}
 
-/* Low, wide screens: the whole line needs the room under the words. */
-@media (min-aspect-ratio: 1/1) and (max-height: 760px) {
-  :root[data-v="1"] .path__end {
-    top: 12svh;
-  }
-  :root[data-v="1"] .path__end p {
-    max-width: 34em;
-    margin: 0.6em 0 0.8em;
-  }
-}
 /* Upright screens: the words, then the drawing under them. */
 @media (max-aspect-ratio: 1/1) {
-  :root[data-v="1"] :is(.path__captions, .path__end) {
+  :root[data-v="1"] :is(.path__captions, .path__now h2) {
     top: 8svh;
   }
   :root[data-v="1"] .path__captions li b,
-  :root[data-v="1"] .path__captions li:last-child b {
+  :root[data-v="1"] .path__captions li:last-child b,
+  :root[data-v="1"] .path__now h2 {
     max-width: none;
   }
 }
@@ -316,7 +301,7 @@
   }
 }
 
-/* ---- Still: the captions in order, the finished drawing, the rows, then the end ---- */
+/* ---- Still: the captions in order, the finished drawing, the rows, then what he does now ---- */
 
 :root[data-v="1"] .path:has(> [data-still]) {
   display: block;
@@ -330,7 +315,7 @@
   height: auto;
   padding: 24px var(--path-edge) 40px;
 }
-:root[data-v="1"] .path__pin[data-still] :is(.path__captions, .path__captions li, .path__rows li, .path__end) {
+:root[data-v="1"] .path__pin[data-still] :is(.path__captions, .path__captions li, .path__rows li, .path__now, .path__now h2, .path__now section) {
   position: static;
   width: auto;
   transform: none;
@@ -358,4 +343,11 @@
 :root[data-v="1"] .path__pin[data-still] .path__rows {
   display: grid;
   gap: 12px;
+}
+:root[data-v="1"] .path__pin[data-still] .path__now {
+  display: grid;
+  gap: 32px;
+}
+:root[data-v="1"] .path__pin[data-still] .path__mark {
+  opacity: 1;
 }

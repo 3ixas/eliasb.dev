@@ -2,7 +2,7 @@
  * The path's geometry, with no page in it: where each line stands in the bundle at any month, how far the story has got
  * at any point of the scroll, and the camera that sees it. x is months from September 2021 and y is lines.
  */
-import { pathLines, type PathLine } from "../../content/stretch/path-copy.ts";
+import { pathLines, type PathKind, type PathLine } from "../../content/stretch/path-copy.ts";
 
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 /** 0 before `from`, 1 after `to`, and still at both ends. */
@@ -29,9 +29,8 @@ export const BEATS = [
 ] as const;
 /** The first caption waits for the opening's words to have left the screen, wherever that is on this one. */
 export const LEFT = BEATS[0][0];
-/** Where the rows stand still to be read and pressed, and where the end does. */
+/** Where the rows stand still to be read and pressed. */
 export const ROWS = 0.86;
-export const END = 1;
 
 /** A line joins the bundle over this many months. */
 const JOIN = 5;
@@ -61,13 +60,15 @@ export function monthAt(p: number, now: number) {
   return now;
 }
 
+/** How far down the screen the two he follows now end. */
+const NOW_AT = { bank: 0.32, own: 0.6 };
 const FOCAL = 1 / Math.tan(0.33);
 
 export type Shot = ReturnType<typeof shotAt>;
 
 /**
- * What the screen shows at `p`: near the tip for the story, then turned to look along the lines so each has a row, then
- * far enough back for all of it. `still` is the whole of it, for a page that does not hold.
+ * What the screen shows at `p`: near the tip for the story, then turned to look along the lines so each has a row, where
+ * they gather into the two he follows now. `still` is the whole of it, for a page that does not hold.
  */
 export function shotAt(p: number, { width: W, height: H }: { width: number; height: number }, now: number, still: boolean) {
   // The still drawing on a phone is wide for its height, and as short of room.
@@ -75,18 +76,18 @@ export function shotAt(p: number, { width: W, height: H }: { width: number; heig
   /** Upright screens draw the lines further apart. */
   const apart = tall ? 1.55 : 1;
   const month = still ? now : monthAt(p, now);
-  const listed = still ? 0 : ease(0.79, 0.835, p) * (1 - ease(0.9, 0.95, p));
-  const whole = still ? 1 : ease(0.9, 0.955, p);
+  const listed = still ? 0 : ease(0.79, 0.835, p);
+  const gathered = still ? 0 : ease(0.9, 0.95, p);
   const pitch = tall ? Math.min(54, H * 0.074) : Math.min(68, H * 0.08);
   // How tall a piece of the drawing the screen holds, in lines: room for the bundle, a row a line, or everything.
   const near = Math.max(tall ? 17 : 13, (width(month) * apart) / 0.34);
   const all = ((now + (tall ? 13 : 12)) / (W / H)) * (tall ? 1.06 : Math.max(1.1, W / Math.min(W - 80, 1216)));
-  const away = (mix(mix(near, (H * apart) / pitch, listed), all, whole) / 2) * FOCAL;
+  const away = ((still ? all : mix(near, (H * apart) / pitch, listed)) / 2) * FOCAL;
   const turn = listed * (tall ? 1.2 : 0.95);
-  const centreX = W * mix(mix(tall ? 0.34 : 0.4, tall ? 0.17 : 0.53, listed), 0.5, whole);
+  const centreX = W * (still ? 0.5 : mix(tall ? 0.34 : 0.4, tall ? 0.17 : 0.53, listed));
   const opening = 1 - ease(0.02, 0.12, p);
-  const centreY = H * mix(mix(mix(0.75, tall ? 0.95 : 0.74, opening), tall ? 0.585 : 0.5, listed), still ? 0.42 : tall ? 0.76 : 0.78, whole);
-  const looksAt = mix(month, (now + (tall ? 8.5 : 7.5)) / 2, whole);
+  const centreY = H * (still ? 0.42 : mix(mix(0.75, tall ? 0.95 : 0.74, opening), tall ? 0.585 : 0.5, listed));
+  const looksAt = still ? (now + 2) / 2 : month;
   const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
   /** A point of the drawing on the screen, with its scale in px a unit there and its distance from the eye. */
   const place = (x: number, y: number) => {
@@ -95,5 +96,9 @@ export function shotAt(p: number, { width: W, height: H }: { width: number; heig
     const scale = (FOCAL * H) / 2 / depth;
     return { x: centreX + along * cos * scale, y: centreY + y * apart * scale, scale, depth };
   };
-  return { p, W, H, tall, apart, month, whole, still, now, place };
+  const tip = place(month, 0);
+  /** Where a line stands: its own place in the bundle, until it bends to the one of the two it is part of now. */
+  const stand = (kind: PathKind, at: number, y: number) =>
+    gathered > 0 ? mix(y, ((kind === "own" ? NOW_AT.own : NOW_AT.bank) * H - tip.y) / (apart * tip.scale), gathered * ease(now - 13, now - 2, at)) : y;
+  return { p, W, H, tall, apart, month, gathered, still, now, place, stand };
 }

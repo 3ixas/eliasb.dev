@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
-import { BEATS, END, LEFT, ROWS, ease, mix, monthOf, placeOf, shotAt, width } from "@/components/site/path-model";
+import { BEATS, LEFT, ROWS, ease, mix, monthOf, placeOf, shotAt, width, type Shot } from "@/components/site/path-model";
 import { drawPath, layTracks, type Inks, type Tip } from "@/components/site/path-scene";
 import { pathCopy as copy, pathLines, type PathLine } from "@/content/stretch/path-copy";
 
@@ -28,6 +28,9 @@ const figures: readonly { of: number; on: number; off: number; ratio: number; be
   { of: lineOf("Threshold"), on: 0.72, off: 0.79, ratio: 1.39, beside: 0 },
 ];
 
+/** The lines whose tips the bank's words and his own stand at, once each has gathered. */
+const ends = [lineOf("Pricing engines"), lineOf("Risk Event Tracker")];
+
 /** How far over the line each name on the whole of it stands, in px, so that neighbours never touch: upright, then wide. */
 const LIFTS = [
   [24, 26],
@@ -41,12 +44,12 @@ const shift = (x: number, y: number) => `translate(${x.toFixed(1)}px, ${y.toFixe
 /**
  * The homepage's path (docs/design/DESIGN.md "The path"), under the calm variant: the page holds while the scroll draws
  * Elias's working life to scale, a line that branches with each thing he took on. A caption a beat, then every line has a
- * row that leads to its story, then the whole of it stands under what he wants next. The scroll is the only clock, so
+ * row that leads to its story, then they gather into the two he follows now, the bank and his own work. The scroll is the only clock, so
  * it runs both ways and stops when the visitor does.
  *
  * The words are the server's, in order, so they read without the drawing. With reduced motion or on a very short
- * screen nothing holds: the captions, the finished drawing, the rows and the end stand one under another (`data-still`,
- * path.css). A row or the end can take focus before the scroll has reached it, and the page then goes to where it is.
+ * screen nothing holds: the captions, the finished drawing, the rows and what he does now stand one under another (`data-still`,
+ * path.css). A row can take focus before the scroll has reached it, and the page then goes to where it is.
  */
 export function PathStory() {
   const pin = useRef<HTMLDivElement>(null);
@@ -59,8 +62,8 @@ export function PathStory() {
     const all = (selector: string) => [...element.querySelectorAll<HTMLElement>(selector)];
     const canvas = element.querySelector("canvas")!;
     const pen = canvas.getContext("2d")!;
-    const [captions, names, marks, shown, rows] = [".path__captions li", ".path__name", ".path__mark", ".path__figure", ".path__rows li"].map(all);
-    const [list, end, days] = [".path__rows", ".path__end", ".path__days"].map((selector) => element.querySelector<HTMLElement>(selector)!);
+    const [captions, names, marks, shown, rows, nows] = [".path__captions li", ".path__name", ".path__mark", ".path__figure", ".path__rows li", ".path__now section"].map(all);
+    const [list, present, days] = [".path__rows", ".path__now", ".path__days"].map((selector) => element.querySelector<HTMLElement>(selector)!);
     const first = track.querySelector<HTMLElement>(".opening");
     const opening = track.querySelector<HTMLElement>(".opening__text");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -121,21 +124,24 @@ export function PathStory() {
       window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + screens * element.offsetHeight, behavior: "instant" });
     };
 
-    const paint = (p: number) => {
-      const shot = shotAt(p, laid, now, still());
-      const { W, H, tall, month, whole } = shot;
-      const tips = drawPath(pen, shot, tracks, inks);
-
+    /** Stands the names over the whole line, on a page that does not hold. */
+    const nameWhole = (shot: Shot) => {
       marks.forEach((mark, k) => {
         const line = pathLines[k ? 1 : 0];
         const from = shot.place(copy.marks[k].at, placeOf(line, copy.marks[k].at));
         // The last stands over the bundle, which is wide by then.
-        const lift = LIFTS[k][tall ? 0 : 1] + (k === LIFTS.length - 1 ? width(50) * shot.apart * from.scale * 0.3 : 0);
-        mark.style.transform = shift(Math.min(from.x, W - laid.marks[k] - 8), from.y - lift - 20);
+        const lift = LIFTS[k][shot.tall ? 0 : 1] + (k === LIFTS.length - 1 ? width(50) * shot.apart * from.scale * 0.3 : 0);
+        mark.style.transform = shift(Math.min(from.x, shot.W - laid.marks[k] - 8), from.y - lift - 20);
         mark.style.setProperty("--stem", `${(lift - 7).toFixed(1)}px`);
-        mark.style.opacity = whole.toFixed(3);
       });
-      if (still()) return;
+    };
+
+    const paint = (p: number) => {
+      const shot = shotAt(p, laid, now, still());
+      const { W, tall, month } = shot;
+      const tips = drawPath(pen, shot, tracks, inks);
+
+      if (still()) return nameWhole(shot);
 
       const naming = (1 - ease(0.785, 0.8, p)) * ease(0.1, 0.13, p);
       tips.forEach((tip, k) => {
@@ -159,7 +165,7 @@ export function PathStory() {
         }
       });
       list.toggleAttribute("data-ready", p > 0.835 && p < 0.895);
-      figures.forEach((figure, k) => raise(shown[k], figure, tips[figure.of], p, W, H, tall));
+      figures.forEach((figure, k) => raise(shown[k], figure, tips[figure.of], p, shot));
       const left = Math.round(mix(10, 2, ease(0.615, 0.655, p)));
       const takes = left === 10 ? copy.pricer.from : copy.pricer.days(left);
       if (days.textContent !== takes) days.textContent = takes;
@@ -168,13 +174,17 @@ export function PathStory() {
         const [on, off] = BEATS[k];
         caption.style.opacity = (ease(on, on + 0.02, p) * (1 - ease(off, off + 0.016, p))).toFixed(3);
       });
-      const ended = ease(0.925, 0.96, p);
-      end.style.opacity = ended.toFixed(3);
-      end.toggleAttribute("data-ready", ended > 0.5);
+      present.style.opacity = ease(0.93, 0.96, p).toFixed(3);
+      nows.forEach((now, k) => {
+        const tip = tips[ends[k]];
+        if (!tip) return;
+        now.style.transform = shift(tip.x + (tall ? 16 : 28), tip.y);
+        now.style.width = `${Math.round(W - tip.x - (tall ? 32 : 60))}px`;
+      });
     };
 
     const tick = (time: number) => {
-      const goal = still() ? END : scrolled();
+      const goal = still() ? 1 : scrolled();
       if (at < 0 || still()) at = goal;
       else at += (goal - at) * (1 - Math.exp(-Math.min(120, time - last) / CLOSE));
       last = time;
@@ -203,9 +213,7 @@ export function PathStory() {
     };
     // Reached by the keyboard before the scroll has: go to where it is.
     const reach = () => {
-      if (still()) return;
-      if (list.contains(document.activeElement) && !list.hasAttribute("data-ready")) goTo(ROWS);
-      if (end.contains(document.activeElement) && !end.hasAttribute("data-ready")) goTo(END);
+      if (!still() && list.contains(document.activeElement) && !list.hasAttribute("data-ready")) goTo(ROWS);
     };
 
     readInks();
@@ -276,17 +284,21 @@ export function PathStory() {
           </li>
         ))}
       </ul>
-      <div className="path__end">
-        <h2>{copy.end.heading}</h2>
-        <p>{copy.end.text}</p>
-        <Link href="/resume">{copy.end.resume}</Link> <a href="#say-hello">{copy.end.hello}</a>
+      <div className="path__now">
+        <h2>{copy.now.heading}</h2>
+        {[copy.now.bank, copy.now.own].map(({ where, text }) => (
+          <section key={where}>
+            <h3>{where}</h3>
+            <p>{text}</p>
+          </section>
+        ))}
       </div>
     </div>
   );
 }
 
 /** Stands a figure at its size and place, `p` of the way through the story. */
-function raise(part: HTMLElement, { on, off, ratio, beside }: (typeof figures)[number], tip: Tip | null, p: number, W: number, H: number, tall: boolean) {
+function raise(part: HTMLElement, { on, off, ratio, beside }: (typeof figures)[number], tip: Tip | null, p: number, { W, H, tall }: Shot) {
   const up = ease(on, on + 0.03, p) * (1 - ease(off - 0.012, off + 0.02, p));
   part.style.visibility = tip && up > 0.001 ? "visible" : "hidden";
   if (!tip || up <= 0.001) return;
