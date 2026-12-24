@@ -124,25 +124,25 @@ export function Cutaway() {
     <CalmOnly>
       <figure className="st" data-asm="picture" data-picture="">
         <div className="st__obj" data-replay="" role="img" aria-label={`${scenes.strata[0]}, ${scenes.strata[1]}, ${scenes.strata[2]}`}>
-          <svg className="st__art" viewBox="0 0 620 400" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="st-plate" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#f4f5f6" />
-                <stop offset=".35" stopColor="#c9ccd0" />
-                <stop offset=".7" stopColor="#dfe1e4" />
-                <stop offset="1" stopColor="#9ea3a8" />
-              </linearGradient>
-              <radialGradient id="st-dome" cx=".36" cy=".32" r=".75">
-                <stop offset="0" stopColor="#fff" />
-                <stop offset=".25" stopColor="#e3e5e8" />
-                <stop offset=".7" stopColor="#8f949a" />
-                <stop offset="1" stopColor="#4e5258" />
-              </radialGradient>
-            </defs>
-            <g className="st__ground">
+          <div className="st__art" aria-hidden="true">
+            <svg className="st__ground" viewBox="0 0 620 400" focusable="false">
+              <defs>
+                <linearGradient id="st-plate" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#f4f5f6" />
+                  <stop offset=".35" stopColor="#c9ccd0" />
+                  <stop offset=".7" stopColor="#dfe1e4" />
+                  <stop offset="1" stopColor="#9ea3a8" />
+                </linearGradient>
+                <radialGradient id="st-dome" cx=".36" cy=".32" r=".75">
+                  <stop offset="0" stopColor="#fff" />
+                  <stop offset=".25" stopColor="#e3e5e8" />
+                  <stop offset=".7" stopColor="#8f949a" />
+                  <stop offset="1" stopColor="#4e5258" />
+                </radialGradient>
+              </defs>
               <Shade on={0} dx={10} dy={8} />
-            </g>
-            <g className="st__layer" style={style({ "--i": 0 })}>
+            </svg>
+            <svg className="st__layer" viewBox="0 0 620 400" focusable="false" style={style({ "--i": 0 })}>
               <Slab z={db.z} t={db.t} top="#34363b" left="#4a4c52" right="#1f2024" strata>
                 <rect width={SW} height={SD} filter="url(#pl-grain)" opacity=".35" />
                 {TABLES.map(([x, y, w, h, n]) => (
@@ -159,11 +159,11 @@ export function Cutaway() {
                   </g>
                 ))}
               </Slab>
-            </g>
-            <g className="st__layer" style={style({ "--i": 1 })}>
-              <g className="st__onto">
-                <Shade on={db.t} dx={14} dy={10} />
-              </g>
+            </svg>
+            <svg className="st__onto" viewBox="0 0 620 400" focusable="false" style={style({ "--i": 1 })}>
+              <Shade on={db.t} dx={14} dy={10} />
+            </svg>
+            <svg className="st__layer" viewBox="0 0 620 400" focusable="false" style={style({ "--i": 1 })}>
               <Slab z={apiLayer.z} t={apiLayer.t} top="url(#st-plate)" left="#d3d6da" right="#8f949a">
                 <rect width={SW} height={SD} filter="url(#pl-fibre)" opacity=".55" />
                 {Array.from({ length: 30 }, (_, k) => {
@@ -188,18 +188,18 @@ export function Cutaway() {
                   </g>
                 ))}
               </Slab>
-            </g>
-            <g className="st__layer" style={style({ "--i": 2 })}>
-              <g className="st__onto">
-                <Shade on={apiLayer.z + apiLayer.t} dx={12} dy={9} />
-              </g>
+            </svg>
+            <svg className="st__onto" viewBox="0 0 620 400" focusable="false" style={style({ "--i": 2 })}>
+              <Shade on={apiLayer.z + apiLayer.t} dx={12} dy={9} />
+            </svg>
+            <svg className="st__layer" viewBox="0 0 620 400" focusable="false" style={style({ "--i": 2 })}>
               <Slab z={fe.z} t={fe.t} top="#0b0b0d" left="#2b2c30" right="#050506">
                 <image href={desktop} x="9" y={(SD - glassH) / 2} width={SW - 18} height={glassH} preserveAspectRatio="xMidYMid slice" />
                 <path d={`M0 0H${SW}L${SW * 0.42} ${SD}H0Z`} fill="#fff" opacity=".07" />
                 <rect x="9" y={(SD - glassH) / 2} width={SW - 18} height={glassH} fill="none" stroke="#000" strokeWidth="1.2" />
               </Slab>
-            </g>
-          </svg>
+            </svg>
+          </div>
           <ol className="st__names" aria-hidden="true">
             {[...LAYERS].reverse().map((layer) => {
               const [x, y] = iso(SW, 0, layer.z + layer.t * 0.5);
@@ -643,7 +643,7 @@ export function TallyPad() {
       <figure className="ty" data-asm="picture" data-picture="">
         <div className="ty__obj" data-replay="" role="img" aria-label={`${scenes.items.phrase}, ${precision} QA precision`}>
           <svg className="ty__art" viewBox="-30 -20 420 600" aria-hidden="true" focusable="false">
-            <g className="ty__pad">
+            <g>
               <rect x="6" y="10" width="340" height="536" className="ty__cast" filter="url(#pl-soft)" />
               <rect width="340" height="536" fill="#f8f6ef" />
               <rect width="340" height="536" filter="url(#pl-grain)" opacity=".22" />

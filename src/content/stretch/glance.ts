@@ -54,7 +54,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
         ],
       },
       "the-problems": {
-        lead: "Four of the things I’ve worked on, between the market data coming in and a price coming out.",
+        lead: "Four things I’ve worked on, from market data coming in to a price coming out.",
         points: ["Loaders written in Java had to be ported to C#.", "Live pricing relied on a file that was no longer reliably there.", "Quantitative developers’ pricing code had to go into the engine."],
       },
       decisions: {

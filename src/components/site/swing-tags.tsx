@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
@@ -266,22 +267,16 @@ export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<Swi
     };
     fit();
     // The strings are painted a screen or two before the rail is reached.
-    const nearing = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        nearing.disconnect();
-        near = true;
-        paint();
-      },
-      { rootMargin: "200% 0px" },
-    );
-    nearing.observe(here);
+    const callOff = ahead(here, "200% 0px", () => {
+      near = true;
+      paint();
+    });
     const resized = new ResizeObserver(fit);
     resized.observe(here);
     return () => {
       alive = false;
       cancelAnimationFrame(moving);
-      nearing.disconnect();
+      callOff();
       resized.disconnect();
       go.current = () => {};
       build.current?.stop();

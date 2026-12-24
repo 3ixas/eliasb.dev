@@ -106,11 +106,13 @@
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__contact {
   fill: light-dark(rgb(30 22 8 / 0.28), rgb(0 0 0 / 0.6));
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__strip {
-  transform: translate(calc((1 - var(--slide)) * 90px), calc((1 - var(--slide)) * 14px)) rotate(calc((1 - var(--slide)) * 3deg));
+/* The two drawings are moved whole, so nothing inside them is painted again as they come. */
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__art--strip {
+  transform: translate(calc((1 - var(--slide)) * 17%), calc((1 - var(--slide)) * 5.4%)) rotate(calc((1 - var(--slide)) * 3deg));
+  transform-origin: 0 0;
 }
-:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__plate {
-  transform: translateY(calc((1 - var(--rise)) * 70px));
+:root[data-v="1"] [data-role-story="bnp-paribas"] .fs__art--plate {
+  transform: translateY(calc((1 - var(--rise)) * 28%));
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__pencil {
   clip-path: inset(-4px calc((1 - var(--pencil)) * 100%) -4px -4px);
@@ -364,22 +366,43 @@
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set {
   position: relative;
+  container-type: inline-size;
+  aspect-ratio: var(--w) / var(--h);
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__set--narrow {
   display: none;
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__art {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   overflow: visible;
+}
+/* The threads, the ticks and the ring, each on a sheet of its own over the cards, so they come in without the cards being painted again. */
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__art--ties {
+  opacity: var(--tie);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__art--ticks {
+  opacity: min(1, var(--chk) * 4);
+}
+:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__art--ring {
+  opacity: var(--ringed);
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__card {
   --dealt: clamp(0, calc((var(--p) - var(--i) * 0.035) / 0.25), 1);
   --eased: calc(var(--dealt) * (2 - var(--dealt)));
-  transform-box: view-box;
+  /* A drawing of its own, placed and dealt in the set's units. */
+  --unit: calc(100cqw / var(--w));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--cw) * var(--unit));
+  height: auto;
+  overflow: visible;
   transform-origin: 0 0;
-  transform: translate(calc(var(--fx) + (var(--x) - var(--fx)) * var(--eased)), calc(var(--fy) + (var(--y) - var(--fy)) * var(--eased))) rotate(calc(var(--r) - (1 - var(--eased)) * 14deg));
+  transform: translate(calc((var(--fx) + (var(--x) - var(--fx)) * var(--eased)) * var(--unit)), calc((var(--fy) + (var(--y) - var(--fy)) * var(--eased)) * var(--unit))) rotate(calc(var(--r) - (1 - var(--eased)) * 14deg));
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__cast {
   fill: light-dark(rgb(30 22 8 / 0.22), rgb(0 0 0 / 0.55));
@@ -388,9 +411,6 @@
   fill: #5b5548;
   font: 600 13px var(--sans);
   letter-spacing: 0.04em;
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rc__threads {
-  clip-path: inset(-20px calc((1 - var(--tie)) * 100%) -20px -20px);
 }
 :root[data-v="1"] [data-role-story="bnp-paribas"] .rc__tick {
   clip-path: inset(-6px calc((1 - clamp(0, calc(var(--chk) * 9 - var(--k)), 1)) * 100%) -6px -6px);

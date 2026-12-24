@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { assemble, type Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
@@ -57,19 +58,12 @@ function measure(row: HTMLElement, stage: HTMLElement): Room {
 
 /** Brings the pictures in before the scroll does: they stand outside the window until it moves them, where a lazy picture would wait. */
 function pictures(row: HTMLElement, stage: HTMLElement) {
-  const near = new IntersectionObserver(
-    ([{ isIntersecting }]) => {
-      if (!isIntersecting) return;
-      near.disconnect();
-      for (const image of stage.querySelectorAll("img")) {
-        image.loading = "eager";
-        image.decode().catch(() => {});
-      }
-    },
-    { rootMargin: "150% 0px" },
-  );
-  near.observe(row);
-  return near;
+  return ahead(row, "150% 0px", () => {
+    for (const image of stage.querySelectorAll("img")) {
+      image.loading = "eager";
+      image.decode().catch(() => {});
+    }
+  });
 }
 
 /**
@@ -117,11 +111,11 @@ export function StillLifeScene({ heading, paints, art, now, script, children }: 
     };
     const watched = new ResizeObserver(resized);
     watched.observe(here);
-    const near = pictures(here, on);
+    const callOff = pictures(here, on);
     window.addEventListener("resize", resized);
     return () => {
       watched.disconnect();
-      near.disconnect();
+      callOff();
       window.removeEventListener("resize", resized);
       assembly.stop();
       build.current = null;

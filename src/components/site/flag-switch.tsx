@@ -13,7 +13,10 @@ import { flipFlag } from "@/components/parts/visit";
 
 /** The strip's millimetres to the drawing's units. */
 const K = 2.9;
-const BRANCH = { up: "M34 40C46 40 46 22 58 22H124C136 22 138 40 150 40", down: "M34 40C46 40 46 58 58 58H124C136 58 138 40 150 40" };
+const BRANCH = {
+  up: "M34 40C46 40 46 22 58 22H124C136 22 138 40 150 40",
+  down: "M34 40C46 40 46 58 58 58H124C136 58 138 40 150 40",
+};
 const COMMON = "M12 40H34M150 40H168";
 const PAPER = "M0 0H180V63Q174 73 165.5 80H0Z";
 const HEX = Array.from({ length: 6 }, (_, k) => {
@@ -65,7 +68,7 @@ function Plate() {
           <feGaussianBlur stdDeviation="3" />
         </filter>
       </defs>
-      <g className="fs__plate">
+      <g>
         <rect className="fs__cast" x="26" y="74" width="122" height="196" rx="10" filter="url(#fs-blur)" transform="translate(7 10)" />
         <rect className="fs__contact" x="20" y="64" width="122" height="196" rx="10" filter="url(#pl-soft)" transform="translate(1 2)" />
         <rect x="18" y="60" width="122" height="196" rx="10" fill="url(#fs-plate)" stroke="#6c7177" strokeWidth="1" />
@@ -108,7 +111,7 @@ function Plate() {
 function Paths() {
   return (
     <svg className="fs__art fs__art--strip" viewBox="170 20 530 260" aria-hidden="true" focusable="false">
-      <g className="fs__strip">
+      <g>
         <g transform={`translate(176 34) rotate(.5) scale(${K})`}>
           <rect className="fs__cast" x="1.5" y="2.6" width="180" height="80" filter="url(#pl-soft)" />
           <rect className="fs__contact" x=".2" y=".5" width="180" height="80" filter="url(#pl-soft)" />

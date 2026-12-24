@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef } from "react";
 import { useCalmVariant } from "@/components/parts/calm";
 
@@ -52,17 +53,9 @@ export function TagWall() {
       wide = wall.offsetWidth;
       paintPool(wall);
     });
-    const nearing = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        nearing.disconnect();
-        sized.observe(wall);
-      },
-      { rootMargin: "200% 0px" },
-    );
-    nearing.observe(wall.parentElement!);
+    const callOff = ahead(wall.parentElement!, "200% 0px", () => sized.observe(wall));
     return () => {
-      nearing.disconnect();
+      callOff();
       sized.disconnect();
     };
   }, [variant]);

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { assemblyKind, assemblyProgress, smooth } from "@/components/parts/assembly";
 import { breakpoints } from "@/components/site/breakpoints";
 import { calmVariant, stillOnCalmGround } from "@/components/parts/calm";
+import { bakeAssemblies } from "@/components/parts/scroll-bake";
 import { readingIndex } from "@/components/site/use-section-in-view";
 
 /**
@@ -43,17 +44,19 @@ export function ScrollAssembly() {
     // Under the variant a plate shows its crafted object, which does not drift: --p would restyle all of it for nothing.
     const driftless = (element: HTMLElement) => scrubs && element.closest(".plate") !== null;
     const phone = window.matchMedia(breakpoints.phone);
-    let pending = reduced.matches
-      ? []
-      : [...document.querySelectorAll<HTMLElement>("[data-asm]")]
-          .filter((element) => !stillOnCalmGround(element) && !engines(element))
-          .map((element) => ({
+    // Under the variant nothing is written as the page scrolls: scroll-bake.ts plays each thing's build natively.
+    const things = [...document.querySelectorAll<HTMLElement>("[data-asm]")].filter((element) => !stillOnCalmGround(element) && !engines(element));
+    const unbake = scrubs ? bakeAssemblies(things) : undefined;
+    let pending =
+      reduced.matches || scrubs
+        ? []
+        : things.map((element) => ({
             element,
             kind: assemblyKind(element.dataset.asm),
             written: -1,
           }));
     const headings = [...document.querySelectorAll<HTMLElement>("[data-section-heading]")];
-    let drifting = reduced.matches ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")].filter((element) => !driftless(element));
+    let drifting = reduced.matches || scrubs ? [] : [...document.querySelectorAll<HTMLElement>("[data-drift]")].filter((element) => !driftless(element));
 
     const stirs = new Set<number>();
     let stirFree = 0;
@@ -86,7 +89,12 @@ export function ScrollAssembly() {
     const frame = () => {
       queued = 0;
       const height = window.innerHeight;
-      const screen = { height, phone: phone.matches, rest: document.documentElement.scrollHeight - height - window.scrollY, calm: scrubs };
+      const screen = {
+        height,
+        phone: phone.matches,
+        rest: document.documentElement.scrollHeight - height - window.scrollY,
+        calm: scrubs,
+      };
       const boxes = pending.map(({ element }) => element.getBoundingClientRect());
       const tops = headings.map((heading) => heading.getBoundingClientRect().top);
       const drifts = drifting.map((element) => element.getBoundingClientRect());
@@ -137,6 +145,7 @@ export function ScrollAssembly() {
     void document.fonts?.ready.then(queue);
     return () => {
       alive = false;
+      unbake?.();
       reduced.removeEventListener("change", finishAll);
       cancelAnimationFrame(queued);
       stirs.forEach((timer) => window.clearTimeout(timer));

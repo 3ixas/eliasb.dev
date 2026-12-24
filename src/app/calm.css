@@ -1052,3 +1052,9 @@
   width: 20px;
   height: 20px;
 }
+
+/* A thing being posed to read its build (scroll-bake.ts) takes each pose at once. */
+[data-posing],
+[data-posing] * {
+  transition: none !important;
+}

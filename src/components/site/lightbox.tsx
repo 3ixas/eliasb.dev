@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
@@ -136,32 +137,26 @@ export function Lightbox({ description, of, name, shot, art }: { description: st
     };
     lay();
     // The page's screenshot is asked for a screen or two before the box is reached.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        const image = new Image();
-        image.src = shot;
-        image.decode().then(
-          () => {
-            if (!alive) return;
-            picture = image;
-            laidAt = "";
-            lay();
-          },
-          () => {},
-        );
-      },
-      { rootMargin: "200% 0px" },
-    );
-    near.observe(here);
+    const callOff = ahead(here, "200% 0px", () => {
+      const image = new Image();
+      image.src = shot;
+      image.decode().then(
+        () => {
+          if (!alive) return;
+          picture = image;
+          laidAt = "";
+          lay();
+        },
+        () => {},
+      );
+    });
     const resized = new ResizeObserver(lay);
     resized.observe(here);
     resized.observe(document.documentElement);
     return () => {
       alive = false;
       cancelAnimationFrame(moving);
-      near.disconnect();
+      callOff();
       resized.disconnect();
       go.current = () => {};
       build.current?.stop();

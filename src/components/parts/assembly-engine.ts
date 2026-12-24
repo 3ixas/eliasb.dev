@@ -14,11 +14,11 @@
  * part, and call `assemble` with its tracks (wind-up-timer-build.ts is the first).
  */
 
-export type Pose = { transform?: string; translate?: string; opacity?: number };
+export type Pose = { transform?: string; translate?: string; scale?: string; opacity?: number };
 /** One moment in a part's movement: its place in the build, 0 to 1, and how it eases on to the next. */
 export type Key = Pose & { at: number; ease?: string };
-/** A part (every element with this `data-part`) and its movement. Its last pose should be its own style: whole. */
-export type Track = { part: string; keys: readonly Key[]; /** Moves with the page and not the build, so focus leaves it be. */ rides?: boolean };
+/** A part (every element with this `data-part`, or the elements themselves) and its movement. Its last pose should be its own style: whole. */
+export type Track = { part: string | readonly HTMLElement[]; keys: readonly Key[]; /** Moves with the page and not the build, so focus leaves it be. */ rides?: boolean };
 
 export type Build = {
   tracks: readonly Track[];
@@ -28,8 +28,11 @@ export type Build = {
   paint?: (progress: number) => void;
 };
 
-/** A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), and taken away. */
-export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[]) => void; stop: () => void };
+/**
+ * A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), set aside while
+ * something else moves its parts, and taken away.
+ */
+export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[]) => void; setAside: (aside: boolean) => void; stop: () => void };
 
 /** A fallback animation's length: any number, since only its place is ever set. */
 const SPAN = 1000;
@@ -56,11 +59,12 @@ function keyframes({ keys }: Track): Keyframe[] {
 export function assemble(row: HTMLElement, { tracks, range, paint }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
-  const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
+  const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: typeof track.part === "string" ? [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] : track.part }));
   let parts = cast(tracks);
   let running: Animation[] = [];
   let holds: Animation[] = [];
   let at = { start: 0, length: 1 };
+  let aside = false;
 
   // Every animation laid is stepped on every frame, wherever its object is, so only an object near the window has any.
   const box = row.getBoundingClientRect();
@@ -79,16 +83,20 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
   };
   const repaint = () => paint?.(reduced.matches || holds.length ? 1 : scrolled());
 
-  const lay = () => {
-    drop(running);
-    running = [];
-    if (reduced.matches) return repaint();
-    at = range();
-    if (!near && !holds.length) return repaint();
-    const timing: Ranged = Timeline
+  let turn = 0;
+  const timing = (): Ranged =>
+    Timeline
       ? { fill: "both", timeline: new Timeline({ subject: row, axis: "block" }), rangeStart: `cover ${at.start}px`, rangeEnd: `cover ${at.start + at.length}px` }
       : { fill: "both", duration: SPAN };
-    running = parts.flatMap(({ frames, elements }) => elements.map((element) => element.animate(frames, timing)));
+  const lay = () => {
+    turn++;
+    drop(running);
+    running = [];
+    if (reduced.matches || aside) return repaint();
+    at = range();
+    if (!near && !holds.length) return repaint();
+    const timed = timing();
+    running = parts.flatMap(({ frames, elements }) => elements.map((element) => element.animate(frames, timed)));
     if (!Timeline) {
       running.forEach((animation) => animation.pause());
       place();
@@ -100,6 +108,32 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
     holds = [];
     hold();
     holds.forEach((animation) => animation.finish());
+  };
+
+  /**
+   * The same, for a row that has come near or gone: the scroll is on another object then, so its animations are laid or
+   * taken away a few at a time, in what each frame has left over.
+   */
+  const layAside = () => {
+    if (!Timeline || typeof requestIdleCallback !== "function" || reduced.matches || aside || holds.length) return lay();
+    const mine = ++turn;
+    const old = running;
+    running = [];
+    const jobs = old.map((animation) => () => animation.cancel());
+    if (near) {
+      at = range();
+      const timed = timing();
+      jobs.push(...parts.flatMap(({ frames, elements }) => elements.map((element) => () => void running.push(element.animate(frames, timed)))));
+    }
+    const some = (left: IdleDeadline) => {
+      // Laid again meanwhile, by a new size or a focus: only the old lot is still to go.
+      if (mine !== turn) return drop(old);
+      const until = performance.now() + (left.didTimeout ? 3 : Math.min(4, left.timeRemaining()));
+      while (jobs.length && performance.now() < until) jobs.shift()!();
+      if (jobs.length) requestIdleCallback(some, { timeout: 120 });
+      else repaint();
+    };
+    requestIdleCallback(some, { timeout: 120 });
   };
 
   // Focus: one more animation over each part, from wherever the scroll has it to its own style, and back when it leaves.
@@ -160,7 +194,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
       const comes = entries[entries.length - 1].isIntersecting;
       if (comes === near) return;
       near = comes;
-      lay();
+      layAside();
     },
     { rootMargin: `${NEAR * 100}% 0px` },
   );
@@ -171,6 +205,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
   window.addEventListener("scroll", onScroll, { passive: true });
   onFocusIn();
   const stop = () => {
+    turn++;
     resized.disconnect();
     nearing.disconnect();
     reduced.removeEventListener("change", lay);
@@ -186,7 +221,13 @@ export function assemble(row: HTMLElement, { tracks, range, paint }: Build, sett
     parts = cast(told);
     lay();
   };
-  return { hold, letGo, retell, stop };
+  const setAside = (now: boolean) => {
+    aside = now;
+    drop(holds);
+    holds = [];
+    lay();
+  };
+  return { hold, letGo, retell, setAside, stop };
 }
 
 /** The room a row has over what rides in it, in px. */

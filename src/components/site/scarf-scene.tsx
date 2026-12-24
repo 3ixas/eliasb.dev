@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { whenIdle } from "@/components/parts/when-idle";
@@ -28,30 +29,24 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
     if (!here || calmVariant() === 0) return;
     let gone = false;
     let takeAway: (() => void) | undefined;
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        Promise.all([import("@/components/site/scarf"), import("@/components/site/scarf-state")])
-          // Knitted and laid in a quiet moment, three screens ahead, so its first drawing never takes a frame of the scroll.
-          .then(([{ layScarf }, { knit }]) =>
-            whenIdle(() => {
-              const knitted = knit(activity, year.total);
-              if (gone || !knitted) return;
-              const part = (name: string) => here.querySelector<HTMLElement>(`.scarf__${name}`)!;
-              takeAway = layScarf(knitted, { row: here, stage: part("stage"), ground: part("ground"), hit: part("hit"), total: part("number"), day: part("day"), swatch: part("swatch"), count: part("count"), date: part("date") });
-            }),
-          )
-          .catch(() => {
-            here.closest<HTMLElement>("section")!.dataset.scarf = "none";
-          });
-      },
-      { rootMargin: NEAR },
-    );
-    near.observe(here);
+    const callOff = ahead(here, NEAR, () => {
+      Promise.all([import("@/components/site/scarf"), import("@/components/site/scarf-state")])
+        // Knitted and laid in a quiet moment, three screens ahead, so its first drawing never takes a frame of the scroll.
+        .then(([{ layScarf }, { knit }]) =>
+          whenIdle(() => {
+            const knitted = knit(activity, year.total);
+            if (gone || !knitted) return;
+            const part = (name: string) => here.querySelector<HTMLElement>(`.scarf__${name}`)!;
+            takeAway = layScarf(knitted, { row: here, stage: part("stage"), ground: part("ground"), hit: part("hit"), total: part("number"), day: part("day"), swatch: part("swatch"), count: part("count"), date: part("date") });
+          }),
+        )
+        .catch(() => {
+          here.closest<HTMLElement>("section")!.dataset.scarf = "none";
+        });
+    });
     return () => {
       gone = true;
-      near.disconnect();
+      callOff();
       takeAway?.();
     };
   }, [activity, year.total, variant]);

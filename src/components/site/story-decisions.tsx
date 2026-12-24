@@ -95,7 +95,21 @@ function eyelet(layout: Layout, card: number) {
 function Card({ index, at, from }: { index: number; at: Layout["at"][number]; from: Layout["from"] }) {
   const [x, y, r] = at;
   return (
-    <g className="rc__card" style={style({ "--x": `${x}px`, "--y": `${y}px`, "--r": `${r}deg`, "--fx": `${from[0] - CW / 2}px`, "--fy": `${from[1]}px`, "--i": index })}>
+    <svg
+      className="rc__card"
+      viewBox={`0 0 ${CW} ${CH}`}
+      aria-hidden="true"
+      focusable="false"
+      style={style({
+        "--x": x,
+        "--y": y,
+        "--r": `${r}deg`,
+        "--fx": from[0] - CW / 2,
+        "--fy": from[1],
+        "--cw": CW,
+        "--i": index,
+      })}
+    >
       <rect x="2.5" y="5" width={CW} height={CH} rx="2" className="rc__cast" filter="url(#pl-soft)" />
       <rect width={CW} height={CH} rx="1.6" fill="#f6f1e1" />
       <rect width={CW} height={CH} rx="1.6" filter="url(#pl-grain)" opacity=".22" />
@@ -110,20 +124,7 @@ function Card({ index, at, from }: { index: number; at: Layout["at"][number]; fr
       <circle cx={CW / 2} cy="9" r="4.2" fill="url(#rc-brass)" stroke="#6d4f1c" strokeWidth=".6" />
       <circle cx={CW / 2} cy="9" r="1.9" fill="#3a3326" />
       <path d={`M${CW / 2 - 2.6} 6.8a3.2 3.2 0 0 1 3.6 -1`} stroke="#fff6d8" strokeWidth=".8" fill="none" />
-      {index !== ORPHAN && (
-        <path
-          className="rc__tick"
-          style={style({ "--k": ORDER.indexOf(index) })}
-          d={`M${CW - 34} 40l7 8 15 -20`}
-          fill="none"
-          stroke="#0b6a45"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#pl-ink)"
-        />
-      )}
-    </g>
+    </svg>
   );
 }
 
@@ -136,18 +137,50 @@ function Records({ mode }: { mode: keyof typeof LAYOUTS }) {
     return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2 + sag).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
   }).join("");
   const [ox, oy, or] = layout.at[ORPHAN];
-  const label = mode === "wide" ? { left: ((ox + CW + 120) / layout.w) * 100, top: ((oy + CH / 2 - 8) / layout.h) * 100 } : { left: ((ox + CW / 2) / layout.w) * 100, top: ((oy + CH + 40) / layout.h) * 100 };
+  const viewBox = `0 0 ${layout.w} ${layout.h}`;
+  const label =
+    mode === "wide"
+      ? {
+          left: ((ox + CW + 120) / layout.w) * 100,
+          top: ((oy + CH / 2 - 8) / layout.h) * 100,
+        }
+      : {
+          left: ((ox + CW / 2) / layout.w) * 100,
+          top: ((oy + CH + 40) / layout.h) * 100,
+        };
   return (
-    <div className={`rc__set rc__set--${mode}`}>
-      <svg className="rc__art" viewBox={`0 0 ${layout.w} ${layout.h}`} aria-hidden="true" focusable="false">
-        {layout.at.map((at, index) => (
-          <Card key={index} index={index} at={at} from={layout.from} />
-        ))}
-        <g className="rc__threads" fill="none" strokeLinecap="round">
+    <div className={`rc__set rc__set--${mode}`} style={style({ "--w": layout.w, "--h": layout.h })}>
+      {layout.at.map((at, index) => (
+        <Card key={index} index={index} at={at} from={layout.from} />
+      ))}
+      <svg className="rc__art rc__art--ties" viewBox={viewBox} aria-hidden="true" focusable="false">
+        <g fill="none" strokeLinecap="round">
           <path d={threads} stroke="#000" strokeOpacity=".25" strokeWidth="2" transform="translate(2 3)" filter="url(#pl-soft)" />
           <path d={threads} stroke="#9c4430" strokeWidth="1.7" />
           <path d={threads} stroke="#e7a18c" strokeWidth=".5" strokeOpacity=".8" transform="translate(-.3 -.4)" />
         </g>
+      </svg>
+      <svg className="rc__art rc__art--ticks" viewBox={viewBox} aria-hidden="true" focusable="false">
+        {ORDER.map((card, k) => {
+          const [x, y, r] = layout.at[card];
+          return (
+            <path
+              key={card}
+              className="rc__tick"
+              style={style({ "--k": k })}
+              transform={`translate(${x} ${y}) rotate(${r})`}
+              d={`M${CW - 34} 40l7 8 15 -20`}
+              fill="none"
+              stroke="#0b6a45"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#pl-ink)"
+            />
+          );
+        })}
+      </svg>
+      <svg className="rc__art rc__art--ring" viewBox={viewBox} aria-hidden="true" focusable="false">
         <g transform={`translate(${ox + CW / 2} ${oy + CH / 2}) rotate(${or})`}>
           <path
             className="rc__ring"
@@ -160,7 +193,14 @@ function Records({ mode }: { mode: keyof typeof LAYOUTS }) {
           />
         </g>
       </svg>
-      <span className="rc__lab" aria-hidden="true" style={{ left: `${label.left.toFixed(1)}%`, top: `${label.top.toFixed(1)}%` }}>
+      <span
+        className="rc__lab"
+        aria-hidden="true"
+        style={{
+          left: `${label.left.toFixed(1)}%`,
+          top: `${label.top.toFixed(1)}%`,
+        }}
+      >
         {caught}
       </span>
     </div>

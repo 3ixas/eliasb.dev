@@ -96,19 +96,26 @@
   --say: clamp(0, calc((var(--p) - 0.7) / 0.3), 1);
 }
 :root[data-v="1"] [data-role-story="joveen"] .st__art {
-  display: block;
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 620 / 400;
   /* The layers come down from above the drawing's own top edge, never over the words above it. */
   overflow: hidden;
 }
-:root[data-v="1"] [data-role-story="joveen"] .st__art g {
-  transform-box: view-box;
+/* Each layer is a drawing of its own, so it comes down without the others, or itself, being painted again. */
+:root[data-v="1"] [data-role-story="joveen"] .st__art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-:root[data-v="1"] [data-role-story="joveen"] .st__layer {
+:root[data-v="1"] [data-role-story="joveen"] :is(.st__layer, .st__onto) {
   --k: clamp(0, calc((var(--p) - var(--i) * 0.22) / 0.34), 1);
   --e: calc(var(--k) * (2 - var(--k)));
-  transform: translateY(calc((1 - var(--e)) * (-170px - var(--i) * 40px)));
+}
+:root[data-v="1"] [data-role-story="joveen"] .st__layer {
+  transform: translateY(calc((1 - var(--e)) * (-42.5% - var(--i) * 10%)));
 }
 :root[data-v="1"] [data-role-story="joveen"] .st__shade {
   fill: light-dark(rgb(30 22 8), #000);
@@ -116,7 +123,8 @@
 :root[data-v="1"] [data-role-story="joveen"] .st__ground {
   opacity: 0.26;
 }
-:root[data-v="1"] [data-role-story="joveen"] .st__layer .st__onto {
+/* The shade a layer throws on the one under it: it lies still and deepens as the layer comes down. */
+:root[data-v="1"] [data-role-story="joveen"] .st__onto {
   opacity: calc(var(--e) * 0.32);
 }
 :root[data-v="1"] [data-role-story="joveen"] .st__names {
@@ -906,14 +914,12 @@
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__art {
   display: block;
+  /* The pad is laid down whole, about its own middle, so its pencil is not painted again on the way. */
+  transform: translate(calc(var(--le) * -14.3%), calc(var(--le) * 5%)) rotate(calc(-2.2deg - var(--le) * 5deg));
+  transform-origin: 47.6% 48.8%;
   width: min(100%, 440px);
   height: auto;
   overflow: visible;
-}
-:root[data-v="1"] [data-role-story="joveen"] .ty__pad {
-  transform: translate(calc(var(--le) * -60px), calc(var(--le) * 30px)) rotate(calc(-2.2deg - var(--le) * 5deg));
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
 }
 :root[data-v="1"] [data-role-story="joveen"] .ty__cast {
   fill: light-dark(rgb(30 22 8 / 0.25), rgb(0 0 0 / 0.6));

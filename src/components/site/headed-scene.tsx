@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { calmVariant } from "@/components/parts/calm";
 import { HeadedLead, type Lead } from "@/components/site/headed-lead";
@@ -53,27 +54,21 @@ export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { 
     if (!here || !section || !place.current || calmVariant() === 0) return;
     const on = place.current;
     let gone = false;
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        import("@/components/site/rope")
-          .then(({ hangRope }) => {
-            if (gone) return;
-            rope.current = hangRope(
-              { section, stage: here, place: on },
-              { hold: setHeld, press: (cord) => (cord === null ? latest.current.lit !== null && latest.current.light(null) : latest.current.press(cord)) },
-            );
-            rope.current.show(latest.current.out);
-          })
-          // Without its code the section is its words, each under its strand's line.
-          .catch(() => {
-            section.dataset.rope = "none";
-          });
-      },
-      { rootMargin: NEAR },
-    );
-    near.observe(section);
+    const callOff = ahead(section, NEAR, () => {
+      import("@/components/site/rope")
+        .then(({ hangRope }) => {
+          if (gone) return;
+          rope.current = hangRope(
+            { section, stage: here, place: on },
+            { hold: setHeld, press: (cord) => (cord === null ? latest.current.lit !== null && latest.current.light(null) : latest.current.press(cord)) },
+          );
+          rope.current.show(latest.current.out);
+        })
+        // Without its code the section is its words, each under its strand's line.
+        .catch(() => {
+          section.dataset.rope = "none";
+        });
+    });
     const escape = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || latest.current.lit === null) return;
       latest.current.light(null);
@@ -82,7 +77,7 @@ export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { 
     document.addEventListener("keydown", escape);
     return () => {
       gone = true;
-      near.disconnect();
+      callOff();
       document.removeEventListener("keydown", escape);
       rope.current?.stop();
       rope.current = null;

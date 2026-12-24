@@ -1,5 +1,6 @@
 "use client";
 
+import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
@@ -218,24 +219,18 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     };
     fit();
     // The page's screenshot is asked for a screen or two before the print is reached.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        const asked = new Image();
-        asked.src = photo;
-        asked.decode().then(
-          () => {
-            if (!alive) return;
-            image = asked;
-            fit();
-          },
-          () => {},
-        );
-      },
-      { rootMargin: "250% 0px" },
-    );
-    near.observe(here);
+    const callOff = ahead(here, "250% 0px", () => {
+      const asked = new Image();
+      asked.src = photo;
+      asked.decode().then(
+        () => {
+          if (!alive) return;
+          image = asked;
+          fit();
+        },
+        () => {},
+      );
+    });
     const resized = new ResizeObserver(fit);
     resized.observe(here);
     resized.observe(document.documentElement);
@@ -248,7 +243,7 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
       alive = false;
       cancelAnimationFrame(moving);
       cancelAnimationFrame(filling);
-      near.disconnect();
+      callOff();
       resized.disconnect();
       relit.disconnect();
       scheme.removeEventListener("change", fit);

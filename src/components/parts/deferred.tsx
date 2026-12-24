@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
+import { ahead as getReady } from "@/components/parts/ahead";
 import { calmVariant } from "@/components/parts/calm";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
@@ -14,8 +15,8 @@ const AHEAD = "600% 0px";
 /**
  * An object whose code comes as it approaches (calm climb, run 32). The server renders it whole; while hydrating, React
  * keeps that markup as it is inside a suspended boundary, so nothing moves or blanks. The code is fetched when the
- * object (found by `at`, its root's selector in the server markup) is within a screen, or within six once the page
- * scrolls, or on focus or a press inside it, and the object then hydrates in place. A part the stylesheet hides (`display: none`, as under `main`'s
+ * page has settled, or sooner if the object (found by `at`, its root's selector in the server markup) is within a screen,
+ * or within six once the page scrolls, or on focus or a press inside it, and the object then hydrates in place. A part the stylesheet hides (`display: none`, as under `main`'s
  * page) never comes near, so its code never loads.
  *
  * A boundary still waiting must receive no update, or React drops its markup and draws it blank until the code comes.
@@ -89,7 +90,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       };
       let ahead = false;
       let moved = window.scrollY > 0;
-      const near = new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && now(), { rootMargin: NEAR });
+      const callOff = getReady(here, NEAR, now);
       const far = new IntersectionObserver(
         (entries) => {
           ahead = entries.some((entry) => entry.isIntersecting);
@@ -111,7 +112,6 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         marks.forEach((mark) => (waiting ? mark.style.setProperty("--a", "0") : mark.style.removeProperty("--a")));
       });
       if (marks.length) below.observe(here);
-      near.observe(here);
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
       // Heard on the window as it captures, before React's root, which stops an event aimed at markup not yet hydrated.
@@ -119,7 +119,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       window.addEventListener("focusin", inside, true);
       window.addEventListener("pointerdown", inside, true);
       function stop() {
-        near.disconnect();
+        callOff();
         far.disconnect();
         below.disconnect();
         window.removeEventListener("scroll", scrolled);
