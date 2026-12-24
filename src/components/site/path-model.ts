@@ -61,7 +61,7 @@ export function monthAt(p: number, now: number) {
 }
 
 /** How far down the screen the two he follows now end: his own words are the longer, and longest on an upright one. */
-const NOW_AT = { tall: { bank: 0.27, own: 0.545 }, wide: { bank: 0.32, own: 0.6 } };
+const NOW_AT = { tall: { bank: 0.24, own: 0.505 }, wide: { bank: 0.32, own: 0.6 } };
 const FOCAL = 1 / Math.tan(0.33);
 
 export type Shot = ReturnType<typeof shotAt>;
