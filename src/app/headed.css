@@ -268,13 +268,13 @@
 @media screen and (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   :root[data-v="1"] .headed:not([data-rope]) {
     /* The way here from the bar lands once the three have come in, as they start to be laid. */
-    scroll-margin-top: calc(-39vh - 88px);
+    scroll-margin-top: calc(-27vh - 88px);
   }
   /* The scroll the rope is laid over. */
   :root[data-v="1"] .headed:not([data-rope])::after {
     content: "";
     display: block;
-    height: 150vh;
+    height: 105vh;
   }
   :root[data-v="1"] .headed:not([data-rope]) .headed__stage {
     position: sticky;

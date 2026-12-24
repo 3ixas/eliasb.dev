@@ -1016,7 +1016,7 @@
   :root[data-v="1"] .still::after {
     content: "";
     display: block;
-    height: 180vh;
+    height: 115vh;
   }
   :root[data-v="1"] .still__stage {
     position: sticky;
@@ -1026,7 +1026,7 @@
   }
   /* The way here from the bar lands on it finished. */
   :root[data-v="1"] #off-the-clock {
-    scroll-margin-top: calc(-172vh - 88px);
+    scroll-margin-top: calc(-110vh - 88px);
   }
 }
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { noticed } from "@/components/parts/brief";
 import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { BEATS, LEFT, ROWS, ease, mix, monthOf, placeOf, shotAt, width, type Shot } from "@/components/site/path-model";
 import { drawPath, layTracks, type Inks, type Tip } from "@/components/site/path-scene";
@@ -289,7 +290,7 @@ export function PathStory() {
         {[copy.now.bank, copy.now.own].map(({ where, text }) => (
           <section key={where}>
             <h3>{where}</h3>
-            <p>{text}</p>
+            <p>{noticed(text)}</p>
           </section>
         ))}
       </div>

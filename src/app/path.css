@@ -21,7 +21,7 @@
   --path-edge: max(var(--gutter), (100% - var(--frame)) / 2);
   position: relative;
   display: grid;
-  height: 860svh;
+  height: 640svh;
   /* The header's own height is part of the first screen. */
   margin-top: -69px;
 }
@@ -279,7 +279,7 @@
 }
 @media (max-width: 720px) {
   :root[data-v="1"] .path {
-    height: 800svh;
+    height: 600svh;
   }
   :root[data-v="1"] .path > .opening .opening__text {
     margin-top: 0;

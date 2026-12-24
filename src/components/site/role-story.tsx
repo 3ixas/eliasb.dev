@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Brief, shortened } from "@/components/parts/brief";
+import { CalmOnly } from "@/components/parts/calm-only";
 import { ObjectDefs } from "@/components/parts/object-art";
 import { PassLight } from "@/components/parts/pass-light";
 import { SectionHeading } from "@/components/parts/section-heading";
@@ -24,6 +26,7 @@ import { PhaseTray, RecordCards, SteelRules } from "@/components/site/story-deci
 import { Cabinets, Catalogue, Cutaway, Devices, JoveenRules, PageProofs, StoryLightbox, TallyPad } from "@/components/site/joveen-objects";
 import { OptegraRules, Passes, SplitTest, StoryLens, TicketRail } from "@/components/site/optegra-objects";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
+import { roleGlance } from "@/content/stretch/glance";
 import { roleStories } from "@/content/stretch/role-stories";
 import { hasLongEmployer, roleStoryBack, roleStoryCopy, roleStorySectionLabels, type RoleStory, type RoleStoryChapter as Chapter, type RoleStorySlug } from "@/content/stretch/role-story";
 import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
@@ -130,6 +133,8 @@ const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () =
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
 function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Chapter; side: "l" | "r" }) {
   const { paragraphs, points } = story.sections[chapter];
+  const brief = roleGlance[story.slug].sections[chapter];
+  const say = (text: string) => <Said slug={story.slug} text={text} />;
   const objects = chapter === "decisions" ? decisionObjects[story.slug] : undefined;
   const Held = chapterObjects[story.slug]?.[chapter];
   const modifier = objects ? " essay__prose--decisions" : Held ? " essay__prose--beside" : "";
@@ -138,26 +143,25 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
-      {paragraphs?.map((paragraph) => (
-        <p key={paragraph}>
-          <Said slug={story.slug} text={paragraph} />
-        </p>
+      {paragraphs?.map((paragraph, index) => (
+        <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], say)}</p>
       ))}
       {Held && <Held />}
       {points && (
         <ul>
           {points.map(({ lead, text }, index) => {
             const Beside = objects?.[index];
+            const said = shortened(text, brief?.points?.[index], say);
             return Beside ? (
               <li key={lead} className="essay__decision">
                 <span className="essay__words">
-                  <strong>{lead}</strong> <Said slug={story.slug} text={text} />
+                  <strong>{lead}</strong> {said}
                 </span>
                 <Beside />
               </li>
             ) : (
               <li key={lead}>
-                <strong>{lead}</strong> <Said slug={story.slug} text={text} />
+                <strong>{lead}</strong> {said}
               </li>
             );
           })}
@@ -178,6 +182,7 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
   // A setting of two facts ("Risk division · London") is two parts, so the stylesheet spaces every dot alike.
   const meta = [story.role, story.dates, ...(story.setting?.split(" · ") ?? [])];
   const titleName = employerTitleTransition(story.slug);
+  const glance = roleGlance[story.slug];
 
   return (
     <LongForm attrs={{ "data-role-story": story.slug }}>
@@ -198,7 +203,19 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
                 </span>
               ))}
             </p>
-            <p className="story-open__lede">{story.sections.summary.paragraphs?.[0]}</p>
+            <p className="story-open__lede">
+              <Brief full={story.sections.summary.paragraphs?.[0]} short={glance.lede} />
+            </p>
+            <CalmOnly>
+              <dl className="results">
+                {glance.results.map(({ value, label }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </CalmOnly>
           </div>
           <PassLight className="story-open__rail">
             <StaffPass slug={story.slug} lead priority />

@@ -1,7 +1,9 @@
 import { Fragment, type CSSProperties } from "react";
+import { Brief, noticed } from "@/components/parts/brief";
 import { CalmLink } from "@/components/parts/calm-link";
 import { PassLight } from "@/components/parts/pass-light";
 import { StaffPass } from "@/components/parts/staff-pass";
+import { homeGlance } from "@/content/stretch/glance";
 import { opening, type Run } from "@/content/stretch/opening";
 import { siteCopy } from "@/content/stretch/site-copy";
 
@@ -71,7 +73,9 @@ export function Opening() {
         <h1 id="opening-line" className="opening__line">
           <Line runs={opening.headlineRuns} />
         </h1>
-        <p className="opening__support">{opening.support}</p>
+        <p className="opening__support">
+          <Brief full={opening.support} short={noticed(homeGlance.support)} />
+        </p>
         <div className="opening__actions">
           <a className="pill" href={`#${workAction.id}`}>
             {workAction.label}

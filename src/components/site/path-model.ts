@@ -19,11 +19,11 @@ export const monthOf = (date: number) => (date - START) / MONTH;
 
 /** How far through the scroll each beat is on the page: when its caption comes, and when it goes. */
 export const BEATS = [
-  [0.105, 0.19],
-  [0.215, 0.3],
-  [0.325, 0.43],
-  [0.455, 0.555],
-  [0.58, 0.675],
+  [0.105, 0.2],
+  [0.215, 0.31],
+  [0.325, 0.44],
+  [0.455, 0.565],
+  [0.58, 0.68],
   [0.695, 0.79],
   [0.82, 0.895],
 ] as const;

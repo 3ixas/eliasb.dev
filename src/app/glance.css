@@ -1,0 +1,81 @@
+/*
+ * The site for a glance (docs/design/DESIGN.md "Read at a glance"): the short form of long words, and each Role story's
+ * results under its lede. Only under the calm variant; elsewhere the baseline is `main` exactly.
+ */
+:root:not([data-v="1"]) :is(.brief-short, .results),
+:root[data-v="1"] :is(.brief-full, .note--c, .note__start) {
+  display: none;
+}
+:root[data-v="1"] .story .essay p:not(:has(.brief-short:not(:empty))):has(.brief-short) {
+  display: none;
+}
+/* The opening's second line is the takeaway, so it is set to be read on the way past. */
+@media (min-width: 721px) {
+  :root[data-v="1"] body .opening__text .opening__support {
+    max-width: 32em;
+    font-size: clamp(20px, 1.8vw, 27px);
+  }
+}
+/* What to notice on a screen: in ink and a little heavier, against words a shade softer, as the path's ruler is. */
+:root[data-v="1"] body b.noticed.noticed.noticed {
+  color: var(--ink);
+  font-weight: 600;
+}
+:root[data-v="1"] .path__now p {
+  color: var(--path-soft);
+}
+/* On Work's plates it is the result, as a Role story's results are set. */
+:root[data-v="1"] body [data-home] .plate .pics__one b {
+  font-weight: 400;
+}
+:root[data-v="1"] body [data-home] .plate :is(.pics__one:not(.pics__one--soft), .iris-fig__v) b {
+  display: block;
+  color: var(--ink);
+  font: 400 clamp(28px, 2.4vw, 34px) / 1.15 var(--serif);
+  letter-spacing: -0.02em;
+}
+/* Nothing on the shelf, nothing said. */
+:root[data-v="1"] .still__item[data-none] {
+  display: none;
+}
+
+:root[data-v="1"] .results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin: 28px 0 0;
+}
+:root[data-v="1"] .results > div {
+  display: flex;
+  flex: 1 1 128px;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  max-width: 190px;
+}
+:root[data-v="1"] .results dd {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(30px, 2.6vw, 38px) / 1.1 var(--serif);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+:root[data-v="1"] .results dt {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 400 15px / 1.35 var(--sans);
+  text-wrap: pretty;
+}
+@media (max-width: 720px) {
+  :root[data-v="1"] .results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  :root[data-v="1"] .results dd {
+    font-size: clamp(22px, 6.6vw, 28px);
+  }
+  :root[data-v="1"] .results dt {
+    font-size: 13px;
+  }
+}

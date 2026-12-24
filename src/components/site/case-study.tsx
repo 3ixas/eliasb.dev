@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { Brief, shortened } from "@/components/parts/brief";
 import { ObjectDefs } from "@/components/parts/object-art";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { projectPanelTransition, projectTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
@@ -28,6 +29,7 @@ import { projects, type CaseStudySlug, type Project } from "@/content/projects";
 import { argusProvenanceCopy } from "@/content/stretch/argus-provenance";
 import { caseStudies } from "@/content/stretch/case-studies";
 import { caseStudyCopy, caseStudySectionLabels, type CaseStudy, type CaseStudySectionKey as Chapter } from "@/content/stretch/case-study";
+import { caseGlance } from "@/content/stretch/glance";
 import { caseStudyPictures } from "@/content/stretch/case-study-pictures";
 import { flowtimeBreakCopy } from "@/content/stretch/flowtime-break";
 import { workArchive } from "@/content/stretch/site-copy";
@@ -172,6 +174,7 @@ const calmOpenings: Record<CaseStudySlug, () => ReactNode> = {
 function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Chapter; side: "l" | "r" }) {
   const { heading, paragraphs, points } = study.sections[chapter];
   const said = (text: string) => <Said slug={study.slug} chapter={chapter} text={text} />;
+  const brief = caseGlance[study.slug].sections[chapter];
   const objects = chapter === "decisions" ? decisionObjects[study.slug] : undefined;
   return (
     <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
@@ -179,7 +182,7 @@ function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Cha
         {caseStudySectionLabels[chapter]}
       </SectionHeading>
       {heading && <p className="essay__lead">{heading}</p>}
-      {paragraphs?.map((paragraph) => <p key={paragraph}>{said(paragraph)}</p>)}
+      {paragraphs?.map((paragraph, index) => <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], said)}</p>)}
       {points && (
         <ul>
           {points.map(({ lead, text }, index) => {
@@ -193,7 +196,7 @@ function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Cha
               </li>
             ) : (
               <li key={lead}>
-                <strong>{said(lead)}</strong> {said(text)}
+                <strong>{said(lead)}</strong> {shortened(text, brief?.points?.[index], said)}
               </li>
             );
           })}
@@ -246,7 +249,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                     </span>
                   ))}
                 </p>
-                <p className="case-open__lede">{study.description}</p>
+                <p className="case-open__lede">
+                  <Brief full={study.description} short={caseGlance[study.slug].lede} />
+                </p>
                 <div className="case-open__acts">
                   <ul className="case-open__stack">
                     {study.stack.map((item) => (

@@ -41,17 +41,17 @@ export const pathLines: readonly PathLine[] = [
 export const pathCopy = {
   /** One caption a beat. */
   beats: [
-    { lead: "I started out in marketing.", text: "The best part was working with the engineers who built our website." },
-    { lead: "In early 2024 I started coding in my spare time.", text: "A friend loved his work so much that even a hectic week sounded exciting, and I wanted that from mine." },
-    { lead: "That August I got my first job as a software engineer.", text: "It was at Joveen, an online shop, and I did a coding bootcamp alongside it." },
-    { lead: "In July 2025 I joined BNP Paribas.", text: "I’d never written production C#, only a practice API to get ready. Now I’m the team’s only C# engineer." },
-    { lead: "I built an AI workflow that makes the work quicker.", text: "Several teams across the department use it now." },
-    { lead: "I also build products of my own.", text: "I started Threshold because my friends had no clear idea what renting would cost." },
+    { lead: "I started out in marketing.", text: "The best part was working with the engineers." },
+    { lead: "In early 2024 I started coding in my spare time.", text: "A friend loved his work, and I wanted that from mine." },
+    { lead: "That August I got my first job as a software engineer.", text: "It was at Joveen, an online shop." },
+    { lead: "In July 2025 I joined BNP Paribas.", text: "Now I’m the team’s only C# engineer." },
+    { lead: "I built an AI workflow that makes the work quicker.", text: "Several teams use it now." },
+    { lead: "I also build products of my own.", text: "Threshold started because my friends had no clear idea what renting would cost." },
     { lead: "What I’ve worked on so far" },
   ] as readonly { lead: string; text?: string }[],
   months: { figure: "6 months", text: "from never writing production C# to shipping it." },
   /** The figure counts down from two weeks to two days. */
-  pricer: { from: "2 weeks", days: (count: number) => `${count} days`, text: "or so to add a new pricing model to the bank’s engine. It usually takes about two weeks." },
+  pricer: { from: "2 weeks", days: (count: number) => `${count} days`, text: "or so to add a pricing model. It usually takes about two weeks." },
   /** Names on the whole line, where the page does not hold. */
   marks: [
     { name: "Marketing", at: 0 },
@@ -62,8 +62,8 @@ export const pathCopy = {
   /** The end: what the bank's lines and his own come to today. */
   now: {
     heading: "What I do now",
-    bank: { where: "At BNP Paribas", text: "I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it." },
-    own: { where: "In my own time", text: "I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also completing a computing degree in my own time, to build stronger foundations and formalise my move into software engineering." },
+    bank: { where: "At BNP Paribas", text: "I look after the C# side of the pricing and risk engines." },
+    own: { where: "In my own time", text: "I **build projects to solve problems I’ve run into**, and I’m completing a computing degree." },
   },
   description: "A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end.",
 } as const;

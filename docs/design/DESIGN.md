@@ -101,9 +101,19 @@ The block that holds one subject on the homepage, the case studies and the archi
 
 Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each picture in Work keeps its employer's slug as its id.
 
+### Read at a glance
+
+Under `?v=1` only, until it ships. Most visitors open the site, scan and scroll on, so every page is made for a few seconds (Elias, 24 December 2026).
+
+- **The takeaway is on the first screen.** The homepage says how fast he got here; a Role story gives its three results under its lede, before anything has to be scrolled.
+- **Bold leads and headings carry the point**, so a page read by them alone still says it. No paragraph runs past 35 words, and nothing is said twice on a page.
+- **One thing is emphasised a screen**, the fact to remember: what he built, or what changed. It is in ink at 600 against softer words, or a result's figure set large, about as strong as the path's ruler: seen without looking for it, and never competing. Adjectives and skill names never get it, and a heading already large needs none beside it. Read on their own, the emphasised words still tell his story (Elias, 24 December 2026).
+- **Short forms** live in `src/content/stretch/glance.ts`, each standing for longer words that `main`'s page keeps. They cut words and never add a fact.
+- **A hold is only as long as its scene needs.** An empty shelf says nothing.
+
 ## The path
 
-Under `?v=1` only, until it ships. The homepage holds for 8.6 screens (8 on a phone) under the opening while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
+Under `?v=1` only, until it ships. The homepage holds for 6.4 screens (6 on a phone) under the opening while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
 
 - **What it says**: how fast he learns. Everything in it is real: the dates are the Role stories', each line's length is its true length, and `verify:path` checks both.
 - **In order**: a caption a beat, with what that step led to beside it, as large as the page allows, out of the line's tip and back into it; then a row a line, each leading to its story; then the lines gather into the two he follows now, the bank's and his own, each ending at what he does there today.

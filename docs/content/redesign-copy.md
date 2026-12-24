@@ -407,15 +407,15 @@ The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' n
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Beat 1: the line begins | DRAFT | I started out in marketing. · The best part was working with the engineers who built our website. |
-| Beat 2: the second line leaves it | DRAFT | In early 2024 I started coding in my spare time. · A friend loved his work so much that even a hectic week sounded exciting, and I wanted that from mine. |
-| Beat 3: Joveen | DRAFT | That August I got my first job as a software engineer. · It was at Joveen, an online shop, and I did a coding bootcamp alongside it. |
-| Beat 4: BNP Paribas | DRAFT | In July 2025 I joined BNP Paribas. · I’d never written production C#, only a practice API to get ready. Now I’m the team’s only C# engineer. |
-| Beat 5: the workflow leaves it | DRAFT | I built an AI workflow that makes the work quicker. · Several teams across the department use it now. |
-| Beat 6: his own work | DRAFT | I also build products of my own. · I started Threshold because my friends had no clear idea what renting would cost. |
+| Beat 1: the line begins | DRAFT | I started out in marketing. · The best part was working with the engineers. |
+| Beat 2: the second line leaves it | DRAFT | In early 2024 I started coding in my spare time. · A friend loved his work, and I wanted that from mine. |
+| Beat 3: Joveen | DRAFT | That August I got my first job as a software engineer. · It was at Joveen, an online shop. |
+| Beat 4: BNP Paribas | DRAFT | In July 2025 I joined BNP Paribas. · Now I’m the team’s only C# engineer. |
+| Beat 5: the workflow leaves it | DRAFT | I built an AI workflow that makes the work quicker. · Several teams use it now. |
+| Beat 6: his own work | DRAFT | I also build products of my own. · Threshold started because my friends had no clear idea what renting would cost. |
 | Beat 7: beside the rows | DRAFT | What I’ve worked on so far |
 | The figure beside beat 4 | DRAFT | 6 months · from never writing production C# to shipping it. |
-| The figure beside beat 5, counting down | DRAFT | 2 weeks · {2} days · or so to add a new pricing model to the bank’s engine. It usually takes about two weeks. |
+| The figure beside beat 5, counting down | DRAFT | 2 weeks · {2} days · or so to add a pricing model. It usually takes about two weeks. |
 | The lines' names, at their tips | DRAFT | Marketing · Coding · Pricing engines · AI workflow · Digitisation competition · Risk Event Tracker · Threshold · Argus Risk · Flowtime · Ask Professor Past |
 | The names over the whole line | DRAFT | Marketing · Coding · Joveen · BNP Paribas |
 | Row: Optegra | DRAFT | Optegra · Google speed checks: 62% to 88% |
@@ -429,9 +429,49 @@ The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' n
 | Row: Flowtime | DRAFT | Flowtime · Breaks that match how long you focused |
 | Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
 | The end | DRAFT | What I do now |
-| The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines, and I take each change from planning it through to reviewing it. |
-| The end, at his own | DRAFT | In my own time · I build projects to solve a problem I’ve run into, or to understand how something works. Flowtime started because Pomodoro kept cutting me off, and I built Argus Risk to understand a risk system end to end. I’m also completing a computing degree in my own time, to build stronger foundations and formalise my move into software engineering. |
+| The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines. |
+| The end, at his own | DRAFT | In my own time · I **build projects to solve problems I’ve run into**, and I’m completing a computing degree. |
 | The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
+
+## At a glance
+
+The short words the site shows a visitor who skims (`?v=1`; his aim of 24 December 2026). Each stands for longer ones above, which `main`'s page keeps. The bold words are the one thing to remember on their screen, and read on their own they should still tell his story. Every row is a DRAFT awaiting his yes.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Under the opening line | DRAFT | I started coding in early 2024. **Now I’m the team’s only C# engineer.** |
+| BNP Paribas’s note, around "defaults to off" | DRAFT | The new path into live pricing sits behind a flag that defaults to off. |
+| BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
+| BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
+| BNP Paribas, the role | DRAFT | The engines run large simulations across several asset classes, in a codebase of around 70 projects. · **I own implementation and delivery on the C# side**, from planning through review. |
+| BNP Paribas, the problems | DRAFT | Loaders written in Java had to be ported to C#. · Live pricing relied on a file that was no longer reliably there. · Quantitative developers’ pricing code had to go into the engine. |
+| BNP Paribas, decisions | DRAFT | It touched live pricing, so the new path sits behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
+| BNP Paribas, what changed | DRAFT | Integrating a pricer usually takes about two weeks. **With the workflow it took me a couple of days.** · The dashboard we built for the competition cut a 30–40 minute data load to under 5. |
+| BNP Paribas, what i took with me | DRAFT | **Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award. · Write it down before you build it, and ship it so it’s safe to undo. |
+| Joveen, lede | DRAFT | I worked across Joveen’s online shop, in React, Java with Spring Boot and MySQL. |
+| Joveen, results | DRAFT | −40% · page load · +30% · mobile retention · 230 ms · key API p95, down from 520 ms |
+| Joveen, the role | DRAFT | It was **my first job as a software engineer**, and I did a coding bootcamp alongside it. |
+| Joveen, the problems | DRAFT | Pages were slow, layouts broke on some phones and browsers, and some modules were still in PHP. |
+| Joveen, what changed | DRAFT | **Deploys also went from 10 minutes to under 2**, and cloud costs fell by 18%. |
+| Joveen, what i took with me | DRAFT | Alongside the job **I reviewed 1,000 code items for AI training**, at 97% QA precision. It was my first sustained work with AI on code. |
+| Optegra, lede | DRAFT | I was in marketing, and the best part was working with the engineers who built our website. |
+| Optegra, results | DRAFT | 88% · Core Web Vitals pass rate, up from 62% · −30% · p95 page load · +15% · consultation conversion |
+| Optegra, the role | DRAFT | I did campaign analysis, split tests and dashboards, and **scoped website fixes with the engineers**. |
+| Optegra, the problems | DRAFT | Only 62% passed Core Web Vitals. |
+| Optegra, what changed | DRAFT | (nothing: the results say it) |
+| Optegra, what i took with me | DRAFT | A friend loved his work so much that even a hectic week sounded exciting. **I started coding in my spare time, and by August 2024 I was doing it for a living.** |
+| Threshold, lede | DRAFT | What a move to London, Basel or Zurich costs, and how long until you can afford it. |
+| Threshold, where it started | DRAFT | **My friends had no clear idea what renting would cost.** Most calculators stop at the rent, but you also need a deposit, moving costs and furniture before you get the keys. |
+| Threshold, how its built | DRAFT | Everything you choose lives in the URL, so **there’s no account and no backend**. |
+| Threshold, whats next | DRAFT | Refresh the April 2026 figures on a schedule. · Link every default to its source. · Use its 19 Wohnviertel rather than seven areas. |
+| Argus Risk, lede | DRAFT | A risk simulator where every number shows where it came from and how old it is. |
+| Argus Risk, where it started | DRAFT | I work on pricing and risk systems at the bank, and I wanted to **build one of my own, end to end**. Its prices and trades are generated. |
+| Argus Risk, how its built | DRAFT | Two simulators feed Kafka, **the risk engine publishes a snapshot every second**, and SignalR pushes it to the dashboard. History replays at up to 60 times speed. |
+| Argus Risk, whats next | DRAFT | Add a benchmark and publish the result. · Add a recorded replay or a hosted demo. · Shock a currency and watch the portfolio react. |
+| Flowtime, lede | DRAFT | A focus timer that counts up, then sets a break in proportion. |
+| Flowtime, where it started | DRAFT | **Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up while you focus, then sets a break in proportion. |
+| Flowtime, how its built | DRAFT | Your sessions live on your device, and **it works offline**. |
+| Flowtime, whats next | DRAFT | Keep local storage as the default. · Show the time of day you focus longest. |
 
 ## Role stories
 

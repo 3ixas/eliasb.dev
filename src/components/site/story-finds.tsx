@@ -128,6 +128,8 @@ export function Phased({ text }: { text: string }) {
   let at = 0;
   phases.forEach((phase, index) => {
     const found = text.indexOf(phase, at);
+    // The short form leaves the phases to the tray beside it.
+    if (found < 0) return;
     parts.push(text.slice(at, found));
     parts.push(
       <span key={phase} className="ph" data-done={index < done ? "" : undefined}>

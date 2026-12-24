@@ -19,6 +19,7 @@ import "./wind-up-timer.css";
 import "./crafted.css";
 import "./calm-ground.css";
 import "./path.css";
+import "./glance.css";
 import "./headed.css";
 import "./ending.css";
 import { CountVisitor } from "@/components/site/count-visitor";

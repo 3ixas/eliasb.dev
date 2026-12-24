@@ -31,6 +31,7 @@ import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes
 import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
+import { caseGlance, homeGlance, roleGlance } from "../src/content/stretch/glance.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
@@ -47,7 +48,7 @@ const plain = raw.replace(/\*/g, "").replace(/[{}]/g, "");
 
 const leaves = (value, path = "") => {
   // Links, image paths, a figure's kind, a comparison's unit and its screens' devices, anchors, category keys, Role story slugs and drawn-proof metadata are addresses and data, not words, so the approved copy does not list them.
-  if (typeof value === "string") return /(href|src|\.id|\.slug|\.figures\.[\w-]+\.kind|\.rows\[\d+\]\.unit|\.figures\.[\w-]+\.images\[\d+\]\.device|\.category|\.story|\.project|\.restates\[\d+\]|\.drawn\.kind|\.drawn\.projects\[\d+\])$/.test(path) ? [] : [[path, value]];
+  if (typeof value === "string") return /(href|src|\.id|\.slug|\.figures\.[\w-]+\.kind|\.rows\[\d+\]\.unit|\.figures\.[\w-]+\.images\[\d+\]\.device|\.category|\.story|\.project|\.restates\[\d+\]|\.drawn\.kind|\.drawn\.projects\[\d+\])$/.test(path) ? [] : [[path, value.replaceAll("**", "")]];
   if (Array.isArray(value)) return value.flatMap((item, index) => leaves(item, `${path}[${index}]`));
   if (value && typeof value === "object") return Object.entries(value).flatMap(([key, item]) => leaves(item, `${path}.${key}`));
   return [];
@@ -57,6 +58,10 @@ const modules = {
   // The homepage's path under the calm variant: its words, its rows and its lines' names.
   pathCopy,
   pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
+  // The site for a glance, under the calm variant.
+  homeGlance,
+  roleGlance,
+  caseGlance,
   // The working link's own words; its cities, districts and places are Threshold's data.
   thresholdLinkCopy,
   // Argus's working figure's words; its symbols, prices and rates are illustrative data.
@@ -88,6 +93,17 @@ const modules = {
 for (const [name, module] of Object.entries(modules)) {
   for (const [path, text] of leaves(module, name)) {
     assert.ok(plain.includes(text), `${path} is not in docs/content/redesign-copy.md: "${text}"`);
+  }
+}
+
+// A short form stands for words that are there: no more of them than the section has.
+for (const [glance, stories] of [[roleGlance, roleStories], [caseGlance, caseStudies]]) {
+  for (const [slug, { sections }] of Object.entries(glance)) {
+    for (const [section, brief] of Object.entries(sections)) {
+      for (const [kind, short] of Object.entries(brief)) {
+        assert.ok(short.length <= (stories[slug].sections[section][kind]?.length ?? 0), `${slug}, ${section}: a short form for every ${kind} and no more`);
+      }
+    }
   }
 }
 
