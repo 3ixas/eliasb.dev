@@ -24,7 +24,7 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
       "the-role": {
         paragraphs: [
           "The engines run large simulation-based calculations across several asset classes. It’s a big codebase, around 70 projects, and some of the C# is translated to run on the GPU.",
-          "I joined in July 2025 having never written C#. Today I own implementation and delivery on the C# side, from planning through review.",
+          "I joined in July 2025 having never written production C#, only a practice API to get ready. Today I own implementation and delivery on the C# side, from planning through review.",
         ],
       },
       "the-problems": {
@@ -112,14 +112,14 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
       },
     },
     resume: [
-      "Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer.",
+      "Went from no production C# to shipping it independently in six months, and now own implementation and delivery as the team’s only C# engineer.",
       "Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test.",
       "Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it.",
       "Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5.",
     ],
     evidence: [
       { value: "Nov 2025", label: "won the bank’s digitisation competition" },
-      { value: "6 months", label: "from never writing C# to shipping production code" },
+      { value: "6 months", label: "from never writing production C# to shipping it" },
     ],
     // BNP's green, as a hue only (no logo). The light field takes near-black ink (5.0:1);
     // the dark field is the same hue deepened and takes light ink (11.4:1).

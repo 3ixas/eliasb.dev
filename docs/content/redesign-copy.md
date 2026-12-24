@@ -72,7 +72,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Figure | Shown | 6 months · from never writing C# to shipping production code |
+| Figure | Shown | 6 months · from never writing production C# to shipping it |
 | Simulation, on the picture | Description | Illustrative simulated paths from today to the horizon. As the page scrolls the engine runs ten, a hundred, then a thousand paths, and the dashed line at their average, labelled one price, settles. |
 | Simulation, plot labels | Shown | Today · Horizon · One price |
 | Simulation readout: labels, then one price against today (live units, D4) | Shown | Paths · One price · 10th–90th spread · {1.2}% above today · {1.2}% below today · level with today |
@@ -196,7 +196,7 @@ From the Take D deck ("Where I’m headed and the four habits"): the section is 
 | Lead | Shown | I’m working towards the judgement, depth and range to be trusted to decide what to build, build it well and get it used. |
 | The lead’s three nouns, each taking its strand’s colour when lit, and its three ends, each a button that lights its strand and reads the strand’s title | Shown | judgement · depth · range · decide what to build · build it well · get it used |
 | Judgement: title, line and link | Shown | Close enough to users to know what’s worth building. · At Optegra, split tests and dashboards guided what the engineers built next. · The Optegra story → |
-| Depth: title, line and link | Shown | Knowing it well enough that people can rely on it. · Six months from never writing C# to shipping production code, in a pricing engine of around 70 projects. · The BNP Paribas story → |
+| Depth: title, line and link | Shown | Knowing it well enough that people can rely on it. · Six months from never writing production C# to shipping it, in a pricing engine of around 70 projects. · The BNP Paribas story → |
 | Range: title, line and link | Shown | All the way, from first idea to how it gets used. · Threshold, from 57 user stories to a live site. · The Threshold case study → |
 
 ### The four habits
@@ -422,7 +422,7 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | Meta line, in printed order (S10) | Shown | Software Engineer · Jul 2025 – now · Risk division · London |
 | Lede (and meta description) | Shown | I’m a software engineer in BNP Paribas’s risk division in London. I work in C# on the engines that price and risk-manage trades on CPU and GPU, and I’m the team’s only C# engineer. |
 | The role, paragraph 1 | Shown | The engines run large simulation-based calculations across several asset classes. It’s a big codebase, around 70 projects, and some of the C# is translated to run on the GPU. |
-| The role, paragraph 2 | Shown | I joined in July 2025 having never written C#. Today I own implementation and delivery on the C# side, from planning through review. |
+| The role, paragraph 2 | Shown | I joined in July 2025 having never written production C#, only a practice API to get ready. Today I own implementation and delivery on the C# side, from planning through review. |
 | The problems, point | Shown | *Market data.* · Loaders written in Java had to be ported to C#, pulling data from several sources into one place and checking it on the way. |
 | The problems, point | Shown | *A stale dependency.* · The live pricing pipeline relied on a data file that was no longer reliably available in production. |
 | The problems, point | Shown | *Quant code.* · Pricing code written by quantitative developers had to be integrated into the engine. |
@@ -450,7 +450,7 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | Flag figure, switched on, in place of “off by default” | Shown | on |
 | Flag figure, caption | Shown | Protect the blast radius. |
 | Flag, switched on (D2) and off (S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
-| 6 months, beside What changed | Shown | 6 months · from never writing C# to shipping production code |
+| 6 months, beside What changed | Shown | 6 months · from never writing production C# to shipping it |
 | 6 months, a hold | Name | 6 months, from July 2025 |
 | 6 months, held to six, then on to now | Announced | Six months: production code. · July 2025 to now. |
 | Pricer comparison (the homepage’s) | Shown | Integrating a pricer · Usually · about two weeks · With my phased agentic workflow · a couple of days |
@@ -534,7 +534,7 @@ From the Take D deck, "Résumé". The sheet and its PDF keep every word, date, f
 | Summary | Shown | I build pricing and risk engines at BNP Paribas, and products of my own. |
 | Section titles | Shown | Experience · Selected projects · Awards · Skills · Education |
 | BNP Paribas: role, employer, dates | Shown | Software Engineer · BNP Paribas · Jul 2025 – now |
-| BNP Paribas, results | Shown | Went from no C# to shipping production code independently in six months, and now own implementation and delivery as the team’s only C# engineer. · Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test. · Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it. · Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5. |
+| BNP Paribas, results | Shown | Went from no production C# to shipping it independently in six months, and now own implementation and delivery as the team’s only C# engineer. · Ported Java market-data loaders to C#, and took a stale data dependency out of live pricing behind a feature flag that defaults to off, with caching and an end-to-end test. · Built a phased agentic workflow where each stage has its own scoped agent. It took a pricer integration from about two weeks to a couple of days, and several teams across the department now use it. · Led a team of four to win the bank’s digitisation competition, co-building a dashboard that cut a 30–40 minute data load to under 5. |
 | BNP Paribas, story | Shown | eliasb.dev/work/bnp-paribas |
 | Joveen: role, employer, dates | Shown | Full Stack Software Engineer · Joveen · Aug 2024 – Jun 2025 |
 | Joveen, results | Shown | Cut page load by 40% by refactoring React components and lazy-loading assets. · Moved PHP modules to Spring Boot module by module, with endpoints, validation and tests. · Fixed mobile layout and browser bugs found by a cross-browser testing pipeline; mobile retention rose by 30%. · Added indexes and rewrote slow queries, taking the key API’s p95 from 520 ms to 230 ms. |
