@@ -1,14 +1,13 @@
 /*
  * Calm climb, board 6 "Take it apart" (run 35): BNP Paribas's Role story under the variant, its objects in
- * story-objects.tsx and flag-switch.tsx. The opening is the homepage's plotter sheet (plotter.css draws it), the role a
- * strip torn from it, the flag a switch on a steel plate beside the strip it switches. Only under the variant; under
+ * story-objects.tsx and flag-switch.tsx. The opening is the homepage's plotter sheet (plotter.css draws it), the flag a switch on a steel plate beside the strip it switches. Only under the variant; under
  * `main`'s page none of them shows and the story is `main`'s exactly.
  *
- * The strip and the switch build from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`);
+ * The switch builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`);
  * without script and with reduced motion it is not written, and every part reads 1: whole.
  */
 
-:is(.story-sheet, .rs, .fs, .rc, .pt, .tp, .mr) {
+:is(.story-sheet, .fs, .rc, .pt, .tp, .mr) {
   display: none;
 }
 
@@ -62,65 +61,6 @@
   :root[data-v="1"] [data-role-story="bnp-paribas"] .story-sheet__paper {
     aspect-ratio: 210 / 236;
   }
-}
-
-/* ---- The role: the strip, beside its words ---- */
-
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
-  --lay: clamp(0, calc(var(--a, 1) / 0.45), 1);
-  --draw: clamp(0, calc((var(--a, 1) - 0.3) / 0.65), 1);
-  --tick: clamp(0, calc((var(--a, 1) - 0.55) / 0.45), 1);
-  --say: clamp(0, calc((var(--a, 1) - 0.5) / 0.4), 1);
-  display: block;
-  grid-column: 8 / 13;
-  /* Its foot on its words' foot, turned a little: the gap to The problems is the section gap from whichever ends lower. */
-  align-self: end;
-  min-width: 0;
-  margin: 0;
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__strip {
-  position: relative;
-  aspect-ratio: 230 / 115;
-  /* Laid from the right and from below, never over the words above it (run 37). */
-  transform: translate(calc((1 - var(--lay)) * 60px), calc((1 - var(--lay)) * 28px)) rotate(calc(-1.2deg + (1 - var(--lay)) * -4deg));
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__strip > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__paper {
-  filter: var(--story-shade);
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__ink {
-  clip-path: inset(-4px calc((1 - var(--draw)) * 100%) -4px -4px);
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__ticks {
-  clip-path: inset(-4px calc((1 - var(--tick)) * 100%) -4px -4px);
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab {
-  position: absolute;
-  color: #0b6a45;
-  font: 600 13px/1 var(--sans);
-  letter-spacing: 0.03em;
-  opacity: var(--say);
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--cpu {
-  top: 10.4%;
-  left: 2.6%;
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--gpu {
-  top: 47%;
-  left: 2.6%;
-}
-:root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--count {
-  top: 83%;
-  right: 4%;
-  font-weight: 500;
-  letter-spacing: 0;
 }
 
 /* ---- The flag: the switch on its plate beside the strip it switches ---- */
@@ -275,14 +215,6 @@
   opacity: var(--say);
 }
 
-@media (max-width: 1024.98px) {
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
-    grid-column: 1 / -1;
-  }
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs {
-    margin: 0;
-  }
-}
 @media (max-width: 719.98px) {
   /* The plate large enough to read as a switch, the strip full width under it. */
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__obj {
@@ -297,10 +229,6 @@
   :root[data-v="1"] [data-role-story="bnp-paribas"] .fs__stripBox {
     flex: none;
     width: 100%;
-  }
-  /* The count under the ticks' end, clear of them, where the strip is narrow. */
-  :root[data-v="1"] [data-role-story="bnp-paribas"] .rs__lab--count {
-    top: 89%;
   }
   :root[data-v="1"] body [data-role-story="bnp-paribas"] .fs .fs__cap {
     margin: 30px 0 0;

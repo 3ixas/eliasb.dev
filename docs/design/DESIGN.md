@@ -126,6 +126,15 @@ Under `?v=1` only, until it ships. The homepage holds for 8.1 screens (7.7 on a 
 - **Focus** on a row takes the page to where the rows stand. What is not shown takes no press.
 - **Still** (reduced motion, or a screen under 600 px tall): nothing holds. The captions, the finished drawing, the rows and what he does now stand in order.
 
+## The price line
+
+Under `?v=1` only. BNP Paribas's Role story draws "The problems" as one green line, from the market data to one price, and each thing Elias worked on stands where it belongs along it (`price-line.tsx`).
+
+- **What it says**: what he does at the bank. It never teaches a visitor about options or shows a price in pounds: the simulation is where he works, and he is the subject.
+- **What stands along it**: the files through the loaders, the file the line no longer goes through, his code as one of around 70 projects, then the same paths on CPU and GPU, which come to one price. Its words are the story's own.
+- **Drawn by the scroll with nothing to compute**: the drawing never moves. A sheet of the page's colour stands over the foot of the screen and the drawing scrolls out from under it, both ways. With reduced motion it is whole.
+- **Two cuts**: beside its words from 1025 px, and running down beside them under that.
+
 ## Finds, objects and the receipt
 
 - **Seven objects** count: one on each of the six homepage pictures, and the data file on the BNP Paribas Role story. Finding one fills its socket on the receipt and on the Staff pass's back; with all seven found they are pins on the pass. The count lasts for the visit, across both pages.

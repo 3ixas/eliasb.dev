@@ -10,7 +10,7 @@ import type { CaseStudySectionKey } from "./case-study";
 import type { RoleStoryChapter, RoleStorySlug } from "./role-story";
 
 /** A section's short words, by the place of the long ones they stand for: `null` says nothing, and a gap keeps the long. */
-export type Brief = { paragraphs?: readonly (string | null | undefined)[]; points?: readonly (string | null | undefined)[] };
+export type Brief = { /** A line of its own under the heading, for a section that is only points. */ lead?: string; paragraphs?: readonly (string | null | undefined)[]; points?: readonly (string | null | undefined)[] };
 type Glance<Section extends string> = { lede: string; sections: Partial<Record<Section, Brief>> };
 /** A result: its figure, and what it is of. */
 export type Result = { value: string; label: string };
@@ -32,6 +32,12 @@ export const homeGlance = {
   ship: { before: "The new path into live pricing sits behind a flag that ", after: "." },
 } as const;
 
+/** What the line under BNP Paribas's problems says for itself; its other words are the story's (price-line.tsx). */
+export const problemsLine = {
+  loaders: { from: "Java", to: "C#" },
+  stale: "Live pricing no longer goes through the file.",
+} as const;
+
 export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { results: readonly Result[] }> = {
   "bnp-paribas": {
     lede: "I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer.",
@@ -48,6 +54,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
         ],
       },
       "the-problems": {
+        lead: "Four of the things I’ve worked on, between the market data coming in and a price coming out.",
         points: ["Loaders written in Java had to be ported to C#.", "Live pricing relied on a file that was no longer reliably there.", "Quantitative developers’ pricing code had to go into the engine."],
       },
       decisions: {

@@ -19,6 +19,7 @@ import "./wind-up-timer.css";
 import "./crafted.css";
 import "./calm-ground.css";
 import "./path.css";
+import "./price-line.css";
 import "./glance.css";
 import "./headed.css";
 import "./ending.css";

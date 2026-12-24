@@ -31,7 +31,7 @@ import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes
 import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
 import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
-import { caseGlance, homeGlance, roleGlance } from "../src/content/stretch/glance.ts";
+import { caseGlance, homeGlance, problemsLine, roleGlance } from "../src/content/stretch/glance.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
@@ -60,6 +60,7 @@ const modules = {
   pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
   // The site for a glance, under the calm variant.
   homeGlance,
+  problemsLine,
   roleGlance,
   caseGlance,
   // The working link's own words; its cities, districts and places are Threshold's data.
@@ -96,11 +97,12 @@ for (const [name, module] of Object.entries(modules)) {
   }
 }
 
-// A short form stands for words that are there: no more of them than the section has.
+// A short form stands for words that are there: no more of them than the section has. A lead is a line of its own.
 for (const [glance, stories] of [[roleGlance, roleStories], [caseGlance, caseStudies]]) {
   for (const [slug, { sections }] of Object.entries(glance)) {
     for (const [section, brief] of Object.entries(sections)) {
-      for (const [kind, short] of Object.entries(brief)) {
+      for (const kind of ["paragraphs", "points"]) {
+        const short = brief[kind] ?? [];
         assert.ok(short.length <= (stories[slug].sections[section][kind]?.length ?? 0), `${slug}, ${section}: a short form for every ${kind} and no more`);
       }
     }

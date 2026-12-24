@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Brief, shortened } from "@/components/parts/brief";
+import { Brief, noticed, shortened } from "@/components/parts/brief";
 import { CalmOnly } from "@/components/parts/calm-only";
 import { ObjectDefs } from "@/components/parts/object-art";
 import { PassLight } from "@/components/parts/pass-light";
@@ -21,7 +21,8 @@ import {
   SixScene,
 } from "@/components/site/role-story-scenes";
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
-import { FlagObject, RoleStrip, StorySheet, TakenPrint } from "@/components/site/story-objects";
+import { EnginePiece, LoadersPiece, RunsPiece, StaleFilePiece } from "@/components/site/price-line";
+import { FlagObject, StorySheet, TakenPrint } from "@/components/site/story-objects";
 import { PhaseTray, RecordCards, SteelRules } from "@/components/site/story-decisions";
 import { Cabinets, Catalogue, Cutaway, Devices, JoveenRules, PageProofs, StoryLightbox, TallyPad } from "@/components/site/joveen-objects";
 import { OptegraRules, Passes, SplitTest, StoryLens, TicketRail } from "@/components/site/optegra-objects";
@@ -41,9 +42,8 @@ const scene = (draw: () => ReactNode): Step => ({ scene: draw });
 /** Each story's chapters and scenes, as the prototypes lay them out. */
 const pages: Record<RoleStorySlug, Step[]> = {
   "bnp-paribas": [
-    // Under the calm variant the strip beside its words, and each decision beside its object; under `main`'s page, the scenes after them.
+    // Under the calm variant each problem and each decision is beside its object; under `main`'s page, the scenes are after them.
     prose("the-role", "l"),
-    scene(RoleStrip),
     scene(SimulationScene),
     prose("the-problems", "r"),
     prose("decisions", "l"),
@@ -112,12 +112,12 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
 
 /**
  * Under the calm variant BNP Paribas's decisions each sit in a row of their own beside their object (board 6, run 36):
- * the flag's switch, the records and the phase tray. `main`'s page hides the objects, and they leave it once it hydrates.
+ * the flag's switch, the records and the phase tray. Its problems stand along one line, from the market data to a price. `main`'s page hides the objects, and they leave it once it hydrates.
  */
-const decisionObjects: Partial<Record<RoleStorySlug, (() => ReactNode)[]>> = {
-  "bnp-paribas": [FlagObject, RecordCards, PhaseTray],
-  joveen: [PageProofs, Cabinets, Devices, Catalogue],
-  optegra: [TicketRail, SplitTest],
+const pointObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, (() => ReactNode)[]>>>> = {
+  "bnp-paribas": { "the-problems": [LoadersPiece, StaleFilePiece, EnginePiece, RunsPiece], decisions: [FlagObject, RecordCards, PhaseTray] },
+  joveen: { decisions: [PageProofs, Cabinets, Devices, Catalogue] },
+  optegra: { decisions: [TicketRail, SplitTest] },
 };
 
 /**
@@ -135,14 +135,19 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
   const { paragraphs, points } = story.sections[chapter];
   const brief = roleGlance[story.slug].sections[chapter];
   const say = (text: string) => <Said slug={story.slug} text={text} />;
-  const objects = chapter === "decisions" ? decisionObjects[story.slug] : undefined;
+  const objects = pointObjects[story.slug]?.[chapter];
   const Held = chapterObjects[story.slug]?.[chapter];
-  const modifier = objects ? " essay__prose--decisions" : Held ? " essay__prose--beside" : "";
+  const modifier = objects ? (chapter === "decisions" ? " essay__prose--decisions" : " essay__prose--line") : Held ? " essay__prose--beside" : "";
   return (
     <section className={`essay__prose essay__prose--${side}${modifier}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
+      {brief?.lead && (
+        <CalmOnly>
+          <p className="brief-short">{noticed(brief.lead)}</p>
+        </CalmOnly>
+      )}
       {paragraphs?.map((paragraph, index) => (
         <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], say)}</p>
       ))}
