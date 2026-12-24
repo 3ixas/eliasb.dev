@@ -1,6 +1,6 @@
 /*
  * Calm climb, crafted objects: Argus Risk's swing tags (src/components/site/swing-tags.tsx, its drawn parts in
- * swing-tags-parts.tsx and its strings' ink in string-ink.ts). Only under the variant; elsewhere they are not shown and
+ * swing-tags-parts.tsx and its strings' ink in string-ink.ts). Only; elsewhere they are not shown and
  * the baseline is `main` exactly. Steel, card, string and print keep their colours in both themes.
  *
  * Everything here is the tags whole, hanging still with their fronts square on: the assembly engine (swing-tags-build.ts)
@@ -9,514 +9,606 @@
  * width.
  */
 
-.sw,
-.sw__wall,
-.sw__defs {
-  display: none;
-}
-
-:root[data-v="1"] body .plate__pic--argus :is(.plate__shot, .stream__tags, .stream__note) {
-  display: none;
-}
-
-/* ---- Its place: the seven columns and a little past the text's edge, with room above and below ---- */
-
-:root[data-v="1"] body .things .plate--e {
-  margin-block: 148px 132px;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .things .plate--e {
-    margin-block: 96px 92px;
+@layer site {
+  .sw,
+  .sw__wall,
+  .sw__defs {
+    display: none;
   }
 }
-:root[data-v="1"] body .plate .plate__pic--crafted.plate__pic--argus {
-  container-type: normal;
-  padding: 0;
-  perspective: none;
-}
-@media (min-width: 1240px) {
-  :root[data-v="1"] body .things .plate .plate__pic--crafted.plate__pic--argus {
-    margin-right: -24px;
-  }
-}
-@media (min-width: 721px) and (max-width: 1024px) {
-  :root[data-v="1"] body .plate .plate__pic--crafted.plate__pic--argus {
-    width: min(100%, 780px);
-  }
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .under {
-  inset: 0;
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .turn__front {
-  cursor: pointer;
-  transform: perspective(2000px) rotateY(calc(var(--rv, 0) * 180deg));
-}
-/* Flat until it turns: each tag has a depth of its own. */
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus:not([data-open]) > .turn__front {
-  transform: none;
-  backface-visibility: visible;
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .under {
-  transform: perspective(2000px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
-}
-/* Pressed, the rail turns the whole picture over; its button is the same press for the keyboard, ringed round the rail. */
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .handle:is([aria-expanded]) {
-  top: -6px !important;
-  right: -6px;
-  left: -6px !important;
-  width: auto;
-  height: 84px;
-  border-radius: 10px;
-  pointer-events: none;
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .handle::before,
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .handle::after,
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--argus > .handle .handle__obj {
-  display: none;
-}
 
-/* ---- The wall, in the dark: a still pool of light behind the rail, which the shadows fall on (tag-wall.tsx) ---- */
+@layer calm {
+  /* ---- Its place: the seven columns and a little past the text's edge, with room above and below ---- */
 
-:root[data-v="1"] .plate__pic--argus {
-  /* How much darker than in the light a shadow is on it. */
-  --cast-more: 1;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-v="1"]:not([data-lights], [data-theme]) .plate__pic--argus {
+  body .things .plate--e {
+    margin-block: 148px 132px;
+  }
+  @media (max-width: 720px) {
+    body .things .plate--e {
+      margin-block: 96px 92px;
+    }
+  }
+  body .plate .plate__pic--crafted.plate__pic--argus {
+    container-type: normal;
+    padding: 0;
+    perspective: none;
+  }
+  @media (min-width: 1240px) {
+    body .things .plate .plate__pic--crafted.plate__pic--argus {
+      margin-right: -24px;
+    }
+  }
+  @media (min-width: 721px) and (max-width: 1024px) {
+    body .plate .plate__pic--crafted.plate__pic--argus {
+      width: min(100%, 780px);
+    }
+  }
+  body .plate__pic--crafted.plate__pic--argus > .under {
+    inset: 0;
+  }
+  body .plate__pic--crafted.plate__pic--argus > .turn__front {
+    cursor: pointer;
+    transform: perspective(2000px) rotateY(calc(var(--rv, 0) * 180deg));
+  }
+  /* Flat until it turns: each tag has a depth of its own. */
+  body .plate__pic--crafted.plate__pic--argus:not([data-open]) > .turn__front {
+    transform: none;
+    backface-visibility: visible;
+  }
+  body .plate__pic--crafted.plate__pic--argus > .under {
+    transform: perspective(2000px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+  }
+  /* Pressed, the rail turns the whole picture over; its button is the same press for the keyboard, ringed round the rail. */
+  body .plate__pic--crafted.plate__pic--argus > .handle:is([aria-expanded]) {
+    top: -6px !important;
+    right: -6px;
+    left: -6px !important;
+    width: auto;
+    height: 84px;
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  body .plate__pic--crafted.plate__pic--argus > .handle::before,
+  body .plate__pic--crafted.plate__pic--argus > .handle::after {
+    display: none;
+  }
+
+  /* ---- The wall, in the dark: a still pool of light behind the rail, which the shadows fall on (tag-wall.tsx) ---- */
+
+  .plate__pic--argus {
+    /* How much darker than in the light a shadow is on it. */
+    --cast-more: 1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-lights], [data-theme]) .plate__pic--argus {
+      --cast-more: 2.9;
+      --wall: block;
+    }
+  }
+  :root[data-lights="on"]:not([data-theme="light"]) .plate__pic--argus,
+  :root[data-theme="dark"] .plate__pic--argus {
     --cast-more: 2.9;
     --wall: block;
   }
-}
-:root[data-v="1"][data-lights="on"]:not([data-theme="light"]) .plate__pic--argus,
-:root[data-v="1"][data-theme="dark"] .plate__pic--argus {
-  --cast-more: 2.9;
-  --wall: block;
-}
-:root[data-v="1"] .sw__wall {
-  position: absolute;
-  top: -146px;
-  left: -190px;
-  display: var(--wall, none);
-  /* At the right it has faded out by the edge of the screen. */
-  width: calc(100% + 190px + clamp(20px, 50vw - 650px, 190px));
-  height: calc(100% + 250px);
-  pointer-events: none;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] .sw__wall {
-    top: -92px;
-    left: -20px;
-    width: calc(100% + 40px);
-    height: calc(100% + 130px);
+  .sw__wall {
+    position: absolute;
+    top: -146px;
+    left: -190px;
+    display: var(--wall, none);
+    /* At the right it has faded out by the edge of the screen. */
+    width: calc(100% + 190px + clamp(20px, 50vw - 650px, 190px));
+    height: calc(100% + 250px);
+    pointer-events: none;
   }
-}
-
-/* ---- The object: the rail, the tags, then New event under them on the ground ---- */
-
-:root[data-v="1"] .sw__defs {
-  position: absolute;
-  display: block;
-}
-:root[data-v="1"] body .plate__pic--argus .stream {
-  position: relative;
-  inset: auto;
-  display: block;
-  container: swing / inline-size;
-}
-:root[data-v="1"] body .plate__pic--argus .stream::before {
-  content: none;
-}
-:root[data-v="1"] body .plate__pic--argus .stream__src {
-  display: block;
-  width: max-content;
-  padding: 34px 0 0;
-}
-:root[data-v="1"] .sw {
-  position: relative;
-  display: block;
-  color: #141a29;
-}
-:root[data-v="1"] .sw--back {
-  container: swing / inline-size;
-}
-:root[data-v="1"] .sw--front {
-  height: calc(var(--mid) + var(--len) + 14px + 322 * var(--u));
-  user-select: none;
-  -webkit-user-select: none;
-}
-:root[data-v="1"] :is(.sw--front, .sw > *) {
-  /* The mount's width, the height of the rail's middle and its thickness, the string's length, and a tag's unit. */
-  --mw: 36px;
-  --mid: calc(var(--mw) * 1.0667);
-  --bar: 15px;
-  --len: 122px;
-  --u: 0.1425cqi;
-  --hole: 20px;
-}
-
-/* ---- The rail ---- */
-
-:root[data-v="1"] .sw__rail {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--mid) * 2);
-}
-:root[data-v="1"] .sw__mount {
-  position: absolute;
-  top: 0;
-  width: var(--mw);
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.4)) drop-shadow(3px 7px 5px rgb(0 0 0 / 0.26));
-}
-:root[data-v="1"] .sw__mount--left {
-  left: 0;
-}
-:root[data-v="1"] .sw__mount--right {
-  right: 0;
-}
-/* Drawn steel: one bright line along it, brushed lengthways, the sky in its upper side and the ground in its lower. */
-:root[data-v="1"] .sw__bar {
-  position: absolute;
-  top: calc(var(--mid) - var(--bar) / 2);
-  right: calc(var(--mw) * 0.4);
-  left: calc(var(--mw) * 0.4);
-  height: var(--bar);
-  border-radius: calc(var(--bar) / 2);
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 4px, rgb(30 32 38 / 0.03) 4px 5px, transparent 5px 11px),
-    linear-gradient(90deg, rgb(20 22 28 / 0.42), transparent 34px calc(100% - 34px), rgb(20 22 28 / 0.42)),
-    linear-gradient(#5f626a, #b6b8be 12%, #f4f5f6 25%, #fff 31%, #d4d6da 42%, #8f9299 60%, #565961 80%, #6d7078 90%, #9b9ea5);
-  box-shadow: 0 0 0 0.5px rgb(40 43 50 / 0.7);
-}
-/* What it throws on the wall, which stands a hand's width behind it. */
-:root[data-v="1"] .sw__bar-cast {
-  position: absolute;
-  top: calc(var(--mid) + 20px);
-  right: -4px;
-  left: 14px;
-  height: 12px;
-  border-radius: 8px;
-  background: #000;
-  opacity: calc(0.22 * var(--cast-more));
-  filter: blur(6px);
-}
-
-/* ---- The tags: each hangs from its place on the rail, and all of it swings about that ---- */
-
-:root[data-v="1"] .sw__tags {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-:root[data-v="1"] .sw :is(.sw__hung, .sw__cast) {
-  --long: var(--len);
-  --row: 0;
-  position: absolute;
-  top: var(--mid);
-  left: var(--at);
-  width: 0;
-  height: 0;
-  transform-origin: 0 0;
-}
-:root[data-v="1"] .sw [data-k="0"] {
-  --at: 18.2%;
-  --rest: 1.5deg;
-}
-:root[data-v="1"] .sw [data-k="1"] {
-  --at: 50%;
-  --rest: -0.8deg;
-  --long: calc(var(--len) + 12px);
-}
-:root[data-v="1"] .sw [data-k="2"] {
-  --at: 81.8%;
-  --rest: -1.9deg;
-  --long: calc(var(--len) - 6px);
-}
-:root[data-v="1"] .sw__hung[data-held] {
-  z-index: 1;
-}
-:root[data-v="1"] .sw__twine {
-  position: absolute;
-  top: -11px;
-  left: -13px;
-  width: 26px;
-  height: calc(var(--long) + 11px);
-  overflow: hidden;
-  transform-origin: 50% 11px;
-  pointer-events: none;
-}
-:root[data-v="1"] .sw__twine canvas {
-  display: block;
-  width: calc(26px * 87);
-  max-width: none;
-  height: calc(var(--long) + 11px);
-}
-:root[data-v="1"] .sw__drop {
-  position: absolute;
-  top: var(--long);
-  left: 0;
-  width: 0;
-  height: 0;
-  rotate: var(--rest);
-  transform-origin: 0 0;
-  perspective: 1500px;
-  perspective-origin: 0 calc(150 * var(--u));
-}
-:root[data-v="1"] .sw :is(.sw__spun, .sw__turned) {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(200 * var(--u));
-  height: calc(322 * var(--u));
-  transform-origin: 50% 30% -3px;
-  transform-style: preserve-3d;
-}
-:root[data-v="1"] .sw .sw__spun {
-  top: 7px;
-  left: calc(-100 * var(--u));
-}
-:root[data-v="1"] .sw__face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  font-family: var(--sans);
-  font-size: max(13px, calc(13.5 * var(--u)));
-  font-variant-numeric: tabular-nums lining-nums;
-  line-height: 1.25;
-}
-:root[data-v="1"] .sw__face--back {
-  transform: translateZ(-6px) rotateY(180deg);
-}
-:root[data-v="1"] .sw__card {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-:root[data-v="1"] .sw__face > div {
-  position: absolute;
-  inset: 0;
-}
-/* The print has a layer to itself, so a second on its age never paints the card again. */
-:root[data-v="1"] .sw__ink {
-  box-sizing: border-box;
-  padding: calc(57 * var(--u)) calc(15 * var(--u)) 0;
-}
-:root[data-v="1"] .sw__face :is([data-part^="dark"], [data-part^="lit"], .sw__own) {
-  opacity: 0;
-  pointer-events: none;
-}
-/* The card's two plies, edge on: cream on blue, six pixels of it, down the sides and along the cut corners. */
-:root[data-v="1"] .sw__edge {
-  position: absolute;
-  top: calc(28 * var(--u));
-  left: 0;
-  width: 6px;
-  height: calc(294 * var(--u));
-  background: linear-gradient(90deg, #efe8d8, #e3dac4 46%, #8f9fc4 50%, #4d7de4 54%, #3c69cd);
-  transform-origin: 0 0;
-  transform: rotateY(90deg);
-}
-:root[data-v="1"] .sw__edge--right {
-  left: 100%;
-}
-:root[data-v="1"] .sw__edge--cut-left {
-  top: 0;
-  left: calc(28 * var(--u));
-  height: calc(39.6 * var(--u));
-  transform: rotate(45deg) rotateY(90deg);
-}
-:root[data-v="1"] .sw__edge--cut-right {
-  top: 0;
-  left: calc(172 * var(--u));
-  height: calc(39.6 * var(--u));
-  transform: rotate(-45deg) rotateY(90deg);
-}
-:root[data-v="1"] .sw__knot {
-  position: absolute;
-  top: -18px;
-  left: -17px;
-  width: 34px;
-  height: 37.4px;
-  overflow: visible;
-  pointer-events: none;
-}
-/* The tag's button is the card: it turns it for the keyboard, and takes the hand. */
-:root[data-v="1"] .sw__press {
-  position: absolute;
-  top: 4px;
-  left: calc(-100 * var(--u));
-  width: calc(200 * var(--u));
-  height: calc(322 * var(--u) + 6px);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  cursor: grab;
-  touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
-}
-:root[data-v="1"] .sw__hung[data-held] .sw__press {
-  cursor: grabbing;
-}
-
-/* Their shadows on the wall, painted once and moved: behind every tag, down and to the right. */
-:root[data-v="1"] .sw__casts {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-:root[data-v="1"] .sw__cast > div {
-  position: absolute;
-  top: calc(var(--long) + 7px);
-  left: calc(-100 * var(--u));
-  width: calc(200 * var(--u));
-  height: calc(322 * var(--u));
-  rotate: var(--rest);
-}
-:root[data-v="1"] .sw__cast :is(.sw__cast-turn, .sw__near, .sw__far) {
-  position: absolute;
-  inset: 0;
-}
-:root[data-v="1"] .sw__near {
-  opacity: calc(0.16 * var(--cast-more));
-}
-:root[data-v="1"] .sw__far {
-  opacity: calc(0.17 * var(--cast-more));
-}
-:root[data-v="1"] .sw__shade {
-  position: absolute;
-  top: calc(-50 * var(--u) + 9px);
-  left: calc(-50 * var(--u) + 6px);
-  width: calc(300 * var(--u));
-  height: calc(422 * var(--u));
-}
-:root[data-v="1"] .sw__shade--far {
-  top: calc(-50 * var(--u) + 26px);
-  left: calc(-50 * var(--u) + 16px);
-}
-
-/* Drawn once, and only moved from then on. */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] .sw--front :is(.sw__hung, .sw__cast, .sw__cast > div, .sw__cast-turn, .sw__twine > div, .sw__half, .sw__twine, .sw__drop, .sw__spun, .sw__turned, .sw__face > .sw__card, .sw__ink, .sw__stamps) {
-    will-change: transform;
+  @media (max-width: 720px) {
+    .sw__wall {
+      top: -92px;
+      left: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 130px);
+    }
   }
-  :root[data-v="1"] .sw--front :is(.sw__near, .sw__far, .sw__own, [data-part^="dark"], [data-part^="lit"]) {
-    will-change: opacity;
+
+  /* ---- The object: the rail, the tags, then New event under them on the ground ---- */
+
+  .sw__defs {
+    position: absolute;
+    display: block;
   }
-}
+  body .plate__pic--argus .stream {
+    position: relative;
+    inset: auto;
+    display: block;
+    container: swing / inline-size;
+  }
+  body .plate__pic--argus .stream::before {
+    content: none;
+  }
+  body .plate__pic--argus .stream__src {
+    display: block;
+    width: max-content;
+    padding: 34px 0 0;
+  }
+  .sw {
+    position: relative;
+    display: block;
+    color: #141a29;
+  }
+  .sw--back {
+    container: swing / inline-size;
+  }
+  .sw--front {
+    height: calc(var(--mid) + var(--len) + 14px + 322 * var(--u));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  :is(.sw--front, .sw > *) {
+    /* The mount's width, the height of the rail's middle and its thickness, the string's length, and a tag's unit. */
+    --mw: 36px;
+    --mid: calc(var(--mw) * 1.0667);
+    --bar: 15px;
+    --len: 122px;
+    --u: 0.1425cqi;
+    --hole: 20px;
+  }
 
-/* ---- The print: live text, pressed into the stock ---- */
+  /* ---- The rail ---- */
 
-:root[data-v="1"] .sw__face p {
-  margin: 0;
-}
-:root[data-v="1"] .sw__face :is(p, b, span, i) {
-  text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.8);
-}
-:root[data-v="1"] .sw__face--back :is(p, b, span, i) {
-  text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.34);
-}
-/* The symbol, reversed out of nothing: its own band, pressed into the card from edge to edge in Argus's blue. */
-:root[data-v="1"] .sw__sym {
-  margin-inline: calc(-15 * var(--u)) !important;
-  padding: 0 calc(15 * var(--u));
-  color: #081022;
-  font-size: max(15px, calc(18 * var(--u)));
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: calc(31 * var(--u));
-}
-:root[data-v="1"] .sw__face--front .sw__sym {
-  background: linear-gradient(#5f94f8, #6d9efb 12%, #6d9efb 90%, #7aa8ff);
-  box-shadow: inset 0 1.5px 1.5px rgb(14 34 92 / 0.45), 0 1px 0 rgb(255 255 255 / 0.9);
-  text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.3);
-}
-:root[data-v="1"] .sw__label {
-  padding-top: calc(13 * var(--u));
-  color: #474b59;
-  white-space: nowrap;
-}
-:root[data-v="1"] .sw__sum {
-  color: #0a1020;
-  font-size: calc(43 * var(--u));
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: calc(51 * var(--u));
-  white-space: nowrap;
-}
-:root[data-v="1"] .sw__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: calc(33 * var(--u));
-  border-top: 1px solid rgb(44 38 20 / 0.34);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
-  color: #474b59;
-  white-space: nowrap;
-}
-:root[data-v="1"] .sw__sum + .sw__row {
-  margin-top: calc(6 * var(--u));
-}
-:root[data-v="1"] .sw__row b {
-  color: #0a1020;
-  font-weight: 500;
-}
-:root[data-v="1"] .sw__foot {
-  position: absolute;
-  right: calc(15 * var(--u));
-  bottom: calc(13 * var(--u));
-  left: calc(15 * var(--u));
-  color: #474b59;
-}
-:root[data-v="1"] .sw__face--back .sw__foot {
-  color: #0d1a3c;
-}
-:root[data-v="1"] .sw__bars {
-  display: block;
-  height: calc(26 * var(--u));
-  margin-bottom: calc(5 * var(--u));
-  background: linear-gradient(90deg, #141a29 0 2px, transparent 0 5px, #141a29 0 7px, transparent 0 9px, #141a29 0 12px, transparent 0 15px, #141a29 0 16px, transparent 0 17px, #141a29 0 20px, transparent 0 22px, #141a29 0 26px, transparent 0 29px, #141a29 0 30px, transparent 0 31px, #141a29 0 33px, transparent 0 35px, #141a29 0 36px, transparent 0 37px, #141a29 0 40px, transparent 0 41px, #141a29 0 44px, transparent 0 46px, #141a29 0 48px, transparent 0 51px, #141a29 0 55px, transparent 0 56px, #141a29 0 59px, transparent 0 60px, #141a29 0 63px, transparent 0 64px, #141a29 0 65px, transparent 0 66px, #141a29 0 67px, transparent 0 68px, #141a29 0 71px, transparent 0 72px, #141a29 0 74px, transparent 0 76px, #141a29 0 78px, transparent 0 81px, #141a29 0 82px, transparent 0 85px, #141a29 0 86px, transparent 0 88px, #141a29 0 90px, transparent 0 91px, #141a29 0 95px, transparent 0 96px, #141a29 0 98px, transparent 0 100px, #141a29 0 102px, transparent 0 105px, #141a29 0 106px, transparent 0 108px, #141a29 0 110px, transparent 0 111px, #141a29 0 114px, transparent 0 116px, #141a29 0 117px, transparent 0 118px, #141a29 0 121px, transparent 0 122px, #141a29 0 124px, transparent 0 125px, #141a29 0 127px, transparent 0 129px, #141a29 0 130px, transparent 0 131px, #141a29 0 135px, transparent 0 136px, #141a29 0 137px, transparent 0 138px, #141a29 0 139px, transparent 0 141px, #141a29 0 143px, transparent 0 145px, #141a29 0 147px, transparent 0 148px, #141a29 0 151px, transparent 0 152px, #141a29 0 156px, transparent 0 158px, #141a29 0 160px, transparent 0 161px, #141a29 0 163px, transparent 0 165px, #141a29 0 166px, transparent 0 168px) calc(var(--k) * -57px) 0 / 168px 100%;
-}
+  .sw__rail {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--mid) * 2);
+  }
+  .sw__mount {
+    position: absolute;
+    top: 0;
+    width: var(--mw);
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.4)) drop-shadow(3px 7px 5px rgb(0 0 0 / 0.26));
+  }
+  .sw__mount--left {
+    left: 0;
+  }
+  .sw__mount--right {
+    right: 0;
+  }
+  /* Drawn steel: one bright line along it, brushed lengthways, the sky in its upper side and the ground in its lower. */
+  .sw__bar {
+    position: absolute;
+    top: calc(var(--mid) - var(--bar) / 2);
+    right: calc(var(--mw) * 0.4);
+    left: calc(var(--mw) * 0.4);
+    height: var(--bar);
+    border-radius: calc(var(--bar) / 2);
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 4px, rgb(30 32 38 / 0.03) 4px 5px, transparent 5px 11px),
+      linear-gradient(90deg, rgb(20 22 28 / 0.42), transparent 34px calc(100% - 34px), rgb(20 22 28 / 0.42)),
+      linear-gradient(#5f626a, #b6b8be 12%, #f4f5f6 25%, #fff 31%, #d4d6da 42%, #8f9299 60%, #565961 80%, #6d7078 90%, #9b9ea5);
+    box-shadow: 0 0 0 0.5px rgb(40 43 50 / 0.7);
+  }
+  /* What it throws on the wall, which stands a hand's width behind it. */
+  .sw__bar-cast {
+    position: absolute;
+    top: calc(var(--mid) + 20px);
+    right: -4px;
+    left: 14px;
+    height: 12px;
+    border-radius: 8px;
+    background: #000;
+    opacity: calc(0.22 * var(--cast-more));
+    filter: blur(6px);
+  }
 
-/* "Stale", a rubber stamp in red: a ruled box in uneven ink, pressed a little off square across the age it speaks for. */
-:root[data-v="1"] .sw__stamps {
-  position: absolute;
-  inset: calc(196 * var(--u)) 0 auto calc(8 * var(--u));
-  display: grid;
-  height: calc(64 * var(--u));
-  place-items: center;
-  pointer-events: none;
-}
-:root[data-v="1"] .sw__stamps:not([data-stale]) {
-  visibility: hidden;
-}
-:root[data-v="1"] .sw__face .sw__stamp {
-  padding: calc(3 * var(--u)) calc(9 * var(--u)) calc(2 * var(--u)) calc(11 * var(--u));
-  border: calc(2.6 * var(--u)) solid currentColor;
-  border-radius: calc(5 * var(--u));
-  color: #ad2116;
-  font-size: max(15px, calc(24 * var(--u)));
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1.16;
-  text-shadow: none;
-  text-transform: uppercase;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='12'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.1'/%3E%3C/filter%3E%3Crect width='220' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-size: 130% 130%;
-  mask-position: calc(var(--k) * 40%) calc(var(--k) * 70%);
-  rotate: calc(-9deg + var(--k) * 2.4deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* A price going stale is stamped there and then: the ink is down at once, squashed, and eases to its size. */
-  :root[data-v="1"] .sw__stamps[data-stale] .sw__stamp {
-    animation: sw-stamped 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  /* ---- The tags: each hangs from its place on the rail, and all of it swings about that ---- */
+
+  .sw__tags {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sw :is(.sw__hung, .sw__cast) {
+    --long: var(--len);
+    --row: 0;
+    position: absolute;
+    top: var(--mid);
+    left: var(--at);
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+  }
+  .sw [data-k="0"] {
+    --at: 18.2%;
+    --rest: 1.5deg;
+  }
+  .sw [data-k="1"] {
+    --at: 50%;
+    --rest: -0.8deg;
+    --long: calc(var(--len) + 12px);
+  }
+  .sw [data-k="2"] {
+    --at: 81.8%;
+    --rest: -1.9deg;
+    --long: calc(var(--len) - 6px);
+  }
+  .sw__hung[data-held] {
+    z-index: 1;
+  }
+  .sw__twine {
+    position: absolute;
+    top: -11px;
+    left: -13px;
+    width: 26px;
+    height: calc(var(--long) + 11px);
+    overflow: hidden;
+    transform-origin: 50% 11px;
+    pointer-events: none;
+  }
+  .sw__twine canvas {
+    display: block;
+    width: calc(26px * 87);
+    max-width: none;
+    height: calc(var(--long) + 11px);
+  }
+  .sw__drop {
+    position: absolute;
+    top: var(--long);
+    left: 0;
+    width: 0;
+    height: 0;
+    rotate: var(--rest);
+    transform-origin: 0 0;
+    perspective: 1500px;
+    perspective-origin: 0 calc(150 * var(--u));
+  }
+  .sw :is(.sw__spun, .sw__turned) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(200 * var(--u));
+    height: calc(322 * var(--u));
+    transform-origin: 50% 30% -3px;
+    transform-style: preserve-3d;
+  }
+  .sw .sw__spun {
+    top: 7px;
+    left: calc(-100 * var(--u));
+  }
+  .sw__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    font-family: var(--sans);
+    font-size: max(13px, calc(13.5 * var(--u)));
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1.25;
+  }
+  .sw__face--back {
+    transform: translateZ(-6px) rotateY(180deg);
+  }
+  .sw__card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .sw__face > div {
+    position: absolute;
+    inset: 0;
+  }
+  /* The print has a layer to itself, so a second on its age never paints the card again. */
+  .sw__ink {
+    box-sizing: border-box;
+    padding: calc(57 * var(--u)) calc(15 * var(--u)) 0;
+  }
+  .sw__face :is([data-part^="dark"], [data-part^="lit"], .sw__own) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The card's two plies, edge on: cream on blue, six pixels of it, down the sides and along the cut corners. */
+  .sw__edge {
+    position: absolute;
+    top: calc(28 * var(--u));
+    left: 0;
+    width: 6px;
+    height: calc(294 * var(--u));
+    background: linear-gradient(90deg, #efe8d8, #e3dac4 46%, #8f9fc4 50%, #4d7de4 54%, #3c69cd);
+    transform-origin: 0 0;
+    transform: rotateY(90deg);
+  }
+  .sw__edge--right {
+    left: 100%;
+  }
+  .sw__edge--cut-left {
+    top: 0;
+    left: calc(28 * var(--u));
+    height: calc(39.6 * var(--u));
+    transform: rotate(45deg) rotateY(90deg);
+  }
+  .sw__edge--cut-right {
+    top: 0;
+    left: calc(172 * var(--u));
+    height: calc(39.6 * var(--u));
+    transform: rotate(-45deg) rotateY(90deg);
+  }
+  .sw__knot {
+    position: absolute;
+    top: -18px;
+    left: -17px;
+    width: 34px;
+    height: 37.4px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* The tag's button is the card: it turns it for the keyboard, and takes the hand. */
+  .sw__press {
+    position: absolute;
+    top: 4px;
+    left: calc(-100 * var(--u));
+    width: calc(200 * var(--u));
+    height: calc(322 * var(--u) + 6px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sw__hung[data-held] .sw__press {
+    cursor: grabbing;
+  }
+
+  /* Their shadows on the wall, painted once and moved: behind every tag, down and to the right. */
+  .sw__casts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .sw__cast > div {
+    position: absolute;
+    top: calc(var(--long) + 7px);
+    left: calc(-100 * var(--u));
+    width: calc(200 * var(--u));
+    height: calc(322 * var(--u));
+    rotate: var(--rest);
+  }
+  .sw__cast :is(.sw__cast-turn, .sw__near, .sw__far) {
+    position: absolute;
+    inset: 0;
+  }
+  .sw__near {
+    opacity: calc(0.16 * var(--cast-more));
+  }
+  .sw__far {
+    opacity: calc(0.17 * var(--cast-more));
+  }
+  .sw__shade {
+    position: absolute;
+    top: calc(-50 * var(--u) + 9px);
+    left: calc(-50 * var(--u) + 6px);
+    width: calc(300 * var(--u));
+    height: calc(422 * var(--u));
+  }
+  .sw__shade--far {
+    top: calc(-50 * var(--u) + 26px);
+    left: calc(-50 * var(--u) + 16px);
+  }
+
+  /* Drawn once, and only moved from then on. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sw--front :is(.sw__hung, .sw__cast, .sw__cast > div, .sw__cast-turn, .sw__twine > div, .sw__half, .sw__twine, .sw__drop, .sw__spun, .sw__turned, .sw__face > .sw__card, .sw__ink, .sw__stamps) {
+      will-change: transform;
+    }
+    .sw--front :is(.sw__near, .sw__far, .sw__own, [data-part^="dark"], [data-part^="lit"]) {
+      will-change: opacity;
+    }
+  }
+
+  /* ---- The print: live text, pressed into the stock ---- */
+
+  .sw__face p {
+    margin: 0;
+  }
+  .sw__face :is(p, b, span, i) {
+    text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.8);
+  }
+  .sw__face--back :is(p, b, span, i) {
+    text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.34);
+  }
+  /* The symbol, reversed out of nothing: its own band, pressed into the card from edge to edge in Argus's blue. */
+  .sw__sym {
+    margin-inline: calc(-15 * var(--u)) !important;
+    padding: 0 calc(15 * var(--u));
+    color: #081022;
+    font-size: max(15px, calc(18 * var(--u)));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: calc(31 * var(--u));
+  }
+  .sw__face--front .sw__sym {
+    background: linear-gradient(#5f94f8, #6d9efb 12%, #6d9efb 90%, #7aa8ff);
+    box-shadow:
+      inset 0 1.5px 1.5px rgb(14 34 92 / 0.45),
+      0 1px 0 rgb(255 255 255 / 0.9);
+    text-shadow: 0 0.8px 0 rgb(255 255 255 / 0.3);
+  }
+  .sw__label {
+    padding-top: calc(13 * var(--u));
+    color: #474b59;
+    white-space: nowrap;
+  }
+  .sw__sum {
+    color: #0a1020;
+    font-size: calc(43 * var(--u));
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: calc(51 * var(--u));
+    white-space: nowrap;
+  }
+  .sw__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(33 * var(--u));
+    border-top: 1px solid rgb(44 38 20 / 0.34);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+    color: #474b59;
+    white-space: nowrap;
+  }
+  .sw__sum + .sw__row {
+    margin-top: calc(6 * var(--u));
+  }
+  .sw__row b {
+    color: #0a1020;
+    font-weight: 500;
+  }
+  .sw__foot {
+    position: absolute;
+    right: calc(15 * var(--u));
+    bottom: calc(13 * var(--u));
+    left: calc(15 * var(--u));
+    color: #474b59;
+  }
+  .sw__face--back .sw__foot {
+    color: #0d1a3c;
+  }
+  .sw__bars {
+    display: block;
+    height: calc(26 * var(--u));
+    margin-bottom: calc(5 * var(--u));
+    background: linear-gradient(
+        90deg,
+        #141a29 0 2px,
+        transparent 0 5px,
+        #141a29 0 7px,
+        transparent 0 9px,
+        #141a29 0 12px,
+        transparent 0 15px,
+        #141a29 0 16px,
+        transparent 0 17px,
+        #141a29 0 20px,
+        transparent 0 22px,
+        #141a29 0 26px,
+        transparent 0 29px,
+        #141a29 0 30px,
+        transparent 0 31px,
+        #141a29 0 33px,
+        transparent 0 35px,
+        #141a29 0 36px,
+        transparent 0 37px,
+        #141a29 0 40px,
+        transparent 0 41px,
+        #141a29 0 44px,
+        transparent 0 46px,
+        #141a29 0 48px,
+        transparent 0 51px,
+        #141a29 0 55px,
+        transparent 0 56px,
+        #141a29 0 59px,
+        transparent 0 60px,
+        #141a29 0 63px,
+        transparent 0 64px,
+        #141a29 0 65px,
+        transparent 0 66px,
+        #141a29 0 67px,
+        transparent 0 68px,
+        #141a29 0 71px,
+        transparent 0 72px,
+        #141a29 0 74px,
+        transparent 0 76px,
+        #141a29 0 78px,
+        transparent 0 81px,
+        #141a29 0 82px,
+        transparent 0 85px,
+        #141a29 0 86px,
+        transparent 0 88px,
+        #141a29 0 90px,
+        transparent 0 91px,
+        #141a29 0 95px,
+        transparent 0 96px,
+        #141a29 0 98px,
+        transparent 0 100px,
+        #141a29 0 102px,
+        transparent 0 105px,
+        #141a29 0 106px,
+        transparent 0 108px,
+        #141a29 0 110px,
+        transparent 0 111px,
+        #141a29 0 114px,
+        transparent 0 116px,
+        #141a29 0 117px,
+        transparent 0 118px,
+        #141a29 0 121px,
+        transparent 0 122px,
+        #141a29 0 124px,
+        transparent 0 125px,
+        #141a29 0 127px,
+        transparent 0 129px,
+        #141a29 0 130px,
+        transparent 0 131px,
+        #141a29 0 135px,
+        transparent 0 136px,
+        #141a29 0 137px,
+        transparent 0 138px,
+        #141a29 0 139px,
+        transparent 0 141px,
+        #141a29 0 143px,
+        transparent 0 145px,
+        #141a29 0 147px,
+        transparent 0 148px,
+        #141a29 0 151px,
+        transparent 0 152px,
+        #141a29 0 156px,
+        transparent 0 158px,
+        #141a29 0 160px,
+        transparent 0 161px,
+        #141a29 0 163px,
+        transparent 0 165px,
+        #141a29 0 166px,
+        transparent 0 168px
+      )
+      calc(var(--k) * -57px) 0 / 168px 100%;
+  }
+
+  /* "Stale", a rubber stamp in red: a ruled box in uneven ink, pressed a little off square across the age it speaks for. */
+  .sw__stamps {
+    position: absolute;
+    inset: calc(196 * var(--u)) 0 auto calc(8 * var(--u));
+    display: grid;
+    height: calc(64 * var(--u));
+    place-items: center;
+    pointer-events: none;
+  }
+  .sw__stamps:not([data-stale]) {
+    visibility: hidden;
+  }
+  .sw__face .sw__stamp {
+    padding: calc(3 * var(--u)) calc(9 * var(--u)) calc(2 * var(--u)) calc(11 * var(--u));
+    border: calc(2.6 * var(--u)) solid currentColor;
+    border-radius: calc(5 * var(--u));
+    color: #ad2116;
+    font-size: max(15px, calc(24 * var(--u)));
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.16;
+    text-shadow: none;
+    text-transform: uppercase;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='12'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.1'/%3E%3C/filter%3E%3Crect width='220' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-size: 130% 130%;
+    mask-position: calc(var(--k) * 40%) calc(var(--k) * 70%);
+    rotate: calc(-9deg + var(--k) * 2.4deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A price going stale is stamped there and then: the ink is down at once, squashed, and eases to its size. */
+    .sw__stamps[data-stale] .sw__stamp {
+      animation: sw-stamped 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    }
   }
 }
 @keyframes sw-stamped {
@@ -524,308 +616,320 @@
     transform: scale(1.2);
   }
 }
+@layer calm {
+  /* The source, set as a sum: a term to a line, its signs in a column, ruled off above what it comes to. */
+  .sw__calc {
+    display: grid;
+    padding-top: calc(7 * var(--u));
+    color: #0a1533;
+    font-size: max(14px, calc(21 * var(--u)));
+    font-weight: 500;
+    line-height: calc(31 * var(--u));
+    text-align: right;
+    white-space: pre;
+  }
+  .sw__calc i {
+    position: absolute;
+    left: calc(15 * var(--u));
+    font-style: normal;
+  }
+  .sw__calc b {
+    margin-top: calc(6 * var(--u));
+    border-top: 1.5px solid #0a1533;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+    font-size: calc(33 * var(--u));
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: calc(50 * var(--u));
+  }
 
-/* The source, set as a sum: a term to a line, its signs in a column, ruled off above what it comes to. */
-:root[data-v="1"] .sw__calc {
-  display: grid;
-  padding-top: calc(7 * var(--u));
-  color: #0a1533;
-  font-size: max(14px, calc(21 * var(--u)));
-  font-weight: 500;
-  line-height: calc(31 * var(--u));
-  text-align: right;
-  white-space: pre;
-}
-:root[data-v="1"] .sw__calc i {
-  position: absolute;
-  left: calc(15 * var(--u));
-  font-style: normal;
-}
-:root[data-v="1"] .sw__calc b {
-  margin-top: calc(6 * var(--u));
-  border-top: 1.5px solid #0a1533;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
-  font-size: calc(33 * var(--u));
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: calc(50 * var(--u));
-}
+  /* The wiring card's two gummed rings. */
+  .sw__ring {
+    position: absolute;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    border: 8px solid #fffefa;
+    border-radius: 50%;
+    background: var(--page);
+    box-shadow:
+      0 0 0 0.5px rgb(120 108 80 / 0.5),
+      0 1px 1.5px rgb(60 48 20 / 0.35),
+      inset 0 1.5px 1.5px rgb(0 0 0 / 0.45),
+      inset 0 0 0 0.5px rgb(90 78 50 / 0.7);
+  }
+  .sw__string {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(var(--long) * 4 / 11);
+    height: var(--long);
+    margin-left: calc(var(--long) * -2 / 11);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .sw__string-cast {
+    stroke: #000;
+    opacity: 0.16;
+    transform: translate(5px, 7px);
+  }
 
-/* The wiring card's two gummed rings. */
-:root[data-v="1"] .sw__ring {
-  position: absolute;
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border: 8px solid #fffefa;
-  border-radius: 50%;
-  background: var(--page);
-  box-shadow: 0 0 0 0.5px rgb(120 108 80 / 0.5), 0 1px 1.5px rgb(60 48 20 / 0.35), inset 0 1.5px 1.5px rgb(0 0 0 / 0.45), inset 0 0 0 0.5px rgb(90 78 50 / 0.7);
-}
-:root[data-v="1"] .sw__string {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: calc(var(--long) * 4 / 11);
-  height: var(--long);
-  margin-left: calc(var(--long) * -2 / 11);
-  overflow: visible;
-  pointer-events: none;
-}
-:root[data-v="1"] .sw__string-cast {
-  stroke: #000;
-  opacity: 0.16;
-  transform: translate(5px, 7px);
-}
+  /* ---- Narrow: the first and the last side by side, and the middle one on a long string between and below them ---- */
 
-/* ---- Narrow: the first and the last side by side, and the middle one on a long string between and below them ---- */
+  @container swing (max-width: 560px) {
+    :is(.sw--front, .sw > *) {
+      --mw: 26px;
+      --bar: 12px;
+      --len: 70px;
+      --u: 0.217cqi;
+    }
+    .sw--front {
+      height: calc(var(--mid) + var(--len) + 52px + 644 * var(--u));
+    }
+    .sw [data-k="0"] {
+      --at: 21.8%;
+      --rest: 1.2deg;
+    }
+    .sw [data-k="1"] {
+      --row: 1;
+      --long: calc(var(--len) + 42px + 322 * var(--u));
+      --rest: -0.9deg;
+    }
+    .sw [data-k="2"] {
+      --at: 78.2%;
+      --rest: -1.3deg;
+    }
+    .sw__label {
+      letter-spacing: -0.015em;
+    }
+  }
+  /* The narrowest phones: type stops at 13px as the card goes on shrinking, so the label takes two lines in the barcode's room. */
+  @container swing (max-width: 330px) {
+    .sw__ink {
+      padding-inline: calc(10 * var(--u));
+    }
+    .sw__label {
+      line-height: 1.08;
+      white-space: normal;
+    }
+    .sw__bars {
+      display: none;
+    }
+    .sw__stamps {
+      margin-top: 12px;
+    }
+  }
+  @media (max-width: 720px) {
+    body .plate__pic--argus .stream__src {
+      padding-top: 26px;
+    }
+  }
 
-@container swing (max-width: 560px) {
-  :root[data-v="1"] :is(.sw--front, .sw > *) {
-    --mw: 26px;
-    --bar: 12px;
-    --len: 70px;
-    --u: 0.217cqi;
+  /* ---- The back: the wiring card, hung from the same rail by two strings ---- */
+
+  .sw--back {
+    height: 100%;
   }
-  :root[data-v="1"] .sw--front {
-    height: calc(var(--mid) + var(--len) + 52px + 644 * var(--u));
+  .wc {
+    position: absolute;
+    inset: 0;
   }
-  :root[data-v="1"] .sw [data-k="0"] {
-    --at: 21.8%;
-    --rest: 1.2deg;
+  .wc > div {
+    display: contents;
   }
-  :root[data-v="1"] .sw [data-k="1"] {
-    --row: 1;
-    --long: calc(var(--len) + 42px + 322 * var(--u));
-    --rest: -0.9deg;
+  .wc__card {
+    position: absolute;
+    inset: calc(var(--mid) + var(--len) * 9 / 11 - var(--hole)) 2.4cqi 2%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 38px 4.4cqi 18px;
+    border-radius: 4px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='480'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .14 0 0 0 -2.2 1.2'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .25 0 0 0 0 .12 0 0 0 -2.6 1.3'/%3E%3C/filter%3E%3Crect width='700' height='480' filter='url(%23f)' opacity='.2'/%3E%3Crect width='700' height='480' filter='url(%23g)' opacity='.4'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, #ebe1ca, #e2d6bb);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      inset 0 -1px 0 rgb(90 70 30 / 0.3),
+      0 1px 0 #b7a988,
+      0 2px 0 #a89a78,
+      0 3px 2px rgb(30 24 8 / 0.3),
+      5px 18px 20px -4px rgb(30 24 8 / 0.28);
+    font-family: var(--sans);
+    font-size: clamp(13px, 2.2cqi, 14px);
+    line-height: 1.3;
   }
-  :root[data-v="1"] .sw [data-k="2"] {
-    --at: 78.2%;
-    --rest: -1.3deg;
+  .wc :where(p, dl, dt, dd) {
+    margin: 0;
+    padding: 0;
   }
-  :root[data-v="1"] .sw__label {
-    letter-spacing: -0.015em;
+  .wc__h {
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgb(20 26 41 / 0.35);
+    font-family: var(--serif);
+    font-size: clamp(18px, 3.8cqi, 24px);
+    line-height: 1.2;
   }
-}
-/* The narrowest phones: type stops at 13px as the card goes on shrinking, so the label takes two lines in the barcode's room. */
-@container swing (max-width: 330px) {
-  :root[data-v="1"] .sw__ink {
-    padding-inline: calc(10 * var(--u));
+  .wc__board {
+    position: relative;
+    flex: 1;
+    min-height: 130px;
+    margin: 12px 0;
   }
-  :root[data-v="1"] .sw__label {
-    line-height: 1.08;
-    white-space: normal;
+  .wc__traces {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
   }
-  :root[data-v="1"] .sw__bars {
+  .wc__traces path {
+    vector-effect: non-scaling-stroke;
+  }
+  .wc__traces--phone {
     display: none;
   }
-  :root[data-v="1"] .sw__stamps {
-    margin-top: 12px;
+  /* Printed copper under blue lacquer: the board's groove, the trace, and the light on its upper edge. */
+  .wc__cast {
+    stroke: rgb(70 54 20 / 0.28);
+    stroke-width: 6px;
   }
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate__pic--argus .stream__src {
-    padding-top: 26px;
+  .wc__trace {
+    stroke: #2f5cc4;
+    stroke-width: 4px;
   }
-}
-
-/* ---- The back: the wiring card, hung from the same rail by two strings ---- */
-
-:root[data-v="1"] .sw--back {
-  height: 100%;
-}
-:root[data-v="1"] .wc {
-  position: absolute;
-  inset: 0;
-}
-:root[data-v="1"] .wc > div {
-  display: contents;
-}
-:root[data-v="1"] .wc__card {
-  position: absolute;
-  inset: calc(var(--mid) + var(--len) * 9 / 11 - var(--hole)) 2.4cqi 2%;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: 38px 4.4cqi 18px;
-  border-radius: 4px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='480'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .14 0 0 0 -2.2 1.2'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .25 0 0 0 0 .12 0 0 0 -2.6 1.3'/%3E%3C/filter%3E%3Crect width='700' height='480' filter='url(%23f)' opacity='.2'/%3E%3Crect width='700' height='480' filter='url(%23g)' opacity='.4'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #ebe1ca, #e2d6bb);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(90 70 30 / 0.3),
-    0 1px 0 #b7a988, 0 2px 0 #a89a78, 0 3px 2px rgb(30 24 8 / 0.3), 5px 18px 20px -4px rgb(30 24 8 / 0.28);
-  font-family: var(--sans);
-  font-size: clamp(13px, 2.2cqi, 14px);
-  line-height: 1.3;
-}
-:root[data-v="1"] .wc :where(p, dl, dt, dd) {
-  margin: 0;
-  padding: 0;
-}
-:root[data-v="1"] .wc__h {
-  padding: 0 0 10px;
-  border-bottom: 1px solid rgb(20 26 41 / 0.35);
-  font-family: var(--serif);
-  font-size: clamp(18px, 3.8cqi, 24px);
-  line-height: 1.2;
-}
-:root[data-v="1"] .wc__board {
-  position: relative;
-  flex: 1;
-  min-height: 130px;
-  margin: 12px 0;
-}
-:root[data-v="1"] .wc__traces {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-:root[data-v="1"] .wc__traces path {
-  vector-effect: non-scaling-stroke;
-}
-:root[data-v="1"] .wc__traces--phone {
-  display: none;
-}
-/* Printed copper under blue lacquer: the board's groove, the trace, and the light on its upper edge. */
-:root[data-v="1"] .wc__cast {
-  stroke: rgb(70 54 20 / 0.28);
-  stroke-width: 6px;
-}
-:root[data-v="1"] .wc__trace {
-  stroke: #2f5cc4;
-  stroke-width: 4px;
-}
-:root[data-v="1"] .wc__shine {
-  stroke: #9dbcff;
-  stroke-width: 1px;
-  transform: translate(0, -0.4px);
-}
-:root[data-v="1"] .wc__pad {
-  stroke: #c98a4b;
-  stroke-width: 10px;
-}
-:root[data-v="1"] .wc__bore {
-  stroke: #4b2f13;
-  stroke-width: 3.6px;
-}
-:root[data-v="1"] .wc__node {
-  position: absolute;
-  top: var(--wy);
-  left: var(--wx);
-  box-sizing: border-box;
-  min-width: 17cqi;
-  padding: 5px 10px 4px;
-  border-radius: 3px;
-  background: linear-gradient(#fffdf6, #f3eddd);
-  box-shadow: 0 0 0 1px #1c2233, 0 2px 0 1px rgb(28 34 51 / 0.28), 0 5px 7px rgb(40 30 8 / 0.24);
-  color: #10162a;
-  font-weight: 500;
-  text-align: center;
-  white-space: nowrap;
-  translate: -50% -50%;
-}
-:root[data-v="1"] .wc__node--pipe {
-  min-width: 0;
-  padding-inline: 16px;
-  border-radius: 999px;
-  background: linear-gradient(#7ba5ff, #4f86f7 45%, #4379ea);
-}
-/* The store is a drum: an elliptical lid on its body. */
-:root[data-v="1"] .wc__node--store {
-  padding-top: 13px;
-  border-radius: 50% / 8px;
-}
-:root[data-v="1"] .wc__node--store::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 11px;
-  border-radius: 50%;
-  background: #fffdf6;
-  box-shadow: 0 0 0 1px #1c2233;
-}
-:root[data-v="1"] .wc__labels {
-  display: grid;
-  gap: 4px;
-  padding: 0;
-  border: 0;
-}
-:root[data-v="1"] .wc__labels :is(dt, dd) {
-  display: inline;
-  color: inherit;
-  font: inherit;
-  opacity: 1;
-}
-:root[data-v="1"] .wc__labels dt {
-  margin-right: 0.5em;
-  color: #24479c;
-  font-weight: 500;
-}
-/* Its two strings, each through a ringed hole in a top corner. */
-:root[data-v="1"] .wc__hang {
-  --long: var(--len);
-  position: absolute;
-  top: calc(var(--mid) - var(--len) / 11);
-  left: 9cqi;
-}
-:root[data-v="1"] .wc__hang--right {
-  right: 9cqi;
-  left: auto;
-}
-
-:root[data-v="1"] .wc__hang .sw__ring {
-  top: calc(var(--len) * 10 / 11 - 13px);
-  left: -13px;
-}
-
-@container swing (max-width: 560px) {
-  :root[data-v="1"] .wc__card {
-    inset-inline: 0;
-    padding: 34px 12px 10px;
+  .wc__shine {
+    stroke: #9dbcff;
+    stroke-width: 1px;
+    transform: translate(0, -0.4px);
   }
-  :root[data-v="1"] .wc__h {
-    padding-bottom: 6px;
+  .wc__pad {
+    stroke: #c98a4b;
+    stroke-width: 10px;
   }
-  :root[data-v="1"] .wc__traces--wide {
-    display: none;
+  .wc__bore {
+    stroke: #4b2f13;
+    stroke-width: 3.6px;
   }
-  :root[data-v="1"] .wc__traces--phone {
-    display: block;
+  .wc__node {
+    position: absolute;
+    top: var(--wy);
+    left: var(--wx);
+    box-sizing: border-box;
+    min-width: 17cqi;
+    padding: 5px 10px 4px;
+    border-radius: 3px;
+    background: linear-gradient(#fffdf6, #f3eddd);
+    box-shadow:
+      0 0 0 1px #1c2233,
+      0 2px 0 1px rgb(28 34 51 / 0.28),
+      0 5px 7px rgb(40 30 8 / 0.24);
+    color: #10162a;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    translate: -50% -50%;
   }
-  :root[data-v="1"] .wc__node {
-    top: var(--py);
-    left: var(--px);
+  .wc__node--pipe {
     min-width: 0;
-    padding: 4px 6px 3px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    background: linear-gradient(#7ba5ff, #4f86f7 45%, #4379ea);
   }
-  :root[data-v="1"] .wc__node--pipe {
-    padding-inline: 9px;
+  /* The store is a drum: an elliptical lid on its body. */
+  .wc__node--store {
+    padding-top: 13px;
+    border-radius: 50% / 8px;
   }
-  :root[data-v="1"] .wc__node--store {
-    padding-top: 12px;
+  .wc__node--store::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 11px;
+    border-radius: 50%;
+    background: #fffdf6;
+    box-shadow: 0 0 0 1px #1c2233;
   }
-  :root[data-v="1"] .wc__labels {
-    gap: 1px;
+  .wc__labels {
+    display: grid;
+    gap: 4px;
+    padding: 0;
+    border: 0;
   }
-}
+  .wc__labels :is(dt, dd) {
+    display: inline;
+    color: inherit;
+    font: inherit;
+    opacity: 1;
+  }
+  .wc__labels dt {
+    margin-right: 0.5em;
+    color: #24479c;
+    font-weight: 500;
+  }
+  /* Its two strings, each through a ringed hole in a top corner. */
+  .wc__hang {
+    --long: var(--len);
+    position: absolute;
+    top: calc(var(--mid) - var(--len) / 11);
+    left: 9cqi;
+  }
+  .wc__hang--right {
+    right: 9cqi;
+    left: auto;
+  }
 
-/* The rail, strings and traces keep their drawing, as pictures of things; the cards take the system's colours. */
-@media (forced-colors: active) {
-  :root[data-v="1"] :is(.sw__rail, .sw__string, .sw__twine, .sw__knot, .sw__ring, .wc__traces) {
-    forced-color-adjust: none;
+  .wc__hang .sw__ring {
+    top: calc(var(--len) * 10 / 11 - 13px);
+    left: -13px;
   }
-  :root[data-v="1"] .sw__face .sw__card {
-    display: none;
+
+  @container swing (max-width: 560px) {
+    .wc__card {
+      inset-inline: 0;
+      padding: 34px 12px 10px;
+    }
+    .wc__h {
+      padding-bottom: 6px;
+    }
+    .wc__traces--wide {
+      display: none;
+    }
+    .wc__traces--phone {
+      display: block;
+    }
+    .wc__node {
+      top: var(--py);
+      left: var(--px);
+      min-width: 0;
+      padding: 4px 6px 3px;
+    }
+    .wc__node--pipe {
+      padding-inline: 9px;
+    }
+    .wc__node--store {
+      padding-top: 12px;
+    }
+    .wc__labels {
+      gap: 1px;
+    }
   }
-  :root[data-v="1"] :is(.sw__face, .wc__card, .wc__node) {
-    border: 1px solid CanvasText;
-    background: Canvas;
-    color: CanvasText;
+
+  /* The rail, strings and traces keep their drawing, as pictures of things; the cards take the system's colours. */
+  @media (forced-colors: active) {
+    :is(.sw__rail, .sw__string, .sw__twine, .sw__knot, .sw__ring, .wc__traces) {
+      forced-color-adjust: none;
+    }
+    .sw__face .sw__card {
+      display: none;
+    }
+    :is(.sw__face, .wc__card, .wc__node) {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
   }
 }

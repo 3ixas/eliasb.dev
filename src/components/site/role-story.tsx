@@ -1,25 +1,9 @@
 import type { ReactNode } from "react";
 import { Brief, noticed, shortened } from "@/components/parts/brief";
-import { CalmOnly } from "@/components/parts/calm-only";
-import { ObjectDefs } from "@/components/parts/object-art";
-import { PassLight } from "@/components/parts/pass-light";
 import { SectionHeading } from "@/components/parts/section-heading";
-import { StaffPass } from "@/components/parts/staff-pass";
 import { employerPanelTransition, employerTitleStyle, employerTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { LongForm } from "@/components/site/long-form";
 import { chapterMarks } from "@/components/site/role-story-marks";
-import {
-  AmdScene,
-  BackEndScene,
-  CertificateScene,
-  FlagScene,
-  FrontScene,
-  HomepageScene,
-  ResultsScene,
-  ShopScene,
-  SimulationScene,
-  SixScene,
-} from "@/components/site/role-story-scenes";
 import { Cloud, Code, Items, Modules, Phased, Runs, Split, Ticket } from "@/components/site/story-finds";
 import { EnginePiece, LoadersPiece, RunsPiece, StaleFilePiece } from "@/components/site/price-line";
 import { FlagObject, StorySheet, TakenPrint } from "@/components/site/story-objects";
@@ -41,42 +25,9 @@ const scene = (draw: () => ReactNode): Step => ({ scene: draw });
 
 /** Each story's chapters and scenes, as the prototypes lay them out. */
 const pages: Record<RoleStorySlug, Step[]> = {
-  "bnp-paribas": [
-    // Under the calm variant each problem and each decision is beside its object; under `main`'s page, the scenes are after them.
-    prose("the-role", "l"),
-    scene(SimulationScene),
-    prose("the-problems", "r"),
-    prose("decisions", "l"),
-    scene(FlagScene),
-    prose("what-changed", "r"),
-    scene(SixScene),
-    prose("what-i-took-with-me", "l"),
-    scene(CertificateScene),
-  ],
-  joveen: [
-    // Under the calm variant the cutaway beside the role's words (board 7, run 38); under `main`'s page, the shop.
-    prose("the-role", "l"),
-    scene(Cutaway),
-    scene(ShopScene),
-    prose("the-problems", "r"),
-    prose("decisions", "l"),
-    scene(FrontScene),
-    prose("what-changed", "r"),
-    scene(BackEndScene),
-    prose("what-i-took-with-me", "l"),
-  ],
-  optegra: [
-    // Under the calm variant the two passes beside the role's words (board 7, run 39); under `main`'s page, the homepage.
-    prose("the-role", "l"),
-    scene(Passes),
-    scene(HomepageScene),
-    prose("the-problems", "r"),
-    prose("decisions", "l"),
-    scene(AmdScene),
-    prose("what-changed", "r"),
-    scene(ResultsScene),
-    prose("what-i-took-with-me", "l"),
-  ],
+  "bnp-paribas": [prose("the-role", "l"), prose("the-problems", "r"), prose("decisions", "l"), prose("what-changed", "r"), prose("what-i-took-with-me", "l")],
+  joveen: [prose("the-role", "l"), scene(Cutaway), prose("the-problems", "r"), prose("decisions", "l"), prose("what-changed", "r"), prose("what-i-took-with-me", "l")],
+  optegra: [prose("the-role", "l"), scene(Passes), prose("the-problems", "r"), prose("decisions", "l"), prose("what-changed", "r"), prose("what-i-took-with-me", "l")],
 };
 
 /** The small finds in each story's words: the phrase each sits on, and the find. */
@@ -111,8 +62,8 @@ function Said({ slug, text }: { slug: RoleStorySlug; text: string }) {
 }
 
 /**
- * Under the calm variant BNP Paribas's decisions each sit in a row of their own beside their object (board 6, run 36):
- * the flag's switch, the records and the phase tray. Its problems stand along one line, from the market data to a price. `main`'s page hides the objects, and they leave it once it hydrates.
+ * BNP Paribas's decisions each sit in a row of their own beside their object (board 6, run 36):
+ * the flag's switch, the records and the phase tray. Its problems stand along one line, from the market data to a price.
  */
 const pointObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, (() => ReactNode)[]>>>> = {
   "bnp-paribas": { "the-problems": [LoadersPiece, StaleFilePiece, EnginePiece, RunsPiece], decisions: [FlagObject, RecordCards, PhaseTray] },
@@ -121,7 +72,7 @@ const pointObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, (() =>
 };
 
 /**
- * Under the calm variant two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two
+ * Two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two
  * steel rules beside its words, and the certificate a pinned print beside What I took with me, its closing habit large.
  */
 const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () => ReactNode>>>> = {
@@ -143,11 +94,7 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
-      {brief?.lead && (
-        <CalmOnly>
-          <p className="brief-short">{noticed(brief.lead)}</p>
-        </CalmOnly>
-      )}
+      {brief?.lead && <p className="brief-short">{noticed(brief.lead)}</p>}
       {paragraphs?.map((paragraph, index) => (
         <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], say)}</p>
       ))}
@@ -191,7 +138,6 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
 
   return (
     <LongForm attrs={{ "data-role-story": story.slug }}>
-      <ObjectDefs />
       <article className="frame story" aria-labelledby="role-story-title">
         <header className="story-open">
           <div className="story-open__text">
@@ -209,37 +155,35 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
               ))}
             </p>
             <p className="story-open__lede">
-              <Brief full={story.sections.summary.paragraphs?.[0]} short={glance.lede} />
+              <Brief short={glance.lede} />
             </p>
-            <CalmOnly>
-              <dl className="results">
-                {glance.results.map(({ value, label }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </CalmOnly>
+            <dl className="results">
+              {glance.results.map(({ value, label }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <PassLight className="story-open__rail">
-            <StaffPass slug={story.slug} lead priority />
-          </PassLight>
-          {/* Under the calm variant BNP Paribas's story opens on the homepage's plotter sheet, and its pass is not shown. */}
+          {/* Each story opens on its homepage object. */}
           {story.slug === "bnp-paribas" && <StorySheet />}
-          {/* And Joveen's on the homepage's lightbox (board 7, run 38). */}
           {story.slug === "joveen" && <StoryLightbox />}
-          {/* And Optegra's on the homepage's trial lens over its print (board 7, run 39). */}
           {story.slug === "optegra" && <StoryLens />}
         </header>
         <div className="essay">
-          {pages[story.slug].map((step, index) =>
-            "chapter" in step ? <ChapterProse key={step.chapter} story={story} chapter={step.chapter} side={step.side} /> : <step.scene key={index} />,
-          )}
+          {pages[story.slug].map((step, index) => ("chapter" in step ? <ChapterProse key={step.chapter} story={story} chapter={step.chapter} side={step.side} /> : <step.scene key={index} />))}
         </div>
       </article>
       {next ? (
-        <NextPanel label={roleStoryCopy.nextRole} href={`/work/${next.slug}`} name={passRecords[next.slug].short} line={`${next.role} · ${next.dates}`} colours={next.panel} transition={employerPanelTransition(next.slug)} />
+        <NextPanel
+          label={roleStoryCopy.nextRole}
+          href={`/work/${next.slug}`}
+          name={passRecords[next.slug].short}
+          line={`${next.role} · ${next.dates}`}
+          colours={next.panel}
+          transition={employerPanelTransition(next.slug)}
+        />
       ) : (
         <nav className="frame story-next" aria-label={roleStoryCopy.backToWork}>
           <StoryBack href={roleStoryBack.href} label={roleStoryBack.label} transitionTypes={titleLinkTypes(titleName)} />

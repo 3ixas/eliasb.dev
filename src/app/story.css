@@ -5,404 +5,228 @@
  * the next page (or archive) as a panel. The panel's surface, the bars and their arrival are parts.css's.
  */
 
-/* ---- The back link ---- */
+@layer site {
+  /* ---- The back link ---- */
 
-.story-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: inherit;
-  font-size: var(--type-small);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .story-back:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .story-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: inherit;
+    font-size: var(--type-small);
+    font-weight: 500;
+    text-decoration: none;
   }
-}
 
-/* ---- A Role story's opening (Take D 7): back, title, meta and lede on the open ground, the pass hanging beside ---- */
+  @media (hover: hover) {
+    .story-back:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
 
-.story-open {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-  padding-top: clamp(28px, 5vw, 64px);
-  margin-bottom: clamp(40px, 6vw, 88px);
-}
+  /* ---- A Role story's opening (Take D 7): back, title, meta and lede on the open ground, the pass hanging beside ---- */
 
-.story-open__text {
-  min-width: 0;
-}
+  .story-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+    padding-top: clamp(28px, 5vw, 64px);
+    margin-bottom: clamp(40px, 6vw, 88px);
+  }
 
-.story-open__title {
-  width: fit-content;
-  margin: 8px 0 20px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-title);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
+  .story-open__text {
+    min-width: 0;
+  }
 
-/* An employer's name too long for the display size (Optegra Eye Healthcare & Kensington Medical) is set smaller, so its longest word fits at 320 px. */
-.story-open__title[data-long] {
-  font-size: clamp(32px, 3.6vw, 52px);
-  line-height: 1;
-}
+  .story-open__title {
+    width: fit-content;
+    margin: 8px 0 20px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: var(--type-title);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
 
-/*
+  /* An employer's name too long for the display size (Optegra Eye Healthcare & Kensington Medical) is set smaller, so its longest word fits at 320 px. */
+  .story-open__title[data-long] {
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1;
+  }
+
+  /*
  * Role, dates and setting on one line, wrapping between parts and never inside one. Each dot sits in the gap before
  * its part, so a part that starts a new line takes its dot past the line's left edge, where the line clips it.
  */
-.story-open__meta {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1em;
-  margin: 0 0 22px;
-  overflow: clip;
-  color: var(--muted);
-  font-size: var(--type-ui);
-  line-height: 1.5;
-}
-
-.story-open__part {
-  position: relative;
-  white-space: nowrap;
-}
-
-.story-open__part + .story-open__part::before {
-  content: "·" / ", ";
-  position: absolute;
-  right: 100%;
-  width: 1em;
-  text-align: center;
-}
-
-.story-open__lede {
-  max-width: 30em;
-  margin: 0 0 0 clamp(0px, 8vw, 104px);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-lede);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-/* The pass hangs from the header's hairline, its lanyard a little shorter beside the title. */
-.story-open__rail {
-  margin-top: calc(-1 * clamp(28px, 5vw, 64px) - 1px);
-}
-@media (min-width: 1025px) {
-  .story-open__rail .pass {
-    --drop: clamp(80px, 11svh, 110px);
-  }
-}
-
-/* ---- Figures ---- */
-
-.story-fig {
-  margin: 36px 0 0;
-}
-
-.story-fig > figcaption {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: var(--type-small);
-  line-height: 1.4;
-}
-
-/*
- * The flag (#461): today's path solid, the new one dashed behind a switch that is off. Switched on, the new path is
- * solid and today's is dashed, and a request travels the path taken: one value arriving, never a loop.
- */
-.lanes {
-  --trip: 0.9s;
-  display: grid;
-  gap: 26px;
-}
-
-.lane {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 0;
-  font-size: var(--type-small);
-  font-weight: 500;
-}
-
-.lane > span:first-child {
-  grid-column: 1 / -1;
-}
-
-.lane i {
-  position: relative;
-  grid-column: 1 / -1;
-  height: 0;
-  border-top: 3px solid var(--panel-ink);
-  border-radius: 2px;
-  transition: opacity 0.2s var(--out);
-}
-
-.lane--new {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.lane--new i,
-.lanes[data-on] .lane:not(.lane--new) i {
-  grid-column: 2;
-  border-top: 2px dashed var(--panel-ink);
-  opacity: 0.55;
-}
-
-.lanes[data-on] .lane:not(.lane--new) i {
-  grid-column: 1 / -1;
-}
-
-.lanes[data-on] .lane--new i {
-  border-top: 3px solid var(--panel-ink);
-  opacity: 1;
-}
-
-.lane b {
-  font-weight: 600;
-}
-
-/* A switch in the off position: the knob sits at the left; on, at the right. */
-.lane__switch {
-  position: relative;
-  display: block;
-  width: 34px;
-  height: 20px;
-  border: 1.5px solid var(--panel-ink);
-  border-radius: 10px;
-}
-
-.lane__switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--panel-ink);
-  transition: translate 0.2s var(--out);
-}
-
-/* The control: a 44 px target around the drawn switch, its margins taking back the room so the lanes keep their places. */
-.lane__flip {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -12px -5px;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.lane__flip[aria-checked="true"] .lane__switch {
-  background: var(--panel-ink);
-}
-
-.lane__flip[aria-checked="true"] .lane__switch::after {
-  translate: 14px 0;
-  background: var(--field);
-}
-
-/* A request: a dot that travels the path taken from its start to its end, once. Served from the cache, it makes a short, quick trip. */
-.lane__request {
-  position: absolute;
-  top: -6.5px;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--panel-ink);
-  animation: lane-request var(--trip) var(--out) forwards;
-}
-
-.lane__request[data-cached] {
-  animation-duration: calc(var(--trip) / 3);
-}
-
-@keyframes lane-request {
-  from {
-    left: 0;
-    opacity: 1;
+  .story-open__meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1em;
+    margin: 0 0 22px;
+    overflow: clip;
+    color: var(--muted);
+    font-size: var(--type-ui);
+    line-height: 1.5;
   }
 
-  85% {
-    opacity: 1;
+  .story-open__part {
+    position: relative;
+    white-space: nowrap;
   }
 
-  to {
-    left: calc(100% - 10px);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lane__request {
-    display: none;
-  }
-
-  .lane i,
-  .lane__switch::after {
-    transition: none;
-  }
-}
-
-.story-fig__shot {
-  flex: var(--ar, 1) 1 0;
-  min-width: 0;
-}
-
-.story-fig__shot .zoom {
-  display: block;
-  width: 100%;
-}
-
-/* The inline image only: the dialog beside it holds the large copy, which keeps its own size. */
-.story-fig__shot .zoom img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  box-shadow: 0 0 0 1px var(--hair), 0 30px 50px -36px var(--shadow);
-}
-
-/* Neutral archival mat around printed artefacts such as BNP Paribas's certificate (R-52); keeps overflow visible so focus rings never clip. */
-.story-fig__mat {
-  padding: clamp(18px, 3vw, 28px);
-  border-radius: 20px;
-}
-
-.story-fig--mat .story-fig__shot .zoom img {
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--hair);
-}
-
-.story-fig__mat + figcaption {
-  margin-top: 24px;
-}
-
-/* ---- The next page ---- */
-
-.story-next {
-  margin-top: 32px;
-}
-
-.next-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
-  padding: 40px 44px;
-  text-decoration: none;
-}
-
-.next-panel__line {
-  display: grid;
-  font-size: var(--type-ui);
-  line-height: 1.45;
-}
-
-.next-panel__name {
-  display: inline-flex;
-  gap: 0.25em;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: clamp(28px, 3.4vw, 48px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
-}
-
-.next-panel__name .arrow {
-  transition: transform 0.25s var(--out);
-}
-
-@media (hover: hover) {
-  .next-panel:hover .arrow {
-    transform: translateX(4px);
-  }
-}
-
-/* Under 1025 px the Role story's pass hangs beneath its words (.pass-rail in parts.css adds the hairline and phone drop). */
-@media (max-width: 1024.98px) {
-  .story-open {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .story-open__rail {
-    margin-top: 0;
+  .story-open__part + .story-open__part::before {
+    content: "·" / ", ";
+    position: absolute;
+    right: 100%;
+    width: 1em;
+    text-align: center;
   }
 
   .story-open__lede {
-    margin-left: 0;
+    max-width: 30em;
+    margin: 0 0 0 clamp(0px, 8vw, 104px);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: var(--type-lede);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  /* ---- Figures ---- */
+
+  /*
+ * The flag (#461): today's path solid, the new one dashed behind a switch that is off. Switched on, the new path is
+ * solid and today's is dashed, and a request travels the path taken: one value arriving, never a loop.
+ */
+  .lanes {
+    display: grid;
+    gap: 26px;
+  }
+
+  .lane {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 0;
+    font-size: var(--type-small);
+    font-weight: 500;
+  }
+
+  .lane > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lane i {
+    position: relative;
+    grid-column: 1 / -1;
+    height: 0;
+    border-top: 3px solid var(--panel-ink);
+    border-radius: 2px;
+    transition: opacity 0.2s var(--out);
+  }
+
+  .lanes[data-on] .lane:not(.lane--new) i {
+    grid-column: 2;
+    border-top: 2px dashed var(--panel-ink);
+    opacity: 0.55;
+  }
+
+  .lanes[data-on] .lane:not(.lane--new) i {
+    grid-column: 1 / -1;
+  }
+
+  .lane b {
+    font-weight: 600;
   }
 }
 
-/* ---- Phone ---- */
+@layer site {
+  @media (prefers-reduced-motion: reduce) {
+    .lane i {
+      transition: none;
+    }
+  }
 
-@media (max-width: 719.98px) {
+  /* ---- The next page ---- */
+
+  .story-next {
+    margin-top: 32px;
+  }
+
   .next-panel {
-    flex-direction: column;
-    gap: 8px;
-    padding: 26px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 40px 44px;
+    text-decoration: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
+  .next-panel__line {
+    display: grid;
+    font-size: var(--type-ui);
+    line-height: 1.45;
+  }
+
+  .next-panel__name {
+    display: inline-flex;
+    gap: 0.25em;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
   .next-panel__name .arrow {
-    transition: none;
-  }
-}
-
-/* Forced colours keep the flag distinct (R-29). */
-@media (forced-colors: active) {
-  .lane i,
-  .lane__switch {
-    border-color: CanvasText;
+    transition: transform 0.25s var(--out);
   }
 
-  .lane__flip {
-    border: 1px solid ButtonText;
+  @media (hover: hover) {
+    .next-panel:hover .arrow {
+      transform: translateX(4px);
+    }
   }
 
-  .lane__switch::after {
-    forced-color-adjust: none;
-    background: CanvasText;
+  /* Under 1025 px the Role story's pass hangs beneath its words (.pass-rail in parts.css adds the hairline and phone drop). */
+  @media (max-width: 1024.98px) {
+    .story-open {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .story-open__lede {
+      margin-left: 0;
+    }
   }
 
-  /* On, the switch fills with the highlight and its knob takes the canvas, as a system switch does. */
-  .lane__flip[aria-checked="true"] .lane__switch {
-    forced-color-adjust: none;
-    border-color: Highlight;
-    background: Highlight;
+  /* ---- Phone ---- */
+
+  @media (max-width: 719.98px) {
+    .next-panel {
+      flex-direction: column;
+      gap: 8px;
+      padding: 26px 22px;
+    }
   }
 
-  .lane__flip[aria-checked="true"] .lane__switch::after {
-    background: Canvas;
+  @media (prefers-reduced-motion: reduce) {
+    .next-panel__name .arrow {
+      transition: none;
+    }
   }
 
-  .lane__request {
-    forced-color-adjust: none;
-    background: Highlight;
+  /* Forced colours keep the flag distinct (R-29). */
+  @media (forced-colors: active) {
+    .lane i {
+      border-color: CanvasText;
+    }
   }
 }

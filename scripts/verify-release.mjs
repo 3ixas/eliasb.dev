@@ -292,9 +292,9 @@ function verifyHomepage(markup) {
 
   const nav = markup.match(/<nav\b[^>]*aria-label="On this page"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
   const navHrefs = hrefs(nav).map(({ href }) => href);
-  equal(navHrefs.join("|"), "#work|#things-i-make|#how-i-work|#off-the-clock|#say-hello", "Homepage primary navigation targets");
+  equal(navHrefs.join("|"), "#work|#things-i-make|#say-hello", "Homepage primary navigation targets");
   const navLabels = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(([, content]) => plainText(content));
-  equal(navLabels.join("|"), "Work|Things I make|Where I’m headed|Off the clock|Say hello", "Homepage primary navigation labels");
+  equal(navLabels.join("|"), "Work|Things I make|Say hello", "Homepage primary navigation labels");
 
   const pageIds = ids(markup);
   for (const sectionId of requiredHomepageSections) {
@@ -347,7 +347,9 @@ function verifyHomepage(markup) {
   const imageTags = tags(markup, "img");
   check(imageTags.length >= 5, "Homepage should render its portrait, project and signal imagery");
   check(imageTags.every((tag) => attribute(tag, "alt") !== null), "Every homepage image should declare alternative text");
-  check(markup.includes("answer for a room in Hackney"), "Threshold imagery should have meaningful alternative text");
+  const drawings = [...markup.matchAll(/<[a-z]+\b[^>]*\brole="img"[^>]*>/gi)].map(([tag]) => tag);
+  check(drawings.length >= 5, "Homepage should name its drawn objects as images");
+  check(drawings.every((tag) => attribute(tag, "aria-label") || attribute(tag, "aria-labelledby")), "Every drawn object should have a text alternative");
   check(imageTags.some((tag) => (attribute(tag, "srcset") ?? "").includes("/_next/image")), "Homepage imagery should use responsive Next Image sources");
 
   // Nothing from the retired Board, or from the sources dropped before it.

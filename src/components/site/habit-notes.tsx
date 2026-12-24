@@ -8,11 +8,11 @@ import { howIWork, shortPrdDate } from "@/content/stretch/how-i-work";
 /*
  * The four habits as notes beside the pictures that prove them (DESIGN.md "The picture", Habits; the Take D deck):
  * Ship it on BNP Paribas with its flag, Measure on Optegra, and Start and Write it down on Threshold with the pencil.
- * Under the calm variant Measure and Start are not shown: the path says both (glance.css).
+ * Measure and Start are not shown: the path says both (glance.css).
  * Each note assembles with the scroll (`data-asm`); its rule draws and its words rise. Styles are in habits.css.
  */
 
-const { ship, measure, start, write, flag, prd, pencil } = howIWork;
+const { ship, write, flag, prd, pencil } = howIWork;
 
 /** The id of the words the flag's switch is described by: "defaults to off", in Ship it's own note. */
 const FLAG_DESCRIPTION = "habit-flag-default";
@@ -25,21 +25,11 @@ export function ShipNote() {
     <div className="note note--a" data-asm="">
       <h4>{ship.habit}</h4>
       <p>
-        <Brief full={ship.note.slice(0, at)} short={homeGlance.ship.before} />
+        <Brief short={homeGlance.ship.before} />
         <span id={FLAG_DESCRIPTION}>{flag.describedBy}</span>
-        <Brief full={ship.note.slice(at + flag.describedBy.length)} short={homeGlance.ship.after} />
+        <Brief short={homeGlance.ship.after} />
       </p>
       <HowFlagSwitch off={flag.off} on={flag.on} currentPath={flag.currentPath} newPath={flag.newPath} said={flag.said} describedBy={FLAG_DESCRIPTION} />
-    </div>
-  );
-}
-
-/** Measure whether it works. */
-export function MeasureNote() {
-  return (
-    <div className="note note--c" data-asm="">
-      <h4>{measure.habit}</h4>
-      <p>{measure.note}</p>
     </div>
   );
 }
@@ -50,16 +40,7 @@ export function ThresholdNotes() {
   if (!date) throw new Error("The Threshold PRD has no date for the pencil's link to show");
   return (
     <div className="note note--d" data-asm="">
-      <h4 className="note__start">{start.habit}</h4>
-      <p className="note__start">{start.note}</p>
-      <HabitPencil
-        habit={write.habit}
-        note={write.note}
-        name={pencil.name}
-        quote={quote}
-        link={{ label: `${prd.title}, ${shortPrdDate(date)}`, href: prd.href }}
-        said={pencil.said(quote, date)}
-      />
+      <HabitPencil habit={write.habit} note={write.note} name={pencil.name} quote={quote} link={{ label: `${prd.title}, ${shortPrdDate(date)}`, href: prd.href }} said={pencil.said(quote, date)} />
     </div>
   );
 }

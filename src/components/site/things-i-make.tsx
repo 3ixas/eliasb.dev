@@ -1,27 +1,24 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
-import { sectionMarks } from "@/components/parts/section-marks";
 import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
-import { SavingsJar } from "@/components/site/savings-jar";
 import { NotebookBack } from "@/components/site/savings-jar-parts";
 import { jarArt } from "@/components/site/jar-layers";
 import { CARD_EDGES, CardCast, CardFace, CardWash, SteelRail, SwingDefs, TagKnot, WiringCard } from "@/components/site/swing-tags-parts";
 import { TagWall } from "@/components/site/tag-wall";
 import { timerArt } from "@/components/site/timer-layers";
 import { BasePlate } from "@/components/site/wind-up-timer-parts";
-import { Drawn } from "@/components/site/drawn";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
-import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, FocusSlider, LinkKeys, ThresholdAnswer, ThresholdFrame, ThresholdJar, ThresholdShots } from "@/components/site/things-plates";
+import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
-import { caseStudyLink, thingsPictures } from "@/content/stretch/things-pictures";
+import { caseStudyLink } from "@/content/stretch/things-pictures";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -75,63 +72,21 @@ function CaseStudyLink({ project: entry, at }: { project: Project; at: number })
 
 /** Threshold's plate; on the homepage its habit notes sit beside it (`notes`). */
 export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNode }) {
-  const { screens } = thingsPictures.threshold;
   const entry = show.project;
-  const answer = entry.screenshot!;
-  const [calculator] = screens;
-  // Thirteen slices of the first screenshot, each set down in turn under the sun as the picture assembles. They span 64% of
-  // the picture: about 510 px at 1440 and 600 px at 1024, where it takes the frame's width. Sized at 480, the src is its
-  // 2x width, 1080 px (#612; 640 gave 1920).
-  const slice = getImageProps({ src: calculator.src, alt: "", width: 480, height: Math.round((480 * calculator.height) / calculator.width) }).props.src;
-  const { host, parts } = thresholdLinkParts(thresholdStart);
+  const { host } = thresholdLinkParts(thresholdStart);
   return (
     <ThresholdFrame className="plate plate--d" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--threshold plate__pic--crafted"
         under="threshold"
-        object="key"
-        engine
         names={objectNames(entry.name)}
         ms={1150}
-        handle={{ "--x": "calc(4% - 4px)", "--y": "calc(100% - 72px)", "--r": "-32deg" } as CSSProperties}
-        front={
-          <>
-            <span className="asm-sun" aria-hidden="true">
-              <i />
-            </span>
-            <span className="thr-slices" aria-hidden="true" style={{ "--shot": `url("${slice}")` } as CSSProperties}>
-              {Array.from({ length: 13 }, (_, k) => (
-                <i key={k} style={{ "--k": k } as CSSProperties} />
-              ))}
-            </span>
-            <ThresholdShots shots={[...screens, answer]} sizes="(max-width: 720px) 60vw, (max-width: 1024px) 56vw, 420px" eager={show.eager} />
-            <SavingsJar named />
-            {/* Under the calm variant the picture is the glass jar, and the screens and the drawn jar are not shown. */}
-            <ThresholdJar art={jarArt} newTab={siteCopy.newTab(host)} />
-          </>
-        }
+        front={<ThresholdJar art={jarArt} newTab={siteCopy.newTab(host)} />}
         between={<ThresholdAnswer />}
-        back={
-          <>
-            <Drawn part="threshold" />
-            <NotebookBack />
-          </>
-        }
+        back={<NotebookBack />}
       />
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />
-        <div className="link__bar" style={order(after(show, 2))}>
-          <LinkKeys style={order(0)} />
-          <code className="link__url">
-            <span>{host}</span>
-            {parts.map((part) => (
-              <span key={part} className="link__part">
-                <wbr />
-                {part}
-              </span>
-            ))}
-          </code>
-        </div>
         <CaseStudyLink project={entry} at={after(show, 3)} />
       </div>
       {notes}
@@ -141,7 +96,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
 
 /* ---- Argus Risk ---- */
 
-/** The calm variant's rail and the parts of a tag, drawn here so the stream's script carries none of them. */
+/** The rail and the parts of a tag, drawn here so the stream's script carries none of them. */
 export const swingTagArt = {
   rail: (
     <>
@@ -161,30 +116,16 @@ export const swingTagArt = {
 
 export function ArgusPlate(show: PlateShow) {
   const entry = show.project;
-  const shot = entry.screenshot!;
   return (
     <article className="plate plate--e" id={entry.slug}>
       <Turnable
         className="plate__pic plate__pic--argus plate__pic--crafted"
         under="argus"
-        object="hourglass"
-        engine
         names={objectNames(entry.name)}
         ms={1000}
-        handle={{ "--x": "calc(4% - 2px)", "--y": "calc(8% - 4px)", "--r": "14deg" } as CSSProperties}
         before={<TagWall />}
-        front={
-          <>
-            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 80vw, (max-width: 1024px) 84vw, 400px" loading={show.eager ? "eager" : undefined} />
-            <ArgusStream art={swingTagArt} />
-          </>
-        }
-        back={
-          <>
-            <Drawn part="argus" />
-            <WiringCard />
-          </>
-        }
+        front={<ArgusStream art={swingTagArt} />}
+        back={<WiringCard />}
       />
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />
@@ -196,39 +137,23 @@ export function ArgusPlate(show: PlateShow) {
 
 /* ---- Flowtime ---- */
 
-/** Its words come first in the page, for reading aloud and the Tab key; off the calm variant its picture still shows before them. */
+/** Its words come first in the page, for reading aloud and the Tab key. */
 export function FlowtimePlate(show: PlateShow) {
   const entry = show.project;
-  const shot = entry.screenshot!;
   return (
     <FlowtimeFrame className="plate plate--f" id={entry.slug}>
       <div className="plate__text" data-asm="0.55">
         <PlateHead {...show} />
-        <FocusSlider style={order(after(show, 2))} />
         <CaseStudyLink project={entry} at={after(show, 3)} />
       </div>
       <Turnable
         className="plate__pic plate__pic--flowtime plate__pic--crafted"
         under="flowtime"
-        object="tomato"
-        engine
         names={objectNames(entry.name)}
         ms={1100}
-        handle={{ "--x": "calc(5% - 4px)", "--y": "calc(100% - 74px)", "--r": "-10deg" } as CSSProperties}
         before={<FocusAnswer />}
-        front={
-          <>
-            <Image className="plate__shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 52vw, (max-width: 1024px) 56vw, 320px" loading={show.eager ? "eager" : undefined} />
-            <FlowtimeDial art={timerArt} />
-            <span className="asm-sweep" aria-hidden="true" />
-          </>
-        }
-        back={
-          <>
-            <Drawn part="flowtime" />
-            <BasePlate />
-          </>
-        }
+        front={<FlowtimeDial art={timerArt} />}
+        back={<BasePlate />}
       />
     </FlowtimeFrame>
   );
@@ -276,9 +201,7 @@ export function ThingsIMake() {
   return (
     <section id="things-i-make" className="section gallery things" aria-labelledby="things-i-make-heading">
       <div className="frame">
-        <SectionHeading id="things-i-make-heading" mark={sectionMarks["things-i-make"]}>
-          {thingsIMake.heading}
-        </SectionHeading>
+        <SectionHeading id="things-i-make-heading">{thingsIMake.heading}</SectionHeading>
         <ThresholdPlate project={project("threshold")} line={rowLine(project("threshold"))} notes={<ThresholdNotes />} />
         <ArgusPlate project={project("argus-risk")} line={rowLine(project("argus-risk"))} />
         <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />

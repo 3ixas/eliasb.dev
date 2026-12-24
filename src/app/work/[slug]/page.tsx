@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../../pass.css";
 import "../../story.css";
-import "../../simulation.css";
 import "../../objects.css";
 import "../../role-story.css";
 import "../../role-story-objects.css";
@@ -21,11 +20,7 @@ export function generateStaticParams() {
   return roleStorySlugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) return {};
@@ -42,11 +37,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function RoleStoryRoute({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function RoleStoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) notFound();

@@ -23,8 +23,7 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
 | Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
 | Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
-| Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
-| Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
+| Objects: each one (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
 | Social image (home) | Shown | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
 | Social image alt (home, résumé) | Name | Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own. |
 | Social image alt (archive), #590 | Name | Things I make · Elias Bennett |
@@ -245,12 +244,11 @@ From the Take D deck ("Off the clock"): the running photo and the training week,
 
 ## Receipt
 
-From the Take D deck ("Receipt"): a line above Say hello that keeps the visit’s count, with a drawn socket for each find.
+From the Take D deck ("Receipt"): the visit’s count, on the visitor’s pass in Say hello.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Paths | Shown | This visit: {0} paths priced |
-| Finds | Shown | {7} to find · {3} of 7 found · All 7 found |
+| Paths | Shown | This visit: · {0} paths priced |
 | Flags | Shown | {0} flags flipped |
 | New seed, which runs the engines again | Shown | New seed |
 

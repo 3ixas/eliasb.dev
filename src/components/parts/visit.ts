@@ -1,34 +1,30 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { findKeys, type FindKey } from "@/content/stretch/finds";
 
 /**
- * The visit (DESIGN.md "Finds, objects and the receipt"): the objects found, the paths the engines have priced and the
- * flags flipped, kept for the browser tab's session in sessionStorage, so the set carries across pages and reloads and
- * is gone with the tab. The receipt, a pass's back and its pins all read this one state, so they can never disagree.
+ * The visit: the paths the engine has priced and the flags flipped, kept for the browser tab's session in sessionStorage,
+ * so the count carries across pages and reloads and is gone with the tab. The visitor's pass reads it.
  *
- * Without script, on the server and while hydrating, it is the empty visit: nothing found and nothing counted, which is
- * what the page prints. Storage that is refused (a private window, blocked site data) keeps the count for the page.
+ * Without script, on the server and while hydrating, it is the empty visit. Storage that is refused (a private window,
+ * blocked site data) keeps the count for the page.
  */
-export type Visit = { found: readonly FindKey[]; paths: number; flags: number };
+export type Visit = { paths: number; flags: number };
 
 const KEY = "eb-visit";
-const empty: Visit = { found: [], paths: 0, flags: 0 };
+const empty: Visit = { paths: 0, flags: 0 };
 const listeners = new Set<() => void>();
 let current: Visit | null = null;
 
 /**
- * The stored visit, keeping only what this build knows: an object it no longer has, or a count that is not one, is
- * dropped. Null when storage is refused or what it holds cannot be read.
+ * The stored visit, with a count that is not one dropped. Null when storage is refused or what it holds cannot be read.
  */
 function read(): Visit | null {
   try {
     const stored = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null") as Partial<Visit> | null;
     if (!stored) return empty;
-    const found = findKeys.filter((key) => stored.found?.includes(key));
     const count = (value: unknown) => (typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0);
-    return { found, paths: count(stored.paths), flags: count(stored.flags) };
+    return { paths: count(stored.paths), flags: count(stored.flags) };
   } catch {
     return null;
   }
@@ -47,7 +43,7 @@ function write(next: Visit) {
 }
 
 // A page brought back by the browser's Back kept the visit it left with, and another page may have added to it since:
-// read the stored visit again, so what is found here next adds to it. With storage refused, the page's own count stays.
+// read the stored visit again, so what is counted here next adds to it. With storage refused, the page's own count stays.
 if (typeof window !== "undefined") {
   window.addEventListener("pageshow", (event) => {
     const stored = event.persisted ? read() : null;
@@ -68,37 +64,6 @@ export function useVisit(): Visit {
   return useSyncExternalStore(subscribeVisit, snapshot, () => empty);
 }
 
-const foundNow = () => snapshot().found;
-const foundAtFirst = () => empty.found;
-
-/**
- * The objects found, alone. Pricing paths and flipping flags keep the same list, so a reader of the finds (a pass's
- * back and pins) does not draw again while an engine counts its paths.
- */
-export function useFound(): readonly FindKey[] {
-  return useSyncExternalStore(subscribeVisit, foundNow, foundAtFirst);
-}
-
-/** Calls `listener` only when the objects found change; returns the way to stop. */
-export function subscribeFinds(listener: () => void) {
-  let last = snapshot().found;
-  return subscribeVisit(() => {
-    const found = snapshot().found;
-    if (found === last) return;
-    last = found;
-    listener();
-  });
-}
-
-/** Records an object as found; returns how many are found now, or null when it already was. */
-export function find(key: FindKey): number | null {
-  const visit = snapshot();
-  if (visit.found.includes(key)) return null;
-  const found = findKeys.filter((known) => known === key || visit.found.includes(known));
-  write({ ...visit, found });
-  return found.length;
-}
-
 /** Adds to the paths priced. */
 export function pricePaths(count: number) {
   if (count > 0) write({ ...snapshot(), paths: snapshot().paths + Math.round(count) });
@@ -117,7 +82,7 @@ export function onNewSeed(run: () => void) {
   return () => void engines.delete(run);
 }
 
-/** The receipt's New seed: every engine on the page runs again. */
+/** The pass's New seed: every engine on the page runs again. */
 export function newSeed() {
   engines.forEach((run) => run());
 }

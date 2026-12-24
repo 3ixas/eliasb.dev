@@ -7,7 +7,7 @@ import { workPictures } from "@/content/stretch/work-pictures";
  * BNP Paribas's plotter sheet, the printed parts (calm climb, crafted objects): an A4 sheet in landscape (297 × 210 mm)
  * with a 5 mm grid, paper grain and a curled corner; the black bulldog clip that holds it; and its back, the routing
  * slip with one ink stamp per phase. All drawn in SVG and CSS at the sheet's own millimetres; the plotted paths are the
- * engine's (plotter-sheet.tsx). Styles in plotter.css. Shown only under the calm variant.
+ * engine's (plotter-sheet.tsx). Styles in plotter.css. Shown only.
  */
 
 const { back } = workPictures.bnp;

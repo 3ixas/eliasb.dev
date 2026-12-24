@@ -64,7 +64,12 @@ export function ArchiveTimeline({ items }: { items: readonly ArchiveItem[] }) {
           <g className="tl__ties" />
           <g className="tl__pin">
             <path d="M0 14v12" stroke="#9a9ca3" strokeWidth="2" strokeLinecap="round" />
-            <path d="M-9 12c0-3 2.4-4.6 4.4-5.4V-.6C-6.4-1.4-7.6-2.8-7.6-4.6-7.6-6.8-3.6-8 0-8s7.6 1.2 7.6 3.4c0 1.8-1.2 3.2-3 4v7.2c2 .8 4.4 2.4 4.4 5.4z" fill="#c2412d" stroke="#5b1a10" strokeWidth="1" />
+            <path
+              d="M-9 12c0-3 2.4-4.6 4.4-5.4V-.6C-6.4-1.4-7.6-2.8-7.6-4.6-7.6-6.8-3.6-8 0-8s7.6 1.2 7.6 3.4c0 1.8-1.2 3.2-3 4v7.2c2 .8 4.4 2.4 4.4 5.4z"
+              fill="#c2412d"
+              stroke="#5b1a10"
+              strokeWidth="1"
+            />
             <path d="M-4.4-5.2c1.4-.9 3.4-1.3 5.6-1.1" stroke="#fff" strokeOpacity=".7" strokeWidth="1.4" fill="none" strokeLinecap="round" />
           </g>
           <circle className="tl__end" r="4.5" />
@@ -76,11 +81,6 @@ export function ArchiveTimeline({ items }: { items: readonly ArchiveItem[] }) {
                 <span className="yr__swing">
                   <span className="yr__card">
                     <span className="yr__n">{year.year}</span>
-                    <span className="yr__tiles" aria-hidden="true">
-                      {year.entries.map(({ slug, key }) => (
-                        <i key={slug} className={`t--${key}`} />
-                      ))}
-                    </span>
                   </span>
                 </span>
               </h2>

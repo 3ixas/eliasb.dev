@@ -29,11 +29,6 @@ export function ResumePage() {
     <div data-site data-resume>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="resume__desk">
-        <div className="resume__air" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
         <div className="resume__frame">
           <div className="resume__side">
             <a className="button resume__download" href={resumePdf.href} download>
@@ -55,7 +50,12 @@ export function ResumePage() {
                     <li key={href}>
                       <SiteLink href={href}>
                         {label}
-                        {href.startsWith("http") && <span className="resume__away" aria-hidden="true"> ↗</span>}
+                        {href.startsWith("http") && (
+                          <span className="resume__away" aria-hidden="true">
+                            {" "}
+                            ↗
+                          </span>
+                        )}
                       </SiteLink>
                     </li>
                   ))}

@@ -1,12 +1,9 @@
-import { BaselineOnly } from "@/components/parts/baseline-only";
-import { ObjectDefs } from "@/components/parts/object-art";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { PathStory } from "@/components/site/deferred-objects";
 import { GuestPassSlot } from "@/components/site/guest-pass-slot";
 import { SiteHeader } from "@/components/site/site-header";
 import { OffTheClock, type Year } from "@/components/site/off-the-clock";
 import { Opening } from "@/components/site/opening";
-import { Receipt } from "@/components/site/receipt";
 import { SayHello } from "@/components/site/say-hello";
 import { WhereImHeaded } from "@/components/site/where-im-headed";
 import { ThingsIMake } from "@/components/site/things-i-make";
@@ -20,10 +17,9 @@ import { Work } from "@/components/site/work";
 export function Homepage({ year }: { year?: Year }) {
   return (
     <div data-site data-home="">
-      <ObjectDefs />
       <SiteHeader home />
       <main id="main-content" tabIndex={-1}>
-        {/* Under the calm variant the opening scrolls off the path, which holds behind it (path.css). */}
+        {/* the opening scrolls off the path, which holds behind it (path.css). */}
         <div className="path">
           <Opening />
           <PathStory />
@@ -36,10 +32,6 @@ export function Homepage({ year }: { year?: Year }) {
         <WhereImHeaded />
 
         <OffTheClock year={year} />
-
-        <BaselineOnly>
-          <Receipt />
-        </BaselineOnly>
 
         <SayHello pass={<GuestPassSlot />} />
       </main>

@@ -2,7 +2,6 @@
 
 import { Suspense, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 import { ahead as getReady } from "@/components/parts/ahead";
-import { calmVariant } from "@/components/parts/calm";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
 const NEAR = "100% 0px";
@@ -18,6 +17,10 @@ const AHEAD = "600% 0px";
  * page has settled, or sooner if the object (found by `at`, its root's selector in the server markup) is within a screen,
  * or within six once the page scrolls, or on focus or a press inside it, and the object then hydrates in place. A part the stylesheet hides (`display: none`, as under `main`'s
  * page) never comes near, so its code never loads.
+ *
+ * React sends a boundary this large at the foot of the page, for its script to put in place, which can be a moment after
+ * the page is first seen, and without script is never. Its fallback is therefore the same object again: it stands there
+ * from the first paint, at its own size, and is swapped for the one that hydrates.
  *
  * A boundary still waiting must receive no update, or React drops its markup and draws it blank until the code comes.
  * So the boundary is one element made once, and the props reach the object through a small store: the object hydrates
@@ -49,7 +52,15 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     if (control?.isConnected) control.click();
   };
   // Once its code has come, the object hydrates in its turn: one object a quiet moment, nearest the window first.
-  const ready = asked.then(fetch).then((part) => new Promise<ComponentType<P>>((show) => inTurn(() => spot, () => show(part))));
+  const ready = asked.then(fetch).then(
+    (part) =>
+      new Promise<ComponentType<P>>((show) =>
+        inTurn(
+          () => spot,
+          () => show(part),
+        ),
+      ),
+  );
 
   function Part({ store, later }: { store: Store<P>; later: boolean }) {
     const props = useSyncExternalStore(store.subscribe, store.now, store.first);
@@ -65,25 +76,30 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
 
   return function Deferred(props: P) {
     const [store] = useState(() => storeOf(props));
-    const hydrating = useSyncExternalStore(never, () => false, () => true);
+    const hydrating = useSyncExternalStore(
+      never,
+      () => false,
+      () => true,
+    );
     // Hydrating, the boundary keeps the server's markup while the object waits. Drawn in the browser, there is no
     // boundary of its own: the object suspends the navigation, which keeps the last page shown until the code has come.
     // Drawn in the browser under `main`'s page, which hides the objects, there is nothing to draw or wait for (run 34).
     const [boundary] = useState(() =>
       hydrating ? (
-        <Suspense>
+        <Suspense fallback={typeof window === "undefined" && <Part store={store} later />}>
           <Part store={store} later />
         </Suspense>
-      ) : calmVariant() > 0 ? (
+      ) : (
         <Part store={store} later={false} />
-      ) : null,
+      ),
     );
     useLayoutEffect(() => store.put(props));
     useEffect(() => {
       if (shown) return;
-      const here = (spot = document.querySelector(at));
+      // The last of them: until the page's script has put the object in place, the one standing in for it comes first.
+      const here = (spot = [...document.querySelectorAll(at)].at(-1) ?? null);
       // Not in the server markup (a page that mounted it in the browser): fetch at once, unless `main`'s page hides it.
-      if (!here) return calmVariant() > 0 ? release() : undefined;
+      if (!here) return release();
       const now = () => {
         release();
         stop();

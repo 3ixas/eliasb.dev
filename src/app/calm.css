@@ -6,1055 +6,975 @@
  * Everything here is ground: pictures, the Staff pass and objects keep their insides.
  */
 
-/* ---- The switch's markup: words only a variant shows (the opening's two phrases become links in CalmLink) ---- */
+@layer calm {
+  /* ---- Tokens: five steps, three inks, one hairline, one raised frame, three radii ---- */
 
-.calm-on {
-  display: none;
-}
-:root[data-v] .calm-on {
-  display: inline;
-}
+  :root {
+    /* Steps. Title and section heading above prose; prose 19 at every width; one interface size; one small size. */
+    --step-a: clamp(40px, 2.2vw + 26px, 58px);
+    --step-b: clamp(28px, 1.6vw + 21.76px, 44px);
+    --step-prose: 19px;
+    --step-ui: 15px;
+    --step-small: 13px;
 
-/* ---- Tokens: five steps, three inks, one hairline, one raised frame, three radii ---- */
-
-:root[data-v] {
-  /* Steps. Title and section heading above prose; prose 19 at every width; one interface size; one small size. */
-  --step-a: clamp(40px, 2.2vw + 26px, 58px);
-  --step-b: clamp(28px, 1.6vw + 21.76px, 44px);
-  --step-prose: 19px;
-  --step-ui: 15px;
-  --step-small: 13px;
-
-  --type-heading: var(--step-a);
-  --type-title: var(--step-a);
-  --type-employer: var(--step-a);
-  --type-opening: var(--step-b);
-  --type-section: var(--step-b);
-  --type-panel: var(--step-b);
-  --type-figure: var(--step-b);
-  --type-prose: var(--step-prose);
-  --type-lede: var(--step-prose);
-  --type-lead: var(--step-prose);
-  --type-quote: var(--step-prose);
-  --type-row: var(--step-prose);
-  --type-hello: var(--step-prose);
-  --type-name: var(--step-prose);
-  --type-link: var(--step-prose);
-  --type-body: var(--step-ui);
-  --type-ui: var(--step-ui);
-  --type-small: var(--step-small);
-  --type-label: var(--step-small);
-
-  /* The page, near white (#656); the dark page is the tokens' own. */
-  --page: light-dark(#f7f7f5, #0d0d0f);
-
-  /* Inks: names and links in --ink, prose in --prose, labels in --muted. */
-  --prose: #3b3a37;
-
-  /* Edges: one raised frame (hairline, then one soft shadow), three radii. */
-  --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(20 20 22 / 0.45);
-  --r-small: 12px;
-  --r-pill: 999px;
-
-  /* Gaps: 120 between sections at 1440, a quarter or less under a heading, half or less inside. */
-  --section-gap: clamp(80px, 8.5vw, 120px);
-  --heading-gap: 12px;
-  --inside-gap: clamp(24px, 2.8vw, 40px);
-}
-
-@media (max-width: 720px) {
-  :root[data-v] {
+    --type-heading: var(--step-a);
+    --type-title: var(--step-a);
+    --type-opening: var(--step-b);
+    --type-section: var(--step-b);
+    --type-panel: var(--step-b);
+    --type-figure: var(--step-b);
     --type-prose: var(--step-prose);
-    --section-gap: 80px;
-  }
-}
+    --type-lede: var(--step-prose);
+    --type-lead: var(--step-prose);
+    --type-quote: var(--step-prose);
+    --type-row: var(--step-prose);
+    --type-hello: var(--step-prose);
+    --type-name: var(--step-prose);
+    --type-link: var(--step-prose);
+    --type-body: var(--step-ui);
+    --type-ui: var(--step-ui);
+    --type-small: var(--step-small);
+    --type-label: var(--step-small);
 
-@media (prefers-color-scheme: dark) {
-  :root[data-v]:not([data-lights]):not([data-theme]) {
+    /* The page, near white (#656); the dark page is the tokens' own. */
+    --page: light-dark(#f7f7f5, #0d0d0f);
+
+    /* Inks: names and links in --ink, prose in --prose, labels in --muted. */
+    --prose: #3b3a37;
+
+    /* Edges: one raised frame (hairline, then one soft shadow), three radii. */
+    --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(20 20 22 / 0.45);
+    --r-small: 12px;
+    --r-pill: 999px;
+
+    /* Gaps: 120 between sections at 1440, a quarter or less under a heading, half or less inside. */
+    --section-gap: clamp(80px, 8.5vw, 120px);
+    --heading-gap: 12px;
+    --inside-gap: clamp(24px, 2.8vw, 40px);
+  }
+
+  @media (max-width: 720px) {
+    :root {
+      --type-prose: var(--step-prose);
+      --section-gap: 80px;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-lights]):not([data-theme]) {
+      --prose: #cfcec8;
+      --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+    }
+  }
+  :root[data-lights="on"]:not([data-theme="light"]),
+  :root[data-theme="dark"] {
     --prose: #cfcec8;
     --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
   }
-}
-:root[data-v][data-lights="on"]:not([data-theme="light"]),
-:root[data-v][data-theme="dark"] {
-  --prose: #cfcec8;
-  --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
-}
 
-/* ---- Steps: sizes not set from tokens ---- */
+  /* ---- Steps: sizes not set from tokens ---- */
 
-:root[data-v] .plate__name {
-  font-size: var(--type-heading);
-}
-/* A row's meta reads at the interface step, in the prose ink. */
-:root[data-v] body [data-home] .row .row__meta {
-  font-size: var(--type-ui);
-  color: var(--prose);
-}
-:root[data-v] :is(.story-open__title) {
-  font-size: var(--type-heading);
-}
-:root[data-v] body :where(.plate__line b) {
-  font-size: var(--type-prose);
-}
-:root[data-v] body :where(.pics__one *, .cal, .cal *) {
-  font-size: var(--type-ui);
-}
-/* Figures beside a picture and the row's line sit on the prose step. */
-:root[data-v] body .iris-fig__v b {
-  font-size: var(--type-prose);
-}
-:root[data-v] body :is(.pics__one, .unit-block__title) {
-  font-size: var(--type-ui);
-}
-:root[data-v] body :is(.row__name, .things__all) {
-  font-size: var(--type-prose);
-}
-:root[data-v] body :is(.route-chip, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
-  font-size: var(--type-label);
-}
+  .plate__name {
+    font-size: var(--type-heading);
+  }
+  /* A row's meta reads at the interface step, in the prose ink. */
+  body [data-home] .row .row__meta {
+    font-size: var(--type-ui);
+    color: var(--prose);
+  }
+  :is(.story-open__title) {
+    font-size: var(--type-heading);
+  }
+  body :where(.plate__line b) {
+    font-size: var(--type-prose);
+  }
+  body :is(.row__name, .things__all) {
+    font-size: var(--type-prose);
+  }
+  body :is(.route-chip, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
+    font-size: var(--type-label);
+  }
 
-/* ---- Inks ---- */
+  /* ---- Inks ---- */
 
-/* The three inks are the climb's pages' ground (the homepage and the Role story): the résumé's sheet and the case
+  /* The three inks are the climb's pages' ground (the homepage and the Role story): the résumé's sheet and the case
    studies' own pages keep their colours, which the shared prose ink broke in dark (run 3). The Role story's next panel
    is a link and a field: it keeps its own ink (run 5; the ink took it over in forced light). The page says which it is
    on its outermost element (homepage.tsx, role-story.tsx), never by `body:has(…)`: that restyled every element on the
    page whenever one was added. The Role story's printed objects (the plotter sheet, the strip, the flag;
    role-story-objects.css) keep their own inks too. */
 
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) {
-  color: var(--prose);
-}
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .fs__obj *, .rc__obj *, .pt__obj *, .story-lb *, .st__obj *, .pf__obj *, .dw__obj *, .dv__obj *, .cg__obj *, .jr__obj *, .ty__obj *, .story-tl *, .ps__obj *, .rl__obj *, .sp__obj *, .path__pin *) {
-  color: var(--prose);
-}
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(.plate__pic *, .field *, .next-panel, .next-panel *, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .fs__obj *, .story-lb *, .story-tl *, .path__pin *),
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]) :not(.plate__pic, .plate__pic *, .field, .field *, .next-panel, .next-panel *, .pass, .pass *, .lanyard *, .handle *, .under *, .say-hello__object *, .still__scene *, .scarf *, .guest *, .story-sheet *, .fs__obj *, .story-lb *, .story-tl *, .path__pin *) {
-  color: var(--ink);
-}
-/* Labels and dates: the small step, in muted. */
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
-  color: var(--muted);
-}
-:root[data-v] body :is([data-home], [data-role-story], [data-work-archive]) :is(.row__line) {
-  font-size: var(--type-prose);
-}
+  body :is([data-home], [data-role-story], [data-work-archive]) {
+    color: var(--prose);
+  }
+  body
+    :is([data-home], [data-role-story], [data-work-archive])
+    :is(p, li, figcaption, dd, dt, blockquote, h4, h5, span, b, strong, em, small, time, code, div, label, i):not(
+      .plate__pic,
+      .plate__pic *,
+      .field,
+      .field *,
+      .next-panel,
+      .next-panel *,
+      .pass *,
+      .lanyard *,
+      .handle *,
+      .under *,
+      .say-hello__object *,
+      .still__scene *,
+      .scarf *,
+      .guest *,
+      .story-sheet *,
+      .fs__obj *,
+      .rc__obj *,
+      .pt__obj *,
+      .story-lb *,
+      .st__obj *,
+      .pf__obj *,
+      .dw__obj *,
+      .dv__obj *,
+      .cg__obj *,
+      .jr__obj *,
+      .ty__obj *,
+      .story-tl *,
+      .ps__obj *,
+      .rl__obj *,
+      .sp__obj *,
+      .path__pin *
+    ) {
+    color: var(--prose);
+  }
+  body
+    :is([data-home], [data-role-story], [data-work-archive])
+    :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"]):not(
+      .plate__pic *,
+      .field *,
+      .next-panel,
+      .next-panel *,
+      .pass *,
+      .lanyard *,
+      .handle *,
+      .under *,
+      .say-hello__object *,
+      .still__scene *,
+      .scarf *,
+      .guest *,
+      .story-sheet *,
+      .fs__obj *,
+      .story-lb *,
+      .story-tl *,
+      .path__pin *
+    ),
+  body
+    :is([data-home], [data-role-story], [data-work-archive])
+    :is(h1, h2, h3, a[href], button, [role="button"], [role="link"], [role="switch"], summary, [class*="name"], [class*="title"])
+    :not(
+      .plate__pic,
+      .plate__pic *,
+      .field,
+      .field *,
+      .next-panel,
+      .next-panel *,
+      .pass,
+      .pass *,
+      .lanyard *,
+      .handle *,
+      .under *,
+      .say-hello__object *,
+      .still__scene *,
+      .scarf *,
+      .guest *,
+      .story-sheet *,
+      .fs__obj *,
+      .story-lb *,
+      .story-tl *,
+      .path__pin *
+    ) {
+    color: var(--ink);
+  }
+  /* Labels and dates: the small step, in muted. */
+  body
+    :is([data-home], [data-role-story], [data-work-archive])
+    :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, .story-fig > figcaption, figcaption, figcaption *, .iris-fig__v span, .link__url, .link__url *):not(
+      .plate__pic *,
+      .field *,
+      h3,
+      a,
+      button,
+      a *,
+      button *
+    ) {
+    color: var(--muted);
+  }
+  body :is([data-home], [data-role-story], [data-work-archive]) :is(.row__line) {
+    font-size: var(--type-prose);
+  }
 
-/* Pressed and chosen states take an ink hairline and no fill, so their words stay in the three inks. The hairline is an
+  /* Pressed and chosen states take an ink hairline and no fill, so their words stay in the three inks. The hairline is an
    outline over the control's own hairline border, so the page keeps one border value; focused, the focus ring takes it. */
-:root[data-v] :is(.key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
-  background: none;
-  color: var(--ink);
-  outline: 1px solid var(--ink);
-  outline-offset: -1px;
-}
+  :is(.key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
+    background: none;
+    color: var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: -1px;
+  }
 
-/* The opening's two links; how every link on the ground looks is calm-ground.css's. */
-:root[data-v] .opening__to {
-  position: relative;
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--r-small);
-}
-:root[data-v] .opening__to::before {
-  /* A 44 px tap area around words that are shorter than that. It leads the link: an out-of-flow box adds a space to
+  /* The opening's two links; how every link on the ground looks is calm-ground.css's. */
+  .opening__to {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--r-small);
+  }
+  .opening__to::before {
+    /* A 44 px tap area around words that are shorter than that. It leads the link: an out-of-flow box adds a space to
      the heading's name where it sits, and before the words that space joins the one already there. */
-  content: "";
-  position: absolute;
-  inset: calc((44px - 1em) / -2) 0;
-  min-height: 44px;
-}
-/* ---- Cobalt only on what can be pressed ---- */
-
-:root[data-v] .route-chip {
-  border-color: var(--hair);
-}
-:root[data-v] .mark--envelope :is(rect, path) {
-  stroke: var(--ink);
-}
-/* Say hello's drifting glows (cobalt, and moving on their own) are left out: the ground is bare. */
-:root[data-v] .say-hello__air {
-  display: none;
-}
-
-/* ---- Heading gap and inside gaps ---- */
-
-:root[data-v] body :is(.gallery, .headed, #off-the-clock, .things, #work, #things-i-make) .section-heading,
-:root[data-v] .headed .section-heading,
-:root[data-v] .essay .section-heading,
-:root[data-v] .say-hello .section-heading {
-  margin-bottom: var(--heading-gap);
-}
-:root[data-v] :is(.plate, .hold) {
-  margin-bottom: var(--inside-gap);
-}
-:root[data-v] .gallery .frame > :is(.plate, .hold):last-child {
-  margin-bottom: 0;
-}
-:root[data-v] .things .section-heading {
-  margin-top: 0;
-}
-:root[data-v] .otc {
-  margin-top: 0;
-  row-gap: var(--inside-gap);
-}
-/* Say hello's band starts part of the way down the section gap; its heading sits a full gap below what came before. */
-:root[data-v] .say-hello {
-  margin-top: calc(var(--section-gap) * 0.4);
-  padding-top: calc(var(--section-gap) * 0.6);
-}
-/* The Role story: chapters a section gap apart, a chapter's prose and its scene an inside gap apart. */
-:root[data-v] .essay {
-  row-gap: var(--inside-gap);
-  padding-bottom: 0;
-}
-:root[data-v] .essay > .essay__prose:not(:first-child),
-:root[data-v] .essay > .essay__block:not(:first-child) > .essay__prose {
-  margin-top: calc(var(--section-gap) - var(--inside-gap));
-}
-:root[data-v] .story-next {
-  margin-top: var(--inside-gap);
-}
-:root[data-v] .essay .story-fig {
-  margin-top: 0;
-}
-@media (max-width: 720px) {
-  :root[data-v] .say-hello {
-    padding-top: calc(var(--section-gap) * 0.6 + 10px);
+    content: "";
+    position: absolute;
+    inset: calc((44px - 1em) / -2) 0;
+    min-height: 44px;
   }
-}
-@media (min-width: 721px) {
-  :root[data-v] .say-hello {
-    padding-top: calc(var(--section-gap) * 0.6 - 1.4px);
+  /* ---- Cobalt only on what can be pressed ---- */
+
+  .route-chip {
+    border-color: var(--hair);
   }
-}
+  .mark--envelope :is(rect, path) {
+    stroke: var(--ink);
+  }
 
-/* ---- Edges: one hairline, one raised frame, bare fields, three radii ---- */
+  /* ---- Heading gap and inside gaps ---- */
 
-:root[data-v] :is(.plate__pic, .field, .next-panel) {
-  box-shadow: none;
-  border: 0;
-}
-:root[data-v] body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(.plate__pic *, .field *, .next-panel *) {
-  border-radius: var(--r-small);
-}
-:root[data-v] body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(.plate__pic *, .field *) {
-  border-radius: var(--r-pill);
-}
-:root[data-v] .section-heading__mark::after {
-  border-radius: 0;
-}
-/* A control's edge at rest is the one hairline, as a border, so the outline stays the site's own focus ring (run 3 drew
+  body :is(.gallery, .headed, #off-the-clock, .things, #work, #things-i-make) .section-heading,
+  .headed .section-heading,
+  .essay .section-heading,
+  .say-hello .section-heading {
+    margin-bottom: var(--heading-gap);
+  }
+  :is(.plate, .hold) {
+    margin-bottom: var(--inside-gap);
+  }
+  .gallery .frame > :is(.plate, .hold):last-child {
+    margin-bottom: 0;
+  }
+  .things .section-heading {
+    margin-top: 0;
+  }
+  .otc {
+    margin-top: 0;
+    row-gap: var(--inside-gap);
+  }
+  /* Say hello's band starts part of the way down the section gap; its heading sits a full gap below what came before. */
+  .say-hello {
+    margin-top: calc(var(--section-gap) * 0.4);
+    padding-top: calc(var(--section-gap) * 0.6);
+  }
+  /* The Role story: chapters a section gap apart, a chapter's prose and its scene an inside gap apart. */
+  .essay {
+    row-gap: var(--inside-gap);
+    padding-bottom: 0;
+  }
+  .essay > .essay__prose:not(:first-child) {
+    margin-top: calc(var(--section-gap) - var(--inside-gap));
+  }
+  .story-next {
+    margin-top: var(--inside-gap);
+  }
+  @media (max-width: 720px) {
+    .say-hello {
+      padding-top: calc(var(--section-gap) * 0.6 + 10px);
+    }
+  }
+  @media (min-width: 721px) {
+    .say-hello {
+      padding-top: calc(var(--section-gap) * 0.6 - 1.4px);
+    }
+  }
+
+  /* ---- Edges: one hairline, one raised frame, bare fields, three radii ---- */
+
+  :is(.plate__pic, .field, .next-panel) {
+    box-shadow: none;
+    border: 0;
+  }
+  body
+    :is(.plate__again, .flag-switch, .key, .copy-button, .button, .cal, .cal > i, .cal__rings > i, .route-chip, .row, .row__thumb, .zoom, .zoom > img, .story-fig__mat, .surface, .panel):not(
+      .plate__pic *,
+      .field *,
+      .next-panel *
+    ) {
+    border-radius: var(--r-small);
+  }
+  body
+    :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-header__tools, .site-nav a, .pill, .hw, .link__part, .opening__hello):not(
+      .plate__pic *,
+      .field *
+    ) {
+    border-radius: var(--r-pill);
+  }
+  .section-heading__mark::after {
+    border-radius: 0;
+  }
+  /* A control's edge at rest is the one hairline, as a border, so the outline stays the site's own focus ring (run 3 drew
    the edge as an outline, which took Threshold's ring away). */
-:root[data-v] body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
-  box-shadow: none;
-  border: 1px solid var(--hair);
-}
-:root[data-v] body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row) {
-  border: 1px solid var(--hair);
-  box-shadow: none;
-}
-:root[data-v] body :is(.zoom > img, .zoom, .story-fig__mat, .surface, .panel) {
-  box-shadow: none;
-}
-:root[data-v] .story-fig__mat::after,
-:root[data-v] .surface::after {
-  box-shadow: none;
-}
-:root[data-v] body :is(.runs, .skip, .ph) {
-  border-radius: var(--r-small);
-}
-:root[data-v] .menu-button {
-  border-radius: var(--r-pill);
-}
-:root[data-v] .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
-  background-color: transparent;
-  box-shadow: none;
-}
-
-/* ---- Rules: no row rules ---- */
-
-:root[data-v] .essay .runs__p::after {
-  border-bottom: 0;
-  display: none;
-}
-
-/* ---- Stillness: only pictures assemble on scroll ---- */
-
-/* The header sits at the top of the page in its flow and scrolls away with it: no fixed bar, no hide-and-return, no
-   pills. Its parts, the menu and the Eclipse are as they are. */
-:root[data-v][data-script] .site-header__bar {
-  position: absolute;
-}
-@media (forced-colors: active) {
-  :root[data-v] .site-header[data-scrolled] :is(.site-header__name, .site-header__tools):not(:focus-visible) {
-    outline: 0;
+  body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
+    box-shadow: none;
+    border: 1px solid var(--hair);
   }
-}
-:root[data-v] .site-header .site-header__bar,
-:root[data-v] .site-header[data-away] .site-header__bar,
-:root[data-v][data-held] .site-header__bar {
-  transform: none;
-  transition: none;
-}
-:root[data-v] .site-header[data-scrolled] .greeting {
-  opacity: 1;
-  visibility: visible;
-}
-/* The current-section line lights rather than draws. */
-:root[data-v] .section-heading__mark::after {
-  transform: none;
-  transition: none;
-  background: transparent;
-}
-:root[data-v] .section-heading[data-here] .section-heading__mark::after {
-  background: var(--cobalt);
-}
+  body :is(.cal, .cal > i, .cal__rings > i, .route-chip, .row) {
+    border: 1px solid var(--hair);
+    box-shadow: none;
+  }
+  body :is(.zoom > img, .zoom, .story-fig__mat, .surface, .panel) {
+    box-shadow: none;
+  }
+  .surface::after {
+    box-shadow: none;
+  }
+  body :is(.runs, .skip, .ph) {
+    border-radius: var(--r-small);
+  }
+  .site-header[data-scrolled] :is(.site-header__name, .site-header__tools) {
+    background-color: transparent;
+    box-shadow: none;
+  }
 
-/* On a phone the picture's name tucks into its corner on a page-coloured tab: the small radius, all round. */
-:root[data-v] .plate .plate__name {
-  border-radius: var(--r-small);
-}
+  /* ---- Rules: no row rules ---- */
 
-/* ======== Fixes shared by every variant (run 3) ======== */
+  .essay .runs__p::after {
+    border-bottom: 0;
+    display: none;
+  }
 
-/* The GitHub year keeps a week wide enough for its month labels at the small step; narrower, it scrolls inside itself
+  /* ---- Stillness: only pictures assemble on scroll ---- */
+
+  /* The header sits at the top of the page in its flow and scrolls away with it: no fixed bar, no hide-and-return, no
+   pills. Its parts, the menu and the Eclipse are as they are. */
+  :root[data-script] .site-header__bar {
+    position: absolute;
+  }
+  @media (forced-colors: active) {
+    .site-header[data-scrolled] :is(.site-header__name, .site-header__tools):not(:focus-visible) {
+      outline: 0;
+    }
+  }
+  .site-header .site-header__bar,
+  .site-header[data-away] .site-header__bar,
+  :root[data-held] .site-header__bar {
+    transform: none;
+    transition: none;
+  }
+  .site-header[data-scrolled] .greeting {
+    opacity: 1;
+    visibility: visible;
+  }
+  /* The current-section line lights rather than draws. */
+  .section-heading__mark::after {
+    transform: none;
+    transition: none;
+    background: transparent;
+  }
+  .section-heading[data-here] .section-heading__mark::after {
+    background: var(--cobalt);
+  }
+
+  /* On a phone the picture's name tucks into its corner on a page-coloured tab: the small radius, all round. */
+  .plate .plate__name {
+    border-radius: var(--r-small);
+  }
+
+  /* ======== Fixes shared by every variant (run 3) ======== */
+
+  /* The GitHub year keeps a week wide enough for its month labels at the small step; narrower, it scrolls inside itself
    as it does on a phone, opening on today. */
-:root[data-v] .gh-year__sheet {
-  min-width: 700px;
-}
-:root[data-v] .gh-year {
-  mask-image: linear-gradient(to right, transparent, #000 28px);
-}
+  .gh-year__sheet {
+    min-width: 700px;
+  }
+  .gh-year {
+    mask-image: linear-gradient(to right, transparent, #000 28px);
+  }
 
-/* Words that repeat a picture step back: Flowtime's focus and break, which its dial shows, read as the slider's small
-   label on one line, unweighted; a book or film's title beside its cover reads at the interface step, the cover carrying it. */
-:root[data-v] .flow__out {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-:root[data-v] body .flow__out :is(p, span, b) {
-  font-size: var(--type-ui);
-  font-weight: 400;
-  color: var(--prose);
-}
-:root[data-v] .flow__out b {
-  min-width: 0;
-  text-align: left;
-}
+  /* ======== Variant 1, Pale fields (round 3) ======== */
 
-/* ======== Variant 1, Pale fields (round 3) ======== */
-
-/*
+  /*
  * The ground talks like the quiet sites: one reading size, two inks, space instead of lines. Take D's things sit on it:
  * the pass, each subject's picture in its own colour with its brass object in a paper tile, assembling with --a as it
  * comes up the screen and coming apart the same way back.
  */
 
-/* ---- Steps: the opening line, the title step, prose, the interface, small ---- */
+  /* ---- Steps: the opening line, the title step, prose, the interface, small ---- */
 
-:root[data-v="1"] {
-  --step-a: clamp(30px, 0.76vw + 27px, 38px);
-  --step-b: clamp(26px, 0.38vw + 24.5px, 30px);
-  --step-ui: 16px;
-  --type-section: var(--step-ui);
-  --inside-gap: clamp(24px, 3.6vw, 52px);
-  /* The tile an object rests in: paper, about a fifth of its width round, one soft shadow. */
-  --tile: #fff;
-  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 6px 16px -6px rgb(0 0 0 / 0.22);
-}
-:root[data-v="1"][data-lights="on"]:not([data-theme="light"]),
-:root[data-v="1"][data-theme="dark"] {
-  --tile: #26262b;
-  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
-}
-:root[data-v="1"] .opening__line {
-  font-size: var(--type-heading);
-  line-height: 1.18;
-  letter-spacing: -0.008em;
-}
-:root[data-v="1"] .plate__name {
-  font-size: var(--type-opening);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-/* ---- Section titles: the word at the interface step beside its drawn glyph ---- */
-
-:root[data-v="1"] body .section-heading {
-  align-items: center;
-  gap: 10px;
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0;
-}
-:root[data-v="1"] body .section-heading__mark {
-  align-self: center;
-  width: 26px;
-  height: 20px;
-}
-
-/* ---- Opening ---- */
-
-/* The header is in flow, with no line, and scrolls away. */
-:root[data-v="1"] .site-header::after {
-  display: none;
-}
-
-/* Under 900 px the menu button says its name, "Menu", as a word. */
-@media (max-width: 899px) {
-  :root[data-v="1"][data-script] .menu-button {
-    width: auto;
-    padding: 0 12px;
+  :root {
+    --step-a: clamp(30px, 0.76vw + 27px, 38px);
+    --step-b: clamp(26px, 0.38vw + 24.5px, 30px);
+    --step-ui: 16px;
+    --type-section: var(--step-ui);
+    --inside-gap: clamp(24px, 3.6vw, 52px);
+    /* The tile an object rests in: paper, about a fifth of its width round, one soft shadow. */
+    --tile: #fff;
+    --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 6px 16px -6px rgb(0 0 0 / 0.22);
   }
-  :root[data-v="1"] .menu-button svg {
-    display: none;
+  :root[data-lights="on"]:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    --tile: #26262b;
+    --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
   }
-  :root[data-v="1"] .menu-button .sr-only {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    clip-path: none;
-    white-space: nowrap;
+  .opening__line {
+    font-size: var(--type-heading);
+    line-height: 1.18;
+    letter-spacing: -0.008em;
+  }
+  .plate__name {
+    font-size: var(--type-opening);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- Section titles: the word at the interface step beside its drawn glyph ---- */
+
+  body .section-heading {
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
     font-size: var(--type-ui);
     font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0;
   }
-}
+  body .section-heading__mark {
+    align-self: center;
+    width: 26px;
+    height: 20px;
+  }
 
-/* ---- Work and Things I make: words on columns 1 to 5, the field on 6 to 12 ---- */
+  /* ---- Opening ---- */
 
-:root[data-v="1"] .plate {
-  align-items: start;
-}
-:root[data-v="1"] body .plate__text {
-  gap: 0;
-  padding: 0;
-}
-:root[data-v="1"] body .plate__text > :is(.plate__meta) {
-  margin-top: 8px;
-}
-:root[data-v="1"] body .plate__text > :is(.plate__line, .link__bar) {
-  margin-top: 18px;
-  max-width: 30ch;
-}
-:root[data-v="1"] body .plate__text > :is(.pics, .plate__unit) {
-  margin-top: 22px;
-}
-:root[data-v="1"] body .plate__text > :is(.plate__links, .plate__link, .flow-ctl, .city, div:last-child) {
-  margin-top: 18px;
-}
-@media (min-width: 1025px) {
-  :root[data-v="1"] body .gallery .plate .plate__text {
-    grid-column: 1 / 6;
-    grid-row: 1;
-    align-self: start;
-    padding-top: 4px;
+  /* The header is in flow, with no line, and scrolls away. */
+  .site-header::after {
+    display: none;
   }
-  :root[data-v="1"] body .gallery .plate .plate__pic {
-    grid-column: 6 / 13;
-    grid-row: 1;
-    align-self: start;
+
+  /* Under 900 px the menu button says its name, "Menu", as a word. */
+
+  /* ---- Work and Things I make: words on columns 1 to 5, the field on 6 to 12 ---- */
+
+  .plate {
+    align-items: start;
   }
-  /* Notes sit under the words, or under the field where the picture asks for them. */
-  :root[data-v="1"] body .gallery .plate .note {
-    grid-column: 1 / 6;
-    grid-row: 2;
-    margin: 0;
+  body .plate__text {
+    gap: 0;
+    padding: 0;
   }
-  :root[data-v="1"] body .gallery .plate :is(.note--c, .note--d) {
-    grid-column: 6 / 13;
+  body .plate__text > :is(.plate__meta) {
+    margin-top: 8px;
   }
-}
-@media (max-width: 1024px) {
-  :root[data-v="1"] body .gallery .plate .plate__text {
-    grid-row: 1;
-  }
-  :root[data-v="1"] body .gallery .plate .plate__pic {
-    grid-row: 2;
-  }
-  :root[data-v="1"] body .gallery .plate .note {
-    grid-row: 3;
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-}
-/* Narrower, every subject on the frame's left line: the name reads with its words, never tucked into the picture's
-   corner, and the field takes the column. */
-@media (max-width: 1024px) {
-  :root[data-v="1"] body .gallery .plate :is(.plate__pic, .plate__text, .plate__text > *) {
-    width: auto;
-    max-width: none;
-    margin-inline: 0;
-  }
-  :root[data-v="1"] body .gallery .plate .plate__text > .plate__line {
+  body .plate__text > :is(.plate__line, .link__bar) {
+    margin-top: 18px;
     max-width: 30ch;
   }
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate:not(.plate--a) .plate__name {
-    align-self: flex-start;
-    margin-top: 0;
-    padding: 0;
-    border-radius: 0;
-    background: none;
+  body .plate__text > :is(.pics, .plate__unit) {
+    margin-top: 22px;
   }
-}
+  body .plate__text > :is(.plate__links, .plate__link, .flow-ctl, .city, div:last-child) {
+    margin-top: 18px;
+  }
+  @media (min-width: 1025px) {
+    body .gallery .plate .plate__text {
+      grid-column: 1 / 6;
+      grid-row: 1;
+      align-self: start;
+      padding-top: 4px;
+    }
+    body .gallery .plate .plate__pic {
+      grid-column: 6 / 13;
+      grid-row: 1;
+      align-self: start;
+    }
+    /* Notes sit under the words, or under the field where the picture asks for them. */
+    body .gallery .plate .note {
+      grid-column: 1 / 6;
+      grid-row: 2;
+      margin: 0;
+    }
+    body .gallery .plate :is(.note--c, .note--d) {
+      grid-column: 6 / 13;
+    }
+  }
+  @media (max-width: 1024px) {
+    body .gallery .plate .plate__text {
+      grid-row: 1;
+    }
+    body .gallery .plate .plate__pic {
+      grid-row: 2;
+    }
+    body .gallery .plate .note {
+      grid-row: 3;
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+  }
+  /* Narrower, every subject on the frame's left line: the name reads with its words, never tucked into the picture's
+   corner, and the field takes the column. */
+  @media (max-width: 1024px) {
+    body .gallery .plate :is(.plate__pic, .plate__text, .plate__text > *) {
+      width: auto;
+      max-width: none;
+      margin-inline: 0;
+    }
+    body .gallery .plate .plate__text > .plate__line {
+      max-width: 30ch;
+    }
+  }
+  @media (max-width: 720px) {
+    body .plate:not(.plate--a) .plate__name {
+      align-self: flex-start;
+      margin-top: 0;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+  }
 
-/* Things I make's title on the frame's left line, like every section's. */
-:root[data-v="1"] body .things .section-heading {
-  margin-left: 0;
-}
+  /* Things I make's title on the frame's left line, like every section's. */
+  body .things .section-heading {
+    margin-left: 0;
+  }
 
-/* Notes: no coloured rule; the title, then its words on the prose step. */
-:root[data-v="1"] body .note {
-  padding-left: 0;
-}
-:root[data-v="1"] body .note::before {
-  content: none;
-}
-:root[data-v="1"] body .note p {
-  font-family: var(--serif);
-  font-size: var(--type-prose);
-  line-height: 1.5;
-}
+  /* Notes: no coloured rule; the title, then its words on the prose step. */
+  body .note {
+    padding-left: 0;
+  }
+  body .note::before {
+    content: none;
+  }
+  body .note p {
+    font-family: var(--serif);
+    font-size: var(--type-prose);
+    line-height: 1.5;
+  }
 
-/* Two inks in the figures: each comparison's title in ink, its words and values in the prose grey on their own lines. */
-:root[data-v="1"] body .pics {
-  display: grid;
-  gap: 16px;
-}
-:root[data-v="1"] body .unit-block__title {
-  font-weight: 500;
-}
+  /* Two inks in the figures: each comparison's title in ink, its words and values in the prose grey on their own lines. */
+  body .pics {
+    display: grid;
+    gap: 16px;
+  }
 
-/* ---- Each field: one radius, no border, no shadow; its parts build from --a ---- */
+  /* ---- Each field: one radius, no border, no shadow; its parts build from --a ---- */
 
-:root[data-v="1"] body :is(.plate__pic, .field, .next-panel) {
-  border-radius: var(--r-small);
-}
-:root[data-v="1"] body .plate__pic {
-  --t: clamp(0, calc(var(--a, 1) / 0.3), 1);
-  --k1v: clamp(0, calc((var(--a, 1) - 0.12) / 0.62), 1);
-  --k2v: clamp(0, calc((var(--a, 1) - 0.45) / 0.4), 1);
-  --k3v: clamp(0, calc((var(--a, 1) - 0.7) / 0.3), 1);
-}
-/* The object drops in with a small turn (its contact shadow, below, replaces round 3's paper tile). */
-:root[data-v="1"] body .plate__pic .handle::before {
-  content: "";
-  position: absolute;
-  inset: -9px;
-  z-index: -1;
-  border-radius: 22%;
-  background: var(--tile);
-  box-shadow: var(--tile-shadow);
-}
-:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] > .handle {
-  opacity: var(--k2v);
-  translate: 0 calc((1 - var(--k2v)) * -28px);
-  rotate: calc((1 - var(--k2v)) * -14deg);
-}
-/* Focused, the object's dark halo is drawn over its tile, so the white ring still stands out. */
-:root[data-v="1"] body .plate__pic .handle:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 7px #111113;
-}
-/* Every object's tile sits clear of its field's edges. */
-:root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
-  top: clamp(20px, var(--y, 14px), calc(100% - 82px));
-  left: clamp(20px, var(--x, calc(100% - 74px)), calc(100% - 82px));
-}
-/* One grammar for every field's build, so each frame on the way reads as a calm picture: the field itself stays put
+  body :is(.plate__pic, .field, .next-panel) {
+    border-radius: var(--r-small);
+  }
+  body .plate__pic {
+    --t: clamp(0, calc(var(--a, 1) / 0.3), 1);
+    --k2v: clamp(0, calc((var(--a, 1) - 0.45) / 0.4), 1);
+  }
+  /* The object drops in with a small turn (its contact shadow, below, replaces round 3's paper tile). */
+  body .plate__pic .handle::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    z-index: -1;
+    border-radius: 22%;
+    background: var(--tile);
+    box-shadow: var(--tile-shadow);
+  }
+  body .plate__pic[data-asm-state="assembling"] > .handle {
+    opacity: var(--k2v);
+    translate: 0 calc((1 - var(--k2v)) * -28px);
+    rotate: calc((1 - var(--k2v)) * -14deg);
+  }
+  /* Focused, the object's dark halo is drawn over its tile, so the white ring still stands out. */
+  body .plate__pic .handle:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px #111113;
+  }
+  /* Every object's tile sits clear of its field's edges. */
+  body .plate__pic > .handle:not([aria-expanded="true"]) {
+    top: clamp(20px, var(--y, 14px), calc(100% - 82px));
+    left: clamp(20px, var(--x, calc(100% - 74px)), calc(100% - 82px));
+  }
+  /* One grammar for every field's build, so each frame on the way reads as a calm picture: the field itself stays put
    at its own size (Take D's whole-picture clips, fades and turns are off), and the stand-ins Take D drew while a picture
    came together (BNP's project cells, Joveen's loading skeleton, Optegra's fog, Threshold's slices and sun, Flowtime's
    dark sweep) give way to the real parts arriving at their own size and place. */
-:root[data-v="1"] body .plate__pic {
-  container-type: inline-size;
-}
-:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] {
-  clip-path: none;
-  opacity: 1;
-  transform: none;
-}
-:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] :is(.asm-cells, .jl, .opt-fog, .asm-sun, .thr-slices, .asm-sweep) {
-  display: none;
-}
-/* The screen rises from below the field's bottom edge, at its final size and inset, cropped by the edge (a field is
-   never taller than 90% of its width). */
-:root[data-v="1"] body .plate__pic[data-asm-state="assembling"] .plate__shot {
-  visibility: visible;
-  translate: 0 calc((1 - var(--k1v)) * 90cqw);
-}
-:root[data-v="1"] body .plate__pic--threshold[data-asm-state="assembling"] .plate__shot {
-  visibility: visible;
-}
-/* ---- On the ground: no panel. Each picture's one thing sits straight on the page, with its own contact shadow; with no
+  body .plate__pic {
+    container-type: inline-size;
+  }
+  body .plate__pic[data-asm-state="assembling"] {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* ---- On the ground: no panel. Each picture's one thing sits straight on the page, with its own contact shadow; with no
    panel, the panel's pointer light goes too (an object carries its own, as BNP Paribas's sheet does) ---- */
 
-:root[data-v="1"] body .plate__pic {
-  --air: none;
-  --cast: rgb(0 0 0 / 0.18);
-  --glow: rgb(255 255 255 / 0.35);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--ink);
-}
-:root[data-v="1"] body .plate__pic::before,
-:root[data-v="1"] body .plate__pic::after {
-  content: none;
-}
-
-/* Words drawn for a field's colour take the page's ink on the ground. */
-:root[data-v="1"] body .plate__pic :is(.readout-mark, .jt) {
-  color: inherit;
-}
-
-/* ---- Things I make's other projects: rows held by space, a small framed thumbnail ---- */
-
-:root[data-v="1"] body .things__rows {
-  gap: 6px;
-  margin-top: 0;
-}
-:root[data-v="1"] body .things .plate--f {
-  margin-bottom: 40px;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .things .plate--f {
-    margin-bottom: 20px;
+  body .plate__pic {
+    --air: none;
+    --cast: rgb(0 0 0 / 0.18);
+    --glow: rgb(255 255 255 / 0.35);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
   }
-}
-:root[data-v="1"] body .things__rows .row {
-  grid-template-columns: 56px minmax(0, 3.6fr) minmax(0, 7fr) 5em;
-  padding: 10px 0;
-  border: 0;
-  background: none;
-}
-:root[data-v="1"] body .things__rows .row__thumb {
-  width: 56px;
-  height: 40px;
-  border: 0;
-  border-radius: var(--r-small);
-  box-shadow: var(--raised);
-}
-:root[data-v="1"] body .things__rows .row__name {
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-}
-:root[data-v="1"] body .things__rows :is(.row__line, .row__meta) {
-  font-size: var(--type-ui);
-}
-:root[data-v="1"] body .things__rows .row__meta {
-  justify-self: end;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .things__rows .row {
-    grid-template-columns: 56px minmax(0, 1fr) auto;
+  body .plate__pic::before,
+  body .plate__pic::after {
+    content: none;
   }
-  :root[data-v="1"] body .things__rows .row__line {
-    grid-column: 2 / -1;
+
+  /* ---- Things I make's other projects: rows held by space, a small framed thumbnail ---- */
+
+  body .things__rows {
+    gap: 6px;
+    margin-top: 0;
   }
-}
-
-/* ---- The Role story's scenes follow the field switch ---- */
-
-:root[data-v="1"] .essay :is(.field--bnp, .field--joveen, .field--optegra) {
-  --fi: var(--ink);
-  --fi2: var(--prose);
-  --panel-ink: var(--ink);
-  --solid: var(--ink);
-  --soft: color-mix(in srgb, var(--ink) 62%, var(--field));
-}
-:root[data-v="1"] .essay .field--bnp {
-  --field: light-dark(#d6ebe1, #13281f);
-  --hi: var(--ink);
-}
-:root[data-v="1"] .essay .field--joveen {
-  --field: light-dark(#e2e2e5, #1e1e23);
-  --hi: var(--cobalt);
-}
-:root[data-v="1"] .essay .field--optegra {
-  --field: light-dark(#d3e4e5, #11292c);
-  --hi: light-dark(#07535b, #7fe3d8);
-}
-
-/* The visit's receipt is on the visitor's pass (guest-pass.css); its line is the baseline's alone. */
-:root[data-v="1"] .receipt {
-  display: none;
-}
-
-/* ---- Threshold's notes at 1440: each on the top of its own note, the title sitting on its body ---- */
-
-@media (min-width: 1025px) {
-  :root[data-v="1"] body .note--d {
-    grid-template-rows: auto 1fr;
-    align-items: start;
+  body .things .plate--f {
+    margin-bottom: 40px;
   }
-}
+  @media (max-width: 720px) {
+    body .things .plate--f {
+      margin-bottom: 20px;
+    }
+  }
+  body .things__rows .row {
+    grid-template-columns: 56px minmax(0, 3.6fr) minmax(0, 7fr) 5em;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+  }
+  body .things__rows .row__thumb {
+    width: 56px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--r-small);
+    box-shadow: var(--raised);
+  }
+  body .things__rows .row__name {
+    font-family: var(--sans);
+    font-size: var(--type-ui);
+    font-weight: 500;
+  }
+  body .things__rows :is(.row__line, .row__meta) {
+    font-size: var(--type-ui);
+  }
+  body .things__rows .row__meta {
+    justify-self: end;
+  }
+  @media (max-width: 720px) {
+    body .things__rows .row {
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+    }
+    body .things__rows .row__line {
+      grid-column: 2 / -1;
+    }
+  }
 
-/* ---- The pass hangs from above, with no rule across the column ---- */
+  /* ---- The Role story's scenes follow the field switch ---- */
 
-:root[data-v="1"] .pass-rail {
-  border-top: 0;
-}
+  .essay :is(.field--bnp, .field--joveen, .field--optegra) {
+    --fi: var(--ink);
+    --panel-ink: var(--ink);
+    --solid: var(--ink);
+    --soft: color-mix(in srgb, var(--ink) 62%, var(--field));
+  }
+  .essay .field--bnp {
+    --field: light-dark(#d6ebe1, #13281f);
+    --hi: var(--ink);
+  }
+  .essay .field--joveen {
+    --field: light-dark(#e2e2e5, #1e1e23);
+    --hi: var(--cobalt);
+  }
+  .essay .field--optegra {
+    --field: light-dark(#d3e4e5, #11292c);
+    --hi: light-dark(#07535b, #7fe3d8);
+  }
 
-/* ---- Focus rings that hold 3:1 on every field ---- */
+  /* ---- Threshold's notes at 1440: each on the top of its own note, the title sitting on its body ---- */
 
-/* New event keeps its own near-black ring and gains a second, in the page's ink, between it and the button, so one of
+  @media (min-width: 1025px) {
+    body .note--d {
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+  }
+
+  /* ---- The pass hangs from above, with no rule across the column ---- */
+
+  .pass-rail {
+    border-top: 0;
+  }
+
+  /* ---- Focus rings that hold 3:1 on every field ---- */
+
+  /* New event keeps its own near-black ring and gains a second, in the page's ink, between it and the button, so one of
    the two stands out on a pale field and a full one, in light and dark. */
-:root[data-v="1"] body .key--field:focus-visible {
-  box-shadow: 0 0 0 3px var(--ink);
-}
+  body .key--field:focus-visible {
+    box-shadow: 0 0 0 3px var(--ink);
+  }
 
-/* ======== Pale fields, the quieting pass (run 9) ======== */
+  /* ======== Pale fields, the quieting pass (run 9) ======== */
 
-/*
+  /*
  * Nothing on the page shouts: each field holds its object tile and one main thing, the figures read as words, every
  * control is the same quiet hairline, the ground keeps to two weights, and cobalt is only links and focus.
  */
 
-/* ---- One rhythm: sections apart, subjects apart, a subject's own parts close ---- */
+  /* ---- One rhythm: sections apart, subjects apart, a subject's own parts close ---- */
 
-:root[data-v="1"] {
-  --subject-gap: calc(var(--section-gap) / 2 - 4px);
-  --inside-gap: clamp(20px, 2vw, 28px);
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] {
-    --section-gap: 96px;
+  :root {
+    --subject-gap: calc(var(--section-gap) / 2 - 4px);
+    --inside-gap: clamp(20px, 2vw, 28px);
   }
-}
-:root[data-v="1"] body :is(.plate, .hold) {
-  row-gap: var(--inside-gap);
-  margin-bottom: var(--subject-gap);
-}
-:root[data-v="1"] body .things .plate--f {
-  margin-bottom: calc(var(--subject-gap) - 12px);
-}
-:root[data-v="1"] body .gallery .frame > :is(.plate, .hold):last-child {
-  margin-bottom: 0;
-}
+  @media (max-width: 720px) {
+    :root {
+      --section-gap: 96px;
+    }
+  }
+  body :is(.plate, .hold) {
+    row-gap: var(--inside-gap);
+    margin-bottom: var(--subject-gap);
+  }
+  body .things .plate--f {
+    margin-bottom: calc(var(--subject-gap) - 12px);
+  }
+  body .gallery .frame > :is(.plate, .hold):last-child {
+    margin-bottom: 0;
+  }
 
-/* ---- One focal point per field: the tile and one main thing, with generous margin ---- */
+  /* ---- One focal point per field: the tile and one main thing, with generous margin ---- */
 
-/* The brass object rests on the ground beside its picture's object, like a thing on the same desk: about 46 px at 1440
+  /* The brass object rests on the ground beside its picture's object, like a thing on the same desk: about 46 px at 1440
    and 44 on a phone, with its own contact shadow and no tile. Its button is its tap area. */
-:root[data-v="1"] {
-  --tile-size: 46px;
-  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px -6px rgb(0 0 0 / 0.18);
-}
-:root[data-v="1"][data-lights="on"]:not([data-theme="light"]),
-:root[data-v="1"][data-theme="dark"] {
-  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -6px rgb(0 0 0 / 0.5);
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] {
-    --tile-size: 44px;
+  :root {
+    --tile-size: 46px;
+    --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px -6px rgb(0 0 0 / 0.18);
   }
-}
-:root[data-v="1"] body .plate__pic > .handle {
-  width: var(--tile-size);
-  height: var(--tile-size);
-}
-:root[data-v="1"] body .plate__pic > .handle::before {
-  inset: auto 8% -5px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0));
-  box-shadow: none;
-}
-:root[data-v="1"] body .plate__pic > .handle .handle__obj {
-  inset: 0;
-}
-:root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
-  top: clamp(16px, var(--y, 14px), calc(100% - var(--tile-size) - 16px));
-  left: clamp(16px, var(--x, calc(100% - 74px)), calc(100% - var(--tile-size) - 16px));
-}
-/* Every tile rests in its field's bottom right corner, clear of the one thing the field shows. */
-:root[data-v="1"] body .plate__pic > .handle:not([aria-expanded="true"]) {
-  --x: 100% !important;
-  --y: 100% !important;
-}
-
-/* Fields are shorter: each holds one thing. */
-:root[data-v="1"] body .plate .plate__pic {
-  aspect-ratio: 16 / 9.5;
-}
-:root[data-v="1"] body :is(.plate--d, .plate--e, .plate--f) .plate__pic {
-  aspect-ratio: 16 / 8;
-  margin: 0;
-}
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate .plate__pic {
-    aspect-ratio: 4 / 3;
+  :root[data-lights="on"]:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -6px rgb(0 0 0 / 0.5);
   }
-  :root[data-v="1"] body :is(.plate--d, .plate--e, .plate--f) .plate__pic {
-    aspect-ratio: 4 / 2.7;
+  @media (max-width: 720px) {
+    :root {
+      --tile-size: 44px;
+    }
   }
-}
+  body .plate__pic > .handle {
+    width: var(--tile-size);
+    height: var(--tile-size);
+  }
+  body .plate__pic > .handle::before {
+    inset: auto 8% -5px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0));
+    box-shadow: none;
+  }
+  body .plate__pic > .handle:not([aria-expanded="true"]) {
+    top: clamp(16px, var(--y, 14px), calc(100% - var(--tile-size) - 16px));
+    left: clamp(16px, var(--x, calc(100% - 74px)), calc(100% - var(--tile-size) - 16px));
+  }
+  /* Every tile rests in its field's bottom right corner, clear of the one thing the field shows. */
+  body .plate__pic > .handle:not([aria-expanded="true"]) {
+    --x: 100% !important;
+    --y: 100% !important;
+  }
 
-:root[data-v="1"] body .plate__pic .jt {
-  inset: auto auto 6% 5%;
-  color: inherit;
-}
-:root[data-v="1"] body .plate__pic .jt::after {
-  content: none;
-}
-:root[data-v="1"] body .plate__pic .jt__v {
-  position: static;
-  display: block;
-  font-weight: 500;
-  transform: none;
-}
+  /* Fields are shorter: each holds one thing. */
+  body .plate .plate__pic {
+    aspect-ratio: 16 / 9.5;
+  }
+  body :is(.plate--d, .plate--e, .plate--f) .plate__pic {
+    aspect-ratio: 16 / 8;
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    body .plate .plate__pic {
+      aspect-ratio: 4 / 3;
+    }
+    body :is(.plate--d, .plate--e, .plate--f) .plate__pic {
+      aspect-ratio: 4 / 2.7;
+    }
+  }
 
-/* ---- The figures read as words: the title in ink, then each side on its own line ---- */
+  /* ---- The figures read as words: the title in ink, then each side on its own line ---- */
 
-:root[data-v="1"] body [data-home] :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
-  display: none;
-}
-:root[data-v="1"] body [data-home] .pics__pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
-}
-:root[data-v="1"] body [data-home] .pics__one {
-  display: block;
-}
-:root[data-v="1"] body [data-home] :is(.pics__one, .iris-fig__v) :is(span, b) {
-  color: var(--prose);
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 400;
-  line-height: 1.45;
-}
-:root[data-v="1"] body :is([data-home], [data-role-story], [data-work-archive]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
-  color: var(--prose);
-}
-:root[data-v="1"] body [data-home] :is(.pics__one, .iris-fig__v) b {
-  font-weight: 500;
-}
-:root[data-v="1"] body [data-home] .iris-fig {
-  grid-template-columns: minmax(0, 1fr);
-}
-:root[data-v="1"] body [data-home] .iris-fig .unit-block__title {
-  margin-bottom: 0;
-}
-:root[data-v="1"] body [data-home] .unit-block__title {
-  margin-bottom: 2px;
-  color: var(--ink);
-  font-size: var(--type-ui);
-  font-weight: 500;
-}
-:root[data-v="1"] body [data-home] .pics {
-  gap: 14px;
-}
+  body [data-home] :is(.pics, .plate__unit) :is(.cal, .clock, .lap, .iris) {
+    display: none;
+  }
+  body :is([data-home], [data-role-story], [data-work-archive]) :is(.iris-fig__v span, .route-chip):not(.plate__pic *, .field *) {
+    color: var(--prose);
+  }
+  body [data-home] .pics {
+    gap: 14px;
+  }
 
-/* ---- One quiet control style: a hairline at the interface step, 34 px tall, a 44 px tap area ---- */
+  /* ---- One quiet control style: a hairline at the interface step, 34 px tall, a 44 px tap area ---- */
 
-:root[data-v="1"] body :is(.plate__again, .key, .copy-button, .flag-switch, .route-chip) {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--hair);
-  border-radius: var(--r-small);
-  background: none;
-  color: var(--ink);
-  font: 500 var(--type-ui) / 1.2 var(--sans);
-  box-shadow: none;
-}
-:root[data-v="1"] body :is(.plate__again, .key, .copy-button, .flag-switch)::before {
-  content: "";
-  position: absolute;
-  inset: -6px 0;
-}
-:root[data-v="1"] body .copy-button[data-copied] {
-  background: none;
-  color: var(--ink);
-}
-/* Threshold's Copy link stands on its copper field, which is copper by night too: there it takes the field's own ink,
+  body :is(.plate__again, .key, .copy-button, .flag-switch, .route-chip) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-small);
+    background: none;
+    color: var(--ink);
+    font: 500 var(--type-ui) / 1.2 var(--sans);
+    box-shadow: none;
+  }
+  body :is(.plate__again, .key, .copy-button, .flag-switch)::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+  body .copy-button[data-copied] {
+    background: none;
+    color: var(--ink);
+  }
+  /* Threshold's Copy link stands on its copper field, which is copper by night too: there it takes the field's own ink,
    as Open this scenario does beside it (run 34; the page's light ink was 2.45:1 on the copper). */
-:root[data-v="1"] body .essay .tlink .copy-button {
-  color: light-dark(var(--ink), #1a1714);
-}
-/* The flag toggle shrinks to the controls' height; on, its track is ink, not cobalt. */
-:root[data-v="1"] body .flag-switch {
-  padding-left: 8px;
-}
-:root[data-v="1"] body .flag-switch__track {
-  width: 28px;
-  height: 16px;
-  background: color-mix(in srgb, var(--ink) 38%, var(--page));
-}
-:root[data-v="1"] body .flag-switch__knob {
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-}
-:root[data-v="1"] body .flag-switch[aria-checked="true"] .flag-switch__track {
-  background: var(--ink);
-}
-:root[data-v="1"] body .flag-switch[aria-checked="true"] .flag-switch__knob {
-  transform: translateX(12px);
-}
-/* New event sits on its field: the same hairline, in the field's own ink. */
-:root[data-v="1"] body .key--field {
-  border-color: color-mix(in srgb, currentColor 40%, transparent);
-  background: none;
-  color: inherit;
-}
-
-/* Threshold's link reads in the interface face at the small step, in grey. */
-:root[data-v="1"] body .link__url {
-  font-family: var(--sans);
-  font-size: var(--type-small);
-}
-
-/* ---- Fewer things asking for attention ---- */
-
-/* Two weights on the ground, 400 and 500; subject names keep theirs. */
-:root[data-v="1"] body :is([data-home], [data-role-story], [data-work-archive]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *, .path__pin *) {
-  font-weight: 500;
-}
-
-/* Story links at the interface step. */
-:root[data-v="1"] body .plate__link {
-  font-size: var(--type-ui);
-  font-weight: 500;
-}
-
-/* Section glyphs: no cobalt line under them. */
-:root[data-v="1"] .section-heading__mark::after {
-  content: none;
-}
-
-/* The pass on a phone: about 70% of the column, still hanging, still swinging in. */
-@media (max-width: 720px) {
-  :root[data-v="1"] .opening__rail .pass {
-    --card: min(264px, calc((100vw - 80px) * 0.7));
+  body .essay .tlink .copy-button {
+    color: light-dark(var(--ink), #1a1714);
   }
-  :root[data-v="1"] .opening__rail {
-    min-height: 300px;
+  /* The flag toggle shrinks to the controls' height; on, its track is ink, not cobalt. */
+  body .flag-switch {
+    padding-left: 8px;
   }
-}
+  body .flag-switch__track {
+    width: 28px;
+    height: 16px;
+    background: color-mix(in srgb, var(--ink) 38%, var(--page));
+  }
+  body .flag-switch__knob {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+  }
+  body .flag-switch[aria-checked="true"] .flag-switch__track {
+    background: var(--ink);
+  }
+  body .flag-switch[aria-checked="true"] .flag-switch__knob {
+    transform: translateX(12px);
+  }
+  /* New event sits on its field: the same hairline, in the field's own ink. */
+  body .key--field {
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    background: none;
+    color: inherit;
+  }
 
-/* The opening paints whole: only the pass swings in (`data-arrive="pass"`; `?arrive=1` shows the old arrival). */
-:root[data-v="1"][data-arrive="pass"] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__support, .opening__actions) {
-  animation: none;
-}
+  /* ---- Fewer things asking for attention ---- */
 
-/* The Role story's pass on a phone: its 3D card hangs further than the printed one it measures (it bleeds below the
+  /* Two weights on the ground, 400 and 500; subject names keep theirs. */
+  body :is([data-home], [data-role-story], [data-work-archive]) :is(b, strong, .flow__label, .otc__k):not(.plate__pic *, .field *, .next-panel *, .pass *, .path__pin *) {
+    font-weight: 500;
+  }
+
+  /* Story links at the interface step. */
+  body .plate__link {
+    font-size: var(--type-ui);
+    font-weight: 500;
+  }
+
+  /* Section glyphs: no cobalt line under them. */
+  .section-heading__mark::after {
+    content: none;
+  }
+
+  /* The pass on a phone: about 70% of the column, still hanging, still swinging in. */
+  @media (max-width: 720px) {
+    .opening__rail .pass {
+      --card: min(264px, calc((100vw - 80px) * 0.7));
+    }
+    .opening__rail {
+      min-height: 300px;
+    }
+  }
+
+  /* The opening paints whole: only the pass swings in (`data-arrive="pass"`; `?arrive=1` shows the old arrival). */
+  :root[data-arrive="pass"] :is(.site-header::after, .site-header__name, .site-header__tools, .greeting, .opening__word, .opening__support, .opening__actions) {
+    animation: none;
+  }
+
+  /* The Role story's pass on a phone: its 3D card hangs further than the printed one it measures (it bleeds below the
    rail), so the first chapter keeps clear of it; the rail ends with room under the card. */
-@media (max-width: 719.98px) {
-  :root[data-v="1"] .story-open__rail.pass-rail {
-    padding-bottom: 72px;
-  }
-}
 
-/* ======== Pale fields, the last loud parts (run 10) ======== */
-
-/* ---- Joveen: the field's one caption, its page-load figure with its own label, set like BNP's readout ---- */
-
-:root[data-v="1"] body .plate__pic .jt {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  font-size: var(--type-small);
-}
-:root[data-v="1"] body .plate__pic .jt__k {
-  font-weight: 500;
-  opacity: clamp(0, calc((var(--pl, 1) - 0.88) / 0.08), 1);
-}
-:root[data-v="1"] body .plate__pic .jt__v {
-  font-size: inherit;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---- Threshold's "Write it down first.": the pencil at the heading's start at the tile size, and the note only as
+  /* ---- Threshold's "Write it down first.": the pencil at the heading's start at the tile size, and the note only as
    tall as the words it shows (the written page takes its place when pressed, so nothing reserves room for it). ---- */
 
-:root[data-v="1"] body .wd > h4 {
-  padding-right: 0;
-  padding-left: calc(var(--tile-size) + 4px);
-}
-:root[data-v="1"] body .wd .pencil {
-  top: calc(var(--note-title-h, 24px) / 2 - var(--tile-size) / 2);
-  right: auto;
-  left: -6px;
-  width: var(--tile-size);
-  height: var(--tile-size);
-  padding: calc(var(--tile-size) * 0.14);
-}
-:root[data-v="1"] body .wd:not([data-written]) .writ__page,
-:root[data-v="1"] body .wd[data-written] .writ__said {
-  position: absolute;
-  inset: 0 0 auto;
-}
-:root[data-v="1"] body .writ {
-  position: relative;
-}
+  body .wd > h4 {
+    padding-right: 0;
+    padding-left: calc(var(--tile-size) + 4px);
+  }
+  body .wd .pencil {
+    top: calc(var(--note-title-h, 24px) / 2 - var(--tile-size) / 2);
+    right: auto;
+    left: -6px;
+    width: var(--tile-size);
+    height: var(--tile-size);
+    padding: calc(var(--tile-size) * 0.14);
+  }
+  body .wd:not([data-written]) .writ__page,
+  body .wd[data-written] .writ__said {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  body .writ {
+    position: relative;
+  }
 
-/* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
+  /* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
 
-@media (max-width: 719.98px) {
-  :root[data-v="1"] .story-open__rail.pass-rail .pass {
-    --card: min(264px, calc((100vw - 80px) * 0.7));
+  /* ---- The header under a visitor's own text spacing (WCAG 1.4.12): the greeting gives way (its words may wrap) and
+   "Menu" keeps its width, so nothing pushes the page sideways ---- */
+
+  .greeting {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .greeting__words,
+  .greeting__words > span {
+    min-width: 0;
+    white-space: normal;
+  }
+  .greeting__words > span {
+    align-self: center;
+  }
+
+  /* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its
+   input keeps its 44 px height for the tap) ---- */
+
+  body .flow__range::-webkit-slider-runnable-track {
+    height: 4px;
+  }
+  body .flow__range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+  body .flow__range::-moz-range-track {
+    height: 4px;
+  }
+  body .flow__range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
   }
 }
 
-/* ---- The header under a visitor's own text spacing (WCAG 1.4.12): the greeting gives way (its words may wrap) and
-   "Menu" keeps its width, so nothing pushes the page sideways ---- */
-
-:root[data-v="1"] .greeting {
-  min-width: 0;
-  flex-shrink: 1;
-}
-:root[data-v="1"] .greeting__words,
-:root[data-v="1"] .greeting__words > span {
-  min-width: 0;
-  white-space: normal;
-}
-:root[data-v="1"] .greeting__words > span {
-  align-self: center;
-}
-
-/* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its
-   input keeps its 44 px height for the tap) ---- */
-
-:root[data-v="1"] body .flow__range::-webkit-slider-runnable-track {
-  height: 4px;
-}
-:root[data-v="1"] body .flow__range::-webkit-slider-thumb {
-  width: 20px;
-  height: 20px;
-  margin-top: -8px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-}
-:root[data-v="1"] body .flow__range::-moz-range-track {
-  height: 4px;
-}
-:root[data-v="1"] body .flow__range::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-}
-
-/* A thing being posed to read its build (scroll-bake.ts) takes each pose at once. */
-[data-posing],
-[data-posing] * {
-  transition: none !important;
+@layer site {
+  /* A thing being posed to read its build (scroll-bake.ts) takes each pose at once. */
+  [data-posing],
+  [data-posing] * {
+    transition: none !important;
+  }
 }

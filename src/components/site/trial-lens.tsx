@@ -3,10 +3,30 @@
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
 import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
-import { BLURS, flip, focusAt, lensStart, letGo, letSwing, moveTo, PRINT, put, REST, resting, setStop, shownAt, step, STOPS, swingTo, take, type Lens, type Reach, type Stop } from "@/components/site/trial-lens-state";
+import {
+  BLURS,
+  flip,
+  focusAt,
+  lensStart,
+  letGo,
+  letSwing,
+  moveTo,
+  PRINT,
+  put,
+  REST,
+  resting,
+  setStop,
+  shownAt,
+  step,
+  STOPS,
+  swingTo,
+  take,
+  type Lens,
+  type Reach,
+  type Stop,
+} from "@/components/site/trial-lens-state";
 
 /** A press that moves less than this, in px, is a press. */
 const PRESS = 5;
@@ -41,7 +61,25 @@ type Rates = Record<Stop, { rate: number; words: string }>;
  * As the picture turns over, the lens is lifted clear, the print turns under it, and it is set down on the results, which
  * its glass then shows (trial-lens.css, from --rv).
  */
-export function TrialLens({ photo, described, subject, name, rates, lever, glass, art }: { photo: string; described: string; subject: string; name: string; rates: Rates; lever: { swing: number; after: number }; glass: number; art: LensArt }) {
+export function TrialLens({
+  photo,
+  described,
+  subject,
+  name,
+  rates,
+  lever,
+  glass,
+  art,
+}: {
+  photo: string;
+  described: string;
+  subject: string;
+  name: string;
+  rates: Rates;
+  lever: { swing: number; after: number };
+  glass: number;
+  art: LensArt;
+}) {
   const object = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
@@ -50,12 +88,11 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
   const [stop, shown] = useState<Stop>("after");
   /** Shows the lens where it is, and moves it on until it is at rest. */
   const go = useRef<() => void>(() => {});
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const here = object.current;
     const row = here?.closest<HTMLElement>("[data-engine]");
-    if (!here || !row || calmVariant() === 0) return;
+    if (!here || !row) return;
     const one = <T extends HTMLElement>(name: string) => here.querySelector<T>(name)!;
     const place = one(".tl__place");
     const grip = one(".tl__grip");
@@ -332,9 +369,6 @@ export function TrialLens({ photo, described, subject, name, rates, lever, glass
     lens.current = over ? flip(lens.current) : setStop(lens.current, to);
     go.current();
   };
-
-  // Outside the variant Optegra's screen shows, and the lens leaves the page.
-  if (variant === 0) return null;
   const hand = { onPointerDown: hold, onPointerMove: drag, onPointerUp: drop, onPointerCancel: drop, onClick: keep };
   return (
     <div ref={object} className="tl tl--front">

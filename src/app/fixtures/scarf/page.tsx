@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/home.css";
-import { GitHubCell, OffTheClockPanel } from "@/components/site/off-the-clock-cells";
+import { GitHubCell } from "@/components/site/off-the-clock-cells";
 import { GitHubScarf } from "@/components/site/github-scarf";
 import { ekit, NOW, TOTAL, year } from "@/app/fixtures/github-year";
 import type { ActivityDay, LatestRepositorySignal } from "@/integrations/types";
@@ -41,7 +41,7 @@ const cases: Record<string, Case> = {
 };
 
 /**
- * GitHub's year from fixture data, one case at a time (`?case=sunday&v=1`), with the page's own scroll: the development
+ * GitHub's year from fixture data, one case at a time (`?case=sunday`), with the page's own scroll: the development
  * server has no token for the real one. Like the other fixtures it exists only with BOARD_FIXTURES=1.
  */
 export default async function ScarfFixture({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
@@ -52,7 +52,13 @@ export default async function ScarfFixture({ searchParams }: { searchParams: Pro
   const { days = year, total = TOTAL, stale = false, making = ekit, saved = false } = shown;
   const now = NOW;
   const signals = {
-    github: { state: days.length ? ("live" as const) : ("unavailable" as const), activity: days, total, updatedAt: stale ? "2026-12-09T12:00:00.000Z" : now.toISOString(), href: "https://github.com/3ixas" },
+    github: {
+      state: days.length ? ("live" as const) : ("unavailable" as const),
+      activity: days,
+      total,
+      updatedAt: stale ? "2026-12-09T12:00:00.000Z" : now.toISOString(),
+      href: "https://github.com/3ixas",
+    },
     latest: { state: saved ? ("unavailable" as const) : ("live" as const), repository: making, updatedAt: now.toISOString() },
     now,
   };
@@ -67,7 +73,9 @@ export default async function ScarfFixture({ searchParams }: { searchParams: Pro
           </h2>
           <GitHubScarf {...signals} />
           <div className="frame">
-            <OffTheClockPanel training={null} book={null} film={null} history={null} year={<GitHubCell {...signals} />} />
+            <div className="otc">
+              <GitHubCell {...signals} />
+            </div>
           </div>
         </section>
         <div style={{ height: "100vh" }} />

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useCalmVariant } from "@/components/parts/calm";
 import { jarStart, read, restore, save, type Jar } from "@/components/site/jar-state";
 import { answerSaid } from "@/content/stretch/threshold-answer";
 
@@ -9,11 +8,9 @@ const SETTLES = 420;
 
 /**
  * Threshold's jar on the page (calm climb): jar-state.ts, kept for the visit. `reading` is the answer as it stands, and
- * `settled` the one the notes are counted to, which waits until the hand rests; only then is the answer said. `live` is
- * false until the variant is known, and stays so outside it.
+ * `settled` the one the notes are counted to, which waits until the hand rests; only then is the answer said.
  */
 export function useJar() {
-  const live = useCalmVariant() > 0;
   const [jar, setJar] = useState<Jar>(jarStart);
   const [settled, setSettled] = useState<Jar>(jarStart);
   const [said, setSaid] = useState("");
@@ -37,7 +34,6 @@ export function useJar() {
 
   // The visit's jar, as it was left.
   useEffect(() => {
-    if (!live) return;
     const frame = requestAnimationFrame(() => {
       let kept: string | null = null;
       try {
@@ -49,9 +45,9 @@ export function useJar() {
       setSettled(found);
     });
     return () => cancelAnimationFrame(frame);
-  }, [live]);
+  }, []);
 
   const reading = useMemo(() => read(jar), [jar]);
   const counted = useMemo(() => read(settled), [settled]);
-  return { live, jar, reading, counted, said, put };
+  return { jar, reading, counted, said, put };
 }

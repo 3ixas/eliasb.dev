@@ -3,7 +3,7 @@ import { caseObject, type CaseRowObject } from "@/components/site/case-rows";
 import { caseStudies } from "@/content/stretch/case-studies";
 
 /*
- * Argus Risk's decisions under the calm variant (calm climb, board 8, run 42), each beside its object in its own row:
+ * Argus Risk's decisions (calm climb, board 8, run 42), each beside its object in its own row:
  * the event tape with its replay head, TTE.PA's tag ageing next to its value, the adding-machine tape and the
  * reconciliation sheet. How it's built has the four services and the stream. Every word they show is the case study's
  * own or the site's Argus figure's (argus-provenance.ts); a word they need must be in the prose, or this fails to build.

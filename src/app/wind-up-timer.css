@@ -1,6 +1,6 @@
 /*
  * Calm climb, crafted objects: Flowtime's wind-up timer (src/components/site/wind-up-timer.tsx, its layers in
- * timer-layers.tsx and its back in wind-up-timer-parts.tsx). Only under the variant; elsewhere it is not shown and the
+ * timer-layers.tsx and its back in wind-up-timer-parts.tsx). Only; elsewhere it is not shown and the
  * baseline is `main` exactly. Enamel, brass, cream and print keep their colours in both themes; in the dark the shell's
  * edge takes a rim of light, so it stands off the ground.
  *
@@ -10,799 +10,794 @@
  * --u is one of the timer's units: the stand is 400 of them square, the shell 352 across.
  */
 
-/* Its words come first in the page, for reading aloud; off the variant its picture still shows before them. */
-:root:not([data-v="1"]) .plate--f > .plate__pic {
-  order: -1;
-}
-/* And its words are still drawn over its picture's shadow. */
-:where(:root:not([data-v="1"]) .plate--f > .plate__text > *) {
-  z-index: 1;
-}
-
-.wt,
-.wa__ride {
-  display: none;
-}
-
-:root[data-v="1"] body .plate__pic--flowtime :is(.plate__shot, .dial, .asm-sweep) {
-  display: none;
-}
-
-/* How long you focused stands beside the timer, with its answer. */
-:root[data-v="1"] body .plate--f .plate__text > .flow {
-  display: none;
-}
-
-/* Its words stand over the timer and not beside a picture, so they start on their row's own line. */
-:root[data-v="1"] body .things .plate--f .plate__text {
-  padding-top: 0;
-}
-
-/* ---- Its row: under its words and off centre, with room to rise more slowly than the page ---- */
-
-:root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-  --u: min(1.12px, 0.132vh);
-  --stand: calc(400 * var(--u));
-  /* Where the middle of the timer stands across its row. */
-  --stands-at: 66%;
-  /* Where its answer stands: beside it, its middle level with the dial's. */
-  --answers-at: 8.5%;
-  --answers-y: 0px;
-  --answers-wide: 340px;
-  --answers-tall: calc(364 * var(--u));
-  --answers-rest: center;
-  /* Room in its row under the timer, for an answer that stands there. */
-  --below: 0px;
-  /* How far it slips down its row as it builds. */
-  --room: 0px;
-  height: calc(var(--stand) + var(--below) + var(--room));
-  padding: 0;
-  perspective: none;
-  /* The line it opens along: its front parts come down and to the right. The axis it leans about lies across that. */
-  --along: 17deg;
-  --across: calc(var(--along) + 90deg);
-  --lean-x: -0.2924;
-  --lean-y: 0.9563;
-  --open-x: -226;
-  --open-y: 2;
-  --open-scale: 0.76;
-  --open-spread: 1;
-  --lit: 1;
-}
-:root[data-v="1"] body .things .plate--f .plate__pic--flowtime {
-  grid-row: 2;
-  grid-column: 1 / -1;
-}
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --room: 88vh;
-  }
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > :is(.turn__front, .under) {
-  position: absolute;
-  inset: 0 auto auto calc(var(--stands-at) - var(--stand) / 2);
-  width: var(--stand);
-  height: var(--stand);
-  container-type: inline-size;
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .turn__front {
-  cursor: pointer;
-  transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
-}
-/* Flat until it turns: the timer's own depth is drawn without perspective. */
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime:not([data-open]) > .turn__front {
-  transform: none;
-  backface-visibility: visible;
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .under {
-  transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
-}
-/* Pressed, the timer itself turns over; its button is the same press for the keyboard, ringed round the timer. */
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle:is([aria-expanded]) {
-  top: 0;
-  left: calc(var(--stands-at) - var(--stand) / 2) !important;
-  width: var(--stand);
-  height: var(--stand);
-  border-radius: 12px;
-  pointer-events: none;
-}
-/* Turned over, its cards stand out past the case, and the ring goes round them too. */
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
-  --around: 536px;
-  top: -6px;
-  left: calc(var(--stands-at) - var(--around) / 2) !important;
-  width: var(--around);
-  height: calc(var(--stand) + 12px);
-}
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::before,
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle::after,
-:root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle .handle__obj {
-  display: none;
-}
-
-:root[data-v="1"] .wt {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-@media (max-width: 1024px) {
-  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --answers-at: 0%;
-    --answers-wide: min(340px, var(--stands-at) - 206 * var(--u));
-    --open-x: -120;
-    --open-scale: 0.6;
-    --open-spread: 0.8;
-  }
-}
-/* On a phone it opens down the screen, which is the way there is room. */
-@media (max-width: 720px) {
-  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --u: min(0.86px, 0.22vw, 0.132vh);
-    --stands-at: 54%;
-    --below: 190px;
-    --answers-wide: 100%;
-    --answers-y: calc(var(--stand) + 20px);
-    --answers-tall: calc(var(--below) - 20px);
-    --answers-rest: start;
-    margin-top: 24px;
-    --along: 78deg;
-    --lean-x: -0.9781;
-    --lean-y: 0.2079;
-    --open-x: -8;
-    --open-y: 2;
-    --open-scale: 0.54;
-    --open-spread: 0.62;
-    --lit: -1;
-  }
-  /* Its cards go from one edge of the column to the other. */
-  :root[data-v="1"] body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
-    left: -8px !important;
-    width: calc(100% + 16px);
-  }
-}
-@media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :root[data-v="1"] body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --room: 70vh;
-  }
-}
-
-/* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run, and its
-   answer stands under it. */
-:root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
-  --stands-at: 54%;
-  --below: 190px;
-  --answers-at: 0%;
-  --answers-wide: min(340px, 100%);
-  --answers-y: calc(var(--stand) + 20px);
-  --answers-tall: calc(var(--below) - 20px);
-  --answers-rest: start;
-}
-@media (min-width: 721px) {
-  :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --answers-at: calc(54% - 176 * var(--u));
-    --open-x: -120;
-    --open-scale: 0.56;
-    --open-spread: 0.72;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :root[data-v="1"] body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
-    --room: 44vh;
-  }
-}
-
-/* ---- Its answer: the jar's sizes and spacing (jar.css), in the timer's colour ---- */
-
-:root[data-v="1"] .wa__ride {
-  position: absolute;
-  top: var(--answers-y);
-  left: var(--answers-at);
-  display: flex;
-  align-items: var(--answers-rest);
-  width: var(--answers-wide);
-  height: var(--answers-tall);
-}
-:root[data-v="1"] .plate__pic[data-open] .wa__ride {
-  opacity: calc(1 - var(--rv, 0) * 1.6);
-}
-:root[data-v="1"] .wa {
-  width: 100%;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-}
-:root[data-v="1"] .wa p {
-  margin: 0;
-  padding: 0;
-}
-:root[data-v="1"] .wa__label {
-  display: block;
-}
-:root[data-v="1"] .wa__set {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 6px;
-}
-/* The slider, drawn: its track, the minutes up to the thumb, and the thumb at the end of them. The range lies over it unseen. */
-:root[data-v="1"] .wa__slide {
-  --thumb-wide: 20px;
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-}
-:root[data-v="1"] .wa__slide .flow__range {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-:root[data-v="1"] .wa__slide span {
-  position: absolute;
-  display: block;
-}
-:root[data-v="1"] :is(.wa__track, .wa__fill) {
-  top: 20px;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
-  transform-origin: 0 50%;
-}
-:root[data-v="1"] .wa__run {
-  inset: 0 auto 0 0;
-  width: calc((100% - var(--thumb-wide)) * var(--at) + var(--thumb-wide) / 2);
-}
-:root[data-v="1"] .wa__slide .wa__fill {
-  background: #b0623c;
-}
-/* As long as the thumb's way from the left end, so that it starts there. */
-:root[data-v="1"] .wa__runner {
-  inset: 0 0 0 calc(var(--thumb-wide) / 2);
-}
-:root[data-v="1"] .wa__thumb {
-  top: calc(50% - var(--thumb-wide) / 2);
-  right: calc(var(--thumb-wide) / -2);
-  width: var(--thumb-wide);
-  height: var(--thumb-wide);
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-}
-:root[data-v="1"] .wa__slide:has(:focus-visible) .wa__thumb {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-:root[data-v="1"] .wa__focus {
-  /* As wide as its longest, so the slider keeps its length as it is drawn. */
-  min-width: 6.6em;
-  white-space: nowrap;
-}
-:root[data-v="1"] .wa__focus b {
-  margin-left: 0.2em;
-  color: var(--ink);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-:root[data-v="1"] .wa .wa__break {
-  margin-top: 14px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(28px, 2.9vw, 40px);
-  font-variant-numeric: lining-nums;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-}
-
-/* ---- The layers: each part a group in one space, each of its faces at its own height ---- */
-
-:root[data-v="1"] .wt :is(.wt__shake, .wt__turn, .wt__part, .wt__beats, .wt__slice) {
-  position: absolute;
-  inset: 0;
-}
-:root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice, .wt__at, .wt__turns) {
-  transform-style: preserve-3d;
-}
-/* Drawn once, at their full size, and only moved from then on: never drawn again as the timer steps back or leans. */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__turns) {
-    will-change: transform;
-  }
-}
-:root[data-v="1"] .wt :is(.wt__turn, .wt__part, .wt__beats) {
-  transform-origin: 50% 45.5%;
-}
-:root[data-v="1"] .wt__shake {
-  transform-origin: 50% 94%;
-}
-:root[data-v="1"] .wt__f {
-  position: absolute;
-  top: calc((182 - var(--r)) * var(--u));
-  left: calc((200 - var(--r)) * var(--u));
-  width: calc(var(--r) * 2 * var(--u));
-  height: calc(var(--r) * 2 * var(--u));
-  transform: translateZ(calc(var(--z) * var(--u)));
-  pointer-events: none;
-}
-:root[data-v="1"] .wt .wt__f > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-/* Its letters are shapes: they keep their layout as the part they are on leans and turns. */
-:root[data-v="1"] .wt__f text {
-  text-rendering: geometricPrecision;
-}
-:root[data-v="1"] .wt__defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-/* A cap lies along the axis the timer leans about, so its light runs the length of what is seen of it. */
-:root[data-v="1"] .wt .wt__cap {
-  transform: translateZ(calc(var(--z) * var(--u))) rotate(var(--across)) scaleX(var(--lit));
-}
-:root[data-v="1"] .wt__flute {
-  fill: none;
-  stroke: #140c02;
-  stroke-opacity: 0.6;
-  stroke-width: 1.1;
-}
-:root[data-v="1"] .wt .wt__foot {
-  top: calc(312 * var(--u));
-  left: calc(80 * var(--u));
-  width: calc(240 * var(--u));
-  height: calc(68 * var(--u));
-}
-/* A wheel and its pinion, about their own arbor. */
-:root[data-v="1"] .wt__at {
-  position: absolute;
-  top: calc((182 + var(--y)) * var(--u));
-  left: calc((200 + var(--x)) * var(--u));
-}
-:root[data-v="1"] .wt__at .wt__f {
-  top: calc(var(--r) * -1 * var(--u));
-  left: calc(var(--r) * -1 * var(--u));
-}
-
-/* ---- Its shadow on the ground: one for it standing, one for it open ---- */
-
-:root[data-v="1"] .wt :is(.wt__stands, .wt__floats) {
-  position: absolute;
-  left: 50%;
-  pointer-events: none;
-  translate: -50% 0;
-}
-:root[data-v="1"] .wt__stands {
-  top: calc(359 * var(--u));
-  width: calc(324 * var(--u));
-  height: calc(44 * var(--u));
-  background:
-    radial-gradient(closest-side, light-dark(rgb(26 18 8 / 0.62), rgb(0 0 0 / 0.85)), transparent) 50% 46% / 78% 34% no-repeat,
-    radial-gradient(closest-side, light-dark(rgb(20 14 6 / 0.3), rgb(0 0 0 / 0.7)), transparent) 60% 50% / 100% 100% no-repeat;
-}
-:root[data-v="1"] .wt__floats {
-  top: calc(372 * var(--u));
-  width: calc(760 * var(--u));
-  height: calc(74 * var(--u));
-  margin-left: calc(var(--open-x) * var(--u));
-  background: radial-gradient(closest-side, light-dark(rgb(20 14 6 / 0.17), rgb(0 0 0 / 0.5)), transparent);
-  opacity: 0;
-}
-
-/* ---- The shell's edge: a hair of light where the enamel turns over, a full rim of it in the dark ---- */
-
-:root[data-v="1"] .wt__rim-lit {
-  stop-color: light-dark(rgb(255 236 218 / 0.5), rgb(255 238 222 / 0.85));
-}
-:root[data-v="1"] .wt__rim-mid {
-  stop-color: light-dark(rgb(255 236 218 / 0.08), rgb(255 226 200 / 0.34));
-}
-:root[data-v="1"] .wt__rim-low {
-  stop-color: light-dark(rgb(255 226 200 / 0.22), rgb(255 222 192 / 0.6));
-}
-/* The back's own shell keeps the shadow it stands on. */
-:root[data-v="1"] .wt__cast {
-  fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
-}
-:root[data-v="1"] .wt__contact {
-  fill: light-dark(rgb(26 18 8), #000);
-  opacity: 0.55;
-}
-:root[data-v="1"] .wt__art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-:root[data-v="1"] .wt__stand {
-  position: absolute;
-  inset: 0;
-}
-
-/* ---- The movement's engraving ---- */
-
-:root[data-v="1"] .wt__cut {
-  fill: #2b2d31;
-  font-family: var(--serif);
-  font-size: 19px;
-  letter-spacing: 0.08em;
-}
-:root[data-v="1"] .wt__cut-lit {
-  fill: #fff;
-}
-
-/* ---- The brass: a knurled edge, then a polished lip down to the face. Turned metal holds its light in bands ---- */
-
-:root[data-v="1"] .wt :is(.wt__face, .wt__well, .wt__knurl, .wt__lip, .wt__crown, .wt__shade) {
-  border-radius: 50%;
-}
-:root[data-v="1"] .wt {
-  --brass: conic-gradient(
-    from 0deg,
-    #d8b25e 0deg,
-    #a77c2c 28deg,
-    #775415 58deg,
-    #b3893a 88deg,
-    #ecd08a 118deg,
-    #f6e2a4 136deg,
-    #c1953f 162deg,
-    #7c5818 200deg,
-    #6a4911 232deg,
-    #a97f2f 264deg,
-    #efd48f 292deg,
-    #fffbe4 316deg,
-    #f1d793 336deg,
-    #d8b25e 360deg
-  );
-}
-:root[data-v="1"] .wt .wt__knurl {
-  background:
-    radial-gradient(closest-side, transparent 93.4%, rgb(60 38 4 / 0.55) 94.4%, transparent 96%, transparent 98.4%, rgb(50 32 4 / 0.7) 100%),
-    repeating-conic-gradient(rgb(44 27 2 / 0.72) 0deg 0.75deg, rgb(44 27 2 / 0.1) 1.1deg 1.5deg, rgb(255 248 220 / 0.66) 1.7deg 2.1deg, rgb(255 248 220 / 0) 2.5deg),
-    var(--brass);
-  mask: radial-gradient(closest-side, transparent 92.6%, #000 92.9%);
-}
-:root[data-v="1"] .wt .wt__lip {
-  background:
-    radial-gradient(closest-side, transparent 93.6%, rgb(48 30 4 / 0.75) 94.2%, rgb(48 30 4 / 0) 96.4%, rgb(255 250 226 / 0.6) 97.6%, rgb(255 250 226 / 0) 99%, rgb(60 38 4 / 0.6) 100%),
-    var(--brass);
-  mask: radial-gradient(closest-side, transparent 93.7%, #000 94%);
-}
-
-/* ---- The face: cream enamel, domed, under the shade of its lip ---- */
-
-:root[data-v="1"] .wt__face {
-  background: radial-gradient(circle at 42% 38%, #fffdf6 0, #fbf6ea 42%, #f1e9d7 72%, #dfd3bb 100%);
-}
-:root[data-v="1"] .wt__print circle {
-  fill: none;
-  stroke: #2a211b;
-  rotate: -90deg;
-}
-:root[data-v="1"] .wt__print .wt__track {
-  stroke-width: 0.7;
-  stroke-opacity: 0.34;
-}
-:root[data-v="1"] .wt__print .wt__focus {
-  stroke: #b0623c;
-  stroke-width: 14.4;
-}
-:root[data-v="1"] .wt__print .wt__break,
-:root[data-v="1"] .wt[data-kind="break"] .wt__print .wt__focus {
-  stroke: #d9a283;
-}
-:root[data-v="1"] .wt__print .wt__break {
-  stroke-width: 7.6;
-}
-:root[data-v="1"] .wt__print text {
-  fill: #2a211b;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-variant-numeric: lining-nums;
-  font-weight: 500;
-}
-:root[data-v="1"] .wt__well {
-  box-shadow:
-    inset calc(3 * var(--u)) calc(7 * var(--u)) calc(9 * var(--u)) rgb(54 36 8 / 0.42),
-    inset 0 0 calc(2.4 * var(--u)) rgb(54 36 8 / 0.6),
-    inset calc(-3 * var(--u)) calc(-5 * var(--u)) calc(10 * var(--u)) rgb(255 252 238 / 0.55);
-}
-
-/* ---- The knob ---- */
-
-:root[data-v="1"] .wt__shade {
-  background: radial-gradient(closest-side, rgb(40 26 6 / 0.62) 66%, rgb(40 26 6 / 0.3) 82%, rgb(40 26 6 / 0));
-  translate: calc(4 * var(--u)) calc(9 * var(--u));
-}
-:root[data-v="1"] .wt__flutes {
-  stroke: #0c0806;
-  stroke-width: 2.6;
-}
-:root[data-v="1"] .wt__flutes--lit {
-  stroke: #94775f;
-  stroke-width: 1.5;
-}
-/* The light on it stays where it is while the knob turns under it. */
-:root[data-v="1"] .wt__crown {
-  background:
-    radial-gradient(closest-side, transparent 69%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0) 78%),
-    radial-gradient(circle at 37% 30%, rgb(255 240 226 / 0.5) 0, rgb(255 240 226 / 0.12) 16%, rgb(255 240 226 / 0) 34%),
-    conic-gradient(from -45deg, rgb(255 240 226 / 0.34), rgb(0 0 0 / 0) 70deg, rgb(0 0 0 / 0.5) 180deg, rgb(0 0 0 / 0) 290deg, rgb(255 240 226 / 0.34));
-}
-
-/* ---- The hand's hold on it: the whole dial ---- */
-
-:root[data-v="1"] .wt__grip {
-  position: absolute;
-  top: calc(35 * var(--u));
-  left: calc(53 * var(--u));
-  width: calc(294 * var(--u));
-  height: calc(294 * var(--u));
-  border-radius: 50%;
-  /* A finger moving up or down scrolls the page; one that sets off sideways winds the timer. */
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-}
-:root[data-v="1"] .wt__grip[data-held] {
-  cursor: grabbing;
-}
-/* The one cobalt ring, round the knob, in a band of the page's ground, which it holds 3:1 against in both themes. */
-:root[data-v="1"] .wt__grip:focus-visible {
-  outline: none;
-}
-:root[data-v="1"] .wt__grip:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: calc(99 * var(--u));
-  border-radius: 50%;
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 7px var(--page);
-}
-
-/* ---- The back: the base plate, its words stamped into the steel, two cards under the clip ---- */
-
-:root[data-v="1"] .wt--back {
-  height: 100%;
-  aspect-ratio: auto;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  line-height: 1.36;
-}
-:root[data-v="1"] .wt--back :where(p, dl, dt, dd) {
-  margin: 0;
-  padding: 0;
-}
-:root[data-v="1"] .wt__stamped {
-  position: absolute;
-  left: 50%;
-  color: #1c1713;
-  text-align: center;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.75);
-  translate: -50% 0;
-}
-:root[data-v="1"] .wt__stamped--h {
-  top: calc(64 * var(--u));
-  width: calc(206 * var(--u));
-  font-family: var(--serif);
-  font-size: max(16px, calc(19.4 * var(--u)));
-  line-height: 1.16;
-  text-wrap: balance;
-}
-:root[data-v="1"] .wt__stamped--mark {
-  top: calc(117 * var(--u));
-  left: calc(50% - 61 * var(--u));
-  width: 112px;
-}
-:root[data-v="1"] .wt__stamped--mark span {
-  white-space: nowrap;
-}
-:root[data-v="1"] .wt__cards {
-  position: absolute;
-  top: calc(117 * var(--u));
-  left: 50%;
-  display: flex;
-  align-items: flex-start;
-  gap: calc(8 * var(--u));
-  width: max-content;
-  translate: -50% 0;
-}
-:root[data-v="1"] .wt__card {
-  /* One minute on both cards' bars. */
-  --min: 4.6px;
-  box-sizing: border-box;
-  width: calc(46 * var(--min) + 32px);
-  padding: 22px 16px 14px;
-  border-radius: 2px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .3 0 0 0 0 .2 0 0 0 -2.4 1.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #fcf9f0, #f3ecdc);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0.5px 0.5px rgb(0 0 0 / 0.4), 1px 3px 4px rgb(30 22 8 / 0.24), 5px 14px 18px rgb(30 22 8 / 0.26);
-  color: #3d3129;
-  text-wrap: pretty;
-  rotate: -1.6deg;
-  transform-origin: 50% 0;
-}
-:root[data-v="1"] .wt__card + .wt__card {
-  rotate: 1.1deg;
-}
-:root[data-v="1"] .wt__name {
-  color: #1c1713;
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.3;
-}
-:root[data-v="1"] .wt__bar {
-  position: relative;
-  display: flex;
-  gap: 2px;
-  height: 12px;
-  margin: 9px 0 10px;
-}
-:root[data-v="1"] .wt__bar i {
-  width: calc(var(--focus) * var(--min) - 2px);
-  border-radius: 1px;
-  background: #b0623c;
-}
-:root[data-v="1"] .wt__bar i + i {
-  width: calc(var(--rest) * var(--min));
-  background: #d9a283;
-}
-/* Where a Pomodoro cuts the session off, in red pencil. */
-:root[data-v="1"] .wt__card--cut .wt__bar::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  bottom: -5px;
-  left: calc(var(--focus) * var(--min) - 2px);
-  width: 2px;
-  border-radius: 1px;
-  background: #a8231a;
-  rotate: 5deg;
-}
-:root[data-v="1"] .wt__card dl {
-  display: grid;
-  gap: 5px;
-}
-:root[data-v="1"] .wt__card :is(dt, dd) {
-  display: inline;
-  color: inherit;
-  font: inherit;
-  opacity: 1;
-}
-:root[data-v="1"] .wt__card dt {
-  color: #8a4020;
-  font-weight: 500;
-}
-/* The clip: one spring-steel bar across both cards, held by a screw at each end. */
-:root[data-v="1"] .wt__clip {
-  position: absolute;
-  top: calc(117 * var(--u) - 6px);
-  left: 50%;
-  width: min(88cqi, 470px);
-  height: 16px;
-  border-radius: 4px;
-  background:
-    radial-gradient(circle at 10px 50%, #2c2d30 0 1px, #fafafa 1.6px, #8b8d92 4px, #44464b 4.8px, transparent 5.4px),
-    radial-gradient(circle at calc(100% - 10px) 50%, #2c2d30 0 1px, #fafafa 1.6px, #8b8d92 4px, #44464b 4.8px, transparent 5.4px),
-    linear-gradient(#8a8d93, #fbfbfc 16%, #d5d7da 38%, #a6a9ae 70%, #6f7278);
-  box-shadow: 0 0 0 0.5px rgb(40 42 48 / 0.7), 1px 4px 4px rgb(20 14 4 / 0.4);
-  translate: -50% 0;
-}
-/* On a phone the cards hang one under the other, across the column, and the mark is a slip of its own below them. */
-@media (max-width: 720px) {
-  :root[data-v="1"] .wt__stamped--h {
-    top: calc(49 * var(--u));
-    font-size: var(--type-ui);
-  }
-  :root[data-v="1"] .wt__cards {
-    --wide: calc(100cqi + 10px);
-    top: calc(102 * var(--u));
-    left: calc(200 * var(--u) - 50cqi - 18px);
-    flex-direction: column;
-    gap: 3px;
-    width: var(--wide);
-    translate: none;
-  }
-  :root[data-v="1"] .wt__clip {
-    top: calc(102 * var(--u) - 7px);
-    left: calc(200 * var(--u) - 13px);
-    width: calc(100cqi - 8px);
-    height: 14px;
-  }
-  :root[data-v="1"] .wt__card {
-    --min: calc((var(--wide) - 26px) / 46);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 9px;
-    width: 100%;
-    padding: 12px 12px 8px 14px;
-    line-height: 1.26;
-    rotate: -0.5deg;
-  }
-  :root[data-v="1"] .wt__card + .wt__card {
-    padding-top: 7px;
-    rotate: 0.4deg;
-  }
-  :root[data-v="1"] .wt__card > :is(.wt__bar, dl) {
-    flex: 0 0 100%;
-  }
-  :root[data-v="1"] .wt__card dl {
-    gap: 2px;
-  }
-  :root[data-v="1"] .wt__bar {
-    height: 10px;
-    margin: 6px 0 5px;
-  }
-  :root[data-v="1"] .wt__name {
-    font-size: 17px;
-    line-height: 1.2;
-  }
-  :root[data-v="1"] .wt__stamped--mark {
-    position: static;
-    align-self: flex-start;
-    width: max-content;
-    margin-left: 10px;
-    padding: 1px 10px 2px;
-    border-radius: 1.5px;
-    background: #f6f0e2;
-    box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.4), 1px 3px 4px rgb(30 22 8 / 0.26);
-    rotate: -0.8deg;
-    translate: none;
-  }
-  :root[data-v="1"] .wt__vents {
+@layer site {
+  .wt,
+  .wa__ride {
     display: none;
   }
 }
-/* The narrowest phones: the stamped words a step smaller, so they keep to the plate, and the cards a little lower. */
-@media (max-width: 360px) {
-  :root[data-v="1"] .wt__stamped--h {
-    top: calc(55 * var(--u));
-    width: 142px;
-    font-size: var(--type-label);
-  }
-  :root[data-v="1"] .wt__cards {
-    top: calc(116 * var(--u));
-  }
-  :root[data-v="1"] .wt__clip {
-    top: calc(116 * var(--u) - 7px);
-  }
-}
 
-/* The timer keeps its drawing, as a picture of a thing; its cards and the plate's words take the system's colours. */
-@media (forced-colors: active) {
-  :root[data-v="1"] .wa__slide span {
-    forced-color-adjust: none;
-    box-shadow: none;
+@layer calm {
+  body .plate__pic--flowtime :is(.plate__shot, .dial, .asm-sweep) {
+    display: none;
   }
-  :root[data-v="1"] .wa__track {
-    background: GrayText;
+
+  /* Its words stand over the timer and not beside a picture, so they start on their row's own line. */
+  body .things .plate--f .plate__text {
+    padding-top: 0;
   }
-  :root[data-v="1"] .wa__slide :is(.wa__fill, .wa__thumb) {
-    background: Highlight;
+
+  /* ---- Its row: under its words and off centre, with room to rise more slowly than the page ---- */
+
+  body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --u: min(1.12px, 0.132vh);
+    --stand: calc(400 * var(--u));
+    /* Where the middle of the timer stands across its row. */
+    --stands-at: 66%;
+    /* Where its answer stands: beside it, its middle level with the dial's. */
+    --answers-at: 8.5%;
+    --answers-y: 0px;
+    --answers-wide: 340px;
+    --answers-tall: calc(364 * var(--u));
+    --answers-rest: center;
+    /* Room in its row under the timer, for an answer that stands there. */
+    --below: 0px;
+    /* How far it slips down its row as it builds. */
+    --room: 0px;
+    height: calc(var(--stand) + var(--below) + var(--room));
+    padding: 0;
+    perspective: none;
+    /* The line it opens along: its front parts come down and to the right. The axis it leans about lies across that. */
+    --along: 17deg;
+    --across: calc(var(--along) + 90deg);
+    --lean-x: -0.2924;
+    --lean-y: 0.9563;
+    --open-x: -226;
+    --open-y: 2;
+    --open-scale: 0.76;
+    --open-spread: 1;
+    --lit: 1;
   }
-  :root[data-v="1"] :is(.wt--front, .wt--front *, .wt .wt__stand, .wt .wt__bar) {
-    forced-color-adjust: none;
+  body .things .plate--f .plate__pic--flowtime {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
-  :root[data-v="1"] :is(.wt__card, .wt__stamped) {
-    border: 1px solid CanvasText;
-    background: Canvas;
-    color: CanvasText;
-    text-shadow: none;
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --room: 88vh;
+    }
   }
-  :root[data-v="1"] :is(.wt__name, .wt__card dt) {
-    color: CanvasText;
+  body .plate__pic--crafted.plate__pic--flowtime > :is(.turn__front, .under) {
+    position: absolute;
+    inset: 0 auto auto calc(var(--stands-at) - var(--stand) / 2);
+    width: var(--stand);
+    height: var(--stand);
+    container-type: inline-size;
+  }
+  body .plate__pic--crafted.plate__pic--flowtime > .turn__front {
+    cursor: pointer;
+    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
+  }
+  /* Flat until it turns: the timer's own depth is drawn without perspective. */
+  body .plate__pic--crafted.plate__pic--flowtime:not([data-open]) > .turn__front {
+    transform: none;
+    backface-visibility: visible;
+  }
+  body .plate__pic--crafted.plate__pic--flowtime > .under {
+    transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+  }
+  /* Pressed, the timer itself turns over; its button is the same press for the keyboard, ringed round the timer. */
+  body .plate__pic--crafted.plate__pic--flowtime > .handle:is([aria-expanded]) {
+    top: 0;
+    left: calc(var(--stands-at) - var(--stand) / 2) !important;
+    width: var(--stand);
+    height: var(--stand);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  /* Turned over, its cards stand out past the case, and the ring goes round them too. */
+  body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
+    --around: 536px;
+    top: -6px;
+    left: calc(var(--stands-at) - var(--around) / 2) !important;
+    width: var(--around);
+    height: calc(var(--stand) + 12px);
+  }
+  body .plate__pic--crafted.plate__pic--flowtime > .handle::before,
+  body .plate__pic--crafted.plate__pic--flowtime > .handle::after {
+    display: none;
+  }
+
+  .wt {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  @media (max-width: 1024px) {
+    body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --answers-at: 0%;
+      --answers-wide: min(340px, var(--stands-at) - 206 * var(--u));
+      --open-x: -120;
+      --open-scale: 0.6;
+      --open-spread: 0.8;
+    }
+  }
+  /* On a phone it opens down the screen, which is the way there is room. */
+  @media (max-width: 720px) {
+    body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --u: min(0.86px, 0.22vw, 0.132vh);
+      --stands-at: 54%;
+      --below: 190px;
+      --answers-wide: 100%;
+      --answers-y: calc(var(--stand) + 20px);
+      --answers-tall: calc(var(--below) - 20px);
+      --answers-rest: start;
+      margin-top: 24px;
+      --along: 78deg;
+      --lean-x: -0.9781;
+      --lean-y: 0.2079;
+      --open-x: -8;
+      --open-y: 2;
+      --open-scale: 0.54;
+      --open-spread: 0.62;
+      --lit: -1;
+    }
+    /* Its cards go from one edge of the column to the other. */
+    body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
+      left: -8px !important;
+      width: calc(100% + 16px);
+    }
+  }
+  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    body .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --room: 70vh;
+    }
+  }
+
+  /* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run, and its
+   answer stands under it. */
+  body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+    --stands-at: 54%;
+    --below: 190px;
+    --answers-at: 0%;
+    --answers-wide: min(340px, 100%);
+    --answers-y: calc(var(--stand) + 20px);
+    --answers-tall: calc(var(--below) - 20px);
+    --answers-rest: start;
+  }
+  @media (min-width: 721px) {
+    body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --answers-at: calc(54% - 176 * var(--u));
+      --open-x: -120;
+      --open-scale: 0.56;
+      --open-spread: 0.72;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    body .arc .plate--f .plate__pic--crafted.plate__pic--flowtime {
+      --room: 44vh;
+    }
+  }
+
+  /* ---- Its answer: the jar's sizes and spacing (jar.css), in the timer's colour ---- */
+
+  .wa__ride {
+    position: absolute;
+    top: var(--answers-y);
+    left: var(--answers-at);
+    display: flex;
+    align-items: var(--answers-rest);
+    width: var(--answers-wide);
+    height: var(--answers-tall);
+  }
+  .plate__pic[data-open] .wa__ride {
+    opacity: calc(1 - var(--rv, 0) * 1.6);
+  }
+  .wa {
+    width: 100%;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: var(--type-ui);
+  }
+  .wa p {
+    margin: 0;
+    padding: 0;
+  }
+  .wa__label {
+    display: block;
+  }
+  .wa__set {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 6px;
+  }
+  /* The slider, drawn: its track, the minutes up to the thumb, and the thumb at the end of them. The range lies over it unseen. */
+  .wa__slide {
+    --thumb-wide: 20px;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+  }
+  .wa__slide .flow__range {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .wa__slide span {
+    position: absolute;
+    display: block;
+  }
+  :is(.wa__track, .wa__fill) {
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 50%, transparent);
+    transform-origin: 0 50%;
+  }
+  .wa__run {
+    inset: 0 auto 0 0;
+    width: calc((100% - var(--thumb-wide)) * var(--at) + var(--thumb-wide) / 2);
+  }
+  .wa__slide .wa__fill {
+    background: #b0623c;
+  }
+  /* As long as the thumb's way from the left end, so that it starts there. */
+  .wa__runner {
+    inset: 0 0 0 calc(var(--thumb-wide) / 2);
+  }
+  .wa__thumb {
+    top: calc(50% - var(--thumb-wide) / 2);
+    right: calc(var(--thumb-wide) / -2);
+    width: var(--thumb-wide);
+    height: var(--thumb-wide);
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+  .wa__slide:has(:focus-visible) .wa__thumb {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  .wa__focus {
+    /* As wide as its longest, so the slider keeps its length as it is drawn. */
+    min-width: 6.6em;
+    white-space: nowrap;
+  }
+  .wa__focus b {
+    margin-left: 0.2em;
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .wa .wa__break {
+    margin-top: 14px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(28px, 2.9vw, 40px);
+    font-variant-numeric: lining-nums;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- The layers: each part a group in one space, each of its faces at its own height ---- */
+
+  .wt :is(.wt__shake, .wt__turn, .wt__part, .wt__beats, .wt__slice) {
+    position: absolute;
+    inset: 0;
+  }
+  .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice, .wt__at, .wt__turns) {
+    transform-style: preserve-3d;
+  }
+  /* Drawn once, at their full size, and only moved from then on: never drawn again as the timer steps back or leans. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wt :is(.wt__turn, .wt__part, .wt__turns) {
+      will-change: transform;
+    }
+  }
+  .wt :is(.wt__turn, .wt__part, .wt__beats) {
+    transform-origin: 50% 45.5%;
+  }
+  .wt__shake {
+    transform-origin: 50% 94%;
+  }
+  .wt__f {
+    position: absolute;
+    top: calc((182 - var(--r)) * var(--u));
+    left: calc((200 - var(--r)) * var(--u));
+    width: calc(var(--r) * 2 * var(--u));
+    height: calc(var(--r) * 2 * var(--u));
+    transform: translateZ(calc(var(--z) * var(--u)));
+    pointer-events: none;
+  }
+  .wt .wt__f > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* Its letters are shapes: they keep their layout as the part they are on leans and turns. */
+  .wt__f text {
+    text-rendering: geometricPrecision;
+  }
+  .wt__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  /* A cap lies along the axis the timer leans about, so its light runs the length of what is seen of it. */
+  .wt .wt__cap {
+    transform: translateZ(calc(var(--z) * var(--u))) rotate(var(--across)) scaleX(var(--lit));
+  }
+  .wt__flute {
+    fill: none;
+    stroke: #140c02;
+    stroke-opacity: 0.6;
+    stroke-width: 1.1;
+  }
+  .wt .wt__foot {
+    top: calc(312 * var(--u));
+    left: calc(80 * var(--u));
+    width: calc(240 * var(--u));
+    height: calc(68 * var(--u));
+  }
+  /* A wheel and its pinion, about their own arbor. */
+  .wt__at {
+    position: absolute;
+    top: calc((182 + var(--y)) * var(--u));
+    left: calc((200 + var(--x)) * var(--u));
+  }
+  .wt__at .wt__f {
+    top: calc(var(--r) * -1 * var(--u));
+    left: calc(var(--r) * -1 * var(--u));
+  }
+
+  /* ---- Its shadow on the ground: one for it standing, one for it open ---- */
+
+  .wt :is(.wt__stands, .wt__floats) {
+    position: absolute;
+    left: 50%;
+    pointer-events: none;
+    translate: -50% 0;
+  }
+  .wt__stands {
+    top: calc(359 * var(--u));
+    width: calc(324 * var(--u));
+    height: calc(44 * var(--u));
+    background:
+      radial-gradient(closest-side, light-dark(rgb(26 18 8 / 0.62), rgb(0 0 0 / 0.85)), transparent) 50% 46% / 78% 34% no-repeat,
+      radial-gradient(closest-side, light-dark(rgb(20 14 6 / 0.3), rgb(0 0 0 / 0.7)), transparent) 60% 50% / 100% 100% no-repeat;
+  }
+  .wt__floats {
+    top: calc(372 * var(--u));
+    width: calc(760 * var(--u));
+    height: calc(74 * var(--u));
+    margin-left: calc(var(--open-x) * var(--u));
+    background: radial-gradient(closest-side, light-dark(rgb(20 14 6 / 0.17), rgb(0 0 0 / 0.5)), transparent);
+    opacity: 0;
+  }
+
+  /* ---- The shell's edge: a hair of light where the enamel turns over, a full rim of it in the dark ---- */
+
+  .wt__rim-lit {
+    stop-color: light-dark(rgb(255 236 218 / 0.5), rgb(255 238 222 / 0.85));
+  }
+  .wt__rim-mid {
+    stop-color: light-dark(rgb(255 236 218 / 0.08), rgb(255 226 200 / 0.34));
+  }
+  .wt__rim-low {
+    stop-color: light-dark(rgb(255 226 200 / 0.22), rgb(255 222 192 / 0.6));
+  }
+  /* The back's own shell keeps the shadow it stands on. */
+  .wt__cast {
+    fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
+  }
+  .wt__contact {
+    fill: light-dark(rgb(26 18 8), #000);
+    opacity: 0.55;
+  }
+  .wt__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wt__stand {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ---- The movement's engraving ---- */
+
+  .wt__cut {
+    fill: #2b2d31;
+    font-family: var(--serif);
+    font-size: 19px;
+    letter-spacing: 0.08em;
+  }
+  .wt__cut-lit {
+    fill: #fff;
+  }
+
+  /* ---- The brass: a knurled edge, then a polished lip down to the face. Turned metal holds its light in bands ---- */
+
+  .wt :is(.wt__face, .wt__well, .wt__knurl, .wt__lip, .wt__crown, .wt__shade) {
+    border-radius: 50%;
+  }
+  .wt {
+    --brass: conic-gradient(
+      from 0deg,
+      #d8b25e 0deg,
+      #a77c2c 28deg,
+      #775415 58deg,
+      #b3893a 88deg,
+      #ecd08a 118deg,
+      #f6e2a4 136deg,
+      #c1953f 162deg,
+      #7c5818 200deg,
+      #6a4911 232deg,
+      #a97f2f 264deg,
+      #efd48f 292deg,
+      #fffbe4 316deg,
+      #f1d793 336deg,
+      #d8b25e 360deg
+    );
+  }
+  .wt .wt__knurl {
+    background:
+      radial-gradient(closest-side, transparent 93.4%, rgb(60 38 4 / 0.55) 94.4%, transparent 96%, transparent 98.4%, rgb(50 32 4 / 0.7) 100%),
+      repeating-conic-gradient(rgb(44 27 2 / 0.72) 0deg 0.75deg, rgb(44 27 2 / 0.1) 1.1deg 1.5deg, rgb(255 248 220 / 0.66) 1.7deg 2.1deg, rgb(255 248 220 / 0) 2.5deg), var(--brass);
+    mask: radial-gradient(closest-side, transparent 92.6%, #000 92.9%);
+  }
+  .wt .wt__lip {
+    background:
+      radial-gradient(closest-side, transparent 93.6%, rgb(48 30 4 / 0.75) 94.2%, rgb(48 30 4 / 0) 96.4%, rgb(255 250 226 / 0.6) 97.6%, rgb(255 250 226 / 0) 99%, rgb(60 38 4 / 0.6) 100%), var(--brass);
+    mask: radial-gradient(closest-side, transparent 93.7%, #000 94%);
+  }
+
+  /* ---- The face: cream enamel, domed, under the shade of its lip ---- */
+
+  .wt__face {
+    background: radial-gradient(circle at 42% 38%, #fffdf6 0, #fbf6ea 42%, #f1e9d7 72%, #dfd3bb 100%);
+  }
+  .wt__print circle {
+    fill: none;
+    stroke: #2a211b;
+    rotate: -90deg;
+  }
+  .wt__print .wt__track {
+    stroke-width: 0.7;
+    stroke-opacity: 0.34;
+  }
+  .wt__print .wt__focus {
+    stroke: #b0623c;
+    stroke-width: 14.4;
+  }
+  .wt__print .wt__break,
+  .wt[data-kind="break"] .wt__print .wt__focus {
+    stroke: #d9a283;
+  }
+  .wt__print .wt__break {
+    stroke-width: 7.6;
+  }
+  .wt__print text {
+    fill: #2a211b;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-variant-numeric: lining-nums;
+    font-weight: 500;
+  }
+  .wt__well {
+    box-shadow:
+      inset calc(3 * var(--u)) calc(7 * var(--u)) calc(9 * var(--u)) rgb(54 36 8 / 0.42),
+      inset 0 0 calc(2.4 * var(--u)) rgb(54 36 8 / 0.6),
+      inset calc(-3 * var(--u)) calc(-5 * var(--u)) calc(10 * var(--u)) rgb(255 252 238 / 0.55);
+  }
+
+  /* ---- The knob ---- */
+
+  .wt__shade {
+    background: radial-gradient(closest-side, rgb(40 26 6 / 0.62) 66%, rgb(40 26 6 / 0.3) 82%, rgb(40 26 6 / 0));
+    translate: calc(4 * var(--u)) calc(9 * var(--u));
+  }
+  .wt__flutes {
+    stroke: #0c0806;
+    stroke-width: 2.6;
+  }
+  .wt__flutes--lit {
+    stroke: #94775f;
+    stroke-width: 1.5;
+  }
+  /* The light on it stays where it is while the knob turns under it. */
+  .wt__crown {
+    background:
+      radial-gradient(closest-side, transparent 69%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0) 78%),
+      radial-gradient(circle at 37% 30%, rgb(255 240 226 / 0.5) 0, rgb(255 240 226 / 0.12) 16%, rgb(255 240 226 / 0) 34%),
+      conic-gradient(from -45deg, rgb(255 240 226 / 0.34), rgb(0 0 0 / 0) 70deg, rgb(0 0 0 / 0.5) 180deg, rgb(0 0 0 / 0) 290deg, rgb(255 240 226 / 0.34));
+  }
+
+  /* ---- The hand's hold on it: the whole dial ---- */
+
+  .wt__grip {
+    position: absolute;
+    top: calc(35 * var(--u));
+    left: calc(53 * var(--u));
+    width: calc(294 * var(--u));
+    height: calc(294 * var(--u));
+    border-radius: 50%;
+    /* A finger moving up or down scrolls the page; one that sets off sideways winds the timer. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .wt__grip[data-held] {
+    cursor: grabbing;
+  }
+  /* The one cobalt ring, round the knob, in a band of the page's ground, which it holds 3:1 against in both themes. */
+  .wt__grip:focus-visible {
+    outline: none;
+  }
+  .wt__grip:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: calc(99 * var(--u));
+    border-radius: 50%;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--page);
+  }
+
+  /* ---- The back: the base plate, its words stamped into the steel, two cards under the clip ---- */
+
+  .wt--back {
+    height: 100%;
+    aspect-ratio: auto;
+    font-family: var(--sans);
+    font-size: var(--type-label);
+    line-height: 1.36;
+  }
+  .wt--back :where(p, dl, dt, dd) {
+    margin: 0;
+    padding: 0;
+  }
+  .wt__stamped {
+    position: absolute;
+    left: 50%;
+    color: #1c1713;
+    text-align: center;
+    text-shadow: 0 1px 0 rgb(255 255 255 / 0.75);
+    translate: -50% 0;
+  }
+  .wt__stamped--h {
+    top: calc(64 * var(--u));
+    width: calc(206 * var(--u));
+    font-family: var(--serif);
+    font-size: max(16px, calc(19.4 * var(--u)));
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  .wt__stamped--mark {
+    top: calc(117 * var(--u));
+    left: calc(50% - 61 * var(--u));
+    width: 112px;
+  }
+  .wt__stamped--mark span {
+    white-space: nowrap;
+  }
+  .wt__cards {
+    position: absolute;
+    top: calc(117 * var(--u));
+    left: 50%;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(8 * var(--u));
+    width: max-content;
+    translate: -50% 0;
+  }
+  .wt__card {
+    /* One minute on both cards' bars. */
+    --min: 4.6px;
+    box-sizing: border-box;
+    width: calc(46 * var(--min) + 32px);
+    padding: 22px 16px 14px;
+    border-radius: 2px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .3 0 0 0 0 .2 0 0 0 -2.4 1.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E"),
+      linear-gradient(170deg, #fcf9f0, #f3ecdc);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 0.5px 0.5px rgb(0 0 0 / 0.4),
+      1px 3px 4px rgb(30 22 8 / 0.24),
+      5px 14px 18px rgb(30 22 8 / 0.26);
+    color: #3d3129;
+    text-wrap: pretty;
+    rotate: -1.6deg;
+    transform-origin: 50% 0;
+  }
+  .wt__card + .wt__card {
+    rotate: 1.1deg;
+  }
+  .wt__name {
+    color: #1c1713;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .wt__bar {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    margin: 9px 0 10px;
+  }
+  .wt__bar i {
+    width: calc(var(--focus) * var(--min) - 2px);
+    border-radius: 1px;
+    background: #b0623c;
+  }
+  .wt__bar i + i {
+    width: calc(var(--rest) * var(--min));
+    background: #d9a283;
+  }
+  /* Where a Pomodoro cuts the session off, in red pencil. */
+  .wt__card--cut .wt__bar::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: calc(var(--focus) * var(--min) - 2px);
+    width: 2px;
+    border-radius: 1px;
+    background: #a8231a;
+    rotate: 5deg;
+  }
+  .wt__card dl {
+    display: grid;
+    gap: 5px;
+  }
+  .wt__card :is(dt, dd) {
+    display: inline;
+    color: inherit;
+    font: inherit;
+    opacity: 1;
+  }
+  .wt__card dt {
+    color: #8a4020;
+    font-weight: 500;
+  }
+  /* The clip: one spring-steel bar across both cards, held by a screw at each end. */
+  .wt__clip {
+    position: absolute;
+    top: calc(117 * var(--u) - 6px);
+    left: 50%;
+    width: min(88cqi, 470px);
+    height: 16px;
+    border-radius: 4px;
+    background:
+      radial-gradient(circle at 10px 50%, #2c2d30 0 1px, #fafafa 1.6px, #8b8d92 4px, #44464b 4.8px, transparent 5.4px),
+      radial-gradient(circle at calc(100% - 10px) 50%, #2c2d30 0 1px, #fafafa 1.6px, #8b8d92 4px, #44464b 4.8px, transparent 5.4px),
+      linear-gradient(#8a8d93, #fbfbfc 16%, #d5d7da 38%, #a6a9ae 70%, #6f7278);
+    box-shadow:
+      0 0 0 0.5px rgb(40 42 48 / 0.7),
+      1px 4px 4px rgb(20 14 4 / 0.4);
+    translate: -50% 0;
+  }
+  /* On a phone the cards hang one under the other, across the column, and the mark is a slip of its own below them. */
+  @media (max-width: 720px) {
+    .wt__stamped--h {
+      top: calc(49 * var(--u));
+      font-size: var(--type-ui);
+    }
+    .wt__cards {
+      --wide: calc(100cqi + 10px);
+      top: calc(102 * var(--u));
+      left: calc(200 * var(--u) - 50cqi - 18px);
+      flex-direction: column;
+      gap: 3px;
+      width: var(--wide);
+      translate: none;
+    }
+    .wt__clip {
+      top: calc(102 * var(--u) - 7px);
+      left: calc(200 * var(--u) - 13px);
+      width: calc(100cqi - 8px);
+      height: 14px;
+    }
+    .wt__card {
+      --min: calc((var(--wide) - 26px) / 46);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 9px;
+      width: 100%;
+      padding: 12px 12px 8px 14px;
+      line-height: 1.26;
+      rotate: -0.5deg;
+    }
+    .wt__card + .wt__card {
+      padding-top: 7px;
+      rotate: 0.4deg;
+    }
+    .wt__card > :is(.wt__bar, dl) {
+      flex: 0 0 100%;
+    }
+    .wt__card dl {
+      gap: 2px;
+    }
+    .wt__bar {
+      height: 10px;
+      margin: 6px 0 5px;
+    }
+    .wt__name {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .wt__stamped--mark {
+      position: static;
+      align-self: flex-start;
+      width: max-content;
+      margin-left: 10px;
+      padding: 1px 10px 2px;
+      border-radius: 1.5px;
+      background: #f6f0e2;
+      box-shadow:
+        0 0.5px 0.5px rgb(0 0 0 / 0.4),
+        1px 3px 4px rgb(30 22 8 / 0.26);
+      rotate: -0.8deg;
+      translate: none;
+    }
+    .wt__vents {
+      display: none;
+    }
+  }
+  /* The narrowest phones: the stamped words a step smaller, so they keep to the plate, and the cards a little lower. */
+  @media (max-width: 360px) {
+    .wt__stamped--h {
+      top: calc(55 * var(--u));
+      width: 142px;
+      font-size: var(--type-label);
+    }
+    .wt__cards {
+      top: calc(116 * var(--u));
+    }
+    .wt__clip {
+      top: calc(116 * var(--u) - 7px);
+    }
+  }
+
+  /* The timer keeps its drawing, as a picture of a thing; its cards and the plate's words take the system's colours. */
+  @media (forced-colors: active) {
+    .wa__slide span {
+      forced-color-adjust: none;
+      box-shadow: none;
+    }
+    .wa__track {
+      background: GrayText;
+    }
+    .wa__slide :is(.wa__fill, .wa__thumb) {
+      background: Highlight;
+    }
+    :is(.wt--front, .wt--front *, .wt .wt__stand, .wt .wt__bar) {
+      forced-color-adjust: none;
+    }
+    :is(.wt__card, .wt__stamped) {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+      text-shadow: none;
+    }
+    :is(.wt__name, .wt__card dt) {
+      color: CanvasText;
+    }
   }
 }

@@ -2,7 +2,6 @@
 
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { whenIdle } from "@/components/parts/when-idle";
 import type { CompactActivity } from "@/components/site/contribution-calendar-model";
 import type { Year } from "@/components/site/scarf-state";
@@ -22,11 +21,10 @@ export type ScarfWords = { /** The year as it is told: its total, and today. */ 
  */
 export function ScarfScene({ year, activity, words, stale, children }: { year: Pick<Year, "weeks" | "total">; activity: CompactActivity; words: ScarfWords; stale: ReactNode; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const here = row.current;
-    if (!here || calmVariant() === 0) return;
+    if (!here) return;
     let gone = false;
     let takeAway: (() => void) | undefined;
     const callOff = ahead(here, NEAR, () => {
@@ -37,7 +35,17 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
             const knitted = knit(activity, year.total);
             if (gone || !knitted) return;
             const part = (name: string) => here.querySelector<HTMLElement>(`.scarf__${name}`)!;
-            takeAway = layScarf(knitted, { row: here, stage: part("stage"), ground: part("ground"), hit: part("hit"), total: part("number"), day: part("day"), swatch: part("swatch"), count: part("count"), date: part("date") });
+            takeAway = layScarf(knitted, {
+              row: here,
+              stage: part("stage"),
+              ground: part("ground"),
+              hit: part("hit"),
+              total: part("number"),
+              day: part("day"),
+              swatch: part("swatch"),
+              count: part("count"),
+              date: part("date"),
+            });
           }),
         )
         .catch(() => {
@@ -49,9 +57,7 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
       callOff();
       takeAway?.();
     };
-  }, [activity, year.total, variant]);
-
-  if (variant === 0) return null;
+  }, [activity, year.total]);
   return (
     <div ref={row} className="scarf" style={{ "--weeks": year.weeks } as CSSProperties}>
       <div className="scarf__stage">
@@ -78,7 +84,16 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
               </span>
             ))}
           </div>
-          <div className="scarf__hit" role="slider" tabIndex={0} aria-label={copy.name(words.total)} aria-valuemin={1} aria-valuemax={activity.counts.length} aria-valuenow={activity.counts.length} aria-valuetext={words.today} />
+          <div
+            className="scarf__hit"
+            role="slider"
+            tabIndex={0}
+            aria-label={copy.name(words.total)}
+            aria-valuemin={1}
+            aria-valuemax={activity.counts.length}
+            aria-valuenow={activity.counts.length}
+            aria-valuetext={words.today}
+          />
           <div className="scarf__beside" aria-hidden="true">
             <div className="scarf__day">
               <span className="scarf__swatch" />

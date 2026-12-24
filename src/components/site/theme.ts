@@ -18,11 +18,8 @@ export type ThemePreference = Theme | "system";
 
 export const THEME_STORAGE_KEY = "elias-theme";
 
-/** The page background in each theme: `--page` in tokens.css. */
-export const TOOLBAR_COLOUR: Record<Theme, string> = { light: "#eeede9", dark: "#0d0d0f" };
-
-/** The light page under the calm variant (calm.css). */
-const CALM_PAGE = "#f7f7f5";
+/** The page background in each theme: `--page`. */
+export const TOOLBAR_COLOUR: Record<Theme, string> = { light: "#f7f7f5", dark: "#0d0d0f" };
 
 /**
  * Sets the browser's toolbar colour to the page's. The boot script in the root
@@ -35,7 +32,7 @@ export function syncToolbarColour(theme: Theme) {
     meta.name = "theme-color";
     document.head.appendChild(meta);
   }
-  meta.content = theme === "light" && document.documentElement.dataset.v ? CALM_PAGE : TOOLBAR_COLOUR[theme];
+  meta.content = TOOLBAR_COLOUR[theme];
 }
 
 const ROOM_CHANGE_MS = 300;
@@ -75,7 +72,9 @@ let paletteRegistered = false;
 function registerPalette() {
   if (paletteRegistered || typeof CSS.registerProperty !== "function") return;
   // tokens.css: the palette, and the greeting's sun.
-  const palette = ["page", "band", "paper", "ink", "muted", "hair", "tint", "cobalt", "green", "year-0", "year-1", "year-2", "year-3", "year-4", "stock", "stock-end", "shadow"].map((name) => `--${name}`);
+  const palette = ["page", "band", "paper", "ink", "muted", "hair", "tint", "cobalt", "green", "year-0", "year-1", "year-2", "year-3", "year-4", "stock", "stock-end", "shadow"].map(
+    (name) => `--${name}`,
+  );
   for (const name of ["--sun", ...palette]) {
     CSS.registerProperty({ name, syntax: "<color>", inherits: true, initialValue: "transparent" });
   }
@@ -95,10 +94,7 @@ function markRoomChanging() {
     return;
   }
   root.dataset.themeChanging = "";
-  changeTimer = window.setTimeout(
-    () => delete root.dataset.themeChanging,
-    ROOM_CHANGE_MS + 100,
-  );
+  changeTimer = window.setTimeout(() => delete root.dataset.themeChanging, ROOM_CHANGE_MS + 100);
 }
 
 function setLights(theme: Theme) {

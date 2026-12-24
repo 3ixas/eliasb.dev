@@ -1,7 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { pageTitle } from "../src/content/site";
-import { findKeys } from "../src/content/stretch/finds";
 import { howIWork } from "../src/content/stretch/how-i-work";
 import { passName } from "../src/content/stretch/pass-name";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
@@ -123,24 +122,6 @@ for (const slug of roleStorySlugs) {
     });
 
     if (slug === "bnp-paribas") {
-      test("the data file is the seventh find: turning the simulation counts it on the visit, and its back draws the loader", async ({ page }) => {
-        await hydrated(page, slug);
-        await expect(pass(page)).toHaveAccessibleDescription(/, 0 found\.$/);
-        await objectOf(page, slug).click();
-        await expect(pass(page)).toHaveAccessibleDescription(/, 1 found\.$/);
-        expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("eb-visit") ?? "{}").found)).toEqual(["file"]);
-        // Brought back by the browser's Back, the page reads the visit again and keeps what another page found since.
-        await page.evaluate((found) => {
-          sessionStorage.setItem("eb-visit", JSON.stringify({ found, paths: 0, flags: 0 }));
-          window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
-        }, findKeys.slice(0, 3));
-        await expect(pass(page)).toHaveAccessibleDescription(/, 3 found\.$/);
-        const { back } = roleStoryScenes["bnp-paribas"];
-        const under = essay(page).locator('[data-under="loader"] > .under');
-        await expect(under.locator(".under__h")).toHaveText(back.heading);
-        await expect(under.getByRole("img", { name: back.description })).toBeVisible();
-      });
-
       test("the simulation sits under The role, captioned as illustrative, and runs again on request", async ({ page }) => {
         const scene = essay(page).locator(".scene--sim");
         await expect(scene).toHaveAccessibleName(simulationCopy.title);
@@ -314,7 +295,11 @@ for (const slug of roleStorySlugs) {
       await hydrated(page, slug);
       // Nothing is written once script runs: the stylesheets read --a as 1, the end state.
       await expect
-        .poll(() => essay(page).locator("[data-asm]").evaluateAll((all) => all.filter((element) => (element as HTMLElement).style.getPropertyValue("--a")).length))
+        .poll(() =>
+          essay(page)
+            .locator("[data-asm]")
+            .evaluateAll((all) => all.filter((element) => (element as HTMLElement).style.getPropertyValue("--a")).length),
+        )
         .toBe(0);
       for (const field of await essay(page).locator(".field").all()) {
         await expect(field).toHaveCSS("opacity", "1");
@@ -325,13 +310,21 @@ for (const slug of roleStorySlugs) {
       await expect(back).toBeVisible();
       // Turned all the way at once: the back is shown, and its turn is at its end.
       await expect(essay(page).locator("[data-shown]")).toHaveCount(1);
-      await expect.poll(() => essay(page).locator("[data-shown]").evaluate((element) => Number(getComputedStyle(element).getPropertyValue("--rv")))).toBe(1);
+      await expect
+        .poll(() =>
+          essay(page)
+            .locator("[data-shown]")
+            .evaluate((element) => Number(getComputedStyle(element).getPropertyValue("--rv"))),
+        )
+        .toBe(1);
       // Each find, pressed, is at its end at once: its marks do not move there.
       const still = async (marks: Locator) => {
         for (const mark of await marks.all()) await expect(mark).toHaveCSS("transition-duration", /^0s(, 0s)*$/);
       };
       if (slug === "bnp-paribas") {
-        const six = essay(page).locator(".scene--six").getByRole("button", { name: /^6 months, from July 2025/ });
+        const six = essay(page)
+          .locator(".scene--six")
+          .getByRole("button", { name: /^6 months, from July 2025/ });
         await six.focus();
         await page.keyboard.press("Enter");
         await expect(essay(page).locator(".scene--six").getByRole("status")).toHaveText(roleStoryScenes["bnp-paribas"].six.said.now);
@@ -406,24 +399,30 @@ for (const slug of roleStorySlugs) {
         await page.evaluate(() => document.fonts.ready);
         const widestWordFits = (element: Element) => {
           const widest = Math.max(
-            ...element.textContent!.trim().split(/\s+/).map((word) => {
-              const probe = document.createElement("span");
-              probe.textContent = word;
-              probe.style.cssText = "position:absolute;white-space:nowrap;visibility:hidden";
-              element.appendChild(probe);
-              const wide = probe.getBoundingClientRect().width;
-              probe.remove();
-              return wide;
-            }),
+            ...element
+              .textContent!.trim()
+              .split(/\s+/)
+              .map((word) => {
+                const probe = document.createElement("span");
+                probe.textContent = word;
+                probe.style.cssText = "position:absolute;white-space:nowrap;visibility:hidden";
+                element.appendChild(probe);
+                const wide = probe.getBoundingClientRect().width;
+                probe.remove();
+                return wide;
+              }),
           );
           return widest <= element.clientWidth + 0.5;
         };
         await expect.poll(() => page.getByRole("heading", { level: 1 }).evaluate(widestWordFits), { message: `at ${at} px` }).toBe(true);
         await expect
-          .poll(async () => {
-            const card = (await pass(page).locator(".pass__card").boundingBox())!;
-            return card.x >= 0 && card.x + card.width <= at;
-          }, { message: `the pass at ${at} px` })
+          .poll(
+            async () => {
+              const card = (await pass(page).locator(".pass__card").boundingBox())!;
+              return card.x >= 0 && card.x + card.width <= at;
+            },
+            { message: `the pass at ${at} px` },
+          )
           .toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${at} px`).toBe(true);
       }
@@ -460,7 +459,10 @@ for (const slug of roleStorySlugs) {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.reload();
       await page.evaluate(() => document.fonts.ready);
-      const at = await essay(page).locator(".essay__scene").first().evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY - 100));
+      const at = await essay(page)
+        .locator(".essay__scene")
+        .first()
+        .evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY - 100));
       // The simulation's field is left out: its height follows its readout, which follows the run, which is history. The
       // drift is checked on its own below.
       const measure = () =>
@@ -508,7 +510,10 @@ for (const slug of roleStorySlugs) {
         const texts = await page.evaluate(() => [...document.querySelectorAll("[data-role-story] article, nav.story-next")].map((part) => (part as HTMLElement).innerText).join("\n"));
         const readings = (await renderedContrast(page)).filter((reading) => texts.includes(reading.text));
         for (const expected of [story.employer, story.role, roleStorySectionLabels["the-role"], ...(next ? [roleStoryCopy.nextRole] : [])]) {
-          expect(readings.some((reading) => reading.text.includes(expected)), expected).toBe(true);
+          expect(
+            readings.some((reading) => reading.text.includes(expected)),
+            expected,
+          ).toBe(true);
         }
         expect(readings.filter((reading) => reading.median < reading.needs || reading.worst < reading.needs)).toEqual([]);
         const small = await page.evaluate(() =>

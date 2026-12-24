@@ -6,7 +6,7 @@ import { thingsPictures } from "@/content/stretch/things-pictures";
  * Argus Risk's swing tags, the drawn parts (calm climb, crafted objects): a brushed-steel rail on two screwed mounts, the
  * two faces of a tag's card, its knot and its shadow, and, behind them, the wiring card that hangs from the same rail.
  * Drawn in SVG and CSS; the print is live text (swing-tags.tsx), the strings are painted (string-ink.ts). Styles in
- * swing-tags.css. Shown only under the calm variant.
+ * swing-tags.css. Shown only.
  */
 
 const { back } = thingsPictures.argus;

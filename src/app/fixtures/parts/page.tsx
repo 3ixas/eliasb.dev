@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/story.css";
-import { HeldScene } from "@/components/parts/held-scene";
 import { Count, OnView } from "@/components/parts/on-view";
 import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { SectionHeading } from "@/components/parts/section-heading";
@@ -16,7 +15,6 @@ import { roleStoryCopy } from "@/content/stretch/role-story";
 import { roleStories, roleStorySlugs } from "@/content/stretch/role-stories";
 import { passRecords } from "@/content/stretch/staff-pass";
 import { workArchive } from "@/content/stretch/site-copy";
-import { HeldReadout } from "./held-readout";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -28,8 +26,7 @@ const others = projects.filter((project) => !(featuredSlugs as readonly string[]
  * suite and its pictures. Its groups carry `data-shot` for e2e/materials.spec.ts: the section headings, which sit in the
  * first screen so no scroll changes which is marked, the controls and the rows on the page. The next-page panel is shown
  * in every employer's and project's field and on paper, as the long-form pages end. Below the fold it holds a figure that
- * counts and bars that grow, then scroll assembly (a picture and words) and a held scene, which ScrollAssembly and
- * HeldScene drive. It exists on Vercel previews, for Elias to judge (#476), and when the server is started with
+ * counts and bars that grow, then scroll assembly (a picture and words), which ScrollAssembly drives. It exists on Vercel previews, for Elias to judge (#476), and when the server is started with
  * BOARD_FIXTURES=1, never in production.
  */
 export default async function PartsFixtures() {
@@ -142,22 +139,14 @@ export default async function PartsFixtures() {
               data-part="assembly-picture"
               style={{ aspectRatio: "16 / 9", maxWidth: 720, borderRadius: 28, background: "#00965e", opacity: "var(--a, 1)", transform: "scale(calc(0.9 + var(--a, 1) * 0.1))" }}
             />
-            <p data-asm="0.55" data-part="assembly-words" style={{ maxWidth: "var(--measure)", fontFamily: "var(--serif)", fontSize: "var(--type-prose)", opacity: "var(--a, 1)", transform: "translateY(calc((1 - var(--a, 1)) * 16px))" }}>
+            <p
+              data-asm="0.55"
+              data-part="assembly-words"
+              style={{ maxWidth: "var(--measure)", fontFamily: "var(--serif)", fontSize: "var(--type-prose)", opacity: "var(--a, 1)", transform: "translateY(calc((1 - var(--a, 1)) * 16px))" }}
+            >
               {roleStories["bnp-paribas"].sections.summary.paragraphs[0]}
             </p>
           </div>
-        </section>
-
-        {/* The held scene: from 1025 px with motion, the field stays put while the page scrolls 0.8 of a screen. */}
-        <section className="section" aria-label="Held scene" style={{ paddingBottom: "100vh" }}>
-          <SectionHeading id="held" mark={sectionMarks["things-i-make"]}>
-            Held scene
-          </SectionHeading>
-          <HeldScene className="held-fixture">
-            <div data-part="held-field" style={{ display: "grid", gap: 16, marginTop: 32, padding: 32, maxWidth: 720, minHeight: 360, borderRadius: 28, background: "#00965e", color: "#04140d" }}>
-              <HeldReadout />
-            </div>
-          </HeldScene>
         </section>
       </div>
       <ScrollAssembly />

@@ -19,7 +19,6 @@
  * card to turn over, cast only round the card; in the dark the wall takes a faint pool of the same light. The page
  * scrolling past and a mouse brushing by nudge the card a little; the loop then sleeps within seconds.
  */
-import { subscribeFinds } from "@/components/parts/visit";
 import {
   AmbientLight,
   BackSide,
@@ -45,7 +44,6 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { calmVariant } from "../calm";
 import { ROAMING_PRESS, handlePresses, type Press } from "../press";
 import { HangingPass, type Look as Laminate } from "./hanging";
 import { FACE_Z, em } from "./models";
@@ -139,7 +137,7 @@ export type LanyardScene = {
 
 export async function mountLanyard({ stage, pass: element, textures, facing, isWanted, onReady, onHide, onContextLost, onTap, onPull }: Mount): Promise<LanyardScene | undefined> {
   const { webbing: webbingImage, foil: foilImage } = textures;
-  const roams = calmVariant() > 0;
+  const roams = true;
 
   // The canvas reaches the window's sides, and multisampling resolves all of it every frame: at twice the pixels it cost
   // six times the frame (37 ms against 6). On a 2x screen the pixels themselves smooth the card's edges, so it is kept
@@ -220,7 +218,15 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const edge = new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3 });
   const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMap: environment, envMapIntensity: LOOK.metalEnv });
   const rivet = new MeshPhysicalMaterial({ color: 0x55565c, metalness: 1, roughness: 0.4, envMap: environment, envMapIntensity: 1 });
-  const look: Laminate = { holoEnv: LOOK.holoEnv, holoFilm: LOOK.holoFilm, clearcoat: LOOK.clearcoat, clearcoatRoughness: LOOK.clearcoatRoughness, faceEnv: LOOK.faceEnv, printRoughness: LOOK.printRoughness, printSpecular: LOOK.printSpecular };
+  const look: Laminate = {
+    holoEnv: LOOK.holoEnv,
+    holoFilm: LOOK.holoFilm,
+    clearcoat: LOOK.clearcoat,
+    clearcoatRoughness: LOOK.clearcoatRoughness,
+    faceEnv: LOOK.faceEnv,
+    printRoughness: LOOK.printRoughness,
+    printSpecular: LOOK.printSpecular,
+  };
   let fabric: MeshPhysicalMaterial | null = null;
   const anisotropy = renderer.capabilities.getMaxAnisotropy();
   let webbing: ReturnType<typeof createWebbing> | null = null;
@@ -616,70 +622,75 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   };
   let gripped: Hold | null = null;
 
-  const presses = handlePresses(hits, () => view.unit, {
-    begin: (press) => {
-      gripped = grip(press);
-      // A finger landing on the card presses it back a little: it is there to take. Not on the strap, where the push
-      // tipped the card back over its slot as the pull took hold.
-      if (press.kind !== "touch" || press.target.dataset.part === "strap") return;
-      pass.lanyard.nudge({ x: 0, y: 0, z: -0.2 });
-      run();
+  const presses = handlePresses(
+    hits,
+    () => view.unit,
+    {
+      begin: (press) => {
+        gripped = grip(press);
+        // A finger landing on the card presses it back a little: it is there to take. Not on the strap, where the push
+        // tipped the card back over its slot as the pull took hold.
+        if (press.kind !== "touch" || press.target.dataset.part === "strap") return;
+        pass.lanyard.nudge({ x: 0, y: 0, z: -0.2 });
+        run();
+      },
+      hold: (press) => {
+        if (!gripped) return;
+        held = gripped;
+        plane.constant = -held.point.z;
+        pass.hold(held.point);
+        stage.dataset.holding = press.target.dataset.part;
+        // Held, the card is lifted over the page's next section (pass.css), until it is home.
+        clearTimeout(lift);
+        stage.dataset.held = "";
+        if (roams) {
+          fit(true);
+          draw();
+        }
+        run();
+      },
+      // A finger that has rested on it has hold of it: the card gives under it, so the hand knows.
+      rest: () => {
+        pass.lanyard.nudge({ x: 0, y: 0.05, z: -0.45 });
+        run();
+      },
+      move: (_press, x, y) => {
+        if (!held) return;
+        aim(x, y);
+        if (!raycaster.ray.intersectPlane(plane, hit)) return;
+        hit.add(held.offset);
+        if (roams) return pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
+        // Within reach of where the held point hangs: never a card's height below it, never off past the strap's swing.
+        const { home } = held;
+        const unit = pass.outline().width;
+        const { side, down, up } = LOOK.hold;
+        hit.x = Math.min(home.x + side * unit, Math.max(home.x - side * unit, hit.x));
+        hit.y = Math.min(home.y + up * unit, Math.max(home.y - down * unit, hit.y));
+        pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
+      },
+      // The cord clicks once: the strap gives a little more at once, the clip glints, the lights change. The card is still
+      // held, and goes home when let go. Where the card roams, the lights wait for it to be let go still clipped (release).
+      pull: () => {
+        if (!held || pass.lanyard.free) return;
+        pass.lanyard.click(LOOK.click);
+        glint = performance.now();
+        if (!roams) onPull();
+      },
+      tap: onTap,
+      release: (_press, lifted) => {
+        delete stage.dataset.holding;
+        if (!held) return;
+        const clicked = pass.lanyard.release(held.side);
+        if (roams && lifted && clicked) onPull();
+        held = gripped = null;
+        run();
+        // Back under the page's next section once home (tick()), or after 2.5 s whatever happens.
+        clearTimeout(lift);
+        lift = window.setTimeout(() => delete stage.dataset.held, roams ? 4000 : 2500);
+      },
     },
-    hold: (press) => {
-      if (!gripped) return;
-      held = gripped;
-      plane.constant = -held.point.z;
-      pass.hold(held.point);
-      stage.dataset.holding = press.target.dataset.part;
-      // Held, the card is lifted over the page's next section (pass.css), until it is home.
-      clearTimeout(lift);
-      stage.dataset.held = "";
-      if (roams) {
-        fit(true);
-        draw();
-      }
-      run();
-    },
-    // A finger that has rested on it has hold of it: the card gives under it, so the hand knows.
-    rest: () => {
-      pass.lanyard.nudge({ x: 0, y: 0.05, z: -0.45 });
-      run();
-    },
-    move: (_press, x, y) => {
-      if (!held) return;
-      aim(x, y);
-      if (!raycaster.ray.intersectPlane(plane, hit)) return;
-      hit.add(held.offset);
-      if (roams) return pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
-      // Within reach of where the held point hangs: never a card's height below it, never off past the strap's swing.
-      const { home } = held;
-      const unit = pass.outline().width;
-      const { side, down, up } = LOOK.hold;
-      hit.x = Math.min(home.x + side * unit, Math.max(home.x - side * unit, hit.x));
-      hit.y = Math.min(home.y + up * unit, Math.max(home.y - down * unit, hit.y));
-      pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
-    },
-    // The cord clicks once: the strap gives a little more at once, the clip glints, the lights change. The card is still
-    // held, and goes home when let go. Where the card roams, the lights wait for it to be let go still clipped (release).
-    pull: () => {
-      if (!held || pass.lanyard.free) return;
-      pass.lanyard.click(LOOK.click);
-      glint = performance.now();
-      if (!roams) onPull();
-    },
-    tap: onTap,
-    release: (_press, lifted) => {
-      delete stage.dataset.holding;
-      if (!held) return;
-      const clicked = pass.lanyard.release(held.side);
-      if (roams && lifted && clicked) onPull();
-      held = gripped = null;
-      run();
-      // Back under the page's next section once home (tick()), or after 2.5 s whatever happens.
-      clearTimeout(lift);
-      lift = window.setTimeout(() => delete stage.dataset.held, roams ? 4000 : 2500);
-    },
-  }, roams ? ROAMING_PRESS : {});
+    roams ? ROAMING_PRESS : {},
+  );
 
   // The reader's draught. The page scrolling past sways the card a little, and a mouse moving close by brushes it; both
   // are small, and neither runs with reduced motion (the scene is not there).
@@ -773,12 +784,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   const schemeChanged = () => void rethemed();
   scheme.addEventListener("change", schemeChanged);
-  // A find fills a socket on the back (and the seventh pins the band): print again once the page has drawn it.
-  let refinding = 0;
-  const unfind = subscribeFinds(() => {
-    cancelAnimationFrame(refinding);
-    refinding = requestAnimationFrame(() => void rethemed());
-  });
 
   const dispose = () => {
     disposed = true;
@@ -796,8 +801,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     window.removeEventListener("pointermove", onPointer);
     themed.disconnect();
     scheme.removeEventListener("change", schemeChanged);
-    unfind();
-    cancelAnimationFrame(refinding);
     cleanupInit();
   };
 

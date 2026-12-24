@@ -1,6 +1,6 @@
 /*
  * GitHub's year as a scarf still on the needles, and What I'm building now (calm climb; src/components/site/github-scarf.tsx;
- * approved on board 5). Only under the variant: elsewhere it has no box and the page is `main` exactly. --b is one day's
+ * approved on board 5). Only: elsewhere it has no box and the page is `main` exactly. --b is one day's
  * side, which scarf.ts reads off the page; everything drawn stands on the ground, whose 0, 0 is the middle of the edge the
  * scarf was cast on with. The drawing is scarf-ink.ts's.
  *
@@ -8,448 +8,471 @@
  * words beside it, or above it on a phone, and is knitted as the page goes by.
  */
 
-:root:not([data-v="1"]) .scarf,
-:root[data-v="1"] body .otc {
-  display: none;
-}
-.scarf {
-  --across: 0;
-  position: relative;
-  container-type: inline-size;
-}
-.scarf canvas {
-  display: block;
-  max-width: none;
-}
-
-/* ======== The words ======== */
-
-.scarf__side {
-  display: contents;
-}
-.scarf__total {
-  margin: 14px 0 0;
-  color: var(--ink);
-  font: 400 24px/1.1 var(--serif);
-  letter-spacing: -0.014em;
-}
-.scarf__number {
-  display: block;
-  contain: layout style;
-  margin-left: -0.04em;
-  font: 400 104px/0.92 var(--serif);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.045em;
-}
-.scarf__words .otc__source {
-  display: block;
-  margin-top: 10px;
-  color: var(--muted);
-  font: 400 13px/1.5 var(--sans);
-}
-:root[data-v="1"] body .scarf__making .scarf__now {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-  line-height: 22px;
-}
-:root[data-v="1"] body [data-home] .scarf__making .still__line {
-  font-size: var(--type-ui);
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
-}
-
-/* One day, beside the total: its own wool, its number and its date. */
-.scarf__beside {
-  pointer-events: none;
-}
-.scarf__day {
-  color: var(--ink);
-  white-space: nowrap;
-}
-.scarf:not([data-drawn]) :is(.scarf__day, .scarf__months) {
-  visibility: hidden;
-}
-.scarf__count {
-  display: block;
-  font: 400 44px/1 var(--serif);
-  letter-spacing: -0.03em;
-}
-.scarf__date {
-  display: block;
-  margin-top: 4px;
-  color: var(--prose);
-  font: 400 14px/1.2 var(--sans);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ======== The ground ======== */
-
-.scarf__ground {
-  width: 0;
-  contain: layout style;
-}
-.scarf__ground > *,
-.scarf__ball > * {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-.scarf__ground > :is(canvas, .scarf__ball) {
-  pointer-events: none;
-}
-.scarf__ground canvas,
-.scarf__ball {
-  will-change: transform;
-}
-.scarf__months span {
-  position: absolute;
-  color: var(--muted);
-  font: 400 14px/1.2 var(--sans);
-}
-.scarf__hit {
-  cursor: pointer;
-  outline: 0;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-/* The light on the ball stays where it is while the ball turns. */
-.scarf__ball i {
-  top: calc(var(--r) * -1);
-  left: calc(var(--r) * -1);
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 31% 29%, rgb(255 253 236 / 0.34), rgb(255 253 236 / 0.06) 32%, transparent 46%),
-    radial-gradient(circle at 36% 34%, transparent 34%, rgb(14 30 10 / 0.13) 56%, rgb(12 26 8 / 0.34) 78%, rgb(10 22 6 / 0.5) 93%, rgb(10 22 6 / 0.4) 100%);
-}
-
-/* ======== Down the page ======== */
-
-@media (max-width: 999.98px) {
-  .scarf__stage {
-    --b: min(44px, calc((100cqw - 180px) / 7));
-    --run: calc(var(--weeks) * var(--b));
-    display: flex;
-    flex-direction: column;
-    padding-top: var(--section-gap);
-  }
-  .scarf:not(.scarf--none) .frame {
-    display: contents;
-  }
-  .scarf__words,
-  .scarf__making {
-    margin-inline: var(--gutter);
-  }
-  .scarf__ground {
-    position: relative;
-    order: 2;
-    height: var(--run);
-    margin: calc(3.2 * var(--b) + 20px) 0 calc(9.6 * var(--b)) calc(62px + 3.5 * var(--b));
-  }
-  .scarf__making {
-    order: 3;
-  }
-  .scarf__months span {
-    top: calc((var(--week) + 0.5) * var(--b));
-    left: calc(-3.5 * var(--b) - 10px + var(--drift, 0px));
-    transform: translate(-100%, -50%);
-  }
-  .scarf__hit {
-    left: calc(-4.1 * var(--b));
-    width: calc(8.2 * var(--b));
-    height: var(--run);
-  }
-  .scarf__ground > .scarf__beside {
-    left: calc(3.5 * var(--b) + 16px);
-    height: calc(var(--run) - 3 * var(--b));
-  }
-  .scarf__day {
-    position: sticky;
-    top: 28vh;
-    width: 96px;
-    transition: opacity 0.16s ease;
-  }
-  .scarf__swatch {
-    display: block;
-    width: 72px;
-    height: 72px;
-    margin-left: -12px;
-  }
-}
-
-/* A tablet: the words stay on the left while the scarf goes by on the right, and what he is building now comes in under them. */
-@media (min-width: 721px) and (max-width: 999.98px) {
-  .scarf__stage {
-    --b: min(40px, 4.9cqw);
-    --words: 260px;
-    /* The first stitches are under the words, so the needle's end never lies over them. */
-    --drop: 240px;
-    --last: 190px;
-    display: grid;
-    grid-template-rows: calc(var(--run) + var(--drop) - var(--last)) auto;
-  }
-  .scarf__side,
-  .scarf__making,
-  .scarf__ground {
-    grid-column: 1;
-  }
-  /* The stretch the words and the day stay in: both go when what he is building now comes in. */
-  .scarf__side {
-    display: block;
-    grid-row: 1;
-  }
-  .scarf__words {
-    position: sticky;
-    z-index: 1;
-    top: 14vh;
-    box-sizing: border-box;
-    width: 340px;
-    height: calc(var(--words) + 100px);
-  }
-  .scarf__making {
-    grid-row: 2;
-    width: min(300px, 36cqw);
-  }
-  .scarf__ground {
-    grid-row: 1 / 3;
-    margin: var(--drop) 0 calc(9.6 * var(--b)) 73cqw;
-  }
-  .scarf__ground > .scarf__beside {
-    top: calc(var(--words) - var(--drop));
-    left: calc(var(--gutter) - 73cqw);
-    height: calc(var(--run) + var(--drop) - var(--last) - var(--words));
-  }
-  .scarf__day {
-    top: calc(14vh + var(--words));
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 12px;
-    align-content: start;
-    width: 300px;
-    height: 100px;
-  }
-  .scarf__swatch {
-    grid-row: 1 / 3;
-  }
-  .scarf__date {
-    margin: 0;
-  }
-}
-
-/* A phone on its side has no height for the words to stay in: they go by, and the day stays. */
-@media (min-width: 721px) and (max-width: 999.98px) and (max-height: 619.98px) {
-  .scarf__words {
-    position: static;
-  }
-  .scarf__day {
-    top: 24px;
-  }
-}
-
-/* ======== Across the window ======== */
-
-@media (min-width: 1000px) {
-  .scarf {
-    --across: 1;
-    --top: max(40px, calc(50vh - 345px));
-    --middle: calc(50vh + 118px);
-    height: 225vh;
-  }
-  .scarf__stage {
-    --b: min(27px, calc(100cqw / 65.4));
-    position: sticky;
-    top: 0;
-    height: 100vh;
-  }
-  .scarf__stage > .frame {
-    position: relative;
-    width: min(var(--frame), calc(100cqw - 2 * var(--gutter)));
-    height: 100%;
-    padding-inline: 0;
-  }
-  .scarf__words {
-    position: absolute;
-    top: var(--top);
-    left: 0;
-  }
-  .scarf__total {
-    margin-top: 20px;
-    font-size: clamp(30px, 2.5cqw, 36px);
-  }
-  .scarf__number {
-    font-size: clamp(112px, 10.6cqw, 152px);
-  }
-  /* Five figures keep clear of the day beside them, on the line four stand on. */
-  .scarf__total[data-long] .scarf__number {
-    font-size: clamp(92px, 8.8cqw, 126px);
-    line-height: calc(0.92 * 152 / 126);
-  }
-  .scarf__making {
-    position: absolute;
-    top: var(--top);
-    right: 0;
-    width: min(372px, 28cqw);
-  }
-  .scarf__ground {
-    position: absolute;
-    top: var(--middle);
-    /* With its fringe and its ball it is 65.4 days long, and lies in the middle of the window. */
-    left: calc((100cqw - 65.4 * var(--b)) / 2 + 3.1 * var(--b));
-  }
-  .scarf__months span {
-    top: calc(-3.5 * var(--b) - 12px + var(--drift, 0px));
-    left: calc(var(--week) * var(--b));
-    transform: translateY(-100%);
-  }
-  .scarf__hit {
-    top: calc(-4.1 * var(--b));
-    width: calc(var(--weeks) * var(--b));
-    height: calc(8.2 * var(--b));
-  }
-  .scarf__ground > .scarf__beside {
-    top: calc(var(--top) + 78px - var(--middle));
-    left: calc(50cqw - min(var(--frame), 100cqw - 2 * var(--gutter)) / 2 + clamp(384px, 33.1cqw, 474px) - (100cqw - 65.4 * var(--b)) / 2 - 3.1 * var(--b));
-  }
-  .scarf__day {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 12px;
-    align-items: end;
-  }
-  .scarf__swatch {
-    grid-row: 1 / 3;
-    width: 86px;
-    height: 86px;
-    margin: -12px -2px -12px -12px;
-  }
-  .scarf__count {
-    align-self: start;
-    padding-top: 2px;
-    font-size: 52px;
-    line-height: 0.8;
-  }
-  .scarf__date {
-    margin: 0;
-    font-size: var(--type-ui);
-  }
-}
-/* A window too low to hold it all lets it go by, and it is knitted on the way. */
-@media (min-width: 1000px) and (max-height: 659.98px) {
-  .scarf {
-    --top: 48px;
-    --middle: 478px;
-    height: 740px;
-  }
-  .scarf__stage {
-    position: relative;
-    height: 100%;
-  }
-}
-@media (min-width: 1000px) and (prefers-reduced-motion: reduce) {
-  .scarf {
-    height: max(100vh, 740px);
-  }
-}
-
-/* ======== No year, or none drawn ======== */
-
-.scarf--none {
-  height: auto;
-  padding-block: var(--section-gap) 0;
-}
-.scarf--none .scarf__making {
-  position: static;
-  width: auto;
-  max-width: 560px;
-  margin: 0;
-}
-:root[data-v="1"] body .scarf--none .scarf__making .still__named {
-  padding-block: 6px 14px;
-  font: 400 30px/1.2 var(--serif);
-  letter-spacing: -0.014em;
-}
-:root[data-v="1"] body [data-home] .scarf--none .scarf__making .still__line {
-  font-size: var(--type-body);
-}
-
-/* The scarf's code never came: its words, and the year in GitHub's own squares, as `main` has them. */
-:root[data-v="1"] body [data-scarf="none"] .scarf:not(.scarf--none) {
-  height: auto;
-  padding-block: var(--section-gap) 0;
-}
-:root[data-v="1"] body [data-scarf="none"] .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
-  position: static;
-  display: block;
-  height: auto;
-}
-:root[data-v="1"] body [data-scarf="none"] .scarf :is(.scarf__words, .scarf__making) {
-  margin: 0 0 32px;
-}
-:root[data-v="1"] body [data-scarf="none"] .scarf__ground,
-:root[data-v="1"] body [data-scarf="none"] .otc__gh > :not(.gh-year) {
-  display: none;
-}
-:root[data-v="1"] body [data-scarf="none"] .otc {
-  display: block;
-}
-
-/* Paper has the squares too: a year that reads with no ink to spare, and no window to be knitted in. */
-@media print {
-  :root[data-v="1"] body .scarf:not(.scarf--none) {
-    height: auto;
-    padding-block: 32px 0;
-    container-type: normal;
-  }
-  :root[data-v="1"] body .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
-    position: static;
-    display: block;
-    height: auto;
-  }
-  :root[data-v="1"] body .scarf :is(.scarf__words, .scarf__making) {
-    margin: 0 0 32px;
-  }
-  .scarf__ground,
-  :root[data-v="1"] body .otc__gh > :not(.gh-year) {
+@layer calm {
+  body .otc {
     display: none;
   }
-  :root[data-v="1"] body .otc {
+}
+
+@layer site {
+  .scarf {
+    --across: 0;
+    position: relative;
+    container-type: inline-size;
+  }
+  .scarf canvas {
     display: block;
+    max-width: none;
   }
-  /* The whole year, however narrow the paper: on a screen it scrolls. */
-  :root[data-v="1"] body .gh-year {
-    overflow: visible;
-    -webkit-mask: none;
-    mask: none;
+
+  /* ======== The words ======== */
+
+  .scarf__side {
+    display: contents;
   }
-  :root[data-v="1"] body .gh-year__sheet {
-    min-width: 0;
+  .scarf__total {
+    margin: 14px 0 0;
+    color: var(--ink);
+    font: 400 24px/1.1 var(--serif);
+    letter-spacing: -0.014em;
   }
-  @media (max-width: 760px) {
-    :root[data-v="1"] body :is(.gh-year__days, .gh-year__months) {
-      gap: 1px;
-    }
-    :root[data-v="1"] body .gh-year__day {
-      border-radius: 1px;
-    }
-    /* The year opens part way through a month, whose name would run into the next. */
-    :root[data-v="1"] body .gh-year__months > :first-child {
-      visibility: hidden;
-    }
+  .scarf__number {
+    display: block;
+    contain: layout style;
+    margin-left: -0.04em;
+    font: 400 104px/0.92 var(--serif);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.045em;
   }
-  .gh-year__day {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+  .scarf__words .otc__source {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font: 400 13px/1.5 var(--sans);
   }
 }
 
-@media (forced-colors: active) {
-  .scarf__ground :is(canvas, .scarf__ball i),
-  .scarf__swatch {
-    forced-color-adjust: none;
+@layer calm {
+  body .scarf__making .scarf__now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    line-height: 22px;
+  }
+  body [data-home] .scarf__making .still__line {
+    font-size: var(--type-ui);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+}
+
+@layer site {
+  /* One day, beside the total: its own wool, its number and its date. */
+  .scarf__beside {
+    pointer-events: none;
+  }
+  .scarf__day {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .scarf:not([data-drawn]) :is(.scarf__day, .scarf__months) {
+    visibility: hidden;
+  }
+  .scarf__count {
+    display: block;
+    font: 400 44px/1 var(--serif);
+    letter-spacing: -0.03em;
+  }
+  .scarf__date {
+    display: block;
+    margin-top: 4px;
+    color: var(--prose);
+    font: 400 14px/1.2 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ======== The ground ======== */
+
+  .scarf__ground {
+    width: 0;
+    contain: layout style;
+  }
+  .scarf__ground > *,
+  .scarf__ball > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .scarf__ground > :is(canvas, .scarf__ball) {
+    pointer-events: none;
+  }
+  .scarf__ground canvas,
+  .scarf__ball {
+    will-change: transform;
+  }
+  .scarf__months span {
+    position: absolute;
+    color: var(--muted);
+    font: 400 14px/1.2 var(--sans);
+  }
+  .scarf__hit {
+    cursor: pointer;
+    outline: 0;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* The light on the ball stays where it is while the ball turns. */
+  .scarf__ball i {
+    top: calc(var(--r) * -1);
+    left: calc(var(--r) * -1);
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 31% 29%, rgb(255 253 236 / 0.34), rgb(255 253 236 / 0.06) 32%, transparent 46%),
+      radial-gradient(circle at 36% 34%, transparent 34%, rgb(14 30 10 / 0.13) 56%, rgb(12 26 8 / 0.34) 78%, rgb(10 22 6 / 0.5) 93%, rgb(10 22 6 / 0.4) 100%);
+  }
+
+  /* ======== Down the page ======== */
+
+  @media (max-width: 999.98px) {
+    .scarf__stage {
+      --b: min(44px, calc((100cqw - 180px) / 7));
+      --run: calc(var(--weeks) * var(--b));
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--section-gap);
+    }
+    .scarf:not(.scarf--none) .frame {
+      display: contents;
+    }
+    .scarf__words,
+    .scarf__making {
+      margin-inline: var(--gutter);
+    }
+    .scarf__ground {
+      position: relative;
+      order: 2;
+      height: var(--run);
+      margin: calc(3.2 * var(--b) + 20px) 0 calc(9.6 * var(--b)) calc(62px + 3.5 * var(--b));
+    }
+    .scarf__making {
+      order: 3;
+    }
+    .scarf__months span {
+      top: calc((var(--week) + 0.5) * var(--b));
+      left: calc(-3.5 * var(--b) - 10px + var(--drift, 0px));
+      transform: translate(-100%, -50%);
+    }
+    .scarf__hit {
+      left: calc(-4.1 * var(--b));
+      width: calc(8.2 * var(--b));
+      height: var(--run);
+    }
+    .scarf__ground > .scarf__beside {
+      left: calc(3.5 * var(--b) + 16px);
+      height: calc(var(--run) - 3 * var(--b));
+    }
+    .scarf__day {
+      position: sticky;
+      top: 28vh;
+      width: 96px;
+      transition: opacity 0.16s ease;
+    }
+    .scarf__swatch {
+      display: block;
+      width: 72px;
+      height: 72px;
+      margin-left: -12px;
+    }
+  }
+
+  /* A tablet: the words stay on the left while the scarf goes by on the right, and what he is building now comes in under them. */
+  @media (min-width: 721px) and (max-width: 999.98px) {
+    .scarf__stage {
+      --b: min(40px, 4.9cqw);
+      --words: 260px;
+      /* The first stitches are under the words, so the needle's end never lies over them. */
+      --drop: 240px;
+      --last: 190px;
+      display: grid;
+      grid-template-rows: calc(var(--run) + var(--drop) - var(--last)) auto;
+    }
+    .scarf__side,
+    .scarf__making,
+    .scarf__ground {
+      grid-column: 1;
+    }
+    /* The stretch the words and the day stay in: both go when what he is building now comes in. */
+    .scarf__side {
+      display: block;
+      grid-row: 1;
+    }
+    .scarf__words {
+      position: sticky;
+      z-index: 1;
+      top: 14vh;
+      box-sizing: border-box;
+      width: 340px;
+      height: calc(var(--words) + 100px);
+    }
+    .scarf__making {
+      grid-row: 2;
+      width: min(300px, 36cqw);
+    }
+    .scarf__ground {
+      grid-row: 1 / 3;
+      margin: var(--drop) 0 calc(9.6 * var(--b)) 73cqw;
+    }
+    .scarf__ground > .scarf__beside {
+      top: calc(var(--words) - var(--drop));
+      left: calc(var(--gutter) - 73cqw);
+      height: calc(var(--run) + var(--drop) - var(--last) - var(--words));
+    }
+    .scarf__day {
+      top: calc(14vh + var(--words));
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 12px;
+      align-content: start;
+      width: 300px;
+      height: 100px;
+    }
+    .scarf__swatch {
+      grid-row: 1 / 3;
+    }
+    .scarf__date {
+      margin: 0;
+    }
+  }
+
+  /* A phone on its side has no height for the words to stay in: they go by, and the day stays. */
+  @media (min-width: 721px) and (max-width: 999.98px) and (max-height: 619.98px) {
+    .scarf__words {
+      position: static;
+    }
+    .scarf__day {
+      top: 24px;
+    }
+  }
+
+  /* ======== Across the window ======== */
+
+  @media (min-width: 1000px) {
+    .scarf {
+      --across: 1;
+      --top: max(40px, calc(50vh - 345px));
+      --middle: calc(50vh + 118px);
+      height: 225vh;
+    }
+    .scarf__stage {
+      --b: min(27px, calc(100cqw / 65.4));
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .scarf__stage > .frame {
+      position: relative;
+      width: min(var(--frame), calc(100cqw - 2 * var(--gutter)));
+      height: 100%;
+      padding-inline: 0;
+    }
+    .scarf__words {
+      position: absolute;
+      top: var(--top);
+      left: 0;
+    }
+    .scarf__total {
+      margin-top: 20px;
+      font-size: clamp(30px, 2.5cqw, 36px);
+    }
+    .scarf__number {
+      font-size: clamp(112px, 10.6cqw, 152px);
+    }
+    /* Five figures keep clear of the day beside them, on the line four stand on. */
+    .scarf__total[data-long] .scarf__number {
+      font-size: clamp(92px, 8.8cqw, 126px);
+      line-height: calc(0.92 * 152 / 126);
+    }
+    .scarf__making {
+      position: absolute;
+      top: var(--top);
+      right: 0;
+      width: min(372px, 28cqw);
+    }
+    .scarf__ground {
+      position: absolute;
+      top: var(--middle);
+      /* With its fringe and its ball it is 65.4 days long, and lies in the middle of the window. */
+      left: calc((100cqw - 65.4 * var(--b)) / 2 + 3.1 * var(--b));
+    }
+    .scarf__months span {
+      top: calc(-3.5 * var(--b) - 12px + var(--drift, 0px));
+      left: calc(var(--week) * var(--b));
+      transform: translateY(-100%);
+    }
+    .scarf__hit {
+      top: calc(-4.1 * var(--b));
+      width: calc(var(--weeks) * var(--b));
+      height: calc(8.2 * var(--b));
+    }
+    .scarf__ground > .scarf__beside {
+      top: calc(var(--top) + 78px - var(--middle));
+      left: calc(50cqw - min(var(--frame), 100cqw - 2 * var(--gutter)) / 2 + clamp(384px, 33.1cqw, 474px) - (100cqw - 65.4 * var(--b)) / 2 - 3.1 * var(--b));
+    }
+    .scarf__day {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 12px;
+      align-items: end;
+    }
+    .scarf__swatch {
+      grid-row: 1 / 3;
+      width: 86px;
+      height: 86px;
+      margin: -12px -2px -12px -12px;
+    }
+    .scarf__count {
+      align-self: start;
+      padding-top: 2px;
+      font-size: 52px;
+      line-height: 0.8;
+    }
+    .scarf__date {
+      margin: 0;
+      font-size: var(--type-ui);
+    }
+  }
+  /* A window too low to hold it all lets it go by, and it is knitted on the way. */
+  @media (min-width: 1000px) and (max-height: 659.98px) {
+    .scarf {
+      --top: 48px;
+      --middle: 478px;
+      height: 740px;
+    }
+    .scarf__stage {
+      position: relative;
+      height: 100%;
+    }
+  }
+  @media (min-width: 1000px) and (prefers-reduced-motion: reduce) {
+    .scarf {
+      height: max(100vh, 740px);
+    }
+  }
+
+  /* ======== No year, or none drawn ======== */
+
+  .scarf--none {
+    height: auto;
+    padding-block: var(--section-gap) 0;
+  }
+  .scarf--none .scarf__making {
+    position: static;
+    width: auto;
+    max-width: 560px;
+    margin: 0;
+  }
+}
+
+@layer calm {
+  body .scarf--none .scarf__making .still__named {
+    padding-block: 6px 14px;
+    font: 400 30px/1.2 var(--serif);
+    letter-spacing: -0.014em;
+  }
+  body [data-home] .scarf--none .scarf__making .still__line {
+    font-size: var(--type-body);
+  }
+
+  /* The scarf's code never came: its words, and the year in GitHub's own squares, as `main` has them. */
+  body [data-scarf="none"] .scarf:not(.scarf--none) {
+    height: auto;
+    padding-block: var(--section-gap) 0;
+  }
+  body [data-scarf="none"] .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
+    position: static;
+    display: block;
+    height: auto;
+  }
+  body [data-scarf="none"] .scarf :is(.scarf__words, .scarf__making) {
+    margin: 0 0 32px;
+  }
+  body [data-scarf="none"] .scarf__ground,
+  body [data-scarf="none"] .otc__gh > :not(.gh-year) {
+    display: none;
+  }
+  body [data-scarf="none"] .otc {
+    display: block;
+  }
+}
+
+@layer site {
+  /* Paper has the squares too: a year that reads with no ink to spare, and no window to be knitted in. */
+  @media print {
+    .scarf__ground {
+      display: none;
+    }
+    .gh-year__day {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}
+
+@layer calm {
+  @media print {
+    body .scarf:not(.scarf--none) {
+      height: auto;
+      padding-block: 32px 0;
+      container-type: normal;
+    }
+    body .scarf :is(.scarf__stage, .frame, .scarf__words, .scarf__making) {
+      position: static;
+      display: block;
+      height: auto;
+    }
+    body .scarf :is(.scarf__words, .scarf__making) {
+      margin: 0 0 32px;
+    }
+    body .otc__gh > :not(.gh-year) {
+      display: none;
+    }
+    body .otc {
+      display: block;
+    }
+    /* The whole year, however narrow the paper: on a screen it scrolls. */
+    body .gh-year {
+      overflow: visible;
+      -webkit-mask: none;
+      mask: none;
+    }
+    body .gh-year__sheet {
+      min-width: 0;
+    }
+    @media (max-width: 760px) {
+      body :is(.gh-year__days, .gh-year__months) {
+        gap: 1px;
+      }
+      body .gh-year__day {
+        border-radius: 1px;
+      }
+      /* The year opens part way through a month, whose name would run into the next. */
+      body .gh-year__months > :first-child {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+@layer site {
+  @media (forced-colors: active) {
+    .scarf__ground :is(canvas, .scarf__ball i),
+    .scarf__swatch {
+      forced-color-adjust: none;
+    }
   }
 }

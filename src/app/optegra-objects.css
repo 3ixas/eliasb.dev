@@ -1,8 +1,8 @@
 /*
- * Calm climb, board 7 (run 39): Optegra's Role story under the variant, its objects in optegra-objects.tsx. The opening
+ * Calm climb, board 7 (run 39): Optegra's Role story, its objects in optegra-objects.tsx. The opening
  * is the homepage's trial lens (trial-lens.css draws it); the role its two staff passes (pass.css prints them); each
  * decision beside its object (role-story-objects.css lays the rows); What changed on Joveen's steel rules
- * (joveen-objects.css draws them for both pages); What I took with me set large, with no object. Only under the variant;
+ * (joveen-objects.css draws them for both pages); What I took with me set large, with no object. Only;
  * under `main`'s page none of them shows and the story is `main`'s exactly.
  *
  * Every object builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`); without script
@@ -10,342 +10,373 @@
  * runs from --run instead, then rests where the scroll has it.
  */
 
-:is(.story-tl, .ps, .rl, .sp) {
-  display: none;
-}
-
-:root[data-v="1"] [data-role-story="optegra"] :is(.story-open__rail, .scene--homepage, .scene--amd, .scene--results) {
-  display: none;
-}
-:root[data-v="1"] [data-role-story="optegra"] :is(.ps, .rl, .sp) {
-  display: block;
-  min-width: 0;
-  margin: 0;
-}
-:root[data-v="1"] [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again {
-  min-height: 44px;
-  margin-top: 22px;
-}
-:root[data-v="1"] [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again:focus-visible,
-:root[data-v="1"] [data-role-story="optegra"] .story-tl :focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-:root[data-v="1"] [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj) {
-  --p: var(--a, 1);
-  position: relative;
-}
-:root[data-v="1"] [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj)[data-run] {
-  --p: var(--run);
-  animation: story-run var(--run-ms, 3s) linear both;
-}
-:root[data-v="1"] [data-role-story="optegra"] .ps__obj[data-run] { --run-ms: 2.2s; }
-:root[data-v="1"] [data-role-story="optegra"] .rl__obj[data-run] { --run-ms: 4.2s; }
-:root[data-v="1"] [data-role-story="optegra"] .sp__obj[data-run] { --run-ms: 3.4s; }
-
-/* ---- The opening: the words beside the trial lens over its print, the pass not shown ---- */
-
-:root[data-v="1"] [data-role-story="optegra"] .story-tl {
-  display: block;
-  min-width: 0;
-  padding-top: 18px;
-}
-:root[data-v="1"] [data-role-story="optegra"] .story-tl .tl {
-  position: relative;
-  display: block;
-  aspect-ratio: 110 / 72.5;
-  container-type: inline-size;
-}
-
-/* ---- The role: two staff passes, the second laid on the first ---- */
-
-:root[data-v="1"] [data-role-story="optegra"] .ps {
-  grid-column: 8 / 13;
-  align-self: start;
-  margin-bottom: 24px;
-}
-:root[data-v="1"] [data-role-story="optegra"] .ps__obj {
-  --card: 188px;
-  height: calc(var(--card) * 1.12 + 150px);
-}
-:root[data-v="1"] [data-role-story="optegra"] .ps__at {
-  --k: clamp(0, calc((var(--p) - var(--i) * 0.4) / 0.5), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  position: absolute;
-  top: 0;
-  left: 6%;
-  transform-origin: 50% 30%;
-}
-/* Kensington Medical's, first: it comes down onto the ground from above. */
-:root[data-v="1"] [data-role-story="optegra"] .ps__at--0 {
-  transform: translateY(calc((1 - var(--e)) * -90px)) rotate(calc(-5deg + (1 - var(--e)) * -6deg));
-}
-/* Optegra's, a year on: it slides in from the right and is laid over it. */
-:root[data-v="1"] [data-role-story="optegra"] .ps__at--1 {
-  top: 92px;
-  left: calc(6% + var(--card) * 0.8);
-  transform: translateX(calc((1 - var(--e)) * 180px)) rotate(calc(3.5deg + (1 - var(--e)) * 8deg));
-}
-:root[data-v="1"] [data-role-story="optegra"] .ps .pass {
-  --drop: 34px;
-  --card: inherit;
-}
-:root[data-v="1"] [data-role-story="optegra"] .ps .pass__lanyard {
-  display: none;
-}
-/* Kensington Medical's band is plain ink on the white card, under a hairline, as its colours are not known here. */
-:root[data-v="1"] [data-role-story="optegra"] .ps__pass--plain .pass__band {
-  background: #fff;
-  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
-}
-/* Its longer name on one line under the clip. */
-:root[data-v="1"] [data-role-story="optegra"] .ps__pass--plain .pass__band span {
-  font-size: 1.06em;
-  white-space: nowrap;
-}
-@media (max-width: 1024.98px) {
-  :root[data-v="1"] [data-role-story="optegra"] .ps {
-    grid-column: 1 / -1;
-    margin-top: 32px;
-  }
-}
-@media (max-width: 719.98px) {
-  :root[data-v="1"] [data-role-story="optegra"] .ps__obj {
-    --card: 168px;
-  }
-  :root[data-v="1"] [data-role-story="optegra"] .ps__at {
-    left: 2%;
-  }
-  :root[data-v="1"] [data-role-story="optegra"] .ps__at--1 {
-    left: calc(2% + var(--card) * 0.8);
+@layer site {
+  :is(.story-tl, .ps, .rl, .sp) {
+    display: none;
   }
 }
 
-/* ---- Scope the fix so it can be built: tickets on a steel rail ---- */
-
-:root[data-v="1"] [data-role-story="optegra"] .rl__obj {
-  aspect-ratio: 1000 / 380;
-  container-type: inline-size;
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__defs {
-  position: absolute;
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__row {
-  position: absolute;
-  inset: 0;
-  /* The tickets come out of the rail's end, never from past it. */
-  clip-path: inset(-20px -40px -80px 0);
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__t {
-  --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  --b: clamp(0, calc((var(--p) - 0.5 - var(--i) * 0.05) / 0.06), 1);
-  --m: clamp(0, calc((var(--p) - 0.76 - var(--i) * 0.045) / 0.06), 1);
-  position: absolute;
-  top: 2.4cqi;
-  left: calc(4.5cqi + var(--i) * 19cqi);
-  width: 15.5cqi;
-  filter: drop-shadow(0 0.5px 0.5px var(--contact)) drop-shadow(2px 5px 5px var(--cast));
-  transform-origin: 50% 0;
-  transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc(var(--lean) + (1 - var(--e)) * -5deg));
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__paper {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__tick {
-  position: absolute;
-  top: 79%;
-  width: 21%;
-  height: auto;
-  overflow: visible;
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__tick--0 {
-  left: 18%;
-  clip-path: inset(-20% calc((1 - var(--b)) * 100%) -20% -20%);
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__tick--1 {
-  left: 63%;
-  clip-path: inset(-20% calc((1 - var(--m)) * 100%) -20% -20%);
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__rail {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  width: 100%;
-  height: 4cqi;
-  filter: drop-shadow(0 0.6px 0.6px var(--contact)) drop-shadow(2px 5px 6px var(--cast));
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__balls i {
-  --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  position: absolute;
-  top: 2.15cqi;
-  left: calc(4.5cqi + var(--i) * 19cqi + 7.75cqi - 1.1cqi);
-  width: 2.2cqi;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #c9ccd0 35%, #4b4f55);
-  box-shadow: 0 0.5px 0.6px rgb(0 0 0 / 0.5), 1px 2px 2px rgb(0 0 0 / 0.25);
-  /* Each ball rides in with its ticket, rolling along the channel. */
-  transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc((1 - var(--e)) * -540deg));
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__balls {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 0 0.6cqi);
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__screw {
-  position: absolute;
-  top: 0.9cqi;
-  width: 2cqi;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    linear-gradient(35deg, transparent 44%, #4a4e54 44% 56%, transparent 56%),
-    radial-gradient(circle at 36% 32%, #fff, #d9dbde 30%, #5b5f65);
-  box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.5);
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__screw--l {
-  left: 1.1cqi;
-}
-:root[data-v="1"] [data-role-story="optegra"] .rl__screw--r {
-  right: 1.1cqi;
-}
-
-/* ---- Test, then build: two prints under one light, a pencil, the build pile ---- */
-
-:root[data-v="1"] [data-role-story="optegra"] .sp__obj {
-  aspect-ratio: 640 / 470;
-  container-type: inline-size;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__light {
-  position: absolute;
-  inset: 2% -2% 14%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, light-dark(rgb(255 252 240 / 0.85), rgb(255 238 200 / 0.085)), transparent);
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__fork {
-  --f: clamp(0, calc((var(--p) - 0.42) / 0.2), 1);
-  position: absolute;
-  top: 0.5cqi;
-  left: 12.5cqi;
-  width: 75cqi;
-  height: auto;
-  clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0);
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__fork path {
-  stroke: light-dark(#4a4842, #b9b6ad);
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__print {
-  --k: clamp(0, calc((var(--p) - var(--i) * 0.14) / 0.3), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  position: absolute;
-  top: 14cqi;
-  left: calc(2.5cqi + var(--i) * 50.5cqi);
-  width: 44.5cqi;
-  padding: 1.5cqi 1.5cqi 4.5cqi;
-  background: #fbfaf6;
-  box-shadow: 0 0.6px 0.6px var(--contact), 2px 5px 7px var(--cast), 6px 16px 24px var(--cast-far);
-  transform: translateY(calc((1 - var(--e)) * -12cqi)) rotate(calc(var(--r) + (1 - var(--e)) * var(--r) * 3));
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__print--0 {
-  --r: -1.4deg;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__print--1 {
-  --r: 1.1deg;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__photo {
-  display: block;
-  aspect-ratio: 16 / 10;
-  background-size: cover;
-  background-position: 50% 0;
-  /* One light for both, from the upper left. */
-  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__print::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.05));
-  content: "";
-  pointer-events: none;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pencil {
-  --k: clamp(0, calc((var(--p) - 0.55) / 0.3), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  position: absolute;
-  top: 58cqi;
-  left: 14cqi;
-  width: 44cqi;
-  height: auto;
-  filter: drop-shadow(0 0.6px 0.5px var(--contact)) drop-shadow(1.5px 4px 3px var(--cast));
-  transform: translateX(calc((1 - var(--e)) * 14cqi)) rotate(calc(-5deg + (1 - var(--e)) * 9deg));
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile {
-  position: absolute;
-  top: 52cqi;
-  left: 72cqi;
-  width: 14cqi;
-  aspect-ratio: 120 / 190;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i {
-  --k: clamp(0, calc((var(--p) - 0.22 - var(--k-index, 0) * 0.08) / 0.2), 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(transparent 0 calc(1.55cqi - 0.5px), #9fbfd8 calc(1.55cqi - 0.5px) 1.55cqi) 0 2.2cqi / 100% calc(100% - 6cqi) no-repeat,
-    #fbfaf4;
-  box-shadow: 0 0.5px 0.5px var(--contact), 1px 2px 3px var(--cast);
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:nth-child(1) { --k-index: 0; translate: 0.6cqi 1.1cqi; rotate: 3deg; }
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:nth-child(2) { --k-index: 1; translate: -0.3cqi 0.7cqi; rotate: -2deg; }
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:nth-child(3) { --k-index: 2; translate: 0.3cqi 0.35cqi; rotate: 1.2deg; }
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:nth-child(4) { --k-index: 3; translate: 0 0; rotate: -0.6deg; }
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i {
-  transform: translateY(calc((1 - var(--e)) * -9cqi));
-}
-/* The top one: the next to be built, its two boxes still empty. */
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:last-child::before,
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:last-child::after {
-  position: absolute;
-  bottom: 1.6cqi;
-  width: 2.1cqi;
-  aspect-ratio: 1;
-  border: 1px solid #3b3934;
-  content: "";
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:last-child::before {
-  left: 2.8cqi;
-}
-:root[data-v="1"] [data-role-story="optegra"] .sp__pile i:last-child::after {
-  left: 9cqi;
-}
-
-/* ---- What I took with me: the closing story set large, with no object ---- */
-
-:root[data-v="1"] body [data-role-story="optegra"] #what-i-took-with-me > p {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: var(--type-panel);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
-}
-@media (min-width: 1025px) {
-  :root[data-v="1"] [data-role-story="optegra"] #what-i-took-with-me {
-    grid-column: 2 / 11;
+@layer calm {
+  [data-role-story="optegra"] :is(.story-open__rail, .scene--homepage, .scene--amd, .scene--results) {
+    display: none;
   }
-  :root[data-v="1"] [data-role-story="optegra"] #what-i-took-with-me > p {
-    max-width: 26em;
+  [data-role-story="optegra"] :is(.ps, .rl, .sp) {
+    display: block;
+    min-width: 0;
+    margin: 0;
   }
-}
+  [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again {
+    min-height: 44px;
+    margin-top: 22px;
+  }
+  [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again:focus-visible,
+  [data-role-story="optegra"] .story-tl :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj) {
+    --p: var(--a, 1);
+    position: relative;
+  }
+  [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj)[data-run] {
+    --p: var(--run);
+    animation: story-run var(--run-ms, 3s) linear both;
+  }
+  [data-role-story="optegra"] .ps__obj[data-run] {
+    --run-ms: 2.2s;
+  }
+  [data-role-story="optegra"] .rl__obj[data-run] {
+    --run-ms: 4.2s;
+  }
+  [data-role-story="optegra"] .sp__obj[data-run] {
+    --run-ms: 3.4s;
+  }
 
-@media (forced-colors: active) {
-  :root[data-v="1"] [data-role-story="optegra"] :is(.rl__paper, .sp__print, .sp__pile i) {
-    border: 1px solid CanvasText;
+  /* ---- The opening: the words beside the trial lens over its print, the pass not shown ---- */
+
+  [data-role-story="optegra"] .story-tl {
+    display: block;
+    min-width: 0;
+    padding-top: 18px;
+  }
+  [data-role-story="optegra"] .story-tl .tl {
+    position: relative;
+    display: block;
+    aspect-ratio: 110 / 72.5;
+    container-type: inline-size;
+  }
+
+  /* ---- The role: two staff passes, the second laid on the first ---- */
+
+  [data-role-story="optegra"] .ps {
+    grid-column: 8 / 13;
+    align-self: start;
+    margin-bottom: 24px;
+  }
+  [data-role-story="optegra"] .ps__obj {
+    --card: 188px;
+    height: calc(var(--card) * 1.12 + 150px);
+  }
+  [data-role-story="optegra"] .ps__at {
+    --k: clamp(0, calc((var(--p) - var(--i) * 0.4) / 0.5), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    position: absolute;
+    top: 0;
+    left: 6%;
+    transform-origin: 50% 30%;
+  }
+  /* Kensington Medical's, first: it comes down onto the ground from above. */
+  [data-role-story="optegra"] .ps__at--0 {
+    transform: translateY(calc((1 - var(--e)) * -90px)) rotate(calc(-5deg + (1 - var(--e)) * -6deg));
+  }
+  /* Optegra's, a year on: it slides in from the right and is laid over it. */
+  [data-role-story="optegra"] .ps__at--1 {
+    top: 92px;
+    left: calc(6% + var(--card) * 0.8);
+    transform: translateX(calc((1 - var(--e)) * 180px)) rotate(calc(3.5deg + (1 - var(--e)) * 8deg));
+  }
+  [data-role-story="optegra"] .ps .pass {
+    --drop: 34px;
+    --card: inherit;
+  }
+  [data-role-story="optegra"] .ps .pass__lanyard {
+    display: none;
+  }
+  /* Kensington Medical's band is plain ink on the white card, under a hairline, as its colours are not known here. */
+  [data-role-story="optegra"] .ps__pass--plain .pass__band {
+    background: #fff;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
+  }
+  /* Its longer name on one line under the clip. */
+  [data-role-story="optegra"] .ps__pass--plain .pass__band span {
+    font-size: 1.06em;
+    white-space: nowrap;
+  }
+  @media (max-width: 1024.98px) {
+    [data-role-story="optegra"] .ps {
+      grid-column: 1 / -1;
+      margin-top: 32px;
+    }
+  }
+  @media (max-width: 719.98px) {
+    [data-role-story="optegra"] .ps__obj {
+      --card: 168px;
+    }
+    [data-role-story="optegra"] .ps__at {
+      left: 2%;
+    }
+    [data-role-story="optegra"] .ps__at--1 {
+      left: calc(2% + var(--card) * 0.8);
+    }
+  }
+
+  /* ---- Scope the fix so it can be built: tickets on a steel rail ---- */
+
+  [data-role-story="optegra"] .rl__obj {
+    aspect-ratio: 1000 / 380;
+    container-type: inline-size;
+  }
+  [data-role-story="optegra"] .rl__defs {
+    position: absolute;
+  }
+  [data-role-story="optegra"] .rl__row {
+    position: absolute;
+    inset: 0;
+    /* The tickets come out of the rail's end, never from past it. */
+    clip-path: inset(-20px -40px -80px 0);
+  }
+  [data-role-story="optegra"] .rl__t {
+    --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    --b: clamp(0, calc((var(--p) - 0.5 - var(--i) * 0.05) / 0.06), 1);
+    --m: clamp(0, calc((var(--p) - 0.76 - var(--i) * 0.045) / 0.06), 1);
+    position: absolute;
+    top: 2.4cqi;
+    left: calc(4.5cqi + var(--i) * 19cqi);
+    width: 15.5cqi;
+    filter: drop-shadow(0 0.5px 0.5px var(--contact)) drop-shadow(2px 5px 5px var(--cast));
+    transform-origin: 50% 0;
+    transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc(var(--lean) + (1 - var(--e)) * -5deg));
+  }
+  [data-role-story="optegra"] .rl__paper {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  [data-role-story="optegra"] .rl__tick {
+    position: absolute;
+    top: 79%;
+    width: 21%;
+    height: auto;
+    overflow: visible;
+  }
+  [data-role-story="optegra"] .rl__tick--0 {
+    left: 18%;
+    clip-path: inset(-20% calc((1 - var(--b)) * 100%) -20% -20%);
+  }
+  [data-role-story="optegra"] .rl__tick--1 {
+    left: 63%;
+    clip-path: inset(-20% calc((1 - var(--m)) * 100%) -20% -20%);
+  }
+  [data-role-story="optegra"] .rl__rail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 4cqi;
+    filter: drop-shadow(0 0.6px 0.6px var(--contact)) drop-shadow(2px 5px 6px var(--cast));
+  }
+  [data-role-story="optegra"] .rl__balls i {
+    --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    position: absolute;
+    top: 2.15cqi;
+    left: calc(4.5cqi + var(--i) * 19cqi + 7.75cqi - 1.1cqi);
+    width: 2.2cqi;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #c9ccd0 35%, #4b4f55);
+    box-shadow:
+      0 0.5px 0.6px rgb(0 0 0 / 0.5),
+      1px 2px 2px rgb(0 0 0 / 0.25);
+    /* Each ball rides in with its ticket, rolling along the channel. */
+    transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc((1 - var(--e)) * -540deg));
+  }
+  [data-role-story="optegra"] .rl__balls {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 0.6cqi);
+  }
+  [data-role-story="optegra"] .rl__screw {
+    position: absolute;
+    top: 0.9cqi;
+    width: 2cqi;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(35deg, transparent 44%, #4a4e54 44% 56%, transparent 56%), radial-gradient(circle at 36% 32%, #fff, #d9dbde 30%, #5b5f65);
+    box-shadow: 0 0.5px 0.5px rgb(0 0 0 / 0.5);
+  }
+  [data-role-story="optegra"] .rl__screw--l {
+    left: 1.1cqi;
+  }
+  [data-role-story="optegra"] .rl__screw--r {
+    right: 1.1cqi;
+  }
+
+  /* ---- Test, then build: two prints under one light, a pencil, the build pile ---- */
+
+  [data-role-story="optegra"] .sp__obj {
+    aspect-ratio: 640 / 470;
+    container-type: inline-size;
+  }
+  [data-role-story="optegra"] .sp__light {
+    position: absolute;
+    inset: 2% -2% 14%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, light-dark(rgb(255 252 240 / 0.85), rgb(255 238 200 / 0.085)), transparent);
+  }
+  [data-role-story="optegra"] .sp__fork {
+    --f: clamp(0, calc((var(--p) - 0.42) / 0.2), 1);
+    position: absolute;
+    top: 0.5cqi;
+    left: 12.5cqi;
+    width: 75cqi;
+    height: auto;
+    clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0);
+  }
+  [data-role-story="optegra"] .sp__fork path {
+    stroke: light-dark(#4a4842, #b9b6ad);
+  }
+  [data-role-story="optegra"] .sp__print {
+    --k: clamp(0, calc((var(--p) - var(--i) * 0.14) / 0.3), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    position: absolute;
+    top: 14cqi;
+    left: calc(2.5cqi + var(--i) * 50.5cqi);
+    width: 44.5cqi;
+    padding: 1.5cqi 1.5cqi 4.5cqi;
+    background: #fbfaf6;
+    box-shadow:
+      0 0.6px 0.6px var(--contact),
+      2px 5px 7px var(--cast),
+      6px 16px 24px var(--cast-far);
+    transform: translateY(calc((1 - var(--e)) * -12cqi)) rotate(calc(var(--r) + (1 - var(--e)) * var(--r) * 3));
+  }
+  [data-role-story="optegra"] .sp__print--0 {
+    --r: -1.4deg;
+  }
+  [data-role-story="optegra"] .sp__print--1 {
+    --r: 1.1deg;
+  }
+  [data-role-story="optegra"] .sp__photo {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: 50% 0;
+    /* One light for both, from the upper left. */
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  }
+  [data-role-story="optegra"] .sp__print::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.05));
+    content: "";
+    pointer-events: none;
+  }
+  [data-role-story="optegra"] .sp__pencil {
+    --k: clamp(0, calc((var(--p) - 0.55) / 0.3), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    position: absolute;
+    top: 58cqi;
+    left: 14cqi;
+    width: 44cqi;
+    height: auto;
+    filter: drop-shadow(0 0.6px 0.5px var(--contact)) drop-shadow(1.5px 4px 3px var(--cast));
+    transform: translateX(calc((1 - var(--e)) * 14cqi)) rotate(calc(-5deg + (1 - var(--e)) * 9deg));
+  }
+  [data-role-story="optegra"] .sp__pile {
+    position: absolute;
+    top: 52cqi;
+    left: 72cqi;
+    width: 14cqi;
+    aspect-ratio: 120 / 190;
+  }
+  [data-role-story="optegra"] .sp__pile i {
+    --k: clamp(0, calc((var(--p) - 0.22 - var(--k-index, 0) * 0.08) / 0.2), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(transparent 0 calc(1.55cqi - 0.5px), #9fbfd8 calc(1.55cqi - 0.5px) 1.55cqi) 0 2.2cqi / 100% calc(100% - 6cqi) no-repeat,
+      #fbfaf4;
+    box-shadow:
+      0 0.5px 0.5px var(--contact),
+      1px 2px 3px var(--cast);
+  }
+  [data-role-story="optegra"] .sp__pile i:nth-child(1) {
+    --k-index: 0;
+    translate: 0.6cqi 1.1cqi;
+    rotate: 3deg;
+  }
+  [data-role-story="optegra"] .sp__pile i:nth-child(2) {
+    --k-index: 1;
+    translate: -0.3cqi 0.7cqi;
+    rotate: -2deg;
+  }
+  [data-role-story="optegra"] .sp__pile i:nth-child(3) {
+    --k-index: 2;
+    translate: 0.3cqi 0.35cqi;
+    rotate: 1.2deg;
+  }
+  [data-role-story="optegra"] .sp__pile i:nth-child(4) {
+    --k-index: 3;
+    translate: 0 0;
+    rotate: -0.6deg;
+  }
+  [data-role-story="optegra"] .sp__pile i {
+    transform: translateY(calc((1 - var(--e)) * -9cqi));
+  }
+  /* The top one: the next to be built, its two boxes still empty. */
+  [data-role-story="optegra"] .sp__pile i:last-child::before,
+  [data-role-story="optegra"] .sp__pile i:last-child::after {
+    position: absolute;
+    bottom: 1.6cqi;
+    width: 2.1cqi;
+    aspect-ratio: 1;
+    border: 1px solid #3b3934;
+    content: "";
+  }
+  [data-role-story="optegra"] .sp__pile i:last-child::before {
+    left: 2.8cqi;
+  }
+  [data-role-story="optegra"] .sp__pile i:last-child::after {
+    left: 9cqi;
+  }
+
+  /* ---- What I took with me: the closing story set large, with no object ---- */
+
+  body [data-role-story="optegra"] #what-i-took-with-me > p {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--type-panel);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  @media (min-width: 1025px) {
+    [data-role-story="optegra"] #what-i-took-with-me {
+      grid-column: 2 / 11;
+    }
+    [data-role-story="optegra"] #what-i-took-with-me > p {
+      max-width: 26em;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-role-story="optegra"] :is(.rl__paper, .sp__print, .sp__pile i) {
+      border: 1px solid CanvasText;
+    }
   }
 }

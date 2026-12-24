@@ -6,7 +6,7 @@ import { calculator } from "@/content/stretch/threshold-answer";
 import { calculateAffordability, calculateMonthly, calculateUpfront, pounds, propertyTypes, totalsScenario, thresholdScenario, type PropertyType } from "@/content/stretch/threshold-calculator";
 
 /*
- * Threshold's case study under the calm variant (calm climb, board 8, run 40): the decisions' objects, each worked by
+ * Threshold's case study (calm climb, board 8, run 40): the decisions' objects, each worked by
  * the product's own sums (threshold-calculator.ts) and drawn whole on the server. The scroll lays each from --a, which
  * the page's assembly writes both ways (`data-asm="picture"`); without script or with reduced motion --a is not written
  * and each rests finished. Their code comes as they approach (threshold-deferred.tsx). Styles in threshold-objects.css.

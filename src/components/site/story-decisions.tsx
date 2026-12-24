@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { CalmOnly } from "@/components/parts/calm-only";
 import { MeasuresAgain, RecordsAgain, TrayAgain } from "@/components/site/story-deferred";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -11,7 +10,7 @@ import { workPictures } from "@/content/stretch/work-pictures";
  * loader's records as index cards tied by waxed thread, and the phased workflow as a wooden tray of five bays. Both are
  * drawn on the server and built by the scroll, both ways, from --a (`data-asm="picture"`); Run again under each runs it
  * once more from its own clock (story-replay.tsx). Without script or with reduced motion they rest finished. Styles in
- * role-story-objects.css; only under the variant.
+ * role-story-objects.css; only.
  */
 
 const style = (props: Record<string, string | number>) => props as CSSProperties;
@@ -214,24 +213,22 @@ function Records({ mode }: { mode: keyof typeof LAYOUTS }) {
  */
 export function RecordCards() {
   return (
-    <CalmOnly>
-      <figure className="rc" data-asm="picture" data-picture="">
-        <div className="rc__obj" data-replay="" role="img" aria-label={`${back.labels[0][0]}: ${linked}. ${back.labels[1][0]}, ${caught}.`}>
-          <svg className="rc__defs" aria-hidden="true" focusable="false">
-            <radialGradient id="rc-brass" cx=".35" cy=".3" r=".8">
-              <stop offset="0" stopColor="#fff2c4" />
-              <stop offset=".35" stopColor="#d6a84a" />
-              <stop offset=".8" stopColor="#8a6424" />
-              <stop offset="1" stopColor="#5b3f12" />
-            </radialGradient>
-          </svg>
-          <Records mode="wide" />
-          <Records mode="narrow" />
-        </div>
-        <RecordsAgain className="rc__again" label={`${simulationCopy.again}: check the links`} ms={2600} />
-        <figcaption className="rc__cap">{linked}</figcaption>
-      </figure>
-    </CalmOnly>
+    <figure className="rc" data-asm="picture" data-picture="">
+      <div className="rc__obj" data-replay="" role="img" aria-label={`${back.labels[0][0]}: ${linked}. ${back.labels[1][0]}, ${caught}.`}>
+        <svg className="rc__defs" aria-hidden="true" focusable="false">
+          <radialGradient id="rc-brass" cx=".35" cy=".3" r=".8">
+            <stop offset="0" stopColor="#fff2c4" />
+            <stop offset=".35" stopColor="#d6a84a" />
+            <stop offset=".8" stopColor="#8a6424" />
+            <stop offset="1" stopColor="#5b3f12" />
+          </radialGradient>
+        </svg>
+        <Records mode="wide" />
+        <Records mode="narrow" />
+      </div>
+      <RecordsAgain className="rc__again" label={`${simulationCopy.again}: check the links`} ms={2600} />
+      <figcaption className="rc__cap">{linked}</figcaption>
+    </figure>
   );
 }
 
@@ -288,37 +285,35 @@ function Slip() {
  */
 export function PhaseTray() {
   return (
-    <CalmOnly>
-      <figure className="pt" data-asm="picture" data-picture="">
-        <div className="pt__obj" data-replay="" role="img" aria-label={skip.said}>
-          <div className="pt__tray">
-            {STAGES.map((stage, i) => (
-              <div key={stage} className="pt__bay" style={style({ "--i": i + 1 })}>
-                <div className="pt__well">
-                  <div className="pt__shutter">
-                    <span className="pt__pull" />
-                  </div>
+    <figure className="pt" data-asm="picture" data-picture="">
+      <div className="pt__obj" data-replay="" role="img" aria-label={skip.said}>
+        <div className="pt__tray">
+          {STAGES.map((stage, i) => (
+            <div key={stage} className="pt__bay" style={style({ "--i": i + 1 })}>
+              <div className="pt__well">
+                <div className="pt__shutter">
+                  <span className="pt__pull" />
                 </div>
-                <span className="pt__label">
-                  <b>{i + 1}</b> {stage}
-                </span>
               </div>
+              <span className="pt__label">
+                <b>{i + 1}</b> {stage}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="pt__slip">
+          <Slip />
+          <div className="pt__stamps">
+            {STAGES.map((stage, i) => (
+              <span key={stage} className="pt__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
+                <Stamp n={i + 1} />
+              </span>
             ))}
           </div>
-          <div className="pt__slip">
-            <Slip />
-            <div className="pt__stamps">
-              {STAGES.map((stage, i) => (
-                <span key={stage} className="pt__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
-                  <Stamp n={i + 1} />
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
-        <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
-      </figure>
-    </CalmOnly>
+      </div>
+      <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
+    </figure>
   );
 }
 
@@ -356,51 +351,49 @@ export function SteelRules() {
   const scale = roleStories["bnp-paribas"].figures?.["what-changed"];
   if (scale?.kind !== "scale") throw new Error('Role story "bnp-paribas": what changed should be a scale');
   return (
-    <CalmOnly>
-      <figure className="mr" data-asm="picture" data-picture="">
-        <div className="mr__obj" data-replay="">
-          {scale.rows.map((row, index) => {
-            const named = workPictures.bnp.comparisons[index];
-            const max = Math.max(row.before.amount, row.after.amount);
-            const { labels, big } = RULES[index];
-            const slide = (side: "before" | "after") => {
-              const { amount, least } = row[side];
-              return style({ "--to": amount / max, "--from": (least ?? amount) / max });
-            };
-            return (
-              <div key={row.what} className="mr__row" style={style({ "--row": index })}>
-                <p className="mr__what">
-                  {row.what}
-                  {index === 1 && " "}
-                  {index === 1 && <small className="mr__when">{roleStoryScenes["bnp-paribas"].won}</small>}
-                </p>
-                <p className="mr__say mr__say--before">
-                  <span>{named.before.name}</span> <b>{row.before.label}</b>
-                </p>
-                <div className="mr__rule" aria-hidden="true">
-                  <div className="mr__steel">
-                    <Graduations max={max} labels={labels} big={big} />
-                    <span className="mr__nums">
-                      {labels.map((n) => (
-                        <span key={n} style={style({ "--n": n / max })}>
-                          {n}
-                        </span>
-                      ))}
-                    </span>
-                  </div>
-                  <span className={`mr__slide mr__slide--before${row.before.least !== undefined ? " mr__slide--span" : ""}`} style={slide("before")} />
-                  <span className={`mr__slide mr__slide--after${row.after.under ? " mr__slide--under" : ""}`} style={slide("after")} />
+    <figure className="mr" data-asm="picture" data-picture="">
+      <div className="mr__obj" data-replay="">
+        {scale.rows.map((row, index) => {
+          const named = workPictures.bnp.comparisons[index];
+          const max = Math.max(row.before.amount, row.after.amount);
+          const { labels, big } = RULES[index];
+          const slide = (side: "before" | "after") => {
+            const { amount, least } = row[side];
+            return style({ "--to": amount / max, "--from": (least ?? amount) / max });
+          };
+          return (
+            <div key={row.what} className="mr__row" style={style({ "--row": index })}>
+              <p className="mr__what">
+                {row.what}
+                {index === 1 && " "}
+                {index === 1 && <small className="mr__when">{roleStoryScenes["bnp-paribas"].won}</small>}
+              </p>
+              <p className="mr__say mr__say--before">
+                <span>{named.before.name}</span> <b>{row.before.label}</b>
+              </p>
+              <div className="mr__rule" aria-hidden="true">
+                <div className="mr__steel">
+                  <Graduations max={max} labels={labels} big={big} />
+                  <span className="mr__nums">
+                    {labels.map((n) => (
+                      <span key={n} style={style({ "--n": n / max })}>
+                        {n}
+                      </span>
+                    ))}
+                  </span>
                 </div>
-                <p className="mr__say mr__say--after">
-                  <span>{named.after.name}</span> <b>{row.after.label}</b>
-                </p>
+                <span className={`mr__slide mr__slide--before${row.before.least !== undefined ? " mr__slide--span" : ""}`} style={slide("before")} />
+                <span className={`mr__slide mr__slide--after${row.after.under ? " mr__slide--under" : ""}`} style={slide("after")} />
               </div>
-            );
-          })}
-        </div>
-        <MeasuresAgain className="mr__again" label={`${simulationCopy.again}: ${scale.rows[0].what}`} ms={3200} />
-        <figcaption className="mr__cap">{scale.caption}</figcaption>
-      </figure>
-    </CalmOnly>
+              <p className="mr__say mr__say--after">
+                <span>{named.after.name}</span> <b>{row.after.label}</b>
+              </p>
+            </div>
+          );
+        })}
+      </div>
+      <MeasuresAgain className="mr__again" label={`${simulationCopy.again}: ${scale.rows[0].what}`} ms={3200} />
+      <figcaption className="mr__cap">{scale.caption}</figcaption>
+    </figure>
   );
 }

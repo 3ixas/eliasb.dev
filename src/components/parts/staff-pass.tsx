@@ -5,7 +5,7 @@ import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passName } from "@/content/stretch/pass-name";
 import { dateEnds, passHang, passPortrait, passRecords, passStatus, unbrokenEnds, type PassRecord } from "@/content/stretch/staff-pass";
-import { PassBack, PassBackNote, PassPins } from "./pass-back";
+import { PassBack, PassBackNote } from "./pass-back";
 import { PassClip } from "./pass-clip";
 import type { PanelColours } from "@/content/stretch/story";
 
@@ -40,7 +40,15 @@ type PassCardProps = {
 export function PassCard({ id, name, record, hang, role, dates, panel, lead = false, priority = false }: PassCardProps) {
   const [from, to] = dateEnds(dates);
   return (
-    <button type="button" className={lead ? "pass pass--lead" : "pass"} style={passStyle(record, hang, panel)} data-state={hang.state} aria-label={name} aria-pressed="false" aria-describedby={`${id}-back`}>
+    <button
+      type="button"
+      className={lead ? "pass pass--lead" : "pass"}
+      style={passStyle(record, hang, panel)}
+      data-state={hang.state}
+      aria-label={name}
+      aria-pressed="false"
+      aria-describedby={`${id}-back`}
+    >
       <PassPrint id={id} record={record} state={hang.state} role={role} dates={dates} priority={priority} />
       <PassBack id={id} from={from} to={to} field={panel.field} current={hang.state === "current"} />
       <PassBackNote id={`${id}-back`} from={from} to={to} />
@@ -84,7 +92,6 @@ function PassPrint({ id, record, state, role, dates, priority = false }: PassPri
       <span className="pass__card" aria-hidden="true">
         <span className="pass__band">
           <span>{record.short}</span>
-          <PassPins />
         </span>
         <i className="pass__slot" />
         <Image className="pass__photo" src={passPortrait.src} width={passPortrait.width} height={passPortrait.height} alt="" sizes="80px" preload={priority} />

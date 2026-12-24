@@ -2,7 +2,6 @@
 
 import { useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { EngineContext, grouped, readout } from "@/components/site/bnp-engine";
 import { buildSheet } from "@/components/site/plotter-sheet-build";
@@ -48,7 +47,15 @@ export type SheetArt = { paper: ReactNode; clip: ReactNode; beam: ReactNode; hig
  *
  * Under a hand the ink is stretched and only drawn again when that would show, and nothing is painted as the page scrolls.
  */
-export function PlotterSheet({ description, art, still = false }: { description: string; art: SheetArt; /** Whole from the first frame, with no build: the Role story's opening, where it is the first thing seen. */ still?: boolean }) {
+export function PlotterSheet({
+  description,
+  art,
+  still = false,
+}: {
+  description: string;
+  art: SheetArt;
+  /** Whole from the first frame, with no build: the Role story's opening, where it is the first thing seen. */ still?: boolean;
+}) {
   const engine = useContext(EngineContext);
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
@@ -62,12 +69,11 @@ export function PlotterSheet({ description, art, still = false }: { description:
   const open = useRef<(scale: number, held?: boolean) => void>(() => {});
   /** Whether the page's own run has been counted: once, however often this is set up again. */
   const priced = useRef(false);
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const paper = box.current;
     const picture = paper?.closest<HTMLElement>("[data-engine]");
-    if (!paper || !picture || calmVariant() === 0) return;
+    if (!paper || !picture) return;
     const find = <T extends HTMLElement>(name: string) => picture.querySelector<T>(name)!;
     const ink = find<HTMLCanvasElement>(".sheet__ink");
     const ends = find<HTMLCanvasElement>(".sheet__ends");
@@ -217,7 +223,15 @@ export function PlotterSheet({ description, art, still = false }: { description:
       // The jaws open out of the way, and close on the new run's spread as its last walks come in.
       for (const jaw of ["high", "low"] as const) {
         jaws[jaw].style.transform = closed[jaw];
-        jaws[jaw].animate([{ transform: from[jaw], easing: "cubic-bezier(.4,0,.2,1)" }, { transform: wide[jaw], offset: 0.12 }, { transform: wide[jaw], offset: 0.84, easing: "cubic-bezier(.5,0,.15,1.25)" }, { transform: closed[jaw] }], ARRIVES_MS + PLOT_MS + LEAVES_MS);
+        jaws[jaw].animate(
+          [
+            { transform: from[jaw], easing: "cubic-bezier(.4,0,.2,1)" },
+            { transform: wide[jaw], offset: 0.12 },
+            { transform: wide[jaw], offset: 0.84, easing: "cubic-bezier(.5,0,.15,1.25)" },
+            { transform: closed[jaw] },
+          ],
+          ARRIVES_MS + PLOT_MS + LEAVES_MS,
+        );
       }
       ink.style.transform = "";
       painted = aim.current;
@@ -344,9 +358,6 @@ export function PlotterSheet({ description, art, still = false }: { description:
     event.preventDefault();
     open.current(to(aim.current));
   };
-
-  // Outside the variant the canvas engine runs, and the sheet leaves the page.
-  if (variant === 0) return null;
   return (
     <div ref={box} className="sheet sheet--front" onPointerDown={hold} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop} onClick={press}>
       <div className="sheet__stage" data-part="turn">

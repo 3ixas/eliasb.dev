@@ -2,7 +2,6 @@
 
 import { startTransition, useEffect, useRef, useState, type ComponentType } from "react";
 import { whenIdle } from "@/components/parts/when-idle";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 
 /** The pass's code comes when the end of the page is this near, so it hangs there before it is seen. */
 const NEAR = "300% 0px";
@@ -14,12 +13,11 @@ const NEAR = "300% 0px";
  */
 export function GuestPassSlot({ visitor }: { visitor?: number | null }) {
   const slot = useRef<HTMLDivElement>(null);
-  const variant = useCalmVariant();
   const [Pass, setPass] = useState<ComponentType<{ visitor?: number | null }> | null>(null);
 
   useEffect(() => {
     const here = slot.current;
-    if (!here || calmVariant() === 0) return;
+    if (!here) return;
     let gone = false;
     const near = new IntersectionObserver(
       ([entry]) => {
@@ -38,9 +36,7 @@ export function GuestPassSlot({ visitor }: { visitor?: number | null }) {
       gone = true;
       near.disconnect();
     };
-  }, [variant]);
-
-  if (variant === 0) return null;
+  }, []);
   return (
     <div ref={slot} className="guest">
       {Pass && <Pass visitor={visitor} />}

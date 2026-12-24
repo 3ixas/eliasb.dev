@@ -76,11 +76,7 @@ test("every page fits its width with no sideways scroll and no visible text unde
 
 /** Every http(s) link on the page, absolute, with its text. Mail links neither leave nor stay. */
 const anchors = (page: Page) =>
-  page.locator("a[href]").evaluateAll((links) =>
-    links
-      .map((link) => ({ href: (link as HTMLAnchorElement).href, text: link.textContent ?? "" }))
-      .filter(({ href }) => /^https?:/.test(href)),
-  );
+  page.locator("a[href]").evaluateAll((links) => links.map((link) => ({ href: (link as HTMLAnchorElement).href, text: link.textContent ?? "" })).filter(({ href }) => /^https?:/.test(href)));
 const isInternal = (href: string, origin: string) => {
   const url = new URL(href);
   return url.origin === origin || siteHosts.has(url.hostname);
@@ -142,7 +138,7 @@ test.describe("axe on every page and open state", () => {
     }
   });
 
-  test("open states (Menu, lightbox, Argus disclosures and switches) have no axe violations", async ({ page }) => {
+  test("open states (Menu, switches and a turned object) have no axe violations", async ({ page }) => {
     test.setTimeout(perPage * 4);
     await page.emulateMedia({ reducedMotion: "reduce" });
     const isNarrow = (page.viewportSize()?.width ?? 0) < 900;
@@ -172,40 +168,22 @@ test.describe("axe on every page and open state", () => {
       }
     });
 
-    await test.step("/: lightbox", async () => {
-      const trigger = page.locator("#off-the-clock .otc__run .zoom").first();
-      await trigger.scrollIntoViewIfNeeded();
-      await waitForHydration(trigger);
-      await trigger.click();
-      const dialog = page.locator("dialog.zoom__dialog[open]");
-      await expect(dialog).toBeVisible();
-      soft(await axeViolations(page), "/ (lightbox): axe").toEqual([]);
-      await page.keyboard.press("Escape");
-      await expect(dialog).toHaveCount(0);
-    });
-
     await test.step("/work/bnp-paribas: flag switch", async () => {
       await open(page, "/work/bnp-paribas");
-      const flagSwitch = page.locator(".scene--flag [role='switch']");
+      const flagSwitch = page.locator(".fs__switch");
       await expect(flagSwitch).toHaveCount(1);
+      await waitForHydration(flagSwitch);
       await flagSwitch.click();
       await expect(flagSwitch).toHaveAttribute("aria-checked", "true");
       soft(await axeViolations(page), "/work/bnp-paribas (flag switch): axe").toEqual([]);
     });
 
-    await test.step("/things-i-make/argus-risk: Argus disclosures", async () => {
+    await test.step("/things-i-make/argus-risk: a tag turned over", async () => {
       await open(page, "/things-i-make/argus-risk");
-      const figure = page.locator(".case-pic");
-      await expect.poll(() => figure.locator(".arg-tag__v").first().evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
-      const disclosures = figure.locator(".arg-tag__v");
-      const count = await disclosures.count();
-      expect(count, "Argus disclosures").toBeGreaterThan(0);
-      for (let index = 0; index < count; index++) {
-        const button = disclosures.nth(index);
-        await button.click();
-        await expect(button).toHaveAttribute("aria-expanded", "true");
-      }
-      soft(await axeViolations(page), "/things-i-make/argus-risk (Argus disclosures): axe").toEqual([]);
+      const tag = page.locator(".case-tags").getByRole("button").first();
+      await waitForHydration(tag);
+      await tag.click();
+      soft(await axeViolations(page), "/things-i-make/argus-risk (a tag turned over): axe").toEqual([]);
     });
   });
 });
@@ -224,7 +202,10 @@ test.describe("contrast and focus rings on every page", () => {
       await test.step(route, async () => {
         await open(page, route);
         const failing = (await renderedContrast(page)).filter((reading) => reading.median < reading.needs || reading.worst < reading.needs);
-        soft(failing.map(({ text, median }) => `${text.slice(0, 40)}: ${median.toFixed(2)}`), `${route}: contrast`).toEqual([]);
+        soft(
+          failing.map(({ text, median }) => `${text.slice(0, 40)}: ${median.toFixed(2)}`),
+          `${route}: contrast`,
+        ).toEqual([]);
       });
     }
   });
@@ -243,12 +224,16 @@ test.describe("contrast and focus rings on every page", () => {
             const element = document.activeElement as HTMLElement | null;
             if (!element || element === document.body) return null;
             // The ring is the element's, or a part's that it draws it on: a staff pass rings its card (or its back, turned),
-            // and Threshold's amount rings the box it is typed in.
-            const ringed = (part: Element) => {
-              const style = getComputedStyle(part);
+            // and Threshold's amount rings the box it is typed in. An object's own control is ringed round its shape: the
+            // lightbox's rocker, a picture's edge (its ::after), or the calliper's silhouette (four shadows).
+            const ringed = (part: Element, drawn?: string) => {
+              const style = getComputedStyle(part, drawn);
               return style.visibility !== "hidden" && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
             };
-            const ring = [element, ...element.querySelectorAll(".pass__card, .pass__back"), element.closest(".thr-calc__box")].some((part) => part !== null && ringed(part));
+            const ring =
+              [element, ...element.querySelectorAll(".pass__card, .pass__back, .lb__rocker"), element.closest(".thr-calc__box")].some((part) => part !== null && ringed(part)) ||
+              ringed(element, "::after") ||
+              getComputedStyle(element).filter.split("drop-shadow").length === 5;
             return { name: (element.getAttribute("aria-label") ?? element.textContent ?? element.tagName).trim().slice(0, 40), ring };
           });
           if (!focused) break;

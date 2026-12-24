@@ -3,7 +3,6 @@
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { assemble, type Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { buildStill, span, THINGS, type Place, type Room, type Still } from "@/components/site/still-life-build";
 import { WeightStack, type StackHand, type StackHandle } from "@/components/site/weight-stack";
 import type { StackArt } from "@/components/site/weight-stack-parts";
@@ -71,7 +70,21 @@ function pictures(row: HTMLElement, stage: HTMLElement) {
  * scroll (still-life-build.ts) on the assembly engine. Its things are the server's, but for the weight stack, which the
  * scene tells how far it has been built. Off the variant it is the section's heading and nothing else.
  */
-export function StillLifeScene({ heading, paints, art, now, script, children }: { heading: ReactNode; paints: ReactNode; art: StackArt; /** Pins the moment, for the fixtures route. */ now?: string; script: ReactNode; children: ReactNode }) {
+export function StillLifeScene({
+  heading,
+  paints,
+  art,
+  now,
+  script,
+  children,
+}: {
+  heading: ReactNode;
+  paints: ReactNode;
+  art: StackArt;
+  /** Pins the moment, for the fixtures route. */ now?: string;
+  script: ReactNode;
+  children: ReactNode;
+}) {
   const row = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const stack = useRef<StackHandle>(null);
@@ -79,11 +92,10 @@ export function StillLifeScene({ heading, paints, art, now, script, children }: 
   const whole = useRef(true);
   // A hand on the stack brings the scene whole, and only a scene that isn't has to be.
   const [hand] = useState<StackHand>(() => ({ hold: () => !whole.current && build.current?.hold(), letGo: () => build.current?.letGo() }));
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const [here, on] = [row.current, stage.current];
-    if (!here || !on || calmVariant() === 0) return;
+    if (!here || !on) return;
     let still: Still;
     let laidAt = "";
     const coarse = window.matchMedia("(pointer: coarse)");
@@ -126,7 +138,7 @@ export function StillLifeScene({ heading, paints, art, now, script, children }: 
     <div ref={row} className="still" data-engine="">
       <div ref={stage} className="still__stage">
         {heading}
-        {variant !== 0 && (
+        {
           <div className="still__scene">
             {paints}
             <div className="still__item" data-item="stack">
@@ -135,7 +147,7 @@ export function StillLifeScene({ heading, paints, art, now, script, children }: 
             {script}
             {children}
           </div>
-        )}
+        }
       </div>
     </div>
   );

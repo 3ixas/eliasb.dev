@@ -24,8 +24,6 @@ const ringExceptions = [
   { selector: '.sc-obj:focus-visible', colour: '#fff', why: "an archive scene's object sits on the scene's own light and dark, as a picture's object does; a near-black halo rings the white" },
   { selector: '.essay .field :focus-visible', colour: 'var(--fi)', why: "a Role story's scene sits on its employer's colour, where cobalt would not hold 3:1" },
   { selector: '.key--field:focus-visible', colour: '#060a14', why: "Argus Risk's New event sits on its picture's blue, where cobalt would not hold 3:1" },
-  { selector: '.case-field :focus-visible', colour: 'var(--fi)', why: "a case study's opening sits on its project's colour, where cobalt would not hold 3:1" },
-  { selector: '.thr-calc :focus-visible', colour: '#2443d6', why: "Threshold's calculator is light paper in both themes, so it keeps the light theme's cobalt" },
 ];
 
 /**
@@ -35,7 +33,6 @@ const ringExceptions = [
 const motionTransitions = [
   ['.site-header__bar', 'the header goes away on the way down and returns on the way up (DESIGN.md "The header")'],
   ['.theme-control svg', 'the Eclipse turns a little under a hovering pointer'],
-  ['.say-hello__drawing', "a Say hello object lifts on a spring under hover or focus"],
   ['.scene__moon', 'the late scene arrives'],
   ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],
@@ -43,10 +40,6 @@ const motionTransitions = [
   ['[data-grow] .bar', 'bars to scale grow from the left'],
   ['.roll__strip', 'a figure rolls its digits to its value'],
   ['.roll__face > span', 'the digits a rolling figure gains fade in'],
-  ['[data-grow] .measure--ms', 'a latency fills in its own time'],
-  ['[data-grow] :is(.measure--days', 'working days arrive a square at a time, minutes a tick at a time'],
-  ['.sim__plot[data-armed] .sim__bin i[data-landed]', "the simulation's endpoints land as dots"],
-  ['.sim__plot[data-armed] .sim__price[data-pricing]', "the simulation's price follows the mean so far and settles"],
   ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
   ['::view-transition-group(zoom-shot)', 'a screenshot grows from where it sits and returns there (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],
@@ -57,24 +50,18 @@ const motionTransitions = [
   ['.copy-button__room', 'Copy rolls up and Copied rolls in under it, as on a departure board'],
   ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
-  ['.plate__pic--threshold .plate__shot', "Threshold's screens give way to each other as its link is built"],
   ['.jar__fill', "Threshold's jar fills a month at a time, on a spring"],
   ['.gj__hop', "the lid of Threshold's glass jar lifts clear for its notes, or leans off it when nothing more is needed (calm climb)"],
   ['.book__box', "Off the clock's book turns a little to its pointer (calm climb)"],
   ['.ticket', "Off the clock's ticket is drawn up a little from its ground (calm climb)"],
   ['.print__paper', "Off the clock's print comes up large from where it leans, and goes back (calm climb)"],
-  ['.stream__tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
   ['.tag__ring .tag__left', "a tick's ring empties a second at a time"],
-  ['.thr-jar__', "a case study's jar fills a month at a time and its line moves to the upfront cost"],
-  ['.arg-tags li', "an Argus Risk tick tips on its string as it goes stale, on a spring"],
-  ['.arg-tag__ring .arg-tag__left', "a tick's ring empties a second at a time"],
   ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
   ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.hw, .hw-n', "a phrase of Where I'm headed's lead takes its strand's colour as the strand lights"],
-  [':root[data-v="1"] body .headed__parts > li > :is(h3, p, a)', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
+  ['body .headed__parts > li > :is(h3, p, a)', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
   ['.fs__branch', "BNP Paribas's Role story's flag: the ink leaves one path and runs the other as the switch is thrown (calm climb)"],
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
-  ['.yr__tiles i', "a year's tile takes its project's colour as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],
   ['.resume__art', "a Résumé object lifts, tips or turns on a spring under a hover or its text link's focus"],
   ['.tro-dp__note', "Threshold's deposit notes are laid on their weeks, or lifted off them, a note at a time"],
@@ -191,16 +178,17 @@ const problems = craftProblems(files);
 assert.deepEqual(problems, [], `The craft bar does not hold:\n- ${problems.join('\n- ')}`);
 
 // Each check is shown failing on a deliberate break, so a gate that has gone blind is caught here.
+// However deep a layer or a media query indents the rule.
 const broken = (path, from, to) => {
-  assert.ok(files[path].includes(from), `${path} no longer contains ${from}`);
-  return { ...files, [path]: files[path].replace(from, to) };
+  const written = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
+  assert.ok(written.test(files[path]), `${path} no longer contains ${from}`);
+  return { ...files, [path]: files[path].replace(written, () => to) };
 };
 const mustFail = (name, changed, pattern) => assert.ok(craftProblems(changed).some((problem) => pattern.test(problem)), `The ${name} check did not fail on its deliberate break`);
 mustFail('focus ring width', broken('src/app/shell.css', ':where([data-site] :focus-visible) {\n  outline: 2px solid var(--ring, var(--cobalt));', ':where([data-site] :focus-visible) {\n  outline: 3px solid var(--ring, var(--cobalt));'), /focus ring/);
 mustFail('focus ring offset', broken('src/app/zoom.css', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;', '.zoom__dialog .zoom__close:focus-visible {\n  outline-color: #fff;\n  outline-offset: 4px;'), /offset/);
 mustFail('controls ring offset', broken('src/app/parts.css', '  outline: 2px solid var(--ring, var(--cobalt));\n  outline-offset: 3px;', '  outline: 2px solid var(--ring, var(--cobalt));\n  outline-offset: 2px;'), /focus ring/);
-mustFail('field ring colour', broken('src/app/case-study.css', '.case-field :focus-visible {\n  outline-color: var(--fi);', '.case-field :focus-visible {\n  outline-color: var(--cobalt);'), /var\(--fi\)/);
-mustFail('spring', broken('src/app/tokens.css', '--spring: cubic-bezier(.3, 1.5, .4, 1);', '--spring: cubic-bezier(.3, 1.4, .64, 1);'), /--spring/);
+mustFail('spring', broken('src/app/tokens.css', '--spring: cubic-bezier(0.3, 1.5, 0.4, 1);', '--spring: cubic-bezier(0.3, 1.4, 0.64, 1);'), /--spring/);
 mustFail('feedback timing', broken('src/app/parts.css', 'transition: background-color 150ms var(--out);', 'transition: background-color 400ms var(--out);'), /400 ms/);
 mustFail('view-transition naming', broken('src/app/zoom.css', '::view-transition-group(zoom-shot)', '::view-transition-group(unnamed-shot)'), /280 ms/);
 

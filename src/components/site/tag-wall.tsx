@@ -2,7 +2,6 @@
 
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef } from "react";
-import { useCalmVariant } from "@/components/parts/calm";
 
 /** The canvas's pixels to one of the page's: the pool has no detail to keep, only its grain. */
 const SCALE = 0.5;
@@ -42,10 +41,9 @@ function paintPool(canvas: HTMLCanvasElement) {
  */
 export function TagWall() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const variant = useCalmVariant();
   useEffect(() => {
     const wall = canvas.current;
-    if (!wall || variant <= 0) return;
+    if (!wall) return;
     let wide = 0;
     // Its size is nothing while the page is light, and something again once it is dark.
     const sized = new ResizeObserver(() => {
@@ -58,6 +56,6 @@ export function TagWall() {
       callOff();
       sized.disconnect();
     };
-  }, [variant]);
-  return variant === 0 ? null : <canvas ref={canvas} className="sw__wall" aria-hidden="true" />;
+  }, []);
+  return <canvas ref={canvas} className="sw__wall" aria-hidden="true" />;
 }

@@ -3,7 +3,6 @@
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import type { ArgusTick } from "@/components/site/argus-prices";
 import { halfTurn, paintString } from "@/components/site/string-ink";
 import { buildTags, castOf, lightOn, OPENS_STALE, stageAt } from "@/components/site/swing-tags-build";
@@ -24,7 +23,10 @@ const degrees = (radians: number) => (radians * 180) / Math.PI;
 
 /** The drawn parts a tag is made of, from the server. */
 export type SwingTagArt = { rail: ReactNode; front: ReactNode; back: ReactNode; dark: ReactNode; lit: ReactNode; knot: ReactNode; near: ReactNode; far: ReactNode; edges: readonly string[] };
-export type SwingTagsHandle = { /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void; /** Out of sight, the tags are as they were printed, fronts out and still. */ rest: () => void };
+export type SwingTagsHandle = {
+  /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void;
+  /** Out of sight, the tags are as they were printed, fronts out and still. */ rest: () => void;
+};
 
 /** The age a stamped tag keeps: what it was when Argus's rule came due. */
 const stampedAt = (tick: ArgusTick, index: number) => (tick.round === 0 ? Math.max(STALE_AFTER_S + 1, argusPositions[index].age) : STALE_AFTER_S + 1);
@@ -89,7 +91,21 @@ function Back({ tick }: { tick: ArgusTick }) {
  * press turns it to its source. A finger that sets off up or down scrolls the page. The prices, their ages and the stale
  * rule are the stream's (argus-prices.ts); the cards and the rail are the server's drawing (swing-tags-parts.tsx).
  */
-export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<SwingTagsHandle>; ticks: readonly ArgusTick[]; next: (symbol: string) => ArgusTick; said: (tick: ArgusTick) => void; /** The visitor has pulled for a price. */ asked: () => void; art: SwingTagArt }) {
+export function SwingTags({
+  ref,
+  ticks,
+  next,
+  said,
+  asked,
+  art,
+}: {
+  ref: Ref<SwingTagsHandle>;
+  ticks: readonly ArgusTick[];
+  next: (symbol: string) => ArgusTick;
+  said: (tick: ArgusTick) => void;
+  /** The visitor has pulled for a price. */ asked: () => void;
+  art: SwingTagArt;
+}) {
   const object = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
@@ -98,7 +114,6 @@ export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<Swi
   /** Shows the tags where they are, and moves them on until they hang still. */
   const go = useRef<() => void>(() => {});
   const [turned, setTurned] = useState<readonly boolean[]>(() => ticks.map(() => false));
-  const variant = useCalmVariant();
 
   /* ---- The print: what each tag shows, which changes only at the top of a swing ---- */
 
@@ -152,7 +167,7 @@ export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<Swi
   useEffect(() => {
     const here = object.current;
     const row = here?.closest<HTMLElement>("[data-engine]");
-    if (!here || !row || calmVariant() === 0) return;
+    if (!here || !row) return;
     const all = <T extends HTMLElement>(name: string) => [...here.querySelectorAll<T>(name)];
     const hungs = all(".sw__hung");
     const casts = all(".sw__cast");
@@ -238,7 +253,11 @@ export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<Swi
     const paint = () => {
       const scale = Math.min(2, window.devicePixelRatio);
       const rail = row.querySelector<HTMLElement>(".sw__bar")!.offsetHeight;
-      const jobs = parts.map(({ canvas, drop }) => () => paintString(canvas, drop.offsetTop, rail, scale));
+      const jobs = parts.map(
+        ({ canvas, drop }) =>
+          () =>
+            paintString(canvas, drop.offsetTop, rail, scale),
+      );
       const key = laidAt;
       const job = () => {
         if (!alive || laidAt !== key) return;
@@ -339,9 +358,6 @@ export function SwingTags({ ref, ticks, next, said, asked, art }: { ref: Ref<Swi
     setTurned((all) => all.map((on, at) => (at === index ? !on : on)));
     go.current();
   };
-
-  // Outside the variant the stream's own ticks show, and the tags leave the page.
-  if (variant === 0) return null;
   const washes = (side: "front" | "back", index: number) => (
     <>
       <div data-part={`dark-${side}-${index}`}>{art.dark}</div>

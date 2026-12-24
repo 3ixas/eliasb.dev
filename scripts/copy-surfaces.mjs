@@ -13,7 +13,7 @@
 // Since Close-out (Take D 13) every surface is on, with nothing left `without`, and verify-copy.mjs holds it there.
 import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../src/content/projects.ts";
 import { ageText, argusPositions, argusProvenanceCopy, convertedAt, pricedAt } from "../src/content/stretch/argus-provenance.ts";
-import { foundLine, objectName, receiptCopy } from "../src/content/stretch/finds.ts";
+import { objectName, receiptCopy } from "../src/content/stretch/finds.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { caseStudies } from "../src/content/stretch/case-studies.ts";
 import { caseStudyCopy, caseStudySectionLabels } from "../src/content/stretch/case-study.ts";
@@ -123,8 +123,6 @@ export const copySurfaces = {
     built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), siteCopy.larger.name("{its description}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
       objectName("{subject}", false),
       objectName("{subject}", true),
-      foundLine("{chip}", 1),
-      foundLine("{data file}", 7),
       notFound.passName("{address}"),
       notFound.passName(null),
       // Take D 12: the share cards' words and their names (src/app/share-card.tsx and each route's opengraph-image.tsx).
@@ -173,7 +171,7 @@ export const copySurfaces = {
       simulationCopy.settled("{1,000}", 0.012, 0.871),
       simulationCopy.settled("{10}", 0, 0.871),
     ],
-    files: ["src/components/site/work.tsx", "src/components/site/work-figures.tsx", "src/components/site/work-backs.tsx", "src/components/site/bnp-engine.tsx"],
+    files: ["src/components/site/work.tsx", "src/components/site/bnp-engine.tsx"],
   },
   // Take D 5: Threshold, Argus Risk and Flowtime as pictures with their working controls and drawn backs; the rows.
   "Things I make": {
@@ -198,7 +196,7 @@ export const copySurfaces = {
       flowtimeBreakCopy.minutes(session),
       flowtimeBreakCopy.valueText(session, breakMinutes(session)),
     ],
-    files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx", "src/components/site/work-backs.tsx"],
+    files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx"],
   },
   // Take D 6: Where I'm headed, whose ends light its strands, and the four habits as notes on the pictures that prove them.
   "Where I’m headed and the four habits": {
@@ -250,16 +248,14 @@ export const copySurfaces = {
     files: [
       "src/components/site/off-the-clock.tsx",
       "src/components/site/off-the-clock-cells.tsx",
-      "src/components/site/training-today.tsx",
-      "src/components/site/history-band.tsx",
       "src/components/site/github-year.tsx",
     ],
   },
   Receipt: {
     on: true,
     modules: { seed: receiptCopy.seed },
-    built: [receiptCopy.paths("{0}"), ...[0, 3, 7].map((count) => receiptCopy.found(count)), receiptCopy.flags("{0}")],
-    files: ["src/components/site/receipt.tsx"],
+    built: [receiptCopy.visit, receiptCopy.priced("{0}"), receiptCopy.flags("{0}")],
+    files: ["src/components/site/guest-pass.tsx"],
   },
   "Say hello": {
     on: true,
@@ -312,10 +308,6 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/case-study.tsx",
-      "src/components/site/case-study-picture.tsx",
-      "src/components/site/case-study-threshold.tsx",
-      "src/components/site/case-study-argus.tsx",
-      "src/components/site/case-study-flowtime.tsx",
       "src/components/site/case-study-scenes.tsx",
       "src/components/site/case-study-finds.tsx",
       "src/components/site/case-study-marks.tsx",
@@ -346,11 +338,8 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/role-story.tsx",
-      "src/components/site/role-story-scenes.tsx",
       "src/components/site/role-story-marks.tsx",
       "src/components/site/story-finds.tsx",
-      "src/components/site/flag-lanes.tsx",
-      "src/components/site/simulation-plot.tsx",
     ],
   },
   // Take D 11: the sheet, word for word as its PDF holds it (resumeText), the desk's one button, and each subject's

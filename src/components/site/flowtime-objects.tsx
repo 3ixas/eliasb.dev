@@ -5,7 +5,7 @@ import { Steel } from "@/components/site/case-steel";
 import { breakSeconds, DEFAULT_BREAK_RATIO, flowtimeBreakCopy as copy, focusRange, pomodoro } from "@/content/stretch/flowtime-break";
 
 /*
- * Flowtime's case study under the calm variant (calm climb, board 8, run 41): the decisions' objects and the card index
+ * Flowtime's case study (calm climb, board 8, run 41): the decisions' objects and the card index
  * of How it's built, drawn whole on the server. The scroll lays each from --a, which the page's assembly writes both
  * ways (`data-asm="picture"`); without script or with reduced motion --a is not written and each rests finished. Their
  * code comes as they approach (flowtime-deferred.tsx). Styles in flowtime-objects.css.

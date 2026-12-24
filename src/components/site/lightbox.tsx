@@ -3,7 +3,6 @@
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { frameStart, LOADS, paintFilm, PITCH } from "@/components/site/film-ink";
 import { buildLightbox, curlAt, type Gate } from "@/components/site/lightbox-build";
 import { caught, filmsStart, frameAt, FRAMES, grab, letGo, pull, put, resting, sendTo, step, switchLight, type Films } from "@/components/site/lightbox-state";
@@ -23,7 +22,15 @@ const KEYS: Record<string, (frame: number) => number> = {
 const BOTH = [0, 1] as const;
 const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** A tube catching, and one going out: never quite at once. */
-const CATCHES: Keyframe[] = [{ opacity: 0 }, { opacity: 0.6, offset: 0.08 }, { opacity: 0.1, offset: 0.16 }, { opacity: 0.16, offset: 0.4 }, { opacity: 0.9, offset: 0.5 }, { opacity: 0.6, offset: 0.62 }, { opacity: 1 }];
+const CATCHES: Keyframe[] = [
+  { opacity: 0 },
+  { opacity: 0.6, offset: 0.08 },
+  { opacity: 0.1, offset: 0.16 },
+  { opacity: 0.16, offset: 0.4 },
+  { opacity: 0.9, offset: 0.5 },
+  { opacity: 0.6, offset: 0.62 },
+  { opacity: 1 },
+];
 const DIES: Keyframe[] = [{ opacity: 1, easing: "cubic-bezier(0,.7,.2,1)" }, { opacity: 0.16, offset: 0.35, easing: "ease-out" }, { opacity: 0 }];
 
 export type LightboxArt = { defs: ReactNode; cord: ReactNode; frame: ReactNode; words: ReactNode; curl: ReactNode; tape: ReactNode; ring: ReactNode; written: ReactNode };
@@ -46,12 +53,11 @@ export function Lightbox({ description, of, name, shot, art }: { description: st
   const [lit, setLit] = useState(filmsStart.lit);
   /** Shows the films where they are, and runs them on until they are at rest. */
   const go = useRef<() => void>(() => {});
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const here = box.current;
     const row = here?.closest<HTMLElement>("[data-engine]");
-    if (!here || !row || calmVariant() === 0) return;
+    if (!here || !row) return;
     const all = <T extends HTMLElement>(name: string) => [...here.querySelectorAll<T>(name)];
     const moved = all("[data-film]");
     const curls = all("[data-curl]");
@@ -121,6 +127,7 @@ export function Lightbox({ description, of, name, shot, art }: { description: st
         mark.current?.style.setProperty("--a", progress.toFixed(3));
       });
       show();
+      here.setAttribute("data-laid", "");
       if (!picture) return;
       const loaded = picture;
       const tall = gateBox.offsetHeight;
@@ -233,9 +240,6 @@ export function Lightbox({ description, of, name, shot, art }: { description: st
     if (stillness()) return;
     for (const lamp of box.current!.querySelectorAll("[data-lamp]")) lamp.animate(on ? CATCHES : DIES, on ? 620 : 260);
   };
-
-  // Outside the variant Joveen's screens show, and the lightbox leaves the page.
-  if (variant === 0) return null;
   return (
     <div ref={box} className="lb lb--front" data-dark={lit ? undefined : ""} onClick={press}>
       {art.defs}

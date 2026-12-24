@@ -35,7 +35,7 @@ export function ThresholdLinkView({ choice, changed = [], choose, map }: { choic
 
   return (
     <div className="tlink" data-live={choose ? "" : undefined}>
-      {/* The choices and the link together: under the calm variant the folder's label (board 8, run 41); otherwise no box of its own. */}
+      {/* The choices and the link together: the folder's label (board 8, run 41); otherwise no box of its own. */}
       <div className="tlink__label">
         <div className="tlink__choices">
           <Choice id={`${ID}-city`} label={copy.city} value={choice.city} onChange={on("city")} options={thresholdCities.map(({ id, name }) => [id, name] as const)} />

@@ -55,15 +55,7 @@ const instrumentSans = Instrument_Sans({
 //   the opening's arrival (opening.css), lifted after 3 s, once everything has played, or at the first key press.
 // - Creates <meta name="theme-color"> matching TOOLBAR_COLOUR (components/site/theme.ts; theme.spec.ts keeps them level)
 //   imperatively rather than in JSX so React does not recreate a hoisted meta whose content script has changed.
-// Calm climb prototype: `?v=1` picks the variant, kept in sessionStorage so it follows the visitor between pages; `?v=0`,
-// anything else or nothing shows the baseline. NEXT_PUBLIC_CALM_V sets the default when no `?v` and nothing stored (Playwright).
-const calmDefault = JSON.stringify(process.env.NEXT_PUBLIC_CALM_V ?? "");
-// One checkpoint switch, carried the same way: `arrive=0` paints the opening whole. Under the variant the opening paints
-// whole by default and only the pass swings in (`data-arrive="pass"`); `arrive=1` shows the word-by-word arrival.
-// Where I'm headed and Off the clock assemble under every variant.
-const calmScript = `const q=new URLSearchParams(location.search);const k=(n)=>{let x=q.get(n);try{if(x===null)x=sessionStorage.getItem('calm-'+n);else sessionStorage.setItem('calm-'+n,x);}catch(_){}return x;};let v=k('v');if(v===null)v=${calmDefault};if(v==='1')r.dataset.v=v;else delete r.dataset.v;const w=k('arrive');const a=w!=='0';const ap=v==='1'&&w!=='1'?'pass':'';`;
-
-const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';${calmScript}let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(a&&location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive=ap;const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':r.dataset.v?'#f7f7f5':'#eeede9';document.head.appendChild(m);}catch(_){}`;
+const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='pass';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#f7f7f5';document.head.appendChild(m);}catch(_){}`;
 
 /**
  * The document every page is drawn in: the shared stylesheets, the two faces and the theme boot script. The root layout
@@ -71,12 +63,7 @@ const siteBootScript = `try{const r=document.documentElement;r.dataset.script=''
  */
 export function SiteDocument({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-GB"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${instrumentSans.variable}`}
-    >
+    <html lang="en-GB" suppressHydrationWarning data-scroll-behavior="smooth" className={`${newsreader.variable} ${instrumentSans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: siteBootScript }} />
       </head>

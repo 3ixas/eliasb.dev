@@ -3,7 +3,6 @@
 import { useEffect, type RefObject } from "react";
 import { passHome } from "@/components/site/signature-springs";
 import { flipLights } from "@/components/site/theme";
-import { calmVariant } from "../calm";
 import { ROAMING_PRESS, handlePresses } from "../press";
 import type { LanyardScene } from "./scene";
 
@@ -73,7 +72,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     element.style.setProperty("--home-ease", passHome.easing);
     element.style.setProperty("--home-time", `${passHome.duration}ms`);
     const pull = (px: number) => pass.style.setProperty("--pull", `${px.toFixed(1)}px`);
-    const roams = calmVariant() > 0;
+    const roams = true;
     let clicked = false;
     const carry = (dx: number, dy: number) => {
       pass.style.setProperty("--carry-x", `${dx.toFixed(1)}px`);
@@ -153,11 +152,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       // A scene that takes this long to arrive shows the print meanwhile; it still takes over when it draws.
       slow = window.setTimeout(() => element.dataset.lanyard === "loading" && (element.dataset.lanyard = "slow"), SLOW_MS);
       const needsFoil = Boolean(pass.querySelector(".pass__holo"));
-      Promise.all([
-        import("./scene"),
-        loadImage(WEBBING_URL, TEXTURE_WAIT),
-        needsFoil ? loadImage(FOIL_URL, TEXTURE_WAIT) : Promise.resolve(null),
-      ])
+      Promise.all([import("./scene"), loadImage(WEBBING_URL, TEXTURE_WAIT), needsFoil ? loadImage(FOIL_URL, TEXTURE_WAIT) : Promise.resolve(null)])
         .then(([{ mountLanyard }, webbing, foil]) => {
           if (!wanted()) return undefined;
           return mountLanyard({

@@ -1,6 +1,6 @@
 import { createContributionCalendar, formatContributionDate, packContributionActivity, unpackContributionActivity } from "@/components/site/contribution-calendar-model";
 import { Out, Stale } from "@/components/site/off-the-clock-cells";
-import { ScarfScene } from "@/components/site/scarf-scene";
+import { ScarfScene } from "@/components/site/deferred-objects";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { projects } from "@/content/projects";
 import { profile } from "@/content/site";

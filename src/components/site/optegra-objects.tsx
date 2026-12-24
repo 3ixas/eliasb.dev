@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { CalmOnly } from "@/components/parts/calm-only";
 import { PassStill } from "@/components/parts/staff-pass";
 import { TrialLens } from "@/components/site/deferred-objects";
 import { MeasureRules } from "@/components/site/joveen-objects";
@@ -13,13 +12,13 @@ import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { workPictures } from "@/content/stretch/work-pictures";
 
 /*
- * Optegra's Role story under the calm variant (calm climb, board 7, run 39), in the same parts as Joveen's: the homepage's
+ * Optegra's Role story (calm climb, board 7, run 39), in the same parts as Joveen's: the homepage's
  * trial lens over the June 2024 print at the opening, the role as its two staff passes laid one on the other, each
  * decision beside its object (the ticket rail, the split test being set up), What changed on the steel rules Joveen's
  * page measures with, and What I took with me set large, with no object. Every object is drawn on the server and built
  * by the scroll, both ways, from --a (`data-asm="picture"`); Run again runs it once more from its own clock
  * (story-replay.tsx). Without script or with reduced motion each rests finished. Styles in optegra-objects.css; only
- * under the variant.
+ *.
  */
 
 const style = (props: Record<string, string | number>) => props as CSSProperties;
@@ -36,12 +35,10 @@ const lead = (point: typeof scope) => point?.lead.replace(/\.$/, "") ?? "";
 export function StoryLens() {
   if (!home) return null;
   return (
-    <CalmOnly>
-      <div className="story-tl" data-engine="" data-picture="">
-        <PlotterDefs />
-        <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} art={lensArt} />
-      </div>
-    </CalmOnly>
+    <div className="story-tl" data-engine="" data-picture="">
+      <PlotterDefs />
+      <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} art={lensArt} />
+    </div>
   );
 }
 
@@ -66,18 +63,16 @@ const PASSES = [
 export function Passes() {
   const said = story.sections["the-role"].paragraphs?.[0] ?? "";
   return (
-    <CalmOnly>
-      <figure className="ps" data-asm="picture" data-picture="">
-        <div className="ps__obj" data-replay="" role="img" aria-label={said.slice(0, said.indexOf(", I did"))}>
-          {PASSES.map(({ id, record, panel, dates, className }, index) => (
-            <span key={id} className={`ps__at ps__at--${index}`} style={style({ "--i": index })}>
-              <PassStill id={id} record={record} hang={{ ...passHang.optegra, tilt: 0 }} role={story.role} dates={dates} panel={panel} className={className} />
-            </span>
-          ))}
-        </div>
-        <PassesAgain className="ps__again" label={`${simulationCopy.again}: ${PASSES.map(({ record }) => record.short).join(", ")}`} ms={2200} />
-      </figure>
-    </CalmOnly>
+    <figure className="ps" data-asm="picture" data-picture="">
+      <div className="ps__obj" data-replay="" role="img" aria-label={said.slice(0, said.indexOf(", I did"))}>
+        {PASSES.map(({ id, record, panel, dates, className }, index) => (
+          <span key={id} className={`ps__at ps__at--${index}`} style={style({ "--i": index })}>
+            <PassStill id={id} record={record} hang={{ ...passHang.optegra, tilt: 0 }} role={story.role} dates={dates} panel={panel} className={className} />
+          </span>
+        ))}
+      </div>
+      <PassesAgain className="ps__again" label={`${simulationCopy.again}: ${PASSES.map(({ record }) => record.short).join(", ")}`} ms={2200} />
+    </figure>
   );
 }
 
@@ -129,62 +124,60 @@ function Tick({ box }: { box: 0 | 1 }) {
  */
 export function TicketRail() {
   return (
-    <CalmOnly>
-      <figure className="rl" data-asm="picture" data-picture="">
-        <div className="rl__obj" data-replay="" role="img" aria-label={scope?.text ?? ""}>
-          <svg className="rl__defs" width="0" height="0" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="rl-tuck" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#000" stopOpacity=".32" />
-                <stop offset="1" stopColor="#000" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="rl-steel" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fbfcfd" />
-                <stop offset=".22" stopColor="#dfe2e6" />
-                <stop offset=".5" stopColor="#b9bdc3" />
-                <stop offset=".62" stopColor="#8d9298" />
-                <stop offset=".8" stopColor="#c8ccd1" />
-                <stop offset="1" stopColor="#6f747a" />
-              </linearGradient>
-              <radialGradient id="rl-ball" cx=".35" cy=".3" r=".8">
-                <stop offset="0" stopColor="#fff" />
-                <stop offset=".35" stopColor="#c9ccd0" />
-                <stop offset="1" stopColor="#4b4f55" />
-              </radialGradient>
-              <radialGradient id="rl-screw" cx=".36" cy=".32" r=".75">
-                <stop offset="0" stopColor="#fff" />
-                <stop offset=".3" stopColor="#d9dbde" />
-                <stop offset="1" stopColor="#5b5f65" />
-              </radialGradient>
-            </defs>
-          </svg>
-          <div className="rl__row">
-            {Array.from({ length: TICKETS }, (_, i) => (
-              <span key={i} className="rl__t" style={style({ "--i": i, "--lean": `${lean[i]}deg` })}>
-                <TicketPaper i={i} />
-                <Tick box={0} />
-                <Tick box={1} />
-              </span>
-            ))}
-          </div>
-          <svg className="rl__rail" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <rect x="2" y="4" width="996" height="30" rx="5" fill="url(#rl-steel)" />
-            <rect x="2" y="4" width="996" height="30" rx="5" fill="#000" filter="url(#pl-grain)" opacity=".08" />
-            <path d="M8 27H992" stroke="#3a3e43" strokeWidth="2.2" />
-            <path d="M8 29.4H992" stroke="#fff" strokeOpacity=".6" strokeWidth="1" />
-            <path d="M8 6H992" stroke="#fff" strokeWidth="1.2" />
-          </svg>
-          <span className="rl__balls" aria-hidden="true">
-            {Array.from({ length: TICKETS }, (_, i) => (
-              <i key={i} style={style({ "--i": i })} />
-            ))}
-          </span>
-          <span className="rl__screw rl__screw--l" aria-hidden="true" />
-          <span className="rl__screw rl__screw--r" aria-hidden="true" />
+    <figure className="rl" data-asm="picture" data-picture="">
+      <div className="rl__obj" data-replay="" role="img" aria-label={scope?.text ?? ""}>
+        <svg className="rl__defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rl-tuck" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#000" stopOpacity=".32" />
+              <stop offset="1" stopColor="#000" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="rl-steel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fbfcfd" />
+              <stop offset=".22" stopColor="#dfe2e6" />
+              <stop offset=".5" stopColor="#b9bdc3" />
+              <stop offset=".62" stopColor="#8d9298" />
+              <stop offset=".8" stopColor="#c8ccd1" />
+              <stop offset="1" stopColor="#6f747a" />
+            </linearGradient>
+            <radialGradient id="rl-ball" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stopColor="#fff" />
+              <stop offset=".35" stopColor="#c9ccd0" />
+              <stop offset="1" stopColor="#4b4f55" />
+            </radialGradient>
+            <radialGradient id="rl-screw" cx=".36" cy=".32" r=".75">
+              <stop offset="0" stopColor="#fff" />
+              <stop offset=".3" stopColor="#d9dbde" />
+              <stop offset="1" stopColor="#5b5f65" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <div className="rl__row">
+          {Array.from({ length: TICKETS }, (_, i) => (
+            <span key={i} className="rl__t" style={style({ "--i": i, "--lean": `${lean[i]}deg` })}>
+              <TicketPaper i={i} />
+              <Tick box={0} />
+              <Tick box={1} />
+            </span>
+          ))}
         </div>
-        <RailAgain className="rl__again" label={`${simulationCopy.again}: ${lead(scope)}`} ms={4200} />
-      </figure>
-    </CalmOnly>
+        <svg className="rl__rail" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <rect x="2" y="4" width="996" height="30" rx="5" fill="url(#rl-steel)" />
+          <rect x="2" y="4" width="996" height="30" rx="5" fill="#000" filter="url(#pl-grain)" opacity=".08" />
+          <path d="M8 27H992" stroke="#3a3e43" strokeWidth="2.2" />
+          <path d="M8 29.4H992" stroke="#fff" strokeOpacity=".6" strokeWidth="1" />
+          <path d="M8 6H992" stroke="#fff" strokeWidth="1.2" />
+        </svg>
+        <span className="rl__balls" aria-hidden="true">
+          {Array.from({ length: TICKETS }, (_, i) => (
+            <i key={i} style={style({ "--i": i })} />
+          ))}
+        </span>
+        <span className="rl__screw rl__screw--l" aria-hidden="true" />
+        <span className="rl__screw rl__screw--r" aria-hidden="true" />
+      </div>
+      <RailAgain className="rl__again" label={`${simulationCopy.again}: ${lead(scope)}`} ms={4200} />
+    </figure>
   );
 }
 
@@ -198,44 +191,42 @@ export function TicketRail() {
 export function SplitTest() {
   if (!amd) return null;
   return (
-    <CalmOnly>
-      <figure className="sp" data-asm="picture" data-picture="">
-        <div className="sp__obj" data-replay="" role="img" aria-label={`${test?.text ?? ""} ${amd.alt}`}>
-          <i className="sp__light" aria-hidden="true" />
-          <svg className="sp__fork" viewBox="0 0 400 70" aria-hidden="true" focusable="false">
-            <g fill="none" stroke="#4a4842" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" filter="url(#pl-ink)">
-              <path d="M200 4V24C200 34 192 38 170 40L84 46Q70 47 68 58" />
-              <path d="M200 24C200 34 208 38 230 40L316 46Q330 47 332 58" />
-              <path d="M61 52L68 62L75 51M325 51L332 62L339 52" />
-            </g>
-          </svg>
-          {[0, 1].map((side) => (
-            <span key={side} className={`sp__print sp__print--${side}`} style={style({ "--i": side })}>
-              <span className="sp__photo" style={{ backgroundImage: `url(${amd.src})` }} />
-            </span>
-          ))}
-          <svg className="sp__pencil" viewBox="0 0 300 22" aria-hidden="true" focusable="false">
-            <path d="M40 3H262V19H40Z" fill="#e3a72a" />
-            <path d="M40 3H262V8.5H40Z" fill="#f4c757" />
-            <path d="M40 14H262V19H40Z" fill="#b67d14" />
-            <path d="M40 8.5H262M40 14H262" stroke="#8e5f0c" strokeOpacity=".45" strokeWidth=".6" />
-            <path d="M262 3H286V19H262Z" fill="#c9ccd0" />
-            <path d="M262 3H286V7H262Z" fill="#f1f2f4" />
-            <path d="M266 3V19M271 3V19M276 3V19M281 3V19" stroke="#8a8f95" strokeWidth=".8" />
-            <path d="M286 3H296Q299 3 299 6V16Q299 19 296 19H286Z" fill="#d9767a" />
-            <path d="M40 3L6 11L40 19Z" fill="#e8cfa4" />
-            <path d="M40 3L6 11L40 8.5Z" fill="#f4e3c4" />
-            <path d="M14 9.1L6 11L14 12.9Z" fill="#2d2c2a" />
-          </svg>
-          <span className="sp__pile" aria-hidden="true">
-            {[0, 1, 2, 3].map((k) => (
-              <i key={k} />
-            ))}
+    <figure className="sp" data-asm="picture" data-picture="">
+      <div className="sp__obj" data-replay="" role="img" aria-label={`${test?.text ?? ""} ${amd.alt}`}>
+        <i className="sp__light" aria-hidden="true" />
+        <svg className="sp__fork" viewBox="0 0 400 70" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#4a4842" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" filter="url(#pl-ink)">
+            <path d="M200 4V24C200 34 192 38 170 40L84 46Q70 47 68 58" />
+            <path d="M200 24C200 34 208 38 230 40L316 46Q330 47 332 58" />
+            <path d="M61 52L68 62L75 51M325 51L332 62L339 52" />
+          </g>
+        </svg>
+        {[0, 1].map((side) => (
+          <span key={side} className={`sp__print sp__print--${side}`} style={style({ "--i": side })}>
+            <span className="sp__photo" style={{ backgroundImage: `url(${amd.src})` }} />
           </span>
-        </div>
-        <SplitAgain className="sp__again" label={`${simulationCopy.again}: ${lead(test)}`} ms={3400} />
-      </figure>
-    </CalmOnly>
+        ))}
+        <svg className="sp__pencil" viewBox="0 0 300 22" aria-hidden="true" focusable="false">
+          <path d="M40 3H262V19H40Z" fill="#e3a72a" />
+          <path d="M40 3H262V8.5H40Z" fill="#f4c757" />
+          <path d="M40 14H262V19H40Z" fill="#b67d14" />
+          <path d="M40 8.5H262M40 14H262" stroke="#8e5f0c" strokeOpacity=".45" strokeWidth=".6" />
+          <path d="M262 3H286V19H262Z" fill="#c9ccd0" />
+          <path d="M262 3H286V7H262Z" fill="#f1f2f4" />
+          <path d="M266 3V19M271 3V19M276 3V19M281 3V19" stroke="#8a8f95" strokeWidth=".8" />
+          <path d="M286 3H296Q299 3 299 6V16Q299 19 296 19H286Z" fill="#d9767a" />
+          <path d="M40 3L6 11L40 19Z" fill="#e8cfa4" />
+          <path d="M40 3L6 11L40 8.5Z" fill="#f4e3c4" />
+          <path d="M14 9.1L6 11L14 12.9Z" fill="#2d2c2a" />
+        </svg>
+        <span className="sp__pile" aria-hidden="true">
+          {[0, 1, 2, 3].map((k) => (
+            <i key={k} />
+          ))}
+        </span>
+      </div>
+      <SplitAgain className="sp__again" label={`${simulationCopy.again}: ${lead(test)}`} ms={3400} />
+    </figure>
   );
 }
 

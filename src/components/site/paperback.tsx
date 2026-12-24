@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { calmVariant } from "@/components/parts/calm";
 import { printSize, spineSize } from "@/components/site/cover-lettering";
 
 /** The paperback's height in the scene's units, and the widths a real one comes in; a squarer cover makes a shorter book. */
@@ -37,7 +36,7 @@ export function Paperback({ title, author, cover }: { title: string; author: str
   // Read from the smallest file there is of the cover, off the page: asking the one that shows its size lays the page out again.
   useEffect(() => {
     const image = front.current;
-    if (!image || !book.current || calmVariant() === 0) return;
+    if (!image || !book.current) return;
     const { style, dataset } = book.current;
     const small = new window.Image();
     small.onload = () => {

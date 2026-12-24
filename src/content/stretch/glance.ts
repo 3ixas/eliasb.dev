@@ -1,5 +1,5 @@
 /*
- * The site for a glance (docs/design/DESIGN.md "Read at a glance"), under the calm variant: each story's results first,
+ * The site for a glance (docs/design/DESIGN.md "Read at a glance"),: each story's results first,
  * and the short form of any words longer than a visitor skimming will read. A story keeps its full words in its own
  * module, which `main`'s page still shows. Copy is from docs/content/redesign-copy.md ("At a glance"); verify:copy
  * checks it, and that every short form still has long words to stand for. The **starred** words are the one thing in their

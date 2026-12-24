@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useCalmVariant } from "@/components/parts/calm";
 import { idle, left, release as letGo, restore, RING_MS, save, tick, wind as windTo, type Kind, type Timer } from "@/components/site/timer-state";
 import { breakMinutes, flowtimeBreakCopy as copy } from "@/content/stretch/flowtime-break";
 
@@ -13,11 +12,9 @@ const said = (timer: Timer) => (timer.kind === "focus" ? copy.valueText(timer.mi
 
 /**
  * Flowtime's timer on the page (calm climb): timer-state.ts by this page's clock, kept for the visit. It wakes once a
- * minute, for the words beside it, and at its end; the drawing keeps its own second (wind-up-timer.tsx). `live` is false
- * until the variant is known, and stays so outside it.
+ * minute, for the words beside it, and at its end; the drawing keeps its own second (wind-up-timer.tsx).
  */
 export function useTimer(session: number) {
-  const live = useCalmVariant() > 0;
   const [timer, setTimer] = useState<Timer>(() => idle(session));
   const [now, setNow] = useState(0);
   const [words, setWords] = useState("");
@@ -63,7 +60,6 @@ export function useTimer(session: number) {
 
   // The visit's timer, where it has got to by now.
   useEffect(() => {
-    if (!live) return;
     const read = requestAnimationFrame(() => {
       let kept: string | null = null;
       try {
@@ -73,10 +69,10 @@ export function useTimer(session: number) {
       if (found) put(found);
     });
     return () => cancelAnimationFrame(read);
-  }, [live, put]);
+  }, [put]);
 
   useEffect(() => {
-    if (!live || (timer.phase !== "running" && timer.phase !== "ringing")) return;
+    if (timer.phase !== "running" && timer.phase !== "ringing") return;
     const wake = () => {
       const next = tick(latest.current, Date.now());
       if (next !== latest.current) put(next);
@@ -91,8 +87,8 @@ export function useTimer(session: number) {
       window.clearTimeout(alarm);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [live, timer, now, put]);
+  }, [timer, now, put]);
   useEffect(() => () => window.clearTimeout(keys.current), []);
 
-  return { live, timer, minutesLeft: Math.ceil(left(timer, now)), said: words, wind, grab, release };
+  return { timer, minutesLeft: Math.ceil(left(timer, now)), said: words, wind, grab, release };
 }

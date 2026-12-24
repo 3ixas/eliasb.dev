@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { noticed } from "@/components/parts/brief";
-import { calmVariant, useCalmVariant } from "@/components/parts/calm";
 import { BEATS, LEFT, ROWS, ease, mix, monthOf, paced, placeOf, scrollFor, shotAt, width, type Shot } from "@/components/site/path-model";
 import { drawPath, layTracks, type Inks, type Tip } from "@/components/site/path-scene";
 import { pathCopy as copy, pathLines, type PathLine } from "@/content/stretch/path-copy";
@@ -43,7 +42,7 @@ const LIFTS = [
 const shift = (x: number, y: number) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
 
 /**
- * The homepage's path (docs/design/DESIGN.md "The path"), under the calm variant: the page holds while the scroll draws
+ * The homepage's path (docs/design/DESIGN.md "The path"),: the page holds while the scroll draws
  * Elias's working life to scale, a line that branches with each thing he took on. A caption a beat, then every line has a
  * row that leads to its story, then they gather into the two he follows now, the bank and his own work. The scroll is the only clock, so
  * it runs both ways and stops when the visitor does.
@@ -54,12 +53,11 @@ const shift = (x: number, y: number) => `translate(${x.toFixed(1)}px, ${y.toFixe
  */
 export function PathStory() {
   const pin = useRef<HTMLDivElement>(null);
-  const variant = useCalmVariant();
 
   useEffect(() => {
     const element = pin.current;
     const track = element?.parentElement;
-    if (!element || !track || calmVariant() === 0) return;
+    if (!element || !track) return;
     const all = (selector: string) => [...element.querySelectorAll<HTMLElement>(selector)];
     const canvas = element.querySelector("canvas")!;
     const pen = canvas.getContext("2d")!;
@@ -87,7 +85,16 @@ export function PathStory() {
         canvas.style.color = `var(${name})`;
         return getComputedStyle(canvas).color;
       };
-      inks = { page: ink("--page"), ink: ink("--ink"), soft: ink("--path-soft"), before: ink("--path-soft"), joveen: ink("--ink"), bank: ink("--path-green"), own: ink("--path-brown"), family: getComputedStyle(canvas).fontFamily };
+      inks = {
+        page: ink("--page"),
+        ink: ink("--ink"),
+        soft: ink("--path-soft"),
+        before: ink("--path-soft"),
+        joveen: ink("--ink"),
+        bank: ink("--path-green"),
+        own: ink("--path-brown"),
+        family: getComputedStyle(canvas).fontFamily,
+      };
       canvas.style.color = "";
     };
     const measure = () => {
@@ -241,10 +248,7 @@ export function PathStory() {
       reduced.removeEventListener("change", relaid);
       element.removeEventListener("focusin", reach);
     };
-  }, [variant]);
-
-  // Outside the variant the path leaves the page.
-  if (variant === 0) return null;
+  }, []);
   return (
     <div ref={pin} className="path__pin">
       <div className="path__drawing">

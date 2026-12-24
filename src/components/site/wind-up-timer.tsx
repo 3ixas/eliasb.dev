@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant } from "@/components/parts/calm";
 import { left, limits, RING_MS, untilNext, within, type Timer } from "@/components/site/timer-state";
 import { buildTimer } from "@/components/site/wind-up-timer-build";
 import { breakMinutes, flowtimeBreakCopy as copy } from "@/content/stretch/flowtime-break";
@@ -72,7 +71,7 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
   useEffect(() => {
     const timerBox = box.current;
     const row = timerBox?.closest<HTMLElement>("[data-engine]");
-    if (!timerBox || !row || calmVariant() === 0) return;
+    if (!timerBox || !row) return;
     const laid = buildTimer(row, timerBox, (progress) => {
       // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
       mark.current?.style.setProperty("--a", progress.toFixed(3));
@@ -168,7 +167,18 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
     const x = edge + width / 2;
     const y = top + height / 2;
     const onKnob = Math.hypot(event.clientX - x, event.clientY - y) < (width / 2) * KNOB;
-    held.current = { x, y, fromX: event.clientX, fromY: event.clientY, angle: Math.atan2(event.clientY - y, event.clientX - x), minutes: shown.current, way: onKnob ? 1 : -1, winding: false, middle: false, lastX: event.clientX };
+    held.current = {
+      x,
+      y,
+      fromX: event.clientX,
+      fromY: event.clientY,
+      angle: Math.atan2(event.clientY - y, event.clientX - x),
+      minutes: shown.current,
+      way: onKnob ? 1 : -1,
+      winding: false,
+      middle: false,
+      lastX: event.clientX,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const turn = (event: PointerEvent<HTMLDivElement>) => {

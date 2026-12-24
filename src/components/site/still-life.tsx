@@ -5,7 +5,7 @@ import { Out, printedDate, Stale } from "@/components/site/off-the-clock-cells";
 import { Paperback } from "@/components/site/paperback";
 import { RunPrint } from "@/components/site/run-print";
 import { SiteLink } from "@/components/site/site-link";
-import { StillLifeScene } from "@/components/site/still-life-scene";
+import { StillLifeScene } from "@/components/site/deferred-objects";
 import { StillThing } from "@/components/site/still-thing";
 import { TearOffCalendar, type Leaf, type Tears } from "@/components/site/tear-off-calendar";
 import { stackArt, StillPaints } from "@/components/site/weight-stack-parts";
@@ -115,7 +115,12 @@ function holes(seed: number, deep: number) {
 }
 const tears: Tears = {
   leaf: `polygon(${holes(8, 3).map(([x, y]) => `${x}% ${y}px`)},100% 100%,0 100%)`,
-  stubs: [30, 31, 32].map((seed) => `polygon(0 0,100% 0,${holes(seed, 5).reverse().map(([x, y]) => `${x}% calc(100% - ${y}px)`)})`),
+  stubs: [30, 31, 32].map(
+    (seed) =>
+      `polygon(0 0,100% 0,${holes(seed, 5)
+        .reverse()
+        .map(([x, y]) => `${x}% calc(100% - ${y}px)`)})`,
+  ),
 };
 
 function leavesOf(history: HistorySignal): Leaf[] {
@@ -141,8 +146,22 @@ const [first, second] = photoCaption.split(/(?<=,) /);
 /** Puts the pin in today's plate and says today's session before the first paint: the page is cached, so the server never knows the day. */
 const todayFirst = `(s=>{const d=${JSON.stringify(days.map(({ short, session }) => [short, session]))},t=new Intl.DateTimeFormat("en-GB",{weekday:"short",timeZone:"Europe/London"}).format(),i=d.findIndex(x=>x[0]===t);if(i<0)return;s.querySelector(".stack").dataset.day=i;s.querySelector("[data-session]").textContent=d[i][1]})(document.currentScript.previousElementSibling)`;
 
-/** The section's heading, and under the calm variant the still life below it. */
-export function StillLife({ heading, history, reading, film, now, trainingNow }: { heading: ReactNode; history: HistorySignal; reading: ReadingSignal; film: FilmSignal; now: Date; trainingNow?: string }) {
+/** The section's heading, and the still life below it. */
+export function StillLife({
+  heading,
+  history,
+  reading,
+  film,
+  now,
+  trainingNow,
+}: {
+  heading: ReactNode;
+  history: HistorySignal;
+  reading: ReadingSignal;
+  film: FilmSignal;
+  now: Date;
+  trainingNow?: string;
+}) {
   const leaves = leavesOf(history);
   return (
     <StillLifeScene heading={heading} paints={<StillPaints />} art={stackArt} now={trainingNow} script={trainingNow ? null : <script dangerouslySetInnerHTML={{ __html: todayFirst }} />}>

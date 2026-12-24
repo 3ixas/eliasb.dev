@@ -4,7 +4,7 @@ import { thingsPictures } from "@/content/stretch/things-pictures";
 /*
  * Flowtime's wind-up timer, its back (calm climb, crafted objects): the brown enamel shell on its small foot and the base
  * plate, with two cards under a clip; and the paints and shapes its front shares (timer-layers.tsx). All drawn in SVG and
- * CSS; styles in wind-up-timer.css. Shown only under the calm variant.
+ * CSS; styles in wind-up-timer.css. Shown only.
  *
  * Units: the stand is 400 square, the shell's middle at (200, 182), so each part is drawn about (0, 0).
  */

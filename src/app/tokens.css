@@ -13,96 +13,114 @@
  * dark block appears three times; keep the copies identical. The theme controller
  * registers the colours as <color> once script runs, so they crossfade with the rest.
  */
-:root {
-  --page: #eeede9;
-  --band: #e4e1da;
-  --paper: #fbfbf9;
-  --ink: #141416;
-  --muted: #5f5e5a;
-  /* Ink at 14% and 5%: hairlines and outlines (never text), and hover fills. */
-  --hair: rgb(20 20 22 / 0.14);
-  --tint: rgb(20 20 22 / 0.05);
-  --cobalt: #2443d6;
-  /* BNP Paribas's green as a mark on the page: the opening line's underline. */
-  --green: #00965e;
-  /* The GitHub year's five levels; level 0 is the tint. */
-  --year-0: rgb(20 20 22 / 0.05);
-  --year-1: #a8e6c4;
-  --year-2: #5fcf98;
-  --year-3: #1fae70;
-  --year-4: #00804f;
-  /* The greeting's sun: an illustration colour, never an interface colour (DESIGN.md "Colour"). */
-  --sun: #e39a2d;
-  /* 1 in the dark theme and 0 in the light one, for what cannot take a colour (the Eclipse icon). Not registered, so it flips at once. */
-  --dark: 0;
-  color-scheme: light;
-  /* A staff pass is printed: its card stock and its shadow on the page (DESIGN.md "The staff pass"). */
-  --stock: #ffffff;
-  --stock-end: #f5f4f0;
-  --shadow: rgb(30 28 22 / 0.3);
-  /*
+@layer site {
+  :root {
+    --page: #eeede9;
+    --band: #e4e1da;
+    --paper: #fbfbf9;
+    --ink: #141416;
+    --muted: #5f5e5a;
+    /* Ink at 14% and 5%: hairlines and outlines (never text), and hover fills. */
+    --hair: rgb(20 20 22 / 0.14);
+    --tint: rgb(20 20 22 / 0.05);
+    --cobalt: #2443d6;
+    /* BNP Paribas's green as a mark on the page: the opening line's underline. */
+    --green: #00965e;
+    /* The GitHub year's five levels; level 0 is the tint. */
+    --year-0: rgb(20 20 22 / 0.05);
+    --year-1: #a8e6c4;
+    --year-2: #5fcf98;
+    --year-3: #1fae70;
+    --year-4: #00804f;
+    /* The greeting's sun: an illustration colour, never an interface colour (DESIGN.md "Colour"). */
+    --sun: #e39a2d;
+    /* 1 in the dark theme and 0 in the light one, for what cannot take a colour (the Eclipse icon). Not registered, so it flips at once. */
+    --dark: 0;
+    color-scheme: light;
+    /* A staff pass is printed: its card stock and its shadow on the page (DESIGN.md "The staff pass"). */
+    --stock: #ffffff;
+    --stock-end: #f5f4f0;
+    --shadow: rgb(30 28 22 / 0.3);
+    /*
    * An object is drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field
    * (DESIGN.md "Tokens", from take.css). Objects keep their printed colours in both themes, so these never change.
    */
-  --brass-light: #f7e6a8;
-  --brass: #d1a546;
-  --brass-glint: #f2d685;
-  --brass-deep: #94701f;
-  --brass-line: #3a2a08;
-  --object-paper: #f6f4ee;
-  --object-edge: #0b0803;
+    --brass: #d1a546;
 
-  /* Motion (DESIGN.md "Motion"): --out for things that settle, --spring for things that swing. The quiet index's parts read them too until they are replaced. */
-  --out: cubic-bezier(.22, 1, .36, 1);
-  --spring: cubic-bezier(.3, 1.5, .4, 1);
+    /* Motion (DESIGN.md "Motion"): --out for things that settle, --spring for things that swing. The quiet index's parts read them too until they are replaced. */
+    --out: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.3, 1.5, 0.4, 1);
 
-  /* Faces: next/font sets the variables in layout.tsx, with fallback faces measured from each font. */
-  --serif: var(--font-newsreader), Georgia, serif;
-  --sans: var(--font-instrument-sans), system-ui, sans-serif;
+    /* Faces: next/font sets the variables in layout.tsx, with fallback faces measured from each font. */
+    --serif: var(--font-newsreader), Georgia, serif;
+    --sans: var(--font-instrument-sans), system-ui, sans-serif;
 
-  /* A section heading's h2 (DESIGN.md "Section headings"), larger than any name inside its section. */
-  --type-heading: clamp(40px, 2.2vw + 26px, 58px);
-  /* The type scale (#493): display type at about half its first size, so the largest step is 4× body, not 6×. Display sizes are fluid; nothing a visitor reads is under 13 px. */
-  --type-opening: clamp(32px, 3vw, 44px);
-  --type-title: clamp(40px, 4.4vw, 64px);
-  --type-section: clamp(28px, 2.4vw, 36px);
-  --type-panel: clamp(22px, 2vw, 28px);
-  /* A Work panel leads with its employer; its figure is the supporting number, a step under it. */
-  --type-employer: clamp(36px, 3.6vw, 52px);
-  --type-figure: clamp(28px, 2.6vw, 38px);
-  --type-prose: 19px;
-  /* A Role story's lede, and a point's serif lead in a long-form section. */
-  --type-lede: clamp(19px, 1.5vw, 22px);
-  --type-lead: 20px;
-  /* The PRD's quote on its card. */
-  --type-quote: clamp(20px, 1.7vw, 24px);
-  /* A row's name and a text link; the words under Say hello's objects and the menu's rows; the header's name. */
-  --type-row: 18px;
-  --type-hello: 21px;
-  --type-name: 20px;
-  --type-link: 18px;
-  --type-body: 16px;
-  --type-ui: 15px;
-  --type-small: 14.5px;
-  --type-label: 13px;
+    /* A section heading's h2 (DESIGN.md "Section headings"), larger than any name inside its section. */
+    --type-heading: clamp(40px, 2.2vw + 26px, 58px);
+    /* The type scale (#493): display type at about half its first size, so the largest step is 4× body, not 6×. Display sizes are fluid; nothing a visitor reads is under 13 px. */
+    --type-opening: clamp(32px, 3vw, 44px);
+    --type-title: clamp(40px, 4.4vw, 64px);
+    --type-section: clamp(28px, 2.4vw, 36px);
+    --type-panel: clamp(22px, 2vw, 28px);
+    /* A Work panel leads with its employer; its figure is the supporting number, a step under it. */
+    --type-figure: clamp(28px, 2.6vw, 38px);
+    --type-prose: 19px;
+    /* A Role story's lede, and a point's serif lead in a long-form section. */
+    --type-lede: clamp(19px, 1.5vw, 22px);
+    --type-lead: 20px;
+    /* The PRD's quote on its card. */
+    --type-quote: clamp(20px, 1.7vw, 24px);
+    /* A row's name and a text link; the words under Say hello's objects and the menu's rows; the header's name. */
+    --type-row: 18px;
+    --type-hello: 21px;
+    --type-name: 20px;
+    --type-link: 18px;
+    --type-body: 16px;
+    --type-ui: 15px;
+    --type-small: 14.5px;
+    --type-label: 13px;
 
-  /* Layout (DESIGN.md "Layout"): the frame with its gutters, the space between sections, and prose's measure. */
-  --frame: 1216px;
-  --gutter: clamp(20px, 3.8vw, 48px);
-  --section-gap: clamp(76px, 8.5vw, 120px);
-  --measure: 640px;
-}
-
-/* On a phone, prose steps down a pixel and sections close up. */
-@media (max-width: 720px) {
-  :root {
-    --type-prose: 18px;
-    --section-gap: 56px;
+    /* Layout (DESIGN.md "Layout"): the frame with its gutters, the space between sections, and prose's measure. */
+    --frame: 1216px;
+    --gutter: clamp(20px, 3.8vw, 48px);
+    --section-gap: clamp(76px, 8.5vw, 120px);
+    --measure: 640px;
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-lights]):not([data-theme]) {
+  /* On a phone, prose steps down a pixel and sections close up. */
+  @media (max-width: 720px) {
+    :root {
+      --type-prose: 18px;
+      --section-gap: 56px;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-lights]):not([data-theme]) {
+      --page: #0d0d0f;
+      --band: #14151a;
+      --paper: #19191c;
+      --ink: #f0efeb;
+      --muted: #a3a29c;
+      --hair: rgb(240 239 235 / 0.16);
+      --tint: rgb(240 239 235 / 0.07);
+      --cobalt: #8c9eff;
+      --green: #3ecf8e;
+      --year-0: rgb(240 239 235 / 0.07);
+      --year-1: #1e5c42;
+      --year-2: #23845a;
+      --year-3: #2fb078;
+      --year-4: #46d996;
+      --sun: #f5b84f;
+      --dark: 1;
+      color-scheme: dark;
+      --stock: #eeede8;
+      --stock-end: #dfded8;
+      --shadow: rgb(0 0 0 / 0.7);
+    }
+  }
+
+  :root[data-lights="on"]:not([data-theme="light"]) {
     --page: #0d0d0f;
     --band: #14151a;
     --paper: #19191c;
@@ -124,50 +142,27 @@
     --stock-end: #dfded8;
     --shadow: rgb(0 0 0 / 0.7);
   }
-}
 
-:root[data-lights="on"]:not([data-theme="light"]) {
-  --page: #0d0d0f;
-  --band: #14151a;
-  --paper: #19191c;
-  --ink: #f0efeb;
-  --muted: #a3a29c;
-  --hair: rgb(240 239 235 / 0.16);
-  --tint: rgb(240 239 235 / 0.07);
-  --cobalt: #8c9eff;
-  --green: #3ecf8e;
-  --year-0: rgb(240 239 235 / 0.07);
-  --year-1: #1e5c42;
-  --year-2: #23845a;
-  --year-3: #2fb078;
-  --year-4: #46d996;
-  --sun: #f5b84f;
-  --dark: 1;
-  color-scheme: dark;
-  --stock: #eeede8;
-  --stock-end: #dfded8;
-  --shadow: rgb(0 0 0 / 0.7);
-}
-
-:root[data-theme="dark"] {
-  --page: #0d0d0f;
-  --band: #14151a;
-  --paper: #19191c;
-  --ink: #f0efeb;
-  --muted: #a3a29c;
-  --hair: rgb(240 239 235 / 0.16);
-  --tint: rgb(240 239 235 / 0.07);
-  --cobalt: #8c9eff;
-  --green: #3ecf8e;
-  --year-0: rgb(240 239 235 / 0.07);
-  --year-1: #1e5c42;
-  --year-2: #23845a;
-  --year-3: #2fb078;
-  --year-4: #46d996;
-  --sun: #f5b84f;
-  --dark: 1;
-  color-scheme: dark;
-  --stock: #eeede8;
-  --stock-end: #dfded8;
-  --shadow: rgb(0 0 0 / 0.7);
+  :root[data-theme="dark"] {
+    --page: #0d0d0f;
+    --band: #14151a;
+    --paper: #19191c;
+    --ink: #f0efeb;
+    --muted: #a3a29c;
+    --hair: rgb(240 239 235 / 0.16);
+    --tint: rgb(240 239 235 / 0.07);
+    --cobalt: #8c9eff;
+    --green: #3ecf8e;
+    --year-0: rgb(240 239 235 / 0.07);
+    --year-1: #1e5c42;
+    --year-2: #23845a;
+    --year-3: #2fb078;
+    --year-4: #46d996;
+    --sun: #f5b84f;
+    --dark: 1;
+    color-scheme: dark;
+    --stock: #eeede8;
+    --stock-end: #dfded8;
+    --shadow: rgb(0 0 0 / 0.7);
+  }
 }

@@ -6,7 +6,7 @@ import { argusEvents, argusPositions, argusProvenanceCopy as copy, ageText, form
 import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /*
- * Argus Risk's case study under the calm variant (calm climb, board 8, run 42): the decisions' objects and the four
+ * Argus Risk's case study (calm climb, board 8, run 42): the decisions' objects and the four
  * services of How it's built, drawn whole on the server with Argus's own positions, steps and sums
  * (argus-provenance.ts). The scroll lays each from --a, which the page's assembly writes both ways
  * (`data-asm="picture"`); without script or with reduced motion --a is not written and each rests finished. Their code

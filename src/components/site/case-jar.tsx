@@ -6,7 +6,7 @@ import type { JarArt } from "@/components/site/jar-layers";
 import { useJar } from "@/components/site/use-jar";
 
 /**
- * Threshold's case study opens on the homepage's savings jar under the calm variant (calm climb, board 8, run 40): the
+ * Threshold's case study opens on the homepage's savings jar (calm climb, board 8, run 40): the
  * same jar (glass-jar.tsx) and its answer beside it (jar-answer.tsx), sharing one jar (use-jar.ts), built by its own
  * engine in this row (`data-engine`). Whole and still: it has no room to ride. Styles in threshold-objects.css and jar.css.
  */

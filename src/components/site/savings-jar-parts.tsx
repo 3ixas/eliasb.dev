@@ -4,7 +4,7 @@ import { thingsPictures } from "@/content/stretch/things-pictures";
 
 /*
  * What is behind Threshold's savings jar (calm climb, crafted objects): the page of a spiral notebook it was planned on,
- * in pencil. The jar itself is glass-jar.tsx. Drawn on the server; styles in jar.css. Shown only under the calm variant.
+ * in pencil. The jar itself is glass-jar.tsx. Drawn on the server; styles in jar.css. Shown only.
  */
 
 const { back } = thingsPictures.threshold;

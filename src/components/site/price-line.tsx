@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { CalmOnly } from "@/components/parts/calm-only";
 import { SIM, simulate } from "@/components/site/simulation-model";
 import { problemsLine as copy } from "@/content/stretch/glance";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -7,7 +6,7 @@ import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
 
 /*
- * BNP Paribas's problems under the calm variant (docs/design/DESIGN.md "The price line"): one line from the market data to
+ * BNP Paribas's problems (docs/design/DESIGN.md "The price line"): one line from the market data to
  * a price, with each thing he worked on standing where it belongs along it. Every piece starts where the one above it
  * ended, so four drawings read as one. They are drawn once on the server and never move: price-line.css uncovers them as the
  * page scrolls. A wide cut runs beside the words, an upright one between them, each in its own px.
@@ -27,15 +26,13 @@ const each = <T,>(count: number, draw: (k: number) => T) => Array.from({ length:
 
 function Piece({ label, cuts }: { label: string; cuts: readonly (readonly [Cut, ReactNode])[] }) {
   return (
-    <CalmOnly>
-      <figure className="price-line" role="img" aria-label={label}>
-        {cuts.map(([{ w, h, name }, drawing]) => (
-          <svg key={name} className={`price-line__cut price-line__cut--${name}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
-            {drawing}
-          </svg>
-        ))}
-      </figure>
-    </CalmOnly>
+    <figure className="price-line" role="img" aria-label={label}>
+      {cuts.map(([{ w, h, name }, drawing]) => (
+        <svg key={name} className={`price-line__cut price-line__cut--${name}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
+          {drawing}
+        </svg>
+      ))}
+    </figure>
   );
 }
 
@@ -49,7 +46,10 @@ function files({ h, name }: Cut) {
   const sheets = each(FILES, (k) => ({ x: from.x + k * from.step, y: from.y + ((k * 7) % 5) * 2.4 }));
   return (
     <>
-      <path className="price-line__faint" d={sheets.map(({ x, y }) => `${box(x, y, from.w, from.h)}${each(3, (k) => `M${r1(x + 5)} ${r1(y + from.h * (0.3 + k * 0.2))}h${r1(from.w - 10 - k * 3)}`).join("")}`).join("")} />
+      <path
+        className="price-line__faint"
+        d={sheets.map(({ x, y }) => `${box(x, y, from.w, from.h)}${each(3, (k) => `M${r1(x + 5)} ${r1(y + from.h * (0.3 + k * 0.2))}h${r1(from.w - 10 - k * 3)}`).join("")}`).join("")}
+      />
       <path className="price-line__strand" d={sheets.map(({ x, y }, k) => down(x + from.w / 2, y + from.h, loader.x + (k - 4.5) * 9, loader.y - half.h)).join("")} />
       <path className="price-line__line" d={down(loader.x, loader.y + half.h, AT[name], h)} />
       <rect className="price-line__plate" x={loader.x - half.w} y={loader.y - half.h} width={half.w * 2} height={half.h * 2} rx="6" />
@@ -94,8 +94,17 @@ function engine({ h, name }: Cut) {
   const line = AT[name];
   return (
     <>
-      <path className="price-line__faint" d={all.filter(([c, r]) => c !== column || r !== row).map(([c, r]) => box(place(c, r).x, place(c, r).y, grid.w, grid.h)).join("")} />
-      <path className="price-line__line" d={`M${line} 0C${line} ${r1(middle.y)} ${r1((line + middle.x) / 2)} ${r1(middle.y)} ${r1(middle.x)} ${r1(middle.y)}C${r1((line + middle.x) / 2)} ${r1(middle.y)} ${line} ${r1(middle.y)} ${line} ${h}`} />
+      <path
+        className="price-line__faint"
+        d={all
+          .filter(([c, r]) => c !== column || r !== row)
+          .map(([c, r]) => box(place(c, r).x, place(c, r).y, grid.w, grid.h))
+          .join("")}
+      />
+      <path
+        className="price-line__line"
+        d={`M${line} 0C${line} ${r1(middle.y)} ${r1((line + middle.x) / 2)} ${r1(middle.y)} ${r1(middle.x)} ${r1(middle.y)}C${r1((line + middle.x) / 2)} ${r1(middle.y)} ${line} ${r1(middle.y)} ${line} ${h}`}
+      />
       <rect className="price-line__mine" x={fresh.x - 3} y={fresh.y - 3} width={grid.w + 6} height={grid.h + 6} rx="3" />
       <text className="price-line__label price-line__label--soft" x={grid.x + 9 * grid.dx + grid.w} y={grid.y + 7 * grid.dy + 16}>
         {projects}

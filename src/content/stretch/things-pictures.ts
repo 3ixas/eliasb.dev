@@ -6,10 +6,11 @@
  * projects' own (projects.ts), and the working controls keep their case studies' words (threshold-link.ts,
  * argus-provenance.ts, flowtime-break.ts).
  *
- * Words only, with no imports: the drawn backs' own chunk carries it without the catalogue. The amounts the
+ * Words only: the drawn backs' own chunk carries it without the catalogue. The amounts the
  * pictures draw sit beside their words (numbers, which the copy gate passes over), and `thingsPictureProblems`
  * (things-picture-facts.ts) checks each against the fact it draws.
  */
+import { pictureSession } from "./flowtime-break.ts";
 
 /** A case study's link under its picture: "The Threshold case study →". */
 export const caseStudyLink = (project: string) => `The ${project} case study →`;
@@ -57,8 +58,7 @@ export const thingsPictures = {
     },
   },
   flowtime: {
-    /** The one session the picture's slider starts on and its back draws (D7): illustrative minutes. */
-    session: 38,
+    session: pictureSession,
     back: {
       heading: "Pomodoro kept cutting me off mid-flow.",
       pomodoro: { name: "Pomodoro", line: "cut off at 25 min, then 5 off", cut: 25, rest: 5 },

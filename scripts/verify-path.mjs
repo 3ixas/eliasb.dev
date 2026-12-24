@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BEATS, LEFT, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
+import { BEATS, ROWS, monthAt, monthOf, placeOf, width } from "../src/components/site/path-model.ts";
 import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
 import { roleStories } from "../src/content/stretch/role-stories.ts";
 

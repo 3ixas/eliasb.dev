@@ -2,7 +2,6 @@
 
 import { ahead } from "@/components/parts/ahead";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { calmVariant } from "@/components/parts/calm";
 import { HeadedLead, type Lead } from "@/components/site/headed-lead";
 import type { HungRope } from "@/components/site/rope";
 
@@ -10,12 +9,12 @@ import type { HungRope } from "@/components/site/rope";
 const NEAR = "300% 0px";
 
 /**
- * Where I'm headed's one state: which end is pressed, pointed at or in the hand. Under the calm variant its three parts
+ * Where I'm headed's one state: which end is pressed, pointed at or in the hand. its three parts
  * are three cords laid into one rope (rope.ts), and that one is drawn out of the lay while its words come forward
  * (headed.css); elsewhere a pressed end lights its strand, as it always has. Escape, or a press on the ground, lays a
  * pressed cord back in.
  */
-export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { titles: readonly string[]; /** The same under the calm variant. */ aims: readonly string[]; heading: ReactNode; parts: ReactNode }) {
+export function HeadedScene({ heading, parts, aims, ...lead }: Lead & { aims: readonly string[]; heading: ReactNode; parts: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const place = useRef<HTMLDivElement>(null);
   const rope = useRef<HungRope | null>(null);
@@ -27,19 +26,20 @@ export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { 
 
   const light = (next: number | null) => {
     setLit(next);
-    setStatus(next === null ? "" : (calmVariant() ? aims : titles)[next]);
+    setStatus(next === null ? "" : aims[next]);
   };
   const press = (end: number) => {
     const next = lit === end ? null : end;
     light(next);
     if (next === null) setPointed(null);
-    if (next === null || calmVariant() === 0) return;
+    if (next === null) return;
     // On a phone its words may be a screen away: they are brought up.
     const words = document.getElementById(lead.controls[end])?.getBoundingClientRect();
-    if (words && (words.top < 0 || words.bottom > window.innerHeight)) window.scrollBy({ top: words.top - window.innerHeight * 0.36, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    if (words && (words.top < 0 || words.bottom > window.innerHeight))
+      window.scrollBy({ top: words.top - window.innerHeight * 0.36, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const point = (end: number | null) => {
-    if (calmVariant() > 0) setPointed(end);
+    setPointed(end);
   };
 
   const latest = useRef({ out, lit, light, press });
@@ -51,7 +51,7 @@ export function HeadedScene({ heading, parts, titles, aims, ...lead }: Lead & { 
   useEffect(() => {
     const here = stage.current;
     const section = here?.closest<HTMLElement>("section");
-    if (!here || !section || !place.current || calmVariant() === 0) return;
+    if (!here || !section || !place.current) return;
     const on = place.current;
     let gone = false;
     const callOff = ahead(section, NEAR, () => {

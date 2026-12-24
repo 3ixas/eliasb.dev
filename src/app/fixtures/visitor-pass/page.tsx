@@ -10,8 +10,8 @@ import { counted } from "@/components/site/visitor-number";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /**
- * Say hello as it ends the homepage, with any visitor's number on the pass (`?v=1&visitor=1204`) or with none
- * (`?v=1&visitor=none`), and the page's own scroll. Like the other fixtures it exists only with BOARD_FIXTURES=1.
+ * Say hello as it ends the homepage, with any visitor's number on the pass (`?visitor=1204`) or with none
+ * (`?visitor=none`), and the page's own scroll. Like the other fixtures it exists only with BOARD_FIXTURES=1.
  */
 export default async function VisitorPassFixture({ searchParams }: { searchParams: Promise<{ visitor?: string }> }) {
   await connection();

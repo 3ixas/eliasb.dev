@@ -1,8 +1,8 @@
 "use client";
 
+import { Arrow } from "@/components/parts/panel";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { calmVariant } from "@/components/parts/calm";
 import { Engraved } from "@/components/site/engraved";
 import { buildJar } from "@/components/site/glass-jar-build";
 import { FILM, LID, lies, NOTE, PILE, PITCH, STANDS, STEP, u } from "@/components/site/jar-geometry";
@@ -72,7 +72,15 @@ function Banknote({ note, k, up }: { note: Note; k: number; up: number }) {
         <div className="gj__leaf gj__leaf--low" data-part={`low-${k}`}>
           {leaf(h / 2, null, "gj-leaf-low")}
         </div>
-        <div className="gj__leaf">{leaf(0, <g className="gj__sum"><Engraved text={note.amount} x={9} y={19.2} size={size} /></g>, "gj-leaf-up")}</div>
+        <div className="gj__leaf">
+          {leaf(
+            0,
+            <g className="gj__sum">
+              <Engraved text={note.amount} x={9} y={19.2} size={size} />
+            </g>,
+            "gj-leaf-up",
+          )}
+        </div>
       </div>
     </div>
   );
@@ -103,7 +111,7 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
   useEffect(() => {
     const jarBox = box.current;
     const row = jarBox?.closest<HTMLElement>("[data-engine]");
-    if (!jarBox || !row || calmVariant() === 0) return;
+    if (!jarBox || !row) return;
     const laid = buildJar(row, jarBox, pile(many, PILE), (progress) => {
       // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
       mark.current?.style.setProperty("--a", progress.toFixed(3));
@@ -154,7 +162,9 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
     if (!stillness())
       now.slice(0, Math.min(before.length, many)).forEach((up, k) => {
         if (up !== before[k])
-          jarBox.querySelector(`[data-lands="${k}"]`)?.animate([{ transform: `translateY(${u((up - before[k]) / NOTE.small)})` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.4,0,.2,1)" });
+          jarBox
+            .querySelector(`[data-lands="${k}"]`)
+            ?.animate([{ transform: `translateY(${u((up - before[k]) / NOTE.small)})` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.4,0,.2,1)" });
       });
     const landing = from ? many - from : 0;
     const gap = Math.min(110, 700 / Math.max(1, landing));
@@ -179,7 +189,7 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
       shown.current = at;
       const turn = at * STEP;
       top.style.rotate = `${(-turn).toFixed(2)}deg`;
-      const frame = Math.round((((turn % PITCH) + PITCH) % PITCH) / PITCH * FILM) % FILM;
+      const frame = Math.round(((((turn % PITCH) + PITCH) % PITCH) / PITCH) * FILM) % FILM;
       if (frame === last) return;
       frames[last].style.opacity = "0";
       frames[frame].style.opacity = "1";
@@ -216,7 +226,17 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
     if (event.button !== 0) return;
     const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
     const r = width / 2;
-    gripped.current = { x: left + r, y: top + (height * LID.r * STANDS.s) / (2 * LID.r * STANDS.s + LID.deep), r, fromX: event.clientX, fromY: event.clientY, lastX: event.clientX, lastY: event.clientY, place: shown.current, turning: false };
+    gripped.current = {
+      x: left + r,
+      y: top + (height * LID.r * STANDS.s) / (2 * LID.r * STANDS.s + LID.deep),
+      r,
+      fromX: event.clientX,
+      fromY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      place: shown.current,
+      turning: false,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const turn = (event: PointerEvent<HTMLDivElement>) => {
@@ -282,7 +302,9 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
       <span className="gj__floats" data-part="floats" aria-hidden="true" />
       <div className="gj__stage" data-part="stage">
         <div className="gj__art" aria-hidden="true">
-          <div className="gj__glass" data-part="glass">{art.far}</div>
+          <div className="gj__glass" data-part="glass">
+            {art.far}
+          </div>
           {art.farTwine}
           {/* What the glass bends of the notes into each side, and what its base does. */}
           <div className="gj__bent" data-part="bent" style={{ "--full": Math.min(1, (feet[feet.length - 1] + 18) / 66) } as CSSProperties}>
@@ -293,7 +315,9 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
           {printed.map((note, k) => (
             <Banknote key={k} note={note} k={k} up={feet[k]} />
           ))}
-          <div className="gj__glass gj__glass--near" data-part="glass">{art.near}</div>
+          <div className="gj__glass gj__glass--near" data-part="glass">
+            {art.near}
+          </div>
           {art.nearTwine}
         </div>
         <div className="gj__hang" data-part="twine">
@@ -324,17 +348,24 @@ export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar
                       ))}
                     </span>
                   ))}
+                  <Arrow out />
                 </span>
               </span>
               <span className="sr-only"> {newTab}</span>
             </a>
           </div>
         </div>
-        <div className="gj__art" aria-hidden="true">{art.label}</div>
-        <div className="gj__hop" aria-hidden="true">{art.seal}</div>
+        <div className="gj__art" aria-hidden="true">
+          {art.label}
+        </div>
+        <div className="gj__hop" aria-hidden="true">
+          {art.seal}
+        </div>
         <div className="gj__lid" data-part="lid">
           <div className="gj__hop">
-            <div className="gj__art" aria-hidden="true">{art.lid}</div>
+            <div className="gj__art" aria-hidden="true">
+              {art.lid}
+            </div>
             <div
               className="gj__grip"
               role="slider"
