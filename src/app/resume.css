@@ -629,17 +629,17 @@
     line-height: 1.2;
   }
 
-  /* Arrival: the cord reaches out first, then the pass drops a short way onto it (never over its date tag) and swings to
-   rest; a project's object drops into its row. */
+  /* Arrival: the cord reaches out first, then the pass comes up on to it (never over its date tag), turning
+   straight as it does; a project's object rises into its row. */
   .resume__rail--pass .resume__obj-in {
     transform-origin: 50% 0;
-    transform: translateY(calc((1 - var(--p)) * -8px)) rotate(calc((1 - var(--p)) * 15deg * sin(calc(var(--p) * 1.25turn))));
+    transform: translateY(calc((1 - var(--p)) * 10px)) rotate(calc((1 - var(--p)) * 5deg));
     opacity: clamp(0, calc((var(--p) - 0.18) * 5), 1);
   }
 
   .resume__project .resume__obj-in {
     transform-origin: 50% 0;
-    transform: translateY(calc((1 - var(--l)) * -20px)) rotate(calc((1 - var(--l)) * 12deg * sin(calc(var(--l) * 1.25turn))));
+    transform: translateY(calc((1 - var(--l)) * 18px)) rotate(calc((1 - var(--l)) * 4deg));
     opacity: clamp(0, calc(var(--l) * 3), 1);
   }
 

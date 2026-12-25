@@ -525,7 +525,7 @@
   }
   /*
  * A note: a paper rectangle with a printed border, an oval for its portrait and a numeral, laid inside its week's
- * square under the week's number, turned a little. Only the city's weeks have one; the scroll drops each into its
+ * square under the week's number, turned a little. Only the city's weeks have one; the scroll brings each up into its
  * square in turn (and lifts it going back up). Nothing lies off the strip.
  */
   [data-case-study="threshold"] .tro-dp__note {
@@ -546,7 +546,7 @@
       0 0.5px 0.5px var(--case-contact),
       1px 2px 3px var(--case-cast);
     opacity: var(--l);
-    transform: translate(calc(var(--k) * var(--cell) + 4px), calc((1 - var(--l)) * -36px + var(--y) * 0.5px)) rotate(calc(var(--j) * 0.7deg + (1 - var(--l)) * 6deg));
+    transform: translate(calc(var(--k) * var(--cell) + 4px), calc((1 - var(--l)) * 24px + var(--y) * 0.5px)) rotate(calc(var(--j) * 0.7deg + (1 - var(--l)) * 6deg));
   }
   [data-case-study="threshold"] .tro-dp__oval {
     position: absolute;
@@ -576,7 +576,7 @@
   @media (prefers-reduced-motion: no-preference) {
     [data-case-study="threshold"] .tro-dp__obj[data-own] .tro-dp__note {
       transition:
-        transform 0.6s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--k) * 0.03s),
+        transform 0.6s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--k) * 0.03s),
         opacity 0.3s ease calc(var(--k) * 0.03s);
     }
   }
@@ -588,7 +588,7 @@
       width: calc(var(--cell) - 4px);
       height: 46px;
       top: 30px;
-      transform: translate(calc(var(--k) * var(--cell) + 2px), calc((1 - var(--l)) * -28px + var(--y) * 0.4px)) rotate(calc(var(--j) * 0.5deg + (1 - var(--l)) * 6deg));
+      transform: translate(calc(var(--k) * var(--cell) + 2px), calc((1 - var(--l)) * 20px + var(--y) * 0.4px)) rotate(calc(var(--j) * 0.5deg + (1 - var(--l)) * 6deg));
     }
     [data-case-study="threshold"] .tro-dp__wk {
       padding-left: 2px;

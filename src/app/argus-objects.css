@@ -524,7 +524,7 @@
     display: none;
   }
   [data-case-study="argus-risk"] .asr__plate {
-    transform: translateY(calc((1 - clamp(0, calc((var(--p) - var(--i) * 0.1) / 0.2), 1)) * -40px));
+    transform: translateY(calc((1 - clamp(0, calc((var(--p) - var(--i) * 0.1) / 0.2), 1)) * 40px));
     filter: drop-shadow(2px 4px 3px var(--case-cast));
   }
   [data-case-study="argus-risk"] .asr__name {

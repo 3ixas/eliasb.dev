@@ -10,26 +10,26 @@ const u = (units: number) => `calc(var(--u) * ${units})`;
 const z = (units: number, turn = 0) => `translateZ(${u(units)})${turn ? ` rotate(${turn}deg)` : ` rotate(0deg)`}`;
 
 /** Leaves slowly, arrives slowly: a part with some weight to it. */
-const OPEN = "cubic-bezier(.45,0,.2,1)";
-/** Quick to set off, long to settle: a part going home. */
-const HOME = "cubic-bezier(.5,0,.12,1)";
+const OPEN = "cubic-bezier(.4,0,.3,1)";
+/** The same way home, so all of them close as one. */
+const HOME = "cubic-bezier(.45,0,.25,1)";
 
 /** The build is done here; the rest of the range is the timer, whole, riding up more slowly than the page. */
 const DONE = 0.83;
 
 /** Each part, from the back of the timer to the front: how far it goes, when it leaves and when it comes home. */
 const PARTS = [
-  { part: "back", out: -470, leaves: 0.06, home: 0.45 },
-  { part: "shell", out: -275, leaves: 0.075, home: 0.475 },
-  { part: "movement", out: -80, leaves: 0.08, home: 0.505 },
-  { part: "spring", out: 88, leaves: 0.09, home: 0.54 },
-  { part: "dial", out: 236, leaves: 0.08, home: 0.575 },
-  { part: "hand", out: 362, leaves: 0.06, home: 0.61 },
-  { part: "bezel", out: 484, leaves: 0.03, home: 0.645 },
-  { part: "knob", out: 640, leaves: 0, home: 0.68 },
+  { part: "back", out: -470, leaves: 0.06, home: 0.38 },
+  { part: "shell", out: -275, leaves: 0.075, home: 0.4 },
+  { part: "movement", out: -80, leaves: 0.08, home: 0.42 },
+  { part: "spring", out: 88, leaves: 0.09, home: 0.44 },
+  { part: "dial", out: 236, leaves: 0.08, home: 0.46 },
+  { part: "hand", out: 362, leaves: 0.06, home: 0.48 },
+  { part: "bezel", out: 484, leaves: 0.03, home: 0.5 },
+  { part: "knob", out: 640, leaves: 0, home: 0.52 },
 ] as const;
-const LEAVING = 0.21;
-const COMING = 0.15;
+const LEAVING = 0.26;
+const COMING = 0.31;
 
 /** `spread` is how far apart this screen has room for them, as a share of the whole distance. */
 const parts = (spread: number): Track[] => PARTS.map(({ part, out, leaves, home }) => ({
@@ -54,7 +54,7 @@ const turns = (part: string, ratio: number): Track => ({
   part,
   keys: [
     { at: 0.2, transform: "rotate(0deg)", ease: "cubic-bezier(.4,0,.6,1)" },
-    { at: 0.54, transform: `rotate(${ratio * 7}deg)` },
+    { at: 0.6, transform: `rotate(${ratio * 7}deg)` },
   ],
 });
 const train = [turns("centre", 1), turns("third", second), turns("fourth", third), turns("escape", fourth)];
@@ -67,7 +67,7 @@ function turn(lean: { x: number; y: number }, open: { x: number; y: number; scal
     keys: [
       { at: 0, transform: pose(0, 0, 0.9, 36), ease: "cubic-bezier(.4,0,.3,1)" },
       { at: 0.28, transform: pose(open.x, open.y, open.scale, 57), ease: "linear" },
-      { at: 0.46, transform: pose(open.x, open.y, open.scale, 54), ease: "cubic-bezier(.5,0,.2,1)" },
+      { at: 0.38, transform: pose(open.x, open.y, open.scale, 54), ease: "cubic-bezier(.45,0,.25,1)" },
       { at: DONE, transform: pose(0, 0, 1, 0) },
     ],
   };
@@ -131,7 +131,7 @@ export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (prog
         { part: "track", keys: [{ at: 0.655, transform: "scaleX(0)", ease: "cubic-bezier(.4,0,.2,1)" }, { at: 0.785, transform: "scaleX(1)" }] },
         { part: "run", keys: [{ at: 0.69, transform: "translateX(-100%)", ease: "cubic-bezier(.45,0,.2,1)" }, { at: DONE, transform: "translateX(0%)" }] },
         { part: "fill", keys: [{ at: 0.69, transform: "scaleX(0)", ease: "cubic-bezier(.45,0,.2,1)" }, { at: DONE, transform: "scaleX(1)" }] },
-        { part: "thumb", keys: [{ at: 0.65, transform: "scale(0)", ease: "cubic-bezier(.3,0,.2,1.3)" }, { at: 0.69, transform: "scale(1)" }] },
+        { part: "thumb", keys: [{ at: 0.65, transform: "scale(0)", ease: "cubic-bezier(.3,0,.2,1)" }, { at: 0.71, transform: "scale(1)" }] },
       ],
       range: () => {
         const length = spareRoom(row) / (1 - RISE);

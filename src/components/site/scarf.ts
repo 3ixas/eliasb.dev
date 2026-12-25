@@ -232,6 +232,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
       const room = row.offsetHeight - stage.offsetHeight;
       return room > 1 ? { start: high * (1 - STANDS_AT), length: high * STANDS_AT + room * 0.94 } : { start: groundAt + 2 * lie.b, length: high * 0.5 };
     },
+    exact: true,
     paint: (at) => {
       progress = at;
       knit();

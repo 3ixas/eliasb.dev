@@ -2,40 +2,30 @@ import { assemble, type Pose, type Track } from "@/components/parts/assembly-eng
 import { STAGES, WINDOW } from "@/components/site/string-ink";
 
 /*
- * How Argus Risk's tags open (calm climb): they hang from their rail edge on, their strings wound tight. As the page
- * scrolls each string lets go and spins its tag down its twist, front, source, front, quick at first and then slower, a
- * touch past square and back; and last the stamp lands on the stale one and moves it. In place, in under a screen.
+ * How Argus Risk's tags open (calm climb): they hang from their rail edge on, their strings a little wound. As the page
+ * scrolls each turns to face you, slowly, the next on its way before the last is still, like one breath of air along the
+ * rail; and as they come to rest the stale one takes its stamp. In place, in under a screen.
  */
 
 /** The least room over the rail, in px, once the tags are whole. */
 const RAIL_CLEAR = 110;
 /** The tag that opens already stale, whose stamp is the build's last moment; any other is stamped as its price ages. */
 export const OPENS_STALE = 2;
-/** Each tag: how far round it is wound, in degrees, and when it lets go and is still. Each starts and ends edge on or square. */
+/** Each tag: how far round it is wound, in degrees, and when it sets off and is still. Each starts edge on. */
 const SPINS = [
-  { wound: 450, from: 0.28, until: 0.8 },
-  { wound: -630, from: 0.31, until: 0.885 },
-  { wound: 810, from: 0.33, until: 0.95 },
+  { wound: 90, from: 0.06, until: 0.66 },
+  { wound: -90, from: 0.16, until: 0.78 },
+  { wound: 90, from: 0.26, until: 0.9 },
 ] as const;
-const STAMPS = 0.958;
+const STAMPS = 0.86;
 /** How much shorter a wound string is, in px. */
-const WINDS_UP = 9;
+const WINDS_UP = 7;
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const between = (t: number, from: number, until: number) => clamp((t - from) / (until - from));
 
-/** Where it is let go past square, and how fast it still turns there. */
-const PAST = 0.76;
-const CARRY = 0.4;
-/** A wound string running down, 1 to 0: it gathers way, slows, goes a touch past and settles back. */
-function unwound(x: number) {
-  if (x < PAST) {
-    const y = x / PAST;
-    return 1 - ((3 - CARRY) * y * y + (CARRY - 2) * y * y * y);
-  }
-  const z = (x - PAST) / (1 - PAST);
-  return (-CARRY / PAST) * ((1 - PAST) / Math.PI) * Math.sin(z * Math.PI) * (1 - z);
-}
+/** A wound string running down, 1 to 0: it gathers way, and slows into its place. */
+const unwound = (x: number) => 1 - x * x * x * (x * (x * 6 - 15) + 10);
 
 /** The light comes from the upper left, in front: how much darker or lighter a face is, turned `degrees` from square. */
 const SQUARE = 0.83;
@@ -60,7 +50,6 @@ const sampled = (part: string, places: number, poseAt: (t: number) => Pose): Tra
 export function tagTracks(): Track[] {
   return SPINS.flatMap(({ wound, from, until }, k): Track[] => {
     const angle = (t: number) => wound * unwound(between(t, from, until));
-    const knock = (t: number) => (k === OPENS_STALE ? Math.sin(between(t, STAMPS, STAMPS + 0.04) * Math.PI) : 0);
     const tight = (t: number) => Math.abs(angle(t) / wound);
     const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, 90, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
     // The strip is stepped, never slid: each place shows one stage of the twist.
@@ -71,7 +60,7 @@ export function tagTracks(): Track[] {
     }
     return [
       sampled(`spin-${k}`, 120, (t) => ({
-        transform: `translateY(${(knock(t) * 3 - WINDS_UP * tight(t) ** 1.5).toFixed(2)}px) rotate(${(knock(t) * 0.7).toFixed(2)}deg) rotateY(${angle(t).toFixed(2)}deg)`,
+        transform: `translateY(${(-WINDS_UP * tight(t)).toFixed(2)}px) rotateY(${angle(t).toFixed(2)}deg)`,
       })),
       { part: `twist-${k}`, keys: stages.map(({ at, stage }) => ({ at, transform: stageAt(stage), ease: "step-end" })) },
       sampled(`cast-${k}`, 120, (t) => ({ transform: `scaleX(${castOf(angle(t)).toFixed(3)})` })),
@@ -81,13 +70,12 @@ export function tagTracks(): Track[] {
       face("back", 180, "lit"),
     ];
   }).concat(
-    // Pressed, not faded: the ink is there all at once, a little squashed, and eases to its size.
+    // The ink comes up as the stamp is eased down on to the paper.
     {
       part: "stamp",
       keys: [
-        { at: STAMPS - 0.001, opacity: 0, transform: "scale(1.2)" },
-        { at: STAMPS, opacity: 1, transform: "scale(1.2)", ease: "cubic-bezier(.2,.9,.3,1)" },
-        { at: STAMPS + 0.022, opacity: 1, transform: "scale(1)" },
+        { at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" },
+        { at: STAMPS + 0.12, opacity: 1, transform: "scale(1)" },
       ],
     },
   );

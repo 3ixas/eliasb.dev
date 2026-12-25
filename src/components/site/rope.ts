@@ -195,6 +195,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
       if (rope?.shape.kind === "down") return rope.shape.range;
       return room > 1 ? { start: high * 0.54, length: high * 0.46 + room * 0.95 } : { start: high * 0.55, length: tall - high * 0.45 };
     },
+    exact: true,
     paint: (at) => {
       progress = at;
       state ??= ropeStart(at);

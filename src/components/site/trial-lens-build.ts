@@ -3,9 +3,9 @@ import { BLURS, focusAt, shownAt, type Stop } from "@/components/site/trial-lens
 
 /*
  * How Optegra's trial lens comes together (calm climb): it stands apart over its print along one axis, in three-quarter
- * view; its elements close up from the print outwards, each seating with a knock the whole lens feels, while it turns to
- * lie face down; the page comes up in its glass as it lands; then its lever swings to its stop and the page comes into
- * focus. In place and in about a screen, and then it keeps still. Lengths are the lens's units (trial-lens-parts.tsx).
+ * view; its elements close up from the print outwards, all on their way together, while the whole of it turns to lie
+ * face down; the page comes up in its glass as it lands, and its lever swings round and brings the page into focus. One
+ * movement, with no knock in it. In place and in about a screen, and then it keeps still. Lengths are the lens's units (trial-lens-parts.tsx).
  */
 
 /** The lens on this screen, in px: a unit of it, how it opens, and how far from its place the middle of the open lens is. */
@@ -28,22 +28,13 @@ const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const between = (t: number, from: number, until: number) => clamp((t - from) / (until - from));
 
 /** When each element goes home, the first staying where it is, and for how long. */
-const HOME = { from: 0.42, apart: 0.052, takes: 0.17 };
-const TURNS = { from: 0.55, until: 0.86 };
+const HOME = { from: 0.2, apart: 0.05, takes: 0.4 };
+const TURNS = { from: 0.24, until: 0.86 };
 const LANDS = 0.86;
-const SWINGS = { from: 0.875, until: 0.975 };
-/** Where in its way home an element touches. */
-const TOUCH = 0.84;
+const SWINGS = { from: 0.8, until: 1 };
 
-/** An element's way home, 1 to 0: off gently, still moving as it touches, pressed in a hair and let back. */
-function away(t: number) {
-  if (t >= TOUCH) return -0.016 * Math.sin(((t - TOUCH) / (1 - TOUCH)) * Math.PI);
-  const x = t / TOUCH;
-  return 1 - x * x * (2.1 - 1.1 * x);
-}
-const seated = (index: number) => HOME.from + HOME.apart * index + HOME.takes * TOUCH;
-/** What the whole lens feels of each element seating: pushed back along its axis, and up again. */
-const knock = (t: number) => ELEMENTS.reduce((sum, _, index) => sum - 3.4 * Math.sin(between(t, seated(index), seated(index) + 0.042) * Math.PI), 0);
+/** An element's way home, 1 to 0. */
+const away = (t: number) => 1 - smooth(t);
 
 /** Everything about the lens at one moment of the build. */
 function pose(t: number, { along, unit, scale: small, spread, off }: Bench) {
@@ -55,10 +46,10 @@ function pose(t: number, { along, unit, scale: small, spread, off }: Bench) {
   const a = (along * Math.PI) / 180;
   const apart = spread * (0.86 + 0.14 * drift);
   // The lens stands by the middle of its line, and by its first element, where the rest come, once it lies.
-  const push = (knock(t) - MIDDLE * apart * (1 - turned)) * scale * unit;
+  const push = -MIDDLE * apart * (1 - turned) * scale * unit;
   const x = off.x * (1 - turned) + Math.cos(a) * push * Math.sin(lean);
   const y = off.y * (1 - turned) + Math.sin(a) * push * Math.sin(lean);
-  return { tilt, lean, scale, x, y, a, turned, apart, lift: 130 * (1 - smooth(between(t, 0.5, LANDS))) };
+  return { tilt, lean, scale, x, y, a, turned, apart, lift: 130 * (1 - smooth(between(t, 0.3, LANDS))) };
 }
 
 /** Too little to see, and enough that the browser has a layer ready before it is wanted. */
@@ -69,11 +60,8 @@ const PLACES = 64;
 const sampled = (part: string, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: PLACES + 1 }, (_, k) => ({ at: k / PLACES, ...poseAt(k / PLACES) })) });
 const px = (value: number) => `${value.toFixed(2)}px`;
 
-/** The lever's way round, 0 to 1, with one small knock past its stop. */
-function swung(t: number) {
-  const x = between(t, SWINGS.from, SWINGS.until);
-  return x < 0.78 ? smooth(x / 0.78) : 1 + 0.028 * Math.sin(((x - 0.78) / 0.22) * Math.PI);
-}
+/** The lever's way round, 0 to 1. */
+const swung = (t: number) => smooth(between(t, SWINGS.from, SWINGS.until));
 
 export function lensTracks(bench: Bench): Track[] {
   const a = (bench.along * Math.PI) / 180;

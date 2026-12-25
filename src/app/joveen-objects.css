@@ -41,7 +41,7 @@
   }
   :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.st__obj, .pf__obj, .dw__obj, .dv__obj, .cg__obj, .jr__obj)[data-run] {
     --p: var(--run);
-    animation: story-run var(--run-ms, 3s) linear both;
+    animation: story-run var(--run-ms, 3s) cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   :is([data-role-story="joveen"], [data-role-story="optegra"]) .st__obj[data-run] {
     --run-ms: 2.4s;
@@ -704,7 +704,8 @@
     z-index: 3;
     width: calc(52 * var(--u));
     min-width: 30px;
-    transform: translateY(calc(var(--k) * var(--k) * 520px)) rotate(calc((1 - var(--pin)) * -110deg + var(--k) * 48deg));
+    transform: translate(calc(var(--k) * 26px), calc(var(--k) * 34px)) rotate(calc((1 - var(--pin)) * -40deg + var(--k) * 14deg));
+    opacity: calc(1 - var(--k));
     transform-origin: 50% 2px;
     pointer-events: none;
   }
@@ -1022,7 +1023,7 @@
   }
   [data-role-story="joveen"] .ty__obj[data-run] {
     --p: var(--run);
-    animation: story-run 2.6s linear both;
+    animation: story-run 2.6s cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   [data-role-story="joveen"] .ty__art {
     display: block;

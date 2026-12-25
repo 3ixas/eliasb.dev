@@ -80,8 +80,8 @@ export function WeightStack({
     const show = () => {
       const now = stack.current;
       if (!now) return;
-      const { hangs, lift } = pinning(arrived);
-      const { up, out, at, lug } = pinned(now, hangs, lift);
+      const { hangs } = pinning(arrived);
+      const { up, out, at, lug } = pinned(now, hangs, 0);
       const key = [now.day, up, out, at, u].join();
       stems[0].style.visibility = arrived < BEAM_DOWN ? "hidden" : "";
       if (key === shown) return;

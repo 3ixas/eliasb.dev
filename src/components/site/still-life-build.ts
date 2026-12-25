@@ -3,10 +3,10 @@ import { DAYS, plateTop } from "./weight-stack-state.ts";
 
 /*
  * How Off the clock's still life is set down (calm climb; board-5/clock.js), with no DOM (scripts/verify-still-life.mjs).
- * The weight stack comes first: each plate comes in over the tops of the rods, so nothing crosses a word, and is let down
- * them, Sunday's first; then the beam and the cable, and the pin goes in. What today's workout is stands beside it from the
+ * The weight stack comes first: its plates glide in one after another on one long curve, each well on its way as the next
+ * sets off, Sunday's first; then the beam and the cable the same way, and the pin goes in. What today's workout is stands beside it from the
  * first plates, so the rods never stand in an empty window. The book, the ticket, the calendar and the print
- * come in from the side, a little off the ground, are set down, and lean. Wide, all of it is one stretch of scroll while
+ * come in from the side on the same kind of curve, coming down and leaning as they slow. Nothing stops on the way or drops. Wide, all of it is one stretch of scroll while
  * the window stands still; narrower, each is set down as it comes up the window. Lengths are in px unless they say units.
  */
 
@@ -57,14 +57,18 @@ const r2 = (value: number) => Math.round(value * 100) / 100;
 /** The stack's size in units: the plates' width, and the whole of it. */
 const PLATE_WIDE = 320;
 const STACK_WIDE = 372;
-/** Where the plates are let go of, over the beam's height, and how far the beam comes down on to its rods. */
+/** How far over its place a plate sets off, never higher than the beam, and the beam over the rods. */
+const PLATE_OVER = 58;
 const OVER = 12;
-const BEAM_DROPS = 44;
+const BEAM_OVER = 40;
+/** When each plate sets off after the one under it, and how long each is on its way: four or five are, at any moment. */
+const FOLLOWS = 0.07;
+const TAKES = 0.36;
 /** How far off the ground a thing is carried. */
 const CARRIED = 26;
 
 /** The order they are set down in, each starting before the last is still. */
-const TURNS: Record<Thing, Window> = { book: [0.42, 0.62], ticket: [0.55, 0.72], calendar: [0.66, 0.84], print: [0.79, 0.95] };
+const TURNS: Record<Thing, Window> = { book: [0.36, 0.66], ticket: [0.46, 0.76], calendar: [0.56, 0.86], print: [0.66, 0.96] };
 const STACK_TURN: Window = [0, 0.48];
 
 /** How many straight steps a movement is drawn in. */
@@ -78,31 +82,28 @@ const between = ([from, to]: Window, t: number) => from + (to - from) * t;
 
 /** What the scroll does to the pin and the plates it holds, at `t` of the stack's own build. */
 export const pinning = (t: number) => ({
-  /** 1 hanging from its cord, 0 in its plate. */ hangs: 1 - ease(span(t, 0.84, 0.945)),
-  /** The stack tried once, in units. */ lift: Math.sin(span(t, 0.945, 1) * Math.PI) * 16,
+  /** 1 hanging from its cord, 0 in its plate. */ hangs: 1 - ease(span(t, BEAM_DOWN, 0.98)),
 });
 /** When the beam is down, and the stem under it is out of sight behind the plates. */
-export const BEAM_DOWN = 0.85;
+export const BEAM_DOWN = 0.8;
 
 function stackTracks(window: Window, u: number, left: number): Track[] {
   const plates = Array.from({ length: DAYS }, (_, day): Track => {
-    const turn = (DAYS - 1 - day) * 0.085;
+    const leaves = (DAYS - 1 - day) * FOLLOWS;
+    const over = Math.min(PLATE_OVER, plateTop(day) - OVER);
     return {
       part: `plate-${day}`,
-      keys: keys(window, [turn, turn + 0.2], (t) => {
-        const own = span(t, turn, turn + 0.2);
-        const x = (1 - settle(span(own, 0, 0.55))) * (left + (PLATE_WIDE + 40) * u);
-        const y = (1 - ease(span(own, 0.46, 1))) * (plateTop(day) - OVER) * u;
-        return { transform: `translate3d(${r2(-x)}px, ${r2(-y)}px, 0)` };
+      keys: keys(window, [leaves, leaves + TAKES], (t) => {
+        const own = span(t, leaves, leaves + TAKES);
+        return { transform: `translate3d(${r2(-(1 - settle(own)) * (left + (PLATE_WIDE + 40) * u))}px, ${r2(-(1 - ease(own)) * over * u)}px, 0)` };
       }),
     };
   });
   const beam: Track = {
     part: "beam",
-    keys: keys(window, [0.67, BEAM_DOWN], (t) => {
-      const own = span(t, 0.67, BEAM_DOWN);
-      const x = (1 - settle(span(own, 0, 0.66))) * (left + STACK_WIDE * u);
-      return { transform: `translate3d(${r2(-x)}px, ${r2((ease(span(own, 0.6, 1)) - 1) * BEAM_DROPS * u)}px, 0)` };
+    keys: keys(window, [BEAM_DOWN - TAKES, BEAM_DOWN], (t) => {
+      const own = span(t, BEAM_DOWN - TAKES, BEAM_DOWN);
+      return { transform: `translate3d(${r2(-(1 - settle(own)) * (left + STACK_WIDE * u))}px, ${r2(-(1 - ease(own)) * BEAM_OVER * u)}px, 0)` };
     }),
   };
   return [
@@ -120,10 +121,10 @@ function stackTracks(window: Window, u: number, left: number): Track[] {
 
 function thingTracks(thing: Thing, window: Window, { left, right, lean, from, flips }: Place, { u, wide }: Room): Track[] {
   const far = from === "left" ? -(right + 60) : wide - left + 60;
-  const across = (t: number) => (1 - settle(span(t, 0, 0.72))) * far;
-  const down = (t: number) => ease(span(t, 0.6, 0.84));
+  const across = (t: number) => (1 - settle(t)) * far;
+  const down = (t: number) => ease(t);
   return [
-    { part: thing, keys: keys(window, [0, 1], (t) => ({ transform: `translate3d(${r2(across(t))}px, ${r2((down(t) - 1) * CARRIED * u)}px, 0) rotate(${r2(lean * ease(span(t, 0.8, 1)))}deg)` })) },
+    { part: thing, keys: keys(window, [0, 1], (t) => ({ transform: `translate3d(${r2(across(t))}px, ${r2((down(t) - 1) * CARRIED * u)}px, 0) rotate(${r2(lean * ease(span(t, 0.25, 1)))}deg)` })) },
     { part: `${thing}-shade`, keys: keys(window, [0, 1], (t) => ({ transform: `translate3d(${r2(flips ? -across(t) : across(t))}px, 0, 0)`, opacity: r2(0.25 + 0.75 * down(t)) })) },
     {
       part: `${thing}-words`,

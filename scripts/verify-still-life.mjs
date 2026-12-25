@@ -103,7 +103,7 @@ for (const [name, room] of Object.entries(rooms)) {
   const landsAt = Array.from({ length: DAYS }, (_, day) => parts.get(`plate-${day}`).at(-1).at);
   assert.ok(landsAt.every((at, day) => !day || at < landsAt[day - 1]) && stack[0] < stack[1], `${name}: the plates are in order`);
 }
-assert.deepEqual([pinning(0).hangs, pinning(1).hangs, Math.round(pinning(1).lift)], [1, 0, 0], "the pin hangs, and then is in");
+assert.deepEqual([pinning(0).hangs, pinning(1).hangs], [1, 0], "the pin hangs, and then is in");
 assert.equal(pinning(BEAM_DOWN - 0.02).hangs, 1, "the pin waits for the beam");
 
 /* ---- The lettering ---- */

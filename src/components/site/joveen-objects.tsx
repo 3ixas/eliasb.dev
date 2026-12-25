@@ -386,8 +386,8 @@ const DEVICES = [
 /**
  * The bugs found on real phones and browsers, then fixed: five devices stood in a row, each showing the joveen.com
  * homepage. Three are broken as phones broke it (the page wider than the screen, a menu stuck open across it, the header
- * lost off the top); the pipeline pins a manila tag to each; then each is fixed, its page drops into place and its tag
- * falls.
+ * lost off the top); the pipeline pins a manila tag to each; then each is fixed, its page slides into place and its
+ * tag drifts off.
  */
 export function Devices() {
   const decision = story.sections.decisions.points?.[2];

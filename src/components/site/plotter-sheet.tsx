@@ -218,7 +218,7 @@ export function PlotterSheet({
           [
             { transform: from[jaw], easing: "cubic-bezier(.4,0,.2,1)" },
             { transform: wide[jaw], offset: 0.12 },
-            { transform: wide[jaw], offset: 0.84, easing: "cubic-bezier(.5,0,.15,1.25)" },
+            { transform: wide[jaw], offset: 0.84, easing: "cubic-bezier(.4,0,.2,1)" },
             { transform: closed[jaw] },
           ],
           ARRIVES_MS + PLOT_MS + LEAVES_MS,

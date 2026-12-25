@@ -54,6 +54,28 @@ function keysOf(poses: readonly Pose[]): Key[] {
   return poses.flatMap((pose, i) => (i > 0 && i < poses.length - 1 && text[i] === text[i - 1] && text[i] === text[i + 1] ? [] : [{ ...pose, at: i / (poses.length - 1) }]));
 }
 
+/** How much sooner a part sets off than its stylesheet says, and how much later it is home, as shares of the build. */
+const SOONER = 0.1;
+const LATER = 0.12;
+/**
+ * The time a part keeps. A stylesheet moves its parts at one speed inside their own stretch of `--a`, so each would start
+ * and stop dead, one after another. Here each gets a longer stretch, which runs into its neighbours', and gathers way and
+ * slows down inside it: the same path, flowing.
+ */
+function flowing(poses: readonly Pose[]): string | undefined {
+  const text = poses.map((pose) => JSON.stringify(pose));
+  const last = poses.length - 1;
+  const from = Math.max(0, text.findIndex((pose) => pose !== text[0]) - 1) / last;
+  const until = Math.min(last, text.findLastIndex((pose) => pose !== text[last]) + 1) / last;
+  if (until <= from) return;
+  const [leaves, home] = [Math.max(0, from - SOONER), Math.min(1, until + LATER)];
+  const points = Array.from({ length: poses.length }, (_, i) => {
+    const t = Math.min(1, Math.max(0, (i / last - leaves) / (home - leaves)));
+    return (from + (until - from) * smooth(t)).toFixed(4);
+  });
+  return `linear(${points.join(", ")})`;
+}
+
 /** What a part did through its poses, as movement that needs no painting; nothing if it did not move. */
 function posesOf(reads: readonly Read[]): Pose[] | null {
   const whole = reads[reads.length - 1];
@@ -117,7 +139,7 @@ function* bake(thing: HTMLElement, picture: boolean): Generator<void, Track[]> {
 
   const tracks: Track[] = parts.flatMap((part, k) => {
     const poses = posesOf(reads[k]);
-    return poses ? [{ part: [part as HTMLElement], keys: keysOf(poses) }] : [];
+    return poses ? [{ part: [part as HTMLElement], keys: keysOf(poses), time: flowing(poses) }] : [];
   });
   // A drawing whose shapes were to move comes in whole, unless a part that moves already carries it.
   const carried = (drawing: Element) => parts.some((part) => part !== thing && part.contains(drawing));

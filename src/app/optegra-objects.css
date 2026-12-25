@@ -36,7 +36,7 @@
   }
   [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj)[data-run] {
     --p: var(--run);
-    animation: story-run var(--run-ms, 3s) linear both;
+    animation: story-run var(--run-ms, 3s) cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   [data-role-story="optegra"] .ps__obj[data-run] {
     --run-ms: 2.2s;
@@ -81,9 +81,9 @@
     left: 6%;
     transform-origin: 50% 30%;
   }
-  /* Kensington Medical's, first: it comes down onto the ground from above. */
+  /* Kensington Medical's, first: it comes in from the left, up on to the ground. */
   [data-role-story="optegra"] .ps__at--0 {
-    transform: translateY(calc((1 - var(--e)) * -90px)) rotate(calc(-5deg + (1 - var(--e)) * -6deg));
+    transform: translate(calc((1 - var(--e)) * -70px), calc((1 - var(--e)) * 34px)) rotate(calc(-5deg + (1 - var(--e)) * -4deg));
   }
   /* Optegra's, a year on: it slides in from the right and is laid over it. */
   [data-role-story="optegra"] .ps__at--1 {
@@ -257,7 +257,7 @@
       0 0.6px 0.6px var(--contact),
       2px 5px 7px var(--cast),
       6px 16px 24px var(--cast-far);
-    transform: translateY(calc((1 - var(--e)) * -12cqi)) rotate(calc(var(--r) + (1 - var(--e)) * var(--r) * 3));
+    transform: translateY(calc((1 - var(--e)) * 9cqi)) rotate(calc(var(--r) + (1 - var(--e)) * var(--r) * 3));
   }
   [data-role-story="optegra"] .sp__print--0 {
     --r: -1.4deg;
@@ -331,7 +331,7 @@
     rotate: -0.6deg;
   }
   [data-role-story="optegra"] .sp__pile i {
-    transform: translateY(calc((1 - var(--e)) * -9cqi));
+    transform: translateY(calc((1 - var(--e)) * 6cqi));
   }
   /* The top one: the next to be built, its two boxes still empty. */
   [data-role-story="optegra"] .sp__pile i:last-child::before,

@@ -13,11 +13,11 @@ import { FILM, LABEL, LEANS, lies, NOTE, PITCH, ringPose, RINGS, STANDS, stripPo
  */
 
 /** Leaves slowly, arrives slowly: a part with some weight to it. */
-const OPEN = "cubic-bezier(.45,0,.2,1)";
-/** Quick to set off, long to settle: a part going home. */
-const HOME = "cubic-bezier(.5,0,.12,1)";
-/** Falling: faster and faster. */
-const FALL = "cubic-bezier(.5,0,.9,.6)";
+const OPEN = "cubic-bezier(.4,0,.3,1)";
+/** The same way home. */
+const HOME = "cubic-bezier(.45,0,.25,1)";
+/** On through the mouth at the speed it came over it, and slowing on to the pile. */
+const LETS_DOWN = "cubic-bezier(.25,.4,.35,1)";
 /** The build is done here; the rest of the range is the jar, whole, riding up more slowly than the page. */
 const DONE = 0.83;
 /** At most this many handfuls of notes come out, whatever the answer. */
@@ -138,13 +138,13 @@ function notes(feet: readonly number[], air: Air): Track[] {
       {
         part: `note-${k}`,
         keys: [
-          { at: leaves, ...rest, ease: "cubic-bezier(.5,0,.8,.6)" },
+          { at: leaves, ...rest, ease: "cubic-bezier(.45,0,.75,.65)" },
           { at: leaves + 0.055, ...over, ease: "cubic-bezier(.3,.4,.7,.8)" },
           { at: leaves + 0.085, ...beside, ease: "cubic-bezier(.2,.4,.2,1)" },
           { at: leaves + 0.15, ...out, ease: "linear" },
-          { at: back, ...drift, ease: "cubic-bezier(.5,0,.75,.5)" },
-          { at: back + 0.085, ...over, ease: FALL },
-          { at: back + 0.125, ...rest },
+          { at: back, ...drift, ease: "cubic-bezier(.45,0,.75,.65)" },
+          { at: back + 0.1, ...over, ease: LETS_DOWN },
+          { at: back + 0.17, ...rest },
         ],
       },
       {

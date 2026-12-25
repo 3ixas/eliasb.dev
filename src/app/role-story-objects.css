@@ -364,7 +364,7 @@
   [data-role-story="bnp-paribas"] .rc__obj[data-run] {
     --chk: clamp(0, calc(var(--run) / 0.8), 1);
     --ringed: clamp(0, calc((var(--run) - 0.8) / 0.2), 1);
-    animation: story-run 2.6s linear both;
+    animation: story-run 2.6s cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   [data-role-story="bnp-paribas"] .rc__defs {
     position: absolute;
@@ -410,7 +410,7 @@
     overflow: visible;
     transform-origin: 0 0;
     transform: translate(calc((var(--fx) + (var(--x) - var(--fx)) * var(--eased)) * var(--unit)), calc((var(--fy) + (var(--y) - var(--fy)) * var(--eased)) * var(--unit)))
-      rotate(calc(var(--r) - (1 - var(--eased)) * 14deg));
+      rotate(calc(var(--r) - (1 - var(--eased)) * 7deg));
   }
   [data-role-story="bnp-paribas"] .rc__cast {
     fill: light-dark(rgb(30 22 8 / 0.22), rgb(0 0 0 / 0.55));
@@ -490,7 +490,7 @@
   }
   [data-role-story="bnp-paribas"] .pt__obj[data-run] {
     --t: calc(var(--run) * 6);
-    animation: story-run 4.2s linear both;
+    animation: story-run 4.2s cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   [data-role-story="bnp-paribas"] .pt__tray {
     position: relative;
@@ -796,7 +796,7 @@
   }
   [data-role-story="bnp-paribas"] .mr__obj[data-run] {
     --p: var(--run);
-    animation: story-run 3.2s linear both;
+    animation: story-run 3.2s cubic-bezier(0.4, 0, 0.4, 1) both;
   }
   [data-role-story="bnp-paribas"] .mr__row {
     --laid: clamp(0, calc((var(--p) - var(--row) * 0.25) / 0.25), 1);
