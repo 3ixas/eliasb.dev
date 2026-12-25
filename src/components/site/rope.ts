@@ -99,6 +99,14 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
     moving = requestAnimationFrame(frame);
   };
 
+  /** The same though it is out of sight, so that what is drawn there is never out of date. */
+  const anyway = () => {
+    const seen = near;
+    near = true;
+    go();
+    near = seen;
+  };
+
   /* ---- Its first draw, when the page is still or the rope is about to be seen ---- */
 
   let scrolled = 0;
@@ -116,10 +124,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
       if (jobs.length) return void requestAnimationFrame(next);
       warmed = true;
       // Drawn at its true size now, so nothing is made as it comes into view.
-      const seen = near;
-      near = true;
-      go();
-      near = seen;
+      anyway();
     };
     requestAnimationFrame(next);
   };
@@ -203,7 +208,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
   across.addEventListener("change", turned);
   const resized = new ResizeObserver(() => {
     measure();
-    go();
+    anyway();
   });
   resized.observe(stage);
 
