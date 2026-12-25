@@ -377,10 +377,10 @@ assert.equal(filmFromLetterboxd({ title: " " }, letterboxdProfile), null);
 
 // The ticket's line, shown and spoken.
 const watched = { short: "14 Sept", long: "14 September" };
-assert.deepEqual(filmLine(watched, 4), { shown: "Watched 14\u00a0Sept\u00a0·\u00a0★★★★", spoken: "Watched 14 September, rated 4 out of 5" });
-assert.deepEqual(filmLine(watched, 4.5), { shown: "Watched 14\u00a0Sept\u00a0·\u00a0★★★★½", spoken: "Watched 14 September, rated 4.5 out of 5" });
+assert.deepEqual(filmLine(watched, 4), { shown: "Watched 14\u00a0Sept · ★★★★", spoken: "Watched 14 September, rated 4 out of 5" });
+assert.deepEqual(filmLine(watched, 4.5), { shown: "Watched 14\u00a0Sept · ★★★★½", spoken: "Watched 14 September, rated 4.5 out of 5" });
 assert.deepEqual(filmLine(watched, null), { shown: "Watched 14\u00a0Sept", spoken: "Watched 14 September" });
-assert.equal(filmLine({ short: "9 Oct", long: "9 October" }, 3.5, "Last watched").shown, "Last watched 9\u00a0Oct\u00a0·\u00a0★★★½", "The date never splits across lines");
+assert.equal(filmLine({ short: "9 Oct", long: "9 October" }, 3.5, "Last watched").shown, "Last watched 9\u00a0Oct · ★★★½", "The date never splits across lines");
 assert.deepEqual(filmLine(null, 3), { shown: "★★★", spoken: "Rated 3 out of 5" });
 assert.equal(filmLine(null, null), null);
 

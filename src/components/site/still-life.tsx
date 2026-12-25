@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DotLine } from "@/components/parts/dot-line";
 import { CinemaTicket } from "@/components/site/cinema-ticket";
 import { Hand, rng } from "@/components/site/hand";
 import { Out, printedDate, Stale } from "@/components/site/off-the-clock-cells";
@@ -86,7 +87,7 @@ function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
           label={
             watched ? (
               <>
-                <span aria-hidden="true">{watched.shown}</span>
+                <span aria-hidden="true"><DotLine facts={watched.shown} /></span>
                 <span className="sr-only">{watched.spoken}</span>
               </>
             ) : (

@@ -179,7 +179,7 @@ At the top of the page, and it scrolls away with it. The name in Newsreader 500 
 - **State colours live in `shared.css`.** The cascade layers run in order, so a hover colour in an earlier layer loses to any resting colour in a later one, whatever its selector.
 - **Press**: 0.97 scale over 150 ms. Reduced motion drops the scale.
 - **Feedback**: every control answers in 100 to 250 ms on `--out` and reverses from where it has reached.
-- **Focus**: one ring, 2 px cobalt at 3 px offset; on a picture's field, its ink.
+- **Focus**: one ring, 2 px cobalt at 3 px offset; on a picture's field, its ink. The sun or moon's is white with a dark band inside it, because its sky goes by the hour and not by the theme.
 - **Targets** are at least 44 px, except phrases inside running text.
 
 ## One of each

@@ -108,6 +108,9 @@ test.describe("Work with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("each object builds as it climbs the screen, comes apart the same way back, and is whole by the time it is read", async ({ page }) => {
+    // A build glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow.
+    test.setTimeout(120_000);
+    const glide = { timeout: 15_000 };
     await page.goto("/");
     await live(page);
     for (const slug of slugs) {
@@ -122,15 +125,15 @@ test.describe("Work with motion", () => {
         .locator(".plate__pic")
         .evaluate((element) => 0.4 - element.getBoundingClientRect().height / innerHeight);
       await at(0.98);
-      await expect.poll(built, { message: `${slug}, coming in` }).toBeLessThan(0.2);
+      await expect.poll(built, { ...glide, message: `${slug}, coming in` }).toBeLessThan(0.2);
       for (let share = 0.9; share > last && (await built()) < 1; share -= 0.1) {
         await at(share);
         await page.waitForTimeout(120);
       }
       // The page has stopped; a slow runner draws the last step a frame later.
-      await expect.poll(built, { message: `${slug}, read` }).toBe(1);
+      await expect.poll(built, { ...glide, message: `${slug}, read` }).toBe(1);
       await at(0.98);
-      await expect.poll(built, { message: `${slug}, going back` }).toBeLessThan(0.2);
+      await expect.poll(built, { ...glide, message: `${slug}, going back` }).toBeLessThan(0.2);
     }
   });
 });

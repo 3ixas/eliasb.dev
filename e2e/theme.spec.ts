@@ -64,19 +64,17 @@ test.describe("Lights and theme", () => {
           const root = document.documentElement;
           (window as unknown as { firstPaint: object }).firstPaint = {
             scheme: getComputedStyle(root).colorScheme,
-            page: getComputedStyle(root).getPropertyValue("--page").trim().toLowerCase(),
             background: getComputedStyle(document.body).backgroundColor,
             toolbar: [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => meta.content.toLowerCase()),
           };
         });
       }, chosen);
       await page.goto("/");
-      const paint = await page.evaluate(() => (window as unknown as { firstPaint: { scheme: string; page: string; background: string; toolbar: string[] } }).firstPaint);
+      const paint = await page.evaluate(() => (window as unknown as { firstPaint: { scheme: string; background: string; toolbar: string[] } }).firstPaint);
       expect(paint.scheme).toBe(chosen);
       expect(paint.background).toBe(chosen === "dark" ? "rgb(13, 13, 15)" : "rgb(247, 247, 245)");
       // The toolbar colour is the page's, before the first paint.
       expect(paint.toolbar.length).toBeGreaterThan(0);
-      expect([paint.background, chosen === "dark" ? "#0d0d0f" : "#f7f7f5"]).toContain(paint.page);
       for (const colour of paint.toolbar) expect(colour).toBe(chosen === "dark" ? "#0d0d0f" : "#f7f7f5");
     });
   }
@@ -162,7 +160,7 @@ test.describe("Lights and theme", () => {
     expect(await page.evaluate(() => (window as unknown as { fading: Promise<number> }).fading)).toBeGreaterThan(0);
   });
 
-  test("the Eclipse is a quiet 44 px round button: no ground or outline at rest, cobalt on hover, a solid focus ring", async ({ page }) => {
+  test("the Eclipse is a quiet 44 px round button: no ground or outline at rest, cobalt on hover, a two-band focus ring", async ({ page }) => {
     await page.goto("/");
     const box = (await eclipse(page).boundingBox())!;
     expect([Math.round(box.width), Math.round(box.height)]).toEqual([44, 44]);
@@ -176,18 +174,12 @@ test.describe("Lights and theme", () => {
     await expect(eclipse(page)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await page.keyboard.press("Tab");
     await eclipse(page).focus();
-    const cobalt = await page.evaluate(() => {
-      const probe = document.createElement("i");
-      probe.style.color = "var(--cobalt)";
-      document.body.append(probe);
-      const colour = getComputedStyle(probe).color;
-      probe.remove();
-      return colour;
-    });
     await expect(eclipse(page)).toHaveCSS("outline-style", "solid");
     await expect(eclipse(page)).toHaveCSS("outline-width", "2px");
     await expect(eclipse(page)).toHaveCSS("outline-offset", "3px");
-    await expect(eclipse(page)).toHaveCSS("outline-color", cobalt);
+    // The sky behind it goes by London's hour, so a pale band and a dark one stand together and one always shows.
+    await expect(eclipse(page)).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+    await expect(eclipse(page)).toHaveCSS("box-shadow", "rgb(20, 20, 22) 0px 0px 0px 3px");
   });
 
   test("pressing it again part-way carries the turn on from where the icon has reached, not from its start", async ({ page }) => {

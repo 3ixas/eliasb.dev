@@ -54,7 +54,7 @@
   body .say-hello__address::before {
     content: "";
     position: absolute;
-    inset: -8px 0;
+    inset: -10px 0;
   }
 
   /* ======== Copy and the links ======== */

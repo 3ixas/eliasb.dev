@@ -465,6 +465,9 @@
     [data-case-study="threshold"] .tro-st__mark b {
       font-size: 20px;
     }
+  }
+  /* The stamps stand in a narrow column on a phone, and on a tablet, where the words are beside them. */
+  @media (max-width: 1024px) {
     [data-case-study="threshold"] .tro-st__label {
       font-size: 13px;
       letter-spacing: 0;

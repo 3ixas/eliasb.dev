@@ -58,12 +58,17 @@
     }
     .site-header__inner {
       display: grid;
-      grid-template-columns: calc(var(--strap-x) + 24px) auto;
+      grid-template-columns: calc(var(--strap-x) + 24px) minmax(0, auto);
       justify-content: start;
       gap: 0;
     }
+    /* The links may stand in the gutter on the smallest phone, and take a second row only where that isn't enough. */
+    .site-header .site-nav {
+      margin-right: calc(4px - var(--gutter));
+    }
     .site-header .site-nav ul {
-      gap: clamp(14px, 5vw, 24px);
+      flex-wrap: wrap;
+      gap: 0 clamp(14px, 5vw, 24px);
     }
     .site-header .site-nav li[data-to="things-i-make"] {
       display: none;
@@ -136,6 +141,11 @@
     inset: 92px auto auto -7px;
     color: color-mix(in srgb, #f4efdc calc(var(--moon) * 100%), #ffd873);
     translate: calc((100cqw - 30px) * var(--at)) calc(-240px * var(--at) * (1 - var(--at)));
+  }
+  /* Its sky goes by London's hour and not by the theme, so its ring is two bands, pale and dark: one always shows. */
+  body .site-foot .theme-control.theme-control:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: 0 0 0 3px #141416;
   }
   .site-foot .theme-control svg {
     /* A sun or a moon by the hour, where the drawing would go by the theme; its edge shows it on any sky. */
@@ -353,6 +363,15 @@
     padding-block: var(--tap);
     --pen: 0.27em;
     --pen-at: calc(var(--tap) - 0.24em);
+  }
+  /* One line to the letter on the smallest phone, so a visitor who spaces letters wider gets a second one there. */
+  @media (max-width: 419px) {
+    body .opening__own.opening__own {
+      display: inline-block;
+      width: max-content;
+      max-width: calc(100vw - var(--gutter));
+      white-space: normal;
+    }
   }
   :is(.opening__own, .plate--b .plate__link, .plate--e .plate__link) {
     --stroke: var(--stroke-2);

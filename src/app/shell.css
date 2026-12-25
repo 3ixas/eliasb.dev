@@ -271,7 +271,15 @@
 @layer site {
   /* Under 420 px the header tightens, so the name and the links keep one row. */
   @media (max-width: 420px) {
+    /* A visitor who spaces letters wider gets a second row, never a page that scrolls sideways. */
+    .site-header {
+      height: auto;
+      min-height: 69px;
+    }
+
     .site-header__inner {
+      height: auto;
+      min-height: 68px;
       gap: 2px;
     }
 

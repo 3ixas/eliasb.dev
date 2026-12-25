@@ -357,6 +357,12 @@
   [data-case-study="argus-risk"] .afr__stamp[data-on] {
     visibility: visible;
   }
+  /* On the narrowest tag it goes further out, clear of the word it stands beside. */
+  @media (max-width: 380px) {
+    [data-case-study="argus-risk"] .afr__stamp {
+      right: -12px;
+    }
+  }
   /* Under the tag's left edge, as every other figure's button is under its object's, and at the same distance. */
   [data-case-study="argus-risk"] .afr__key {
     align-self: start;

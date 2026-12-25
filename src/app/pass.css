@@ -543,6 +543,12 @@
     .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass > * {
       opacity: 0;
     }
+
+    /* Nor does it swing yet: the swing starts when the print shows, so a slow page doesn't spend it unseen or play it twice. */
+    :root[data-script] .lanyard:not([data-lanyard]) .pass,
+    .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass {
+      animation: none;
+    }
   }
 }
 

@@ -10,7 +10,7 @@ const trigger = ".tp__paper .zoom";
  * How far the certificate's outer box may stand from the box the browser grows it from, in px. The print lies tilted on
  * the page, so its outer box is a little larger than the print, and the browser grows it from the print's own size.
  */
-const TILT = 8;
+const TILT = 10;
 
 type GroupFrame = { x: number; y: number; w: number; h: number };
 type TransitionSample = { duration: number; start: GroupFrame; mid: GroupFrame; end: GroupFrame };

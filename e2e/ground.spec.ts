@@ -103,7 +103,7 @@ test.describe("With motion", () => {
       const target = page.locator(`[data-part="${part}"]`);
       await under(target);
       await expect.poll(() => shown(target)).toBeLessThan(0.05);
-      await bring(target, 0.8);
+      await bring(target, 0.75);
       await expect.poll(() => shown(target)).toBeGreaterThan(0.05);
       expect(await shown(target)).toBeLessThan(1);
       // A picture is whole as it stands in the middle, so a tall one's top is a little higher than a line of words' is.

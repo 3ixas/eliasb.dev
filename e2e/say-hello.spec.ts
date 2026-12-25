@@ -51,7 +51,8 @@ test.describe("Say hello", () => {
     expect(await email.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/(^|, )newsreader,/i);
   });
 
-  test("the address stands on the title's edge, over one row of Copy and the links, two on a phone", async ({ page }) => {
+  // Under 900 px the visitor's pass or the screen leaves the links no room beside Copy (ending.css).
+  test("the address stands on the title's edge, over one row of Copy and the links, two where they are narrow", async ({ page }) => {
     const width = page.viewportSize()!.width;
     await hydrated(page);
     await expect
@@ -67,7 +68,7 @@ test.describe("Say hello", () => {
           besideCopy: Math.round(things[0].y) === Math.round(copy.y),
         };
       })
-      .toEqual({ oneEdge: true, inOrder: true, linksInOneRow: 1, besideCopy: width > 720 });
+      .toEqual({ oneEdge: true, inOrder: true, linksInOneRow: 1, besideCopy: width >= 900 });
   });
 
   const copyIdleName = `${sayHello.copy} ${sayHello.copySrSuffix}`;

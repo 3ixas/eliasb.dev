@@ -145,8 +145,8 @@ test.describe("Off the clock: the book and the film", () => {
   test("the film's line is the date it was watched, with its stars, and is heard in full", async ({ page }) => {
     await still(page, "film-long");
     const label = item(page, "ticket").locator(".still__quiet");
-    // The date never splits from its words or its stars.
-    expect(await label.locator("[aria-hidden='true']").textContent()).toBe("Last watched 14\u00a0Sep\u00a0·\u00a0★★★½");
+    // The date never splits; the dot between it and the stars is DotLine's.
+    expect(await label.locator(".dot-line__part").allTextContents()).toEqual(["Last watched 14\u00a0Sep", "★★★½"]);
     await expect(label.locator(".sr-only")).toHaveText("Last watched 14 September, rated 3.5 out of 5");
     await expect(item(page, "ticket").getByRole("link")).toHaveAccessibleName(/opens Letterboxd in a new tab/);
   });

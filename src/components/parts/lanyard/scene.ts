@@ -283,8 +283,9 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let view = { width: 0, height: 0, unit: 0, left: 0, right: 0, bottom: 0, top: 0 };
   const measure = () => ({ width: contentWidth(), height: stage.clientHeight, unit: pass.printed.offsetWidth, ...bleed() });
   // The canvas and the hit targets overflow the stage at its last size, so they are taken out of the measure: a narrower
-  // stage shrinks them.
+  // stage shrinks them. A stage that doesn't scroll is its own width: the tilted card pokes past it.
   const contentWidth = () => {
+    if (getComputedStyle(stage).overflowX === "visible") return stage.clientWidth;
     const was = [canvas.style.width, ringSvg.style.width, ...hits.map((element) => element.style.display)];
     canvas.style.width = ringSvg.style.width = "0";
     hits.forEach((element) => (element.style.display = "none"));

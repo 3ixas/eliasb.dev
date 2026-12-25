@@ -172,13 +172,19 @@ test.describe("Focus", () => {
     await page.keyboard.press("Tab");
     const button = page.locator(".button", { hasText: "Copy" });
     await expect(button).toBeFocused();
-    await expect(button).toHaveCSS("outline", `2px solid ${cobalt}`);
+    // Read part by part: browsers differ in the order they write the shorthand.
+    const ring = async (control: Locator) => {
+      await expect(control).toHaveCSS("outline-width", "2px");
+      await expect(control).toHaveCSS("outline-style", "solid");
+      await expect(control).toHaveCSS("outline-color", cobalt);
+    };
+    await ring(button);
     await expect(button).toHaveCSS("outline-offset", "3px");
     const link = page.locator(".text-link").first();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await expect(link).toBeFocused();
-    await expect(link).toHaveCSS("outline", `2px solid ${cobalt}`);
+    await ring(link);
   });
 
   test("the keyboard reaches every control in reading order", async ({ page }, testInfo) => {
