@@ -101,6 +101,12 @@ export function PathStory() {
       // The opening is at least one small screen tall (100svh), which the browser's bars never change.
       short = first !== null && Number.parseFloat(getComputedStyle(first).minHeight) < SHORT;
       element.toggleAttribute("data-still", still());
+      // The still layout is the stylesheet's, so where the scroll left the words is taken off them.
+      if (still())
+        for (const part of [...captions, ...rows, present, ...nows]) {
+          part.style.removeProperty("opacity");
+          part.style.removeProperty("transform");
+        }
       const height = element.offsetHeight;
       const words = opening ? opening.getBoundingClientRect().bottom - track.getBoundingClientRect().top : height / 2;
       const wide = (parts: readonly HTMLElement[]) => parts.map((part) => part.offsetWidth);

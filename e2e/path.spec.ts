@@ -34,6 +34,19 @@ test("with reduced motion the path is an ordinary stretch of the page", async ({
   await expect(page.locator(".path__now").first()).toBeVisible();
 });
 
+test("turned on while the page is open, reduced motion leaves every word of the path in its place", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const words = page.locator(".path__captions li, .path__rows li, .path__now, .path__now section");
+  // Drawn at its start, the later words are hidden.
+  await expect(page.locator(".path__now")).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(`${pin}[data-still]`)).toBeAttached();
+  await expect
+    .poll(() => words.evaluateAll((all) => all.filter((word) => getComputedStyle(word).opacity !== "1" || getComputedStyle(word).transform !== "none").length))
+    .toBe(0);
+});
+
 test("without script every line of the path is on the page", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();

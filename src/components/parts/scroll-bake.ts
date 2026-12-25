@@ -242,7 +242,9 @@ export function bakeAssemblies(things: readonly HTMLElement[]) {
   };
   const turn = () => {
     turning = false;
-    if (!alive || performance.now() - moved < STILL_MS) return;
+    if (!alive) return;
+    // The page may have moved before there was anything to pose, and then nothing else asks again once it is still.
+    if (performance.now() - moved < STILL_MS) return again();
     if (!posing) next();
     const until = performance.now() + SLICE;
     while (posing && performance.now() < until) {
@@ -261,11 +263,15 @@ export function bakeAssemblies(things: readonly HTMLElement[]) {
     whenIdle(turn);
   };
   let rest = 0;
+  /** Asks again once the page has been still. */
+  const again = () => {
+    window.clearTimeout(rest);
+    rest = window.setTimeout(queue, STILL_MS + 10);
+  };
   const onScroll = () => {
     moved = performance.now();
     if (posing && away(posing.thing) < window.innerHeight) putBack();
-    window.clearTimeout(rest);
-    if (posing || waiting.size) rest = window.setTimeout(queue, STILL_MS + 10);
+    if (posing || waiting.size) again();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 
