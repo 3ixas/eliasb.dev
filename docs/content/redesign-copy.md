@@ -619,7 +619,7 @@ From the Take D deck, "Résumé". The sheet and its PDF keep every word, date, f
 | Flowtime: name, line, meta, case study | Shown | Flowtime · Breaks that match how long you actually focused. · Offline-first interaction · 2026 · eliasb.dev/things-i-make/flowtime |
 | Awards | Shown | Winner · Digitisation · 2025 · Take Ownership · Q1 2026 · AI Champion · 2026 |
 | Skills | Shown | Languages · C#, Java, TypeScript, Python, SQL · Frameworks · .NET, Spring Boot, React, Next.js · Data and messaging · PostgreSQL, MySQL, Kafka · Practice · Docker, feature flags, CPU and GPU testing |
-| Education | Shown | University of Derby · Computing and Information Technologies BSc (Hons) · Expected Jun 2027 · University of Essex · Diploma of Higher Education, History · Jul 2021 |
+| Education | Shown | University of Derby · Computing and Information Technologies BSc (Hons) · Part-time and remote in my own time, expected Jun 2027 · University of Essex · Diploma of Higher Education, History · Jul 2021 |
 | Each subject’s object, a link to its story (screen only, out of the Tab order) | Name | BNP Paribas · Joveen · Optegra · Threshold · Argus Risk · Flowtime |
 | Under Argus Risk’s tag (screen only, hidden from screen readers, not printed; D7) | Shown | Illustrative |
 

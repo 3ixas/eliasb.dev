@@ -33,7 +33,7 @@ export const resumeCopy = {
 
 /** Education is not on the site anywhere else; Elias checks these on the pull request. */
 const education = [
-  { school: "University of Derby", course: "Computing and Information Technologies BSc (Hons)", dates: "Expected Jun 2027" },
+  { school: "University of Derby", course: "Computing and Information Technologies BSc (Hons)", dates: "Part-time and remote in my own time, expected Jun 2027" },
   { school: "University of Essex", course: "Diploma of Higher Education, History", dates: "Jul 2021" },
 ] as const;
 
