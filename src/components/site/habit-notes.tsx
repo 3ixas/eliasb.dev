@@ -1,37 +1,13 @@
-import { Brief } from "@/components/parts/brief";
 import { HabitPencil } from "@/components/site/habit-pencil";
-import { HowFlagSwitch } from "@/components/site/how-flag-switch";
 import { caseStudies } from "@/content/stretch/case-studies";
-import { homeGlance } from "@/content/stretch/glance";
 import { howIWork, shortPrdDate } from "@/content/stretch/how-i-work";
 
 /*
- * Two of the four habits, as notes beside the pictures that prove them (DESIGN.md "The picture", Habits): Ship it on BNP
- * Paribas with its flag, and Write it down on Threshold with the pencil. The path says the other two. Styles are in
- * habits.css.
+ * One of the four habits, as a note beside the picture that proves it (DESIGN.md "The picture", Habits): Write it down on
+ * Threshold, with the pencil. The path says the others, and BNP Paribas's story has the flag. Styles are in habits.css.
  */
 
-const { ship, write, flag, prd, pencil } = howIWork;
-
-/** The id of the words the flag's switch is described by: "defaults to off", in Ship it's own note. */
-const FLAG_DESCRIPTION = "habit-flag-default";
-
-/** Ship it so it's safe to undo, with the flag that defaults to off. */
-export function ShipNote() {
-  const at = ship.note.indexOf(flag.describedBy);
-  if (at < 0) throw new Error(`Ship it's note does not say "${flag.describedBy}", which describes its flag`);
-  return (
-    <div className="note note--a">
-      <h4>{ship.habit}</h4>
-      <p>
-        <Brief short={homeGlance.ship.before} />
-        <span id={FLAG_DESCRIPTION}>{flag.describedBy}</span>
-        <Brief short={homeGlance.ship.after} />
-      </p>
-      <HowFlagSwitch off={flag.off} on={flag.on} currentPath={flag.currentPath} newPath={flag.newPath} said={flag.said} describedBy={FLAG_DESCRIPTION} />
-    </div>
-  );
-}
+const { write, prd, pencil } = howIWork;
 
 /** Write it down first, where a pencil writes out the first line Threshold's PRD put down. */
 export function ThresholdNotes() {

@@ -17,8 +17,7 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Header nav landmark (home / inner) | Name | On this page · Site |
 | Header controls: the page’s miniature (no word on screen), the Eclipse, a Role story’s back link | Name · Name · Shown | Menu · Dark theme · ← Work |
 | Skip link | Shown | Skip to content |
-| Greeting, a button: Hello before the browser has read the visitor’s clock, and without script; then 05:00 to 11:59, 12:00 to 16:59 on a weekday / on Saturday and Sunday, 17:00 to 21:59, 22:00 to 04:59, by the visitor’s own clock and day ([#300](https://github.com/3ixas/eliasb.dev/issues/300), [#180](https://github.com/3ixas/eliasb.dev/issues/180)) | Shown | Hello · Kettle’s on. · Nearly five? · Nowhere to be? · Home yet? · Still up? |
-| Greeting, London time: under the greeting on hover, and read when it is pressed | Shown · Announced | It’s {14:28} here in London |
+| The end of every page, once the browser has read the clock | Shown | It’s {14:28} here in London |
 | A link that opens a new tab, read after its name | Name | opens {host label} in a new tab |
 | Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
 | Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}. |
@@ -201,9 +200,6 @@ From the Take D deck ("Where I’m headed and the four habits"): the section is 
 | Where | Kind | Copy |
 | --- | --- | --- |
 | On BNP Paribas | Shown | Ship it so it’s safe to undo. · Taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. |
-| The flag | Shown | Off · On · Today’s path · New cached path |
-| The flag’s switch, named by the new path and described by its note’s words | Name | defaults to off |
-| The flag, switched on and off (D2, S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
 | On Optegra (D5) | Shown | Measure whether it works. · I learned this in marketing. Split tests and analytics dashboards showed which changes brought in consultations and guided what the engineers built next. |
 | On Threshold | Shown | Start from a real problem. · Threshold started because my friends had no clear idea what renting would cost by area. · Write it down first. · Before I build, I write down the problem, who it’s for, and what’s out of scope. |
 | The pencil, a find that writes out the first line of Threshold’s PRD (S5) | Name | What I wrote down first for Threshold |
@@ -242,13 +238,14 @@ From the Take D deck ("Off the clock"): the running photo and the training week,
 
 ## Receipt
 
-From the Take D deck ("Receipt"): the visit’s count, on the visitor’s pass in Say hello.
+The visitor’s pass, beside Say hello on the homepage, printed as the Staff pass is. The deck’s count of the visit went with the pass it was on (25 December 2026). Every row is a DRAFT awaiting his yes.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Paths | Shown | This visit: · {0} paths priced |
-| Flags | Shown | {0} flags flipped |
-| New seed, which runs the engines again | Shown | New seed |
+| Its band, its name | DRAFT | Visitor · You |
+| Which visitor, when that is known, and when it is not | DRAFT | The {1,204th} visitor · Just visiting |
+| Its dates | DRAFT | {Dec 2026} – now |
+| The pass | Name | Visitor pass. You. The {1,204th} visitor. · Visitor pass. You. Just visiting. |
 
 ## Say hello
 
@@ -437,15 +434,14 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | --- | --- | --- |
 | Under the opening line | DRAFT | I started coding in early 2024. **Now I’m the team’s only C# engineer.** |
 | BNP Paribas, on the line under its problems | DRAFT | Java · C# · Live pricing no longer goes through the file. |
-| Work, the result beside BNP Paribas | DRAFT | Cut a 30–40 minute data load to under 5 |
+| Work, the result beside BNP Paribas | DRAFT | I work on the engines that price trades by simulating what markets could do |
 | Work, the result beside Joveen | DRAFT | Cut a key API from 520 ms to 230 ms |
 | Work, the result beside Optegra | DRAFT | Took the Core Web Vitals pass rate from 62% to 88% |
-| BNP Paribas’s note, around "defaults to off" | DRAFT | The new path into live pricing sits behind a flag that defaults to off. |
 | BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
 | BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
 | BNP Paribas, the role | DRAFT | The engines run large simulations across several asset classes, in a codebase of around 70 projects. · **I own implementation and delivery on the C# side**, from planning through review. |
 | BNP Paribas, the problems | DRAFT | Four things I’ve worked on, from market data coming in to a price coming out. · Loaders written in Java had to be ported to C#. · Live pricing relied on a file that was no longer reliably there. · Quantitative developers’ pricing code had to go into the engine. |
-| BNP Paribas, decisions | DRAFT | It touched live pricing, so the new path sits behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
+| BNP Paribas, decisions | DRAFT | Live pricing relied on a file that was no longer reliably there. I built a path that doesn’t need it, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
 | BNP Paribas, what changed | DRAFT | **With the workflow, integrating a pricer took me a couple of days.** It usually takes about two weeks. · **We cut a 30–40 minute data load to under 5**, with the dashboard we built for the competition. |
 | BNP Paribas, what i took with me | DRAFT | **Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award. · Write it down before you build it, and ship it so it’s safe to undo. |
 | Joveen, lede | DRAFT | I worked across Joveen’s online shop, in React, Java with Spring Boot and MySQL. |
@@ -527,7 +523,6 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | 6 months, held to six, then on to now | Announced | Six months: production code. · July 2025 to now. |
 | Pricer comparison (the homepage’s) | Shown | Integrating a pricer · Usually · about two weeks · With my phased agentic workflow · a couple of days |
 | Data-load comparison | Shown | The competition dashboard’s data load · Before · 30–40 min · After · under 5 min |
-| Data-load comparison, a small label on its title (D3) | Shown | Nov 2025 |
 | Comparisons, caption | Shown | Bars to scale. Two weeks is taken as ten working days. |
 | Certificate, beside What I took with me: caption | Shown | Take Ownership · _nology · Q1 2026 · awarded May 2026 |
 | Certificate | Alt | _nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project. |

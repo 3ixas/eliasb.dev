@@ -71,7 +71,7 @@ let paletteRegistered = false;
  * and the pre-paint preference script both run while the document is parsing. */
 function registerPalette() {
   if (paletteRegistered || typeof CSS.registerProperty !== "function") return;
-  // tokens.css: the palette, and the greeting's sun.
+  // tokens.css: the palette, and the lit windows'.
   const palette = ["page", "band", "paper", "ink", "muted", "hair", "tint", "cobalt", "green", "year-0", "year-1", "year-2", "year-3", "year-4", "stock", "stock-end", "shadow"].map(
     (name) => `--${name}`,
   );

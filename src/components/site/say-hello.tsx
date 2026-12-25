@@ -72,7 +72,7 @@ export function SayHello({ includeResume = true, pass }: { includeResume?: boole
         </div>
         {pass}
       </div>
-      <SiteFoot home={Boolean(pass)} />
+      <SiteFoot />
     </section>
   );
 }

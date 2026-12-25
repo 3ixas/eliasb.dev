@@ -186,8 +186,8 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
       const tall = stage.offsetHeight;
       // Beside the words, the window stands still while the rope is laid, for as long as the section has room.
       const room = section.offsetHeight - tall;
-      // Down the page the lay gains on the reader, so the last bend is laid as the section's foot comes in.
-      if (!across.matches) return { start: high * 0.26, length: tall - high * 0.22 };
+      // Down the page it is laid a little under the middle of the window, where the reader is, all the way.
+      if (!across.matches) return { start: high * 0.46, length: tall };
       return room > 1 ? { start: high * 0.54, length: high * 0.46 + room * 0.95 } : { start: high * 0.55, length: tall - high * 0.45 };
     },
     paint: (at) => {

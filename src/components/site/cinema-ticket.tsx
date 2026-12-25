@@ -37,11 +37,35 @@ const TEAR = torn();
 const BARS = bars();
 const CARD = `${TEAR.edge}V143a4.5 4.5 0 0 0 0 9V${HIGH - 3}Q${WIDE} ${HIGH} ${WIDE - 3} ${HIGH}H3Q0 ${HIGH} 0 ${HIGH - 3}V152a4.5 4.5 0 0 0 0 -9Z`;
 
+const STAR = "M0-6.4 1.9-2.1 6.4-1.7 3 1.4 4 6 0 3.5-4 6-3 1.4-6.4-1.7-1.9-2.1Z";
+
+/** The back of the ticket, seen as a press flicks it round (press-to-play.tsx): the stars he gave the film. */
+function Back({ rating }: { rating: number | null }) {
+  return (
+    <svg className="ticket__back" viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true" focusable="false">
+      <path d={CARD} fill="#efe5cf" />
+      <path d={`M6 ${STUB + 0.5}H${WIDE - 6}`} stroke="#8f7c58" strokeWidth="1.3" strokeDasharray="3 2.6" />
+      {rating !== null &&
+        [0, 1, 2, 3, 4].map((n) => (
+          <g key={n} transform={`translate(${16 + n * 16} 82)`}>
+            <path d={STAR} fill="none" stroke="#b3261e" strokeWidth=".9" strokeLinejoin="round" />
+            <path d={STAR} fill="#b3261e" clipPath={rating - n === 0.5 ? "inset(0 50% 0 0)" : undefined} opacity={rating > n ? 1 : 0} />
+          </g>
+        ))}
+      <g fill="#2a2118">
+        {BARS.map(({ x, width }) => (
+          <rect key={x} x={x} y="160" width={width} height="37" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 /**
  * The last film he watched as the cinema ticket he kept (calm climb): torn at the top, the film's poster printed on its
  * card, and the day he watched it on the stub. With no poster the title is printed there instead; with no date, the bars alone.
  */
-export function CinemaTicket({ title, day, poster }: { title: string; day: string | null; poster: { src: string; alt: string } | null }) {
+export function CinemaTicket({ title, day, rating, poster }: { title: string; day: string | null; /** Out of five, in halves. */ rating: number | null; poster: { src: string; alt: string } | null }) {
   return (
     <div className="ticket">
       <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true" focusable="false">
@@ -88,6 +112,7 @@ export function CinemaTicket({ title, day, poster }: { title: string; day: strin
         </g>
         <path d="M.6 10V142M.6 153V205" stroke="#fff" strokeOpacity=".8" />
       </svg>
+      <Back rating={rating} />
     </div>
   );
 }

@@ -58,8 +58,8 @@ These hold whatever the design does, and a change that fails one is not finished
   - **Tablet, under 900 px** (`max-width: 899px`): the 404 and the case studies' openings change their columns.
   - **Phone, 720 px and under** (`max-width: 720px`): 20 px gutters, and the header leaves "Things I make" to the page.
   A part may add a width of its own where its content needs one, named here when it shapes a page: the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the opening line's underlined phrases wrapping under 360 px) stay local to their part.
-- **Sections** open with a section heading (below) and share one distance between them (`--section-gap`).
-- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 22 screens at 1440 × 900 and 21 at 390 × 844, of which the opening and the path take about 8. Without its holds (reduced motion) it is about 12.7 and 15.2, which `homepage-signoff.spec.ts` keeps.
+- **Sections** open with a section heading (below) and share one distance between them (`--section-gap`, 144 to 176 px). Inside one, two subjects stand `--subject-gap` apart (120 to 144 px), an object and its words `--inside-gap` (32 to 40 px), and a heading 16 px above what it names. Empty space is what stops two things competing, so a page that feels crowded gets more of it before anything is made louder (Elias, 25 December 2026).
+- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 22 screens at 1440 × 900 and 21 at 390 × 844, of which the opening and the path take about 8. Without its holds (reduced motion) it is about 13.9 and 18, which `homepage-signoff.spec.ts` keeps.
 
 ## Section headings
 
@@ -98,7 +98,7 @@ The block that holds one employer or project on the homepage and the archive, an
 5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows with a thumbnail, newest first; then the archive link with the true count.
 6. **Where I'm headed**: one line, then the three things he is working towards, beside the three ends of a rope. The phrase to remember in each is a button that draws its cord out of the lay. It says what he wants to get better at, and never what he has done, which the path has told. Its anchor stays `#how-i-work`.
 7. **Off the clock**: a still life. The training week is a weight stack whose plates are the days, with the pin in today's; beside it the running photo (it opens larger), the book, the film, and this week in history on a tear-off calendar. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
-8. **Say hello**, with the **visitor's pass** beside it: today's date, the visit's count of paths priced and flags flipped, a number where the counter answers, a line to sign on, and New seed, which runs the engine again. The page's foot closes it.
+8. **Say hello**, with the **visitor's pass** beside it: printed as the Staff pass is, with which visitor this is where the counter answers. London closes the page.
 
 Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each employer in Work keeps its slug as its id.
 
@@ -138,7 +138,8 @@ BNP Paribas's Role story draws "The problems" as one green line, from the market
 ## Finds
 
 - **Small finds** sit in the prose and beside the objects, each answering to its own gesture (press, hold or drag), and no two on a page alike: the pencil that writes Threshold's PRD line, the rope's phrases, the weight stack's pin, the calendar's leaf, and the finds in the Role stories and case studies.
-- **Nothing is counted** but the paths priced and the flags flipped, on the visitor's pass.
+- **A tap plays the book and the ticket.** The book's cover opens, its pages turn and it closes; the ticket flicks round to his stars and back (`press-to-play.tsx`). Neither leaves the page: the title under each is the link. The press is for a pointer alone and does nothing with reduced motion.
+- **Nothing is counted.**
 - A find or an object that can be worked is always a real control: named, reachable by keyboard, at least 44 px unless it is a phrase inside running text, and complete with reduced motion and without script. Nothing a visitor needs is only in a find.
 
 ## The staff pass
@@ -149,18 +150,17 @@ A laminated ID card on a woven two-ply lanyard from a metal clip. It is an objec
 - **The back**: a hole punched for each month of the role (this month ringed on the current pass), and the line that says so. A returned pass's back has its own months.
 - **Where it hangs**: the homepage opening (BNP Paribas, current) and each Role story beside its title (that employer's pass). The lanyard runs out of view at the top of the screen.
 - **A strap never crosses a word in the top bar.** On a phone every strap hangs at `--strap-x`, between the name and Work; that one measure is in `calm-ground.css`, and `not-found.spec.ts` checks the 404's.
-- **Handling**: the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. With a mouse, a press that moves takes hold. With a finger, a swipe up or down scrolls the page as it does anywhere; a finger that rests on the card for 170 ms, or goes sideways, takes hold. Held, the card follows, swinging and tugging on a spring. Pulled down past 0.3 of its width and let go, it switches the theme; pulled further, the clip gives, and the card can be carried and put down anywhere on the screen. It goes home on a tap of its lanyard, or by itself after 8 s. A press can never leave it stuck: every end of a hold goes through one release.
+- **Handling**: the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. With a mouse, a press that moves takes hold. With a finger, a quick swipe up or down scrolls the page as it does anywhere; a finger that rests on the card for 170 ms, trembling or not, or sets off slowly or sideways, takes hold. At the very top of the page a pull down is always the pass's, as there is nothing above to scroll to. Held, the card follows, swinging and tugging on a spring. Pulled down past 0.3 of its width and let go, it switches the theme; pulled further, the clip gives, and the card can be carried and put down anywhere on the screen. It goes home on a tap of its lanyard, or by itself after 8 s. A press can never leave it stuck: every end of a hold goes through one release.
 - **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
-- **One input and spring module** drives the Staff pass and the Visitor pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. Both let a vertical swipe scroll (`touch-action: pan-y`).
+- **One input and spring module** drives the Staff pass and the Visitor pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. Both let a vertical swipe scroll (`touch-action: pan-y`), and so does Optegra's magnifying glass, which is held by the same rule (`HAND_HELD`). Whose a touch is, is settled by its first move: Safari on iOS asks once.
 
 ## The header (every page)
 
 At the top of the page, and it scrolls away with it. The name in Newsreader 500 at 20 px, a link to the homepage; then Work, Things I make and Say hello (on a phone, Work and Say hello) in a navigation landmark. It needs no script. On an inner page the links go to the homepage's sections.
 
-**The foot** of every page holds what the header leaves out: the greeting, Where I'm headed, Off the clock, and the Eclipse.
+**The end of every page** is London, where he is (`site-foot.tsx`). A skyline stands along the bottom edge, and over it the time there: "It's 14:05 here in London". It repeats nothing from the header.
 
-- **The greeting**: a line by the visitor's time, with its icon-sized scene in one line weight; it is a button that says the time in London.
-- **Eclipse**: a sun while light and a crescent moon while dark, with no ground at rest; it keeps its focus ring. Pulling the pass down is a second way to switch.
+- **Eclipse**: a sun while light and a crescent moon while dark, with no ground at rest, hanging over the skyline where London's hour has it; it keeps its focus ring. Pressing it switches the theme, and in the dark the windows come on a few at a time. Pulling the pass down is a second way to switch.
 - **Arrival on load**: only the pass moves, dropping onto its lanyard. The words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
@@ -172,7 +172,7 @@ At the top of the page, and it scrolls away with it. The name in Newsreader 500 
 | Row | Things I make's other projects: thumbnail, name, line and arrow; the whole row takes the tint on hover |
 | Choice | A row of words, the chosen one with a stroke of its subject's colour under it; "How long you focused" is a slider |
 | Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
-| Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch |
+| Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch, which is never wider than a third of its diagram |
 | Object | It turns over under a plain press, and a button with `aria-expanded` does the same for the keyboard and assistive technology, named as the copy deck gives it ("Look behind the {subject} picture" and, open, "Turn back the {subject} picture") |
 
 - **Hover** applies only to a hovering fine pointer, and every control has one: `feedback.spec.ts` points at each and expects a change. Arrows move 4 px.
@@ -233,7 +233,7 @@ The `h1`, "This page doesn't exist.", and its line. The **Visitor pass** hangs o
 
 ## Say hello
 
-The end of every page: the title; the email, large, set to the width of the page on an inner page; then one row: Copy (→ Copied, at one width, selecting the address if the clipboard is refused), Résumé (left out on `/resume`), GitHub and LinkedIn, each a link with a pen stroke. On the homepage the visitor's pass hangs beside them, under them on a phone. Under it is the page's foot. It is still, and no page has any other footer.
+The end of every page: the title; the email, large, set to the width of the page on an inner page; then one row: Copy (→ Copied, at one width, selecting the address if the clipboard is refused), Résumé (left out on `/resume`), GitHub and LinkedIn, each a link with a pen stroke. It is the page's last panel, on a ground of its own from edge to edge. On the homepage the visitor's pass hangs from the panel's top edge, above the words on a phone and at the right beside them from 721 px. Under it is London. It is still, and no page has any other footer.
 
 ## Share cards and favicon
 
@@ -281,14 +281,13 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 ## Motion
 
 - **Easings**: `--out: cubic-bezier(.22, 1, .36, 1)` for things that settle, `--spring: cubic-bezier(.3, 1.5, .4, 1)` for things that swing; the passes' handling uses the spring module (`components/site/spring.ts`, held by `verify:springs`).
-- **Scroll assembly**: each object comes together in its own way, driven by the scroll rather than a timer, and is whole near the middle of the screen (46% of its height at 390 px, 52% at 1440 px). Headings, the rope, Off the clock and the archive's strand assemble too. What has assembled stays whole.
+- **Scroll assembly**: each object comes together in its own way, driven by the scroll rather than a timer, and is whole near the middle of the screen (46% of its height at 390 px, 52% at 1440 px). Something with more to show than that stretch gives, such as the training week or Give AI work phases, stands still in view while it builds (`data-stay`), so nothing assembles off screen or in a rush. Headings, the rope, Off the clock and the archive's strand assemble too. What has assembled stays whole.
 - **Nothing is painted by the scroll**: what builds as the page moves may only move, turn, scale or fade. Each object whose stylesheet builds it from `--a` is posed once while the page is still, and what its parts do is played as native animations (`scroll-bake.ts`, on the assembly engine). A wipe comes in as a fade, a shadow keeps its resting shape, and a drawing whose shapes would move inside one `<svg>` is split into a drawing for each part, or rises whole. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near, which is just as the one before it leaves.
 - **The path** is the only thing that holds the screen (see "The path").
 - **An object** holds still once it is whole, until it is worked or turned over; the turn plays the subject's own reveal.
 - **The passes** drop onto their lanyards on arrival, and swing, tug and turn on a spring when handled.
 - **Nothing runs on its own** once it has arrived.
-- **Figures** arrive once, in their own unit, and never roll. The simulation runs as its sheet is scrolled to; after that it moves only when Run again or New seed is pressed, and a screen reader is told each settled run.
-- **The greeting's scene** plays one arrival on load and again on hover or focus, within 1.2 s.
+- **Figures** arrive once, in their own unit, and never roll. The simulation runs as its sheet is scrolled to; after that it moves only when Run again is pressed, and a screen reader is told each settled run.
 - **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).
 - **Between pages** only the title is carried across: a pass's employer, or a project's name on the homepage or in a next-page panel, becomes its page's title in under 300 ms, and at once with reduced motion (`transitions.css`). Everything else changes at once, and the page that opens plays its own arrival. Browser Back keeps native history.
 - **Theme changes** crossfade over 0.3 s.

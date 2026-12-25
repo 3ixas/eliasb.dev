@@ -1,6 +1,6 @@
 /*
  * The shell (docs/design/DESIGN.md "The header (every page)", "Say hello", "Controls"): the page surface, the skip link,
- * the theme crossfade, the header with its greeting, links, menu and Eclipse, and Copy, from the prototype
+ * the theme crossfade, the header, its links, and the Eclipse, and Copy, from the prototype
  * (docs/review/2026-12-04-takes/take-d/take.css "Take D's header"). Say hello is say-hello.css's. Colours, type and
  * curves are tokens.css's; the Button is parts.css's; the section heading and the miniatures' colours are ground.css's.
  */
@@ -242,216 +242,6 @@
       rotate: calc(22.5deg - 36.5deg * var(--dark));
     }
   }
-
-  /* ---- The greeting: a button with its words and a small scene for the time of day ---- */
-
-  .greeting {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    margin: 0;
-    padding: 0 8px;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    color: var(--muted);
-    font: inherit;
-    white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      color 150ms var(--out),
-      opacity 0.2s ease,
-      visibility 0.2s;
-  }
-
-  /* The longest greeting is laid out unseen in the same cell as the shown one, so the words are the same width whichever shows. */
-  .greeting__words {
-    display: inline-grid;
-  }
-
-  .greeting__words > span,
-  .greeting__words::after {
-    grid-area: 1 / 1;
-  }
-
-  .greeting__words::after {
-    content: attr(data-longest);
-    visibility: hidden;
-  }
-
-  /* London's time hangs under the greeting as a pill, taking no room: on hover, and while the greeting is pressed open. */
-  .greeting__time {
-    position: absolute;
-    left: 4px;
-    top: calc(100% + 2px);
-    opacity: 0;
-    transform: translateY(-4px);
-    pointer-events: none;
-    transition:
-      opacity 0.2s ease,
-      transform 0.25s var(--out);
-  }
-
-  .greeting__time > span {
-    display: block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background-color: var(--paper);
-    color: var(--ink);
-    font-size: var(--type-label);
-    box-shadow:
-      0 0 0 1px var(--hair),
-      0 10px 22px -12px rgb(0 0 0 / 0.4);
-  }
-
-  .greeting__time > span:empty {
-    display: none;
-  }
-
-  .greeting[aria-expanded="true"] .greeting__time {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .greeting:hover {
-      color: var(--ink);
-    }
-
-    .greeting:hover .greeting__time {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .scene {
-    flex: none;
-    width: 30px;
-    height: 22px;
-    overflow: visible;
-  }
-
-  /* One line weight for every object (#467), and a finer one for the steam and the stars. */
-  .scene__ink,
-  .scene__cursor,
-  .scene__steam,
-  .scene__star {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .scene__ink {
-    stroke-width: 1.8;
-  }
-
-  .scene__steam,
-  .scene__star {
-    stroke-width: 1.4;
-  }
-
-  .scene__steam {
-    stroke-dasharray: 1;
-  }
-
-  .scene__cursor {
-    stroke: var(--cobalt);
-    stroke-width: 2;
-  }
-
-  /* The amber: the clock's pivot, the lamp's bulb and the light under its shade. */
-  .scene__lit {
-    fill: var(--sun);
-  }
-
-  .scene__pool {
-    fill: var(--sun);
-    opacity: 0.22;
-  }
-
-  .scene__minute,
-  .scene__moon {
-    transform-origin: 15px 11px;
-  }
-
-  /*
- * Each scene has one arrival, played once on every load (data-playing, set for a few seconds by the greeting) and
- * again on hover or focus, finished within 1.2 s; nothing loops. Each object is finished at rest and plays by
- * animating from a lesser state to it, so with reduced motion, where none of this applies, the scene is the whole drawing.
- */
-  @media (prefers-reduced-motion: no-preference) {
-    .scene__moon {
-      transition: transform 0.8s var(--spring);
-    }
-
-    /* Hello: the cursor blinks three times. */
-    [data-greeting="hello"]:is(:hover, :focus-visible, [data-playing]) .scene__cursor {
-      animation: scene-cursor 0.4s steps(1, end) 3;
-    }
-
-    /* Morning: the steam rises out of the spout. */
-    [data-greeting="morning"]:is(:hover, :focus-visible, [data-playing]) .scene__steam {
-      animation: scene-steam 1.2s var(--out);
-    }
-
-    /* Afternoon: the minute hand ticks up towards the hour. */
-    [data-greeting="afternoon"]:is(:hover, :focus-visible, [data-playing]) .scene__minute {
-      animation: scene-minute 1.2s steps(4, end);
-    }
-
-    /* Evening: the lamp's light comes on. */
-    [data-greeting="evening"]:is(:hover, :focus-visible, [data-playing]) .scene__pool {
-      animation: scene-pool 1.2s var(--out);
-    }
-
-    /* Late: the moon rocks and the stars come out one after the other; at rest they are lit. */
-    [data-greeting="late"]:is(:hover, :focus-visible, [data-playing]) .scene__moon {
-      transform: rotate(-18deg);
-    }
-
-    [data-greeting="late"]:is(:hover, :focus-visible, [data-playing]) .scene__star {
-      animation: scene-star 0.6s var(--out) backwards;
-    }
-
-    [data-greeting="late"]:is(:hover, :focus-visible, [data-playing]) .scene__star + .scene__star {
-      animation-delay: 0.4s;
-    }
-  }
-}
-
-@keyframes scene-cursor {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes scene-steam {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes scene-minute {
-  from {
-    transform: rotate(-24deg);
-  }
-}
-
-@keyframes scene-pool {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes scene-star {
-  from {
-    opacity: 0;
-  }
 }
 
 @layer site {
@@ -482,12 +272,6 @@
     background: var(--ink);
     color: var(--page);
   }
-
-  @media (max-width: 899px) {
-    .greeting {
-      padding: 0 6px;
-    }
-  }
 }
 
 @layer site {
@@ -502,38 +286,13 @@
       padding: 0 10px;
       font-size: var(--type-row);
     }
-
-    .greeting {
-      gap: 4px;
-      padding: 0 4px;
-      font-size: var(--type-label);
-    }
-
-    .greeting .scene {
-      width: 24px;
-      height: 18px;
-    }
-  }
-
-  /* Under 360 px the row has no room for the words: the greeting is its scene, and its words stay its name. */
-  @media (max-width: 359px) {
-    .greeting__words {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .eclipse__disc,
     .eclipse__shadow,
     .eclipse__rays,
-    .theme-control svg,
-    .greeting,
-    .greeting__time {
+    .theme-control svg {
       transition-duration: 0ms;
     }
 
@@ -543,11 +302,6 @@
   }
 
   @media (forced-colors: active) {
-    /* A resting outline for the pill of London's time, at no specificity, so the focus ring always wins over it. */
-    :where(.greeting__time > span) {
-      outline: 1px solid CanvasText;
-    }
-
     .copy-button[data-copied] {
       forced-color-adjust: none;
       background: Highlight;

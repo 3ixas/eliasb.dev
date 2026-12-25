@@ -22,16 +22,12 @@
     --control: 44px;
     --r-pill: 999px;
 
-    /* Gaps: 120 between sections at 1440, a quarter or less under a heading, half or less inside. */
-    --section-gap: clamp(80px, 8.5vw, 120px);
-    --heading-gap: 12px;
-    --inside-gap: clamp(24px, 2.8vw, 40px);
-  }
-
-  @media (max-width: 720px) {
-    :root {
-      --section-gap: 80px;
-    }
+    /* Room (Elias, 25 Dec): a section, then a subject, then a subject's own parts, each step plainly smaller than the last,
+     so one thing is on its own as it is scrolled past. Every page uses these and no gap of its own. */
+    --section-gap: clamp(144px, 12vw, 176px);
+    --subject-gap: clamp(120px, 10vw, 144px);
+    --inside-gap: clamp(32px, 2.8vw, 40px);
+    --heading-gap: 16px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -59,13 +55,17 @@
   .story-open__title {
     font-size: var(--type-heading);
   }
+  /* The way back stands clear of the name under it, whose room is its own. */
+  body .story-open__title {
+    margin-top: 24px;
+  }
   body :where(.plate__line b) {
     font-size: var(--type-prose);
   }
   body :is(.row__name, .things__all) {
     font-size: var(--type-prose);
   }
-  body :is(.route-chip, .plate__again, .greeting__words, .greeting__words *, .plate__meta, .plate__meta *, .otc__k) {
+  body :is(.plate__again, .plate__meta, .plate__meta *, .otc__k) {
     font-size: var(--type-label);
   }
 
@@ -166,7 +166,7 @@
   /* Labels and dates: the small step, in muted. */
   body
     :is([data-home], [data-role-story], [data-work-archive])
-    :is(.plate__meta, .plate__meta *, .route-chip, .otc__k:not(h3), .essay__scene > figcaption, figcaption, figcaption *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
+    :is(.plate__meta, .plate__meta *, .otc__k:not(h3), .essay__scene > figcaption, figcaption, figcaption *):not(.plate__pic *, .field *, h3, a, button, a *, button *) {
     color: var(--muted);
   }
   body :is([data-home], [data-role-story], [data-work-archive]) .row__line {
@@ -175,7 +175,7 @@
 
   /* Pressed and chosen states take an ink hairline and no fill, so their words stay in the three inks. The hairline is an
    outline over the control's own hairline border, so the page keeps one border value; focused, the focus ring takes it. */
-  :is(.key[aria-pressed="true"], .route-chip[data-live="true"], .flag-switch[aria-checked="true"]) {
+  :is(.key[aria-pressed="true"]) {
     background: none;
     color: var(--ink);
     outline: 1px solid var(--ink);
@@ -188,12 +188,6 @@
     color: inherit;
     text-decoration: none;
     border-radius: var(--r-small);
-  }
-
-  /* ---- Cobalt only on what can be pressed ---- */
-
-  .route-chip {
-    border-color: var(--hair);
   }
   .mark--envelope :is(rect, path) {
     stroke: var(--ink);
@@ -220,11 +214,6 @@
     margin-top: 0;
     row-gap: var(--inside-gap);
   }
-  /* Say hello's band starts part of the way down the section gap; its heading sits a full gap below what came before. */
-  .say-hello {
-    margin-top: calc(var(--section-gap) * 0.4);
-    padding-top: calc(var(--section-gap) * 0.6);
-  }
   /* The Role story: chapters a section gap apart, a chapter's prose and its scene an inside gap apart. */
   .essay {
     row-gap: var(--inside-gap);
@@ -235,17 +224,7 @@
   }
   /* The way on is an ending of its own, so it stands clear of the last section. */
   .story-next {
-    margin-top: calc(var(--section-gap) * 0.7);
-  }
-  @media (max-width: 720px) {
-    .say-hello {
-      padding-top: calc(var(--section-gap) * 0.6 + 10px);
-    }
-  }
-  @media (min-width: 721px) {
-    .say-hello {
-      padding-top: calc(var(--section-gap) * 0.6 - 1.4px);
-    }
+    margin-top: var(--section-gap);
   }
 
   /* ---- Edges: one hairline, one raised frame, bare fields, three radii ---- */
@@ -254,10 +233,10 @@
     box-shadow: none;
     border: 0;
   }
-  body :is(.plate__again, .flag-switch, .key, .copy-button, .button, .route-chip, .row, .row__thumb, .zoom, .zoom > img):not(.plate__pic *, .field *, .next-panel *) {
+  body :is(.plate__again, .key, .copy-button, .button, .row, .row__thumb, .zoom, .zoom > img):not(.plate__pic *, .field *, .next-panel *) {
     border-radius: var(--r-small);
   }
-  body :is(.theme-control, .flag-switch__knob, .flag-switch__track, .pencil, .skip-link, .site-header__name, .greeting, .site-nav a):not(.plate__pic *, .field *) {
+  body :is(.theme-control, .pencil, .skip-link, .site-header__name, .site-nav a):not(.plate__pic *, .field *) {
     border-radius: var(--r-pill);
   }
   .section-heading__mark::after {
@@ -265,11 +244,11 @@
   }
   /* A control's edge at rest is the one hairline, as a border, so the outline stays the site's own focus ring (run 3 drew
    the edge as an outline, which took Threshold's ring away). */
-  body :is(.button, .copy-button, .plate__again, .flag-switch, .key) {
+  body :is(.button, .copy-button, .plate__again, .key) {
     box-shadow: none;
     border: 1px solid var(--hair);
   }
-  body :is(.route-chip, .row) {
+  body :is(.row) {
     border: 1px solid var(--hair);
     box-shadow: none;
   }
@@ -326,7 +305,6 @@
   /* ---- Steps: the opening line, the title step, prose, the interface, small ---- */
 
   :root {
-    --inside-gap: clamp(24px, 3.6vw, 52px);
     /* The tile an object rests in: paper, about a fifth of its width round, one soft shadow. */
     --tile: #fff;
     --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 6px 16px -6px rgb(0 0 0 / 0.22);
@@ -636,21 +614,9 @@
 
   /* ---- One rhythm: sections apart, subjects apart, a subject's own parts close ---- */
 
-  :root {
-    --subject-gap: calc(var(--section-gap) / 2 - 4px);
-    --inside-gap: clamp(20px, 2vw, 28px);
-  }
-  @media (max-width: 720px) {
-    :root {
-      --section-gap: 96px;
-    }
-  }
   body :is(.plate, .hold) {
     row-gap: var(--inside-gap);
     margin-bottom: var(--subject-gap);
-  }
-  body .things .plate--f {
-    margin-bottom: calc(var(--subject-gap) - 12px);
   }
   body .gallery .frame > :is(.plate, .hold):last-child {
     margin-bottom: 0;
@@ -716,16 +682,13 @@
   body [data-home] .pics :is(.clock, .iris) {
     display: none;
   }
-  body :is([data-home], [data-role-story], [data-work-archive]) :is(span.route-chip):not(.plate__pic *, .field *) {
-    color: var(--prose);
-  }
   body [data-home] .pics {
     gap: 14px;
   }
 
   /* ---- One quiet control style: a hairline at the interface step, 34 px tall, a 44 px tap area ---- */
 
-  body :is(.plate__again, .key, .copy-button, .flag-switch, .route-chip) {
+  body :is(.plate__again, .key, .copy-button) {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -740,7 +703,7 @@
     font: 500 var(--type-ui) / 1.2 var(--sans);
     box-shadow: none;
   }
-  body :is(.plate__again, .key, .copy-button, .flag-switch)::before {
+  body :is(.plate__again, .key, .copy-button)::before {
     content: "";
     position: absolute;
     inset: -6px 0;
@@ -753,27 +716,6 @@
    as Open this scenario does beside it (run 34; the page's light ink was 2.45:1 on the copper). */
   body .essay .tlink .copy-button {
     color: light-dark(var(--ink), #1a1714);
-  }
-  /* The flag toggle shrinks to the controls' height; on, its track is ink, not cobalt. */
-  body .flag-switch {
-    padding-left: 8px;
-  }
-  body .flag-switch__track {
-    width: 28px;
-    height: 16px;
-    background: color-mix(in srgb, var(--ink) 38%, var(--page));
-  }
-  body .flag-switch__knob {
-    top: 2px;
-    left: 2px;
-    width: 12px;
-    height: 12px;
-  }
-  body .flag-switch[aria-checked="true"] .flag-switch__track {
-    background: var(--ink);
-  }
-  body .flag-switch[aria-checked="true"] .flag-switch__knob {
-    transform: translateX(12px);
   }
   /* New event sits on its field: the same hairline, in the field's own ink. */
   body .key--field {
@@ -835,24 +777,6 @@
   }
   body .writ {
     position: relative;
-  }
-
-  /* ---- The Role story's pass on a phone: about 70% of the column, as on the homepage ---- */
-
-  /* ---- The header under a visitor's own text spacing (WCAG 1.4.12): the greeting gives way (its words may wrap) and
-   "Menu" keeps its width, so nothing pushes the page sideways ---- */
-
-  .greeting {
-    min-width: 0;
-    flex-shrink: 1;
-  }
-  .greeting__words,
-  .greeting__words > span {
-    min-width: 0;
-    white-space: normal;
-  }
-  .greeting__words > span {
-    align-self: center;
   }
 
   /* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its

@@ -38,7 +38,7 @@ if (extra.length) problems.push(`tokens.css defines ${extra.join(", ")}, which t
  * floor up. These stylesheets draw objects; every other one sets the page, whose text stays on the steps.
  */
 const objects = new Set([
-  "argus-objects", "flowtime-objects", "guest-pass", "jar", "joveen-objects", "lightbox", "optegra-objects", "pass", "plotter", "price-line",
+  "argus-objects", "flowtime-objects", "jar", "joveen-objects", "lightbox", "optegra-objects", "pass", "plotter", "price-line",
   "role-story-objects", "scarf", "still-life", "swing-tags", "threshold-objects", "trial-lens", "wind-up-timer",
 ].map((name) => `${name}.css`));
 

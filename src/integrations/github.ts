@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { integrationConfig } from "@/content/integration-config";
 import { ACTIVITY_DAYS } from "@/integrations/activity-days";
-import { latestRepository, mapContributionDays } from "@/integrations/signal-mappers";
+import { contributionDaysFromProfile, latestRepository, mapContributionDays } from "@/integrations/signal-mappers";
 import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types";
 
 const { username, profileUrl } = integrationConfig.github;
@@ -30,56 +30,66 @@ function headers(token?: string) {
   };
 }
 
-// The full year needs the token: GitHub's contribution calendar is GraphQL only.
+type Year = { days: Array<{ date: string; contributionCount: number }>; total: number };
+
+/** The year from GitHub's own calendar, which is GraphQL only and needs the token. */
+async function yearByToken(token: string, from: Date, to: Date): Promise<Year> {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { ...headers(token), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `query PortfolioContributions($login: String!, $from: DateTime!, $to: DateTime!) {
+        user(login: $login) {
+          contributionsCollection(from: $from, to: $to) {
+            contributionCalendar {
+              weeks { contributionDays { date contributionCount } }
+              totalContributions
+            }
+          }
+        }
+      }`,
+      variables: { login: username, from: from.toISOString(), to: to.toISOString() },
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(3500),
+  });
+  if (!response.ok) throw new Error(`GitHub contributions returned ${response.status}`);
+
+  const calendar = ((await response.json()) as ContributionResponse).data?.user?.contributionsCollection?.contributionCalendar;
+  const days = calendar?.weeks
+    ?.flatMap((week) => week.contributionDays ?? [])
+    .filter((day): day is Year["days"][number] => typeof day.date === "string" && typeof day.contributionCount === "number");
+  if (!calendar || !days?.length || typeof calendar.totalContributions !== "number") throw new Error("GitHub returned no contribution calendar");
+  return { days, total: calendar.totalContributions };
+}
+
+/** The year off the public profile, for a deployment without the token (every preview). */
+async function yearByProfile(): Promise<Year> {
+  const response = await fetch(`https://github.com/users/${username}/contributions`, { cache: "no-store", signal: AbortSignal.timeout(3500) });
+  if (!response.ok) throw new Error(`GitHub's public calendar returned ${response.status}`);
+  const days = contributionDaysFromProfile(await response.text());
+  // Less than most of a year is a page that has changed, not a quiet year.
+  if (days.length < 300) throw new Error("GitHub's public calendar could not be read");
+  return { days, total: days.reduce((sum, { contributionCount }) => sum + contributionCount, 0) };
+}
+
 // Throwing keeps Next's last good year during a refresh.
 const fetchYear = unstable_cache(
   async (): Promise<GitHubSignal> => {
     const token = process.env.GITHUB_SIGNAL_TOKEN;
-    if (!token) throw new Error("GITHUB_SIGNAL_TOKEN is not set");
     const to = new Date();
     const from = new Date(to);
     from.setUTCDate(to.getUTCDate() - (ACTIVITY_DAYS - 1));
-
-    const response = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: { ...headers(token), "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query: `query PortfolioContributions($login: String!, $from: DateTime!, $to: DateTime!) {
-          user(login: $login) {
-            contributionsCollection(from: $from, to: $to) {
-              contributionCalendar {
-                weeks { contributionDays { date contributionCount } }
-                totalContributions
-              }
-            }
-          }
-        }`,
-        variables: { login: username, from: from.toISOString(), to: to.toISOString() },
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(3500),
-    });
-    if (!response.ok) throw new Error(`GitHub contributions returned ${response.status}`);
-
-    const calendar = ((await response.json()) as ContributionResponse).data?.user?.contributionsCollection?.contributionCalendar;
-    const days = calendar?.weeks
-      ?.flatMap((week) => week.contributionDays ?? [])
-      .filter((day): day is { date: string; contributionCount: number } =>
-        typeof day.date === "string" && typeof day.contributionCount === "number",
-      );
-    if (!calendar || !days?.length || typeof calendar.totalContributions !== "number") {
-      throw new Error("GitHub returned no contribution calendar");
-    }
-
+    const { days, total } = await (token ? yearByToken(token, from, to) : yearByProfile());
     return {
       state: "live",
       activity: mapContributionDays(days, ACTIVITY_DAYS, to),
-      total: calendar.totalContributions,
+      total,
       updatedAt: to.toISOString(),
       href: profileUrl,
     };
   },
-  ["github-year-v1"],
+  ["github-year-v2"],
   { revalidate: 21600, tags: ["github-signal"] },
 );
 

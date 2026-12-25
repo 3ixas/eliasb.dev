@@ -36,8 +36,6 @@ export const roleStoryScenes = {
     flagOn: "on",
     /** Hold the six months: they run from July 2025; at six, production code; held on, to now. */
     six: { name: ", from July 2025", said: { six: "Six months: production code.", now: "July 2025 to now." } },
-    /** When the competition was won, a small label on its data load. */
-    won: "Nov 2025",
   },
   joveen: {
     object: { look: "Look behind the Joveen shop", back: "Turn back the Joveen shop" },

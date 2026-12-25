@@ -34,7 +34,7 @@
     gap: clamp(24px, 4vw, 64px);
     align-items: start;
     padding-top: clamp(28px, 5vw, 64px);
-    margin-bottom: clamp(40px, 6vw, 88px);
+    margin-bottom: var(--subject-gap);
   }
 
   .story-open__text {
@@ -178,7 +178,7 @@
   @media (max-width: 1024.98px) {
     .story-open {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: var(--inside-gap);
     }
 
     .story-open__lede {

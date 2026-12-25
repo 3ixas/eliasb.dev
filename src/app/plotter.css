@@ -37,9 +37,6 @@
     padding: 0;
     perspective: none;
   }
-  body .gallery .plate--a .note--a {
-    grid-row: 3;
-  }
   /* A percentage of the row's own width, so the row is measured through its parts and not itself. */
   body .gallery .plate--a .plate__pic--bnp::before {
     content: "";

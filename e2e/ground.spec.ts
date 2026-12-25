@@ -106,7 +106,8 @@ test.describe("With motion", () => {
       await bring(target, 0.8);
       await expect.poll(() => shown(target)).toBeGreaterThan(0.05);
       expect(await shown(target)).toBeLessThan(1);
-      await bring(target, 0.35);
+      // A picture is whole as it stands in the middle, so a tall one's top is a little higher than a line of words' is.
+      await bring(target, part === "assembly-picture" ? 0.2 : 0.35);
       await expect.poll(() => shown(target)).toBe(1);
       await under(target);
       await expect.poll(() => shown(target)).toBeLessThan(0.05);

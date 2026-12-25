@@ -153,11 +153,11 @@ test("dark mode smooths text to greyscale and light mode keeps the default", asy
   expect(smoothing).toBe(/-dark$/.test(testInfo.project.name) ? "antialiased" : "auto");
 });
 
-test("Work and Things I make are spaced by the section gap: 80 to 120 px, and 96 px on a phone (DESIGN.md \"Layout\")", async ({ page }) => {
+test("Work and Things I make are spaced by the section gap: 144 to 176 px (DESIGN.md \"Layout\")", async ({ page }) => {
   await page.goto("/");
   const width = page.viewportSize()!.width;
   for (const id of ["work", "things-i-make"]) {
     const padding = await page.locator(`section#${id}`).evaluate((element) => Number.parseFloat(getComputedStyle(element).paddingTop));
-    expect(padding, id).toBeCloseTo(width <= 720 ? 96 : Math.min(120, Math.max(80, 0.085 * width)), 0);
+    expect(padding, id).toBeCloseTo(Math.min(176, Math.max(144, 0.12 * width)), 0);
   }
 });

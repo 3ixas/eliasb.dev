@@ -58,6 +58,17 @@ export function Paperback({ title, author, cover }: { title: string; author: str
   return (
     <div ref={book} className="book" data-bound={cover ? undefined : "cloth"}>
       <div className="book__box">
+        {/* Seen only while the book is open (press-to-play.tsx): the page it falls open at, and the leaves that turn, title page first. */}
+        <div className="book__leaves" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i>
+            <span style={{ fontSize: `calc(${printSize(title, 104, 17)} * var(--u))` }}>{title}</span>
+            <span>{author}</span>
+          </i>
+        </div>
+        <div className="book__inside" aria-hidden="true" />
         <div className="book__front">
           {cover ? (
             <Image ref={front} src={cover.src} alt={cover.alt} width={158} height={261} sizes="158px" draggable={false} />

@@ -24,7 +24,7 @@ export type Room = {
   held: { top: number; scroll: number } | null;
   /** Whether everything stands on one line, set down in turn. */
   together: boolean;
-  stack: { top: number; left: number };
+  stack: { top: number; left: number; /** Set when the stack alone stands still while it is built: how far down the window, and for how much scroll. */ held?: { top: number; scroll: number; height: number } };
   things: Partial<Record<Thing, Place>>;
 };
 export type Still = { start: number; length: number; /** The stack's own part of the build. */ stack: Window; tracks: Track[] };
@@ -118,5 +118,8 @@ export function buildStill(room: Room): Still {
   const length = row + high;
   const share = (from: number, over: number): Window => [from / length, (from + over) / length];
   const windows = Object.fromEntries(placed.map(([thing, { top, height }]) => [thing, share(high * 0.04 + top + height * 0.35, high * 0.42)])) as Record<Thing, Window>;
-  return still(0, length, windows, share(high * 0.14 + stack.top, high * 0.5));
+  // The stack starts once the reader has most of it, and stands still until its pin is in; or, where it can't, takes its time.
+  const { held: stays } = stack;
+  const begins = stack.top + (stays ? Math.min(stays.height, high) * 0.6 : high * 0.3);
+  return still(0, length, windows, share(begins, stays ? stack.top + high - stays.top + stays.scroll * 0.9 - begins : high * 0.6));
 }

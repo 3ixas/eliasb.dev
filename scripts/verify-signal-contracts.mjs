@@ -4,6 +4,7 @@ import {
   bookFromGoodreads,
   datesForWindow,
   filmFromLetterboxd,
+  contributionDaysFromProfile,
   mapContributionDays,
   latestRepository,
 } from "../src/integrations/signal-mappers.ts";
@@ -400,6 +401,12 @@ try {
 }
 
 assert.equal(ACTIVITY_DAYS, 365);
+assert.deepEqual(
+  contributionDaysFromProfile(`<td tabindex="0" data-date="2026-09-14" id="day-0-1" data-level="0" class="ContributionCalendar-day"></td><td tabindex="0" data-date="2026-09-15" id="day-0-2" data-level="4"></td>
+  <tool-tip id="t1" for="day-0-1" class="sr-only">No contributions on September 14th.</tool-tip><tool-tip id="t2" for="day-0-2">1,024 contributions on September 15th.</tool-tip>`),
+  [{ date: "2026-09-14", contributionCount: 0 }, { date: "2026-09-15", contributionCount: 1024 }],
+  "The public profile's calendar reads as days",
+);
 const contributionDays = datesForWindow(ACTIVITY_DAYS, now).map((day, index) => ({
   ...day,
   count: index === 100 ? 4 : day.count,

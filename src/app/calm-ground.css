@@ -71,74 +71,84 @@
   }
 }
 
-@layer site {
-  /* ---- The page's foot: what the header leaves out ---- */
-
-  .site-foot {
-    display: none;
-  }
-}
-
 @layer calm {
+  /* ---- The end of the page: London, its time, and the sun or the moon over it (site-foot.tsx) ---- */
+
   .site-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 32px;
-    margin-top: clamp(40px, 6vw, 88px);
-    color: var(--ink);
-    font: 500 var(--type-ui) / 1.25 var(--sans);
+    --city: light-dark(#cfccc3, #0a0a0c);
+    margin-top: clamp(24px, 4vw, 56px);
+    overflow: clip;
   }
-  body .site-foot :is(.greeting, .greeting__words, .greeting__words *) {
-    margin: 0;
-    padding: 0;
-    color: var(--ink);
-    font: 500 var(--type-ui) / 1.25 var(--sans);
+  .site-foot__sky {
+    position: relative;
+    height: clamp(264px, 20vw, 340px);
   }
-  .site-foot .greeting {
-    gap: 6px;
+  .skyline {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: clamp(200px, 15vw, 270px);
   }
-  /* The words follow the drawing, and the next link follows them, whatever the hour's greeting is; the drawing's own margin
-     hangs past the edge the links stand on. */
-  .site-foot .greeting__words {
-    justify-items: start;
+  .skyline__far {
+    fill: light-dark(#e0ddd6, #1f2026);
   }
-  .site-foot .greeting__words::after {
-    content: none;
+  .skyline__near {
+    fill: var(--city);
+    stroke: var(--city);
+    stroke-width: 1.4;
   }
-  .site-foot .greeting > svg {
-    margin-left: -4px;
+  .skyline__near > :last-child {
+    fill: none;
+    stroke-width: 3;
   }
-  /* Nothing is under it to hang over, so London's time stands above. */
-  .site-foot .greeting__time {
-    top: auto;
-    bottom: calc(100% + 2px);
-    left: -12px;
+  .skyline__near > :nth-child(2) {
+    fill: none;
   }
-  .site-foot ul {
-    display: flex;
-    gap: 0 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .skyline__near > :first-child {
+    stroke: none;
   }
-  .site-foot a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    white-space: nowrap;
+  /* Night falls and the windows come on, a few at a time. */
+  .skyline__lit {
+    fill: var(--sun);
+    opacity: calc(0.62 * var(--dark));
   }
-  /* Its 44 px target runs past the page's edge, so the sun itself stands on it. */
-  .site-foot .theme-control {
-    margin-right: -12px;
-    margin-left: auto;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .site-foot a:hover {
-      text-decoration: underline 1px;
-      text-underline-offset: 5px;
+  @media (prefers-reduced-motion: no-preference) {
+    .skyline__lit {
+      transition: opacity 0.5s 0.15s var(--out);
     }
+    .skyline__lit + .skyline__lit {
+      transition-delay: 0.55s;
+    }
+    .skyline__lit + .skyline__lit + .skyline__lit {
+      transition-delay: 1s;
+    }
+  }
+  .site-foot__sky > .frame {
+    position: relative;
+    container-type: inline-size;
+  }
+  /*
+   * The sun or the moon, where London's hour has it: over the roofs, highest at the middle of its time. Moved there by
+   * `translate`, so that the hour arriving after the page shifts nothing in the layout.
+   */
+  .site-foot .theme-control {
+    position: absolute;
+    inset: 44px auto auto -7px;
+    translate: calc((100cqw - 30px) * var(--at)) calc(-176px * var(--at) * (1 - var(--at)));
+  }
+  .site-foot .theme-control svg {
+    width: 30px;
+    height: 30px;
+  }
+  .site-foot__time {
+    min-height: calc(2 * 24px + 20px);
+    margin-block: 0;
+    padding-block: 24px;
+    background: var(--city);
+    box-shadow: 0 0 0 100vmax var(--city);
+    clip-path: inset(0 -100vmax);
+    color: var(--ink);
+    font: 500 var(--type-ui) / 20px var(--sans);
   }
 
   /* ---- The opening: the words beside the pass, and Work close under both ---- */
@@ -283,7 +293,7 @@
     --ring: var(--cobalt);
     --ring-on-paper: #2443d6;
   }
-  :is(.guest__paper, .visitor__back, .tp__paper) {
+  :is(.visitor__back, .tp__paper) {
     --ring: var(--ring-on-paper);
   }
   /* On the homepage Argus Risk's New event stands on the page's own ground, not on its picture's blue. */

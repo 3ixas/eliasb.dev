@@ -142,16 +142,6 @@ test.describe("axe on every page and open state", () => {
     test.setTimeout(perPage * 4);
     await page.emulateMedia({ reducedMotion: "reduce" });
 
-    await test.step("/: Ship it's flag", async () => {
-      await open(page, "/");
-      const howSwitch = page.locator("#bnp-paribas [role='switch']");
-      await expect(howSwitch).toHaveCount(1);
-      await howSwitch.click();
-      await expect(howSwitch).toHaveAttribute("aria-checked", "true");
-
-      soft(await axeViolations(page), "/ (switch): axe").toEqual([]);
-    });
-
     await test.step("/work/bnp-paribas: flag switch", async () => {
       await open(page, "/work/bnp-paribas");
       const flagSwitch = page.locator(".fs__switch");

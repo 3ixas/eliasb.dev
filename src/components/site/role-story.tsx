@@ -73,13 +73,18 @@ const pointObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, (() =>
 };
 
 /**
- * Two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two
- * steel rules beside its words, and the certificate a pinned print beside What I took with me, its closing habit large.
+ * Two more of BNP Paribas's chapters hold their object (run 37): What changed measured on two steel rules, each under the
+ * sentence it measures, and the certificate a pinned print beside What I took with me, its closing habit large.
  */
 const chapterObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, () => ReactNode>>>> = {
-  "bnp-paribas": { "what-changed": SteelRules, "what-i-took-with-me": TakenPrint },
+  "bnp-paribas": { "what-i-took-with-me": TakenPrint },
   joveen: { "what-changed": JoveenRules, "what-i-took-with-me": TallyPad },
   optegra: { "what-changed": OptegraRules },
+};
+
+/** The chapters whose object says their words itself, each sentence beside the part that shows it. */
+const tellingObjects: Partial<Record<RoleStorySlug, Partial<Record<Chapter, (props: { said: ReactNode[] }) => ReactNode>>>> = {
+  "bnp-paribas": { "what-changed": SteelRules },
 };
 
 /** A chapter: its heading beside its own drawing, then its paragraphs or its points, each opening with its lead. */
@@ -89,16 +94,16 @@ function ChapterProse({ story, chapter, side }: { story: RoleStory; chapter: Cha
   const say = (text: string) => <Said slug={story.slug} text={text} />;
   const objects = pointObjects[story.slug]?.[chapter];
   const Held = chapterObjects[story.slug]?.[chapter];
-  const modifier = objects ? (chapter === "decisions" ? " essay__prose--decisions" : " essay__prose--line") : Held ? " essay__prose--beside" : "";
+  const Telling = tellingObjects[story.slug]?.[chapter];
+  const told = (paragraphs ?? []).map((paragraph, index) => shortened(paragraph, brief?.paragraphs?.[index], say));
+  const modifier = objects ? (chapter === "decisions" ? " essay__prose--decisions" : " essay__prose--line") : Held ? " essay__prose--beside" : Telling ? " essay__prose--told" : "";
   return (
     <section className={`essay__prose essay__prose--${side}${modifier}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
       <SectionHeading id={`${chapter}-heading`} mark={chapterMarks[story.slug][chapter]}>
         {roleStorySectionLabels[chapter]}
       </SectionHeading>
       {brief?.lead && <p className="brief-short">{noticed(brief.lead)}</p>}
-      {paragraphs?.map((paragraph, index) => (
-        <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], say)}</p>
-      ))}
+      {Telling ? <Telling said={told} /> : told.map((words, index) => <p key={index}>{words}</p>)}
       {Held && <Held />}
       {points && (
         <ul>
@@ -154,20 +159,20 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
             <p className="story-open__lede">
               <Brief short={glance.lede} />
             </p>
-            <dl className="results">
-              {glance.results.map(({ value, label }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           {/* Each story opens on its homepage object. */}
           {story.slug === "bnp-paribas" && <StorySheet />}
           {story.slug === "joveen" && <StoryLightbox />}
           {story.slug === "optegra" && <StoryLens />}
         </header>
+        <dl className="results">
+          {glance.results.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="essay">
           {pages[story.slug].map((step, index) => ("chapter" in step ? <ChapterProse key={step.chapter} story={story} chapter={step.chapter} side={step.side} /> : <step.scene key={index} />))}
         </div>

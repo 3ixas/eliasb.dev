@@ -13,7 +13,7 @@
 // Since Close-out (Take D 13) every surface is on, with nothing left `without`, and verify-copy.mjs holds it there.
 import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../src/content/projects.ts";
 import { ageText, argusPositions, argusProvenanceCopy, convertedAt, pricedAt } from "../src/content/stretch/argus-provenance.ts";
-import { objectName, receiptCopy } from "../src/content/stretch/finds.ts";
+import { objectName } from "../src/content/stretch/finds.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { caseStudies } from "../src/content/stretch/case-studies.ts";
 import { caseStudyCopy, caseStudySectionLabels } from "../src/content/stretch/case-study.ts";
@@ -33,14 +33,14 @@ import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories
 import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
 import { roleStoryScenes } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
-import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
+import { notFound, sayHello, siteCopy, thingsIMake, visitorPass, workArchive } from "../src/content/stretch/site-copy.ts";
 import { passBackNote, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { workObjects } from "../src/content/stretch/work-picture-facts.ts";
 import { caseStudyLink, thingsPictures } from "../src/content/stretch/things-pictures.ts";
 import { thresholdLinkCopy, thresholdLinkParts, thresholdStart } from "../src/content/stretch/threshold-link.ts";
 import { storyLink, workPictures } from "../src/content/stretch/work-pictures.ts";
 
-const { titleHome, description, menu, header, greeting } = siteCopy;
+const { titleHome, description, menu, header } = siteCopy;
 const menuLabel = (id) => menu.find((item) => item.id === id).label;
 const workSlugs = Object.keys(workObjects);
 // The words of the simulation that Work's BNP Paribas picture shows; its heading, caption and controls are the Role story's.
@@ -59,7 +59,7 @@ const llms = llmsTxt();
 const index = homepageMarkdown();
 // The Role stories as their pages show them: each story's opening and chapters, and its figures' words (its images'
 // addresses and sizes, and its measures' amounts, are data); the scenes' words, less the phrases the finds sit on, which
-// are the story's own words (roleStorySceneProblems holds them); the simulation and the flag the story shares with Work.
+// are the story's own words (roleStorySceneProblems holds them); the simulation the story shares with Work.
 const stories = roleStorySlugs.map((slug) => roleStories[slug]);
 const figureWords = (figure) => {
   if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state, figure.caption];
@@ -71,7 +71,7 @@ const figureWords = (figure) => {
 const storyWords = stories.map(({ employer, role, dates, setting, sections, figures }) => ({ employer, role, dates, setting, sections, figures: Object.values(figures ?? {}).flatMap(figureWords) }));
 const { "bnp-paribas": bnpScenes, joveen: joveenScenes, optegra: optegraScenes } = roleStoryScenes;
 const sceneWords = {
-  bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said, won: bnpScenes.won },
+  bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said },
   joveen: { object: joveenScenes.object, strata: joveenScenes.strata, back: joveenScenes.back },
   optegra: { object: optegraScenes.object, back: optegraScenes.back.keys.map(({ text }) => text), description: optegraScenes.back.description },
 };
@@ -134,10 +134,10 @@ export const copySurfaces = {
   // Close-out: a picture that opens large, its name and its open view's.
   "Site-wide": {
     on: true,
-    modules: { titleHome, description, menu, header, greeting, notFound, larger: siteCopy.larger },
+    modules: { titleHome, description, menu, header, notFound, larger: siteCopy.larger },
     built: [
       siteCopy.title("{Page}"),
-      header.londonTime("{14:28}"),
+      siteCopy.londonTime("{14:28}"),
       siteCopy.newTab("{host label}"),
       siteCopy.larger.name("{its description}"),
       passName("bnp-paribas"),
@@ -157,8 +157,9 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/site-header.tsx",
-      "src/components/site/site-greeting.tsx",
-      "src/components/site/greeting-scene.tsx",
+      "src/components/site/site-foot.tsx",
+      "src/components/site/skyline.tsx",
+      "src/components/site/london.tsx",
       "src/components/site/eclipse-toggle.tsx",
       "src/components/parts/staff-pass.tsx",
       "src/components/parts/pass-back.tsx",
@@ -223,7 +224,6 @@ export const copySurfaces = {
     modules: {
       headed: { heading: headed.heading, line: headed.line, intro: headed.intro, towards: headed.towards.map(({ aim, rest }) => `**${aim}**${rest}`) },
       habits: habits.map(({ habit, note }) => [habit, note]),
-      flag: howIWork.flag,
       pencil: howIWork.pencil.name,
     },
     built: [
@@ -235,7 +235,6 @@ export const copySurfaces = {
       "src/components/site/headed-scene.tsx",
       "src/components/site/habit-notes.tsx",
       "src/components/site/habit-pencil.tsx",
-      "src/components/site/how-flag-switch.tsx",
     ],
   },
   // Take D 6: the running photo and the week, the book and the film, this week in history and the GitHub year. The
@@ -266,9 +265,9 @@ export const copySurfaces = {
   },
   Receipt: {
     on: true,
-    modules: { seed: receiptCopy.seed },
-    built: [receiptCopy.visit, receiptCopy.priced("{0}"), receiptCopy.flags("{0}")],
-    files: ["src/components/site/guest-pass.tsx"],
+    modules: { title: visitorPass.title, you: visitorPass.you, unknown: visitorPass.unknown },
+    built: [visitorPass.nth("{1,204th}"), visitorPass.dates("{Dec 2026}"), visitorPass.name(visitorPass.nth("{1,204th}")), visitorPass.name(visitorPass.unknown)],
+    files: ["src/components/site/guest-pass.tsx", "src/components/site/guest-pass-slot.tsx"],
   },
   "Say hello": {
     on: true,

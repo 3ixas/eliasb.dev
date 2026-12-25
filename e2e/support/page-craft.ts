@@ -37,7 +37,7 @@ const frames = [
   [".crop, .crop__in", "an enlarged piece of a page on the archive, cut to its own edges"],
   [".field", "a framed picture on a long-form page"],
   [".lb__pane", "the lightbox's glass: the films are lit only where they pass over it"],
-  [".pass__card, .visitor__face, .guest__glare", "a pass holds its photo and light inside its card"],
+  [".pass__card, .visitor__face", "a pass holds its photo and light inside its card"],
   [".next-panel", "the next page's panel holds its colour inside its corners"],
   [".story-open__meta, .dot-line", "a line of parts hides the dot that would start a line"],
 ] as const;
@@ -51,7 +51,7 @@ const layered = [
 /** Parts that must keep clear of the words beside them, and by how many pixels. A pair is only read where both are shown side by side. */
 const clearances = [
   { route: "/work/joveen", words: ".story-open__lede", part: ".lb__curl", gap: 24 },
-  { route: "/work/joveen", words: ".story-open .results", part: ".lb__curl", gap: 24 },
+  { route: "/work/joveen", words: ".results", part: ".lb__curl", gap: 24 },
   { route: "/things-i-make/threshold", words: ".ja__where, .ja__big", part: ".gj__tag", gap: 16 },
 ] as const;
 
@@ -248,18 +248,3 @@ export const typedDots = (page: Page) =>
       .map((element) => `"${element.textContent!.trim().slice(0, 50)}" has a dot typed in it; use DotLine.`),
   );
 
-/** The footer's rows: the first thing on each hangs no more than 6 px off the page's edge, and the gaps along it are the same. */
-export const unevenFoot = (page: Page) =>
-  page.evaluate(() => {
-    const edge = document.querySelector(".site-header__name")!.getBoundingClientRect().left;
-    const drawing = document.querySelector(".site-foot .greeting svg")!.getBoundingClientRect();
-    const words = document.querySelector(".site-foot .greeting__words")!.getBoundingClientRect();
-    const links = [...document.querySelectorAll(".site-foot a")].map((link) => link.getBoundingClientRect());
-    const row = [words, ...links].filter((box) => Math.abs(box.top + box.height / 2 - (links[0].top + links[0].height / 2)) < 12);
-    const gaps = row.slice(1).map((box, index) => Math.round(box.left - row[index].right));
-    const problems: string[] = [];
-    if (new Set(gaps).size > 1) problems.push(`The gaps along the foot are ${gaps.join(", ")} px.`);
-    if (words.left - drawing.right > 12) problems.push(`The greeting's words are ${Math.round(words.left - drawing.right)} px from its drawing.`);
-    if (Math.abs(drawing.left - edge) > 6) problems.push(`The greeting's drawing is ${Math.round(drawing.left - edge)} px off the page's edge.`);
-    return problems;
-  });

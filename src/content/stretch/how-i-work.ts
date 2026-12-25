@@ -39,15 +39,8 @@ export const howIWork = {
     proof:
       "I learned this in marketing. At Optegra, split tests and analytics dashboards showed which changes brought in consultations, and conversion rose by 15%.",
   },
-  /** The flag on Ship it's note: named by the new path, described by the note's "defaults to off", read when switched (D2, S10). */
-  flag: {
-    off: "Off",
-    on: "On",
-    currentPath: "Today’s path",
-    newPath: "New cached path",
-    describedBy: "defaults to off",
-    said: { on: "New path on. Requests are served from the cache.", off: "New path off. Live pricing on today’s path." },
-  },
+  /** What the BNP Paribas story's flag says as it is switched (D2, S10). */
+  flag: { said: { on: "New path on. Requests are served from the cache.", off: "New path off. Live pricing on today’s path." } },
   /** The PRD link under what the pencil writes, to the PRD on Threshold's case study; its date is the case study's. */
   prd: { title: "Threshold’s PRD", href: "/things-i-make/threshold#written-down-first" },
   /** The pencil on Write it down first: a find that writes out the first line Threshold's PRD put down. */

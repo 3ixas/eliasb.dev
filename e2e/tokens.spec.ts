@@ -147,8 +147,8 @@ test.describe("Text", () => {
   });
 });
 
-// DESIGN.md: --sun is the greeting's amber and nothing else, an illustration colour and never an interface colour.
-test("--sun is read only by the lamp's bulb and pool", () => {
+// DESIGN.md: --sun is the lit windows' amber at the end of the page and nothing else, an illustration colour and never an interface colour.
+test("--sun is read only by the lit windows", () => {
   const readers: string[] = [];
   for (const file of readdirSync("src/app").filter((name) => name.endsWith(".css"))) {
     let selector = "";
@@ -157,5 +157,5 @@ test("--sun is read only by the lamp's bulb and pool", () => {
       if (line.includes("var(--sun)")) readers.push(`${file} ${selector}`);
     }
   }
-  expect(readers.sort()).toEqual(["shell.css .scene__lit", "shell.css .scene__pool"]);
+  expect(readers.sort()).toEqual(["calm-ground.css .skyline__lit"]);
 });

@@ -10,13 +10,3 @@ export const objectName = (subject: string, open: boolean) => (open ? `Turn back
 
 /** Both of an object's names, for the picture that holds it. */
 export const objectNames = (subject: string) => ({ look: objectName(subject, false), back: objectName(subject, true) });
-
-const visit = "This visit:";
-const priced = (count: string) => `${count} paths priced`;
-/** The visit's count, on the visitor's pass. */
-export const receiptCopy = {
-  visit,
-  priced,
-  flags: (count: string) => `${count} flags flipped`,
-  seed: "New seed",
-} as const;

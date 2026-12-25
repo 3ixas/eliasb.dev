@@ -63,6 +63,8 @@
   /* ---- The flag: the switch on its plate beside the strip it switches ---- */
 
   [data-role-story="bnp-paribas"] .fs {
+    /* The switch's share of the width: smaller than the diagram it switches. */
+    --plate: 17%;
     --slide: clamp(0, calc(var(--a, 1) / 0.4), 1);
     --rise: clamp(0, calc((var(--a, 1) - 0.12) / 0.38), 1);
     --pencil: clamp(0, calc((var(--a, 1) - 0.4) / 0.32), 1);
@@ -83,7 +85,7 @@
     min-width: 0;
   }
   [data-role-story="bnp-paribas"] .fs__plateBox {
-    flex: 0 0 calc(170 / 700 * 100%);
+    flex: 0 0 var(--plate);
   }
   [data-role-story="bnp-paribas"] .fs__stripBox {
     flex: 1 1 0;
@@ -209,22 +211,22 @@
     opacity: var(--say);
   }
   body [data-role-story="bnp-paribas"] .fs .fs__cap {
-    margin: 30px 0 0 calc(170 / 700 * 100%);
+    margin: 30px 0 0 var(--plate);
     color: var(--ink);
     font: 400 18px/1.4 var(--serif);
     opacity: var(--say);
   }
 
   @media (max-width: 719.98px) {
-    /* The plate large enough to read as a switch, the strip full width under it. */
+    /* The diagram full width, its switch a small thing over it. */
     [data-role-story="bnp-paribas"] .fs__obj {
       flex-direction: column;
       align-items: flex-start;
     }
     [data-role-story="bnp-paribas"] .fs__plateBox {
       flex: none;
-      width: 46%;
-      margin-bottom: 30px;
+      width: 27%;
+      margin-bottom: 28px;
     }
     [data-role-story="bnp-paribas"] .fs__stripBox {
       flex: none;
@@ -263,7 +265,7 @@
     :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
       grid-column: 1 / 13;
       grid-template-columns: subgrid;
-      gap: clamp(88px, 9vw, 128px) normal;
+      gap: var(--subject-gap) normal;
       /* The first row straight under its heading, as any section's first words are; the rows keep the board's room between them. */
       margin-top: 0;
     }
@@ -280,10 +282,10 @@
     :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > .essay__words {
       grid-column: 2 / 6;
     }
-    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > figure {
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > :not(.essay__words) {
       grid-column: 6 / 13;
     }
-    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > figure {
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > :not(.essay__words) {
       grid-column: 1 / 8;
     }
     :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > .essay__words {
@@ -311,10 +313,10 @@
   }
   @media (max-width: 1024.98px) {
     :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
-      gap: 72px;
+      gap: var(--subject-gap);
     }
-    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > figure {
-      margin-top: 32px;
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > :not(.essay__words) {
+      margin-top: var(--inside-gap);
     }
   }
 }
@@ -617,15 +619,17 @@
       --dx0: -214px;
       --dy0: 0px;
       --dx: 0px;
-      --dy: 92px;
+      --dy: 80px;
       --dx5: 0px;
-      --dy5: 120px;
+      --dy5: 100px;
       --hx: 30px;
       --hy: 0px;
-      padding-bottom: 164px;
+      padding-bottom: 134px;
     }
     [data-role-story="bnp-paribas"] .pt__tray {
       grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-block: 10px;
     }
     [data-role-story="bnp-paribas"] .pt__bay {
       flex-direction: row;
@@ -634,7 +638,7 @@
     [data-role-story="bnp-paribas"] .pt__well {
       flex: none;
       width: 72px;
-      height: 82px;
+      height: 72px;
       aspect-ratio: auto;
     }
     [data-role-story="bnp-paribas"] .pt__pull {
@@ -648,6 +652,17 @@
     }
     [data-role-story="bnp-paribas"] .pt__slip {
       width: 68px;
+    }
+  }
+  @media screen and (max-width: 719.98px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    [data-role-story="bnp-paribas"] .pt {
+      position: sticky;
+      top: max(12px, calc((100svh - 610px) / 2));
+    }
+    [data-role-story="bnp-paribas"] .pt__stay::after {
+      display: block;
+      height: 80svh;
+      content: "";
     }
   }
   @media (forced-colors: active) {
@@ -777,7 +792,7 @@
   [data-role-story="bnp-paribas"] .mr__obj {
     --p: var(--a, 1);
     display: grid;
-    gap: 44px;
+    gap: calc(var(--subject-gap) * 0.75);
   }
   [data-role-story="bnp-paribas"] .mr__obj[data-run] {
     --p: var(--run);
@@ -790,19 +805,16 @@
     --go-b: calc(var(--b) * (2 - var(--b)));
     --go-f: calc(var(--f) * (2 - var(--f)));
   }
+  /* The sentence its rule measures. */
   body [data-role-story="bnp-paribas"] .mr .mr__what {
-    margin: 0 0 10px;
-    color: var(--ink);
-    font: 500 18px/1.35 var(--serif);
-  }
-  [data-role-story="bnp-paribas"] .mr__when {
-    color: var(--muted);
-    font: 400 13px/1.4 var(--sans);
+    margin: 0 0 var(--inside-gap);
+    text-wrap: pretty;
   }
   body [data-role-story="bnp-paribas"] .mr .mr__say {
     display: flex;
     justify-content: space-between;
     gap: 10px;
+    max-width: none;
     margin: 0;
     color: var(--muted);
     font: 400 14.5px/1.4 var(--sans);
@@ -924,24 +936,17 @@
     font: 400 13px/1.4 var(--sans);
   }
   @media (min-width: 1025px) {
-    [data-role-story="bnp-paribas"] #what-changed.essay__prose--beside {
+    [data-role-story="bnp-paribas"] #what-changed.essay__prose--told {
+      grid-column: 2 / 13;
+    }
+    [data-role-story="bnp-paribas"] .mr__row {
       display: grid;
-      grid-column: 1 / 13;
-      grid-template-columns: subgrid;
-      align-content: start;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      column-gap: 72px;
+      align-items: center;
     }
-    [data-role-story="bnp-paribas"] #what-changed.essay__prose--beside > * {
-      grid-column: 2 / 7;
-    }
-    [data-role-story="bnp-paribas"] #what-changed.essay__prose--beside > .mr {
-      grid-row: 1 / span 4;
-      grid-column: 8 / 13;
-      align-self: center;
-    }
-  }
-  @media (max-width: 1024.98px) {
-    [data-role-story="bnp-paribas"] .mr {
-      margin-top: 40px;
+    [data-role-story="bnp-paribas"] .mr :is(.mr__again, .mr__cap) {
+      margin-left: calc((100% - 72px) * 0.4 + 72px);
     }
   }
   @media (max-width: 719.98px) {

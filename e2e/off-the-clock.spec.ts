@@ -39,6 +39,28 @@ test.describe("Off the clock: on the homepage", () => {
   });
 });
 
+test.describe("Off the clock: the book and the ticket play when pressed", () => {
+  test("a press opens the book and flicks the ticket, stays on the page, and settles", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await still(page);
+    for (const name of ["book", "ticket"] as const) {
+      const thing = item(page, name).locator(".still__thing");
+      await thing.scrollIntoViewIfNeeded();
+      await item(page, name).locator("button.still__press").click();
+      await expect(thing).toHaveAttribute("data-playing", "");
+      await expect(thing).not.toHaveAttribute("data-playing", { timeout: 8000 });
+    }
+    expect(page.url()).toContain("/fixtures/still-life");
+  });
+
+  test("with reduced motion a press moves nothing, and the title is still the link", async ({ page }) => {
+    await still(page);
+    await item(page, "book").locator("button.still__press").click();
+    await expect(item(page, "book").locator(".still__thing")).not.toHaveAttribute("data-playing");
+    await expect(item(page, "book").getByRole("link")).toHaveCount(1);
+  });
+});
+
 test.describe("Off the clock: the training week", () => {
   test("today is marked and chosen, and the heading is today's workout", async ({ page }) => {
     await still(page);

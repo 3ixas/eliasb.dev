@@ -32,7 +32,7 @@ const ringExceptions = [
  */
 const motionTransitions = [
   ['.theme-control svg', 'the Eclipse turns a little under a hovering pointer'],
-  ['.scene__moon', 'the late scene arrives'],
+  ['.skyline__lit', 'London\'s windows come on a few at a time as night falls at the end of the page'],
   ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],
   ['.pass__sheen', 'a staff pass catches the light'],
@@ -42,7 +42,6 @@ const motionTransitions = [
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
   [':root[data-theme-changing]', 'the theme changes'],
   ['.section-heading__mark::after', "the current section's cobalt line draws under its heading (DESIGN.md \"Section headings\")"],
-  ['.guest__side', "the visitor's pass turns over on its strap"],
   ['.copy-button__room', 'Copy rolls up and Copied rolls in under it, as on a departure board'],
   ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],

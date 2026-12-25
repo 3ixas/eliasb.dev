@@ -15,16 +15,14 @@ type Glance<Section extends string> = { lede: string; sections: Partial<Record<S
 /** A result: its figure, and what it is of. */
 export type Result = { value: string; label: string };
 
-/** The homepage's words: the line under the opening's, each job's result in a line, and the one
- * habit whose note is long. */
+/** The homepage's words: the line under the opening's, and each job in a line: BNP Paribas's says what its sheet is drawing, the other two what they changed. */
 export const homeGlance = {
   support: "I started coding in early 2024. **Now I’m the team’s only C# engineer.**",
   results: {
-    "bnp-paribas": "Cut a 30–40 minute data load to under 5",
+    "bnp-paribas": "I work on the engines that price trades by simulating what markets could do",
     joveen: "Cut a key API from 520 ms to 230 ms",
     optegra: "Took the Core Web Vitals pass rate from 62% to 88%",
   },
-  ship: { before: "The new path into live pricing sits behind a flag that ", after: "." },
 } as const;
 
 /** What the line under BNP Paribas's problems says for itself; its other words are the story's (price-line.tsx). */
@@ -54,7 +52,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
       },
       decisions: {
         points: [
-          "It touched live pricing, so the new path sits behind a feature flag that defaults to off, with an end-to-end test nobody had asked for.",
+          "Live pricing relied on a file that was no longer reliably there. I built a path that doesn’t need it, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for.",
           "The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation.",
           "Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead.",
         ],

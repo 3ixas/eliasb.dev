@@ -30,7 +30,7 @@
     --year-2: #5fcf98;
     --year-3: #1fae70;
     --year-4: #00804f;
-    /* The greeting's sun: an illustration colour, never an interface colour (DESIGN.md "Colour"). */
+    /* The lit windows at the end of the page: an illustration colour, never an interface colour (DESIGN.md "Colour"). */
     --sun: #e39a2d;
     /* 1 in the dark theme and 0 in the light one, for what cannot take a colour (the Eclipse icon). Not registered, so it flips at once. */
     --dark: 0;

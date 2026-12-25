@@ -95,6 +95,10 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
     }
+    /* Its cord rises out of the box, clear of the words over it. */
+    [data-role-story="joveen"] .story-lb {
+      padding-top: 48px;
+    }
   }
 
   /* ---- The role: the cutaway, beside its words ---- */

@@ -196,6 +196,10 @@
     color: var(--path-soft);
     font: 400 var(--type-note) / 1.3 var(--sans);
     text-decoration: none;
+    /* A thumb that rests on a row while it is read then swipes: iOS would lift the link to drag or preview it, and the
+       page would not scroll. */
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
   }
   .path__pin:not([data-still]) .path__rows:not([data-ready]) {
     pointer-events: none;
@@ -208,6 +212,8 @@
     box-shadow: 0 0 0 1px var(--hair);
     object-fit: cover;
     object-position: 0 0;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
   }
   .path__rows i {
     display: grid;
@@ -347,6 +353,7 @@
   :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__now {
     display: grid;
     gap: 32px;
+    margin-top: var(--subject-gap);
   }
   :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__mark {
     opacity: 1;

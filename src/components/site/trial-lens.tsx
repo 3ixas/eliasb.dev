@@ -2,7 +2,8 @@
 
 import { lensArt as art } from "@/components/site/trial-lens-parts";
 import { ahead } from "@/components/parts/ahead";
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { HAND_HELD, handlePresses } from "@/components/parts/press";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
 import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
@@ -29,8 +30,6 @@ import {
   type Stop,
 } from "@/components/site/trial-lens-state";
 
-/** A press that moves less than this, in px, is a press. */
-const PRESS = 5;
 /** How far back the lever's speed is taken from, in ms. */
 const SPEED_MS = 80;
 /** How far an arrow key moves the glass, in mm, and with Shift. */
@@ -52,8 +51,7 @@ type Rates = Record<Stop, { rate: number; words: string }>;
  * Optegra's trial lens over its print (calm climb, crafted objects): the print lies out of focus, and the page shows
  * through the glass larger, bent at its edge. The lens comes together as the page scrolls (trial-lens-build.ts); then the
  * glass slides anywhere on the print, under a hand or the arrow keys, and its lever swings between the two rates, the
- * page soft under it at the first and sharp at the second. A finger that sets off up or down scrolls the page instead,
- * and a press on the print is the picture's, which turns over.
+ * page soft under it at the first and sharp at the second. A swipe up or down it scrolls the page (press.ts), and a press on the print is the picture's, which turns over.
  *
  * The print is painted once, and the page at five steps from soft to sharp (lens-ink.ts). Moving the glass writes one
  * transform and draws what it passes over; the lever turns its own parts and brings each step in over the last.
@@ -290,64 +288,67 @@ export function TrialLens({
 
   /* ---- The hand: on the glass, which slides, or on the lever, which swings ---- */
 
-  const gripped = useRef<{ x: number; y: number; on: "glass" | "lever"; from: number; at: { x: number; y: number }; pulling: boolean; trail: { swing: number; t: number }[] } | null>(null);
-  /** Where a point stands round the lens, in swings of the lever. */
-  const round = (event: PointerEvent) => {
-    const { left, top, width } = object.current!.querySelector(".tl__grip")!.getBoundingClientRect();
-    return (Math.atan2(event.clientX - left - width / 2, top + width / 2 - event.clientY) * 180) / Math.PI / lever.swing;
-  };
-  const hold = (event: PointerEvent<HTMLElement>) => {
-    if (event.button !== 0) return;
-    const on = event.currentTarget.classList.contains("tl__tab") ? "lever" : "glass";
-    gripped.current = { x: event.clientX, y: event.clientY, on, from: round(event), at: { x: lens.current.x, y: lens.current.y }, pulling: false, trail: [] };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-  const drag = (event: PointerEvent<HTMLElement>) => {
-    const grip = gripped.current;
-    if (!grip) return;
-    const across = event.clientX - grip.x;
-    const down = event.clientY - grip.y;
-    if (!grip.pulling) {
-      if (Math.hypot(across, down) < PRESS) return;
-      // A finger that sets off up or down has the page (touch-action: pan-y); its first move still comes here.
-      if (event.pointerType !== "mouse" && Math.abs(down) >= Math.abs(across)) {
-        gripped.current = null;
-        return;
-      }
-      grip.pulling = true;
-      build.current?.hold();
-      object.current!.setAttribute("data-held", grip.on);
-      if (grip.on === "glass") lens.current = take(lens.current);
-      else grip.from -= lens.current.swing;
-    }
-    if (grip.on === "glass") {
-      const mm = object.current!.offsetWidth / PRINT.wide;
-      lens.current = moveTo(lens.current, grip.at.x + across / mm, grip.at.y + down / mm, reach.current);
-    } else {
-      lens.current = swingTo(lens.current, round(event) - grip.from);
-      grip.trail = [...grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS), { swing: lens.current.swing, t: event.timeStamp }];
-    }
-    go.current();
-  };
-  const drop = (event: PointerEvent<HTMLElement>) => {
-    const grip = gripped.current;
-    gripped.current = null;
-    object.current!.removeAttribute("data-held");
-    if (!grip) return;
-    if (grip.on === "glass") {
-      if (!grip.pulling) return;
-      lens.current = letGo(lens.current, reach.current);
-    } else if (grip.pulling) {
-      const [first] = grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS);
-      const span = first ? (event.timeStamp - first.t) / 1000 : 0;
-      lens.current = letSwing(lens.current, span > 0.008 ? (lens.current.swing - first.swing) / span : 0);
-      // A press on the lever is enough to throw it over; one that became a scroll is not.
-    } else if (event.type === "pointerup") {
-      build.current?.hold();
-      lens.current = flip(lens.current);
-    } else return;
-    go.current();
-  };
+  const across = lever.swing;
+  useEffect(() => {
+    const here = object.current!;
+    const [grip, tab] = [".tl__grip", ".tl__tab"].map((name) => here.querySelector<HTMLElement>(name)!);
+    /** Where a point stands round the lens, in swings of the lever. */
+    const round = (x: number, y: number) => {
+      const { left, top, width } = grip.getBoundingClientRect();
+      return (Math.atan2(x - left - width / 2, top + width / 2 - y) * 180) / Math.PI / across;
+    };
+    let onGlass = true;
+    let at = { x: 0, y: 0 };
+    let from = 0;
+    let trail: { swing: number; t: number }[] = [];
+    const recent = () => trail.filter(({ t }) => performance.now() - t < SPEED_MS);
+    const presses = handlePresses(
+      [grip, tab],
+      () => grip.offsetWidth,
+      {
+        begin: ({ target }) => {
+          onGlass = target === grip;
+        },
+        // A finger that has rested on the glass has it: it comes up off the print, so the hand knows.
+        rest: () => onGlass && here.setAttribute("data-held", "glass"),
+        hold: ({ x, y }) => {
+          build.current?.hold();
+          here.setAttribute("data-held", onGlass ? "glass" : "lever");
+          at = { x: lens.current.x, y: lens.current.y };
+          from = round(x, y) - lens.current.swing;
+          trail = [];
+          if (onGlass) lens.current = take(lens.current);
+        },
+        move: ({ dx, dy }, x, y) => {
+          if (onGlass) {
+            const mm = here.offsetWidth / PRINT.wide;
+            lens.current = moveTo(lens.current, at.x + dx / mm, at.y + dy / mm, reach.current);
+          } else {
+            lens.current = swingTo(lens.current, round(x, y) - from);
+            trail = [...recent(), { swing: lens.current.swing, t: performance.now() }];
+          }
+          go.current();
+        },
+        // A press on the lever is enough to throw it over.
+        tap: () => {
+          here.removeAttribute("data-held");
+          if (onGlass) return;
+          build.current?.hold();
+          lens.current = flip(lens.current);
+          go.current();
+        },
+        release: () => {
+          here.removeAttribute("data-held");
+          const [first] = recent();
+          const span = first ? (performance.now() - first.t) / 1000 : 0;
+          lens.current = onGlass ? letGo(lens.current, reach.current) : letSwing(lens.current, span > 0.008 ? (lens.current.swing - first.swing) / span : 0);
+          go.current();
+        },
+      },
+      HAND_HELD,
+    );
+    return () => presses.dispose();
+  }, [across]);
   // The glass and the lever are worked, not pressed: only the print turns the picture over.
   const keep = (event: MouseEvent) => event.stopPropagation();
   const nudge = (event: KeyboardEvent) => {
@@ -367,7 +368,6 @@ export function TrialLens({
     lens.current = over ? flip(lens.current) : setStop(lens.current, to);
     go.current();
   };
-  const hand = { onPointerDown: hold, onPointerMove: drag, onPointerUp: drop, onPointerCancel: drop, onClick: keep };
   return (
     <div ref={object} className="tl tl--front">
       <div className="tl__paper" id="optegra-print" role="img" aria-label={described}>
@@ -399,7 +399,7 @@ export function TrialLens({
             </div>
           </div>
         </div>
-        <button type="button" className="tl__grip" aria-label={subject} aria-describedby="optegra-print" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" {...hand} onKeyDown={nudge} />
+        <button type="button" className="tl__grip" aria-label={subject} aria-describedby="optegra-print" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" onClick={keep} onKeyDown={nudge} />
         <div className="tl__reach" data-swing="" style={{ transform: `rotate(${lever.after}deg)` }}>
           <div
             className="tl__tab"
@@ -410,7 +410,7 @@ export function TrialLens({
             aria-valuemax={rates.after.rate}
             aria-valuenow={rates[stop].rate}
             aria-valuetext={rates[stop].words}
-            {...hand}
+            onClick={keep}
             onKeyDown={send}
           />
         </div>

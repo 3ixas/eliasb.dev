@@ -524,7 +524,7 @@
   }
   .tl .entry,
   .yr__row {
-    margin-bottom: clamp(88px, 9vw, 132px);
+    margin-bottom: var(--subject-gap);
   }
   /* A year's last project closes it with less air, and the last year's with none. */
   .tl .yr > :last-child {
@@ -847,7 +847,7 @@
       margin-right: var(--lane);
     }
     .tl .entry {
-      margin-bottom: 96px;
+      margin-bottom: var(--subject-gap);
     }
     .tl .yr > .yr__row:last-child > :last-child {
       margin-bottom: clamp(48px, 5vw, 72px);
@@ -870,9 +870,6 @@
       align-self: flex-end;
       padding: 10px 0 0 16px;
       border-radius: 20px 0 0;
-    }
-    .tl .entry {
-      margin-bottom: 80px;
     }
     .yr__head {
       padding: 12px 0 34px;

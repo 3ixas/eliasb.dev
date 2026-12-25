@@ -6,13 +6,17 @@
 
 @layer calm {
   body .say-hello {
-    overflow: clip visible;
-    padding-bottom: clamp(64px, 8vw, 112px);
+    /* The page's last panel: a step off the page, edge to edge, so the page has an end, and the pass something to hang from. */
+    margin-top: var(--section-gap);
+    padding-block: 0;
     border-top: 0;
-    background: none;
+    background: light-dark(#ecebe6, #17171a);
   }
   body .say-hello__inner {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: calc(var(--section-gap) * 0.75);
   }
   body .say-hello__scene {
     display: grid;
@@ -131,8 +135,7 @@
   body .say-hello__arrow::before {
     content: " ";
   }
-  body .say-hello__word,
-  body .guest__seed {
+  body .say-hello__word {
     position: relative;
     color: var(--ink);
     font: 500 var(--type-ui) / 1.5 var(--sans);
@@ -141,7 +144,7 @@
     opacity: 1;
   }
   /* The same stroke of a pen that every link on the ground has (calm-ground.css). */
-  body :is(.say-hello__word, .guest__seed)::after {
+  body .say-hello__word::after {
     content: "";
     position: absolute;
     right: -2px;
@@ -165,20 +168,17 @@
     body .say-hello__thing:hover .say-hello__word {
       color: var(--ink);
     }
-    body .say-hello__thing:hover .say-hello__word::after,
-    body .guest__seed:hover::after {
+    body .say-hello__thing:hover .say-hello__word::after {
       height: 0.675em;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    body .say-hello__thing:focus-visible .say-hello__word::after,
-    body .guest__seed:focus-visible::after {
+    body .say-hello__thing:focus-visible .say-hello__word::after {
       animation: pen-again 0.46s var(--out);
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    body .say-hello__thing:hover .say-hello__word::after,
-    body .guest__seed:hover::after {
+    body .say-hello__thing:hover .say-hello__word::after {
       animation: pen-again 0.46s var(--out);
     }
   }
@@ -208,16 +208,10 @@
   /* The words stand level with the card, and the address takes what the pass leaves it. */
   @media (min-width: 721px) {
     body .say-hello[data-pass=""] .say-hello__inner {
-      position: relative;
-      min-height: 690px;
-    }
-    body .say-hello[data-pass=""] .say-hello__scene {
-      position: absolute;
-      top: 300px;
+      padding-top: 196px;
     }
     body .say-hello[data-pass=""] .say-hello__address {
-      margin-block: 0 22px;
-      --whole: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter) - var(--guest-in) - 284px - 40px) / 11.5);
+      --whole: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter) - var(--guest-in) - 264px - 48px) / 11.5);
     }
     body .say-hello[data-pass] {
       --guest-in: clamp(0px, (100vw - 760px) * 0.12, 64px);
@@ -233,21 +227,17 @@
     }
   }
   @media (max-width: 720px) {
-    body .say-hello[data-pass=""] {
-      padding-bottom: 96px;
-    }
-    /* The pass's New seed hangs under the card: the foot keeps a gap from it. */
-    body .say-hello[data-pass=""] .site-foot {
-      margin-top: 88px;
+    body .say-hello[data-pass=""] .say-hello__inner {
+      padding-top: 0;
     }
   }
 
   @media (forced-colors: active) {
-    body :is(.say-hello__word, .guest__seed) {
+    body .say-hello__word {
       text-decoration: underline;
       text-underline-offset: 4px;
     }
-    body :is(.say-hello__word, .guest__seed)::after {
+    body .say-hello__word::after {
       content: none;
     }
   }

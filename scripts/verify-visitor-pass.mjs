@@ -1,122 +1,15 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { arriving, atRest, bars, hanging, held, swung } from "../src/components/site/guest-pass-state.ts";
-import { createSignature, inHand, LINE } from "../src/components/site/signature-state.ts";
 import { counted, ordinal } from "../src/components/site/visitor-number.ts";
 import { addVisitor, countKey, fromThisSite, isRobot } from "../src/integrations/visitors.ts";
 
-// The visitor's own pass: which visitor, the name on its line, how it swings, and the one number that counts them.
+// The visitor's own pass: which visitor, and the one number that counts them.
 
 /* ---- Which visitor ---- */
 
 for (const [number, said] of [[1, "1st"], [2, "2nd"], [3, "3rd"], [4, "4th"], [10, "10th"], [11, "11th"], [12, "12th"], [13, "13th"], [21, "21st"], [22, "22nd"], [101, "101st"], [111, "111th"], [113, "113th"], [1000, "1,000th"], [1204, "1,204th"], [1234567, "1,234,567th"]]) assert.equal(ordinal(number), said);
 for (const value of [1, 1204]) assert.equal(counted(value), value);
 for (const value of [0, -1, 1.5, NaN, Infinity, "12", "", null, undefined, {}, [3], 2 ** 60]) assert.equal(counted(value), null, `${value} is no count`);
-
-/* ---- The name on the line ---- */
-
-const signature = createSignature();
-assert.equal(signature.signed, false);
-assert.equal(signature.kept(), null, "nothing written, nothing kept");
-signature.begin(30, 50, 0);
-for (let k = 1; k <= 20; k += 1) signature.move(30 + k * 6, 50 - Math.sin(k) * 10, k * 4);
-const quick = signature.strokes()[0].at(-1)[2];
-signature.end();
-signature.begin(30, 30, 1000);
-for (let k = 1; k <= 20; k += 1) signature.move(30 + k, 30 + k, 1000 + k * 40);
-const slow = signature.strokes()[1].at(-1)[2];
-assert.ok(slow > quick + 0.5, "a slow pen leaves a wide line and a quick one a thin line");
-for (let k = 0; k < 40; k += 1) signature.rest(2000 + k);
-assert.ok(signature.strokes()[1].at(-1)[2] > slow, "and where it rests the ink pools");
-assert.ok(signature.strokes()[1].at(-1)[2] < 2.4, "but not for ever");
-assert.equal(signature.writing, signature.strokes()[1], "a stroke is not finished until the pen is lifted");
-signature.end();
-assert.equal(signature.writing, null);
-
-// A finger on its way up the page leaves nothing; a tall letter does.
-signature.begin(100, 10, 3000);
-for (let k = 1; k <= 20; k += 1) signature.move(100 + k * 0.5, 10 - k * 8, 3000 + k * 8);
-signature.end();
-assert.equal(signature.strokes().length, 2);
-signature.begin(100, 60, 4000);
-for (let k = 1; k <= 20; k += 1) signature.move(100, 60 - k * 2.4, 4000 + k * 8);
-signature.end();
-assert.equal(signature.strokes().length, 3);
-
-// Kept, and brought back dry and the same.
-signature.type("Ada", 5000);
-const back = createSignature(signature.kept());
-assert.equal(back.kept(), signature.kept());
-assert.equal(back.typed, "Ada");
-assert.equal(back.strokes().length, signature.strokes().length);
-assert.ok(back.strokes().flat().every(([, , , at]) => at < 0), "and nothing is written again");
-for (const broken of ["", "{", "null", "7", "[]", "{}", '{"strokes":[[["a",1,2]]]}', '{"strokes":[[]],"typed":4}', '{"strokes":[[[1,2]]]}']) assert.equal(createSignature(broken).signed, false, `${broken} is no signature`);
-
-// Typed, it is written letter by letter, each after the last, inside the line.
-const typed = createSignature();
-assert.equal(typed.type("Ada Byron", 100), "Ada Byron");
-const strokes = typed.strokes();
-assert.ok(strokes.length >= 8);
-strokes.slice(1).forEach((stroke, k) => assert.ok(stroke[0][3] >= strokes[k].at(-1)[3], "one stroke after another"));
-const first = strokes[0];
-typed.type("Ada Byro", 9000);
-assert.equal(typed.strokes()[0], first, "what is already written stays as it was");
-typed.type("Ada Byrne", 9100);
-assert.equal(typed.typed, "Ada Byrne");
-for (const name of ["Bartholomew Featherstone", "An extraordinarily long name that goes on and on and on"]) {
-  const long = createSignature();
-  const kept = long.type(name, 0, true);
-  assert.ok(name.startsWith(kept) && kept.length >= 24, `${name} is written smaller (${kept})`);
-  assert.ok(long.strokes().flat().every(([x, y, half, at]) => [x, y, half, at].every(Number.isFinite) && x < LINE.width && half > 0 && at === 0), "inside the line, and all at once with no movement");
-}
-
-// Every letter of the hand, and the ones it lacks.
-for (const ch of "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-'’.éÜñçŁ") {
-  const one = createSignature();
-  one.type(ch, 0, true);
-  assert.equal(one.typed, ch);
-  if (inHand(ch)) assert.ok(one.strokes().length > 0 && !one.print, `${ch} is written`);
-  else assert.equal(one.print?.text, ch, `${ch} is set in type`);
-}
-for (const name of ["李小龍", "محمد", "Jürgen Ångström", "Agent 47", "👩‍🚀 Ada", "𝒜da", "a\u0000b\nc", "\ud800x"]) {
-  const one = createSignature();
-  one.type(name, 0);
-  assert.ok(one.signed && createSignature(one.kept()).typed === one.typed, `${name} is kept as it was typed`);
-  assert.ok(one.strokes().flat().flat().every(Number.isFinite));
-  one.type("", 10);
-  assert.equal(one.signed, false);
-}
-assert.ok(inHand("Zoë O’Brien-Smith Jr."));
-typed.clear();
-assert.deepEqual([typed.signed, typed.typed, typed.strokes().length, typed.kept()], [false, "", 0, null]);
-
-/* ---- How it hangs ---- */
-
-for (const wide of [true, false]) {
-  assert.ok(Math.abs(arriving(0, wide)) > 0.8, "it comes in from the side");
-  assert.equal(Math.abs(arriving(1, wide)), 0, "and hangs straight");
-  let most = Infinity;
-  for (let part = 0; part < 4; part += 1) {
-    const here = Math.max(...Array.from({ length: 25 }, (_, k) => Math.abs(arriving((part + k / 25) / 4, wide))));
-    assert.ok(here < most, "less each way");
-    most = here;
-  }
-}
-let swing = { ...hanging(), angle: 0.5, give: 20 };
-let time = 0;
-let widest = 0;
-while (!atRest(swing) && time < 20) {
-  swing = swung(swing, 1 / 60, null);
-  time += 1 / 60;
-  widest = Math.max(widest, Math.abs(swing.angle));
-}
-assert.ok(time < 10 && widest < 0.51, `let go, it comes to rest (${time.toFixed(1)} s)`);
-swing = hanging();
-const hand = held(0, 200, 90);
-for (let k = 0; k < 60; k += 1) swing = swung(swing, 1 / 60, hand);
-assert.ok(Math.abs(swing.angle - hand.angle) < 0.001 && hand.angle < 0 && hand.give < 26);
-assert.equal(bars(5), bars(5));
-assert.notEqual(bars(5), bars(6));
 
 /* ---- The count ---- */
 

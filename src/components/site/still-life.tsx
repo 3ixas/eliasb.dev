@@ -3,6 +3,7 @@ import { CinemaTicket } from "@/components/site/cinema-ticket";
 import { Hand, rng } from "@/components/site/hand";
 import { Out, printedDate, Stale } from "@/components/site/off-the-clock-cells";
 import { Paperback } from "@/components/site/paperback";
+import { PressToPlay } from "@/components/site/press-to-play";
 import { RunPrint } from "@/components/site/run-print";
 import { SiteLink } from "@/components/site/site-link";
 import { StillLifeScene } from "@/components/site/deferred-objects";
@@ -19,9 +20,6 @@ import type { FilmSignal, HistorySignal, ReadingSignal } from "@/integrations/ty
  * print. Each thing takes its integration's signal as it is, live, saved or fallen back: with no book or no film there is no
  * thing, and the words say so. Styles are in still-life.css.
  */
-
-/** The thing is the same press as its words, for a pointer; the words are the link everyone else has. */
-const Press = ({ href }: { href: string }) => <a className="still__press" href={href} target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} />;
 
 /** A title this long is set smaller. */
 const LONG = 44;
@@ -61,7 +59,7 @@ function Book({ reading, now }: { reading: ReadingSignal; now: Date }) {
   return (
     <StillThing thing="book" words={<Words label={label} name={book.title} href={href} line={book.author} stale={<Stale source={sourceName} status={pinStatus("reading", reading, now)} />} />}>
       <Paperback title={book.title} author={book.author} cover={book.coverUrl ? { src: book.coverUrl, alt: coverAlt(book.title, book.author) } : null} />
-      <Press href={href} />
+      <PressToPlay />
     </StillThing>
   );
 }
@@ -101,8 +99,8 @@ function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
         />
       }
     >
-      <CinemaTicket title={film.title} day={day?.short ?? null} poster={film.posterUrl ? { src: film.posterUrl, alt: posterAlt(film.title, film.year) } : null} />
-      <Press href={film.href} />
+      <CinemaTicket title={film.title} day={day?.short ?? null} rating={film.rating} poster={film.posterUrl ? { src: film.posterUrl, alt: posterAlt(film.title, film.year) } : null} />
+      <PressToPlay />
     </StillThing>
   );
 }

@@ -15,7 +15,7 @@ declare global {
 /**
  * Lists every element a visitor would see that is faded or hidden, and every
  * hold mark left on the document. It skips what is meant to be out of sight
- * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London's time under the greeting), hidden,
+ * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London and its windows), hidden,
  * template or closed-dialog content, a scroll assembly still coming in (`data-asm-state="assembling"`), which
  * ScrollAssembly writes only once the page has hydrated, and a picture's back while it is turned away. On a fresh visit
  * with motion only the pass arrives. The path shows its captions one at a time as the page scrolls (path.spec), and a
@@ -75,8 +75,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
     test("nothing is held once the page has hydrated either", async ({ page }) => {
       await page.goto("/");
-      // The greeting names its time of day only once the browser's own clock has been read, which is when the page has hydrated.
-      await expect(page.locator("[data-greeting]")).toHaveAttribute("data-greeting", /^(morning|afternoon|evening|late)$/);
+      // London's time is said only once the browser's own clock has been read, which is when the page has hydrated.
+      await expect(page.locator(".site-foot__time")).toHaveText(/^It’s \d\d:\d\d here in London$/);
       expect(flatten([await page.evaluate(findHeld)])).toEqual([]);
     });
 

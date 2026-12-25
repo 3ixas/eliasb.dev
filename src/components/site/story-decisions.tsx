@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { MeasuresAgain, RecordsAgain, TrayAgain } from "@/components/site/story-deferred";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -281,39 +281,42 @@ function Slip() {
 /**
  * The phased workflow as a wooden tray of five roll-top bays, each with a brass label, and the work as a slip of the
  * plotter sheet. The slip passes through the bays in order; only the bay it is in stands open, and each stamps its
- * number on it. Scroll carries it, both ways; Run again carries it by hand.
+ * number on it. Scroll carries it, both ways, and on a phone the tray stands still in the window for it (`data-stay`,
+ * scroll-bake.ts); Run again carries it by hand.
  */
 export function PhaseTray() {
   return (
-    <figure className="pt" data-asm="picture" data-picture="">
-      <div className="pt__obj" data-replay="" role="img" aria-label={skip.said}>
-        <div className="pt__tray">
-          {STAGES.map((stage, i) => (
-            <div key={stage} className="pt__bay" style={style({ "--i": i + 1 })}>
-              <div className="pt__well">
-                <div className="pt__shutter">
-                  <span className="pt__pull" />
-                </div>
-              </div>
-              <span className="pt__label">
-                <b>{i + 1}</b> {stage}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="pt__slip">
-          <Slip />
-          <div className="pt__stamps">
+    <div className="pt__stay" data-stay="">
+      <figure className="pt" data-asm="picture" data-picture="">
+        <div className="pt__obj" data-replay="" role="img" aria-label={skip.said}>
+          <div className="pt__tray">
             {STAGES.map((stage, i) => (
-              <span key={stage} className="pt__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
-                <Stamp n={i + 1} />
-              </span>
+              <div key={stage} className="pt__bay" style={style({ "--i": i + 1 })}>
+                <div className="pt__well">
+                  <div className="pt__shutter">
+                    <span className="pt__pull" />
+                  </div>
+                </div>
+                <span className="pt__label">
+                  <b>{i + 1}</b> {stage}
+                </span>
+              </div>
             ))}
           </div>
+          <div className="pt__slip">
+            <Slip />
+            <div className="pt__stamps">
+              {STAGES.map((stage, i) => (
+                <span key={stage} className="pt__stamp" style={style({ "--i": i + 1, "--r": `${TILT[i]}deg` })}>
+                  <Stamp n={i + 1} />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-      <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
-    </figure>
+        <TrayAgain className="pt__again" label={`${simulationCopy.again}: ${STAGES[0]} to ${STAGES[4]}`} ms={4400} />
+      </figure>
+    </div>
   );
 }
 
@@ -344,10 +347,10 @@ function Graduations({ max, labels, big }: { max: number; labels: number[]; big?
 /**
  * What changed, measured (board 6, run 37): the pricer in working days and the data load in minutes, each on a steel
  * rule of its own, engraved to scale. A brass slide above the rule is carried by the scroll to the before value, one
- * below it to the after; 30–40 is a slide that spans its two marks, and under 5 stops at 5 with its bound cut on it.
+ * below it to the after, each under the sentence it measures; 30–40 is a slide that spans its two marks, and under 5 stops at 5 with its bound cut on it.
  * Scroll carries them both ways (`data-asm="picture"`); Run again carries them by hand; reduced motion rests them set.
  */
-export function SteelRules() {
+export function SteelRules({ said }: { said: ReactNode[] }) {
   const scale = roleStories["bnp-paribas"].figures?.["what-changed"];
   if (scale?.kind !== "scale") throw new Error('Role story "bnp-paribas": what changed should be a scale');
   return (
@@ -363,31 +366,29 @@ export function SteelRules() {
           };
           return (
             <div key={row.what} className="mr__row" style={style({ "--row": index })}>
-              <p className="mr__what">
-                {row.what}
-                {index === 1 && " "}
-                {index === 1 && <small className="mr__when">{roleStoryScenes["bnp-paribas"].won}</small>}
-              </p>
-              <p className="mr__say mr__say--before">
-                <span>{named.before.name}</span> <b>{row.before.label}</b>
-              </p>
-              <div className="mr__rule" aria-hidden="true">
-                <div className="mr__steel">
-                  <Graduations max={max} labels={labels} big={big} />
-                  <span className="mr__nums">
-                    {labels.map((n) => (
-                      <span key={n} style={style({ "--n": n / max })}>
-                        {n}
-                      </span>
-                    ))}
-                  </span>
+              <p className="mr__what">{said[index]}</p>
+              <div className="mr__measure">
+                <p className="mr__say mr__say--before">
+                  <span>{named.before.name}</span> <b>{row.before.label}</b>
+                </p>
+                <div className="mr__rule" aria-hidden="true">
+                  <div className="mr__steel">
+                    <Graduations max={max} labels={labels} big={big} />
+                    <span className="mr__nums">
+                      {labels.map((n) => (
+                        <span key={n} style={style({ "--n": n / max })}>
+                          {n}
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                  <span className={`mr__slide mr__slide--before${row.before.least !== undefined ? " mr__slide--span" : ""}`} style={slide("before")} />
+                  <span className={`mr__slide mr__slide--after${row.after.under ? " mr__slide--under" : ""}`} style={slide("after")} />
                 </div>
-                <span className={`mr__slide mr__slide--before${row.before.least !== undefined ? " mr__slide--span" : ""}`} style={slide("before")} />
-                <span className={`mr__slide mr__slide--after${row.after.under ? " mr__slide--under" : ""}`} style={slide("after")} />
+                <p className="mr__say mr__say--after">
+                  <span>{named.after.name}</span> <b>{row.after.label}</b>
+                </p>
               </div>
-              <p className="mr__say mr__say--after">
-                <span>{named.after.name}</span> <b>{row.after.label}</b>
-              </p>
             </div>
           );
         })}

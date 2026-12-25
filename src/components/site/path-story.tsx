@@ -287,8 +287,8 @@ export function PathStory() {
       <ul className="path__rows">
         {pathLines.map(({ name, row, show }) => (
           <li key={name}>
-            <Link href={row.href}>
-              {"src" in show ? <Image src={show.src} alt="" width={136} height={84} /> : <i aria-hidden="true">{show.figure}</i>}
+            <Link href={row.href} draggable={false}>
+              {"src" in show ? <Image src={show.src} alt="" width={136} height={84} draggable={false} /> : <i aria-hidden="true">{show.figure}</i>}
               <span>
                 <b>{row.title}</b> <span>{row.text}</span>
               </span>

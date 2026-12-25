@@ -42,52 +42,37 @@
     display: none;
   }
 
+  /* A story's results: a row of its own under its opening, each figure with room round it. On a phone they stand one under
+   another, the figure large and what it is of beside it. */
   .results {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 32px;
-    margin: 28px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    margin: 0 0 var(--section-gap);
   }
   .results > div {
     display: flex;
-    flex: 1 1 128px;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    max-width: 190px;
+    max-width: 280px;
   }
   .results dd {
     margin: 0;
     color: var(--ink);
-    font: 400 clamp(30px, 2.4vw, 34px) / 1.1 var(--serif);
-    letter-spacing: -0.02em;
+    font: 400 clamp(38px, 3.6vw, 52px) / 1.05 var(--serif);
+    letter-spacing: -0.03em;
     white-space: nowrap;
   }
   .results dt {
-    margin-top: 6px;
+    margin-top: 12px;
     color: var(--muted);
-    font: 400 var(--type-note) / 1.35 var(--sans);
+    font: 400 var(--type-body) / 1.45 var(--sans);
     text-wrap: pretty;
-  }
-  /* The last of these has twice the words of the others, so it takes the widest column and all three run to three lines. */
-  @media (min-width: 1200px) {
-    [data-role-story="bnp-paribas"] .results {
-      display: grid;
-      grid-template-columns: 126fr 136fr 184fr;
-      column-gap: 20px;
-    }
   }
   @media (max-width: 720px) {
     .results {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-    }
-    .results dd {
-      font-size: clamp(24px, 6.6vw, 28px);
-    }
-    .results dt {
-      font-size: var(--type-label);
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 44px;
     }
   }
 }

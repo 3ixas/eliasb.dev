@@ -143,16 +143,31 @@ function outermost(shape: Element) {
   return drawing;
 }
 
-/** The scroll a thing builds over, in px from its top reaching the foot of the screen, by the timing in assembly.ts. */
+/** The stretch of page a thing stands still in while it is built (`data-stay`), if it has one. */
+const stayOf = (thing: HTMLElement) => {
+  const stay = thing.closest<HTMLElement>("[data-stay]");
+  return stay && getComputedStyle(thing).position === "sticky" ? stay : null;
+};
+
+/**
+ * The scroll a thing builds over, in px from its top reaching the foot of the screen. A picture starts once a quarter of
+ * it is on the screen and is whole as it stands in the middle, so all of its build is seen, however tall it is.
+ */
 function rangeOf(thing: HTMLElement, kind: AssemblyKind) {
   const height = window.innerHeight;
+  const tall = thing.offsetHeight;
+  const stay = stayOf(thing);
+  if (stay) {
+    const start = Math.min(tall, height) * 0.5;
+    return { start, length: height - (parseFloat(getComputedStyle(thing).top) || 0) + (stay.offsetHeight - tall) * 0.92 - start };
+  }
   // Whatever sits too near the page's end to get there finishes at the page's foot.
   const atFoot = thing.getBoundingClientRect().top - (document.documentElement.scrollHeight - height - window.scrollY) + 8;
-  if (kind.picture)
-    return {
-      start: 0,
-      length: height - Math.min(height - 80, Math.max(height * 0.4, atFoot)),
-    };
+  if (kind.picture) {
+    const start = Math.min(tall, height) * 0.25;
+    const whole = Math.min(height * 0.96, (height + tall) / 2 + height * 0.04, height - atFoot);
+    return { start: Math.min(start, whole - 80), length: Math.max(80, whole - start) };
+  }
   const start = height * 0.06;
   return {
     start,
@@ -213,7 +228,7 @@ export function bakeAssemblies(things: readonly HTMLElement[]) {
       if (!step.done) continue;
       posing = null;
       const kind = assemblyKind(thing.dataset.asm);
-      if (step.value.length) laid.set(thing, assemble(thing, { tracks: step.value, range: () => rangeOf(thing, kind) }));
+      if (step.value.length) laid.set(thing, assemble(stayOf(thing) ?? thing, { tracks: step.value, range: () => rangeOf(thing, kind) }));
     }
     if (posing || [...waiting].some((thing) => away(thing) > 0)) queue();
   };

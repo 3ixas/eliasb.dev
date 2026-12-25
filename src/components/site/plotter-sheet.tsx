@@ -3,7 +3,6 @@
 import { sheetArt as art } from "@/components/site/plotter-parts";
 import { useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
-import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { EngineContext, grouped, readout } from "@/components/site/bnp-engine";
 import { buildSheet } from "@/components/site/plotter-sheet-build";
 import { PLOT_MS, paintEnds, paintInk, paintPins, paintShadow, paintWires, plotAgain, type Plot } from "@/components/site/sheet-ink";
@@ -64,8 +63,6 @@ export function PlotterSheet({
   const aim = useRef(sheetStart.scale);
   /** Opens the run to a scale: under a hand (`held`) at once, let go with some weight. */
   const open = useRef<(scale: number, held?: boolean) => void>(() => {});
-  /** Whether the page's own run has been counted: once, however often this is set up again. */
-  const priced = useRef(false);
 
   useEffect(() => {
     const paper = box.current;
@@ -205,10 +202,7 @@ export function PlotterSheet({
       latest.current = runAgain(openTo(latest.current, aim.current));
       shown = aim.current;
       lifting++;
-      if (stillness()) {
-        pricePaths(WALKS);
-        return done();
-      }
+      if (stillness()) return done();
       // The last run's figures leave the readout while the new one is plotted; its own print when it is down.
       paper.setAttribute("data-plotting", "");
       table.setAttribute("aria-busy", "true");
@@ -234,7 +228,6 @@ export function PlotterSheet({
       painted = aim.current;
       const draw = plotAgain(ink, plot);
       paintEnds(ends, plot.reading.bands, 0);
-      let counted = 0;
       let start = -1;
       const tick = (now: number) => {
         if (!alive) return;
@@ -246,10 +239,6 @@ export function PlotterSheet({
         rail.style.transform = `translateX(${(pose.x - off * 70 + gone * 24).toFixed(1)}px)`;
         pen.style.transform = `translate(${(pose.x - off * 70 + gone * 24).toFixed(1)}px, ${pose.y.toFixed(1)}px) scale(${pose.down ? 1 : 1.06})`;
         rail.style.opacity = pen.style.opacity = String((1 - off) * (1 - Math.max(gone, pose.priced)));
-        if (pose.walks > counted) {
-          pricePaths(pose.walks - counted);
-          counted = pose.walks;
-        }
         if (pose.ends) paintEnds(ends, plot.reading.bands, pose.ends);
         if (gone < 1) plotting = requestAnimationFrame(tick);
         else done();
@@ -257,22 +246,14 @@ export function PlotterSheet({
       plotting = requestAnimationFrame(tick);
     };
     engine?.register(again);
-    const unseed = onNewSeed(again);
 
-    // The page's own run is counted once it has been seen whole.
-    const arrived = () => {
-      if (!priced.current) pricePaths(WALKS);
-      priced.current = true;
-    };
     const laid = still
       ? null
       : buildSheet(picture, paper, (progress) => {
           // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
           mark.current?.style.setProperty("--a", progress.toFixed(3));
-          if (progress > 0.6) arrived();
         });
     build.current = laid;
-    if (still || stillness()) arrived();
 
     const resized = new ResizeObserver(() => {
       plotH = ink.offsetHeight;
@@ -291,7 +272,6 @@ export function PlotterSheet({
       cancelAnimationFrame(saying);
       resized.disconnect();
       relit.disconnect();
-      unseed();
       engine?.register(null);
       open.current = () => {};
       build.current = null;

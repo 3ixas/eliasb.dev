@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { atRest, casePages, crowdedText, mismatchedParts, pages, rolePages, sideClips, slantedText, spoiltText, strayEdges, typedDots, unevenFoot } from "./support/page-craft";
+import { atRest, casePages, crowdedText, mismatchedParts, pages, rolePages, sideClips, slantedText, spoiltText, strayEdges, typedDots } from "./support/page-craft";
 
 /*
  * The close inspection of 24 December 2026 found 49 small faults, most of them a few habits repeated from page to page.
@@ -105,7 +105,7 @@ test.describe("The same part is the same on every page", () => {
 
   test("the visitor's pass keeps its room above the footer", async ({ page }) => {
     await atRest(page, "/");
-    const gap = () => page.evaluate(() => document.querySelector(".site-foot")!.getBoundingClientRect().top - document.querySelector(".guest__seed")!.getBoundingClientRect().bottom);
+    const gap = () => page.evaluate(() => document.querySelector(".site-foot")!.getBoundingClientRect().top - document.querySelector(".guest .pass__card")!.getBoundingClientRect().bottom);
     await expect.poll(gap).toBeGreaterThanOrEqual(24);
   });
 });
@@ -126,8 +126,12 @@ for (const route of pages) {
     // Facts on one line are DotLine's, whose dot goes with the line break; a dot typed between words is left behind by it.
     await expect.poll(() => typedDots(page)).toEqual([]);
 
-    // The foot: the greeting's drawing hangs on the page's edge, and what stands on one row is spaced alike.
-    await expect.poll(() => unevenFoot(page)).toEqual([]);
+    // The time at the end of the page stands on the page's edge.
+    await expect.poll(() => page.evaluate(() => {
+      const words = document.createRange();
+      words.selectNodeContents(document.querySelector(".site-foot__time")!);
+      return Math.abs(words.getBoundingClientRect().left - document.querySelector(".site-header__name")!.getBoundingClientRect().left);
+    })).toBeLessThanOrEqual(2);
   });
 }
 
@@ -188,7 +192,8 @@ for (const route of rolePages) {
       page.locator("main .plate__again:visible").evaluateAll((buttons) =>
         buttons
           .filter((button) => {
-            const figure = button.closest("figure") ?? button.parentElement!;
+            // The two rulers stand to the right of their sentences, and their button under the rulers.
+            const figure = button.closest(".mr")?.querySelector(".mr__steel") ?? button.closest("figure") ?? button.parentElement!;
             return Math.abs(button.getBoundingClientRect().left - figure.getBoundingClientRect().left) > 1;
           })
           .map((button) => button.className),

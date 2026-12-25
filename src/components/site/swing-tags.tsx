@@ -178,6 +178,7 @@ export function SwingTags({
         canvas: one("canvas") as HTMLCanvasElement,
         drop: one(".sw__drop"),
         turned: one(".sw__turned"),
+        faces: [one(".sw__face--front"), one(".sw__face--back")],
         shades: [one(".sw__face--front > .sw__own"), one(".sw__face--back > .sw__own")],
         cast: casts[index],
         castTurn: one(".sw__cast-turn", casts[index]),
@@ -209,15 +210,20 @@ export function SwingTags({
         part.half.style.transform = stageAt(Math.max(0, Math.round(tag.turn * halfTurn(string))));
         part.drop.style.transform = `translateY(${tag.drop.toFixed(2)}px) rotate(${degrees(-tag.lean).toFixed(3)}deg)`;
         part.turned.style.transform = `rotateY(${round.toFixed(2)}deg)`;
+        // Turned by hand, it changes sides edge on: Safari shows a face's own layers through its back, mirrored, for a moment.
+        const away = Math.cos((round * Math.PI) / 180) < 0;
+        part.faces.forEach((face, side) => {
+          face.style.visibility = tag.turn !== 0 && Boolean(side) !== away ? "hidden" : "";
+        });
         part.shades.forEach((shade, side) => {
           shade.style.opacity = lightOn(round + side * 180).dark.toFixed(3);
         });
         // Its shadow swings with it, a little behind, and spreads as it comes away from where it hung.
-        const away = Math.min(1, Math.abs(tag.swing) / 0.4 + tag.drop / 60);
-        part.cast.style.transform = `translate(${(tag.swing * long * 0.035 + away * 4).toFixed(2)}px, ${(tag.drop + away * 9).toFixed(2)}px) rotate(${degrees(-tag.swing - tag.lean * 0.7).toFixed(3)}deg)`;
+        const off = Math.min(1, Math.abs(tag.swing) / 0.4 + tag.drop / 60);
+        part.cast.style.transform = `translate(${(tag.swing * long * 0.035 + off * 4).toFixed(2)}px, ${(tag.drop + off * 9).toFixed(2)}px) rotate(${degrees(-tag.swing - tag.lean * 0.7).toFixed(3)}deg)`;
         part.castTurn.style.transform = `scaleX(${castOf(round).toFixed(3)})`;
-        part.near.style.opacity = `calc(${(SHADE.near * (1 - away * 0.75)).toFixed(3)} * var(--cast-more))`;
-        part.far.style.opacity = `calc(${(SHADE.far * (1 + away * 0.35)).toFixed(3)} * var(--cast-more))`;
+        part.near.style.opacity = `calc(${(SHADE.near * (1 - off * 0.75)).toFixed(3)} * var(--cast-more))`;
+        part.far.style.opacity = `calc(${(SHADE.far * (1 + off * 0.35)).toFixed(3)} * var(--cast-more))`;
       });
 
     /** Hanging still, and out of the hand: the tags are the scroll's again. */

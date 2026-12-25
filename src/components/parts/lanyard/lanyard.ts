@@ -3,7 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import { passHome } from "@/components/site/signature-springs";
 import { flipLights } from "@/components/site/theme";
-import { ROAMING_PRESS, handlePresses } from "../press";
+import { HAND_HELD, handlePresses } from "../press";
 import type { LanyardScene } from "./scene";
 
 /** Seamless material textures fetched in parallel with the scene chunk (#486). */
@@ -13,6 +13,10 @@ const FOIL_URL = "/lanyard/foil.webp";
 const TEXTURE_WAIT = 4000;
 /** How long the scene may take to arrive before the print shows meanwhile (ms). */
 const SLOW_MS = 5000;
+/** How far below the window a stage is when its scene is got ready (three screens: the visitor's pass, at the page's end). */
+const NEAR = "300%";
+/** How long the page has to have been still before the scene is built, in ms: building it takes frames the scroll needs. */
+const STILL_MS = 180;
 
 /** How far a flat pass follows a pull down, in card widths: it gives less the further it goes. */
 const FLAT_REACH = 0.4;
@@ -105,7 +109,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           carry(0, 0);
         },
       },
-      ROAMING_PRESS,
+      HAND_HELD,
     );
 
     // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`, or
@@ -190,8 +194,8 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
     };
     const scheduleStart = () => {
       if (cancelPaint || !wanted() || scene || loading) return;
-      // Let the first frame paint cleanly before starting three.js chunk + texture fetches.
-      cancelPaint = afterPaint(start);
+      // Let the first frame paint cleanly before starting three.js chunk + texture fetches, and never in the middle of a scroll.
+      cancelPaint = onceStill(start);
     };
     const near = new IntersectionObserver(
       ([entry]) => {
@@ -201,7 +205,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
           cancelPaint = undefined;
         }
       },
-      { rootMargin: "200px" },
+      { rootMargin: `${NEAR} 0px` },
     );
     if (wanted()) wait();
     near.observe(element);
@@ -237,6 +241,29 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       delete element.dataset.lanyardError;
     };
   }, [stage]);
+}
+
+/** Runs `callback` after the next paint that finds the page still, returning a cancel function. */
+function onceStill(callback: () => void): () => void {
+  let cancel = () => {};
+  let timer = 0;
+  const wait = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      window.removeEventListener("scroll", wait);
+      callback();
+    }, STILL_MS);
+  };
+  const stop = () => {
+    cancel();
+    clearTimeout(timer);
+    window.removeEventListener("scroll", wait);
+  };
+  cancel = afterPaint(() => {
+    window.addEventListener("scroll", wait, { passive: true });
+    wait();
+  });
+  return stop;
 }
 
 /** Runs `callback` after the next browser paint (two animation frames), returning a cancel function. */

@@ -3,13 +3,13 @@
  * scene (lanyard/scene.ts) and the flat pass (lanyard/lanyard.ts) share, so both read a press the same way:
  *
  * - Only the targets take a pointer. A touch that starts on one is the pass's from its first moment (`touch-action: none`
- *   in pass.css, and its touchstart is cancelled), so the browser never scrolls from it nor sends a click after it. With
- *   `scroll: "y"` (the Visitor pass, `touch-action: pan-y`) a vertical swipe on a target still scrolls the page, and the
- *   press lets go as the browser takes it.
+ *   in pass.css, and its touchstart is cancelled), so the browser never scrolls from it nor sends a click after it.
+ * - With `scroll: "y"` (`touch-action: pan-y`) a swipe up or down that starts on a target still scrolls the page. Whose
+ *   the touch is, is settled by its first move and never after (`swipes`): Safari on iOS asks once, on the first
+ *   touchmove, and scrolls for good if that is let through, so a finger trembling as it rests must be kept from it.
  * - Lifted within the slop, it is a tap. Moved past it, it is a hold, and pulled down past PULL of the card's width
  *   (more down than sideways) it pulls the cord, once.
- * - With `scroll: "y"` a finger that rests on a target for REST ms first has taken hold of it: `rested`, and from then on
- *   it carries the pass any way it goes, down included, and the page stays where it is.
+ * - A finger that rests on a target for REST ms first has taken hold of it, and the pass gives under it (`rest`).
  * - Nothing keeps it without a hand: a lift, a cancel, a second finger, the page scrolling under it, the tab hidden, the
  *   window losing focus, the page put away, lost capture and a held touch left still for IDLE ms all end it.
  * - The click a browser sends after a press it handled is swallowed, so the press decides alone; a click from the
@@ -27,6 +27,8 @@ export const PULL = 0.3;
 const IDLE = 1000;
 /** How long a finger rests on a target before a move in any direction is a hold and never the page's scroll (ms). */
 const REST = 170;
+/** How fast a finger's first move goes up or down to be a swipe (px/ms), and how far, as one that trembles does neither. */
+const SWIPE = { speed: 0.12, far: 2 } as const;
 /** How long after a press the browser's own click for it may still come (ms). */
 const QUIET = { touch: 800, mouse: 400 } as const;
 
@@ -40,8 +42,6 @@ export type Press = {
   dx: number;
   dy: number;
   held: boolean;
-  /** A touch that has rested REST ms where it landed: it has taken hold, whichever way it goes next (with `scroll: "y"`). */
-  rested: boolean;
 };
 
 export type PressHandlers = {
@@ -69,26 +69,34 @@ export type Presses = {
 };
 
 export type PressOptions = {
-  /** "y": a vertical swipe on a target scrolls the page. By default a target takes every touch that starts on it. */
+  /**
+   * "y": a swipe up or down on a target scrolls the page; one that sets off sideways or slowly, or any move after the
+   * finger has rested, is the target's. By default a target takes every touch that starts on it.
+   */
   scroll?: "y";
   /** A selector for elements inside a target whose presses are left to the browser. */
   skip?: string;
   /** How long a held touch may rest before it lets go by itself (ms), where IDLE is too soon. */
   idle?: number;
-  /** With `scroll: "y"`, whether a rested finger may carry the pass any way (calm climb's Staff pass). */
-  restful?: boolean;
 };
 
 /**
- * How a Staff pass that roams reads a touch, in 3D and flat alike: a swipe up or down that starts on it is the page's
- * scroll; one that sets off sideways, or any move after the finger has rested on it a moment, carries the pass. A finger
- * may then hold it still for as long as it likes, within reason.
+ * How anything held in the hand reads a touch (the passes, Optegra's magnifying glass): a swipe that starts on it still
+ * scrolls, and a finger may hold it still for as long as it likes, within reason.
  */
-export const ROAMING_PRESS: PressOptions = { scroll: "y", restful: true, idle: 8000 };
+export const HAND_HELD: PressOptions = { scroll: "y", idle: 8000 };
+
+/** Whether a touch's first move, this far and this long after it landed, is the page's scroll. */
+function swipes(dx: number, dy: number, ms: number) {
+  if (ms >= REST || Math.abs(dy) <= Math.abs(dx) || Math.abs(dy) < SWIPE.far) return false;
+  // At the very top there is nothing above to scroll to, so a pull down is always the hand's.
+  if (dy > 0 && window.scrollY <= 0) return false;
+  return Math.abs(dy) / Math.max(1, ms) > SWIPE.speed;
+}
 
 /** Reads presses on `targets` until disposed. `width` is the card's width in px, for the pull. */
-export function handlePresses(targets: readonly HTMLElement[], width: () => number, handlers: PressHandlers, { scroll, skip, idle = IDLE, restful = false }: PressOptions = {}): Presses {
-  type Current = Press & { id: number; last: number; scroll: number; pulled: boolean };
+export function handlePresses(targets: readonly HTMLElement[], width: () => number, handlers: PressHandlers, { scroll, skip, idle = IDLE }: PressOptions = {}): Presses {
+  type Current = Press & { id: number; since: number; last: number; scroll: number; pulled: boolean; /** Settled as the hand's and not the page's. */ ours: boolean };
   let press: Current | null = null;
   let watchdog = 0;
   let resting = 0;
@@ -97,16 +105,11 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
   const begin = (kind: Press["kind"], id: number, x: number, y: number, target: HTMLElement) => {
     // A press whose end never came gives way to the new one.
     if (press) end(false);
-    press = { kind, id, target, x, y, dx: 0, dy: 0, held: false, rested: false, pulled: false, last: performance.now(), scroll: window.scrollY };
+    const now = performance.now();
+    press = { kind, id, target, x, y, dx: 0, dy: 0, held: false, pulled: false, ours: !scroll, since: now, last: now, scroll: window.scrollY };
     handlers.begin?.(press);
     const current = press;
-    if (restful && kind === "touch") {
-      resting = window.setTimeout(() => {
-        if (press !== current) return;
-        current.rested = true;
-        handlers.rest?.(current);
-      }, REST);
-    }
+    if (scroll && kind === "touch") resting = window.setTimeout(() => press === current && handlers.rest?.(current), REST);
   };
 
   const drag = (x: number, y: number) => {
@@ -116,8 +119,6 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
     current.dx = x - current.x;
     current.dy = y - current.y;
     if (!current.held && Math.hypot(current.dx, current.dy) > (current.kind === "touch" ? TOUCH_SLOP : MOUSE_SLOP)) {
-      // With `scroll: "y"` a touch that sets off up or down is the page's scroll, not a hold.
-      if (scroll && current.kind === "touch" && !current.rested && Math.abs(current.dy) > Math.abs(current.dx)) return letGo();
       current.held = true;
       clearInterval(watchdog);
       watchdog = window.setInterval(watch, 200);
@@ -180,11 +181,13 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
     if (event.touches.length > 1) return letGo();
     const touch = ours(event);
     if (!touch) return;
-    // With `scroll: "y"` a move is the browser's until the press holds, and one it will not give up is its scroll: the
-    // press lets go. A held press keeps every move.
-    if (scroll && !event.cancelable) return letGo();
+    // One the browser will not give up is its scroll already.
+    if (!event.cancelable) return scroll ? letGo() : undefined;
+    const current = press!;
+    if (!current.ours && swipes(touch.clientX - current.x, touch.clientY - current.y, performance.now() - current.since)) return letGo();
+    current.ours = true;
+    event.preventDefault();
     drag(touch.clientX, touch.clientY);
-    if (event.cancelable && (!scroll || press?.held || press?.rested)) event.preventDefault();
   };
   const touchEnd = (event: TouchEvent) => {
     if (ours(event)) end(event.type === "touchend");

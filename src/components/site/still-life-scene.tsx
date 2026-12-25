@@ -24,7 +24,13 @@ function measure(row: HTMLElement, stage: HTMLElement): Room {
   const high = window.innerHeight;
   const edge = stage.getBoundingClientRect().left;
   const stack = stage.querySelector<HTMLElement>(".stack")!;
+  // Held by the window it would be measured where the scroll has it, so it is let go of for as long as that takes.
+  const stays = getComputedStyle(stack);
+  const [sticks, stackTop] = [stays.position === "sticky", parseFloat(stays.top) || 0];
+  stack.style.position = sticks ? "relative" : "";
+  stack.style.top = sticks ? "0" : "";
   const at = placeIn(stage, stack);
+  stack.style.position = stack.style.top = "";
   const things: Room["things"] = {};
   for (const thing of THINGS) {
     const element = stage.querySelector<HTMLElement>(`[data-thing="${thing}"]`);
@@ -50,7 +56,7 @@ function measure(row: HTMLElement, stage: HTMLElement): Room {
     row: row.offsetHeight,
     held: position === "sticky" ? { top: parseFloat(top) || 0, scroll: row.offsetHeight - stage.offsetHeight } : null,
     together: window.matchMedia(TOGETHER).matches,
-    stack: { top: at.top, left: edge + at.left },
+    stack: { top: at.top, left: edge + at.left, held: sticks ? { top: stackTop, scroll: stack.parentElement!.clientHeight - stack.offsetHeight, height: stack.offsetHeight } : undefined },
     things,
   };
 }

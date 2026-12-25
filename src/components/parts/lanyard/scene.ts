@@ -44,7 +44,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { ROAMING_PRESS, handlePresses, type Press } from "../press";
+import { HAND_HELD, handlePresses, type Press } from "../press";
 import { HangingPass, type Look as Laminate } from "./hanging";
 import { FACE_Z, em } from "./models";
 import { STEP, type Vec3 } from "./physics";
@@ -293,19 +293,20 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     hits.forEach((element, i) => (element.style.display = was[2 + i]));
     return width;
   };
-  // Nearest horizontally clipping ancestor, or the window's sides when nothing clips.
+  // Nearest horizontally clipping ancestor, or the window's sides and the page's top when nothing clips.
   const clipBounds = () => {
     for (let at = stage.parentElement; at && at !== document.documentElement; at = at.parentElement) {
       if (getComputedStyle(at).overflowX !== "visible") return at.getBoundingClientRect();
     }
-    return { left: 0, right: document.documentElement.clientWidth };
+    return { left: 0, right: document.documentElement.clientWidth, top: -window.scrollY };
   };
   // How far the canvas draws past the stage: to its clipping bounds (the window's sides or enclosing panel), never past
   // them, BLEED below, its rise above, and not at all sideways where the stage scrolls sideways itself.
   const bleed = () => {
     const style = getComputedStyle(stage);
-    // The canvas starts at the page's own top, so the strap is never seen to begin.
-    const rise = stage.getBoundingClientRect().top + window.scrollY;
+    // The canvas starts at the top of what the pass hangs in, the page or the panel that clips it, so the strap is never
+    // seen to begin.
+    const rise = stage.getBoundingClientRect().top - clipBounds().top;
     const top = Math.max(0, Math.round(rise || 0));
     if (style.overflowX !== "visible") return { left: 0, right: 0, bottom: 0, top };
     const { left, right } = stage.getBoundingClientRect();
@@ -643,7 +644,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
         lift = window.setTimeout(() => delete stage.dataset.held, 4000);
       },
     },
-    ROAMING_PRESS,
+    HAND_HELD,
   );
 
   // The reader's draught. The page scrolling past sways the card a little, and a mouse moving close by brushes it; both

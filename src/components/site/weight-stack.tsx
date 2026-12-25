@@ -181,57 +181,59 @@ export function WeightStack({ ref, hand, now }: { ref: Ref<StackHandle>; hand: S
           {says === null ? "" : days[says].session}
         </p>
       </div>
-      <div ref={root} className="stack" data-day={day ?? undefined} suppressHydrationWarning>
-        <div className="stack__base">{art.base}</div>
-        <div className="stack__cable" data-part="beam">
-          {art.cable}
-        </div>
-        {art.tops.map((top, index) => (
-          <div key={days[index].short} className="stack__top" data-part={`plate-${index}`} style={{ "--day": index } as CSSProperties}>
-            {top}
+      <div className="stack__stay">
+        <div ref={root} className="stack" data-day={day ?? undefined} suppressHydrationWarning>
+          <div className="stack__base">{art.base}</div>
+          <div className="stack__cable" data-part="beam">
+            {art.cable}
           </div>
-        ))}
-        <div className="stack__rods">{art.rods}</div>
-        <div className="stack__stem" data-part="beam">
-          {art.stem}
-        </div>
-        <div className="stack__head" data-part="beam">
-          {art.head}
-        </div>
-        <ol className="stack__week" aria-label={week} role={ready ? "radiogroup" : undefined}>
-          {days.map((each, index) => (
-            <li
-              key={each.short}
-              ref={(element) => {
-                plates.current[index] = element;
-              }}
-              className="stack__plate"
-              data-part={`plate-${index}`}
-              style={{ "--day": index } as CSSProperties}
-              data-today={today === index ? "" : undefined}
-              role={ready ? "radio" : undefined}
-              aria-checked={ready ? day === index : undefined}
-              tabIndex={ready ? (day === index ? 0 : -1) : undefined}
-              onClick={ready ? () => pick(index) : undefined}
-              onKeyDown={ready ? (event) => key(event, index) : undefined}
-            >
-              {art.plates[index]}
-              <span className="sr-only">{`${each.long}: ${each.session}`}</span>
-            </li>
+          {art.tops.map((top, index) => (
+            <div key={days[index].short} className="stack__top" data-part={`plate-${index}`} style={{ "--day": index } as CSSProperties}>
+              {top}
+            </div>
           ))}
-        </ol>
-        <div className="stack__beam" data-part="beam">
-          {art.beam}
-        </div>
-        {/* The cord hangs from the top plate, so it and the pin come in with it. */}
-        <div className="stack__corded" data-part="plate-0">
-          <svg className="stack__cord" viewBox="0 0 372 560" aria-hidden="true" focusable="false">
-            <path fill="none" stroke="#0c0906" strokeOpacity=".26" strokeWidth="3.6" transform="translate(3.5 5)" />
-            <path fill="none" stroke="#131316" strokeWidth="3.9" strokeLinecap="round" />
-            <path fill="none" stroke="#9a9fa8" strokeWidth="1.2" strokeLinecap="round" transform="translate(-.5 -.7)" />
-          </svg>
-          <div className="stack__pin" onPointerDown={grip} onPointerMove={draw} onPointerUp={drop} onPointerCancel={drop}>
-            {art.pin}
+          <div className="stack__rods">{art.rods}</div>
+          <div className="stack__stem" data-part="beam">
+            {art.stem}
+          </div>
+          <div className="stack__head" data-part="beam">
+            {art.head}
+          </div>
+          <ol className="stack__week" aria-label={week} role={ready ? "radiogroup" : undefined}>
+            {days.map((each, index) => (
+              <li
+                key={each.short}
+                ref={(element) => {
+                  plates.current[index] = element;
+                }}
+                className="stack__plate"
+                data-part={`plate-${index}`}
+                style={{ "--day": index } as CSSProperties}
+                data-today={today === index ? "" : undefined}
+                role={ready ? "radio" : undefined}
+                aria-checked={ready ? day === index : undefined}
+                tabIndex={ready ? (day === index ? 0 : -1) : undefined}
+                onClick={ready ? () => pick(index) : undefined}
+                onKeyDown={ready ? (event) => key(event, index) : undefined}
+              >
+                {art.plates[index]}
+                <span className="sr-only">{`${each.long}: ${each.session}`}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="stack__beam" data-part="beam">
+            {art.beam}
+          </div>
+          {/* The cord hangs from the top plate, so it and the pin come in with it. */}
+          <div className="stack__corded" data-part="plate-0">
+            <svg className="stack__cord" viewBox="0 0 372 560" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="#0c0906" strokeOpacity=".26" strokeWidth="3.6" transform="translate(3.5 5)" />
+              <path fill="none" stroke="#131316" strokeWidth="3.9" strokeLinecap="round" />
+              <path fill="none" stroke="#9a9fa8" strokeWidth="1.2" strokeLinecap="round" transform="translate(-.5 -.7)" />
+            </svg>
+            <div className="stack__pin" onPointerDown={grip} onPointerMove={draw} onPointerUp={drop} onPointerCancel={drop}>
+              {art.pin}
+            </div>
           </div>
         </div>
       </div>

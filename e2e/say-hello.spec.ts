@@ -8,8 +8,7 @@ import { renderedContrast } from "./support/rendered-contrast";
 /*
  * Say hello, the end of every page (docs/design/DESIGN.md "Say hello"): the title; the address, large, in Newsreader;
  * then Copy, Résumé, GitHub and LinkedIn in one row, two on a phone. On the homepage the visitor's pass hangs beside
- * them from 900 px and under them on a phone. The greeting, the other sections and the Eclipse close the page
- * (site-foot.tsx). If the browser refuses the clipboard, Copy selects the address.
+ * them from 900 px and under them on a phone. London and the Eclipse close the page (site-foot.tsx). If the browser refuses the clipboard, Copy selects the address.
  */
 
 const section = (page: Page) => page.locator("section#say-hello");

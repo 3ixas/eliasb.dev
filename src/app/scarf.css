@@ -124,6 +124,11 @@
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
+  .scarf__hit:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
   /* The light on the ball stays where it is while the ball turns. */
   .scarf__ball i {
     top: calc(var(--r) * -1);

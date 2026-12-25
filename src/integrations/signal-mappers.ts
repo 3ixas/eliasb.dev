@@ -22,6 +22,18 @@ export function mapContributionDays(days: ContributionDayShape[], length = ACTIV
   }));
 }
 
+/** The days in the calendar GitHub draws on a public profile: a square with its date, and a tooltip that says its count. */
+export function contributionDaysFromProfile(html: string): ContributionDayShape[] {
+  const counts = new Map(
+    [...html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*([\d,]+|No) contributions?\b/g)].map(([, id, count]) => [id, count === "No" ? 0 : Number(count.replaceAll(",", ""))]),
+  );
+  return [...html.matchAll(/<td\b[^>]*\bdata-date="[^>]*>/g)].flatMap(([square]) => {
+    const date = /\bdata-date="(\d{4}-\d{2}-\d{2})"/.exec(square)?.[1];
+    const contributionCount = counts.get(/\bid="([^"]+)"/.exec(square)?.[1] ?? "");
+    return date && contributionCount !== undefined ? [{ date, contributionCount }] : [];
+  });
+}
+
 /** The fields read from a Goodreads currently-reading item, already decoded. */
 export type GoodreadsItemShape = {
   title?: string;

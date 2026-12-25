@@ -15,7 +15,7 @@ test.describe("Forced colours", () => {
 
   // A crafted object is a picture of a thing: its steel, paper and glass are drawn with gradients the browser would drop.
   for (const [route, objects] of [
-    ["/", [".sheet", ".lb", ".tl", ".gj__art", ".sw__rail", ".wt", ".guest__hang"]],
+    ["/", [".sheet", ".lb", ".tl", ".gj__art", ".sw__rail", ".wt", ".guest .pass__card"]],
     ["/work/bnp-paribas", [".sheet"]],
     ["/work/joveen", [".lb"]],
     ["/work/optegra", [".tl"]],

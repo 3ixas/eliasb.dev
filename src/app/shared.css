@@ -14,7 +14,7 @@
 
   /* ---- Buttons: one height, one corner, one edge, one voice ---- */
 
-  body :is(.button, .copy-button, .plate__again, .key, .flag-switch, .case-open__act, .tlink__open, .afr__key) {
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
     min-height: var(--control);
     padding-block: 0;
     border-width: 1px;
@@ -31,13 +31,13 @@
     color: var(--ink);
   }
   /* Under a pointer every one of them darkens a little: a filled one lightens by as much. */
-  body :is(.button, .copy-button, .plate__again, .key, .flag-switch, .case-open__act, .tlink__open, .afr__key) {
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
     transition:
       background-color 150ms var(--out),
       transform 150ms var(--out);
   }
   @media (hover: hover) and (pointer: fine) {
-    body :is(.button, .copy-button, .plate__again, .key, .flag-switch, .case-open__act, .tlink__open, .afr__key):hover {
+    body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key):hover {
       background: color-mix(in srgb, currentColor 6%, transparent);
     }
     body .theme-control:hover {
@@ -48,7 +48,7 @@
     }
   }
   /* They are a finger's height themselves, so none needs a larger area laid over its neighbours. */
-  body :is(.plate__again, .key, .copy-button, .flag-switch)::before {
+  body :is(.plate__again, .key, .copy-button)::before {
     content: none;
   }
 

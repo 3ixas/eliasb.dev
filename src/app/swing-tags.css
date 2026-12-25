@@ -21,12 +21,7 @@
   /* ---- Its place: the seven columns and a little past the text's edge, with room above and below ---- */
 
   body .things .plate--e {
-    margin-block: 148px 132px;
-  }
-  @media (max-width: 720px) {
-    body .things .plate--e {
-      margin-block: 96px 92px;
-    }
+    margin-block: calc(var(--subject-gap) + 12px);
   }
   body .plate .plate__pic--crafted.plate__pic--argus {
     container-type: normal;

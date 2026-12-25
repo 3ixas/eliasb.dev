@@ -41,7 +41,7 @@ A hidden thing a visitor discovers by playing: pressing, holding or dragging. Fi
 _Avoid_: Discovery, Easter egg, secret
 
 **Visitor's own pass**:
-The pass that hangs beside Say hello on the homepage, made out to whoever is reading: the date, the visit's count of paths priced and flags flipped, their number where the counter answers, a line to sign on, and New seed, which runs the engine again. Not the 404's **Visitor pass**, which says "Not on file".
+The pass that hangs beside Say hello on the homepage, made out to whoever is reading and printed as the **Staff pass** is: the date, and which visitor they are where the counter answers. Not the 404's **Visitor pass**, which says "Not on file".
 _Avoid_: Receipt (the line it replaced), footer, score, stats
 
 **Strand**:

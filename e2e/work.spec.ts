@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { SIM, simulate, statsOf } from "../src/components/site/simulation-model";
 import { objectName } from "../src/content/stretch/finds";
 import { homeGlance } from "../src/content/stretch/glance";
-import { howIWork } from "../src/content/stretch/how-i-work";
 import { roleStories } from "../src/content/stretch/role-stories";
 import { simulationCopy } from "../src/content/stretch/simulation-copy";
 import { passRecords } from "../src/content/stretch/staff-pass";
@@ -26,20 +25,13 @@ const work = (page: Page) => page.locator("section#work");
 const plate = (page: Page, slug: Slug) => work(page).locator(`article#${slug}`);
 const handle = (page: Page, slug: Slug, open = false) => plate(page, slug).getByRole("button", { name: objectName(workObjects[slug].subject, open), exact: true });
 const again = (page: Page) => plate(page, "bnp-paribas").getByRole("button", { name: simulationCopy.again });
-const flag = (page: Page) => plate(page, "bnp-paribas").getByRole("switch", { name: howIWork.flag.newPath });
 const light = (page: Page) => plate(page, "joveen").getByRole("switch");
 const loupe = (page: Page) => plate(page, "joveen").getByRole("slider");
 const lever = (page: Page) => plate(page, "optegra").getByRole("slider");
 
-/** The visitor's pass, at the page's foot, says so. */
-const counts = async (page: Page, words: string) => {
-  await page.locator("#say-hello").scrollIntoViewIfNeeded();
-  await expect(page.locator("#say-hello").getByText(words)).toBeVisible();
-};
-
 /** Every object live: each one's code comes as the page nears it, and a control answers only then. */
 const live = async (page: Page) => {
-  for (const control of [again(page), flag(page), light(page), lever(page)]) await hydrated(control);
+  for (const control of [again(page), light(page), lever(page)]) await hydrated(control);
 };
 
 test.describe("Work", () => {
@@ -60,23 +52,12 @@ test.describe("Work", () => {
     }
   });
 
-  test("Run again prices a new set, says so once, and the visitor's pass counts it", async ({ page }) => {
+  test("Run again prices a new set and says so once", async ({ page }) => {
     await live(page);
     await again(page).click();
     const { change, spread } = statsOf(simulate(SIM.seed + NEXT_SEED, MOST), MOST);
     await expect(plate(page, "bnp-paribas").getByRole("definition").first()).toHaveText("1,000");
     await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
-    await counts(page, "2,000 paths priced");
-  });
-
-  test("the flag starts off, throws by keyboard and by press, and the visitor's pass counts each throw", async ({ page }) => {
-    await live(page);
-    await expect(flag(page)).toHaveAttribute("aria-checked", "false");
-    await flag(page).press("Space");
-    await expect(flag(page)).toHaveAttribute("aria-checked", "true");
-    await flag(page).click();
-    await expect(flag(page)).toHaveAttribute("aria-checked", "false");
-    await counts(page, "2 flags flipped");
   });
 
   test("the lightbox switches off and on, and its loupe and Optegra's lever answer the arrow keys", async ({ page }) => {

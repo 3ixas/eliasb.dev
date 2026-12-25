@@ -189,14 +189,14 @@ test.describe("The flat pass by touch", () => {
     }
   });
 
-  test("a swipe down it is the page's; a finger that rests first takes hold, and a pull let go switches the theme", async ({ page }) => {
+  test("a swipe up it is the page's; a finger that rests first takes hold, trembling or not, and a pull let go switches the theme", async ({ page }) => {
     const card = pass(page).locator(".pass__card");
     const width = (await card.boundingBox())!.width;
     const at = await middle(card);
     const before = await lights(page);
     const touch = await finger(page);
     await touch.down(at);
-    await touch.move(at, 0, width * 0.5);
+    await touch.move(at, 0, -width * 0.5);
     await expect(rail(page)).not.toHaveAttribute("data-pulling");
     await touch.up();
     expect(await lights(page)).toBe(before);
@@ -206,6 +206,7 @@ test.describe("The flat pass by touch", () => {
     await page.waitForTimeout(200);
     // Rested past press.ts's REST, the finger has the card.
     await touch.down(at);
+    await touch.move(at, 0, 1);
     await page.waitForTimeout(400);
     await touch.move(at, 0, width * 0.5);
     await expect(rail(page)).toHaveAttribute("data-pulling", "");

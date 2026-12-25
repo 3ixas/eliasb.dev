@@ -17,7 +17,6 @@ import {
 } from "../src/content/stretch/role-story.ts";
 import { currentPassStatus, passLinkLabel, passProblems, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { habits, howIWork } from "../src/content/stretch/how-i-work.ts";
-import { greetingKey, greetingLine } from "../src/content/stretch/greeting.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
@@ -26,7 +25,6 @@ import { workPairs, workPictureProblems } from "../src/content/stretch/work-pict
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
 import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
 import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
-import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes.ts";
 import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
@@ -83,7 +81,6 @@ const modules = {
   work,
   workPictures,
   thingsPictures,
-  receiptSeed: receiptCopy.seed,
   offTheClock,
   caseStudyCopy,
   caseStudySectionLabels,
@@ -112,7 +109,7 @@ for (const [glance, stories] of [[roleGlance, roleStories], [caseGlance, caseStu
 // Strings built from live values, filled with the copy's own placeholders.
 const built = [
   siteCopy.title("Page"),
-  siteCopy.header.londonTime("14:28"),
+  siteCopy.londonTime("14:28"),
   thingsIMake.allThings(6),
   offTheClock.github.contributions("1,221"),
   ...["GitHub", "Wikipedia"].map(offTheClock.live),
@@ -127,20 +124,6 @@ assert.deepEqual(
   Object.keys(notFound.tryLines),
   "The 404 has a line for each homepage section, in the homepage's order",
 );
-
-// The header greeting follows the visitor's own hour, with the approved edges.
-const greetingAt = (hour, weekend = false) => greetingLine(greetingKey(hour), weekend);
-for (const [hour, line] of [
-  [0, "Still up?"], [4, "Still up?"], [5, "Kettle’s on."], [11, "Kettle’s on."], [12, "Nearly five?"],
-  [16, "Nearly five?"], [17, "Home yet?"], [21, "Home yet?"], [22, "Still up?"], [23, "Still up?"],
-]) {
-  assert.equal(greetingAt(hour), line, `The greeting at ${hour}:00 to ${hour}:59`);
-}
-// The afternoon alone changes with the day.
-for (const hour of [12, 16]) assert.equal(greetingAt(hour, true), "Nowhere to be?", `The weekend greeting at ${hour}:00`);
-for (const hour of [0, 5, 11, 17, 21, 22]) assert.equal(greetingAt(hour, true), greetingAt(hour), `The greeting at ${hour}:00 is the same every day`);
-assert.equal(siteCopy.greeting.hello, "Hello");
-for (let hour = 0; hour < 24; hour += 1) assert.notEqual(greetingKey(hour), "hello", "Only the browser's clock picks a greeting; hello is the line before it");
 
 // ---- Tables and sections, word for word --------------------------------------------------
 
@@ -164,12 +147,8 @@ assert.equal(opening.headline, openingRows["Opening line (`h1`)"], "The opening 
 assert.equal(opening.support, openingRows["Supporting line"], "The supporting line");
 assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headline, "The opening's headline runs read as the headline");
 
-// The four habits: each shows its note on its picture and keeps its live proof for /index.md (S2). The flag is described
-// by Ship it's own words.
-{
-  assert.equal(habits.length, 4, "There are four habits");
-  assert.ok(howIWork.ship.note.includes(howIWork.flag.describedBy), "Ship it's note says the words that describe its flag");
-}
+// The four habits, whose notes and live proofs /index.md keeps (S2).
+assert.equal(habits.length, 4, "There are four habits");
 
 // Off the clock: the compact 7-day cue labels (R-50, R-55) match the deck table and come from each day's session.
 {

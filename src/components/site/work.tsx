@@ -10,7 +10,6 @@ import { BnpEngine, RunAgain } from "@/components/site/bnp-engine";
 import { PlotterBack, PlotterDefs } from "@/components/site/plotter-parts";
 import { Lightbox, LightboxBack, PhotoPrintBack, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
 import { GLASS, LEVER } from "@/components/site/trial-lens-parts";
-import { ShipNote } from "@/components/site/habit-notes";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
 import { passRecords } from "@/content/stretch/staff-pass";
@@ -65,7 +64,7 @@ function BnpPlate() {
   return (
     <BnpEngine>
       <article className="plate plate--a" id={bnp.slug}>
-        {/* The papers' grain and shading, which the flag switch below uses too. */}
+        {/* The papers' grain and shading. */}
         <PlotterDefs />
 
         <Turnable
@@ -89,7 +88,6 @@ function BnpPlate() {
             <StoryLink slug={bnp.slug} />
           </div>
         </div>
-        <ShipNote />
       </article>
     </BnpEngine>
   );

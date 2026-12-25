@@ -38,7 +38,7 @@
   .still__scene {
     position: relative;
   }
-  .still__item {
+  :is(.still__item, .stack__stay) {
     display: contents;
   }
   .still__paints {
@@ -747,6 +747,185 @@
     left: auto;
   }
 
+  /* ---- A press: the book opens and its pages turn over; the ticket is flicked round (press-to-play.tsx) ---- */
+
+  .book :is(.book__leaves, .book__leaves i, .book__inside) {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .book__leaves {
+    transform-style: preserve-3d;
+  }
+  .book .book__leaves i {
+    right: calc(3 * var(--u));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(44 * var(--u)) calc(16 * var(--u)) calc(30 * var(--u)) calc(24 * var(--u));
+    background: linear-gradient(90deg, rgb(60 40 15 / 0.42), rgb(60 40 15 / 0.08) 12%, transparent 30%) #f6eedb;
+    color: #33261a;
+    font: 500 calc(10 * var(--u)) / 1.2 var(--serif);
+    text-align: center;
+    overflow-wrap: anywhere;
+    transform-origin: 0 50%;
+    transform: translateZ(calc((var(--thick) / 2 - 1.6 + 0.4 * var(--n, 0)) * var(--u)));
+  }
+  /* Lines of type, too small to read; the first leaf is the title page. */
+  .book__leaves i:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset: calc(26 * var(--u)) calc(16 * var(--u)) calc(30 * var(--u)) calc(24 * var(--u));
+    background: repeating-linear-gradient(0deg, rgb(51 38 26 / 0.3) 0 calc(1.7 * var(--u)), transparent calc(1.7 * var(--u)) calc(7 * var(--u)));
+  }
+  .book__leaves i:nth-child(2) {
+    --n: 1;
+  }
+  .book__leaves i:nth-child(3) {
+    --n: 2;
+  }
+  .book__leaves i:nth-child(4) {
+    --n: 3;
+  }
+  .book .book__inside {
+    background: linear-gradient(90deg, #cdbf9f, #e9dfc6 14%);
+    border-radius: 1px calc(3 * var(--u)) calc(3 * var(--u)) 1px;
+    transform-origin: 0 50%;
+    transform: translateZ(calc((var(--thick) / 2 - 0.2) * var(--u)));
+  }
+  .book__front {
+    transform-origin: 0 50%;
+  }
+  .ticket__back {
+    visibility: hidden;
+    transform: scaleX(-1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .still__press {
+      cursor: pointer;
+    }
+    [data-playing] {
+      & :is(.book__leaves, .book__leaves i, .book__inside) {
+        visibility: visible;
+      }
+      & .book__box {
+        animation: book-held 2.6s var(--ease-both);
+      }
+      & .book__front {
+        animation: book-cover 2.6s var(--ease-both);
+      }
+      & .book__inside {
+        --lie: 0.2;
+        animation: book-cover 2.6s var(--ease-both);
+      }
+      & .book__leaves i:nth-child(4) {
+        animation: book-leaf-1 2.6s var(--ease-both);
+      }
+      & .book__leaves i:nth-child(3) {
+        animation: book-leaf-2 2.6s var(--ease-both);
+      }
+      & .book__leaves i:nth-child(2) {
+        animation: book-leaf-3 2.6s var(--ease-both);
+      }
+      & .ticket {
+        animation: ticket-flick 2.2s var(--ease-both);
+      }
+      & .ticket__back {
+        animation: ticket-back 2.2s step-end;
+      }
+    }
+  }
+  .still__thing {
+    --ease-both: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  /* The book comes round to be read, and goes back to where it stood. */
+  @keyframes book-held {
+    18%,
+    80% {
+      transform: translateY(calc(-8 * var(--u))) rotateX(-4deg) rotateY(12deg);
+    }
+  }
+  @keyframes book-cover {
+    0%,
+    100% {
+      transform: translateZ(calc((var(--thick) / 2 - var(--lie, 0)) * var(--u)));
+    }
+    26%,
+    74% {
+      transform: translateZ(calc((var(--thick) / 2 - var(--lie, 0)) * var(--u))) rotateY(-142deg);
+    }
+  }
+  @keyframes book-leaf-1 {
+    0%,
+    16%,
+    96%,
+    100% {
+      transform: translateZ(calc((var(--thick) / 2 - 0.4) * var(--u)));
+    }
+    40%,
+    72% {
+      transform: translateZ(calc((var(--thick) / 2 - 0.4) * var(--u))) rotateY(-137deg);
+    }
+  }
+  @keyframes book-leaf-2 {
+    0%,
+    28%,
+    92%,
+    100% {
+      transform: translateZ(calc((var(--thick) / 2 - 0.8) * var(--u)));
+    }
+    50%,
+    68% {
+      transform: translateZ(calc((var(--thick) / 2 - 0.8) * var(--u))) rotateY(-132deg);
+    }
+  }
+  @keyframes book-leaf-3 {
+    0%,
+    36%,
+    88%,
+    100% {
+      transform: translateZ(calc((var(--thick) / 2 - 1.2) * var(--u)));
+    }
+    58%,
+    64% {
+      transform: translateZ(calc((var(--thick) / 2 - 1.2) * var(--u))) rotateY(-127deg);
+    }
+  }
+  /* Edge on at a quarter and at three quarters of the turn, which is when the back comes and goes. */
+  @keyframes ticket-flick {
+    0% {
+      transform: perspective(calc(620 * var(--u))) rotateY(0deg);
+    }
+    15% {
+      transform: perspective(calc(620 * var(--u))) translateY(calc(-26 * var(--u))) rotateY(90deg) rotate(3deg);
+      animation-timing-function: var(--out);
+    }
+    34% {
+      transform: perspective(calc(620 * var(--u))) translateY(calc(-34 * var(--u))) rotateY(180deg) rotate(4deg);
+    }
+    66% {
+      transform: perspective(calc(620 * var(--u))) translateY(calc(-34 * var(--u))) rotateY(188deg) rotate(2deg);
+    }
+    82% {
+      transform: perspective(calc(620 * var(--u))) translateY(calc(-20 * var(--u))) rotateY(270deg);
+      animation-timing-function: var(--out);
+    }
+    100% {
+      transform: perspective(calc(620 * var(--u))) rotateY(360deg);
+    }
+  }
+  @keyframes ticket-back {
+    0%,
+    82%,
+    100% {
+      visibility: hidden;
+    }
+    15% {
+      visibility: visible;
+    }
+  }
+
   /* ---- A thing gives a little when it is pointed at, or its words have the keyboard's focus ---- */
 
   @media (hover: hover) and (pointer: fine) {
@@ -833,9 +1012,10 @@
       grid-area: workout / 1 / auto / -1;
       margin-left: var(--edge);
     }
-    .stack {
+    .stack__stay {
+      display: block;
       grid-area: stack / 1 / auto / -1;
-      margin-top: calc(8 * var(--u));
+      padding-top: calc(8 * var(--u));
     }
     /* Both of a pair stand on the foot of their row. */
     .still__item :is(.still__thing, .still__shade) {
@@ -918,6 +1098,19 @@
 }
 
 @layer site {
+  /* A phone's window stands still under the stack while it is built, so its plates are seen going on. */
+  @media screen and (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .stack {
+      position: sticky;
+      top: max(8px, calc((100svh - 560 * var(--u)) / 2));
+    }
+    .stack__stay::after {
+      display: block;
+      height: 70svh;
+      content: "";
+    }
+  }
+
   /* Too narrow for two: the calendar's credit goes under the film. */
   @media (max-width: 374px) {
     [data-item="ticket"] > .still__words.still__words {
@@ -1213,7 +1406,7 @@
 
   body .otc {
     display: block;
-    margin-top: calc(var(--section-gap) * 0.6);
+    margin-top: var(--subject-gap);
   }
 }
 
