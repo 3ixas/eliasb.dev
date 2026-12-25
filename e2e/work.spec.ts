@@ -108,9 +108,10 @@ test.describe("Work with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("each object builds as it climbs the screen, comes apart the same way back, and is whole by the time it is read", async ({ page }) => {
-    // A build glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow.
-    test.setTimeout(120_000);
-    const glide = { timeout: 15_000 };
+    // A build glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow:
+    // Playwright's WebKit paints in software, at 3 to 15 frames a second here, and BNP Paribas's build is some 50 frames long.
+    test.setTimeout(300_000);
+    const glide = { timeout: 45_000 };
     await page.goto("/");
     await live(page);
     for (const slug of slugs) {
