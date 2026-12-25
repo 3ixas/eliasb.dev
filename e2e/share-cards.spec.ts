@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { sharePage } from "../src/content/share";
-import { projects } from "../src/content/projects";
 import { caseStudySlugs } from "../src/content/stretch/case-studies";
-import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
+import { roleStorySlugs } from "../src/content/stretch/role-stories";
 import { sayHello } from "../src/content/stretch/site-copy";
 import { contrastRatio } from "../src/content/stretch/story";
 
@@ -15,14 +14,14 @@ import { contrastRatio } from "../src/content/stretch/story";
  */
 
 const pngSize = (bytes: Buffer) => ({ width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) });
-const panelOf = (slug: string) => projects.find((project) => project.slug === slug)!.panel!;
 
-type Card = { path: string; field: string; ink: string; quiet?: string };
-const home: Card = { path: "/opengraph-image", field: sharePage.field, ink: sharePage.ink };
-const inner: Card[] = [
-  ...roleStorySlugs.map((slug) => ({ path: `/work/${slug}/opengraph-image`, ...roleStories[slug].panel })),
-  ...caseStudySlugs.map((slug) => ({ path: `/things-i-make/${slug}/opengraph-image`, ...panelOf(slug) })),
-  { path: "/things-i-make/opengraph-image", field: sharePage.field, ink: sharePage.ink, quiet: sharePage.quiet },
+/** Every card is a piece of the site's own page: its field, its ink, and a quieter second line on the inner ones. */
+const { field, ink, quiet } = sharePage;
+const home = "/opengraph-image";
+const inner = [
+  ...roleStorySlugs.map((slug) => `/work/${slug}/opengraph-image`),
+  ...caseStudySlugs.map((slug) => `/things-i-make/${slug}/opengraph-image`),
+  "/things-i-make/opengraph-image",
 ];
 
 const rgb = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
@@ -74,7 +73,7 @@ function expectInk(drawn: number[], ink: string, grounds: number[][]) {
 }
 
 test.describe("Share cards", () => {
-  for (const { path } of [home, ...inner]) {
+  for (const path of [home, ...inner]) {
     test(`${path} is one 1200 × 630 PNG`, async ({ request }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(200);
@@ -84,7 +83,7 @@ test.describe("Share cards", () => {
   }
 
   test("/opengraph-image sets the headline at the left and hangs the one BNP Paribas pass at the right", async ({ page }) => {
-    const [headline, ground, pass, lanyard, band] = await read(page, home.path, home.field, [
+    const [headline, ground, pass, lanyard, band] = await read(page, home, field, [
       [80, 70, 620, 220, 2],
       // Under the headline, above "ELIAS BENNETT", and the left margin beside it.
       [80, 250, 560, 500, 10],
@@ -92,7 +91,7 @@ test.describe("Share cards", () => {
       [0, 8, 1199, 8, 2],
       [840, 240, 1120, 360, 8],
     ]);
-    expectInk(headline.inkiest, home.ink, ground.grounds);
+    expectInk(headline.inkiest, ink, ground.grounds);
     expect(ground.differing).toBe(0);
     expect(pass.differing).toBeGreaterThan(80);
     // One lanyard at the top edge, right of the headline: a single pass, not the retired cluster.
@@ -102,8 +101,8 @@ test.describe("Share cards", () => {
     expect(band.grounds.filter(([r, g, b]) => g > 110 && g > r + 60 && g > b + 20).length).toBeGreaterThan(40);
   });
 
-  for (const { path, field, ink, quiet } of inner) {
-    test(`${path} is drawn on ${field} with its object at the left and its words at 4.5:1 in the column`, async ({ page }) => {
+  for (const path of inner) {
+    test(`${path} is drawn on the page with its object at the left and its words at 4.5:1 in the column`, async ({ page }) => {
       const [corner, object, gap, words, beside, margin, foot, line] = await read(page, path, field, [
         [1190, 10, 1190, 10, 1],
         [40, 120, 560, 520, 16],
@@ -115,7 +114,8 @@ test.describe("Share cards", () => {
         [1160, 300, 1190, 570, 5],
         // The foot and right margins stay clear: nothing reaches within 40 px of either edge on the words' side.
         [760, 595, 1190, 625, 5],
-        [600, 500, 1000, 560, 2],
+        // The last line under the name, clear of a name that takes two lines.
+        [600, 528, 1000, 566, 2],
       ]);
       expect(corner.grounds[0]).toEqual(rgb(field));
       expect(object.differing).toBeGreaterThan(80);
@@ -124,8 +124,8 @@ test.describe("Share cards", () => {
       expect(foot.differing).toBe(0);
       const grounds = [...beside.grounds, ...margin.grounds, ...gap.grounds];
       expectInk(words.inkiest, ink, grounds);
-      // Things I make's second line is a quieter ink, and holds 4.5:1 too.
-      if (quiet) expectInk(line.inkiest, quiet, grounds);
+      // The second line is a quieter ink, and holds 4.5:1 too.
+      expectInk(line.inkiest, quiet, grounds);
     });
   }
 

@@ -21,18 +21,9 @@ test.describe("Hover that needs a hover", () => {
 
 // A Role story's pass is the shared staff pass since #417: its hover lean is opening.spec's, on the same part.
 
-/*
- * What runs on its own (DESIGN.md "Motion"): after the arrival, the only motion that runs by itself is a drifting glow,
- * light behind content (Say hello's ground, the Résumé's desk), each pass taking 19 to 29 s, and it holds still with
- * reduced motion. A glow is marked `data-glow`. Glows are not counted against "one at a time", since they are light
- * behind the page rather than something moving on it.
- */
-type SelfRunning = { name: string; glow: boolean; stir: string | null; duration: number };
-const GLOW_PASS_MS = [19_000, 29_000] as const;
-
 /** Every animation playing on its own: on screen right now, or anywhere with `everywhere`. */
 const selfRunning = (page: Page, everywhere = false) =>
-  page.evaluate((everywhere): SelfRunning[] => {
+  page.evaluate((everywhere) => {
     const onScreen = (target: Element) => {
       const { top, bottom } = target.getBoundingClientRect();
       return bottom > 0 && top < innerHeight;
@@ -42,55 +33,36 @@ const selfRunning = (page: Page, everywhere = false) =>
       .filter((animation) => !(animation instanceof CSSTransition) && animation.timeline instanceof DocumentTimeline && animation.playState === "running")
       .flatMap((animation) => {
         const target = (animation.effect as KeyframeEffect | null)?.target;
-        if (!target || (!everywhere && !onScreen(target))) return [];
-        const duration = Number(animation.effect?.getComputedTiming().duration ?? 0);
-        // A glow is light behind content, never on it (DESIGN.md "Motion"): hidden from assistive technology, out of the
-        // pointer's way and holding no words. Anything else marked data-glow counts as content.
-        const glow = target.closest("[data-glow]");
-        const behind = glow !== null && glow.getAttribute("aria-hidden") === "true" && getComputedStyle(glow).pointerEvents === "none" && !glow.textContent?.trim();
-        // An object catches the light once and stirs as its picture comes whole (DESIGN.md "Motion"): one motion, by object.
-        const object = target.closest(".handle");
-        const stir = object ? (object.closest("[id]")?.id ?? "object") : null;
-        return [{ name: (animation as CSSAnimation).animationName ?? "script", glow: behind, stir, duration }];
+        return target && (everywhere || onScreen(target)) ? [(animation as CSSAnimation).animationName ?? "script"] : [];
       });
   }, everywhere);
 
-test.describe("One self-running motion on screen at a time", () => {
+test.describe("Nothing runs on its own", () => {
   test.use({ reducedMotion: "no-preference" });
   // The 3D passes are not a self-running motion (they swing once and sleep), and where the browser draws in software, as
   // CI's does, the scene times one frame and keeps the printed passes, a pause that would shift the others' timing.
   test.beforeEach(({ page }) => withoutScene(page));
 
-  test("a scroll pass down the homepage never has two on screen together", async ({ page }) => {
-    // The pass samples every 240 px, so it takes as long as the homepage is tall: 23 to 28 s on WebKit since Take D 6.
-    test.setTimeout(60_000);
+  test("once the pass has settled, a scroll down the homepage finds nothing moving by itself", async ({ page }) => {
+    // The pass samples every 240 px, so it takes as long as the homepage is tall.
+    test.setTimeout(90_000);
     await page.goto("/");
-    // The arrival reactions (the underline drawing, the greeting's scene) play once on every load and finish by themselves; what the pass looks for is what keeps running.
-    await expect.poll(async () => (await selfRunning(page)).filter(({ glow }) => !glow)).toEqual([]);
+    // The arrival (the pass drops in and swings) plays once on every load, from when the page knows it will hang the printed
+    // pass; what the scroll looks for is what keeps running after it.
+    await expect(page.locator(".opening__rail")).toHaveAttribute("data-lanyard", "failed");
+    await expect.poll(() => selfRunning(page)).toEqual([]);
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
-    const seen: SelfRunning[] = [];
     for (let y = 0; ; y += 240) {
       await page.evaluate((to) => scrollTo(0, to), y);
       for (let sample = 0; sample < 4; sample++) {
         await page.waitForTimeout(60);
-        const running = await selfRunning(page);
-        seen.push(...running);
-        const moving = running.filter(({ glow }) => !glow).map(({ name, stir }) => stir ?? name);
-        expect(new Set(moving).size, `at scroll ${y}px: ${moving.join(", ")}`).toBeLessThanOrEqual(1);
+        expect(await selfRunning(page), `at scroll ${y}px`).toEqual([]);
       }
       if (await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) break;
     }
-    // Once arrived, nothing but a glow runs on its own, and a glow drifts slowly: 19 to 29 s a pass. An object's stir plays
-    // once as its picture comes whole, and is quick.
-    expect(seen.filter(({ glow, stir }) => !glow && !stir).map(({ name }) => name)).toEqual([]);
-    for (const { name, duration } of seen.filter(({ stir }) => stir)) expect(duration, name).toBeLessThanOrEqual(1200);
-    for (const { name, duration } of seen.filter(({ glow }) => glow)) {
-      expect(duration, `the glow ${name}`).toBeGreaterThanOrEqual(GLOW_PASS_MS[0]);
-      expect(duration, `the glow ${name}`).toBeLessThanOrEqual(GLOW_PASS_MS[1]);
-    }
   });
 
-  test("with reduced motion, nothing runs on its own, the glows included", async ({ page }) => {
+  test("with reduced motion, nothing moves at all", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -131,51 +103,6 @@ test.describe("Threshold's link rewrites itself", () => {
   });
 });
 
-// Flowtime's slider (Take D 8): the one continuous control on its picture, so its rounds' numbers hold still through a
-// run of steps.
-test.describe("Flowtime's numbers under a moving slider", () => {
-  test.use({ reducedMotion: "no-preference" });
-
-  test("12 steps at 50 ms never fade or replace a number", async ({ page }) => {
-    await page.goto("/things-i-make/flowtime");
-    const front = page.locator(".case-pic .flo-front");
-    await expect(front).toHaveAttribute("data-arrival", "swept");
-    const slider = front.getByRole("slider");
-    await expect.poll(() => slider.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
-    const start = Number(await slider.inputValue());
-    await slider.focus();
-    // Every frame: the faintest of the rounds' numbers is drawn, and whether any of them has been swapped out.
-    const record = await front.evaluateHandle((box) => {
-      const numbers = () => [...box.querySelectorAll(".flo-flow__row b")];
-      const first = numbers();
-      const seen = { frames: 0, lowest: 1, swapped: false };
-      const sample = () => {
-        numbers().forEach((number, index) => {
-          let opacity = 1;
-          for (let element: Element | null = number; element && element !== box.parentElement; element = element.parentElement) {
-            opacity *= Number(getComputedStyle(element).opacity);
-          }
-          seen.lowest = Math.min(seen.lowest, opacity);
-          seen.swapped ||= number !== first[index];
-        });
-        seen.frames += 1;
-        requestAnimationFrame(sample);
-      };
-      requestAnimationFrame(sample);
-      return seen;
-    });
-    for (let step = 0; step < 12; step += 1) {
-      await page.keyboard.press(start + step < 90 ? "ArrowRight" : "ArrowLeft");
-      await page.waitForTimeout(50);
-    }
-    const atLastStep = await record.evaluate(({ frames }) => frames);
-    await expect.poll(() => record.evaluate(({ frames }) => frames)).toBeGreaterThan(atLastStep + 15);
-    const { lowest, swapped } = await record.jsonValue();
-    expect(swapped).toBe(false);
-    expect(lowest).toBeGreaterThanOrEqual(0.9);
-  });
-});
-
 // Panel to page (#472, quietened in #493): only the clicked employer or project title carries across,
 // in 240 ms (< 300 ms) on --out; the root never fades, screenshots do not travel, and reduced motion
 // or browsers without View Transitions change at once.
@@ -200,18 +127,19 @@ test.describe("Panel to page title transitions", () => {
   }
 
   /**
-   * Waits until the picture holding `link` has come whole (`data-asm-state`, ScrollAssembly), with its title and the
-   * link on screen. A click on a moving link is retried at other scroll positions, one of which puts the title off
+   * Waits until `link` holds still, with its title and itself on screen. A click on a moving link is retried at other scroll positions, one of which puts the title off
    * screen, where it takes no part in the transition (#553).
    */
   async function waitForArrival(link: Locator) {
     await expect
       .poll(() =>
-        link.evaluate((element) => {
+        link.evaluate(async (element) => {
           const title = element.closest(".plate")?.querySelector(".plate__name");
           const inView = ({ top, bottom }: DOMRect) => bottom > 0 && top < innerHeight;
           if (!title || !inView(title.getBoundingClientRect()) || !inView(element.getBoundingClientRect())) return false;
-          return element.closest("[data-asm]")?.getAttribute("data-asm-state") === "whole";
+          const { top } = element.getBoundingClientRect();
+          await new Promise((done) => setTimeout(done, 200));
+          return Math.abs(element.getBoundingClientRect().top - top) < 0.5;
         }),
       )
       .toBe(true);

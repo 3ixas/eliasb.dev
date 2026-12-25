@@ -17,14 +17,18 @@ export const SLOT = 0.9 * em;
 /** How far the crimp is above the slot's upper edge. */
 export const CLIP = 2.65 * em;
 
-/** The card, centred on its origin: CR80 with 0.8 em corners and the punched slot, extruded to its thickness. */
+/**
+ * The card, centred on its origin: CR80 with 0.8 em corners and the punched slot, extruded to its thickness. Printed to its
+ * edge, each half of its sides carries the colour of the face beside it: a hair wide and pale, they showed on a dark page as
+ * a broken light line along the top.
+ */
 export function cardGeometry(height: number) {
   const width = 1;
   const outline = roundedRect(new Shape(), -width / 2, -height / 2, width, height, 0.8 * em);
   const slotTop = height / 2 - SLOT;
   outline.holes.push(roundedRect(new Shape(), -1.45 * em, slotTop - 0.8 * em, 2.9 * em, 0.8 * em, 0.4 * em));
   const bevel = THICKNESS * 0.18;
-  const geometry = new ExtrudeGeometry(outline, { depth: THICKNESS - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 12 });
+  const geometry = new ExtrudeGeometry(outline, { depth: THICKNESS - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 12, steps: 2 });
   geometry.translate(0, 0, -(THICKNESS - 2 * bevel) / 2);
   // ExtrudeGeometry lays both lids in its first group, the back's half first, and the sides in its second.
   const [lids, sides] = geometry.groups;
@@ -32,15 +36,34 @@ export function cardGeometry(height: number) {
   geometry.clearGroups();
   geometry.addGroup(lids.start, half, BACK);
   geometry.addGroup(lids.start + half, half, FACE);
-  geometry.addGroup(sides.start, sides.count, EDGE);
+  const behind = backFirst(geometry, sides.start, sides.count);
+  geometry.addGroup(sides.start, behind, BACK);
+  geometry.addGroup(sides.start + behind, sides.count - behind, FACE);
   // The face's print covers the whole card.
   const position = geometry.getAttribute("position");
   const uv = geometry.getAttribute("uv");
   for (let i = lids.start + half; i < lids.start + lids.count; i++) uv.setXY(i, position.getX(i) + width / 2, (position.getY(i) + height / 2) / height);
   // The back is printed too, read from behind, so its print runs the other way across.
   for (let i = lids.start; i < lids.start + half; i++) uv.setXY(i, width / 2 - position.getX(i), (position.getY(i) + height / 2) / height);
+  const within = (share: number) => Math.min(0.998, Math.max(0.002, share));
+  for (let i = sides.start; i < sides.start + sides.count; i++) uv.setXY(i, within(i < sides.start + behind ? width / 2 - position.getX(i) : position.getX(i) + width / 2), within((position.getY(i) + height / 2) / height));
   uv.needsUpdate = true;
   return geometry;
+}
+
+/** Puts the triangles of a run that lie in the back half of the card before the others, and says how many corners they have. */
+function backFirst(geometry: ExtrudeGeometry, start: number, count: number) {
+  const position = geometry.getAttribute("position");
+  const depth = (corner: number) => position.getZ(corner) + position.getZ(corner + 1) + position.getZ(corner + 2);
+  const corners = Array.from({ length: count / 3 }, (_, k) => start + k * 3);
+  const back = corners.filter((corner) => depth(corner) < 0);
+  const order = [...back, ...corners.filter((corner) => depth(corner) >= 0)].flatMap((corner) => [corner, corner + 1, corner + 2]);
+  for (const name of ["position", "normal", "uv"]) {
+    const { array, itemSize } = geometry.getAttribute(name);
+    const was = array.slice();
+    order.forEach((from, k) => array.set(was.subarray(from * itemSize, (from + 1) * itemSize), (start + k) * itemSize));
+  }
+  return back.length * 3;
 }
 
 /** How far the face and the back are from the card's middle, in card widths. */

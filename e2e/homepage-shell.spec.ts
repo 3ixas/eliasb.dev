@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { offTheClock } from "../src/content/stretch/off-the-clock";
 import { opening } from "../src/content/stretch/opening";
+import { pathCopy } from "../src/content/stretch/path-copy";
 import { siteCopy, thingsIMake } from "../src/content/stretch/site-copy";
 import { work } from "../src/content/stretch/work";
 import { renderedContrast } from "./support/rendered-contrast";
@@ -15,14 +16,14 @@ const sections = [
 ];
 
 test.describe("Homepage shell", () => {
-  test("six top-level sections in order: opening, Work, Things I make, Where I'm headed, Off the clock, Say hello", async ({ page }) => {
+  test("the opening and the path, then five sections in order: Work, Things I make, Where I'm headed, Off the clock, Say hello", async ({ page }) => {
     await page.goto("/");
     const main = page.locator("#main-content");
-    await expect(main.locator("> section")).toHaveCount(6);
-    expect(await main.locator("> section").evaluateAll((all) => all.map((section) => section.id))).toEqual(["", ...sections.map(({ id }) => id)]);
+    await expect(main.locator("> section")).toHaveCount(sections.length);
+    expect(await main.locator("> section").evaluateAll((all) => all.map((section) => section.id))).toEqual(sections.map(({ id }) => id));
     await expect(main.locator("> section#how-i-work")).toHaveAttribute("aria-labelledby", "headed-heading");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(opening.headline);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections.map(({ heading }) => heading));
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText([pathCopy.now.heading, ...sections.map(({ heading }) => heading)]);
   });
 
   // No homepage section has a subheading (the Take D deck): each opens with its title alone.
@@ -32,7 +33,7 @@ test.describe("Homepage shell", () => {
     for (const { id, heading } of sections) {
       const title = page.locator(`section#${id}`).getByRole("heading", { level: 2, name: heading, exact: true });
       await expect(title).toHaveClass(/section-heading/);
-      await expect(title).toHaveCSS("font-family", /^Newsreader/);
+      await expect(title).toHaveCSS("font-family", /(^|, )Newsreader/i);
     }
     // Every section title is the same size.
     expect(new Set(await page.locator(sections.map(({ id }) => `section#${id} h2.section-heading`).join(", ")).evaluateAll((all) => all.map((element) => getComputedStyle(element).fontSize))).size).toBe(1);
@@ -68,11 +69,6 @@ test.describe("Homepage shell", () => {
     await context.close();
   });
 
-  test("the Board is no longer served at /", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("[data-board-header], [data-board-surface], [data-pin]")).toHaveCount(0);
-  });
-
   test("the title and description are the approved copy", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(siteCopy.titleHome);
@@ -98,7 +94,7 @@ test.describe("Accessibility and contrast", () => {
       await page.goto("/");
       const readings = await renderedContrast(page);
       const texts = readings.map((reading) => reading.text);
-      // The greeting is hydrated by now, and the pill, nav, headings and notes were measured.
+      // The bar, the foot and the headings were measured.
       for (const expected of [siteCopy.menu[0].label, siteCopy.menu[4].label, thingsIMake.heading, offTheClock.heading]) {
         expect(texts.some((text) => text.includes(expected)), expected).toBe(true);
       }

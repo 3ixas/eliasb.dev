@@ -48,7 +48,7 @@ const arrowGap = (page: Page, selector: string) =>
 test.describe("Shell details: arrows", () => {
   test("the case study's back link and its Live site and Code keep a gap between label and arrow, with no literal space", async ({ page }) => {
     await page.goto("/things-i-make/threshold");
-    for (const selector of [".case-open .story-back", ".case-open__act", ".tlink__open"]) {
+    for (const selector of [".story-back", ".tlink__open"]) {
       await expect.poll(() => arrowGap(page, selector)).toBeGreaterThanOrEqual(3);
       expect(await page.locator(selector).first().evaluate((link) => [...link.childNodes].filter((node) => !(node instanceof Element && node.classList.contains("sr-only"))).map((node) => node.textContent).join(""))).not.toMatch(/[←↗]\s|\s[←↗]/);
     }
@@ -85,14 +85,16 @@ test.describe("Shell details: hover and height", () => {
     await page.goto("/");
     const stuck = await page.evaluate(() => {
       const found: string[] = [];
-      for (const sheet of document.styleSheets) {
-        for (const rule of sheet.cssRules) {
-          // Top-level rules only: a rule inside @media (hover: hover) arrives as a CSSMediaRule.
+      // Into the layers but not into @media: a rule inside @media (hover: hover) arrives as a CSSMediaRule.
+      const read = (rules: CSSRuleList) => {
+        for (const rule of rules) {
+          if (rule instanceof CSSLayerBlockRule) read(rule.cssRules);
           if (!(rule instanceof CSSStyleRule) || !rule.selectorText.includes(":hover")) continue;
           const { color, textDecorationLine, textDecoration } = rule.style;
           if (color || textDecorationLine || textDecoration) found.push(rule.selectorText);
         }
-      }
+      };
+      for (const sheet of document.styleSheets) read(sheet.cssRules);
       return found;
     });
     expect(stuck).toEqual([]);
@@ -101,12 +103,15 @@ test.describe("Shell details: hover and height", () => {
   test("the shell's minimum height is 100svh", async ({ page }) => {
     await page.goto("/");
     const declared = await page.evaluate(() => {
-      for (const sheet of document.styleSheets) {
-        for (const rule of sheet.cssRules) {
+      const find = (rules: CSSRuleList): string | null => {
+        for (const rule of rules) {
           if (rule instanceof CSSStyleRule && rule.selectorText === "[data-site]" && rule.style.minHeight) return rule.style.minHeight;
+          const inside = rule instanceof CSSLayerBlockRule ? find(rule.cssRules) : null;
+          if (inside) return inside;
         }
-      }
-      return null;
+        return null;
+      };
+      return [...document.styleSheets].map((sheet) => find(sheet.cssRules)).find(Boolean) ?? null;
     });
     expect(declared).toBe("100svh");
   });

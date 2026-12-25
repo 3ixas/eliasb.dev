@@ -1,0 +1,36 @@
+/*
+ * The visitor's own pass, at the end of the homepage (src/components/site/guest-pass.tsx): the Staff pass (pass.css), hung
+ * from the top edge of the page's last panel, which clips its strap. Its room is kept from the first, so nothing moves
+ * when its code arrives.
+ */
+
+@layer calm {
+  .guest {
+    --card: 264px;
+    --hang: 184px;
+    position: absolute;
+    top: 0;
+    right: calc(var(--gutter) + var(--guest-in));
+    width: var(--card);
+    height: calc(var(--hang) + var(--card));
+  }
+  .guest .pass {
+    --card: inherit;
+    --drop: var(--hang);
+    --splay: 1.2;
+  }
+  .say-hello[data-pass="none"] .guest,
+  :root:not([data-script]) .guest {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .guest {
+      --card: min(232px, calc((100vw - 80px) * 0.76));
+      --hang: 84px;
+      position: relative;
+      right: auto;
+      order: -1;
+      margin: 0 0 56px auto;
+    }
+  }
+}

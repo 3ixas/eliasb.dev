@@ -1,0 +1,92 @@
+/*
+ * Calm climb, crafted objects: how a crafted object sits in its picture (`.plate__pic--crafted`: BNP Paribas's plotter
+ * sheet, plotter.css; Joveen's lightbox, lightbox.css; Optegra's trial lens, trial-lens.css;
+ * Threshold's savings jar, jar.css; Argus Risk's swing tags, swing-tags.css; Flowtime's wind-up timer, wind-up-timer.css).
+ * No panel: the object rests on the ground with its brass object beside its lower right corner, inside the column, at
+ * every width (on a phone, out from the corner, below and beside it, so the object keeps its width). Pressed, the object
+ * turns over about its middle and its own back covers Take D's drawn one completely.
+ */
+
+@layer calm {
+  /* ---- Engraving, as the lens's rim, the calliper and the jar's lid have it: a cut, and the light on its lip ---- */
+
+  .engraved {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .engraved__cut {
+    stroke: #1d2124;
+    stroke-width: 1.25;
+  }
+  .engraved__lip {
+    stroke: #fff;
+    stroke-opacity: 0.75;
+    stroke-width: 1.1;
+  }
+
+  body .plate .plate__pic--crafted {
+    /* One light for all six, high at the upper left: what lies or hangs near the ground throws this shadow, down and a
+     little to the right. What stands on it (the lightbox, the jar, the timer) draws its own pool, 12 px to the right. */
+    --shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
+      drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
+    aspect-ratio: auto;
+    overflow: visible;
+    padding: 0 calc(var(--tile-size) + 20px) 0 0;
+    perspective: 1800px;
+  }
+  @media (max-width: 720px) {
+    body .plate .plate__pic--crafted {
+      padding: 0 calc(var(--tile-size) * 0.75) calc(var(--tile-size) * 0.5) 0;
+    }
+  }
+  body .plate__pic--crafted > .turn__front {
+    display: block;
+    position: relative;
+    backface-visibility: hidden;
+    transform: rotateY(calc(var(--rv, 0) * 180deg));
+    transform-origin: 50% 50%;
+    /* Past edge-on, the front is gone: its own layers would otherwise show through, mirrored. */
+    opacity: clamp(0, calc((0.5 - var(--rv, 0)) * 1000), 1);
+  }
+  /* The brass object rests on the ground at the object's lower right, and stays there while the object is turned. */
+  body .plate__pic--crafted > .handle:is([aria-expanded]) {
+    top: calc(100% - var(--tile-size) - 2px);
+    left: calc(100% - var(--tile-size));
+  }
+  @media (max-width: 720px) {
+    body .plate__pic--crafted > .handle:is([aria-expanded]) {
+      top: calc(100% - var(--tile-size));
+    }
+  }
+
+  /* ---- The back: the object's own, turned in as the front turns away ---- */
+
+  body .plate__pic--crafted > .under {
+    inset: 0 calc(var(--tile-size) + 20px) 0 0;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    clip-path: none;
+    mask: none;
+    color: #10241a;
+    opacity: clamp(0, calc((var(--rv, 0) - 0.5) * 1000), 1);
+    backface-visibility: hidden;
+    transform: rotateY(calc((var(--rv, 0) - 1) * 180deg));
+  }
+  @media (max-width: 720px) {
+    body .plate__pic--crafted > .under {
+      inset: 0 calc(var(--tile-size) * 0.75) calc(var(--tile-size) * 0.5) 0;
+    }
+  }
+  /* Take D's drawn back stands down for the object's own, and whatever swept it in with it. */
+  body .plate__pic--crafted > .under::before,
+  body .plate__pic--crafted > .under::after {
+    content: none;
+  }
+  body .plate__pic--crafted > .under > :not(.sheet--back, .lb--back, .tl--back, .tj--back, .sw--back, .wt--back) {
+    display: none;
+  }
+}

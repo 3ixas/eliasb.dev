@@ -1,7 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { passName } from "../src/content/stretch/pass-name";
 import { roleStories } from "../src/content/stretch/role-stories";
-import { dateEnds, findCount, passBackNote } from "../src/content/stretch/staff-pass";
+import { dateEnds, passBackNote } from "../src/content/stretch/staff-pass";
+import { asOnAnIphone, finger } from "./support/finger";
 import { expectStableUnderResize } from "./support/resize";
 import { canDrawScene, withoutScene, withScene } from "./support/scene";
 
@@ -9,7 +10,7 @@ import { canDrawScene, withoutScene, withScene } from "./support/scene";
  * The Staff pass, handled (DESIGN.md "The staff pass"; parts/press.ts, parts/lanyard): a button that turns over to its
  * drawn back by tap, click, Enter or Space; held and dragged by touch or mouse, and never left held; pulled down past 0.3
  * of the card's width, it switches the theme once. Where the browser can draw it and motion is on, one 3D scene hangs it
- * (in the homepage opening and a Role story), over the flat pass, which stays in the page for its name and the keyboard.
+ * in the homepage opening, over the flat pass, which stays in the page for its name and the keyboard.
  * Headless Chromium renders in software, where the scene keeps the flat pass, so the scene's tests report a GPU.
  */
 
@@ -62,23 +63,6 @@ async function drag(page: Page, target: Locator, dx: number, dy: number, during?
   await page.mouse.up();
 }
 
-/** A touchscreen in Chromium, driven point by point (Playwright's own touchscreen only taps). */
-async function finger(page: Page) {
-  const client = await page.context().newCDPSession(page);
-  const touch = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) => client.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
-  return {
-    async down(at: { x: number; y: number }) {
-      await touch("touchStart", at.x, at.y);
-    },
-    async move(from: { x: number; y: number }, dx: number, dy: number) {
-      for (let step = 1; step <= 10; step += 1) await touch("touchMove", from.x + (dx * step) / 10, from.y + (dy * step) / 10);
-    },
-    async up() {
-      await touch("touchEnd");
-    },
-  };
-}
-
 test.describe("The flat pass", () => {
   test.beforeEach(async ({ page }) => {
     await withoutScene(page);
@@ -90,7 +74,7 @@ test.describe("The flat pass", () => {
     const [from, to] = dateEnds(roleStories["bnp-paribas"].dates);
     await expect(pass(page)).toHaveRole("button");
     await expect(pass(page)).toHaveAccessibleName(passName("bnp-paribas"));
-    await expect(pass(page)).toHaveAccessibleDescription(passBackNote(from, to, 0));
+    await expect(pass(page)).toHaveAccessibleDescription(passBackNote(from, to));
     await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -113,16 +97,13 @@ test.describe("The flat pass", () => {
     await expect(button).toHaveAttribute("aria-pressed", "false");
   });
 
-  test("its back prints a hole for each month, this month ringed, its dates under them and seven empty sockets", async ({ page }) => {
+  test("its back prints a hole for each month, this month ringed and its dates under them", async ({ page }) => {
     const [from, to] = dateEnds(roleStories["bnp-paribas"].dates);
     await pass(page).locator(".pass__card").click();
     const back = pass(page).locator(".pass__back");
     await expect(back).toBeVisible();
     await expect(back.locator(".pass__hole")).toHaveCount(months(from, new Date()));
     await expect(back.locator(".pass__this-month")).toHaveCount(1);
-    await expect(back.locator(".pass__socket")).toHaveCount(findCount);
-    await expect(back.locator(".pass__board i")).toHaveCount(findCount);
-    await expect(back.locator(".pass__board i:not(:empty)")).toHaveCount(0);
     await expect(back.locator(".pass__span > span")).toHaveText([from, to]);
     for (const date of await back.locator(".pass__span > span").all()) {
       await expect(date).toBeVisible();
@@ -157,9 +138,9 @@ test.describe("The flat pass", () => {
     await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
   });
 
-  test("a swipe beside the pass scrolls the page; only the card takes a press", async ({ page }) => {
+  test("only the card takes a press, and a swipe up or down it is the page's", async ({ page }) => {
     await expect(pass(page)).toHaveCSS("pointer-events", "none");
-    await expect(pass(page).locator(".pass__card")).toHaveCSS("touch-action", "none");
+    await expect(pass(page).locator(".pass__card")).toHaveCSS("touch-action", "pan-y");
     await expect(pass(page).locator(".pass__lanyard")).toHaveCSS("pointer-events", "none");
   });
 });
@@ -182,37 +163,73 @@ test.describe("The flat pass by touch", () => {
     await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("a pull down switches the theme; a held finger left still lets go within a second or so", async ({ page }) => {
+  // Safari on iOS sends a touch whose listeners are all passive as one that cannot be cancelled, just as it sends one it has
+  // already taken for a scroll. Chromium does not, so its touches are made to read that way here.
+  test("a finger can still hold it where a passive touch reads as the page's, as it does on an iPhone", async ({ page }) => {
+    await asOnAnIphone(page);
+    await page.reload();
+    await handled(rail(page));
+    const at = await middle(pass(page).locator(".pass__card"));
+    const touch = await finger(page);
+    await touch.down(at);
+    await page.waitForTimeout(400);
+    await touch.move(at, 20, 40);
+    await expect(rail(page)).toHaveAttribute("data-pulling", "");
+    await touch.up();
+  });
+
+  test("turned over, a tap turns it back, once", async ({ page }) => {
+    const at = await middle(pass(page).locator(".pass__card"));
+    for (const pressed of ["true", "false"]) {
+      await page.touchscreen.tap(at.x, at.y);
+      await expect(pass(page)).toHaveAttribute("aria-pressed", pressed);
+      await page.waitForTimeout(900);
+      await expect(pass(page)).toHaveAttribute("aria-pressed", pressed);
+    }
+  });
+
+  test("a swipe up it is the page's; a finger that rests first takes hold, trembling or not, and a pull let go switches the theme", async ({ page }) => {
     const card = pass(page).locator(".pass__card");
     const width = (await card.boundingBox())!.width;
     const at = await middle(card);
     const before = await lights(page);
     const touch = await finger(page);
     await touch.down(at);
-    await touch.move(at, 0, width * 0.5);
-    await expect.poll(() => lights(page)).not.toBe(before);
-    await expect(rail(page)).toHaveAttribute("data-pulling", "");
-    // The finger stays down and still: the watchdog lets go.
-    await expect(rail(page)).not.toHaveAttribute("data-pulling", { timeout: 2500 });
+    await touch.move(at, 0, -width * 0.5);
+    await expect(rail(page)).not.toHaveAttribute("data-pulling");
     await touch.up();
+    expect(await lights(page)).toBe(before);
+    // A touch that lands while the page still runs on is the scroll's, so it comes to rest first.
+    await page.waitForTimeout(600);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(200);
+    // Rested past press.ts's REST, the finger has the card.
+    await touch.down(at);
+    await touch.move(at, 0, 1);
+    await page.waitForTimeout(400);
+    await touch.move(at, 0, width * 0.5);
+    await expect(rail(page)).toHaveAttribute("data-pulling", "");
+    expect(await lights(page)).toBe(before);
+    await touch.up();
+    await expect.poll(() => lights(page)).not.toBe(before);
+    await expect(rail(page)).not.toHaveAttribute("data-pulling");
     await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
   });
-});
 
-test.describe("A returned pass", () => {
-  test("its back runs from its first month to its last, with no month ringed", async ({ page }) => {
-    await withoutScene(page);
-    await page.goto("/work/joveen");
-    const stage = page.locator(".story-open__rail");
-    await handled(stage);
-    const [from, to] = dateEnds(roleStories.joveen.dates);
-    const button = stage.locator(".pass");
-    await expect(button).toHaveAccessibleDescription(passBackNote(from, to, 0));
-    await button.locator(".pass__card").click();
-    const back = button.locator(".pass__back");
-    await expect(back.locator(".pass__hole")).toHaveCount(months(from, new Date(`1 ${to}`)));
-    await expect(back.locator(".pass__this-month")).toHaveCount(0);
-    await expect(back.locator(".pass__span > span")).toHaveText([from, to]);
+  test("carried past its strap it comes free, and let go there it goes home with the theme as it was", async ({ page }) => {
+    const card = pass(page).locator(".pass__card");
+    const width = (await card.boundingBox())!.width;
+    const at = await middle(card);
+    const before = await lights(page);
+    const touch = await finger(page);
+    await touch.down(at);
+    await page.waitForTimeout(400);
+    await touch.move(at, -width * 0.3, width * 0.9);
+    await expect(rail(page)).toHaveAttribute("data-free", "");
+    await touch.up();
+    await expect(rail(page)).not.toHaveAttribute("data-free");
+    await expect.poll(async () => Math.hypot((await middle(card)).x - at.x, (await middle(card)).y - at.y)).toBeLessThan(2);
+    expect(await lights(page)).toBe(before);
   });
 });
 
@@ -281,7 +298,7 @@ test.describe("The 3D staff pass", () => {
     expect([...new Set(loaded)].sort()).toEqual(["/lanyard/foil.webp", "/lanyard/webbing.webp"]);
     await expect(rail(page).locator(".lanyard__hit")).toHaveCount(3);
     await expect(rail(page).locator(".lanyard__hit[data-part='strap']")).toHaveCount(2);
-    for (const hit of await rail(page).locator(".lanyard__hit").all()) await expect(hit).toHaveCSS("touch-action", "none");
+    for (const hit of await rail(page).locator(".lanyard__hit").all()) await expect(hit).toHaveCSS("touch-action", "pan-y");
     // The card's target lies over the card as it hangs, where the flat card was.
     await expect
       .poll(async () => {
@@ -291,15 +308,13 @@ test.describe("The 3D staff pass", () => {
       .toBe(true);
     const geometry = await rail(page).evaluate((element) => {
       const canvas = element.querySelector<HTMLCanvasElement>("canvas.lanyard__scene")!.getBoundingClientRect();
-      const stage = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
       const card = element.querySelector<HTMLElement>(".pass__card")!.getBoundingClientRect();
       const clip = element.querySelector<HTMLElement>(".pass__clip")!.getBoundingClientRect();
       return {
         leftGap: Math.abs(canvas.left),
         rightGap: Math.abs(document.documentElement.clientWidth - canvas.right),
-        // The canvas starts its rise above the stage's hairline (--rise, where the strap fades in), and no higher.
-        rise: stage.top + parseFloat(style.borderTopWidth) - canvas.top - Math.max(0, Math.round(parseFloat(style.getPropertyValue("--rise")) || 0)),
+        // The canvas starts at the page's own top, so the strap is never seen to begin.
+        rise: canvas.top + window.scrollY,
         clipBelowCanvasTop: clip.top - canvas.top,
         cardBelowCanvasTop: card.top - canvas.top,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -373,7 +388,7 @@ test.describe("The 3D staff pass", () => {
     await hung(page);
     const width = (await pass(page).locator(".pass__card").boundingBox())!.width;
     const before = await lights(page);
-    await drag(page, rail(page).locator(".lanyard__hit[data-part='strap']").first(), 0, width * 0.6, async () => {
+    await drag(page, rail(page).locator(".lanyard__hit[data-part='strap']").first(), 0, width * 0.42, async () => {
       await expect(rail(page)).toHaveAttribute("data-holding", "strap");
     });
     await expect.poll(() => lights(page)).not.toBe(before);
@@ -416,21 +431,6 @@ test.describe("The 3D staff pass", () => {
     await expect(scene(page)).toHaveCount(0);
     await expect(rail(page).locator(".lanyard__hit")).toHaveCount(0);
     await expect(pass(page).locator(".pass__back")).toBeVisible();
-  });
-
-  test("a Role story's pass hangs in its own scene and turns the same way", async ({ page }, info) => {
-    test.skip(!info.project.name.includes("-1440-"), "Once, at the desktop width");
-    const textures = trackTextures(page);
-    await page.goto("/work/joveen");
-    const stage = page.locator(".story-open__rail");
-    await hung(page, stage);
-    await expect(stage.locator("canvas.lanyard__scene")).toHaveCount(1);
-    // A returned pass has no hologram, so only the webbing tile loads.
-    expect(textures).toEqual(["/lanyard/webbing.webp"]);
-    const at = await middle(stage.locator(".lanyard__hit[data-part='card']"));
-    await page.mouse.click(at.x, at.y);
-    await expect(stage.locator(".pass")).toHaveAttribute("aria-pressed", "true");
-    expect(page.url()).toMatch(/\/work\/joveen$/);
   });
 
   test("a failed texture load falls back to the flat pass without leaving a canvas", async ({ page }, info) => {
@@ -499,7 +499,7 @@ test.describe("The 3D staff pass by touch", () => {
     await hung(page);
   });
 
-  test("a tap turns it; a pull down switches the theme; a finger left still lets go", async ({ page }) => {
+  test("a tap turns it; a finger that has rested pulls it down, and letting go switches the theme", async ({ page }) => {
     const at = await middle(cardHit(page));
     await page.touchscreen.tap(at.x, at.y);
     await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
@@ -511,11 +511,13 @@ test.describe("The 3D staff pass by touch", () => {
     const touch = await finger(page);
     const from = await middle(cardHit(page));
     await touch.down(from);
-    await touch.move(from, 0, width * 0.5);
+    await page.waitForTimeout(400);
+    await touch.move(from, 0, width * 0.42);
     await expect(rail(page)).toHaveAttribute("data-holding", "card");
-    await expect.poll(() => lights(page)).not.toBe(before);
-    await expect(rail(page)).not.toHaveAttribute("data-holding", { timeout: 2500 });
+    expect(await lights(page)).toBe(before);
     await touch.up();
+    await expect.poll(() => lights(page)).not.toBe(before);
+    await expect(rail(page)).not.toHaveAttribute("data-holding");
     await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -538,21 +540,19 @@ test.describe("The 3D staff pass by touch", () => {
 test.describe("The resize check", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  for (const path of ["/", "/work/joveen"] as const) {
-    test(`the scene's layout on ${path} reads the same after 25 height changes as on a fresh load`, async ({ page, browserName }, info) => {
-      test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
-      if (browserName === "webkit") test.slow();
-      await withScene(page);
-      await page.goto(path);
-      const stage = page.locator(".lanyard");
-      await hung(page, stage);
-      const measure = () =>
-        stage.evaluate((element) => {
-          const canvas = element.querySelector<HTMLCanvasElement>("canvas.lanyard__scene");
-          const card = element.querySelector<HTMLElement>(".lanyard__hit[data-part='card']");
-          return { state: element.dataset.lanyard, canvas: canvas && [canvas.style.left, canvas.style.top, canvas.style.width, canvas.style.height], card: card?.style.width };
-        });
-      await expectStableUnderResize(page, measure, { at: 0 });
-    });
-  }
+  test("the scene's layout reads the same after 25 height changes as on a fresh load", async ({ page, browserName }, info) => {
+    test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
+    if (browserName === "webkit") test.slow();
+    await withScene(page);
+    await page.goto("/");
+    const stage = page.locator(".lanyard");
+    await hung(page, stage);
+    const measure = () =>
+      stage.evaluate((element) => {
+        const canvas = element.querySelector<HTMLCanvasElement>("canvas.lanyard__scene");
+        const card = element.querySelector<HTMLElement>(".lanyard__hit[data-part='card']");
+        return { state: element.dataset.lanyard, canvas: canvas && [canvas.style.left, canvas.style.top, canvas.style.width, canvas.style.height], card: card?.style.width };
+      });
+    await expectStableUnderResize(page, measure, { at: 0 });
+  });
 });

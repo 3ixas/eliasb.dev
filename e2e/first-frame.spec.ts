@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { homeGlance } from "../src/content/stretch/glance";
 import { opening } from "../src/content/stretch/opening";
 
 const headline = opening.headline;
@@ -14,19 +15,19 @@ declare global {
 /**
  * Lists every element a visitor would see that is faded or hidden, and every
  * hold mark left on the document. It skips what is meant to be out of sight
- * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London's time under the greeting), hidden,
- * template or closed-dialog content, an arrival armed below the fold (`data-armed`, DESIGN.md "Motion"), which script
- * sets only on what starts out of sight, a scroll assembly still coming in (`data-asm-state="assembling"`), which
+ * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London and its windows), hidden,
+ * template or closed-dialog content, a scroll assembly still coming in (`data-asm-state="assembling"`), which
  * ScrollAssembly writes only once the page has hydrated, and a picture's back while it is turned away. On a fresh visit
- * with motion the opening plays its arrival (DESIGN.md "Motion": the page is readable by 1.3 s) while `data-arrive` is on,
- * so what it fades in is skipped until it lifts; the content is in the HTML throughout (opening.spec holds the arrival).
+ * with motion only the pass arrives. The path shows its captions one at a time as the page scrolls (path.spec), and a
+ * switch, a slider or a radio button is unseen where a drawing of it stands in its place, so both are skipped, and so is what is drawn in a thin ink: a stamp's face, a tag's light and shade, the shade at a
+ * film's ends. A copy button holds both of its words in one place and shows one.
  * It runs in the page, so it is self-contained.
  */
 const findHeld = (): Sample => {
   const describe = (element: Element) => element.tagName.toLowerCase() + (element.className ? `.${String(element.className).split(" ")[0]}` : "");
   const held: string[] = [];
   for (const element of document.querySelectorAll("body *")) {
-    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-armed], [data-asm-state='assembling'], [data-under]:not([data-open]) > .under")) continue;
+    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-asm-state='assembling'], [data-under]:not([data-open]) > .under, .path__pin, .lb__ends, .sw__stamps, .sw__own, .sw__face, .copy-button__word, .stack__pin, input, [inert]")) continue;
     const style = getComputedStyle(element);
     if (style.display === "none") continue;
     const arriving = (node: Element | null): boolean => !!node && (getComputedStyle(node).animationName.split(", ").some((name) => name.startsWith("arrive-")) || arriving(node.parentElement));
@@ -74,8 +75,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
     test("nothing is held once the page has hydrated either", async ({ page }) => {
       await page.goto("/");
-      // The greeting names its time of day only once the browser's own clock has been read, which is when the page has hydrated.
-      await expect(page.locator("[data-greeting]")).toHaveAttribute("data-greeting", /^(morning|afternoon|evening|late)$/);
+      // London's time is said only once the browser's own clock has been read, which is when the page has hydrated.
+      await expect(page.locator(".site-foot__time")).toHaveText(/^It’s \d\d:\d\d here in London$/);
       expect(flatten([await page.evaluate(findHeld)])).toEqual([]);
     });
 
@@ -98,11 +99,10 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
 test("the content is in the server HTML, and the document starts unheld", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  // The tail's letters are separate elements (they lift on hover), so the sentences are read as text.
   const text = html.replace(/<[^>]+>/g, "");
   expect(text).toContain(opening.headline);
-  expect(text).toContain(opening.support);
-  expect(html).toContain(">Say hello</a>");
+  expect(text).toContain(homeGlance.support.replaceAll("**", ""));
+  expect(html).toContain("Say hello</span></a>");
   expect(html).not.toMatch(/data-entering|data-entrance/);
 });
 

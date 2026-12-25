@@ -1,0 +1,365 @@
+/*
+ * The homepage's path (docs/design/DESIGN.md "The path"; src/components/site/path-story.tsx): `.path` is a tall track, its pin holds one screen of it while the scroll tells the story, and the opening lies
+ * over the pin's first screen and scrolls off it as any page does. The drawing's words, its figures and its rows are
+ * placed by script; `data-still` (reduced motion, a very short screen) lays it all out as a page that does not hold, and
+ * so does a page that runs no script, whose root never gets its theme.
+ */
+
+@layer calm {
+  .path {
+    --path-green: light-dark(#008152, #3ecf8e);
+    --path-brown: light-dark(#a8612c, #dfa068);
+    --path-soft: light-dark(#5c5d5f, #a3a39f);
+    /* The frame's left edge, from the screen's. */
+    --path-edge: max(var(--gutter), (100% - var(--frame)) / 2);
+    position: relative;
+    display: grid;
+    height: 810svh;
+    /* The header's own height is part of the first screen. */
+    margin-top: -69px;
+  }
+  .path > * {
+    grid-area: 1 / 1;
+  }
+  .path > .opening {
+    z-index: 1;
+    align-self: start;
+    width: 100%;
+    min-height: 100svh;
+    padding-top: 69px;
+    pointer-events: none;
+  }
+  /* The words' links take a pointer, and the pass says itself which of its parts do (pass.css). */
+  .path > .opening .opening__to {
+    pointer-events: auto;
+  }
+  .path > .opening .opening__text {
+    margin-top: calc(17svh - 69px);
+  }
+
+  .path__pin {
+    position: sticky;
+    top: 0;
+    display: block;
+    align-self: start;
+    width: 100%;
+    height: 100svh;
+    overflow: clip;
+    /* What moves in here never lays out the rest of the page. */
+    contain: layout style;
+  }
+  /* On its parts, since the page's prose ink reaches the pin itself. */
+  .path__pin > * {
+    color: var(--ink);
+  }
+  .path__drawing,
+  .path__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--sans);
+  }
+
+  /* ---- The drawing's own words, placed on it by script ---- */
+
+  :is(.path__name, .path__mark) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--path-soft);
+    font: 500 var(--type-note) / 20px var(--sans);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .path__name[data-kind="joveen"] {
+    color: var(--ink);
+  }
+  .path__name[data-kind="bank"] {
+    color: var(--path-green);
+  }
+  .path__name[data-kind="own"] {
+    color: var(--path-brown);
+  }
+  .path__mark::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: var(--stem-at, 0);
+    width: 1px;
+    height: var(--stem);
+    background: var(--path-soft);
+    opacity: 0.5;
+  }
+
+  /* ---- The captions: one a beat, in one place ---- */
+
+  .path__captions {
+    position: absolute;
+    top: 15svh;
+    left: var(--path-edge);
+    width: min(39em, 100% - 2 * var(--gutter));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .path__captions li {
+    will-change: opacity;
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+  }
+  .path__captions b {
+    display: block;
+    max-width: 9.2em;
+    font: 400 clamp(31px, 4.1vw, 60px) / 1.06 var(--serif);
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  /* The last stands beside the rows. */
+  .path__captions li:last-child b {
+    max-width: 6em;
+  }
+  .path__captions span {
+    display: block;
+    max-width: 24em;
+    margin-top: 0.7em;
+    color: var(--path-soft);
+    font: 400 var(--type-aside) / 1.4 var(--serif);
+    text-wrap: pretty;
+  }
+
+  /* ---- What each step led to ---- */
+
+  .path__figure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    /* Drawn once at its own size and then only moved. */
+    will-change: transform, opacity;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .path__figure img {
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px var(--hair),
+      0 30px 60px -28px #0007;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .path__figure p {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+  }
+  .path__figure b {
+    color: var(--path-green);
+    font: 400 clamp(64px, 9.8vw, 168px) / 0.9 var(--serif);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .path__figure span {
+    max-width: 22em;
+    margin-top: 0.9em;
+    color: var(--path-soft);
+    font: 400 var(--type-aside) / 1.4 var(--serif);
+  }
+
+  /* ---- A row a line ---- */
+
+  .path__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Off the screen until they are placed, so their pictures and pages are not fetched with the opening. */
+  .path__rows li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-300vw);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .path__rows a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    color: var(--path-soft);
+    font: 400 var(--type-note) / 1.3 var(--sans);
+    text-decoration: none;
+    /* A thumb that rests on a row while it is read then swipes: iOS would lift the link to drag or preview it, and the
+       page would not scroll. */
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+  .path__pin:not([data-still]) .path__rows:not([data-ready]) {
+    pointer-events: none;
+  }
+  .path__rows :is(img, i) {
+    flex: none;
+    width: 68px;
+    height: 42px;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px var(--hair);
+    object-fit: cover;
+    object-position: 0 0;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  .path__rows i {
+    display: grid;
+    place-items: center;
+    color: var(--path-green);
+    font: 400 var(--type-prose) / 1 var(--serif);
+  }
+  .path__rows b {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: var(--type-ui);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .path__rows a:hover b {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* ---- What he does now, at the ends of the two the lines gather into ---- */
+
+  .path__now {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .path__now h2 {
+    position: absolute;
+    top: 15svh;
+    left: var(--path-edge);
+    max-width: 4em;
+    margin: 0;
+    font: 400 clamp(31px, 4.1vw, 60px) / 1.06 var(--serif);
+    letter-spacing: -0.018em;
+  }
+  .path__now section {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  /* The line's end meets the middle of the name. */
+  .path__now h3 {
+    margin: -0.55em 0 0;
+    color: var(--path-green);
+    font: 400 clamp(28px, 2.9vw, 42px) / 1.1 var(--serif);
+    letter-spacing: -0.015em;
+  }
+  .path__now section + section h3 {
+    color: var(--path-brown);
+  }
+  .path__now p {
+    max-width: 21em;
+    margin: 0.5em 0 0;
+    color: var(--ink);
+    font: 400 var(--type-aside) / 1.4 var(--serif);
+    text-wrap: pretty;
+  }
+
+  /* Upright screens: the words, then the drawing under them. */
+  @media (max-aspect-ratio: 1/1) {
+    :is(.path__captions, .path__now h2) {
+      top: 8svh;
+    }
+    .path__captions li b,
+    .path__captions li:last-child b,
+    .path__now h2 {
+      max-width: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .path {
+      height: 765svh;
+    }
+    .path > .opening .opening__text {
+      margin-top: 0;
+    }
+    .path__rows a {
+      gap: 10px;
+      font-size: var(--type-label);
+      line-height: 1.25;
+    }
+    .path__rows :is(img, i) {
+      width: 54px;
+      height: 34px;
+    }
+    .path__rows i {
+      font-size: var(--type-ui);
+    }
+    .path__rows b {
+      font-size: var(--type-note);
+    }
+  }
+
+  /* ---- Still: the captions in order, the finished drawing, the rows, then what he does now ---- */
+
+  :is(.path:has(> [data-still]), :root:not([data-script]) .path) {
+    display: block;
+    height: auto;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    height: auto;
+    padding: 24px var(--path-edge) 40px;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) :is(.path__captions, .path__captions li, .path__rows li, .path__now, .path__now h2, .path__now section) {
+    position: static;
+    width: auto;
+    transform: none;
+    opacity: 1;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__captions {
+    order: -1;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__captions li + li {
+    margin-top: 26px;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__captions b {
+    max-width: none;
+    font-size: 30px;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__drawing {
+    position: relative;
+    inset: auto;
+    height: 40vh;
+    min-height: 240px;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) :is(.path__name, .path__figures) {
+    display: none;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__rows {
+    display: grid;
+    gap: 12px;
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__now {
+    display: grid;
+    gap: 32px;
+    margin-top: var(--subject-gap);
+  }
+  :is(.path__pin[data-still], :root:not([data-script]) .path__pin) .path__mark {
+    opacity: 1;
+  }
+  /* Nothing draws it. */
+  :root:not([data-script]) .path__drawing {
+    display: none;
+  }
+}

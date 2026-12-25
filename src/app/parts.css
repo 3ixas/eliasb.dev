@@ -1,579 +1,243 @@
 /*
- * The parts every page shares (docs/design/DESIGN.md "Layout", "Controls" and "Motion"): the page frame and section
- * rhythm, the lit surface the next-page panel and the certificate's mat wear, one set of controls, the figures that
- * grow and roll into view, and the hanging pass's rail. Values are DESIGN.md's; tokens.css holds the colours, type and
- * curves.
- *
- * A panel sets --field and --panel-ink for everything inside it, and --line, the ink at 30%, for its outlines. On the
- * page they fall back to the page's own ink and hairline, so a control means the same thing anywhere.
+ * The parts every page shares (docs/design/DESIGN.md "Layout" and "Controls"): the page frame and section rhythm, the
+ * next page's panel, one set of controls, and the hanging pass's rail. Values are DESIGN.md's; tokens.css holds the
+ * colours, type and curves, and shared.css what no page may draw another way.
  */
+@layer site {
+  /* ---- Layout ---- */
 
-/* ---- Layout ---- */
-
-/* The page's content is --frame wide, with its gutters outside it, as the prototypes lay it out (DESIGN.md "Layout"). */
-.frame {
-  max-width: calc(var(--frame) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.section {
-  padding-top: var(--section-gap);
-}
-
-/* ---- The surface (#458, #476) ---- */
-
-/*
- * Every panel and card is lit from above, in both themes. Its edges catch the light, a highlight along the top inside
- * and a shade along the bottom, over an exact 1 px edge (in light its own ink; in dark a faint white rim, so a field
- * with dark ink keeps its edge on the dark page); its field is a touch lighter at the top and deeper at the foot; and
- * it sits on the page with a close contact shadow and a soft, wide one tinted by its own field, so a green panel casts
- * green, not grey. In dark the shadows are black and deeper, and nothing glows in its own colour (#493).
- *
- * Whatever wears it tunes the knobs, never the shadows: --rim (the dark rim), --edge (the light one), --cast (the tinted
- * shadow), --lit and --foot (the field at its top and foot).
- */
-.surface {
-  --field: var(--paper);
-  --panel-ink: var(--ink);
-  --rim: rgb(255 255 255 / 0.16);
-  --edge: color-mix(in srgb, var(--panel-ink) 14%, transparent);
-  --cast: light-dark(color-mix(in srgb, var(--field) 42%, transparent), rgb(0 0 0 / 0.55));
-  --lit: light-dark(color-mix(in srgb, var(--field), #fff 5%), color-mix(in srgb, var(--field), #fff 7%));
-  --foot: color-mix(in srgb, var(--field), #000 8%);
-  position: relative;
-  isolation: isolate;
-  background-color: var(--field);
-  background-image: linear-gradient(180deg, var(--lit) 0%, var(--field) 55%, var(--foot) 100%);
-  color: var(--panel-ink);
-  box-shadow:
-    0 1px 2px light-dark(rgb(20 20 18 / 0.08), rgb(0 0 0 / 0.5)),
-    0 6px 14px -6px var(--cast),
-    0 28px 56px -28px var(--cast);
-}
-
-/* The edges sit over whatever fills the surface, so an image to its edge still has them. */
-.surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.3)),
-    inset 0 -1px 0 rgb(0 0 0 / 0.14),
-    inset 0 0 0 1px light-dark(var(--edge), var(--rim));
-  pointer-events: none;
-}
-
-/* ---- The panel: a surface in a panel's shape (the next page at a long-form page's end) ---- */
-
-.panel {
-  --line: color-mix(in srgb, var(--panel-ink) 30%, transparent);
-  overflow: hidden;
-  padding: 44px;
-  border-radius: 28px;
-}
-
-/* ---- A surface's kinds (after the panel, so paper's --line wins over the panel's) ---- */
-
-/*
- * A field whose ink is darker than it (panelSurface marks it) is a bright field: never deepened at its foot, where its text
- * would fall under AA (BNP Paribas: 4.46:1), and given a stronger dark rim, since a faint one vanishes on it.
- */
-.surface--bright {
-  --foot: var(--field);
-  --rim: rgb(255 255 255 / 0.42);
-}
-
-/* A surface that follows the theme: paper, its edge the page's hairline in both themes and its shadow neutral, not paper-white. */
-.surface--paper {
-  --line: var(--hair);
-  --edge: var(--hair);
-  --rim: var(--hair);
-  --cast: light-dark(rgb(20 20 18 / 0.12), rgb(0 0 0 / 0.55));
-  --foot: light-dark(color-mix(in srgb, var(--field), #000 3%), color-mix(in srgb, var(--field), #000 8%));
-}
-
-/* ---- Controls ---- */
-
-.pill,
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  max-width: 100%;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  /* One line in every real case; a longer label wraps inside its control rather than out of its box. */
-  line-height: 1.2;
-  text-align: center;
-  text-wrap: balance;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 150ms var(--out), background-color 200ms var(--out), color 200ms var(--out);
-}
-
-/* In a field: its ink as the fill and its field as the text; on the page, ink on the page. */
-.pill {
-  background: var(--panel-ink, var(--ink));
-  color: var(--field, var(--page));
-}
-
-.pill--outline {
-  background: transparent;
-  color: var(--panel-ink, var(--ink));
-  box-shadow: inset 0 0 0 1px var(--line, var(--hair));
-}
-
-/* On the page: an ink outline that fills with ink. */
-.button {
-  min-width: 84px;
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-/* The words underlined in hair; the arrow sits outside the underline. 10 px above and below make it a 44 px target. */
-.text-link {
-  display: inline-block;
-  min-height: 44px;
-  padding-block: 10px;
-  color: inherit;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-link);
-  line-height: 1.3;
-  text-decoration: underline;
-  text-decoration-color: var(--line, var(--hair));
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color 150ms var(--out);
-}
-
-/* An arrow beside a control's words. Inline-block, so no underline reaches it and it can move. */
-.arrow {
-  display: inline-block;
-  margin-left: 8px;
-  font-style: normal;
-  font-variant-emoji: text;
-  transition: transform 200ms var(--out);
-}
-
-.pill .arrow,
-.button .arrow {
-  margin-left: 0;
-}
-
-/* A row: Things I make's other projects. The whole row takes the tint. */
-.rows {
-  border-top: 1px solid var(--line, var(--hair));
-}
-
-.rows > li {
-  border-bottom: 1px solid var(--line, var(--hair));
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 4fr 7fr minmax(max-content, 1fr);
-  gap: 4px 24px;
-  align-items: baseline;
-  min-height: 44px;
-  margin-inline: -12px;
-  padding: 18px 12px;
-  border-radius: 12px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 150ms var(--out);
-}
-
-.row__name {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: var(--type-row);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.row__line,
-.row__meta {
-  color: var(--muted);
-}
-
-.row__line {
-  text-wrap: pretty;
-}
-
-.row__meta {
-  /* Wide enough for a year and ↗ in every font, so a row with an arrow never widens its column and every row keeps one edge. */
-  min-width: 4.5em;
-  text-align: right;
-  font-size: var(--type-small);
-  white-space: nowrap;
-}
-
-/* One ring: 2 px cobalt at 3 px offset. */
-:where(.pill, .button, .text-link, .row):focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
-
-/* Hover is feedback for a hovering fine pointer only: it never sticks after a tap. Arrows move 4 px. */
-@media (hover: hover) and (pointer: fine) {
-  :is(.pill, .button, .text-link, .row):hover .arrow {
-    transform: translateX(4px);
+  /* The page's content is --frame wide, with its gutters outside it, as the prototypes lay it out (DESIGN.md "Layout"). */
+  .frame {
+    max-width: calc(var(--frame) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  :is(.pill, .button, .text-link, .row):hover .arrow--out {
-    transform: translate(3px, -3px);
+  .section {
+    padding-top: var(--section-gap);
   }
 
-  .pill--outline:hover {
-    background: color-mix(in srgb, var(--panel-ink, var(--ink)) 10%, transparent);
-  }
+  /* ---- The next page's panel: a field in its page's colour, a touch lighter at the top ---- */
 
-  .button:hover {
-    background: var(--ink);
-    color: var(--page);
-  }
-
-  .text-link:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .row:hover {
-    background: var(--tint);
-  }
-}
-
-/* Press: 0.97 over 150 ms, released from wherever it has reached. */
-.pill:active,
-.button:active {
-  transform: scale(0.97);
-}
-
-/* ---- Figures arriving ---- */
-
-/*
- * A figure arms only when it starts below the fold (components/parts/on-view.tsx sets data-armed), and is let go once,
- * when it is 15% into the viewport. The server, a browser without script, a visitor who prefers reduced motion and
- * anything already in view get the finished state, so nothing is ever held back.
- */
-/* Bars to scale grow from their left edge, the after bar 300 ms behind the before. */
-[data-grow] .bar {
-  transform-origin: left center;
-  transition: transform 1s var(--out) 150ms;
-}
-
-[data-grow] .bar--after {
-  transition-delay: 450ms;
-}
-
-[data-grow][data-armed] .bar {
-  transform: scaleX(0);
-}
-
-/*
- * A latency fills in its own time (#456): the 520 ms bar takes 520 ms and the 230 ms bar 230 ms, both starting
- * together and at a constant rate, so the faster one is felt finishing first.
- */
-[data-grow] .measure--ms .bar {
-  transition: transform var(--fill) linear 150ms;
-}
-
-/* Working days arrive a square at a time, 60 ms apart; minutes a tick at a time from zero, 14 ms apart. After follows before. */
-[data-grow] :is(.measure--days i, .measure--minutes i:not([data-at="off"])) {
-  transition: opacity 240ms var(--out), transform 320ms var(--out);
-  transition-delay: calc(150ms + var(--i) * var(--step));
-}
-
-[data-grow] .measure--days {
-  --step: 60ms;
-}
-
-[data-grow] .measure--minutes {
-  --step: 14ms;
-}
-
-[data-grow] .measure--minutes i:not([data-at="off"]) {
-  transform-origin: center bottom;
-}
-
-[data-grow] :is(.measure--days, .measure--minutes)[data-side="after"] i:not([data-at="off"]) {
-  transition-delay: calc(450ms + var(--i) * var(--step));
-}
-
-[data-grow][data-armed] .measure--days i {
-  opacity: 0;
-  transform: scale(0.4);
-}
-
-[data-grow][data-armed] .measure--minutes i:not([data-at="off"]) {
-  transform: scaleY(0);
-}
-
-/*
- * Arming is instant: only the release is a transition. Otherwise the arm itself starts one towards zero, and a release
- * inside its delay reverses it, which the browser shortens to nothing.
- */
-[data-grow][data-armed] :is(.bar, .measure--days i, .measure--minutes i) {
-  transition-property: none;
-}
-
-/* ---- Rolling figures (#456) ---- */
-
-/*
- * A figure that rolls (components/parts/on-view.tsx `Count`): each digit is a strip of 0 to 9, a line and a gap apart
- * (--roll-step; the gap is wider than the fade, so no neighbour shows at rest), seen through a window a line tall that
- * fades at its top and bottom, so the digits passing it read as a roll. The strip
- * stands at its digit (`--to`); armed below the fold it stands at the start's (`--from`) and the digits the start does
- * not reach are unseen. Arming is instant; the release rolls every digit together over 1.2 s.
- */
-.roll__face {
-  --roll-step: calc(1lh + 0.4em);
-  display: inline-flex;
-  font-variant-numeric: lining-nums tabular-nums;
-  user-select: none;
-}
-
-.roll__face > span {
-  display: block;
-  height: 1lh;
-  white-space: pre;
-  transition: opacity 600ms var(--out);
-}
-
-.roll__face > .roll__digit {
-  height: calc(1lh + 0.3em);
-  margin-block: -0.15em;
-  padding-block: 0.15em;
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 0.15em, #000 calc(100% - 0.15em), transparent);
-}
-
-.roll__strip {
-  display: block;
-  transform: translateY(calc(var(--to) * -1 * var(--roll-step)));
-  transition: transform 1.2s var(--out);
-}
-
-.roll__strip > span {
-  display: block;
-  height: 1lh;
-  margin-bottom: calc(var(--roll-step) - 1lh);
-}
-
-[data-armed] .roll__strip {
-  transform: translateY(calc(var(--from) * -1 * var(--roll-step)));
-}
-
-[data-armed] .roll__face > [data-lead] {
-  opacity: 0;
-}
-
-[data-armed] :is(.roll__strip, .roll__face > span) {
-  transition-property: none;
-}
-
-/* ---- Comparisons in their own units (#456) ---- */
-
-/*
- * Every comparison is drawn in its unit by components/parts/measure.tsx. Whatever holds one sets --soft (before) and
- * --solid (after), and may set --thin and --thick, the before and after weights. A bar (`.bar`, with --share, its
- * length as a share of the pair's scale) draws a latency, a rate or a change; working days are squares; minutes are
- * ticks.
- */
-.bar {
-  display: block;
-  width: calc(var(--share) * 100%);
-  height: var(--thin, 6px);
-  border-radius: calc(var(--thin, 6px) / 2);
-  background: var(--soft);
-}
-
-.bar--after {
-  height: var(--thick, 12px);
-  border-radius: calc(var(--thick, 12px) / 2);
-  background: var(--solid);
-}
-
-.measure {
-  --faint: color-mix(in srgb, var(--solid) 16%, transparent);
-}
-
-/* A latency: its bar over a tick every 100 ms of the pair's scale. */
-.measure--ms {
-  display: block;
-  padding-bottom: 7px;
-  background: repeating-linear-gradient(to right, var(--faint) 0 1px, transparent 1px calc(100% / var(--steps))) left bottom / 100% 4px no-repeat;
-}
-
-/* Working days: one same-size square a day, a wider gap after each working week. */
-.measure--days {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-
-.measure--days i {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--soft);
-}
-
-.measure--days[data-side="after"] i {
-  background: var(--solid);
-}
-
-.measure--days i:nth-child(5n):not(:last-child) {
-  margin-right: 5px;
-}
-
-/* Minutes: a tick a minute across the pair's one scale, every fifth taller; minutes it took full height, uncertain ones short. */
-.measure--minutes {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  height: 12px;
-}
-
-.measure--minutes[data-side="after"] {
-  height: 16px;
-}
-
-.measure--minutes i {
-  width: 2px;
-  height: 30%;
-  border-radius: 1px;
-  background: var(--faint);
-}
-
-.measure--minutes i[data-fifth] {
-  height: 55%;
-}
-
-.measure--minutes i[data-at="on"] {
-  height: 100%;
-  background: var(--soft);
-}
-
-.measure--minutes i[data-at="range"] {
-  height: 60%;
-  background: var(--soft);
-}
-
-.measure--minutes[data-side="after"] i:is([data-at="on"], [data-at="range"]) {
-  background: var(--solid);
-}
-
-/* ---- Phone ---- */
-
-@media (max-width: 719.98px) {
   .panel {
-    padding: 26px 22px;
-    border-radius: 22px;
+    --field: var(--paper);
+    --panel-ink: var(--ink);
+    --foot: color-mix(in srgb, var(--field), #000 8%);
+    overflow: hidden;
+    background-color: var(--field);
+    background-image: linear-gradient(180deg, light-dark(color-mix(in srgb, var(--field), #fff 5%), color-mix(in srgb, var(--field), #fff 7%)) 0%, var(--field) 55%, var(--foot) 100%);
+    color: var(--panel-ink);
+  }
+  /* A field whose ink is darker than it is never deepened at its foot, where its words would fall under AA. */
+  .panel--bright {
+    --foot: var(--field);
+  }
+
+  /* ---- Controls ---- */
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 12px 20px;
+    border: 0;
+    font-family: var(--sans);
+    font-size: var(--type-ui);
+    font-weight: 500;
+    /* One line in every real case; a longer label wraps inside its control rather than out of its box. */
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 150ms var(--out),
+      background-color 200ms var(--out),
+      color 200ms var(--out);
+  }
+
+  /* On the page: an ink outline that fills with ink. */
+  .button {
+    min-width: 84px;
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  /* The words underlined in hair; the arrow sits outside the underline. 10 px above and below make it a 44 px target. */
+  .text-link {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 10px;
+    color: inherit;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: var(--type-link);
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: var(--line, var(--hair));
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 150ms var(--out);
+  }
+
+  /* An arrow beside a control's words. Inline-block, so no underline reaches it and it can move. */
+  .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    font-style: normal;
+    font-variant-emoji: text;
+    transition: transform 200ms var(--out);
+  }
+
+  .button .arrow {
+    margin-left: 0;
+  }
+
+  /* A row: Things I make's other projects. The whole row takes the tint. */
+  .rows {
+    border-top: 1px solid var(--line, var(--hair));
+  }
+
+  .rows > li {
+    border-bottom: 1px solid var(--line, var(--hair));
   }
 
   .row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: grid;
+    grid-template-columns: 4fr 7fr minmax(max-content, 1fr);
+    gap: 4px 24px;
+    align-items: baseline;
+    min-height: 44px;
+    margin-inline: -12px;
+    padding: 18px 12px;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 150ms var(--out);
+  }
+
+  .row__name {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: var(--type-row);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .row__line,
+  .row__meta {
+    color: var(--muted);
   }
 
   .row__line {
-    grid-column: 1;
-    grid-row: 2;
+    text-wrap: pretty;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .pill:active,
+  .row__meta {
+    /* Wide enough for a year and ↗ in every font, so a row with an arrow never widens its column and every row keeps one edge. */
+    min-width: 4.5em;
+    text-align: right;
+    font-size: var(--type-small);
+    white-space: nowrap;
+  }
+
+  /* One ring: 2 px cobalt at 3 px offset. */
+  :where(.button, .text-link, .row):focus-visible {
+    outline: 2px solid var(--ring, var(--cobalt));
+    outline-offset: 3px;
+  }
+
+  /* Hover is feedback for a hovering fine pointer only: it never sticks after a tap. Arrows move 4 px. */
+  @media (hover: hover) and (pointer: fine) {
+    :is(.button, .text-link, .row):hover .arrow {
+      transform: translateX(4px);
+    }
+
+    :is(.button, .text-link, .row):hover .arrow--out {
+      transform: translate(3px, -3px);
+    }
+
+    .text-link:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .row:hover {
+      background: var(--tint);
+    }
+  }
+
+  /* Press: 0.97 over 150 ms, released from wherever it has reached. */
   .button:active {
-    transform: none;
+    transform: scale(0.97);
   }
-}
 
-/*
+  /* ---- Phone ---- */
+
+  @media (max-width: 719.98px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .row__line {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:active {
+      transform: none;
+    }
+  }
+
+  /*
  * Shared hanging Staff pass rail (PassLight: homepage opening and Role stories). Clips the strap and 3D canvas cleanly
  * at its top hairline while letting the 3D scene bleed 320 px below (matching scene.ts BLEED). At 1024 px and under it
  * hangs beneath the opening's words or the Role story's from a quiet 1 px hairline.
  */
-.pass-rail {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-bottom: 48px;
-  clip-path: inset(0 -100vw -320px -100vw);
-}
-
-@media (max-width: 1024.98px) {
   .pass-rail {
-    padding-bottom: 24px;
-    border-top: 1px solid var(--hair);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 48px;
+    clip-path: inset(0 -100vw -320px -100vw);
   }
 
-  .pass-rail .pass {
-    --drop: 112px;
-  }
-}
+  @media (max-width: 1024.98px) {
+    .pass-rail {
+      padding-bottom: 24px;
+      border-top: 1px solid var(--hair);
+    }
 
-@media (max-width: 719.98px) {
-  .pass-rail .pass {
-    --card: 256px;
-    --drop: 84px;
-  }
-}
-
-/* Forced colours keep the data: before in the text colour, after in the highlight, the scales in grey (R-29). Shadows are dropped there, so a surface keeps its edge as an outline. */
-@media (forced-colors: active) {
-  .surface {
-    outline: 1px solid CanvasText;
-    outline-offset: -1px;
+    .pass-rail .pass {
+      --drop: 112px;
+    }
   }
 
-  /* The inset box-shadow edge is dropped here, so a pill or button keeps its edge as a real border. */
-  .pill,
-  .button {
-    border: 1px solid ButtonText;
+  @media (max-width: 719.98px) {
+    .pass-rail .pass {
+      --card: 256px;
+      --drop: 84px;
+    }
   }
 
-  .pass-rail {
-    border-color: CanvasText;
-  }
+  /* Forced colours drop fields and shadows, so the panel and a button keep their edges as lines. */
+  @media (forced-colors: active) {
+    .panel {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
 
-  .bar,
-  .measure {
-    forced-color-adjust: none;
-    --faint: GrayText;
-  }
+    .button {
+      border: 1px solid ButtonText;
+    }
 
-  .bar,
-  .measure--days i,
-  .measure--minutes i:is([data-at="on"], [data-at="range"]) {
-    background: CanvasText;
-  }
-
-  .bar--after,
-  .measure--days[data-side="after"] i,
-  .measure--minutes[data-side="after"] i:is([data-at="on"], [data-at="range"]) {
-    background: Highlight;
-  }
-}
-
-/* A printed page has no viewport to arrive in. */
-@media print {
-  [data-armed],
-  [data-armed] :is(.bar, .measure--days i, .measure--minutes i, .roll__face > span) {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  [data-armed] .roll__strip {
-    transform: translateY(calc(var(--to) * -1 * var(--roll-step))) !important;
+    .pass-rail {
+      border-color: CanvasText;
+    }
   }
 }

@@ -1,13 +1,23 @@
 /*
  * Everything the homepage adds to the shared sheets, in one request (#572). pass.css also stays its own sheet for the
- * other routes that import it: Tailwind inlines each @import here, so this file carries a copy.
+ * other routes that import it: Tailwind inlines each @import here, so this file carries a copy. The six objects' sheets
+ * come first, as they do on the archive and the long-form pages, each of which loads only the ones it shows.
  */
+@import "./plotter.css";
+@import "./lightbox.css";
+@import "./trial-lens.css";
+@import "./jar.css";
+@import "./swing-tags.css";
+@import "./wind-up-timer.css";
+@import "./path.css";
+@import "./headed.css";
 @import "./pass.css";
 @import "./opening.css";
 @import "./plates.css";
 @import "./work.css";
 @import "./things.css";
 @import "./objects.css";
-@import "./receipt.css";
-@import "./habits.css";
 @import "./off-the-clock.css";
+@import "./still-life.css";
+@import "./scarf.css";
+@import "./guest-pass.css";

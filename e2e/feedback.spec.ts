@@ -24,7 +24,7 @@ test.describe("with motion", () => {
 
   test("pressing the Eclipse scales it to .97", async ({ page }) => {
     await page.goto("/nothing-here");
-    const eclipse = page.locator("[data-site-header] [data-eclipse]");
+    const eclipse = page.locator(".site-foot [data-eclipse]");
     // Its colour, its ground and its press.
     await expect(eclipse).toHaveCSS("transition-duration", "0.18s, 0.15s, 0.15s");
     await hold(page, eclipse);
@@ -39,7 +39,7 @@ test.describe("with reduced motion", () => {
 
   test("a press of the Eclipse drops the scale", async ({ page }) => {
     await page.goto("/nothing-here");
-    const eclipse = page.locator("[data-site-header] [data-eclipse]");
+    const eclipse = page.locator(".site-foot [data-eclipse]");
     await hold(page, eclipse);
     await expect(eclipse).toHaveCSS("transform", "none");
     await letGo(page);
@@ -47,10 +47,10 @@ test.describe("with reduced motion", () => {
 });
 
 test.describe("the focus ring", () => {
-  test("is 2 px cobalt at 3 px offset on the header's controls", async ({ page }) => {
+  test("is 2 px cobalt at 3 px offset on the foot's controls", async ({ page }) => {
     await page.goto("/nothing-here");
     await page.keyboard.press("Tab");
-    const eclipse = page.locator("[data-site-header] [data-eclipse]");
+    const eclipse = page.locator(".site-foot [data-eclipse]");
     await eclipse.focus();
     await expect(eclipse).toBeFocused();
     const ring = await eclipse.evaluate((node) => {
@@ -62,8 +62,8 @@ test.describe("the focus ring", () => {
 });
 
 test.describe("a screenshot arriving", () => {
-  const route = "/things-i-make/argus-risk";
-  const shot = ".scene--shot .zoom img";
+  const route = "/work/bnp-paribas";
+  const shot = ".tp__paper .zoom img";
   // The suite runs with reduced motion, which takes the fade away; the fade is what is measured here.
   test.use({ reducedMotion: "no-preference" });
 
@@ -76,7 +76,7 @@ test.describe("a screenshot arriving", () => {
     });
     await page.goto(route, { waitUntil: "domcontentloaded" });
     const image = page.locator(shot).first();
-    // The screen sits between the chapters: brought into view, it asks for its image.
+    // Brought into view, the certificate asks for its image.
     await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveAttribute("data-arriving", "");
     await expect(image).toHaveCSS("opacity", "0");
@@ -96,4 +96,65 @@ test.describe("a screenshot arriving", () => {
       await expect(image).toHaveCSS("opacity", "1");
     });
   });
+});
+
+/*
+ * Every control answers a pointer (docs/design/DESIGN.md "Controls"). A hover colour written in an earlier cascade layer
+ * than the resting one is silently dead, and nothing else notices. One of each kind on a page is pointed at: something it
+ * draws, itself or a part or a pen stroke, must change.
+ */
+const CONTROLS = "main :is(a[href], button, [role='button']), .site-header a[href]";
+/**
+ * Not pointed at: the skip link, which shows on focus alone; a pass, a scene's object and a price tag, which answer by
+ * moving, and this run has motion off; the lens and its lever, which are held, and whose cursor says so; an object's own button, which is for the keyboard; and a choice already made.
+ */
+const ELSEWHERE =
+  ".skip-link, .pass *, .guest *, .visitor__turn, .handle, .sc-obj, .sw__press, .tl__grip, .tl__tab, [aria-current], [aria-pressed='true'], [aria-checked='true'], :disabled, [inert] *, .sr-only *";
+
+/** In the page: each kind of control there is, or one of a kind, brought to the middle of the screen, and how it is drawn. */
+function look({ controls, elsewhere, kind }: { controls: string; elsewhere: string; kind?: string }) {
+  const kindOf = (control: Element) => control.classList[0] ?? `${control.parentElement?.closest("[class]")?.classList[0]} ${control.tagName}`;
+  const all = [...document.querySelectorAll(controls)].filter((control) => !control.matches(elsewhere) && control.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  if (kind === undefined) return { kinds: [...new Set(all.map(kindOf))] };
+  for (const control of all.filter((one) => kindOf(one) === kind)) {
+    if (!control.matches(":hover")) control.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = control.getClientRects()[0];
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    // One that something else lies over is for another state (the back of a turned page), so the next of its kind is tried.
+    if (!control.contains(document.elementFromPoint(x, y))) continue;
+    // Its own look, its parts', and what is drawn for it beside it (the flag's plate).
+    const parts = [control, ...control.querySelectorAll("*"), ...(control.previousElementSibling ? [control.previousElementSibling] : [])];
+    const drawn = parts.flatMap((part) =>
+      [null, "::before", "::after"].map((pseudo) => {
+        const s = getComputedStyle(part, pseudo);
+        return [s.color, s.backgroundColor, s.backgroundSize, s.borderColor, s.boxShadow, s.opacity, s.transform, s.translate, s.scale, s.fill, s.stroke, s.filter, s.textDecoration, s.height].join();
+      }),
+    );
+    return { x, y, drawn: drawn.join("|") };
+  }
+  return {};
+}
+
+test.describe("under a pointer", () => {
+  for (const route of ["/", "/work/bnp-paribas", "/things-i-make", "/things-i-make/threshold", "/resume", "/nothing-here"]) {
+    test(`every kind of control on ${route} changes`, async ({ page }) => {
+      await page.goto(route);
+      // Parts whose code comes as they approach replace their first drawing, so each control is found afresh.
+      await expect(page.locator(":root[data-script]")).toHaveCount(1);
+      const at = (kind?: string) => page.evaluate(look, { controls: CONTROLS, elsewhere: ELSEWHERE, kind });
+      const { kinds = [] } = await at();
+      expect(kinds.length).toBeGreaterThan(3);
+      const dead: string[] = [];
+      for (const kind of kinds) {
+        await page.mouse.move(0, 0);
+        await at(kind);
+        const resting = await at(kind);
+        if (resting.x === undefined) continue;
+        await page.mouse.move(resting.x, resting.y);
+        const answers = expect.poll(async () => (await at(kind)).drawn, { timeout: 1_500 }).not.toBe(resting.drawn);
+        await answers.catch(() => dead.push(kind));
+      }
+      expect(dead).toEqual([]);
+    });
+  }
 });

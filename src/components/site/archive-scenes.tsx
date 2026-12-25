@@ -101,7 +101,7 @@ function RiskEventTrackerArt({ shot }: { shot: ProjectImage }) {
           <circle cx="29" cy="25" r="5" fill="#0f7a4f" />
         </svg>
       </span>
-      <Crop className="ret-res" shot={shot} box={{ x: 0, y: 690, w: 1732, h: 362 }} inner>
+      <Crop className="ret-res" shot={shot} box={{ x: 0, y: 690, w: 1732, h: 370 }} inner>
         <i className="ret-201" />
       </Crop>
     </>
@@ -128,7 +128,9 @@ function AskProfessorPastArt({ shot }: { shot: ProjectImage }) {
 
 /** Home Secretary: a household's noticeboard. The form is on the board; Add event pins the dinner under Coming up. */
 export function HomeSecretaryPlate(show: PlateShow) {
-  return <ScenePlate show={show} plate="plate--g" scene="hs" Art={HomeSecretaryArt} object={<SceneReplay className="sc-obj hs-press" name={workArchive.replay["home-secretary"]} from={0.4} ms={1800} />} />;
+  return (
+    <ScenePlate show={show} plate="plate--g" scene="hs" Art={HomeSecretaryArt} object={<SceneReplay className="sc-obj hs-press" name={workArchive.replay["home-secretary"]} from={0.4} ms={1800} />} />
+  );
 }
 
 /** Risk Event Tracker: the request goes in along the wire, the API's rack lights, and 201 comes back with the event. */

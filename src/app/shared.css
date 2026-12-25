@@ -1,0 +1,207 @@
+/*
+ * What the whole site draws the same way (docs/design/DESIGN.md "One of each"): the corners, the buttons, the back link
+ * and the links that lead on. `shared` is the last cascade layer (base.css), so no page's or object's own sheet can draw
+ * one of these another way; a page sets where a button stands, never what it looks like. Drawn objects (paper, wood,
+ * steel, card) keep their own corners.
+ */
+@layer shared {
+  /* ---- The screen's edge is the only cut ---- */
+
+  /* Objects, their cords and their shadows reach past the column and past the window; none of it widens the page. */
+  #main-content {
+    overflow-x: clip;
+  }
+
+  /* ---- Buttons: one height, one corner, one edge, one voice ---- */
+
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+    min-height: var(--control);
+    padding-block: 0;
+    border-width: 1px;
+    border-radius: var(--r-small);
+    font: 500 var(--type-ui) / 1.2 var(--sans);
+    letter-spacing: 0;
+  }
+  body :is(.button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+    padding-inline: 18px;
+  }
+  body :is(.key--field, .afr__key) {
+    border-color: var(--hair);
+    background: none;
+    color: var(--ink);
+  }
+  /* Under a pointer every one of them darkens a little: a filled one lightens by as much. */
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+    transition:
+      background-color 150ms var(--out),
+      transform 150ms var(--out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key):hover {
+      background: color-mix(in srgb, currentColor 6%, transparent);
+    }
+    body .theme-control:hover {
+      color: var(--cobalt);
+    }
+    body .case-open__act--main:hover {
+      background: color-mix(in srgb, var(--ink) 86%, var(--page));
+    }
+  }
+  /* They are a finger's height themselves, so none needs a larger area laid over its neighbours. */
+  body :is(.plate__again, .key, .copy-button)::before {
+    content: none;
+  }
+
+  /* Run again stands one distance under what its object shows, whatever room the object's box keeps under its drawing for a
+   shadow or a corner: `--foot` is that room. */
+  body [data-role-story] .plate__again {
+    display: block;
+    width: fit-content;
+    margin-top: calc(32px - var(--foot, 0px));
+  }
+  .story-sheet {
+    --foot: 1px;
+  }
+  .rc {
+    --foot: 2px;
+  }
+  .pt {
+    --foot: 6px;
+  }
+  .mr {
+    --foot: 5px;
+  }
+  .st {
+    --foot: 47px;
+  }
+  .pf {
+    --foot: -18px;
+  }
+  .dv {
+    --foot: 38px;
+  }
+  .cg {
+    --foot: -6px;
+  }
+  .jr {
+    --foot: 28px;
+  }
+  .ty {
+    --foot: 44px;
+  }
+  .ps {
+    --foot: 40px;
+  }
+  .rl {
+    --foot: 40px;
+  }
+  .sp {
+    --foot: -14px;
+  }
+  [data-role-story="optegra"] .jr {
+    --foot: 58px;
+  }
+  @media (max-width: 719.98px) {
+    .story-sheet {
+      --foot: 1px;
+    }
+    .rc {
+      --foot: 11px;
+    }
+    .pt {
+      --foot: 41px;
+    }
+    .st {
+      --foot: 4px;
+    }
+    .ty {
+      --foot: 30px;
+    }
+    .rl {
+      --foot: 12px;
+    }
+    .sp {
+      --foot: -8px;
+    }
+  }
+
+  /* A copy button holds both of its words in one place, so it is as wide as the longer and never changes size. */
+  body .copy-button {
+    display: inline-grid;
+    place-items: center;
+    padding-inline: 18px;
+  }
+  body .copy-button > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+  body .copy-button[hidden]:not(.tlink *) {
+    display: none;
+  }
+
+  /* ---- Corners: boxes and pictures 12, thumbnails 6 ---- */
+
+  body :is(.path__figure img, .scene--shot .zoom, .scene--shot .zoom img, .tlink select, .next-panel) {
+    border-radius: var(--r-small);
+  }
+  body :is(.path__rows :is(img, i), .things__rows .row__thumb, .things__rows .row__thumb img) {
+    border-radius: var(--r-thumb);
+  }
+
+  /* ---- The way back, and the links to more of the work: 16 px, one stroke of a pen under them (calm-ground.css) ---- */
+
+  body :is(.story-back, .plate__link, .things__all) {
+    font: 500 var(--type-ui) / 1.3 var(--sans);
+    letter-spacing: 0;
+  }
+
+  /* ---- Facts on one line, a dot between them (parts/dot-line.tsx) ---- */
+
+  /* The dot sits in the gap before its fact, so a fact that starts a new line takes its dot past the clipped left edge. */
+  .dot-line {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1em;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  .dot-line__part {
+    position: relative;
+    min-width: 0;
+  }
+  .dot-line__part + .dot-line__part::before {
+    content: "·" / ", ";
+    position: absolute;
+    right: 100%;
+    width: 1em;
+    text-align: center;
+  }
+
+  /* ---- A page's own opening line, and the line of facts over it ---- */
+
+  body :is(.story-open__lede, .case-open__lede) {
+    color: var(--prose);
+  }
+  body .story-open__meta {
+    color: var(--muted);
+  }
+
+  /* ---- Controls that are drawings or plain words, under a pointer ---- */
+
+  @media (hover: hover) and (pointer: fine) {
+    body .case-seg button:hover {
+      color: var(--ink);
+    }
+    /* A phrase that does something: its dots take the full colour and its words the ink. */
+    body :is(.runs, .skip, .sf, .ph):hover {
+      color: var(--ink);
+      text-decoration-color: var(--cobalt);
+    }
+    body .zoom:hover > img {
+      filter: brightness(0.95);
+    }
+    body .fs__plateBox:has(.fs__switch:hover) .fs__art {
+      filter: brightness(1.06);
+    }
+  }
+}

@@ -1,0 +1,78 @@
+/*
+ * The site for a glance (docs/design/DESIGN.md "Read at a glance"): the short form of long words, and each Role story's
+ * results under its lede. Only; elsewhere the baseline is `main` exactly.
+ */
+@layer calm {
+  :is(.plate .pics) {
+    display: none;
+  }
+  .story .essay p:not(:has(.brief-short:not(:empty))):has(.brief-short) {
+    display: none;
+  }
+  /* The opening's second line is the takeaway, so it is set to be read on the way past. */
+  @media (min-width: 721px) {
+    body .opening__text .opening__support {
+      max-width: 32em;
+      font-size: var(--type-takeaway);
+    }
+  }
+  /* What to notice: in ink and a step heavier, against softer words, as strong as the path's ruler and no stronger. A lead
+   is the same, and what stands beside it keeps the page's own colour. */
+  body :is(b.noticed.noticed.noticed, .essay__prose.essay__prose li strong) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  body :is(.path__now p, .opening__support, .essay__prose > p:not(.essay__lead), .essay__prose > ul > li) {
+    color: var(--path-soft, var(--muted));
+  }
+  body .essay__prose .essay__words ~ * {
+    color: var(--prose);
+  }
+  /* On Work's plates it is what the job changed, the first thing to read after its name. */
+  body [data-home] .plate__result {
+    max-width: 13em;
+    margin: 14px 0 0;
+    color: var(--ink);
+    font: 400 var(--type-takeaway) / 1.25 var(--serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* Nothing on the shelf, nothing said. */
+  .still__item[data-none] {
+    display: none;
+  }
+
+  /* A story's results: a row of its own under its opening, each figure with room round it. On a phone they stand one under
+   another, the figure large and what it is of beside it. */
+  .results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    margin: 0 0 var(--section-gap);
+  }
+  .results > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    max-width: 280px;
+  }
+  .results dd {
+    margin: 0;
+    color: var(--ink);
+    font: 400 clamp(38px, 3.6vw, 52px) / 1.05 var(--serif);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .results dt {
+    margin-top: 12px;
+    color: var(--muted);
+    font: 400 var(--type-body) / 1.45 var(--sans);
+    text-wrap: pretty;
+  }
+  @media (max-width: 720px) {
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 44px;
+    }
+  }
+}

@@ -17,19 +17,19 @@ import {
 } from "../src/content/stretch/role-story.ts";
 import { currentPassStatus, passLinkLabel, passProblems, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { habits, howIWork } from "../src/content/stretch/how-i-work.ts";
-import { greetingKey, greetingLine } from "../src/content/stretch/greeting.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { opening } from "../src/content/stretch/opening.ts";
 import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
-import { headedProblems, shownSource, work } from "../src/content/stretch/work.ts";
+import { work } from "../src/content/stretch/work.ts";
 import { workPairs, workPictureProblems } from "../src/content/stretch/work-picture-facts.ts";
 import { workPictures } from "../src/content/stretch/work-pictures.ts";
 import { thingsPictureProblems } from "../src/content/stretch/things-picture-facts.ts";
 import { thingsPictures } from "../src/content/stretch/things-pictures.ts";
-import { receiptCopy } from "../src/content/stretch/finds.ts";
 import { roleStorySceneProblems } from "../src/content/stretch/role-story-scenes.ts";
 import { caseStudyPictureProblems } from "../src/content/stretch/case-study-pictures.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
+import { pathCopy, pathLines } from "../src/content/stretch/path-copy.ts";
+import { caseGlance, homeGlance, problemsLine, roleGlance } from "../src/content/stretch/glance.ts";
 import { thresholdLinkCopy } from "../src/content/stretch/threshold-link.ts";
 import { argusProvenanceCopy } from "../src/content/stretch/argus-provenance.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
@@ -46,13 +46,21 @@ const plain = raw.replace(/\*/g, "").replace(/[{}]/g, "");
 
 const leaves = (value, path = "") => {
   // Links, image paths, a figure's kind, a comparison's unit and its screens' devices, anchors, category keys, Role story slugs and drawn-proof metadata are addresses and data, not words, so the approved copy does not list them.
-  if (typeof value === "string") return /(href|src|\.id|\.slug|\.figures\.[\w-]+\.kind|\.rows\[\d+\]\.unit|\.figures\.[\w-]+\.images\[\d+\]\.device|\.category|\.story|\.project|\.restates\[\d+\]|\.drawn\.kind|\.drawn\.projects\[\d+\])$/.test(path) ? [] : [[path, value]];
+  if (typeof value === "string") return /(href|src|\.id|\.slug|\.figures\.[\w-]+\.kind|\.rows\[\d+\]\.unit|\.figures\.[\w-]+\.images\[\d+\]\.device|\.category|\.story|\.project|\.restates\[\d+\]|\.drawn\.kind|\.drawn\.projects\[\d+\])$/.test(path) ? [] : [[path, value.replaceAll("**", "")]];
   if (Array.isArray(value)) return value.flatMap((item, index) => leaves(item, `${path}[${index}]`));
   if (value && typeof value === "object") return Object.entries(value).flatMap(([key, item]) => leaves(item, `${path}.${key}`));
   return [];
 };
 const modules = {
   simulationCopy,
+  // The homepage's path: its words, its rows and its lines' names.
+  pathCopy,
+  pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
+  // The site for a glance.
+  homeGlance,
+  problemsLine,
+  roleGlance,
+  caseGlance,
   // The working link's own words; its cities, districts and places are Threshold's data.
   thresholdLinkCopy,
   // Argus's working figure's words; its symbols, prices and rates are illustrative data.
@@ -73,7 +81,6 @@ const modules = {
   work,
   workPictures,
   thingsPictures,
-  receiptSeed: receiptCopy.seed,
   offTheClock,
   caseStudyCopy,
   caseStudySectionLabels,
@@ -87,10 +94,22 @@ for (const [name, module] of Object.entries(modules)) {
   }
 }
 
+// A short form stands for words that are there: no more of them than the section has. A lead is a line of its own.
+for (const [glance, stories] of [[roleGlance, roleStories], [caseGlance, caseStudies]]) {
+  for (const [slug, { sections }] of Object.entries(glance)) {
+    for (const [section, brief] of Object.entries(sections)) {
+      for (const kind of ["paragraphs", "points"]) {
+        const short = brief[kind] ?? [];
+        assert.ok(short.length <= (stories[slug].sections[section][kind]?.length ?? 0), `${slug}, ${section}: a short form for every ${kind} and no more`);
+      }
+    }
+  }
+}
+
 // Strings built from live values, filled with the copy's own placeholders.
 const built = [
   siteCopy.title("Page"),
-  siteCopy.header.londonTime("14:28"),
+  siteCopy.londonTime("14:28"),
   thingsIMake.allThings(6),
   offTheClock.github.contributions("1,221"),
   ...["GitHub", "Wikipedia"].map(offTheClock.live),
@@ -105,20 +124,6 @@ assert.deepEqual(
   Object.keys(notFound.tryLines),
   "The 404 has a line for each homepage section, in the homepage's order",
 );
-
-// The header greeting follows the visitor's own hour, with the approved edges.
-const greetingAt = (hour, weekend = false) => greetingLine(greetingKey(hour), weekend);
-for (const [hour, line] of [
-  [0, "Still up?"], [4, "Still up?"], [5, "Kettle’s on."], [11, "Kettle’s on."], [12, "Nearly five?"],
-  [16, "Nearly five?"], [17, "Home yet?"], [21, "Home yet?"], [22, "Still up?"], [23, "Still up?"],
-]) {
-  assert.equal(greetingAt(hour), line, `The greeting at ${hour}:00 to ${hour}:59`);
-}
-// The afternoon alone changes with the day.
-for (const hour of [12, 16]) assert.equal(greetingAt(hour, true), "Nowhere to be?", `The weekend greeting at ${hour}:00`);
-for (const hour of [0, 5, 11, 17, 21, 22]) assert.equal(greetingAt(hour, true), greetingAt(hour), `The greeting at ${hour}:00 is the same every day`);
-assert.equal(siteCopy.greeting.hello, "Hello");
-for (let hour = 0; hour < 24; hour += 1) assert.notEqual(greetingKey(hour), "hello", "Only the browser's clock picks a greeting; hello is the line before it");
 
 // ---- Tables and sections, word for word --------------------------------------------------
 
@@ -142,12 +147,8 @@ assert.equal(opening.headline, openingRows["Opening line (`h1`)"], "The opening 
 assert.equal(opening.support, openingRows["Supporting line"], "The supporting line");
 assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headline, "The opening's headline runs read as the headline");
 
-// The four habits: each shows its note on its picture and keeps its live proof for /index.md (S2). The flag is described
-// by Ship it's own words.
-{
-  assert.equal(habits.length, 4, "There are four habits");
-  assert.ok(howIWork.ship.note.includes(howIWork.flag.describedBy), "Ship it's note says the words that describe its flag");
-}
+// The four habits, whose notes and live proofs /index.md keeps (S2).
+assert.equal(habits.length, 4, "There are four habits");
 
 // Off the clock: the compact 7-day cue labels (R-50, R-55) match the deck table and come from each day's session.
 {
@@ -165,27 +166,9 @@ assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headl
   }
 }
 
-// Where I'm headed: its words are held by the two-way gate; here, its links and what each strand restates.
-const { headed } = work;
 
 assert.equal(work.heading, workPictures.heading, "Work's pictures keep Work's heading");
 
-// Every link goes to a Role story or Case study that exists, and every "So far" restates a fact its source tells.
-for (const { source } of headed.bars) {
-  const { href } = shownSource(source).link;
-  assert.ok(roleStorySlugs.some((slug) => href === `/work/${slug}`) || Object.keys(caseStudies).some((slug) => href === `/things-i-make/${slug}`), `Work links to "${href}", which does not exist`);
-}
-assert.deepEqual(headedProblems(headed.bars), []);
-assert.match(headedProblems([{ ...headed.bars[0], soFar: { ...headed.bars[0].soFar, restates: ["decided what the engineers built next"] } }])[0], /Judgement strand.*decided what the engineers built next/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, restates: ["58 user stories"] } }])[0], /Range strand.*58 user stories/);
-assert.match(headedProblems([{ ...headed.bars[2], soFar: { ...headed.bars[2].soFar, text: "Threshold, a live site." } }])[0], /Range strand.*no longer shows "57 user stories"/);
-// The lead's nouns and ends are its own words, in its order: each end lights the strand of the noun before it.
-for (const words of [headed.nouns, headed.ends]) {
-  const at = words.map((word) => headed.line.indexOf(word));
-  assert.ok(at.every((index, n) => index >= 0 && (n === 0 || index > at[n - 1])), `Where I’m headed: the lead says ${words.join(", ")}, in that order`);
-}
-assert.equal(headed.nouns.length, headed.bars.length, "Where I’m headed: a noun and an end for each strand");
-assert.equal(headed.ends.length, headed.bars.length, "Where I’m headed: an end for each strand");
 // Work has a row for every Role story exactly once, the current job first.
 assert.deepEqual([...work.employers.map((employer) => employer.slug)].sort(), [...roleStorySlugs].sort(), "Work has a row for every Role story exactly once");
 assert.equal(work.employers[0].slug, roleStorySlugs[0], "Work starts with the newest Role story");
@@ -349,11 +332,9 @@ for (const [href, expected] of [
   const index = homepageMarkdown();
   const offTheClockLines = lines(index.slice(index.indexOf(`## ${offTheClock.heading}`), index.indexOf("## Say hello")));
   assert.deepEqual(offTheClockLines.filter((line) => !line.startsWith("- ")), listed("/index.md"), "/index.md: its Off the clock lines");
-  // /index.md keeps "## How I work" with the four habits and their live proofs, and the strands' labels (S2).
+  // /index.md keeps "## How I work" with the four habits and their live proofs, (S2).
   assert.deepEqual([howIWork.heading, ...habits.map(({ proof }) => proof)], listed("/index.md, How I work"), "/index.md: How I work");
   assert.ok(index.includes(`## ${howIWork.heading}\n\n${habits.map(({ habit, proof }, n) => `${n + 1}. **${habit}** ${proof}`).join("\n")}`), "/index.md lists the four habits with their proofs");
-  assert.deepEqual([headed.bars.map(({ label }) => label).join(" · ")], listed("/index.md, Where I’m headed"), "/index.md: the strands' labels");
-  for (const { label, title } of headed.bars) assert.ok(index.includes(`- ${label}: ${title}`), `/index.md labels the ${label} strand`);
   assert.deepEqual(Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")), listed("Host label"), "Host labels");
 }
 

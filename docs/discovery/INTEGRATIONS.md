@@ -4,7 +4,7 @@ Checked against official sources on 2026-09-13. These are feasibility findings, 
 
 ## Implementation status
 
-- **GitHub:** connected through a server-only adapter with six-hour revalidation. It uses public events without credentials and can add aggregate private contribution counts when `GITHUB_SIGNAL_TOKEN` is configured. Private repository names never reach the page.
+- **GitHub:** connected through a server-only adapter with six-hour revalidation. It uses public events without credentials and can add aggregate private contribution counts when `GITHUB_SIGNAL_TOKEN` is configured. Private repository names never reach the page. Without the token, as on a preview, the year is read from his public contributions page.
 - **Sleeper:** connected to Elias's 2026 showcase league through the public, read-only API. The opponent remains anonymised as `OPP`.
 - **Manual status:** stored as public site content with an expiry, preventing an old note from appearing current indefinitely.
 - **Spotify:** the selected public playlist is presented through Spotify's official embed inside the site-designed Outside work section.

@@ -17,14 +17,12 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 | Header nav landmark (home / inner) | Name | On this page · Site |
 | Header controls: the page’s miniature (no word on screen), the Eclipse, a Role story’s back link | Name · Name · Shown | Menu · Dark theme · ← Work |
 | Skip link | Shown | Skip to content |
-| Greeting, a button: Hello before the browser has read the visitor’s clock, and without script; then 05:00 to 11:59, 12:00 to 16:59 on a weekday / on Saturday and Sunday, 17:00 to 21:59, 22:00 to 04:59, by the visitor’s own clock and day ([#300](https://github.com/3ixas/eliasb.dev/issues/300), [#180](https://github.com/3ixas/eliasb.dev/issues/180)) | Shown | Hello · Kettle’s on. · Nearly five? · Nowhere to be? · Home yet? · Still up? |
-| Greeting, London time: under the greeting on hover, and read when it is pressed | Shown · Announced | It’s {14:28} here in London |
+| The end of every page, once the browser has read the clock | Shown | It’s {14:28} here in London |
 | A link that opens a new tab, read after its name | Name | opens {host label} in a new tab |
 | Staff pass, BNP Paribas; a button that turns over | Name | BNP Paribas. Elias Bennett, Software Engineer, Jul 2025 – now. Valid · present. |
-| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}, and sockets for the 7 things to find on this site, {0} found. |
+| Staff pass, its back | Description | On its back: a hole punched for each month, {Jul 2025} to {now}. |
 | Staff pass, its back, printed under the holes | Shown | {Jul 2025} · {now} |
-| Finds: each object (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
-| Finds: finding one. Objects: chip, stopwatch, eye, key, hourglass, tomato timer, data file | Announced | Found the {chip}. {1} of 7. · Found the {data file}. All 7 found. |
+| Objects: each one (subjects listed under each picture) | Name | Look behind the {subject} picture · Turn back the {subject} picture |
 | Social image (home) | Shown | ELIAS BENNETT · I build pricing and risk engines at BNP Paribas, and *products of my own.* |
 | Social image alt (home, résumé) | Name | Elias Bennett: I build pricing and risk engines at BNP Paribas, and products of my own. |
 | Social image alt (archive), #590 | Name | Things I make · Elias Bennett |
@@ -45,7 +43,7 @@ From the Take D deck, "404". The Visitor pass hangs beside the words and turns o
 | Visitor pass, a button that turns over; without script a picture with no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
 | Visitor pass, its back: the section names, as links | Shown | Work · Things I make · Where I’m headed · Off the clock · Say hello |
 | Section title, note | Shown | Try one of these · The homepage, a section at a time. |
-| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · Judgement, depth and range · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
+| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
 
 ## Opening
 
@@ -59,7 +57,7 @@ From the Take D deck ("Opening"). The Staff pass prints who and when only ([#493
 
 ## Work
 
-From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). The flag sits on BNP Paribas’s picture and the Measure habit on Optegra’s; both are listed under “Where I’m headed and the four habits”.
+From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). 
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -114,7 +112,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 
 ## Things I make
 
-From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)). The pencil on “Write it down first.” is listed under “Where I’m headed and the four habits”.
+From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)).
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -186,32 +184,16 @@ The projects’ own outcomes, types and years (`projects.ts`), which the inner p
 
 ## Where I’m headed and the four habits
 
-From the Take D deck ("Where I’m headed and the four habits"): the section is Where I’m headed alone, keeping the `#how-i-work` anchor. The four habits sit as notes on the pictures that prove them: Ship it on BNP Paribas, Measure on Optegra, and Start and Write it down on Threshold. `/index.md` keeps them under “How I work” with their live proofs (Machine surfaces).
+From the Take D deck ("Where I’m headed and the four habits"): the section is Where I’m headed alone, keeping the `#how-i-work` anchor. No page shows the four habits as notes: the last, Write it down first on Threshold, came off the homepage on 25 December 2026, as it belonged to nothing around it, and Threshold’s case study tells it under “On paper”. `/index.md` keeps the four, “Start from a real problem.”, “Write it down first.”, “Ship it so it’s safe to undo.” and “Measure whether it works.”, under “How I work” with their live proofs (Machine surfaces).
 
 ### Where I’m headed
 
 | Where | Kind | Copy |
 | --- | --- | --- |
 | Heading | Shown | Where I’m headed |
-| Lead | Shown | I’m working towards the judgement, depth and range to be trusted to decide what to build, build it well and get it used. |
-| The lead’s three nouns, each taking its strand’s colour when lit, and its three ends, each a button that lights its strand and reads the strand’s title | Shown | judgement · depth · range · decide what to build · build it well · get it used |
-| Judgement: title, line and link | Shown | Close enough to users to know what’s worth building. · At Optegra, split tests and dashboards guided what the engineers built next. · The Optegra story → |
-| Depth: title, line and link | Shown | Knowing it well enough that people can rely on it. · Six months from never writing production C# to shipping it, in a pricing engine of around 70 projects. · The BNP Paribas story → |
-| Range: title, line and link | Shown | All the way, from first idea to how it gets used. · Threshold, from 57 user stories to a live site. · The Threshold case study → |
-
-### The four habits
-
-| Where | Kind | Copy |
-| --- | --- | --- |
-| On BNP Paribas | Shown | Ship it so it’s safe to undo. · Taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. |
-| The flag | Shown | Off · On · Today’s path · New cached path |
-| The flag’s switch, named by the new path and described by its note’s words | Name | defaults to off |
-| The flag, switched on and off (D2, S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
-| On Optegra (D5) | Shown | Measure whether it works. · I learned this in marketing. Split tests and analytics dashboards showed which changes brought in consultations and guided what the engineers built next. |
-| On Threshold | Shown | Start from a real problem. · Threshold started because my friends had no clear idea what renting would cost by area. · Write it down first. · Before I build, I write down the problem, who it’s for, and what’s out of scope. |
-| The pencil, a find that writes out the first line of Threshold’s PRD (S5) | Name | What I wrote down first for Threshold |
-| Under what the pencil writes, the PRD link (its arrow drawn) | Shown | Threshold’s PRD, {16 Apr 2026} |
-| The pencil, pressed | Announced | {the PRD’s first line} Threshold’s PRD, {16 April 2026} |
+| Line | Shown | I want to understand software all the way down, and build great things with it. |
+| Over the three points | Shown | What I’m working towards: |
+| The three points; the bold words of each are a button that draws its cord out of the rope | Shown | **Knowing how computers, networks and databases work** underneath · **Designing whole systems**, and finding the real cause when one breaks · **Building products people would miss** |
 
 ## Off the clock
 
@@ -245,14 +227,14 @@ From the Take D deck ("Off the clock"): the running photo and the training week,
 
 ## Receipt
 
-From the Take D deck ("Receipt"): a line above Say hello that keeps the visit’s count, with a drawn socket for each find.
+The visitor’s pass, beside Say hello on the homepage, printed as the Staff pass is. The deck’s count of the visit went with the pass it was on (25 December 2026). Every row is a DRAFT awaiting his yes.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Paths | Shown | This visit: {0} paths priced |
-| Finds | Shown | {7} to find · {3} of 7 found · All 7 found |
-| Flags | Shown | {0} flags flipped |
-| New seed, which runs the engines again | Shown | New seed |
+| Its band, its name | DRAFT | Visitor · You |
+| Which visitor, when that is known, and when it is not | DRAFT | The {1,204th} visitor · Just visiting |
+| Its dates | DRAFT | {Dec 2026} – now |
+| The pass | Name | Visitor pass. You. The {1,204th} visitor. · Visitor pass. You. Just visiting. |
 
 ## Say hello
 
@@ -401,6 +383,81 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | 06 What’s next, point | Shown | *Move between devices.* · Sync or transfer sessions between devices while keeping local storage as the default. |
 | 06 What’s next, point | Shown | *See when you focus best.* · Show the time of day you tend to focus longest. |
 
+## The path
+
+The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' names, a row a line, then what he does now (his idea for the end, 24 December 2026). Every row marked DRAFT is awaiting his yes.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Beat 1: the line begins | DRAFT | I started out in marketing. · The best part was working with the engineers. |
+| Beat 2: the second line leaves it | DRAFT | In early 2024 I started coding in my spare time. · A friend loved his work, and I wanted that from mine. |
+| Beat 3: Joveen | DRAFT | That August I got my first job as a software engineer. · It was at Joveen, an online shop. |
+| Beat 4: BNP Paribas | DRAFT | In July 2025 I joined BNP Paribas. · Now I’m the team’s only C# engineer. |
+| Beat 5: the workflow leaves it | DRAFT | I built an AI workflow that makes the work quicker. · Several teams use it now. |
+| Beat 6: his own work | DRAFT | I also build products of my own. · Threshold started because my friends had no clear idea what renting would cost. |
+| Beat 7: beside the rows | DRAFT | What I’ve worked on so far |
+| The figure beside beat 4 | DRAFT | 6 months · from never writing production C# to shipping it. |
+| The figure beside beat 5, counting down | DRAFT | 2 weeks · {2} days · or so to add a pricing model. It usually takes about two weeks. |
+| The lines' names, at their tips | DRAFT | Marketing · Coding · Pricing engines · AI workflow · Digitisation competition · Risk Event Tracker · Threshold · Argus Risk · Flowtime · Ask Professor Past |
+| The names over the whole line | DRAFT | Marketing · Coding · Joveen · BNP Paribas |
+| Row: Optegra | DRAFT | Optegra · Google speed checks: 62% to 88% |
+| Row: Joveen | DRAFT | Joveen · We cut page load by 40% |
+| Row: BNP Paribas | DRAFT | BNP Paribas · Production C# within six months · 6 mo |
+| Row: the workflow | DRAFT | My AI workflow · A two-week job in a couple of days · Days |
+| Row: the competition | DRAFT | The bank’s competition · I led a team of four and we won · 1st |
+| Row: Risk Event Tracker | DRAFT | Risk Event Tracker · My C# practice before the bank |
+| Row: Threshold | DRAFT | Threshold · A clearer view of what moving could cost |
+| Row: Argus Risk | DRAFT | Argus Risk · Shows where its numbers come from |
+| Row: Flowtime | DRAFT | Flowtime · Breaks that match how long you focused |
+| Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
+| The end | DRAFT | What I do now |
+| The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines. |
+| The end, at his own | DRAFT | In my own time · I **build projects to solve problems I’ve run into**, and I’m completing a computing degree. |
+| The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
+
+## At a glance
+
+The short words the site shows a visitor who skims (`?v=1`; his aim of 24 December 2026). Each stands for longer ones above, which `main`'s page keeps. The bold words are the one thing to remember in their paragraph, and read on their own they should still tell his story. Every row is a DRAFT awaiting his yes.
+
+| Where | Kind | Copy |
+| --- | --- | --- |
+| Under the opening line | DRAFT | I started coding in early 2024. **Now I’m the team’s only C# engineer.** |
+| BNP Paribas, on the line under its problems | DRAFT | Java · C# · Live pricing no longer goes through the file. |
+| Work, the result beside BNP Paribas | DRAFT | I work on the engines that price trades by simulating what markets could do |
+| Work, the result beside Joveen | DRAFT | Cut a key API from 520 ms to 230 ms |
+| Work, the result beside Optegra | DRAFT | Took the Core Web Vitals pass rate from 62% to 88% |
+| BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
+| BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
+| BNP Paribas, the role | DRAFT | The engines run large simulations across several asset classes, in a codebase of around 70 projects. · **I own implementation and delivery on the C# side**, from planning through review. |
+| BNP Paribas, the problems | DRAFT | Four things I’ve worked on, from market data coming in to a price coming out. · Loaders written in Java had to be ported to C#. · Live pricing relied on a file that was no longer reliably there. · Quantitative developers’ pricing code had to go into the engine. |
+| BNP Paribas, decisions | DRAFT | Live pricing relied on a file that was no longer reliably there. I built a path that doesn’t need it, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
+| BNP Paribas, what changed | DRAFT | **With the workflow, integrating a pricer took me a couple of days.** It usually takes about two weeks. · **We cut a 30–40 minute data load to under 5**, with the dashboard we built for the competition. |
+| BNP Paribas, what i took with me | DRAFT | **Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award. · Write it down before you build it, and ship it so it’s safe to undo. |
+| Joveen, lede | DRAFT | I worked across Joveen’s online shop, in React, Java with Spring Boot and MySQL. |
+| Joveen, results | DRAFT | −40% · page load · +30% · mobile retention · 230 ms · key API p95, down from 520 ms |
+| Joveen, the role | DRAFT | **It was my first job as a software engineer**, and I did a coding bootcamp alongside it. |
+| Joveen, the problems | DRAFT | Pages were slow, layouts broke on some phones and browsers, and some modules were still in PHP. |
+| Joveen, what changed | DRAFT | **Deploys went from 10 minutes to under 2**, and cloud costs fell by 18%. |
+| Joveen, what i took with me | DRAFT | **I reviewed 1,000 code items for AI training** alongside the job, at 97% QA precision. It was my first sustained work with AI on code. |
+| Optegra, lede | DRAFT | I was in marketing, and the best part was working with the engineers who built our website. |
+| Optegra, results | DRAFT | 88% · Core Web Vitals pass rate, up from 62% · −30% · p95 page load · +15% · consultation conversion |
+| Optegra, the role | DRAFT | **I scoped website fixes with the engineers**, alongside campaign analysis, split tests and dashboards. |
+| Optegra, the problems | DRAFT | Only 62% passed Core Web Vitals. |
+| Optegra, what changed | DRAFT | (nothing: the results say it) |
+| Optegra, what i took with me | DRAFT | A friend loved his work so much that even a hectic week sounded exciting. **I started coding in my spare time, and by August 2024 I was doing it for a living.** |
+| Threshold, lede | DRAFT | What a move to London, Basel or Zurich costs, and how long until you can afford it. |
+| Threshold, where it started | DRAFT | **My friends had no clear idea what renting would cost.** Most calculators stop at the rent, but you also need a deposit, moving costs and furniture before you get the keys. |
+| Threshold, how its built | DRAFT | **There’s no account and no backend**, because everything you choose lives in the URL. |
+| Threshold, whats next | DRAFT | Refresh the April 2026 figures on a schedule. · Link every default to its source. · Use its 19 Wohnviertel rather than seven areas. |
+| Argus Risk, lede | DRAFT | A risk simulator where every number shows where it came from and how old it is. |
+| Argus Risk, where it started | DRAFT | **I wanted to build a risk system of my own, end to end**, because I work on them at the bank. Its prices and trades are generated. |
+| Argus Risk, how its built | DRAFT | **The risk engine publishes a snapshot every second.** Two simulators feed it through Kafka, and SignalR pushes it to the dashboard. History replays at up to 60 times speed. |
+| Argus Risk, whats next | DRAFT | Add a benchmark and publish the result. · Add a recorded replay or a hosted demo. · Shock a currency and watch the portfolio react. |
+| Flowtime, lede | DRAFT | A focus timer that counts up, then sets a break in proportion. |
+| Flowtime, where it started | DRAFT | **Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up while you focus, then sets a break in proportion. |
+| Flowtime, how its built | DRAFT | **It works offline**, and your sessions live on your device. |
+| Flowtime, whats next | DRAFT | Keep local storage as the default. · Show the time of day you focus longest. |
+
 ## Role stories
 
 The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends on ← Work. Each opens with its employer, its meta line in printed order and its lede beside its hanging Staff pass (the pass's words are Site-wide's); then its chapters' prose, set off-centre between drawn scenes, with small finds in the words. The phrases a find sits on are the story's own words. The evidence strip and the chapter rail are gone (D3).
@@ -455,7 +512,6 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | 6 months, held to six, then on to now | Announced | Six months: production code. · July 2025 to now. |
 | Pricer comparison (the homepage’s) | Shown | Integrating a pricer · Usually · about two weeks · With my phased agentic workflow · a couple of days |
 | Data-load comparison | Shown | The competition dashboard’s data load · Before · 30–40 min · After · under 5 min |
-| Data-load comparison, a small label on its title (D3) | Shown | Nov 2025 |
 | Comparisons, caption | Shown | Bars to scale. Two weeks is taken as ten working days. |
 | Certificate, beside What I took with me: caption | Shown | Take Ownership · _nology · Q1 2026 · awarded May 2026 |
 | Certificate | Alt | _nology’s Q1 2026 Take Ownership award certificate for Elias Bennett, citing his move into a C# role with no prior experience, production C# in pricing and risk systems, onboarding documentation and a winning digitisation project. |
@@ -571,7 +627,6 @@ What only a machine or a screen reader is given (`src/content/markdown.ts`, `src
 | /index.md | ## Off the clock |
 | /index.md | My usual training week: |
 | /index.md | The page also shows what I’m reading, the last film I watched, an odd fact from this week in history, what I’m building now and my GitHub year, live from Goodreads, Letterboxd, Wikipedia and GitHub. |
-| /index.md, Where I’m headed | Judgement · Depth · Range |
 | /index.md, How I work | How I work |
 | /index.md, How I work | Threshold started because my friends had no clear idea what renting would cost by area. Flowtime started because Pomodoro kept cutting me off mid-flow. |
 | /index.md, How I work | Before I build, I write down the problem, who it’s for, and what’s out of scope. Threshold had 57 user stories before any code. |

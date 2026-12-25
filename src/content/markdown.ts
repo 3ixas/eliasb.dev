@@ -30,7 +30,7 @@ export function homepageMarkdown(): string {
       ...story.resume.map((line) => `  - ${line}`),
     ].join("\n");
   });
-  const strands = work.headed.bars.map(({ label, title, soFar }) => `- ${label}: ${title} ${soFar.text}`);
+  const strands = work.headed.towards.map(({ aim, rest }) => `- **${aim}**${rest}`);
   const made = projects.flatMap(({ name, year, outcome, links }) => (links.caseStudy ? [`- ${link(name, links.caseStudy)} (${year}): ${outcome}`] : []));
   const others = projects
     .filter((project) => !project.links.caseStudy)
@@ -64,6 +64,8 @@ export function homepageMarkdown(): string {
     `## ${work.headed.heading}`,
     "",
     work.headed.line,
+    "",
+    work.headed.intro,
     "",
     ...strands,
     "",
