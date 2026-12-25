@@ -83,61 +83,56 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 const firstLoadOnly = process.argv.includes("--first-load");
 const headerBytes = 375;
 const firstLoadBudgets = {
+  // Work's and Things I make's pictures, the path, Where I'm headed and Off the clock are drawn on the first load.
   "/": {
     maxCss: 29_000,
     maxTransfer: 55_800,
-    // Work's and Things I make's pictures, their objects and the receipt are on the first load; their drawn backs load
-    // once the page is up.
-    requiredCss: [".opening__line", ".otc__hist", ".headed__lead", ".writ__page", ".pass__card", ".pass__back", ".lanyard__hit", ".plate__sim", ".jar__fill", ".stream__tags", ".dial__hand", ".flow__range", ".handle", ".receipt"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".under__h", ".ud-opt", ".ud-thr", ".ud-arg", ".ud-flo", ".project-city"],
+    requiredCss: [".opening__line", ".pass__card", ".lanyard__hit", ".path__pin", ".headed__stage", ".still__stage", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".handle"],
+    forbiddenCss: [".resume__sheet", ".yr__card", ".essay__decision", ".price-line", ".tlink__cells", ".not-found__list"],
   },
-  // The timeline, its six pictures and their objects; Work's pictures and the receipt are not on it. The drawn backs load after hydration, as the homepage's do.
+  // The timeline and its six pictures. Work's pictures are the homepage's and the Role stories'.
   "/things-i-make": {
     maxCss: 22_600,
     maxTransfer: 40_200,
-    requiredCss: [".tl__ink", ".yr__card", ".yr__tiles", ".tl__ties", ".jar__fill", ".stream__tags", ".dial__hand", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".handle"],
-    forbiddenCss: [".resume__sheet", ".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".pass__back", ".plate__sim", ".receipt", ".archive__grid", ".ud-thr"],
+    requiredCss: [".tl__ink", ".yr__card", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".sw--front", ".wt--front", ".handle"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".lb--front", ".tl--front", ".headed__stage", ".still__stage", ".tlink__cells", ".essay__decision"],
   },
-  // A case study's opening and its picture, its own object and back, its essay's scenes and its finds; the homepage's
-  // pictures, their objects and backs, and the receipt are the homepage's alone, and the Role stories' scenes are theirs.
+  // The three case studies share one route, so one set of styles: every project's own objects are in it.
   "/things-i-make/threshold": {
-    requiredCss: [".case-open", ".case-field", ".handle", ".thr-jar__fill", ".thr-calc", ".thr-keys", ".essay", ".pile__keys", ".tlink__cells", ".sf__weeks", ".sf__wv"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".jar__fill", ".stream__tags", ".ud-thr", ".case-header", ".working-fig", ".chapter-rail"],
+    requiredCss: [".case-open", ".essay", ".handle", ".tro-st", ".tlink__cells"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
   },
   "/things-i-make/argus-risk": {
-    requiredCss: [".case-open", ".case-field", ".handle", ".arg-tags", ".arg-from", ".arg-sum", ".essay", ".sf__min", ".sf__lat"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".stream__tags", ".ud-arg", ".argus__row", ".working-fig"],
+    requiredCss: [".case-open", ".essay", ".handle", ".sw--front", ".atp__tape", ".afr__key"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
   },
   "/things-i-make/flowtime": {
-    requiredCss: [".case-open", ".case-field", ".handle", ".flo-dial", ".flo-flow__range", ".flo-ratios", ".flo-sweep", ".essay", ".sf__cut", ".sf__tab"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".pass__card", ".archive__grid", ".receipt", ".plate__sim", ".dial__hand", ".ud-flo", ".ftbreak", ".working-fig"],
+    requiredCss: [".case-open", ".essay", ".handle", ".wt--front", ".ftc__obj", ".fsx__box"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
   },
-  // A Role story's essay, its scenes, its object and its finds; the homepage's pictures, their backs and the receipt are
-  // the homepage's alone.
+  // The Role stories share one route too.
   "/work/bnp-paribas": {
-    requiredCss: [".story-open", ".pass__card", ".pass__back", ".lanyard__hit", ".essay", ".sim__plot", ".handle", ".ud-load", ".hold6", ".runs"],
-    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim", ".ud-thr", ".story-open__card"],
+    requiredCss: [".story-open", ".essay__decision", ".lanyard__hit", ".sheet__calliper", ".price-line", ".fs__switch", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
   "/work/joveen": {
-    requiredCss: [".essay", ".handle", ".ud-shop", ".film__frames", ".mods"],
-    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
+    requiredCss: [".story-open", ".essay__decision", ".lb--front", ".pf__part", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
   "/work/optegra": {
-    requiredCss: [".essay", ".handle", ".homepage__lens", ".ud-months", ".rate", ".sf__ticket"],
-    forbiddenCss: [".resume__sheet", ".otc__hist", ".opening__line", ".archive__grid", ".receipt", ".plate__sim"],
+    requiredCss: [".story-open", ".essay__decision", ".tl--front", ".sp__photo", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
-  // The redrawn sheet and its subjects' objects, drawn by the live components (pass.css, things-objects.css); the plates
-  // that place those objects on the homepage and the archive are not on it.
+  // The sheet, its strands and its small printed objects; none of the pictures.
   "/resume": {
-    requiredCss: [".resume__strand", ".resume__obj", ".pass--still", ".pass__card", ".jar__glass", ".tag__src", ".dial__face"],
-    forbiddenCss: [".story-open", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".plate__pic", ".stream__tags"],
+    requiredCss: [".resume__sheet", ".resume__strand", ".resume__obj", ".pass--still", ".pass__card"],
+    forbiddenCss: [".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
   },
-  // The 404's words, its list and its Visitor pass, hung and turned (not-found.css) over its print (pass.css). The Role
-  // stories' sheet and the old page head are not on it.
+  // The 404's words, its list and its Visitor pass.
   "/nothing-here-at-all": {
     status: 404,
-    requiredCss: [".not-found__list", ".visitor__turn", ".visitor__back", ".pass--visitor", ".pass__address"],
-    forbiddenCss: [".resume__sheet", ".sim__plot", ".otc__hist", ".opening__line", ".archive__grid", ".story-open", ".essay", ".page-head__title", ".not-found__pass"],
+    requiredCss: [".not-found__list", ".visitor__turn", ".visitor__back", ".pass--visitor"],
+    forbiddenCss: [".resume__sheet", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
   },
 };
 const failures = [];
@@ -488,22 +483,12 @@ async function verifyFirstLoadBudget(baseUrl) {
   equal(attribute(passPhoto ?? "", "loading"), "lazy", "Homepage staff pass portrait should defer preload without blocking LCP");
   check(attribute(passPhoto ?? "", "fetchpriority") !== "high", "Homepage staff pass portrait should not claim high fetchpriority");
 
+  // The archive opens on drawn objects. Its photographs come further down, so none is fetched ahead of the drawings.
   const archive = pages.get("/things-i-make");
-  const firstArchivePreload = imagePreloadTags(archive.document).find((tag) => hasImageTarget(tag, "threshold/answer.webp"));
-  check(Boolean(firstArchivePreload), "Archive should preload its first screenshot (Threshold) in <head>");
-  equal(attribute(firstArchivePreload ?? "", "fetchpriority"), "high", "Archive first screenshot preload fetchpriority");
-
-  // Threshold's three screenshots open the archive, eagerly: the answer it shows first at high priority, the two its link
-  // keys bring in at low.
-  const archiveImages = tags(archive.markup, "img").slice(0, 3);
-  check(archiveImages.length === 3, "Archive should render Threshold's three screenshots first");
-  archiveImages.forEach((tag, index) => {
-    const answer = hasImageTarget(tag, "threshold/answer.webp");
-    check(hasImageTarget(tag, "threshold/"), `Archive image #${index + 1} should be one of Threshold's screenshots`);
-    equal(attribute(tag, "loading"), "eager", `Archive screenshot #${index + 1} loading`);
-    equal(attribute(tag, "fetchpriority"), answer ? "high" : "low", `Archive screenshot #${index + 1} fetchpriority`);
-  });
-  check(archiveImages.some((tag) => hasImageTarget(tag, "threshold/answer.webp")), "Archive should show Threshold's answer first");
+  check(imagePreloadTags(archive.document).length === 0, "Archive should preload no image in <head>");
+  const archiveImages = tags(archive.markup, "img");
+  check(archiveImages.length > 0, "Archive should render its screenshots");
+  check(archiveImages.every((tag) => attribute(tag, "loading") === "lazy"), "Every archive screenshot should load lazily");
 }
 
 /** Every card address carries Next's cache hash, so a changed card is fetched again; a page without its own card takes the homepage's. */
