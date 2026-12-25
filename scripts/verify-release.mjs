@@ -73,6 +73,7 @@ const { routes: jsBudget, sceneChunk: sceneBudget } = JSON.parse(readFileSync(ne
 // brotli quality 3, and Lighthouse counts about 375 bytes of headers on each request. CI builds without
 // GITHUB_SIGNAL_TOKEN, which leaves about 3,300 bytes of GitHub year out of the homepage's HTML. A route's CSS is every
 // stylesheet its HTML links or preloads. These limits hold the bytes where they are; they are not the speed target.
+// Elias accepted the drawn objects' weight on 25 December 2026: about 4% over what the pages measured that day.
 // #612 measured that the homepage's Lighthouse LCP is set by when its largest text first paints and by the work before
 // that paint, not by document + CSS bytes (the earlier 42,500-byte target), and Elias retired that target for LCP
 // parity with production, measured by `.github/workflows/lighthouse.yml`. The Take D slices raised `/` and
@@ -85,15 +86,15 @@ const headerBytes = 375;
 const firstLoadBudgets = {
   // Work's and Things I make's pictures, the path, Where I'm headed and Off the clock are drawn on the first load.
   "/": {
-    maxCss: 29_000,
-    maxTransfer: 55_800,
+    maxCss: 60_000,
+    maxTransfer: 185_000,
     requiredCss: [".opening__line", ".pass__card", ".lanyard__hit", ".path__pin", ".headed__stage", ".still__stage", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".handle"],
     forbiddenCss: [".resume__sheet", ".yr__card", ".essay__decision", ".price-line", ".tlink__cells", ".not-found__list"],
   },
   // The timeline and its six pictures. Work's pictures are the homepage's and the Role stories'.
   "/things-i-make": {
-    maxCss: 22_600,
-    maxTransfer: 40_200,
+    maxCss: 38_500,
+    maxTransfer: 111_000,
     requiredCss: [".tl__ink", ".yr__card", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".sw--front", ".wt--front", ".handle"],
     forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".lb--front", ".tl--front", ".headed__stage", ".still__stage", ".tlink__cells", ".essay__decision"],
   },
