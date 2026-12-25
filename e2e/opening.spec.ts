@@ -206,7 +206,8 @@ test.describe("The staff pass", () => {
     await page.reload();
     const pass = passes(page).first();
     await expect.poll(() => pass.evaluate((element) => element.getAnimations().length)).toBe(0);
-    await expect.poll(() => page.locator(".opening__rail").evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
+    // It follows the pointer once the page's effects have run: useLanyard's gives the rail the spring just before.
+    await expect.poll(() => page.locator(".opening__rail").evaluate((element) => element.style.getPropertyValue("--home-ease"))).toMatch(/^linear\(/);
     const rest = await pass.evaluate((element) => getComputedStyle(element).transform);
     const card = pass.locator(".pass__card");
     const box = (await card.boundingBox())!;
