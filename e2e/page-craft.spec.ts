@@ -105,7 +105,10 @@ test.describe("The same part is the same on every page", () => {
 
   test("the visitor's pass keeps its room above the footer", async ({ page }) => {
     await atRest(page, "/");
-    const gap = () => page.evaluate(() => document.querySelector(".site-foot")!.getBoundingClientRect().top - document.querySelector(".guest .pass__card")!.getBoundingClientRect().bottom);
+    // The pass's code comes after the page.
+    const card = page.locator(".guest .pass__card").first();
+    await expect(card).toBeAttached();
+    const gap = () => card.evaluate((element) => document.querySelector(".site-foot")!.getBoundingClientRect().top - element.getBoundingClientRect().bottom);
     await expect.poll(gap).toBeGreaterThanOrEqual(24);
   });
 });

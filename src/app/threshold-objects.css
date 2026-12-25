@@ -491,6 +491,22 @@
       height: 388px;
     }
   }
+  /* The smallest phone, where the longest stamp's words may take a seventh line. */
+  @media (max-width: 360px) {
+    [data-case-study="threshold"] .tro-st__block {
+      height: 106px;
+    }
+    [data-case-study="threshold"] .tro-st__rubber {
+      top: 162px;
+    }
+    [data-case-study="threshold"] .tro-st__stamp {
+      --up: -200px;
+      height: 182px;
+    }
+    [data-case-study="threshold"] .tro-st__desk {
+      height: 402px;
+    }
+  }
 
   /* ---- Each city keeps its own rules: weeks of rent on a planner strip, a note laid on each ---- */
 
@@ -782,8 +798,9 @@
     [data-case-study="threshold"] .tro-st__stamp[data-status="short"] .tro-st__label {
       font-size: 13px;
       line-height: 1.05;
-      top: 4px;
-      bottom: 4px;
+      top: 2px;
+      bottom: 2px;
+      padding-block: 2px;
       transform: none;
       overflow: hidden;
       letter-spacing: -0.02em;
