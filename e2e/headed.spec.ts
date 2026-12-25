@@ -79,12 +79,10 @@ test.describe("Where I'm headed: contrast, sizes and layout", () => {
   for (const scheme of ["light", "dark"] as const) {
     test(`every text passes AA, measured on the rendered page, with each strand lit in turn (${scheme})`, async ({ page, browserName }, info) => {
       test.skip(!info.project.name.endsWith(`-${scheme}`) || browserName !== "chromium", `Measured in Chromium, in the ${scheme} projects`);
+      test.slow(); // Four pictures of the whole homepage, which is some twenty screens long.
       await page.goto("/");
       await hydrated(page);
-      const failing = async () => {
-        const all = await section(page).innerText();
-        return (await renderedContrast(page)).filter((reading) => all.includes(reading.text) && (reading.median < reading.needs || reading.worst < reading.needs));
-      };
+      const failing = async () => (await renderedContrast(page, { within: "#how-i-work" })).filter((reading) => reading.median < reading.needs || reading.worst < reading.needs);
       expect(await failing()).toEqual([]);
       for (const index of [0, 1, 2]) {
         await end(page, index).click();
@@ -141,8 +139,8 @@ test.describe("Where I'm headed under resizing", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("the strands read the same after 25 height changes as on a fresh load", async ({ page, browserName }) => {
-    test.slow(); // The page settles twice for each of its heights.
-    if (browserName === "webkit") test.slow();
+    // The page settles twice for each of its heights: over a minute on a runner in Chromium, and longer in WebKit.
+    test.setTimeout(browserName === "webkit" ? 270_000 : 180_000);
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const at = await section(page).evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY));
