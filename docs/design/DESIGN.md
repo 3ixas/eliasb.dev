@@ -298,7 +298,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 What holds the finish in place. Each rule is checked by a gate, or by hand where feel is the point.
 
-- **Largest paint**: the homepage's largest text paints with the first frame, and its Lighthouse LCP is no slower than production's, both built and measured in turn in the same job (`.github/workflows/lighthouse.yml`, by hand).
+- **Largest paint**: the homepage's largest text paints with the first frame, and changes are measured against production, both built and measured in turn in the same job (`.github/workflows/lighthouse.yml`, by hand). The drawn design starts later than the one before it, which Elias accepted on 25 December 2026; from its release on, no change makes it slower.
 - **Layout shift**: at most 0.01 over a first visit, scrolled to the bottom and back, at 390 and 1440 px, on every route the build reaches; the pass's arrival included.
 - **Resize**: any layout measured in script gives the same answer on a second call. Every page with script-measured layout is checked by changing the viewport height 25 times while scrolling, in Chromium and WebKit, as a phone's toolbar does.
 - **Reduced motion**: every scene, object and find has an end-state check.
