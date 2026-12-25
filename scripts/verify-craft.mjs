@@ -32,8 +32,6 @@ const ringExceptions = [
  */
 const motionTransitions = [
   ['.theme-control svg', 'the Eclipse turns a little under a hovering pointer'],
-  ['.skyline__lit', 'London\'s windows come on a few at a time as night falls at the end of the page'],
-  ['.eclipse__', 'the Eclipse flips the theme'],
   ['.pass', 'a staff pass leans on hover (DESIGN.md "Motion")'],
   ['.pass__sheen', 'a staff pass catches the light'],
   ['.sf__items-lit', "a thousand code items are reviewed a row at a time"],
@@ -49,8 +47,6 @@ const motionTransitions = [
   ['.book__box', "Off the clock's book turns a little to its pointer (calm climb)"],
   ['.ticket', "Off the clock's ticket is drawn up a little from its ground (calm climb)"],
   ['.print__paper', "Off the clock's print comes up large from where it leans, and goes back (calm climb)"],
-  ['.pencil svg', "the pencil on Threshold's picture leans in to write and lifts away"],
-  ['.writ > *', "what the pencil wrote and the note it covers give way to each other"],
   ['.headed__aim', "a phrase of Where I'm headed is underlined in its cord's colour as the cord is drawn out"],
   ['.headed__parts p', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
   ['.fs__branch', "BNP Paribas's Role story's flag: the ink leaves one path and runs the other as the switch is thrown (calm climb)"],

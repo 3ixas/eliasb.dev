@@ -2,6 +2,7 @@ import { DotLine } from "@/components/parts/dot-line";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { TitleTransition, employerPanelTransition, employerTitleTransition, titleLinkTypes } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
 import { homeGlance } from "@/content/stretch/glance";
@@ -160,7 +161,9 @@ export function Work() {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
-        <SectionHeading id="work-heading">{workPictures.heading}</SectionHeading>
+        <SectionHeading id="work-heading" mark={sectionMarks.work}>
+          {workPictures.heading}
+        </SectionHeading>
         <BnpPlate />
         <JoveenPlate />
         <OptegraPlate />

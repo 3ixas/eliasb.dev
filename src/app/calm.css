@@ -135,7 +135,9 @@
       .fs__obj *,
       .story-lb *,
       .story-tl *,
-      .path__pin *
+      .path__pin *,
+      .theme-control,
+      .theme-control *
     ),
   body
     :is([data-home], [data-role-story], [data-work-archive])
@@ -159,7 +161,9 @@
       .fs__obj *,
       .story-lb *,
       .story-tl *,
-      .path__pin *
+      .path__pin *,
+      .theme-control,
+      .theme-control *
     ) {
     color: var(--ink);
   }
@@ -236,7 +240,7 @@
   body :is(.plate__again, .key, .copy-button, .button, .row, .row__thumb, .zoom, .zoom > img):not(.plate__pic *, .field *, .next-panel *) {
     border-radius: var(--r-small);
   }
-  body :is(.theme-control, .pencil, .skip-link, .site-header__name, .site-nav a):not(.plate__pic *, .field *) {
+  body :is(.theme-control, .skip-link, .site-header__name, .site-nav a):not(.plate__pic *, .field *) {
     border-radius: var(--r-pill);
   }
   .section-heading__mark::after {
@@ -378,15 +382,6 @@
       grid-row: 1;
       align-self: start;
     }
-    /* Notes sit under the words, or under the field where the picture asks for them. */
-    body .gallery .plate .note {
-      grid-column: 1 / 6;
-      grid-row: 2;
-      margin: 0;
-    }
-    body .gallery .plate .note--d {
-      grid-column: 6 / 13;
-    }
   }
   @media (max-width: 1024px) {
     body .gallery .plate .plate__text {
@@ -394,11 +389,6 @@
     }
     body .gallery .plate .plate__pic {
       grid-row: 2;
-    }
-    body .gallery .plate .note {
-      grid-row: 3;
-      grid-column: 1 / -1;
-      margin: 0;
     }
   }
   /* Narrower, every subject on the frame's left line: the name reads with its words, never tucked into the picture's
@@ -426,19 +416,6 @@
   /* Things I make's title on the frame's left line, like every section's. */
   body .things .section-heading {
     margin-left: 0;
-  }
-
-  /* Notes: no coloured rule; the title, then its words on the prose step. */
-  body .note {
-    padding-left: 0;
-  }
-  body .note::before {
-    content: none;
-  }
-  body .note p {
-    font-family: var(--serif);
-    font-size: var(--type-prose);
-    line-height: 1.5;
   }
 
   /* Two inks in the figures: each comparison's title in ink, its words and values in the prose grey on their own lines. */
@@ -580,15 +557,6 @@
   .essay .field--optegra {
     --field: light-dark(#d3e4e5, #11292c);
     --hi: light-dark(#07535b, #7fe3d8);
-  }
-
-  /* ---- Threshold's notes at 1440: each on the top of its own note, the title sitting on its body ---- */
-
-  @media (min-width: 1025px) {
-    body .note--d {
-      grid-template-rows: auto 1fr;
-      align-items: start;
-    }
   }
 
   /* ---- The pass hangs from above, with no rule across the column ---- */
@@ -754,30 +722,6 @@
 
   /* The Role story's pass on a phone: its 3D card hangs further than the printed one it measures (it bleeds below the
    rail), so the first chapter keeps clear of it; the rail ends with room under the card. */
-
-  /* ---- Threshold's "Write it down first.": the pencil at the heading's start at the tile size, and the note only as
-   tall as the words it shows (the written page takes its place when pressed, so nothing reserves room for it). ---- */
-
-  body .wd > h4 {
-    padding-right: 0;
-    padding-left: calc(var(--tile-size) + 4px);
-  }
-  body .wd .pencil {
-    top: calc(var(--note-title-h, 24px) / 2 - var(--tile-size) / 2);
-    right: auto;
-    left: -6px;
-    width: var(--tile-size);
-    height: var(--tile-size);
-    padding: calc(var(--tile-size) * 0.14);
-  }
-  body .wd:not([data-written]) .writ__page,
-  body .wd[data-written] .writ__said {
-    position: absolute;
-    inset: 0 0 auto;
-  }
-  body .writ {
-    position: relative;
-  }
 
   /* ---- Flowtime's slider: a smaller thumb on a finer track, so the control stays quieter than the words it serves (its
    input keeps its 44 px height for the tap) ---- */

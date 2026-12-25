@@ -4,7 +4,6 @@ import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../s
 import { argusPositions, argusProvenanceCopy } from "../src/content/stretch/argus-provenance";
 import { objectName } from "../src/content/stretch/finds";
 import { breakMinutes, flowtimeBreakCopy, pictureSession } from "../src/content/stretch/flowtime-break";
-import { howIWork } from "../src/content/stretch/how-i-work";
 import { thingsIMake } from "../src/content/stretch/site-copy";
 import { caseStudyLink } from "../src/content/stretch/things-pictures";
 import { hydrated, turned } from "./support/plates";
@@ -94,13 +93,6 @@ test.describe("Things I make", () => {
     await says(next);
     await dial(page).press("ArrowRight");
     await expect.poll(async () => Number(await minutes(page).inputValue())).toBeGreaterThan(next);
-  });
-
-  test("the pencil writes what was written down first", async ({ page }) => {
-    const pencil = plate(page, "threshold").getByRole("button", { name: howIWork.pencil.name });
-    await hydrated(pencil);
-    await pencil.click();
-    await expect(plate(page, "threshold").getByRole("status").filter({ hasText: "PRD" })).toHaveCount(1);
   });
 
   test("each picture turns to its back from the keyboard, and Escape brings it back to where it was", async ({ page }) => {

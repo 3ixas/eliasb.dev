@@ -5,7 +5,7 @@ import { BLURS, focusAt, shownAt, type Stop } from "@/components/site/trial-lens
  * How Optegra's trial lens comes together (calm climb): it stands apart over its print along one axis, in three-quarter
  * view; its elements close up from the print outwards, each seating with a knock the whole lens feels, while it turns to
  * lie face down; the page comes up in its glass as it lands; then its lever swings to its stop and the page comes into
- * focus. In place and in less than a screen, and then it keeps still. Lengths are the lens's units (trial-lens-parts.tsx).
+ * focus. In place and in about a screen, and then it keeps still. Lengths are the lens's units (trial-lens-parts.tsx).
  */
 
 /** The lens on this screen, in px: a unit of it, how it opens, and how far from its place the middle of the open lens is. */
@@ -111,10 +111,10 @@ export function buildLens(row: HTMLElement, bench: Bench, settled: (progress: nu
     row,
     {
       tracks: lensTracks(bench),
-      // From a little of it showing at the foot of the screen to its standing just above the middle.
+      // From a little of it showing at the foot of the screen to its standing well above the middle.
       range: () => {
         const start = row.offsetHeight * 0.1;
-        return { start, length: window.innerHeight * 0.56 + row.offsetHeight / 2 - start };
+        return { start, length: window.innerHeight * 0.62 + row.offsetHeight / 2 - start };
       },
     },
     settled,

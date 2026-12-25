@@ -84,7 +84,6 @@ for (const [name, rope] of Object.entries(ropes)) {
   assert.equal(find(rope, cords, [600, 560], 4), null);
 }
 
-// It follows the scroll and comes to rest there, in about half a second, never passing it.
 // Down the page, a cord comes in behind those already there, however far the lay has come: it never cuts up through them.
 for (const name of ["phone", "upright"]) {
   const rope = ropes[name];
@@ -103,6 +102,7 @@ for (const name of ["phone", "upright"]) {
   }
 }
 
+// It follows the scroll at no more than a watchable pace and comes to rest there, never passing it.
 const asked = { laid: 1, out: null, held: null, leaves: () => 700 };
 const run = (state, ask, most = 240) => {
   for (let n = 1; n <= most; n++) {
@@ -115,7 +115,7 @@ const run = (state, ask, most = 240) => {
 {
   const { state, ms } = run(ropeStart(0), asked);
   assert.equal(state.laid, 1);
-  assert.ok(ms < 900, `laid in ${ms} ms`);
+  assert.ok(ms > 2000 && ms < 3200, `laid in ${ms} ms`);
   // A cord asked out comes out from where it should leave and stays; let go, it lays back in and forgets where.
   const out = run(state, { ...asked, out: 1 });
   assert.deepEqual([out.state.cords[0].out, out.state.cords[1].out, out.state.cords[1].at], [0, 1, 700]);

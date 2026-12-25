@@ -1,13 +1,13 @@
 import { DotLine } from "@/components/parts/dot-line";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
 import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
-import { ThresholdNotes } from "@/components/site/habit-notes";
 import { BasePlate, NotebookBack, WiringCard } from "@/components/site/deferred-objects";
 import { TagWall } from "@/components/site/tag-wall";
 import { hostLabel } from "@/components/site/host-label";
@@ -67,8 +67,7 @@ function CaseStudyLink({ project: entry, at }: { project: Project; at: number })
 
 /* ---- Threshold ---- */
 
-/** Threshold's plate; on the homepage its habit notes sit beside it (`notes`). */
-export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNode }) {
+export function ThresholdPlate(show: PlateShow) {
   const entry = show.project;
   const { host } = thresholdLinkParts(thresholdStart);
   return (
@@ -86,7 +85,6 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
         <PlateHead {...show} />
         <CaseStudyLink project={entry} at={after(show, 3)} />
       </div>
-      {notes}
     </ThresholdFrame>
   );
 }
@@ -180,8 +178,10 @@ export function ThingsIMake() {
   return (
     <section id="things-i-make" className="section gallery things" aria-labelledby="things-i-make-heading">
       <div className="frame">
-        <SectionHeading id="things-i-make-heading">{thingsIMake.heading}</SectionHeading>
-        <ThresholdPlate project={project("threshold")} line={rowLine(project("threshold"))} notes={<ThresholdNotes />} />
+        <SectionHeading id="things-i-make-heading" mark={sectionMarks["things-i-make"]}>
+          {thingsIMake.heading}
+        </SectionHeading>
+        <ThresholdPlate project={project("threshold")} line={rowLine(project("threshold"))} />
         <ArgusPlate project={project("argus-risk")} line={rowLine(project("argus-risk"))} />
         <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />
         {others.length > 0 && (

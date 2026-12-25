@@ -136,7 +136,7 @@ test.describe("London, at the end of the page", () => {
     const context = await browser.newContext({ viewport: testInfo.project.use.viewport });
     const page = await context.newPage();
     let [last, room] = [-Infinity, 0];
-    for (const hour of ["06:10", "09:00", "12:00", "15:00", "17:50"]) {
+    for (const hour of ["08:10", "10:00", "12:00", "14:00", "15:45"]) {
       await page.clock.setFixedTime(new Date(`2026-12-15T${hour}:00Z`));
       await page.goto("/");
       await expect(time(page)).toHaveText(siteCopy.londonTime(hour));
@@ -154,14 +154,24 @@ test.describe("London, at the end of the page", () => {
     await context.close();
   });
 
-  test("the windows are lit in the dark and out in the light", async ({ page }) => {
-    await page.goto("/");
-    await hydrated(page);
-    const lit = () => page.locator(".skyline__lit").evaluateAll((all) => all.map((element) => Number(getComputedStyle(element).opacity) > 0));
-    const dark = (await sun(page).getAttribute("aria-pressed")) === "true";
-    await expect.poll(lit).toEqual([dark, dark, dark]);
-    await sun(page).click();
-    await expect.poll(lit).toEqual([!dark, !dark, !dark]);
+  test("the sky, the windows and the sun or the moon go by London's hour, and the theme changes none of them", async ({ page }) => {
+    const sky = () =>
+      page.evaluate(() => {
+        const style = (part: string) => getComputedStyle(document.querySelector(part)!);
+        return { lit: Number(style(".skyline__lit").opacity) > 0, moon: Number(style(".eclipse__rays").opacity) === 0, high: style(".site-foot").getPropertyValue("--sky-high") };
+      });
+    for (const [hour, night] of [["12:00", false], ["22:00", true]] as const) {
+      await page.clock.setFixedTime(new Date(`2026-12-15T${hour}:00Z`));
+      await page.goto("/");
+      await hydrated(page);
+      await expect(time(page)).toHaveText(siteCopy.londonTime(hour));
+      const was = await sky();
+      expect(was).toMatchObject({ lit: night, moon: night });
+      const pressed = await sun(page).getAttribute("aria-pressed");
+      await sun(page).click();
+      await expect(sun(page)).not.toHaveAttribute("aria-pressed", pressed!);
+      expect(await sky()).toEqual(was);
+    }
     expect(await reachOf(sun(page))).toBeGreaterThanOrEqual(44);
   });
 

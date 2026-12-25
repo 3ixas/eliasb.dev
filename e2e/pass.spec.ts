@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { passName } from "../src/content/stretch/pass-name";
 import { roleStories } from "../src/content/stretch/role-stories";
 import { dateEnds, passBackNote } from "../src/content/stretch/staff-pass";
+import { asOnAnIphone, finger } from "./support/finger";
 import { expectStableUnderResize } from "./support/resize";
 import { canDrawScene, withoutScene, withScene } from "./support/scene";
 
@@ -60,23 +61,6 @@ async function drag(page: Page, target: Locator, dx: number, dy: number, during?
   await page.mouse.move(x + dx, y + dy, { steps: 12 });
   await during?.();
   await page.mouse.up();
-}
-
-/** A touchscreen in Chromium, driven point by point (Playwright's own touchscreen only taps). */
-async function finger(page: Page) {
-  const client = await page.context().newCDPSession(page);
-  const touch = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) => client.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
-  return {
-    async down(at: { x: number; y: number }) {
-      await touch("touchStart", at.x, at.y);
-    },
-    async move(from: { x: number; y: number }, dx: number, dy: number) {
-      for (let step = 1; step <= 10; step += 1) await touch("touchMove", from.x + (dx * step) / 10, from.y + (dy * step) / 10);
-    },
-    async up() {
-      await touch("touchEnd");
-    },
-  };
 }
 
 test.describe("The flat pass", () => {
@@ -177,6 +161,21 @@ test.describe("The flat pass by touch", () => {
     await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
     await page.waitForTimeout(900);
     await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
+  });
+
+  // Safari on iOS sends a touch whose listeners are all passive as one that cannot be cancelled, just as it sends one it has
+  // already taken for a scroll. Chromium does not, so its touches are made to read that way here.
+  test("a finger can still hold it where a passive touch reads as the page's, as it does on an iPhone", async ({ page }) => {
+    await asOnAnIphone(page);
+    await page.reload();
+    await handled(rail(page));
+    const at = await middle(pass(page).locator(".pass__card"));
+    const touch = await finger(page);
+    await touch.down(at);
+    await page.waitForTimeout(400);
+    await touch.move(at, 20, 40);
+    await expect(rail(page)).toHaveAttribute("data-pulling", "");
+    await touch.up();
   });
 
   test("turned over, a tap turns it back, once", async ({ page }) => {

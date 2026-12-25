@@ -33,7 +33,7 @@ test.describe("The section heading", () => {
     const width = page.viewportSize()!.width;
     await page.goto("/");
     const type = await page.locator("#work h2").evaluate((element) => ({ size: Number.parseFloat(getComputedStyle(element).fontSize), weight: getComputedStyle(element).fontWeight }));
-    expect(type.size).toBeCloseTo(Math.min(84, Math.max(44, 0.058 * width)), 0);
+    expect(type.size).toBeCloseTo(Math.min(64, Math.max(36, 0.044 * width)), 0);
     expect(type.weight).toBe("400");
   });
 

@@ -13,7 +13,15 @@ import { DAYS, plateTop } from "./weight-stack-state.ts";
 export const THINGS = ["book", "ticket", "calendar", "print"] as const;
 export type Thing = (typeof THINGS)[number];
 /** Where a thing stands at rest, unleaned, from the top of the row and the window's left edge. */
-export type Place = { top: number; height: number; left: number; right: number; /** In degrees. */ lean: number; /** The window's edge it comes in from. */ from: "left" | "right"; /** Whether its shadow is drawn the other way round, and so moves the other way. */ flips: boolean };
+export type Place = {
+  top: number;
+  height: number;
+  left: number;
+  right: number;
+  /** In degrees. */ lean: number;
+  /** The window's edge it comes in from. */ from: "left" | "right";
+  /** Whether its shadow is drawn the other way round, and so moves the other way. */ flips: boolean;
+};
 export type Room = {
   /** One unit of the scene. */
   u: number;
@@ -24,7 +32,16 @@ export type Room = {
   held: { top: number; scroll: number } | null;
   /** Whether everything stands on one line, set down in turn. */
   together: boolean;
-  stack: { top: number; left: number; /** Set when the stack alone stands still while it is built: how far down the window, and for how much scroll. */ held?: { top: number; scroll: number; height: number } };
+  stack: {
+    top: number;
+    left: number;
+    /** Set when the stack and the words over it stand still while it is built: from where, how far down the window, and for how much scroll. */ held?: {
+      from: number;
+      top: number;
+      scroll: number;
+      height: number;
+    };
+  };
   things: Partial<Record<Thing, Place>>;
 };
 export type Still = { start: number; length: number; /** The stack's own part of the build. */ stack: Window; tracks: Track[] };
@@ -60,7 +77,10 @@ const keys = (window: Window, within: Window, pose: (t: number) => Omit<Key, "at
 const between = ([from, to]: Window, t: number) => from + (to - from) * t;
 
 /** What the scroll does to the pin and the plates it holds, at `t` of the stack's own build. */
-export const pinning = (t: number) => ({ /** 1 hanging from its cord, 0 in its plate. */ hangs: 1 - ease(span(t, 0.84, 0.945)), /** The stack tried once, in units. */ lift: Math.sin(span(t, 0.945, 1) * Math.PI) * 16 });
+export const pinning = (t: number) => ({
+  /** 1 hanging from its cord, 0 in its plate. */ hangs: 1 - ease(span(t, 0.84, 0.945)),
+  /** The stack tried once, in units. */ lift: Math.sin(span(t, 0.945, 1) * Math.PI) * 16,
+});
 /** When the beam is down, and the stem under it is out of sight behind the plates. */
 export const BEAM_DOWN = 0.85;
 
@@ -85,7 +105,17 @@ function stackTracks(window: Window, u: number, left: number): Track[] {
       return { transform: `translate3d(${r2(-x)}px, ${r2((ease(span(own, 0.6, 1)) - 1) * BEAM_DROPS * u)}px, 0)` };
     }),
   };
-  return [...plates, beam, { part: "workout", keys: [{ at: between(window, 0.12), opacity: 0 }, { at: between(window, 0.26), opacity: 1 }] }];
+  return [
+    ...plates,
+    beam,
+    {
+      part: "workout",
+      keys: [
+        { at: between(window, 0.12), opacity: 0 },
+        { at: between(window, 0.26), opacity: 1 },
+      ],
+    },
+  ];
 }
 
 function thingTracks(thing: Thing, window: Window, { left, right, lean, from, flips }: Place, { u, wide }: Room): Track[] {
@@ -95,7 +125,13 @@ function thingTracks(thing: Thing, window: Window, { left, right, lean, from, fl
   return [
     { part: thing, keys: keys(window, [0, 1], (t) => ({ transform: `translate3d(${r2(across(t))}px, ${r2((down(t) - 1) * CARRIED * u)}px, 0) rotate(${r2(lean * ease(span(t, 0.8, 1)))}deg)` })) },
     { part: `${thing}-shade`, keys: keys(window, [0, 1], (t) => ({ transform: `translate3d(${r2(flips ? -across(t) : across(t))}px, 0, 0)`, opacity: r2(0.25 + 0.75 * down(t)) })) },
-    { part: `${thing}-words`, keys: [{ at: between(window, 0.6), opacity: 0 }, { at: window[1], opacity: 1 }] },
+    {
+      part: `${thing}-words`,
+      keys: [
+        { at: between(window, 0.6), opacity: 0 },
+        { at: window[1], opacity: 1 },
+      ],
+    },
   ];
 }
 
@@ -117,9 +153,9 @@ export function buildStill(room: Room): Still {
   // Each as it comes up the window: the scroll since the row's top was at its foot.
   const length = row + high;
   const share = (from: number, over: number): Window => [from / length, (from + over) / length];
-  const windows = Object.fromEntries(placed.map(([thing, { top, height }]) => [thing, share(high * 0.04 + top + height * 0.35, high * 0.42)])) as Record<Thing, Window>;
-  // The stack starts once the reader has most of it, and stands still until its pin is in; or, where it can't, takes its time.
+  const windows = Object.fromEntries(placed.map(([thing, { top, height }]) => [thing, share(high * 0.04 + top + height * 0.15, high * 0.56)])) as Record<Thing, Window>;
+  // The stack starts as its base comes up the window, and stands still until its pin is in; or, where it can't, takes its time.
   const { held: stays } = stack;
-  const begins = stack.top + (stays ? Math.min(stays.height, high) * 0.6 : high * 0.3);
-  return still(0, length, windows, share(begins, stays ? stack.top + high - stays.top + stays.scroll * 0.9 - begins : high * 0.6));
+  const begins = stack.top + (stays ? Math.min(stays.height, high) * 0.35 : high * 0.2);
+  return still(0, length, windows, share(begins, stays ? stays.from + high - stays.top + stays.scroll * 0.9 - begins : high * 0.75));
 }

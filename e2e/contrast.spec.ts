@@ -46,7 +46,6 @@ test.describe("Contrast, measured from the rendered page", () => {
       ...work.headed.towards.map(({ aim }) => aim.slice(0, 20)),
       ...Object.values(homeGlance.results).map((result) => result.slice(0, 20)),
       pathCopy.now.heading,
-      "Write it down first.",
     ];
     for (const text of targets) expect(measured, `"${text}" is measured`).toContain(normal(text));
     const ofTargets = readings.filter((reading) => targets.some((text) => normal(reading.text).includes(normal(text)) || normal(text).includes(normal(reading.text))));
@@ -68,5 +67,4 @@ test.describe("Contrast, measured from the rendered page", () => {
 });
 
 /** An indicator that changes nothing is invisible; one that does must contrast. */
-const weakRings = (readings: FocusReading[]) =>
-  readings.filter((reading) => reading.changed < minimumChanged || reading.contrasting < minimumShare);
+const weakRings = (readings: FocusReading[]) => readings.filter((reading) => reading.changed < minimumChanged || reading.contrasting < minimumShare);

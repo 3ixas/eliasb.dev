@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /*
  * Forced colours (docs/design/DESIGN.md, "Accessibility", R-29). The browser drops authored backgrounds and shadows, so
  * what is drawn with them needs its own rules: a crafted object keeps its drawing whole, and a control or a mark on the
- * page keeps an edge in the system's colours. Other surfaces hold their own marks in their specs (habits, off-the-clock,
+ * page keeps an edge in the system's colours. Other surfaces hold their own marks in their specs (headed, off-the-clock,
  * things-i-make, say-hello).
  */
 test.describe("Forced colours", () => {

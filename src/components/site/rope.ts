@@ -87,7 +87,8 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
     if (!rope || !state) return;
     const ask = asked();
     const dt = last ? Math.min(0.034, (now - last) / 1000) : 1 / 60;
-    state = reduced.matches ? settled(state, ask) : step(state, ask, dt);
+    // Gone by, it is finished in one draw: nothing goes on moving that can't be seen, under something else that is building.
+    state = reduced.matches || !near ? settled(state, ask) : step(state, ask, dt);
     draw();
     last = now;
     if (!resting(state, ask)) moving = requestAnimationFrame(frame);
@@ -191,8 +192,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
       const tall = stage.offsetHeight;
       // Beside the words, the window stands still while the rope is laid, for as long as the section has room.
       const room = section.offsetHeight - tall;
-      // Down the page it is laid a little under the middle of the window, where the reader is, all the way.
-      if (!across.matches) return { start: high * 0.46, length: tall };
+      if (rope?.shape.kind === "down") return rope.shape.range;
       return room > 1 ? { start: high * 0.54, length: high * 0.46 + room * 0.95 } : { start: high * 0.55, length: tall - high * 0.45 };
     },
     paint: (at) => {
@@ -217,7 +217,7 @@ export function hangRope({ section, stage, place }: { section: HTMLElement; stag
       near = entry.isIntersecting;
       go();
     },
-    { rootMargin: "50% 0px" },
+    { rootMargin: "0px 0px 50%" },
   );
   nearing.observe(stage);
   // The room changes with the light, all at once.

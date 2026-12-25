@@ -20,7 +20,7 @@ import { caseStudyCopy, caseStudySectionLabels } from "../src/content/stretch/ca
 import { answerSaid, caseStudyPictures, caseStudyStory } from "../src/content/stretch/case-study-pictures.ts";
 import { calculateUpfront } from "../src/content/stretch/threshold-calculator.ts";
 import { filmLine } from "../src/content/stretch/film-line.ts";
-import { habits, howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
+import { habits, howIWork } from "../src/content/stretch/how-i-work.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
 import { work } from "../src/content/stretch/work.ts";
 import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
@@ -218,23 +218,15 @@ export const copySurfaces = {
     ],
     files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx"],
   },
-  // Where I'm headed, and the four habits as notes on the pictures that prove them.
+  // Where I'm headed; the four habits are /index.md's alone.
   "Where I’m headed and the four habits": {
     on: true,
     modules: {
       headed: { heading: headed.heading, line: headed.line, intro: headed.intro, towards: headed.towards.map(({ aim, rest }) => `**${aim}**${rest}`) },
-      habits: habits.map(({ habit, note }) => [habit, note]),
-      pencil: howIWork.pencil.name,
     },
-    built: [
-      `${howIWork.prd.title}, ${shortPrdDate(caseStudies.threshold.prd.date)}`,
-      howIWork.pencil.said("{quote}", "{16 April 2026}"),
-    ],
     files: [
       "src/components/site/where-im-headed.tsx",
       "src/components/site/headed-scene.tsx",
-      "src/components/site/habit-notes.tsx",
-      "src/components/site/habit-pencil.tsx",
     ],
   },
   // Take D 6: the running photo and the week, the book and the film, this week in history and the GitHub year. The

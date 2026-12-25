@@ -40,7 +40,7 @@
     display: block;
     contain: layout style;
     margin-left: -0.04em;
-    font: 400 104px/0.92 var(--serif);
+    font: 400 80px/0.92 var(--serif);
     font-variant-numeric: lining-nums;
     letter-spacing: -0.045em;
   }
@@ -295,12 +295,12 @@
       font-size: clamp(30px, 2.5cqw, 36px);
     }
     .scarf__number {
-      font-size: clamp(112px, 10.6cqw, 152px);
+      font-size: clamp(88px, 7.6cqw, 112px);
     }
     /* Five figures keep clear of the day beside them, on the line four stand on. */
     .scarf__total[data-long] .scarf__number {
-      font-size: clamp(92px, 8.8cqw, 126px);
-      line-height: calc(0.92 * 152 / 126);
+      font-size: clamp(76px, 6.4cqw, 94px);
+      line-height: calc(0.92 * 112 / 94);
     }
     .scarf__making {
       position: absolute;

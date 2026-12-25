@@ -98,11 +98,11 @@ export function buildTags(row: HTMLElement, settled: (progress: number) => void)
     row,
     {
       tracks: tagTracks(),
-      // From the rail showing at the foot of the screen to the whole of it standing a little above the middle, or, where it
+      // From the rail showing at the foot of the screen to the whole of it standing well above the middle, or, where it
       // is nearly as tall as the screen, to its rail nearing the top: the stamp lands while all three tags are in view.
       range: () => {
         const start = row.offsetHeight * 0.1;
-        const whole = Math.min(window.innerHeight * 0.52 + row.offsetHeight / 2, window.innerHeight - RAIL_CLEAR);
+        const whole = Math.min(window.innerHeight * 0.62 + row.offsetHeight / 2, window.innerHeight - RAIL_CLEAR);
         return { start, length: whole - start };
       },
     },

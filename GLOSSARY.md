@@ -85,8 +85,8 @@ A slice of a product a visitor can use rather than read about, with the product'
 _Avoid_: Demo, widget, embed, interactive
 
 **How I work**:
-Elias's four habits: start from a real problem, write it down first, ship it so it's safe to undo, measure whether it works. They are not a section: Ship it, with the flag, sits beside BNP Paribas's **Object** on the homepage and Write it down beside Threshold's. The name stays in `/index.md`; the header link and the `#how-i-work` section are **Where I'm headed**.
-_Avoid_: Claims of users or impact, a section of habit cards
+Elias's four habits: start from a real problem, write it down first, ship it so it's safe to undo, measure whether it works. They are not a section and no page shows them as notes; each is told where it was done, as Write it down first is in Threshold's **Case study**. The name stays in `/index.md`; the header link and the `#how-i-work` section are **Where I'm headed**.
+_Avoid_: Claims of users or impact, a section of habit cards, a note beside an unrelated object
 
 **Work**:
 The first section after the opening: a staggered gallery of three **Objects**, BNP Paribas, Joveen and Optegra, each with its name, role and dates, one result and the link to its **Role story**. BNP Paribas is first and given the most room. Each carries its employer's slug as its id. Employment leads, so Work comes before **Things I make** ([#157](https://github.com/3ixas/eliasb.dev/issues/157)).

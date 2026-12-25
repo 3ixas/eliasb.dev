@@ -1,9 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const eclipse = (page: Page) => page.locator("[data-eclipse]");
-/** How far the icon has gone from sun (0) to moon (1), read from the rays it draws in. */
-const moon = (page: Page) =>
-  page.evaluate(() => 1 - Number(getComputedStyle(document.querySelector("[data-eclipse] .eclipse__rays")!).opacity));
+/** How far the page's own colours have gone from light (0) to dark (1). */
+const dark = (page: Page) => page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--dark")));
 const scheme = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
 const stored = (page: Page) => page.evaluate(() => localStorage.getItem("elias-theme"));
 const token = (page: Page, name: string) =>
@@ -83,17 +82,17 @@ test.describe("Lights and theme", () => {
   }
 
   for (const [device, expected, background] of [["dark", 1, "rgb(13, 13, 15)"], ["light", 0, "rgb(247, 247, 245)"]] as const) {
-    test(`with script off, a ${device} device still gets the ${device} page and its icon`, async ({ browser }) => {
+    test(`with script off, a ${device} device still gets the ${device} page`, async ({ browser }) => {
       const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: device });
       const page = await context.newPage();
       await page.goto("/");
-      expect(await moon(page)).toBe(expected);
+      expect(await dark(page)).toBe(expected);
       expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(background);
       await context.close();
     });
   }
 
-  // The icon is decided by CSS on the root, in the palette's order: a remembered choice, then the
+  // The theme is decided by CSS on the root, in the palette's order: a remembered choice, then the
   // applied theme, then the device setting alone. Each is read before script has set anything.
   for (const [name, device, root, expected] of [
     ["a remembered dark choice on a light device", "light", { "data-theme": "dark" }, 1],
@@ -102,7 +101,7 @@ test.describe("Lights and theme", () => {
     ["the device setting alone, dark", "dark", {}, 1],
     ["the device setting alone, light", "light", {}, 0],
   ] as const) {
-    test(`the icon is right at first paint from ${name}`, async ({ browser }) => {
+    test(`the theme is right at first paint from ${name}`, async ({ browser }) => {
       const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: device });
       const page = await context.newPage();
       await page.route("**/", async (route) => {
@@ -111,7 +110,7 @@ test.describe("Lights and theme", () => {
         await route.fulfill({ response, body: (await response.text()).replace(/<html\b/, `<html ${attributes}`) });
       });
       await page.goto("/");
-      expect(await moon(page)).toBe(expected);
+      expect(await dark(page)).toBe(expected);
       await context.close();
     });
   }
@@ -166,7 +165,7 @@ test.describe("Lights and theme", () => {
   test("the Eclipse is a quiet 44 px round button: no ground or outline at rest, cobalt on hover, a solid focus ring", async ({ page }) => {
     await page.goto("/");
     const box = (await eclipse(page).boundingBox())!;
-    expect([box.width, box.height]).toEqual([44, 44]);
+    expect([Math.round(box.width), Math.round(box.height)]).toEqual([44, 44]);
     await expect(eclipse(page)).toHaveCSS("border-top-left-radius", /^(50%|999px)$/);
     await expect(eclipse(page)).toHaveCSS("border-top-width", "0px");
     await expect(eclipse(page)).toHaveCSS("box-shadow", "none");
@@ -189,46 +188,6 @@ test.describe("Lights and theme", () => {
     await expect(eclipse(page)).toHaveCSS("outline-width", "2px");
     await expect(eclipse(page)).toHaveCSS("outline-offset", "3px");
     await expect(eclipse(page)).toHaveCSS("outline-color", cobalt);
-  });
-
-  test("the icon settles in 420 ms, and in 0 ms with reduced motion", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
-    await page.goto("/");
-    const durations = () =>
-      page.evaluate(() =>
-        [".eclipse__disc", ".eclipse__shadow", ".eclipse__rays"].map(
-          (selector) => getComputedStyle(document.querySelector(selector)!).transitionDuration.split(", ")[0],
-        ),
-      );
-    expect(await durations()).toEqual(["0.42s", "0.42s", "0.42s"]);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(await durations()).toEqual(["0s", "0s", "0s"]);
-  });
-
-  test("pressing it again part-way turns the icon back from where it is", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
-    await page.goto("/");
-    const path = await page.evaluate(() => {
-      const button = document.querySelector<HTMLButtonElement>("[data-eclipse]")!;
-      const disc = document.querySelector(".eclipse__disc")!;
-      const scale = () => new DOMMatrix(getComputedStyle(disc).transform).a;
-      const discTransitions = () =>
-        document.getAnimations().filter((animation) => (animation as CSSTransition).transitionProperty === "transform" && (animation.effect as KeyframeEffect).target === disc);
-      button.click();
-      // Fixed animation time, so a busy runner cannot miss the 420 ms.
-      for (const animation of discTransitions()) {
-        animation.pause();
-        animation.currentTime = 210;
-      }
-      const middle = scale();
-      button.click();
-      return { middle, reversed: scale() };
-    });
-    // Half-way is neither the sun (0.56) nor the moon (1): the spring is in flight.
-    expect(Math.abs(path.middle - 0.56)).toBeGreaterThan(0.1);
-    expect(Math.abs(path.middle - 1)).toBeGreaterThan(0.01);
-    // The reversal starts from there, not from either end.
-    expect(path.reversed).toBeCloseTo(path.middle, 1);
   });
 
   test("pressing it again part-way carries the turn on from where the icon has reached, not from its start", async ({ page }) => {

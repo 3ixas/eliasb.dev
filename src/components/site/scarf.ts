@@ -279,7 +279,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
         choose(under(first));
       }, HOLD.ms);
     },
-    true,
+    // Not passive, though it cancels nothing: see press.ts.
+    false,
   );
   on(
     "touchmove",

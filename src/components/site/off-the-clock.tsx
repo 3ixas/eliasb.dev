@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { GitHubCell } from "@/components/site/off-the-clock-cells";
 import { GitHubScarf } from "@/components/site/github-scarf";
 import { StillLife } from "@/components/site/still-life";
@@ -30,7 +31,17 @@ export async function OffTheClock({ year }: { year?: Year }) {
   return (
     <section id="off-the-clock" className="section" aria-labelledby="off-the-clock-heading">
       <div className="frame">
-        <StillLife heading={<SectionHeading id="off-the-clock-heading">{offTheClock.heading}</SectionHeading>} history={history} reading={reading} film={film} now={now} />
+        <StillLife
+          heading={
+            <SectionHeading id="off-the-clock-heading" mark={sectionMarks["off-the-clock"]}>
+              {offTheClock.heading}
+            </SectionHeading>
+          }
+          history={history}
+          reading={reading}
+          film={film}
+          now={now}
+        />
       </div>
       <GitHubScarf github={github} latest={latest} now={now} />
       <div className="frame">

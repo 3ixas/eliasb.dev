@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { BEAM_DOWN, pinning } from "@/components/site/still-life-build";
 import { useWeekday, weekSteps } from "@/components/site/training-week";
 import { stackArt as art } from "@/components/site/weight-stack-parts";
@@ -25,7 +25,17 @@ export type StackHand = { hold: () => void; letGo: () => void };
  *
  * Until it is live the pin stands where a line of script beside it put it before the first paint (still-life.tsx).
  */
-export function WeightStack({ ref, hand, now }: { ref: Ref<StackHandle>; hand: StackHand; now?: string }) {
+export function WeightStack({
+  ref,
+  heading,
+  hand,
+  now,
+}: {
+  ref: Ref<StackHandle>;
+  /** The section's, which on a phone stays over the stack while it is built. */ heading: ReactNode;
+  hand: StackHand;
+  now?: string;
+}) {
   const today = useWeekday(now);
   const [chosen, setChosen] = useState<number | null>(null);
   const [said, setSaid] = useState<number | null>(null);
@@ -174,14 +184,15 @@ export function WeightStack({ ref, hand, now }: { ref: Ref<StackHandle>; hand: S
   };
 
   return (
-    <>
-      <div className="still__workout" data-part="workout">
-        <h3 className="still__label">{says === null || says === today ? title : dayTitle(days[says].long)}</h3>
-        <p className="still__session" data-session="" data-turning={turning || undefined} suppressHydrationWarning>
-          {says === null ? "" : days[says].session}
-        </p>
-      </div>
-      <div className="stack__stay">
+    <div className="stack__stay">
+      <div className="stack__held">
+        {heading}
+        <div className="still__workout" data-part="workout">
+          <h3 className="still__label">{says === null || says === today ? title : dayTitle(days[says].long)}</h3>
+          <p className="still__session" data-session="" data-turning={turning || undefined} suppressHydrationWarning>
+            {says === null ? "" : days[says].session}
+          </p>
+        </div>
         <div ref={root} className="stack" data-day={day ?? undefined} suppressHydrationWarning>
           <div className="stack__base">{art.base}</div>
           <div className="stack__cable" data-part="beam">
@@ -237,6 +248,6 @@ export function WeightStack({ ref, hand, now }: { ref: Ref<StackHandle>; hand: S
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

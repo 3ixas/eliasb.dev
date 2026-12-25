@@ -65,8 +65,8 @@ export function buildLightbox(row: HTMLElement, box: HTMLElement, gate: Gate, se
         part("write", [{ at: 0.84, transform: "translateX(-100%)" }, { at: 0.91, transform: "translateX(0%)" }]),
         part("written", [{ at: 0.84, transform: "translateX(100%)" }, { at: 0.91, transform: "translateX(0%)" }]),
       ],
-      // From its top edge coming up at the foot of the screen to the box standing a little above the middle of it.
-      range: () => ({ start: 0, length: Math.max(window.innerHeight * 0.7, (window.innerHeight + box.offsetHeight) / 2 + 50) }),
+      // From its top edge coming up at the foot of the screen to the box standing well above the middle of it.
+      range: () => ({ start: 0, length: window.innerHeight * 0.64 + box.offsetHeight / 2 }),
     },
     settled,
   );

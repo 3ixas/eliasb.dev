@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/parts/section-heading";
+import { sectionMarks } from "@/components/parts/section-marks";
 import { HeadedScene } from "@/components/site/deferred-objects";
 import { work } from "@/content/stretch/work";
 
@@ -15,7 +16,16 @@ export type Point = { aim: string; rest: string };
 export function WhereImHeaded({ towards = work.headed.towards }: { /** The worst-case fixture passes its own. */ towards?: readonly Point[] }) {
   return (
     <section id="how-i-work" className="section headed" aria-labelledby="headed-heading">
-      <HeadedScene heading={<SectionHeading id="headed-heading">{heading}</SectionHeading>} line={line} intro={intro} towards={towards} />
+      <HeadedScene
+        heading={
+          <SectionHeading id="headed-heading" mark={sectionMarks["how-i-work"]}>
+            {heading}
+          </SectionHeading>
+        }
+        line={line}
+        intro={intro}
+        towards={towards}
+      />
     </section>
   );
 }

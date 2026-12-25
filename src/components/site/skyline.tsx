@@ -60,7 +60,7 @@ const FLOORS = [
   [1180, 1250, 184],
 ] as const;
 
-/** The lit windows, in three lots, so they come on a few at a time. */
+/** The lit windows, in three lots, so they come on a few at a time as the sun goes down. */
 const WINDOWS = [0, 1, 2].map((lot) => {
   const random = rng(40 + lot);
   let path = "";
@@ -70,7 +70,7 @@ const WINDOWS = [0, 1, 2].map((lot) => {
   return path;
 });
 
-/** London along the foot of every page (docs/design/DESIGN.md "The end of the page"): two depths of it, and its windows, lit in the dark. */
+/** London along the foot of every page (docs/design/DESIGN.md "The end of the page"): two depths of it, and its windows, lit after sunset. */
 export function Skyline() {
   return (
     <svg className="skyline" viewBox={`0 0 ${WIDE} ${HIGH}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">

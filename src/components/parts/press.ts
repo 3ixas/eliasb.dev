@@ -232,7 +232,9 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
   const hidden = () => document.hidden && letGo();
 
   const on: [string, EventListener, AddEventListenerOptions?][] = [
-    ["touchstart", touchStart as EventListener, { passive: Boolean(scroll) }],
+    // Never passive, even where it cancels nothing: Safari on iOS sends a passive touch as one that cannot be cancelled,
+    // which is how a touch it has already taken for a scroll reads, so nothing could be held.
+    ["touchstart", touchStart as EventListener, { passive: false }],
     ["touchmove", touchMove as EventListener, { passive: false }],
     ["touchend", touchEnd as EventListener],
     ["touchcancel", touchEnd as EventListener],

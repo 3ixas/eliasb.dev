@@ -150,22 +150,23 @@ const stayOf = (thing: HTMLElement) => {
 };
 
 /**
- * The scroll a thing builds over, in px from its top reaching the foot of the screen. A picture starts once a quarter of
- * it is on the screen and is whole as it stands in the middle, so all of its build is seen, however tall it is.
+ * The scroll a thing builds over, in px from its top reaching the foot of the screen. A picture starts as its
+ * first part comes into view and is whole once it stands well above the middle, so its build takes most of a screen of
+ * scroll and all of it is seen, however tall it is.
  */
 function rangeOf(thing: HTMLElement, kind: AssemblyKind) {
   const height = window.innerHeight;
   const tall = thing.offsetHeight;
   const stay = stayOf(thing);
   if (stay) {
-    const start = Math.min(tall, height) * 0.5;
+    const start = Math.min(tall, height) * 0.3;
     return { start, length: height - (parseFloat(getComputedStyle(thing).top) || 0) + (stay.offsetHeight - tall) * 0.92 - start };
   }
   // Whatever sits too near the page's end to get there finishes at the page's foot.
   const atFoot = thing.getBoundingClientRect().top - (document.documentElement.scrollHeight - height - window.scrollY) + 8;
   if (kind.picture) {
-    const start = Math.min(tall, height) * 0.25;
-    const whole = Math.min(height * 0.96, (height + tall) / 2 + height * 0.04, height - atFoot);
+    const start = Math.min(tall, height) * 0.1;
+    const whole = Math.min(height * 0.96, (height + tall) / 2 + height * 0.14, height - atFoot);
     return { start: Math.min(start, whole - 80), length: Math.max(80, whole - start) };
   }
   const start = height * 0.06;

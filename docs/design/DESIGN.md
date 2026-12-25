@@ -45,6 +45,7 @@ Every surface is judged against these six ([#585](https://github.com/3ixas/elias
 4. Harsh saturated colour, and dull colour.
 5. Coloured panels behind the work, and pills round every control.
 6. Any second takeover beside the path.
+7. Things too big. An object stays inside the text's column on a phone with the page showing round it, and type is no larger than it needs to lead: homepage headings 36 to 64 px, the GitHub year's figure 80 to 112 px, the address 52 px at most (Elias, 25 December 2026: "a lot of space to breathe").
 
 ## Hard gates
 
@@ -63,7 +64,7 @@ These hold whatever the design does, and a change that fails one is not finished
 
 ## Section headings
 
-A section opens with its `h2` in Newsreader. On the homepage it stands alone. A long-form page's chapter, the archive's title and Say hello on inner pages have a small drawing of their own beside it, and a cobalt line under the drawing marks the chapter being read. A heading assembles as it arrives. Notes under a heading appear only where the copy deck keeps them.
+A section opens with its `h2` in Newsreader. Every one has a small drawing of its own beside it, on every page, as the sign that a new part starts (Elias, 25 December 2026); the Résumé, a printed document, has none. A cobalt line under the drawing marks the chapter being read. A heading assembles as it arrives. Notes under a heading appear only where the copy deck keeps them.
 
 ## A subject
 
@@ -75,7 +76,6 @@ The block that holds one employer or project on the homepage and the archive, an
 | Back | On the homepage and the archive a press on the object turns it over to its **drawn back**, a drawing of what is under the subject: how it was built, or the result behind the result. A press on the back, or Escape, turns it round again. The back may hold figures the front does not |
 | Words | The name (`h3` in a section), the role and dates or a line, the one result to remember, and the link to its story |
 | Choice | What a visitor can work: Run again, New event, the room sizes, the focus slider, the flag. It starts on the object's left edge, 32 px under what it shows |
-| Habit | Two of the four habits sit beside the object that proves them: Ship it so it's safe to undo (with the flag) on BNP Paribas, Write it down first on Threshold |
 
 - **Figures are drawn in their own unit**, to scale, never as numeral cards. Both sides are named and the values written out. A replay that is slowed says so.
 - **"Illustrative"** marks a drawing whose numbers are not data. It is content, not helper text, and appears only where the copy deck puts it.
@@ -152,15 +152,15 @@ A laminated ID card on a woven two-ply lanyard from a metal clip. It is an objec
 - **A strap never crosses a word in the top bar.** On a phone every strap hangs at `--strap-x`, between the name and Work; that one measure is in `calm-ground.css`, and `not-found.spec.ts` checks the 404's.
 - **Handling**: the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. With a mouse, a press that moves takes hold. With a finger, a quick swipe up or down scrolls the page as it does anywhere; a finger that rests on the card for 170 ms, trembling or not, or sets off slowly or sideways, takes hold. At the very top of the page a pull down is always the pass's, as there is nothing above to scroll to. Held, the card follows, swinging and tugging on a spring. Pulled down past 0.3 of its width and let go, it switches the theme; pulled further, the clip gives, and the card can be carried and put down anywhere on the screen. It goes home on a tap of its lanyard, or by itself after 8 s. A press can never leave it stuck: every end of a hold goes through one release.
 - **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
-- **One input and spring module** drives the Staff pass and the Visitor pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. Both let a vertical swipe scroll (`touch-action: pan-y`), and so does Optegra's magnifying glass, which is held by the same rule (`HAND_HELD`). Whose a touch is, is settled by its first move: Safari on iOS asks once.
+- **One input and spring module** drives the Staff pass and the Visitor pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. Both let a vertical swipe scroll (`touch-action: pan-y`), and so does Optegra's magnifying glass, which is held by the same rule (`HAND_HELD`). Whose a touch is, is settled by its first move: Safari on iOS asks once, and only if the touch's `touchstart` met a listener that is not passive, so `press.ts` never registers a passive one (`e2e/support/finger.ts` plays Safari's rule).
 
 ## The header (every page)
 
 At the top of the page, and it scrolls away with it. The name in Newsreader 500 at 20 px, a link to the homepage; then Work, Things I make and Say hello (on a phone, Work and Say hello) in a navigation landmark. It needs no script. On an inner page the links go to the homepage's sections.
 
-**The end of every page** is London, where he is (`site-foot.tsx`). A skyline stands along the bottom edge, and over it the time there: "It's 14:05 here in London". It repeats nothing from the header.
+**The end of every page** is London as it is now (`site-foot.tsx`). A skyline stands along the bottom edge under a sky the colour of the hour there, from the real sunrise and sunset of the day (`london-sky.ts`, checked by `scripts/verify-london-sky.mjs`), with "It's 14:05 here in London" on it. Its windows come on at dusk. The sky never follows the theme, only the clock (Elias, 25 December 2026). It repeats nothing from the header.
 
-- **Eclipse**: a sun while light and a crescent moon while dark, with no ground at rest, hanging over the skyline where London's hour has it; it keeps its focus ring. Pressing it switches the theme, and in the dark the windows come on a few at a time. Pulling the pass down is a second way to switch.
+- **Eclipse**: the sun by day and a crescent moon by night, where London's hour has it in that sky: gold or pale whatever the theme, with no ground at rest, and it keeps its focus ring. Pressing it switches the theme and leaves the sky alone. Pulling the pass down is a second way to switch.
 - **Arrival on load**: only the pass moves, dropping onto its lanyard. The words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
@@ -281,7 +281,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 ## Motion
 
 - **Easings**: `--out: cubic-bezier(.22, 1, .36, 1)` for things that settle, `--spring: cubic-bezier(.3, 1.5, .4, 1)` for things that swing; the passes' handling uses the spring module (`components/site/spring.ts`, held by `verify:springs`).
-- **Scroll assembly**: each object comes together in its own way, driven by the scroll rather than a timer, and is whole near the middle of the screen (46% of its height at 390 px, 52% at 1440 px). Something with more to show than that stretch gives, such as the training week or Give AI work phases, stands still in view while it builds (`data-stay`), so nothing assembles off screen or in a rush. Headings, the rope, Off the clock and the archive's strand assemble too. What has assembled stays whole.
+- **Scroll assembly**: each object comes together in its own way, driven by the scroll rather than a timer, and spends the climb from its first edge showing to well above the middle of the screen on it. It starts as it comes into view and never waits and then rushes (Elias, 25 December 2026): the rope is capped at 0.4 of its build a second (`PACE`, rope-state.ts), however fast the page is flung. Something with more to show than that stretch gives, such as the training week or Give AI work phases, stands still in view while it builds (`data-stay`), with its section's heading over it, so nothing assembles off screen or in a rush. Headings, the rope, Off the clock and the archive's strand assemble too. What has assembled stays whole.
 - **Nothing is painted by the scroll**: what builds as the page moves may only move, turn, scale or fade. Each object whose stylesheet builds it from `--a` is posed once while the page is still, and what its parts do is played as native animations (`scroll-bake.ts`, on the assembly engine). A wipe comes in as a fade, a shadow keeps its resting shape, and a drawing whose shapes would move inside one `<svg>` is split into a drawing for each part, or rises whole. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near, which is just as the one before it leaves.
 - **The path** is the only thing that holds the screen (see "The path").
 - **An object** holds still once it is whole, until it is worked or turned over; the turn plays the subject's own reveal.

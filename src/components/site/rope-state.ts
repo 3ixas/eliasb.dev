@@ -15,6 +15,8 @@ export const ropeStart = (laid: number): RopeState => ({ laid, cords: [IN, IN, I
 
 /** How fast the lay catches up with the scroll, and a cord with the hand, per second. */
 const FOLLOWS = { lay: 11, hand: 20 } as const;
+/** The most of it laid in a second, however fast the page goes by: a flick is not a reason to miss it. */
+const PACE = 0.4;
 /** A cord's spring, out and back in: it goes out a little past and settles. */
 const SPRING = { out: { stiff: 120, damp: 17 }, in: { stiff: 95, damp: 14 } } as const;
 /** Under this much out, a cord is in: it may leave from somewhere else next time. */
@@ -42,10 +44,12 @@ function drawn(cord: Drawn, index: number, { out, held, leaves }: Asked, dt: num
   return { out: at, speed, at: mine?.at ?? cord.at ?? leaves(index), side: mine?.side ?? cord.side, hand };
 }
 
+const paced = (from: number, to: number, most: number) => Math.max(from - most, Math.min(from + most, to));
+
 /** The rope `dt` seconds on. */
 export function step(rope: RopeState, asked: Asked, dt: number): RopeState {
   return {
-    laid: toward(rope.laid, asked.laid, 1 - Math.exp(-dt * FOLLOWS.lay), 0.0004),
+    laid: paced(rope.laid, toward(rope.laid, asked.laid, 1 - Math.exp(-dt * FOLLOWS.lay), 0.0004), PACE * dt),
     cords: rope.cords.map((cord, index) => drawn(cord, index, asked, dt)),
   };
 }

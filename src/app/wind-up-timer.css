@@ -122,7 +122,7 @@
   /* On a phone it opens down the screen, which is the way there is room. */
   @media (max-width: 720px) {
     body .plate--f .plate__pic--crafted.plate__pic--flowtime {
-      --u: min(0.86px, 0.22vw, 0.132vh);
+      --u: min(0.74px, 0.19vw, 0.118vh);
       --stands-at: 54%;
       --below: 190px;
       --answers-wide: 100%;

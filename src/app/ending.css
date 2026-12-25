@@ -36,8 +36,8 @@
   /* ======== The address ======== */
 
   body .say-hello__address {
-    /* Its 25 letters are a little under 11.7 of its own size across. */
-    --whole: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter)) / 11.7);
+    /* Its 25 letters are a little under 11.7 of its own size across, so it stops a little short of the edge. */
+    --whole: min(52px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter)) / 12.6);
     position: relative;
     grid-area: auto / 1 / auto / -1;
     justify-self: start;
@@ -46,7 +46,7 @@
     padding: 0;
     background: none;
     color: var(--ink);
-    font: 400 clamp(24px, var(--whole), 68px) / 1.06 var(--serif);
+    font: 400 clamp(24px, var(--whole), 52px) / 1.06 var(--serif);
     letter-spacing: -0.034em;
     white-space: nowrap;
   }
@@ -211,7 +211,7 @@
       padding-top: 196px;
     }
     body .say-hello[data-pass=""] .say-hello__address {
-      --whole: min(68px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter) - var(--guest-in) - 264px - 48px) / 11.5);
+      --whole: min(52px, (min(100vw, var(--frame) + 2 * var(--gutter)) - 2 * var(--gutter) - var(--guest-in) - 264px - 48px) / 11.5);
     }
     body .say-hello[data-pass] {
       --guest-in: clamp(0px, (100vw - 760px) * 0.12, 64px);

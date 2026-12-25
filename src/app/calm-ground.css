@@ -72,16 +72,24 @@
 }
 
 @layer calm {
-  /* ---- The end of the page: London, its time, and the sun or the moon over it (site-foot.tsx) ---- */
+  /* ---- The end of the page: London, its time, and the sky it has at that hour, in either theme (site-foot.tsx). The
+     colours are the hour's (london-sky.ts), and the sky comes out of the page's own ground. ---- */
 
   .site-foot {
-    --city: light-dark(#cfccc3, #0a0a0c);
     margin-top: clamp(24px, 4vw, 56px);
     overflow: clip;
   }
   .site-foot__sky {
     position: relative;
-    height: clamp(264px, 20vw, 340px);
+    height: clamp(300px, 24vw, 380px);
+    background: linear-gradient(
+      in oklab,
+      transparent,
+      color-mix(in oklab, var(--sky-high) 45%, transparent) 9%,
+      color-mix(in oklab, var(--sky-high) 88%, transparent) 20%,
+      var(--sky-high) 30%,
+      var(--sky-low) 92%
+    );
   }
   .skyline {
     position: absolute;
@@ -90,7 +98,7 @@
     height: clamp(200px, 15vw, 270px);
   }
   .skyline__far {
-    fill: light-dark(#e0ddd6, #1f2026);
+    fill: var(--city-far);
   }
   .skyline__near {
     fill: var(--city);
@@ -107,21 +115,13 @@
   .skyline__near > :first-child {
     stroke: none;
   }
-  /* Night falls and the windows come on, a few at a time. */
+  /* The windows come on as the sun goes down, a few at a time. */
   .skyline__lit {
     fill: var(--sun);
-    opacity: calc(0.62 * var(--dark));
+    opacity: var(--lit);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .skyline__lit {
-      transition: opacity 0.5s 0.15s var(--out);
-    }
-    .skyline__lit + .skyline__lit {
-      transition-delay: 0.55s;
-    }
-    .skyline__lit + .skyline__lit + .skyline__lit {
-      transition-delay: 1s;
-    }
+  .skyline__lit + .skyline__lit {
+    opacity: calc(2 * var(--lit) - 0.75);
   }
   .site-foot__sky > .frame {
     position: relative;
@@ -131,23 +131,27 @@
    * The sun or the moon, where London's hour has it: over the roofs, highest at the middle of its time. Moved there by
    * `translate`, so that the hour arriving after the page shifts nothing in the layout.
    */
-  .site-foot .theme-control {
+  body .site-foot .theme-control.theme-control {
     position: absolute;
-    inset: 44px auto auto -7px;
-    translate: calc((100cqw - 30px) * var(--at)) calc(-176px * var(--at) * (1 - var(--at)));
+    inset: 92px auto auto -7px;
+    color: color-mix(in srgb, #f4efdc calc(var(--moon) * 100%), #ffd873);
+    translate: calc((100cqw - 30px) * var(--at)) calc(-240px * var(--at) * (1 - var(--at)));
   }
   .site-foot .theme-control svg {
+    /* A sun or a moon by the hour, where the drawing would go by the theme; its edge shows it on any sky. */
+    --dark: var(--moon);
     width: 30px;
     height: 30px;
+    filter: drop-shadow(0 0 0.7px #6b4600) drop-shadow(0 0 0.7px #6b4600);
   }
-  .site-foot__time {
+  body .site-foot .site-foot__time.site-foot__time {
     min-height: calc(2 * 24px + 20px);
     margin-block: 0;
     padding-block: 24px;
     background: var(--city);
     box-shadow: 0 0 0 100vmax var(--city);
     clip-path: inset(0 -100vmax);
-    color: var(--ink);
+    color: #fff;
     font: 500 var(--type-ui) / 20px var(--sans);
   }
 
@@ -457,15 +461,16 @@
   [data-home] {
     --heading-gap: clamp(28px, 4.4vw, 64px);
   }
-  /* The homepage, large (#656): its sections' titles stand alone at the page's largest step, and a subject's name leads its row. */
+  /* The homepage, large (#656): its sections' titles stand at the page's largest step, each beside its mark, and a subject's name leads its row. */
   body [data-home] .section-heading {
-    font-size: clamp(44px, 5.8vw, 84px);
+    font-size: clamp(36px, 4.4vw, 64px);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.018em;
   }
   body [data-home] .section-heading__mark {
-    display: none;
+    width: clamp(40px, 4vw, 56px);
+    height: clamp(30px, 3vw, 42px);
   }
   body [data-home] .gallery .plate .plate__name {
     font-size: clamp(30px, 3.1vw, 44px);

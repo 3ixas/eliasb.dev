@@ -4,7 +4,8 @@
  * along the rope's centre line; a cord winds round it once every `lay`. Lengths are CSS px from the canvas's top left.
  *
  * Wide, the cords run in from the right, ends first, and the lay comes back along them towards the words. On a phone the
- * rope runs down beside the words, each part gives it a cord, and the lay follows the reader down.
+ * rope runs down beside the words: each part's cord runs in from the right as its words come up the window, and the three
+ * are laid a little way behind their ends, down past the reader.
  */
 
 type Point = readonly [number, number];
@@ -14,12 +15,12 @@ export type Row = { top: number; bottom: number; mid: number };
 export type Room = { wide: number; high: number; tall: number; left: number; right: number; rows: readonly Row[] };
 /** A cord drawn out of the lay: how far (0 to 1, a little past as it springs), where along the rope, and by what. */
 export type Pulled = { out: number; at: number; side: number; hand: Point };
-/** How far the rope is laid: the lay has reached `front`, and wide, each cord has still `come` px to run in. */
-export type Laid = { front: number; come: readonly number[] };
+/** How far the rope is laid: the lay has reached `front`; wide, each cord has still `come` px to run in, and down, its other end has reached `tip`. */
+export type Laid = { front: number; come: readonly number[]; tip: number };
 
 type Line = { at: (s: number) => void; length: number };
 type Wide = { kind: "wide"; ends: readonly Point[]; rest: number; /** The words' right edge. */ words: number };
-type Down = { kind: "down"; gives: readonly { line: Line; s: number }[]; turn: number; start: number; off: number; /** Where the first two are a quarter turn into their lay. */ first: number };
+type Down = { kind: "down"; gives: readonly { line: Line; s: number }[]; turn: number; start: number; off: number; /** Where the first two are a quarter turn into their lay. */ first: number; /** The scroll it is laid over, from the section's top reaching the window's foot, and where the cords' ends are along it, as places in the build. */ range: { start: number; length: number }; tips: readonly Point[] };
 export type Rope = { r: number; lay: number; line: Line; width: number; height: number; step: number; spots: readonly number[]; shape: Wide | Down };
 
 const TAU = Math.PI * 2;
@@ -35,6 +36,8 @@ export const vertices = () => new Float32Array(CORDS.length * MOST * 2 * STRIDE)
 export const YARNS = 12;
 const STEEP = 0.64;
 const APART = 1.155;
+/** How far behind the cords' ends they are laid, down the page, in cord radii. */
+const LOOSE = 9;
 /** A lay's length, in cord radii. */
 const LAY = 13.4;
 /** The tightest a cord ever bends, as the radius of its middle line, in cord radii. Under one it would fold over itself. */
@@ -121,7 +124,7 @@ export function ropeAcross({ wide, high, tall, left, right, rows }: Room): Rope 
 }
 
 /** Down the left of the words: each part gives its cord from the right, and the rope runs off the right edge below them. */
-export function ropeDown({ wide, tall, left, right: edge, rows }: Room): Rope {
+export function ropeDown({ wide, high, tall, left, right: edge, rows }: Room): Rope {
   const u = wide > 720 ? 1.4 : 1;
   const r = 14 * u;
   const x = left + 26 * u;
@@ -142,6 +145,17 @@ export function ropeDown({ wide, tall, left, right: edge, rows }: Room): Rope {
   const [, second, third] = cords.map(({ s }) => s + r * 2.2);
   const gap = third - second;
   const lay = gap / (Math.max(0, Math.ceil(gap / (LAY * r) - 1)) + 5 / 6);
+  // The ends come in with the first cord's words at the foot of the window, go down it a little slower than the page goes
+  // up, and are off its side as the foot of the rope nears the top.
+  const begins = high * 0.1 + gives[0];
+  const length = high * 0.8 + foot - begins;
+  const when = (up: number, y: number) => (high * up + y - begins) / length;
+  const tips: Point[] = [
+    [0, -cords[0].line.length],
+    [when(0.36, gives[0] + round), 0],
+    [when(0.52, turn), turn - gives[0] - round],
+    [1, centre.length + 60 + r * LOOSE],
+  ];
   return {
     r,
     lay,
@@ -150,7 +164,7 @@ export function ropeDown({ wide, tall, left, right: edge, rows }: Room): Rope {
     height: tall,
     step: Math.max(0.186 * r, (centre.length + cords[0].line.length) / (MOST - 8)),
     spots: cords.map(({ s }) => s + r * 11),
-    shape: { kind: "down", gives: cords, turn, start: gives[0] + round, off: (-TAU * second) / lay, first: second + lay / 4 },
+    shape: { kind: "down", gives: cords, turn, start: gives[0] + round, off: (-TAU * second) / lay, first: second + lay / 4, range: { start: begins, length }, tips },
   };
 }
 
@@ -162,17 +176,17 @@ const LAYS = [0.3, 1] as const;
 
 /** The rope at a place in the build, 0 to 1. The lay slows as it nears home. */
 export function laid(rope: Rope, progress: number): Laid {
-  const { line: centre, shape, height } = rope;
+  const { line: centre, shape } = rope;
   const all = centre.length;
   if (shape.kind === "wide") {
     const t = span(progress, ...LAYS);
-    return { front: lerp(all + 260, shape.rest, t * (1.35 - 0.35 * t)), come: COMES.map(([from, to]) => (1 - span(progress, from, to)) ** 2.2 * (all + 40)) };
+    return { front: lerp(all + 260, shape.rest, t * (1.35 - 0.35 * t)), come: COMES.map(([from, to]) => (1 - span(progress, from, to)) ** 2.2 * (all + 40)), tip: all };
   }
-  const y = progress * height;
-  const past = y - shape.turn;
-  const front = past > 0 ? shape.turn - shape.start + (past * (all + 60 - shape.turn + shape.start)) / (120 * (rope.r / 14)) : y - shape.start;
+  const next = Math.max(1, shape.tips.findIndex(([at]) => clamp(progress) <= at));
+  const [[from, was], [to, then]] = [shape.tips[next - 1], shape.tips[next]];
+  const tip = lerp(was, then, span(progress, from, to));
   // The second always comes in behind the first and out at its side: lying straight over it, it would cut through it.
-  return { front: Math.max(shape.first, front), come: [0, 0, 0] };
+  return { front: Math.max(shape.first, tip - rope.r * LOOSE), come: [0, 0, 0], tip };
 }
 
 /** How a cord stands round the rope's middle, as an angle, before it is wound. */
@@ -252,7 +266,7 @@ function placeDown(rope: Rope, shape: Down, k: number, s: number, front: number)
   const turned = loose > 0 ? front + 1.2 * r * (1 - Math.exp(-loose / (1.2 * r))) : s;
   here.angle = stands(rope, k) + (TAU * turned) / rope.lay + (k === 1 ? (TAU / 6) * (1 - third) : 0);
   // Loose, the third lies under the other two here as well, so it comes in behind them however they have turned.
-  here.under = (1 - here.wound) * reach * 0.9 + (k === 2 ? open * r * 2.4 * (1 + Math.cos(here.angle)) : 0);
+  here.under = (1 - here.wound) * reach * (k === 2 ? 1.05 : 0.9) + (k === 2 ? open * r * 2.4 * (1 + Math.cos(here.angle)) : 0);
 }
 
 /** How a drawn-out cord, and the two easing apart round where it was, move this point: by how much, and how near it stays. */
@@ -336,15 +350,18 @@ function soften(points: Float32Array, count: number, least: number) {
 }
 
 /** Works out where cord `k` lies. */
-export function lie(rope: Rope, k: number, { front, come }: Laid, pulled: readonly Pulled[], into: Cord) {
+export function lie(rope: Rope, k: number, { front, come, tip }: Laid, pulled: readonly Pulled[], into: Cord) {
   const { r, line: centre, shape, step } = rope;
   const { points } = into;
   const give = shape.kind === "down" ? shape.gives[k] : null;
   const from = give ? give.s - give.line.length : come[k];
-  const count = Math.min(MOST, Math.floor((centre.length - from) / step) + 1);
+  const to = Math.min(tip, centre.length);
+  const count = Math.min(MOST, Math.ceil((to - from) / step) + 1);
+  // Shared out evenly, so its far end is where it should be to the pixel.
+  const apart = (to - from) / (count - 1);
   into.count = count < 4 ? 0 : count;
   for (let j = 0; j < into.count; j++) {
-    const s = from + j * step;
+    const s = from + j * apart;
     const own = give ? s - give.s : 0;
     if (give && own < 0) give.line.at(give.line.length + own);
     else centre.at(s);
@@ -418,7 +435,8 @@ export function write(rope: Rope, k: number, { front, come }: Laid, { points, s,
       into[v + 11] = points[o + 6];
       into[v + 12] = points[o + 7];
       into[v + 13] = points[o + 8];
-      into[v + 14] = lengths[j];
+      // Down the page a cord has two ends to be seen, until the far one is off the window.
+      into[v + 14] = across ? lengths[j] : Math.min(lengths[j], all - lengths[j]);
       into[v + 15] = along + 3000;
     }
   }

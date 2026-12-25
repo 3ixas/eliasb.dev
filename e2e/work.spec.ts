@@ -8,6 +8,7 @@ import { simulationCopy } from "../src/content/stretch/simulation-copy";
 import { passRecords } from "../src/content/stretch/staff-pass";
 import { workObjects } from "../src/content/stretch/work-picture-facts";
 import { storyLink, workPictures } from "../src/content/stretch/work-pictures";
+import { asOnAnIphone, finger } from "./support/finger";
 import { failingContrast } from "./support/rendered-contrast";
 import { hydrated, turned } from "./support/plates";
 
@@ -116,10 +117,10 @@ test.describe("Work with motion", () => {
         plate(page, slug)
           .locator(".plate__pic")
           .evaluate((element, share) => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY - innerHeight * share, behavior: "instant" }), share);
-      // Its top at the foot of the screen, then a tenth of a screen at a time until half a screen of it is left.
+      // Its top at the foot of the screen, then a tenth of a screen at a time until its foot is four tenths of the way down.
       const last = await plate(page, slug)
         .locator(".plate__pic")
-        .evaluate((element) => 0.5 - element.getBoundingClientRect().height / innerHeight);
+        .evaluate((element) => 0.4 - element.getBoundingClientRect().height / innerHeight);
       await at(0.98);
       await expect.poll(built, { message: `${slug}, coming in` }).toBeLessThan(0.2);
       for (let share = 0.9; share > last && (await built()) < 1; share -= 0.1) {
@@ -131,5 +132,28 @@ test.describe("Work with motion", () => {
       await at(0.98);
       await expect.poll(built, { message: `${slug}, going back` }).toBeLessThan(0.2);
     }
+  });
+});
+
+test.describe("Optegra's lens under a finger", () => {
+  test.use({ hasTouch: true });
+
+  test("held, it is picked up and goes with the finger, on an iPhone too", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Touches are driven through Chromium's protocol");
+    await asOnAnIphone(page);
+    await page.goto("/");
+    await live(page);
+    const lens = plate(page, "optegra").locator(".tl__grip").first();
+    await lens.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const place = async () => (await lens.boundingBox())!;
+    const box = await place();
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const touch = await finger(page);
+    await touch.down(at);
+    await page.waitForTimeout(400);
+    await touch.move(at, 24, -40);
+    await expect.poll(async () => Math.hypot((await place()).x - box.x, (await place()).y - box.y)).toBeGreaterThan(15);
+    await touch.up();
   });
 });

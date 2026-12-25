@@ -4,8 +4,8 @@
  * down from script (still-life-build.ts). One unit of it is --u, and the words on the ground never go under 13 px.
  *
  * From 1000 px it is one line of things, 1216 by 850 units, and the window stands still while they are set down. From
- * 721 px it is 800 units wide on two lines, and on a phone 372, the stack and then the rest in pairs. The objects keep their own
- * colours in the dark, where the floor takes a little light under them.
+ * 721 px it is 800 units wide on two lines, and on a phone 372, never wider than the words of the page: the stack, smaller
+ * again, under the section's heading, and then the rest in pairs. The objects keep their own colours in the dark, where the floor takes a little light under them.
  */
 
 @layer site {
@@ -27,7 +27,7 @@
 
 @layer site {
   .still {
-    --u: min(1.25px, calc((100vw - 12px) / 372));
+    --u: min(1.25px, calc((100vw - 2 * var(--gutter)) / 372));
     --lean-ticket: 6deg;
     --lean-print: -4.5deg;
   }
@@ -38,7 +38,7 @@
   .still__scene {
     position: relative;
   }
-  :is(.still__item, .stack__stay) {
+  :is(.still__item, .stack__stay, .stack__held) {
     display: contents;
   }
   .still__paints {
@@ -1001,21 +1001,28 @@
     visibility: visible;
   }
 
-  /* ======== A phone: the stack the width of the window, then the rest in pairs, each pair on its own line ======== */
+  /* ======== A phone: the heading, what today is and the stack in one view, then the rest in pairs, each on its own line ======== */
 
   @media (max-width: 720px) {
     .still {
-      /* The page's own left edge, from the scene's, which is 6 px from the window's. */
-      --edge: max(calc(14 * var(--u)), calc(var(--gutter) - 6px));
-    }
-    .still__workout {
-      grid-area: workout / 1 / auto / -1;
-      margin-left: var(--edge);
+      /* The heights of the heading's line and today's, and the stack's own unit: all three fit the window together. */
+      --title: 56px;
+      --says: 88px;
+      --stack-u: min(calc(0.8 * var(--u)), calc((100svh - var(--title) - var(--says) - 32px) / 560));
+      --stack-high: calc(560 * var(--stack-u));
+      --hold: max(12px, calc((100svh - var(--title) - var(--says) - var(--stack-high)) / 2));
     }
     .stack__stay {
       display: block;
       grid-area: stack / 1 / auto / -1;
-      padding-top: calc(8 * var(--u));
+    }
+    .stack__held {
+      display: grid;
+      grid-template-rows: var(--title) var(--says) auto;
+      align-items: start;
+    }
+    .stack {
+      --u: var(--stack-u);
     }
     /* Both of a pair stand on the foot of their row. */
     .still__item :is(.still__thing, .still__shade) {
@@ -1046,7 +1053,7 @@
     [data-item="book"] > .still__words {
       grid-area: read / 1 / auto / -1;
       max-width: calc(340 * var(--u));
-      margin: calc(24 * var(--u)) 0 0 var(--edge);
+      margin: calc(24 * var(--u)) 0 0;
     }
     .still__thing[data-thing="calendar"] {
       margin: calc(62 * var(--u)) 0 0 calc(104 * var(--u));
@@ -1070,7 +1077,6 @@
     }
     [data-item="ticket"] > .still__words {
       grid-column: 1;
-      margin-left: var(--edge);
     }
     [data-item="calendar"] > .still__words {
       grid-column: 2;
@@ -1088,25 +1094,28 @@
 
 @layer calm {
   @media (max-width: 720px) {
-    .still__scene {
+    .still__stage {
       display: grid;
-      grid-template: [workout] auto [stack] auto [first] auto [read] auto [second] auto [seen] auto / calc(204 * var(--u)) calc(168 * var(--u));
+      grid-template: [stack] auto [first] auto [read] auto [second] auto [seen] auto / calc(204 * var(--u)) calc(168 * var(--u));
       width: calc(372 * var(--u));
-      margin: -2px calc((100% - 372 * var(--u)) / 2) 0;
+      margin-inline: auto;
+    }
+    .still__scene {
+      display: contents;
     }
   }
 }
 
 @layer site {
-  /* A phone's window stands still under the stack while it is built, so its plates are seen going on. */
+  /* A phone's window stands still while the stack is built, with the heading and what today is over it. */
   @media screen and (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .stack {
+    .stack__held {
       position: sticky;
-      top: max(8px, calc((100svh - 560 * var(--u)) / 2));
+      top: var(--hold);
     }
     .stack__stay::after {
       display: block;
-      height: 70svh;
+      height: 130svh;
       content: "";
     }
   }
@@ -1118,7 +1127,6 @@
     }
     [data-item="calendar"] > .still__words.still__words {
       grid-area: auto / 1 / auto / -1;
-      margin-left: var(--edge);
     }
   }
 
@@ -1130,6 +1138,7 @@
       --lean-print: 4.5deg;
       /* A tablet: the stack, the print and the calendar on one line, the book and the ticket on the next with their words beside them. */
       --u: calc((100vw - 2 * var(--gutter)) / 800);
+      --title: calc(48px + var(--heading-gap));
     }
     .stack,
     .still__workout,
@@ -1216,8 +1225,18 @@
 }
 
 @layer calm {
+  /* Built with the stack, so it stands among the things, whose words keep their own colours; a title is ink. */
+  body .still .section-heading {
+    color: var(--ink);
+  }
   @media (min-width: 721px) {
+    .still .section-heading {
+      position: absolute;
+      top: calc(-1 * var(--title));
+      left: 0;
+    }
     .still__scene {
+      margin-top: var(--title);
       width: calc(800 * var(--u));
       height: calc(1086 * var(--u));
     }
@@ -1336,17 +1355,13 @@
     .still__stage {
       height: var(--stage);
     }
-    .still__stage > .section-heading {
-      position: absolute;
-      top: calc((var(--stage) - 850 * var(--u)) / 2 + 46 * var(--u));
-      left: calc(50% - 608 * var(--u));
-    }
-    /* As large as the page's other titles, and clear above the pulley the weights are lifted on. */
-    body [data-home] .still__stage > .section-heading {
-      top: calc((var(--stage) - 850 * var(--u)) / 2 + 4 * var(--u));
+    /* Clear above the pulley the weights are lifted on. */
+    .still .section-heading {
+      top: calc(4 * var(--u));
     }
     .still__scene {
       position: absolute;
+      margin-top: 0;
       top: calc((var(--stage) - 850 * var(--u)) / 2);
       left: calc(50% - 608 * var(--u));
       width: calc(1216 * var(--u));

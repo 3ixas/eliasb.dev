@@ -57,7 +57,7 @@ From the Take D deck ("Opening"). The Staff pass prints who and when only ([#493
 
 ## Work
 
-From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). The flag sits on BNP Paribas’s picture and the Measure habit on Optegra’s; both are listed under “Where I’m headed and the four habits”.
+From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, each with a drawn back behind its object. Work has no subheading. The screenshots’ descriptions are their Role stories’ (under Role stories). 
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ From the Take D deck ("Work"): three pictures, BNP Paribas, Joveen and Optegra, 
 
 ## Things I make
 
-From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)). The pencil on “Write it down first.” is listed under “Where I’m headed and the four habits”.
+From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pictures, each doing what the product does, with a drawn back behind its object and its working control beside it; then the other projects as rows, newest first, and the archive link. The section has no note under its heading. Connect Four is left out ([#106](https://github.com/3ixas/eliasb.dev/issues/106)).
 
 | Where | Kind | Copy |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ The projects’ own outcomes, types and years (`projects.ts`), which the inner p
 
 ## Where I’m headed and the four habits
 
-From the Take D deck ("Where I’m headed and the four habits"): the section is Where I’m headed alone, keeping the `#how-i-work` anchor. The four habits sit as notes on the pictures that prove them: Ship it on BNP Paribas, Measure on Optegra, and Start and Write it down on Threshold. `/index.md` keeps them under “How I work” with their live proofs (Machine surfaces).
+From the Take D deck ("Where I’m headed and the four habits"): the section is Where I’m headed alone, keeping the `#how-i-work` anchor. No page shows the four habits as notes: the last, Write it down first on Threshold, came off the homepage on 25 December 2026, as it belonged to nothing around it, and Threshold’s case study tells it under “On paper”. `/index.md` keeps the four, “Start from a real problem.”, “Write it down first.”, “Ship it so it’s safe to undo.” and “Measure whether it works.”, under “How I work” with their live proofs (Machine surfaces).
 
 ### Where I’m headed
 
@@ -194,17 +194,6 @@ From the Take D deck ("Where I’m headed and the four habits"): the section is 
 | Line | Shown | I want to understand software all the way down, and build great things with it. |
 | Over the three points | Shown | What I’m working towards: |
 | The three points; the bold words of each are a button that draws its cord out of the rope | Shown | **Knowing how computers, networks and databases work** underneath · **Designing whole systems**, and finding the real cause when one breaks · **Building products people would miss** |
-
-### The four habits
-
-| Where | Kind | Copy |
-| --- | --- | --- |
-| On BNP Paribas | Shown | Ship it so it’s safe to undo. · Taking a stale data dependency out of live pricing, I put the new path behind a feature flag that defaults to off, with caching and an end-to-end test nobody had asked for. |
-| On Optegra (D5) | Shown | Measure whether it works. · I learned this in marketing. Split tests and analytics dashboards showed which changes brought in consultations and guided what the engineers built next. |
-| On Threshold | Shown | Start from a real problem. · Threshold started because my friends had no clear idea what renting would cost by area. · Write it down first. · Before I build, I write down the problem, who it’s for, and what’s out of scope. |
-| The pencil, a find that writes out the first line of Threshold’s PRD (S5) | Name | What I wrote down first for Threshold |
-| Under what the pencil writes, the PRD link (its arrow drawn) | Shown | Threshold’s PRD, {16 Apr 2026} |
-| The pencil, pressed | Announced | {the PRD’s first line} Threshold’s PRD, {16 April 2026} |
 
 ## Off the clock
 
