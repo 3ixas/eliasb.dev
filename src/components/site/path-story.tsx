@@ -139,12 +139,16 @@ export function PathStory() {
 
     /** Stands the names over the whole line, on a page that does not hold. */
     const nameWhole = (shot: Shot) => {
+      const starts = marks.map((_, k) => shot.place(copy.marks[k].at, placeOf(pathLines[k ? 1 : 0], copy.marks[k].at)));
       marks.forEach((mark, k) => {
-        const line = pathLines[k ? 1 : 0];
-        const from = shot.place(copy.marks[k].at, placeOf(line, copy.marks[k].at));
+        const from = starts[k];
+        // A name keeps clear of the next one's stem and of the page's edge; its own stem stays on its date.
+        const next = starts[k + 1]?.x ?? shot.W;
+        const x = Math.min(from.x, next - laid.marks[k] - 8);
         // The last stands over the bundle, which is wide by then.
         const lift = LIFTS[k][shot.tall ? 0 : 1] + (k === LIFTS.length - 1 ? width(50) * shot.apart * from.scale * 0.3 : 0);
-        mark.style.transform = shift(Math.min(from.x, shot.W - laid.marks[k] - 8), from.y - lift - 20);
+        mark.style.transform = shift(x, from.y - lift - 20);
+        mark.style.setProperty("--stem-at", `${(from.x - x).toFixed(1)}px`);
         mark.style.setProperty("--stem", `${(lift - 7).toFixed(1)}px`);
       });
     };

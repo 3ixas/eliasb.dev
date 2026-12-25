@@ -7,10 +7,9 @@ import { Turnable } from "@/components/parts/turnable";
 import { homeGlance } from "@/content/stretch/glance";
 import { objectNames } from "@/content/stretch/finds";
 import { BnpEngine, RunAgain } from "@/components/site/bnp-engine";
-import { PlotterBack, PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
-import { FilmCurl, FilmTape, GlassWords, LightboxBack, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
-import { Lightbox, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
-import { GLASS, LEVER, lensArt, PhotoPrintBack } from "@/components/site/trial-lens-parts";
+import { PlotterBack, PlotterDefs } from "@/components/site/plotter-parts";
+import { Lightbox, LightboxBack, PhotoPrintBack, PlotterSheet, TrialLens } from "@/components/site/deferred-objects";
+import { GLASS, LEVER } from "@/components/site/trial-lens-parts";
 import { ShipNote } from "@/components/site/habit-notes";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
@@ -74,7 +73,7 @@ function BnpPlate() {
           under="bnp"
           names={objectNames(workObjects["bnp-paribas"].subject)}
           ms={1150}
-          front={<PlotterSheet description={bnp.simulation.description} art={sheetArt} />}
+          front={<PlotterSheet description={bnp.simulation.description} />}
           between={
             <div className="sheet__again" data-part="ride">
               <RunAgain />
@@ -98,18 +97,6 @@ function BnpPlate() {
 
 /* ---- Joveen ---- */
 
-/** The lightbox's parts, drawn here so its script carries none of them. */
-const lightboxArt = {
-  defs: <LightboxDefs />,
-  cord: <LightboxCord />,
-  frame: <LightboxFrame />,
-  words: <GlassWords />,
-  curl: <FilmCurl />,
-  tape: <FilmTape />,
-  ring: <PencilRing />,
-  written: <TapeWords />,
-};
-
 function JoveenPlate() {
   const [desktop] = screens(joveen.slug);
   const { filmstrip } = joveen;
@@ -120,7 +107,7 @@ function JoveenPlate() {
         under="joveen"
         names={objectNames(workObjects.joveen.subject)}
         ms={1000}
-        front={desktop && <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop.src} art={lightboxArt} />}
+        front={desktop && <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop.src} />}
         back={<LightboxBack />}
       />
       <div className="plate__text" data-asm="0.55">
@@ -158,7 +145,7 @@ function OptegraPlate() {
         under="optegra"
         names={objectNames(workObjects.optegra.subject)}
         ms={1300}
-        front={home && <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} art={lensArt} />}
+        front={home && <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} />}
         back={<PhotoPrintBack />}
       />
     </article>

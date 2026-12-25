@@ -215,7 +215,9 @@ export const strayEdges = (page: Page) =>
   page.evaluate(() => {
     const phone = innerWidth < 600;
     const edges = new Map<number, string>();
-    for (const element of document.querySelectorAll<HTMLElement>("main :is(h1, .section-heading, .essay__lead, .essay__prose > p, .story-open__lede, .story-open__meta)")) {
+    for (const element of document.querySelectorAll<HTMLElement>(
+      "main :is(h1, .section-heading, .essay__lead, .essay__prose > p, .story-open__lede, .story-open__meta, .essay__decision > .essay__words)",
+    )) {
       if (!element.checkVisibility({ visibilityProperty: true }) || element.closest("figure")) continue;
       const left = Math.round(element.getBoundingClientRect().left * 10) / 10;
       if (!edges.has(left)) edges.set(left, element.textContent!.trim().replace(/\s+/g, " ").slice(0, 30));

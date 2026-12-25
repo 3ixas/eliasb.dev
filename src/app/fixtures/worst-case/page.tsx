@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/pass.css";
 import "@/app/home.css";
+import "@/app/price-line.css";
 import "@/app/story.css";
 import "@/app/role-story.css";
 import "@/app/case-study.css";

@@ -86,7 +86,7 @@
     content: "";
     position: absolute;
     top: 22px;
-    left: 0;
+    left: var(--stem-at, 0);
     width: 1px;
     height: var(--stem);
     background: var(--path-soft);

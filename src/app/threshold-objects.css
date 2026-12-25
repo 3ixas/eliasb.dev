@@ -608,6 +608,10 @@
     grid-column: 4 / 12;
     padding-top: 40px;
   }
+  /* The folder never drifts over its caption, and its shadow falls to here: no ground of the caption's own to cut it. */
+  [data-case-study="threshold"] .scene--link > figcaption {
+    background: none;
+  }
   [data-case-study="threshold"] .scene--link .field {
     position: relative;
     /* The tab and the print stand out of the folder's top. */

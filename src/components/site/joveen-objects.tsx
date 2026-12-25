@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Lightbox } from "@/components/site/deferred-objects";
-import { FilmCurl, FilmTape, GlassWords, LightboxCord, LightboxDefs, LightboxFrame, PencilRing, TapeWords } from "@/components/site/lightbox-parts";
 import { PlotterDefs } from "@/components/site/plotter-parts";
 import { CabinetsAgain, CatalogueAgain, CutawayAgain, DevicesAgain, ProofsAgain, RulesAgain, TallyAgain } from "@/components/site/story-deferred";
 import { roleStories } from "@/content/stretch/role-stories";
@@ -41,24 +40,13 @@ const fromHundred = (() => {
 
 /* ---- The opening: the homepage's lightbox, whole ---- */
 
-const lightboxArt = {
-  defs: <LightboxDefs />,
-  cord: <LightboxCord />,
-  frame: <LightboxFrame />,
-  words: <GlassWords />,
-  curl: <FilmCurl />,
-  tape: <FilmTape />,
-  ring: <PencilRing />,
-  written: <TapeWords />,
-};
-
 /** The opening's lightbox: the homepage's own, the films running in as it does there, with its switch. */
 export function StoryLightbox() {
   const { filmstrip } = workPictures.joveen;
   return (
     <div className="story-lb" data-engine="" data-picture="">
       <PlotterDefs />
-      <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop} art={lightboxArt} />
+      <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop} />
     </div>
   );
 }

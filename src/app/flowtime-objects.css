@@ -445,8 +445,12 @@
       padding: 0 5px;
       font-size: 13px;
     }
+    /* The sheet stands just past the drawer's edge, so its heading is read whole. */
     [data-case-study="flowtime"] .fsx__csv {
-      width: 30%;
+      right: -2%;
+      width: 25%;
+      padding: 14px 10px;
+      transform: translateX(calc((1 - var(--lean)) * 80px)) rotate(calc(3deg + (1 - var(--lean)) * 20deg));
     }
     [data-case-study="flowtime"] .ft-card {
       width: 100%;

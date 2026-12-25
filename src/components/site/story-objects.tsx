@@ -2,7 +2,7 @@ import { DotLine } from "@/components/parts/dot-line";
 import { RunAgain, BnpEngine } from "@/components/site/bnp-engine";
 import { PlotterSheet } from "@/components/site/deferred-objects";
 import { FlagSwitch } from "@/components/site/story-deferred";
-import { PlotterDefs, sheetArt } from "@/components/site/plotter-parts";
+import { PlotterDefs } from "@/components/site/plotter-parts";
 import { columnImageSizes } from "@/components/site/story-parts";
 import { ZoomableImage } from "@/components/site/zoomable-image";
 import { howIWork } from "@/content/stretch/how-i-work";
@@ -23,7 +23,7 @@ export function StorySheet() {
       <div className="story-sheet" data-engine="" data-picture="">
         <PlotterDefs />
         <div className="story-sheet__paper">
-          <PlotterSheet description={workPictures.bnp.simulation.description} art={sheetArt} still />
+          <PlotterSheet description={workPictures.bnp.simulation.description} still />
         </div>
         <div className="story-sheet__again">
           <RunAgain />

@@ -359,4 +359,3 @@ export const stackArt = {
   plates: days.map((day) => <Plate key={day} day={day} />),
   tops: days.map((day) => <PlateTop key={day} />),
 };
-export type StackArt = typeof stackArt;

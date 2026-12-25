@@ -1,7 +1,8 @@
 "use client";
 
+import { swingTagArt as art } from "@/components/site/swing-tags-parts";
 import { ahead } from "@/components/parts/ahead";
-import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type Ref } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import type { ArgusTick } from "@/components/site/argus-prices";
 import { halfTurn, paintString } from "@/components/site/string-ink";
@@ -22,7 +23,6 @@ const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").ma
 const degrees = (radians: number) => (radians * 180) / Math.PI;
 
 /** The drawn parts a tag is made of, from the server. */
-export type SwingTagArt = { rail: ReactNode; front: ReactNode; back: ReactNode; dark: ReactNode; lit: ReactNode; knot: ReactNode; near: ReactNode; far: ReactNode; edges: readonly string[] };
 export type SwingTagsHandle = {
   /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void;
   /** Out of sight, the tags are as they were printed, fronts out and still. */ rest: () => void;
@@ -97,14 +97,12 @@ export function SwingTags({
   next,
   said,
   asked,
-  art,
 }: {
   ref: Ref<SwingTagsHandle>;
   ticks: readonly ArgusTick[];
   next: (symbol: string) => ArgusTick;
   said: (tick: ArgusTick) => void;
   /** The visitor has pulled for a price. */ asked: () => void;
-  art: SwingTagArt;
 }) {
   const object = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
@@ -292,6 +290,8 @@ export function SwingTags({
     });
     const resized = new ResizeObserver(fit);
     resized.observe(here);
+    // A price asked for before the code came is already waiting.
+    if (waiting.current.some(Boolean)) go.current();
     return () => {
       alive = false;
       cancelAnimationFrame(moving);

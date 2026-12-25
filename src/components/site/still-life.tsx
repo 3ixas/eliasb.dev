@@ -8,7 +8,6 @@ import { SiteLink } from "@/components/site/site-link";
 import { StillLifeScene } from "@/components/site/deferred-objects";
 import { StillThing } from "@/components/site/still-thing";
 import { TearOffCalendar, type Leaf, type Tears } from "@/components/site/tear-off-calendar";
-import { stackArt, StillPaints } from "@/components/site/weight-stack-parts";
 import { filmLine } from "@/content/stretch/film-line";
 import { offTheClock as copy } from "@/content/stretch/off-the-clock";
 import { asOfDate, pinStatus } from "@/integrations/pin-rules";
@@ -164,7 +163,7 @@ export function StillLife({
 }) {
   const leaves = leavesOf(history);
   return (
-    <StillLifeScene heading={heading} paints={<StillPaints />} art={stackArt} now={trainingNow} script={trainingNow ? null : <script dangerouslySetInnerHTML={{ __html: todayFirst }} />}>
+    <StillLifeScene heading={heading} now={trainingNow} script={trainingNow ? null : <script dangerouslySetInnerHTML={{ __html: todayFirst }} />}>
       <Book key="book" reading={reading} now={now} />
       <Film key="ticket" signal={film} now={now} />
       {leaves.length > 0 && <TearOffCalendar key="calendar" leaves={leaves} tears={tears} />}

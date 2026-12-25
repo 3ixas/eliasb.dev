@@ -510,6 +510,5 @@ export function JarDefs() {
   );
 }
 
-/** The drawing the client's jar moves, made on the server: its script carries none of it. */
+/** The drawing the jar moves. It comes with the jar's own code, as the visitor nears it, so the page never carries it as data too. */
 export const jarArt = { defs: <JarDefs />, far: <FarGlass />, farTwine: <FarTwine />, near: <NearGlass />, label: <PaperLabel />, nearTwine: <NearTwine />, seal: <SealingDisc />, lid: <CopperLid /> };
-export type JarArt = { [part in keyof typeof jarArt]: ReactNode };

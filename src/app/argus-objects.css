@@ -101,7 +101,8 @@
       0 0.5px 0.5px var(--case-contact),
       2px 4px 5px var(--case-cast),
       6px 10px 16px var(--case-far);
-    clip-path: inset(-20px calc((1 - var(--unroll)) * 100%) -20px 0);
+    /* Cut only where the roll still holds the tape: unrolled, its shadow falls clear on every side. */
+    clip-path: inset(-28px calc((1 - var(--unroll)) * 100% - var(--unroll) * 28px) -28px -28px);
   }
   [data-case-study="argus-risk"] .atp__ev {
     display: flex;

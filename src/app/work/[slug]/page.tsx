@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import "../../plotter.css";
+import "../../lightbox.css";
+import "../../trial-lens.css";
+import "../../price-line.css";
 import "../../pass.css";
 import "../../story.css";
 import "../../objects.css";

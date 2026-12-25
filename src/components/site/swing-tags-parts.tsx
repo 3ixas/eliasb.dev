@@ -357,3 +357,21 @@ export function WiringCard() {
     </div>
   );
 }
+
+/** The rail and the parts of a tag, which come with the stream's code. */
+export const swingTagArt = {
+  rail: (
+    <>
+      <SwingDefs />
+      <SteelRail />
+    </>
+  ),
+  front: <CardFace side="front" />,
+  back: <CardFace side="back" />,
+  dark: <CardWash kind="dark" />,
+  lit: <CardWash kind="lit" />,
+  knot: <TagKnot />,
+  near: <CardCast />,
+  far: <CardCast far />,
+  edges: CARD_EDGES,
+};

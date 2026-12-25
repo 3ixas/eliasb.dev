@@ -145,7 +145,8 @@ test.describe("Work with motion", () => {
         await at(share);
         await page.waitForTimeout(120);
       }
-      expect(await built(), `${slug}, read`).toBe(1);
+      // The page has stopped; a slow runner draws the last step a frame later.
+      await expect.poll(built, { message: `${slug}, read` }).toBe(1);
       await at(0.98);
       await expect.poll(built, { message: `${slug}, going back` }).toBeLessThan(0.2);
     }

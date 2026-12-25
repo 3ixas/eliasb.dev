@@ -1,7 +1,8 @@
 "use client";
 
+import { lightboxArt as art } from "@/components/site/lightbox-parts";
 import { ahead } from "@/components/parts/ahead";
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { frameStart, LOADS, paintFilm, PITCH } from "@/components/site/film-ink";
 import { buildLightbox, curlAt, type Gate } from "@/components/site/lightbox-build";
@@ -33,8 +34,6 @@ const CATCHES: Keyframe[] = [
 ];
 const DIES: Keyframe[] = [{ opacity: 1, easing: "cubic-bezier(0,.7,.2,1)" }, { opacity: 0.16, offset: 0.35, easing: "ease-out" }, { opacity: 0 }];
 
-export type LightboxArt = { defs: ReactNode; cord: ReactNode; frame: ReactNode; words: ReactNode; curl: ReactNode; tape: ReactNode; ring: ReactNode; written: ReactNode };
-
 /**
  * Joveen's lightbox (calm climb, crafted objects): two films of one page loading, before and after, over a light that
  * switches on as the page scrolls (lightbox-build.ts). Pull them sideways and both go together, run on when let go and
@@ -44,7 +43,7 @@ export type LightboxArt = { defs: ReactNode; cord: ReactNode; frame: ReactNode; 
  * Each film is painted once lit and once not (film-ink.ts); from then on its layers are only moved and their light
  * cross-faded, under the hand as on the scroll.
  */
-export function Lightbox({ description, of, name, shot, art }: { description: string; of: string; name: string; shot: string; art: LightboxArt }) {
+export function Lightbox({ description, of, name, shot }: { description: string; of: string; name: string; shot: string }) {
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);

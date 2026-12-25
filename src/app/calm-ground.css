@@ -346,6 +346,10 @@
   :is(.opening__employer, .plate--a) {
     --pen-ink: var(--green);
   }
+  /* A line of words follows close under this one, so its stroke sits up against the name, clear of the tall letters below. */
+  .opening__employer {
+    --pen-at: calc(var(--tap) - 0.1em);
+  }
   :is(.opening__own, .plate--d) {
     --pen-ink: light-dark(#a2683a, #d7a273);
   }

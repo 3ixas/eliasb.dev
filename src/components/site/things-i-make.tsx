@@ -8,12 +8,8 @@ import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/compo
 import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { ThresholdNotes } from "@/components/site/habit-notes";
-import { NotebookBack } from "@/components/site/savings-jar-parts";
-import { jarArt } from "@/components/site/jar-layers";
-import { CARD_EDGES, CardCast, CardFace, CardWash, SteelRail, SwingDefs, TagKnot, WiringCard } from "@/components/site/swing-tags-parts";
+import { BasePlate, NotebookBack, WiringCard } from "@/components/site/deferred-objects";
 import { TagWall } from "@/components/site/tag-wall";
-import { timerArt } from "@/components/site/timer-layers";
-import { BasePlate } from "@/components/site/wind-up-timer-parts";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
@@ -82,7 +78,7 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
         under="threshold"
         names={objectNames(entry.name)}
         ms={1150}
-        front={<ThresholdJar art={jarArt} newTab={siteCopy.newTab(host)} />}
+        front={<ThresholdJar newTab={siteCopy.newTab(host)} />}
         between={<ThresholdAnswer />}
         back={<NotebookBack />}
       />
@@ -97,24 +93,6 @@ export function ThresholdPlate({ notes, ...show }: PlateShow & { notes?: ReactNo
 
 /* ---- Argus Risk ---- */
 
-/** The rail and the parts of a tag, drawn here so the stream's script carries none of them. */
-export const swingTagArt = {
-  rail: (
-    <>
-      <SwingDefs />
-      <SteelRail />
-    </>
-  ),
-  front: <CardFace side="front" />,
-  back: <CardFace side="back" />,
-  dark: <CardWash kind="dark" />,
-  lit: <CardWash kind="lit" />,
-  knot: <TagKnot />,
-  near: <CardCast />,
-  far: <CardCast far />,
-  edges: CARD_EDGES,
-};
-
 export function ArgusPlate(show: PlateShow) {
   const entry = show.project;
   return (
@@ -125,7 +103,7 @@ export function ArgusPlate(show: PlateShow) {
         names={objectNames(entry.name)}
         ms={1000}
         before={<TagWall />}
-        front={<ArgusStream art={swingTagArt} />}
+        front={<ArgusStream />}
         back={<WiringCard />}
       />
       <div className="plate__text" data-asm="0.55">
@@ -153,7 +131,7 @@ export function FlowtimePlate(show: PlateShow) {
         names={objectNames(entry.name)}
         ms={1100}
         before={<FocusAnswer />}
-        front={<FlowtimeDial art={timerArt} />}
+        front={<FlowtimeDial />}
         back={<BasePlate />}
       />
     </FlowtimeFrame>

@@ -10,11 +10,8 @@ import { thresholdDecisions } from "@/components/site/threshold-rows";
 import { flowtimeDecisions, FlowtimeStore } from "@/components/site/flowtime-rows";
 import type { CaseRowObject } from "@/components/site/case-rows";
 import { ArgusStream, FocusTimer } from "@/components/site/things-plates";
-import { swingTagArt } from "@/components/site/things-i-make";
 import { argusDecisions, ArgusBuilt } from "@/components/site/argus-rows";
-import { timerArt } from "@/components/site/timer-layers";
 import { CaseJar } from "@/components/site/case-jar";
-import { jarArt } from "@/components/site/jar-layers";
 import { siteCopy } from "@/content/stretch/site-copy";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 import { LongForm } from "@/components/site/long-form";
@@ -123,13 +120,13 @@ function PrdSheet({ study }: { study: CaseStudy }) {
  */
 const decisionObjects: Record<CaseStudySlug, CaseRowObject[]> = { threshold: thresholdDecisions, "argus-risk": argusDecisions, flowtime: flowtimeDecisions };
 const openings: Record<CaseStudySlug, () => ReactNode> = {
-  threshold: () => <CaseJar art={jarArt} newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
+  threshold: () => <CaseJar newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
   "argus-risk": () => (
     <div className="case-tags plate__pic--argus" data-engine="" data-picture="">
-      <ArgusStream art={swingTagArt} />
+      <ArgusStream />
     </div>
   ),
-  flowtime: () => <FocusTimer art={timerArt} />,
+  flowtime: () => <FocusTimer />,
 };
 
 /** A chapter: its heading beside its own drawing, its lead line, then its paragraphs or its points (On paper: the sheet). */

@@ -3,7 +3,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref } from "react";
 import { BEAM_DOWN, pinning } from "@/components/site/still-life-build";
 import { useWeekday, weekSteps } from "@/components/site/training-week";
-import type { StackArt } from "@/components/site/weight-stack-parts";
+import { stackArt as art } from "@/components/site/weight-stack-parts";
 import { choose, cord, drag, pinned, release, run, stackAt, stackRests, take, type Stack } from "@/components/site/weight-stack-state";
 import { offTheClock } from "@/content/stretch/off-the-clock";
 
@@ -25,7 +25,7 @@ export type StackHand = { hold: () => void; letGo: () => void };
  *
  * Until it is live the pin stands where a line of script beside it put it before the first paint (still-life.tsx).
  */
-export function WeightStack({ ref, hand, art, now }: { ref: Ref<StackHandle>; hand: StackHand; art: StackArt; now?: string }) {
+export function WeightStack({ ref, hand, now }: { ref: Ref<StackHandle>; hand: StackHand; now?: string }) {
   const today = useWeekday(now);
   const [chosen, setChosen] = useState<number | null>(null);
   const [said, setSaid] = useState<number | null>(null);

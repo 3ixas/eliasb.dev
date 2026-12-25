@@ -663,7 +663,7 @@ function Knob() {
   );
 }
 
-/** The front's drawing, from the server: wind-up-timer.tsx turns the minutes and wind-up-timer-build.ts the parts. */
+/** The front's drawing, which comes with its code: wind-up-timer.tsx turns the minutes and wind-up-timer-build.ts the parts. */
 export const timerArt = (
   <>
     <Paints />

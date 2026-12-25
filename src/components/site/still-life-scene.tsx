@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { assemble, type Assembly } from "@/components/parts/assembly-engine";
 import { buildStill, span, THINGS, type Place, type Room, type Still } from "@/components/site/still-life-build";
 import { WeightStack, type StackHand, type StackHandle } from "@/components/site/weight-stack";
-import type { StackArt } from "@/components/site/weight-stack-parts";
+import { StillPaints } from "@/components/site/weight-stack-parts";
 
 /** The stylesheet's own widths and heights: everything on one line, and the window standing still for it (still-life.css). */
 const TOGETHER = "(min-width: 1000px)";
@@ -70,21 +70,7 @@ function pictures(row: HTMLElement, stage: HTMLElement) {
  * scroll (still-life-build.ts) on the assembly engine. Its things are the server's, but for the weight stack, which the
  * scene tells how far it has been built. Off the variant it is the section's heading and nothing else.
  */
-export function StillLifeScene({
-  heading,
-  paints,
-  art,
-  now,
-  script,
-  children,
-}: {
-  heading: ReactNode;
-  paints: ReactNode;
-  art: StackArt;
-  /** Pins the moment, for the fixtures route. */ now?: string;
-  script: ReactNode;
-  children: ReactNode;
-}) {
+export function StillLifeScene({ heading, now, script, children }: { heading: ReactNode; /** Pins the moment, for the fixtures route. */ now?: string; script: ReactNode; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const stack = useRef<StackHandle>(null);
@@ -140,9 +126,9 @@ export function StillLifeScene({
         {heading}
         {
           <div className="still__scene">
-            {paints}
+            <StillPaints />
             <div className="still__item" data-item="stack">
-              <WeightStack ref={stack} hand={hand} art={art} now={now} />
+              <WeightStack ref={stack} hand={hand} now={now} />
             </div>
             {script}
             {children}

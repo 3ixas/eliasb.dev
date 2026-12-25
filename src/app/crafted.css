@@ -8,6 +8,23 @@
  */
 
 @layer calm {
+  /* ---- Engraving, as the lens's rim, the calliper and the jar's lid have it: a cut, and the light on its lip ---- */
+
+  .engraved {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .engraved__cut {
+    stroke: #1d2124;
+    stroke-width: 1.25;
+  }
+  .engraved__lip {
+    stroke: #fff;
+    stroke-opacity: 0.75;
+    stroke-width: 1.1;
+  }
+
   body .plate .plate__pic--crafted {
     /* One light for all six, high at the upper left: what lies or hangs near the ground throws this shadow, down and a
      little to the right. What stands on it (the lightbox, the jar, the timer) draws its own pool, 12 px to the right. */

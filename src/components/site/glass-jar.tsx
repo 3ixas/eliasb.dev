@@ -6,7 +6,7 @@ import type { Assembly } from "@/components/parts/assembly-engine";
 import { Engraved } from "@/components/site/engraved";
 import { buildJar } from "@/components/site/glass-jar-build";
 import { FILM, LID, lies, NOTE, PILE, PITCH, STANDS, STEP, u } from "@/components/site/jar-geometry";
-import type { JarArt } from "@/components/site/jar-layers";
+import { jarArt as art } from "@/components/site/jar-layers";
 import { districtAt, pile, turnTo, type Jar, type Note, type Reading } from "@/components/site/jar-state";
 import { calculator } from "@/content/stretch/threshold-answer";
 import { calculatorDistricts } from "@/content/stretch/threshold-calculator";
@@ -95,7 +95,7 @@ function Banknote({ note, k, up }: { note: Note; k: number; up: number }) {
  *
  * The drawing is the server's (jar-layers.tsx) and its build the assembly engine's (glass-jar-build.ts).
  */
-export function GlassJar({ jar, reading, counted, put, art, newTab }: { jar: Jar; reading: Reading; counted: Reading; put: (jar: Jar) => void; art: JarArt; newTab: string }) {
+export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; reading: Reading; counted: Reading; put: (jar: Jar) => void; newTab: string }) {
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);

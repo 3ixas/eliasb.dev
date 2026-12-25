@@ -357,7 +357,7 @@ export function PlotterBack() {
   );
 }
 
-/** The plotter sheet's parts, drawn on the server so its script carries none of them: the homepage's and the Role story's. */
+/** The plotter sheet's parts, which come with its code: the homepage's and the Role story's. */
 export const sheetArt = {
   paper: <SheetPaper />,
   clip: <BulldogClip />,

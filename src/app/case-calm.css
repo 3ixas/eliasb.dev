@@ -238,7 +238,7 @@
     color: #24282d;
     white-space: nowrap;
     /* A numeral the slide would half cover goes while it stands there: whole or not at all. */
-    opacity: clamp(0, sign(max(var(--n) - var(--v), var(--v) - var(--n)) * 100cqw - 24px), 1);
+    opacity: clamp(0, sign(max(var(--n) - var(--v), var(--v) - var(--n)) * 100cqw - 20px), 1);
   }
 
   [data-case-study] .case-steel__nums span:first-child {

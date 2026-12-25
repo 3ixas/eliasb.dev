@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import "../../jar.css";
+import "../../swing-tags.css";
+import "../../wind-up-timer.css";
 import "../../story.css";
 import "../../objects.css";
 import "../../role-story.css";

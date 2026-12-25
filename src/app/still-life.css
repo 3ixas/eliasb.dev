@@ -1138,7 +1138,7 @@
 @layer calm {
   @media (min-width: 1000px) {
     #off-the-clock {
-      padding-top: 0;
+      padding-top: 88px;
     }
     .still__stage {
       height: var(--stage);
@@ -1205,7 +1205,7 @@
     }
     /* The way here from the bar lands on it finished. */
     #off-the-clock {
-      scroll-margin-top: calc(-110vh - 88px);
+      scroll-margin-top: -110vh;
     }
   }
 

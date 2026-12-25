@@ -1,7 +1,8 @@
 "use client";
 
+import { lensArt as art } from "@/components/site/trial-lens-parts";
 import { ahead } from "@/components/parts/ahead";
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
 import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
@@ -45,7 +46,6 @@ const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").ma
 const modified = (event: KeyboardEvent) => event.altKey || event.ctrlKey || event.metaKey;
 const placed = ({ x, y }: { x: number; y: number }) => `translate(${((x / PRINT.wide) * 100).toFixed(3)}cqi, ${((y / PRINT.wide) * 100).toFixed(3)}cqi)`;
 
-export type LensArt = { shades: ReactNode; below: ReactNode; second: ReactNode; light: ReactNode; above: ReactNode; reverse: ReactNode };
 type Rates = Record<Stop, { rate: number; words: string }>;
 
 /**
@@ -69,7 +69,6 @@ export function TrialLens({
   rates,
   lever,
   glass,
-  art,
 }: {
   photo: string;
   described: string;
@@ -78,7 +77,6 @@ export function TrialLens({
   rates: Rates;
   lever: { swing: number; after: number };
   glass: number;
-  art: LensArt;
 }) {
   const object = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);

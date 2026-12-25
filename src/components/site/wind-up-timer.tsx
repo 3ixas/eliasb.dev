@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { timerArt } from "@/components/site/timer-layers";
+import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { left, limits, RING_MS, untilNext, within, type Timer } from "@/components/site/timer-state";
 import { buildTimer } from "@/components/site/wind-up-timer-build";
@@ -56,7 +57,7 @@ const SHAKE: Keyframe[] = Array.from({ length: 29 }, (_, k) => {
  * The drawing is the server's (timer-layers.tsx) and its build the assembly engine's (wind-up-timer-build.ts). What
  * turns is set on the four things that turn, never on the timer, so a minute wound restyles four elements.
  */
-export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer; wind: (minutes: number) => void; release: () => void; grab: () => void; art: ReactNode }) {
+export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind: (minutes: number) => void; release: () => void; grab: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
@@ -236,7 +237,7 @@ export function WindUpTimer({ timer, wind, release, grab, art }: { timer: Timer;
 
   return (
     <div ref={box} className="wt wt--front" data-kind={kind} data-phase={phase}>
-      <div aria-hidden="true">{art}</div>
+      <div aria-hidden="true">{timerArt}</div>
       <div
         className="wt__grip"
         role="slider"

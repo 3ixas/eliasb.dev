@@ -13,6 +13,8 @@ test.describe("with motion", () => {
     test(`the scroll holds the path and draws it, theme ${theme ?? "never chosen"}`, async ({ page }) => {
       if (theme) await page.addInitScript((chosen) => localStorage.setItem("elias-theme", chosen), theme);
       await page.goto("/");
+      // The path hydrates in a boundary, sent after the page: until the page's script has put it in place, both copies stand there.
+      await expect(page.locator(pin)).toHaveCount(1);
       await expect.poll(() => page.locator(pin).evaluate(position)).toBe("sticky");
       const canvas = page.locator(".path__canvas");
       await expect(canvas).toBeVisible();

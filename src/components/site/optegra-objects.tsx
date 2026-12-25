@@ -4,7 +4,7 @@ import { TrialLens } from "@/components/site/deferred-objects";
 import { MeasureRules } from "@/components/site/joveen-objects";
 import { PlotterDefs } from "@/components/site/plotter-parts";
 import { PassesAgain, RailAgain, SplitAgain } from "@/components/site/story-deferred";
-import { GLASS, LEVER, lensArt } from "@/components/site/trial-lens-parts";
+import { GLASS, LEVER } from "@/components/site/trial-lens-parts";
 import { lensRates } from "@/components/site/work";
 import { roleStories } from "@/content/stretch/role-stories";
 import { simulationCopy } from "@/content/stretch/simulation-copy";
@@ -37,7 +37,7 @@ export function StoryLens() {
   return (
     <div className="story-tl" data-engine="" data-picture="">
       <PlotterDefs />
-      <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} art={lensArt} />
+      <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} />
     </div>
   );
 }

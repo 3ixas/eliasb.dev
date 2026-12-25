@@ -263,7 +263,7 @@
     :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
       grid-column: 1 / 13;
       grid-template-columns: subgrid;
-      row-gap: clamp(88px, 9vw, 128px);
+      gap: clamp(88px, 9vw, 128px) normal;
       /* The first row straight under its heading, as any section's first words are; the rows keep the board's room between them. */
       margin-top: 0;
     }

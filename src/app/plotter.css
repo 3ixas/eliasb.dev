@@ -150,7 +150,7 @@
     /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
     --fold: 0.33;
     /* How long a jaw of the calliper is, from its point to the end of its pad. */
-    --jaw: 140px;
+    --jaw: 160px;
     /* What its wires are made of, over paper and page alike. */
     --wire: light-dark(#0b6a45, #12955f);
     --lit: light-dark(#8fd6b4, #9fe8c6);

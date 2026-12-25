@@ -441,3 +441,15 @@ export function LightboxBack() {
     </div>
   );
 }
+
+/** The lightbox's parts, which come with its code. */
+export const lightboxArt = {
+  defs: <LightboxDefs />,
+  cord: <LightboxCord />,
+  frame: <LightboxFrame />,
+  words: <GlassWords />,
+  curl: <FilmCurl />,
+  tape: <FilmTape />,
+  ring: <PencilRing />,
+  written: <TapeWords />,
+};

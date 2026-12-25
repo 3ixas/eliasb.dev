@@ -1,11 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { useArgusPrices, type ArgusTick } from "@/components/site/argus-prices";
 import { GlassJar, SwingTags, WindUpTimer } from "@/components/site/deferred-objects";
 import { JarAnswer } from "@/components/site/jar-answer";
-import type { JarArt } from "@/components/site/jar-layers";
-import type { SwingTagArt, SwingTagsHandle } from "@/components/site/swing-tags";
+import type { SwingTagsHandle } from "@/components/site/swing-tags";
 import { useJar } from "@/components/site/use-jar";
 import { useTimer } from "@/components/site/use-timer";
 import { argusProvenanceCopy as argusCopy, formatUsd, priceText, unrealisedUsd } from "@/content/stretch/argus-provenance";
@@ -41,9 +40,9 @@ export function ThresholdFrame({ className, id, children }: { className: string;
 }
 
 /** The savings jar in the picture, drawn from `art`. */
-export function ThresholdJar({ art, newTab }: { art: JarArt; newTab: string }) {
+export function ThresholdJar({ newTab }: { newTab: string }) {
   const state = useContext(JarContext);
-  return state && <GlassJar jar={state.jar} reading={state.reading} counted={state.counted} put={state.put} art={art} newTab={newTab} />;
+  return state && <GlassJar jar={state.jar} reading={state.reading} counted={state.counted} put={state.put} newTab={newTab} />;
 }
 
 /** What the jar answers, and the property type it answers for, beside it in its row. */
@@ -69,7 +68,7 @@ export function ThresholdAnswer() {
  * the third of them stale, until the visitor asks for a price, by New event or by a pull; from then every age counts, and a
  * new price is said once it has printed. Once the whole picture has left the screen it is as it was printed again.
  */
-export function ArgusStream({ art }: { art: SwingTagArt }) {
+export function ArgusStream() {
   const box = useRef<HTMLDivElement>(null);
   const tags = useRef<SwingTagsHandle>(null);
   const [asked, setAsked] = useState(false);
@@ -96,16 +95,30 @@ export function ArgusStream({ art }: { art: SwingTagArt }) {
 
   const say = (next: ArgusTick) => setSaid(argusCopy.announce(next.symbol, priceText(next), formatUsd(unrealisedUsd(next))));
   const newEvent = (event: MouseEvent) => {
-    const next = nextPrice();
     // The key is worked, not pressed through to the picture behind it.
     event.stopPropagation();
-    setAsked(true);
-    tags.current?.bring(next);
+    // Pressed before the tags' code has come, it is worked as soon as they are there to print the price and say it.
+    if (tags.current) bring.current();
+    else early.current = true;
   };
+  const early = useRef(false);
+  const bring = useRef(() => {});
+  useEffect(() => {
+    bring.current = () => {
+      setAsked(true);
+      tags.current?.bring(nextPrice());
+    };
+  });
+  const hold = useCallback((handle: SwingTagsHandle | null) => {
+    tags.current = handle;
+    if (!handle || !early.current) return;
+    early.current = false;
+    bring.current();
+  }, []);
 
   return (
     <div ref={box} className="stream">
-      <SwingTags ref={tags} ticks={ticks} next={nextPrice} said={say} asked={() => setAsked(true)} art={art} />
+      <SwingTags ref={hold} ticks={ticks} next={nextPrice} said={say} asked={() => setAsked(true)} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
           {argusCopy.newEvent}
@@ -140,23 +153,23 @@ export function FlowtimeFrame({ className, id, children }: { className: string; 
 }
 
 /** The desk timer in the picture (wind-up-timer.tsx), drawn from `art`. */
-export function FlowtimeDial({ art }: { art: ReactNode }) {
+export function FlowtimeDial() {
   const state = useContext(FocusContext);
-  return state && <WindUpTimer timer={state.timer} wind={state.wind} release={state.release} grab={state.grab} art={art} />;
+  return state && <WindUpTimer timer={state.timer} wind={state.wind} release={state.release} grab={state.grab} />;
 }
 
 /**
  * The same timer and its answer on their own, for Flowtime's case study: one timer shared by the two (use-timer.ts), built by its own engine in this row (`data-engine`), whole and still.
  * Styles in flowtime-objects.css and wind-up-timer.css.
  */
-export function FocusTimer({ art }: { art: ReactNode }) {
+export function FocusTimer() {
   const clock = useTimer(pictureSession);
   const move = (minutes: number) => clock.wind(minutes, "focus");
   return (
     <FocusContext value={{ ...clock, focus: clock.timer.focus, move }}>
       <div className="case-timer" data-engine="" data-picture="">
         <div className="case-timer__stands">
-          <WindUpTimer timer={clock.timer} wind={clock.wind} release={clock.release} grab={clock.grab} art={art} />
+          <WindUpTimer timer={clock.timer} wind={clock.wind} release={clock.release} grab={clock.grab} />
         </div>
         <FocusAnswer />
         <span className="sr-only" role="status">

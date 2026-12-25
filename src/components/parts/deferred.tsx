@@ -25,6 +25,9 @@ const AHEAD = "600% 0px";
  * A boundary still waiting must receive no update, or React drops its markup and draws it blank until the code comes.
  * So the boundary is one element made once, and the props reach the object through a small store: the object hydrates
  * with the props it was rendered with on the server, and takes any that came since straight after.
+ *
+ * When a link is followed, the code of an object still waiting is fetched all the same: the browser puts a visitor who comes
+ * Back where they were reading only if the page is drawn at once, waiting for nothing.
  */
 export function deferred<P extends object>(load: () => Promise<ComponentType<P>>, at: string): ComponentType<P> {
   let shown: ComponentType<P> | null = null;
@@ -39,7 +42,9 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   // React's root, which stops a discrete event aimed at markup it has not hydrated.
   let pressed: HTMLElement | null = null;
   const keep = (event: Event) => {
-    const control = event.target instanceof Element ? event.target.closest<HTMLElement>("button, [role=switch]") : null;
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest("a[href]")) void fetch();
+    const control = event.target.closest<HTMLElement>("button, [role=switch]");
     if (!control?.closest(at)) return;
     pressed = control;
     release();

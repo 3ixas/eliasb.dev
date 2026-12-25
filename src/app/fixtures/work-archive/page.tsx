@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import "@/app/jar.css";
+import "@/app/swing-tags.css";
+import "@/app/wind-up-timer.css";
 import "@/app/archive.css";
 import { WorkArchivePage, type ArchiveEntry } from "@/components/site/work-archive-page";
 import { catalogue, type ProjectSlug } from "@/content/projects";

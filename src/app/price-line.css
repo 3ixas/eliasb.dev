@@ -122,7 +122,8 @@
     body .essay__prose--line .essay__words {
       position: absolute;
       top: 50%;
-      left: 8.6%;
+      /* The second of the page's twelve columns, where every heading and paragraph starts. */
+      left: calc(100% / 12 + 2px);
       width: 31%;
       transform: translateY(-50%);
     }

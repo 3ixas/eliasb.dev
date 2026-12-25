@@ -318,7 +318,7 @@ function HoldingRing() {
 /** What each element keeps from the light, on the print under it. */
 const SHADES = ["front", "first", "spacer", "second", "rim", "holds"] as const;
 
-/** The lens's drawing, from the server: trial-lens.tsx moves it, and trial-lens-build.ts its elements. */
+/** The lens's drawing, which comes with its code: trial-lens.tsx moves it, and trial-lens-build.ts its elements. */
 export const lensArt = {
   shades: (
     <>

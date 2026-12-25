@@ -396,10 +396,10 @@
     position: absolute;
     /* Round the 201 alone: the word under it stays clear. */
     left: 1.6%;
-    top: 1.5%;
+    top: 3.1%;
     width: 4.6%;
-    height: 12%;
-    border: 2px solid #0f7a4f;
+    height: 9.7%;
+    border: 1.5px solid #0f7a4f;
     border-radius: 999px;
     opacity: var(--k4);
     transform: scale(calc(1.5 - var(--k4) * 0.5));

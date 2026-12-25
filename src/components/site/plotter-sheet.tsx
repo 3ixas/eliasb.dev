@@ -1,6 +1,7 @@
 "use client";
 
-import { useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { sheetArt as art } from "@/components/site/plotter-parts";
+import { useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { onNewSeed, pricePaths } from "@/components/parts/visit";
 import { EngineContext, grouped, readout } from "@/components/site/bnp-engine";
@@ -35,8 +36,6 @@ const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").ma
 const opening = readout(read(sheetStart));
 const LAYERS = [0, 1, 2] as const;
 
-export type SheetArt = { paper: ReactNode; clip: ReactNode; beam: ReactNode; high: ReactNode; low: ReactNode; rail: ReactNode; pen: ReactNode };
-
 /**
  * BNP Paribas's plotter sheet (calm climb, crafted objects): a thousand possible paths in green ink under a bulldog clip,
  * which lift off the paper and lie down again as the page scrolls (plotter-sheet-build.ts). The spread is in the visitor's
@@ -49,11 +48,9 @@ export type SheetArt = { paper: ReactNode; clip: ReactNode; beam: ReactNode; hig
  */
 export function PlotterSheet({
   description,
-  art,
   still = false,
 }: {
   description: string;
-  art: SheetArt;
   /** Whole from the first frame, with no build: the Role story's opening, where it is the first thing seen. */ still?: boolean;
 }) {
   const engine = useContext(EngineContext);
