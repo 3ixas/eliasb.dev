@@ -103,18 +103,14 @@ test.describe("Forced colours", () => {
     await expect(back).toHaveCSS("outline-color", highlight);
   });
 
-  test("the 404's Visitor pass keeps its card stock and print, front and back; its rings are the system's", async ({ page }) => {
+  test("the 404's Visitor pass keeps its card stock and print; its ring is the system's", async ({ page }) => {
     await page.goto("/nothing-here");
-    const card = page.locator(".pass--visitor .pass__card");
+    const card = page.locator(".visitor .pass__card");
     await expect(card).toHaveCSS("forced-color-adjust", "none");
     // The stock stays a drawn gradient, and the print keeps its own inks rather than the system's.
     expect(await card.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain("gradient");
     await expect(card.locator(".pass__address")).toHaveCSS("color", "rgb(75, 74, 70)");
-    await expect(card.locator(".pass__silhouette")).toHaveCSS("fill", "rgb(185, 184, 177)");
-    const back = page.locator(".visitor__back");
-    await expect(back).toHaveCSS("forced-color-adjust", "none");
-    expect(await back.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain("gradient");
-    await expect(back.getByRole("link").first()).toHaveCSS("color", "rgb(20, 20, 22)");
+    await expect(card.locator(".pass__band")).toHaveCSS("background-color", "rgb(47, 74, 138)");
     await expect(page.locator(".not-found__mark").first()).toHaveCSS("forced-color-adjust", "none");
     const highlight = await page.evaluate(() => {
       const probe = document.createElement("i");
@@ -124,11 +120,9 @@ test.describe("Forced colours", () => {
       probe.remove();
       return colour;
     });
-    const turn = page.locator(".visitor__turn");
-    await expect(turn).toBeVisible();
     await page.keyboard.press("Tab");
-    await turn.focus();
-    await expect(turn).toHaveCSS("outline-color", highlight);
+    await page.locator(".visitor .pass").focus();
+    await expect(card).toHaveCSS("outline-color", highlight);
   });
 
   // Things I make's pictures on the homepage are things-i-make.spec.ts's. The archive's strand, knots, tags and tiles,

@@ -365,28 +365,7 @@
     will-change: auto;
   }
 
-  /* The 404's Visitor pass (#470): the print only, which the 404 hangs, swings and turns at its own size (not-found.css). A
-   band of ink on the stock under a hairline, a silhouette in the photo's place, and the address asked for, struck
-   through, over at most three lines. */
-  .pass--visitor {
-    padding-top: 0;
-    transform: none;
-    animation: none;
-    transition: none;
-    will-change: auto;
-  }
-
-  .pass--visitor .pass__band {
-    color: #141416;
-    background: none;
-    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14);
-  }
-
-  .pass__silhouette {
-    overflow: hidden;
-    fill: #b9b8b1;
-  }
-
+  /* The 404's Visitor pass (#470) prints the address asked for, struck through, over at most three lines. */
   .pass__address {
     display: -webkit-box;
     -webkit-box-orient: vertical;

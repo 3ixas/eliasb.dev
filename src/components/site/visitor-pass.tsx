@@ -1,18 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { useRef, useSyncExternalStore } from "react";
-import { PassClip } from "@/components/parts/pass-clip";
-import { sectionMarks } from "@/components/parts/section-marks";
-import { useVisitorHang } from "@/components/parts/visitor-hang";
-import { sectionLinks } from "@/components/site/sections";
+import { useSyncExternalStore } from "react";
+import { PassLight } from "@/components/parts/pass-light";
+import { PassCard } from "@/components/parts/staff-pass";
+import { visitorPrint } from "@/components/site/visitor-print";
 import { TEXT_LIMITS } from "@/content/stretch/story";
-import { notFound as copy } from "@/content/stretch/site-copy";
+import { notFound as copy, visitorPass } from "@/content/stretch/site-copy";
 
+const HANG = { state: "current", tilt: 1.2 } as const;
 const noSubscription = () => () => {};
 const requestPath = () => window.location.pathname;
 /** The static 404 page is built once, so the server cannot know the address: it sends none rather than a wrong one. */
 const unknownOnServer = () => null;
+/** Nor can it know the month, which is the one hole punched in the pass's back. */
+const thisMonth = () => visitorPass.dates(new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" }));
+const noMonth = () => "";
 
 /** The address as asked for. A malformed escape (a stray %) makes decodeURI throw; the address as sent is then the honest thing to show. */
 function decoded(path: string) {
@@ -50,67 +52,30 @@ export function shortened(address: string) {
 }
 
 /**
- * The 404's Visitor pass (DESIGN.md "The 404"; GLOSSARY.md "Visitor pass"): it hangs on a lanyard from a clip, and prints
- * "Visitor" on a band of ink, a silhouette where a portrait would be, the address asked for, struck through, and "Not on
- * file". It is a button that turns over to its drawn back, which lists the homepage's five sections as links with the
- * menu's drawings; useVisitorHang handles it (turn, hold, swing and tug). The 404 is prerendered, so the address is read
- * in the browser. Without script the button stays hidden and the print is a picture named "Visitor. Not on file.", with
- * no address; with script the button carries the name, with the whole address.
+ * The 404's Visitor pass (DESIGN.md "The 404"; GLOSSARY.md "Visitor pass"): the Staff pass itself, on the stock of the
+ * visitor's own pass (visitor-print.ts), made out to nobody. The same card, strap, clip and hands (parts/staff-pass.tsx,
+ * parts/lanyard). In place of a name it prints the address asked for, struck through, and its status is "Not on file".
+ * The 404 is prerendered, so the address is read in the browser; without script it prints none.
  */
 export function VisitorPass() {
-  const stage = useRef<HTMLDivElement>(null);
-  useVisitorHang(stage);
   const path = useSyncExternalStore(noSubscription, requestPath, unknownOnServer);
+  const dates = useSyncExternalStore(noSubscription, thisMonth, noMonth);
   const address = path === null ? null : decoded(path);
-  const scripted = path !== null;
-  const name = copy.passName(address);
   return (
-    <div ref={stage} className="visitor" data-missing="">
-      <div className="visitor__hang">
-        <span className="visitor__lanyard" aria-hidden="true">
-          <i />
-          <i />
-        </span>
-        <PassClip id="visitor" className="visitor__clip" />
-        <button type="button" className="visitor__turn" aria-pressed="false" aria-label={name} hidden={!scripted} />
-        <div className="visitor__flip">
-          <div className="visitor__face">
-            <div className="pass pass--visitor" role={scripted ? undefined : "img"} aria-label={scripted ? undefined : name}>
-              <span className="pass__card" aria-hidden="true">
-                <span className="pass__band">
-                  <span>{copy.pass.band}</span>
-                </span>
-                <i className="pass__slot" />
-                <svg className="pass__photo pass__silhouette" viewBox="0 0 40 48" focusable="false">
-                  <circle cx="20" cy="17" r="8" />
-                  <path d="M4 48c0-10 7-17 16-17s16 7 16 17z" />
-                </svg>
-                <span className="pass__who">
-                  <s className="pass__address">{address && shortened(address)}</s>
-                </span>
-                <span className="pass__foot">
-                  <span className="pass__status">{copy.missing.line}</span>
-                </span>
-              </span>
-            </div>
-          </div>
-          <div className="visitor__face visitor__back" inert>
-            <i className="pass__slot" aria-hidden="true" />
-            <ul className="visitor__way">
-              {sectionLinks.map(({ id, label }) => (
-                <li key={id}>
-                  <Link href={`/#${id}`}>
-                    <span className="visitor__mark" aria-hidden="true">
-                      {sectionMarks[id]}
-                    </span>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+    <div className="visitor" data-missing="">
+      <PassLight className="visitor__rail">
+        <PassCard
+          id="missing-pass"
+          name={copy.passName(address)}
+          record={visitorPrint.record}
+          panel={visitorPrint.panel}
+          bearer={{ name: copy.pass.band, photo: visitorPrint.photo }}
+          blank={{ who: <s className="pass__address">{address && shortened(address)}</s>, status: copy.missing.line }}
+          hang={HANG}
+          role=""
+          dates={dates}
+        />
+      </PassLight>
       <b className="visitor__404">{copy.missing.meta}</b>
     </div>
   );

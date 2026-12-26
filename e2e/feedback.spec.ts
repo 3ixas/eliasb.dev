@@ -109,7 +109,7 @@ const CONTROLS = "main :is(a[href], button, [role='button']), .site-header a[hre
  * ticket, which answer by moving, and this run has motion off; the lens and its lever, which are held, and whose cursor says so; an object's own button, which is for the keyboard; and a choice already made.
  */
 const ELSEWHERE =
-  ".skip-link, .pass *, .guest *, .visitor__turn, .handle, .sc-obj, .sw__press, .still__press, .tl__grip, .tl__tab, [aria-current], [aria-pressed='true'], [aria-checked='true'], :disabled, [inert] *, .sr-only *";
+  ".skip-link, .pass *, .guest *, .handle, .sc-obj, .sw__press, .still__press, .tl__grip, .tl__tab, [aria-current], [aria-pressed='true'], [aria-checked='true'], :disabled, [inert] *, .sr-only *";
 
 /** In the page: each kind of control there is, or one of a kind, brought to the middle of the screen, and how it is drawn. */
 function look({ controls, elsewhere, kind }: { controls: string; elsewhere: string; kind?: string }) {

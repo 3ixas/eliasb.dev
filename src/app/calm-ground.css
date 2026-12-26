@@ -307,7 +307,7 @@
     --ring: var(--cobalt);
     --ring-on-paper: #2443d6;
   }
-  :is(.visitor__back, .tp__paper) {
+  .tp__paper {
     --ring: var(--ring-on-paper);
   }
   /* On the homepage Argus Risk's New event stands on the page's own ground, not on its picture's blue. */
