@@ -51,17 +51,17 @@ export function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
 }
 
 /** What a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
-export function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
+export function Result({ slug, at, said = homeGlance.results[slug] }: { slug: keyof typeof homeGlance.results; at: number; said?: string }) {
   return (
     <p className="plate__result" style={order(at)}>
-      {homeGlance.results[slug]}
+      {said}
     </p>
   );
 }
 
 /* ---- BNP Paribas ---- */
 
-export function BnpPlate() {
+function BnpPlate() {
   return (
     <BnpEngine>
       <article className="plate plate--a" id={bnp.slug}>
@@ -96,7 +96,7 @@ export function BnpPlate() {
 
 /* ---- Joveen ---- */
 
-export function JoveenPlate() {
+function JoveenPlate({ result }: { result?: string }) {
   const [desktop] = screens(joveen.slug);
   const { filmstrip } = joveen;
   return (
@@ -112,7 +112,7 @@ export function JoveenPlate() {
       <div className="plate__text" data-asm="0.55">
         <Head slug={joveen.slug} />
 
-        <Result slug={joveen.slug} at={2} />
+        <Result slug={joveen.slug} at={2} said={result} />
         <StoryLink slug={joveen.slug} at={3} />
       </div>
     </article>
@@ -127,7 +127,7 @@ export const lensRates = {
   after: { rate: optegra.vitals.rate.after, words: `${optegra.vitals.after.name} ${optegra.vitals.after.value}` },
 };
 
-export function OptegraPlate() {
+function OptegraPlate() {
   const [home] = screens(optegra.slug);
   const { vitals } = optegra;
   return (
@@ -157,7 +157,7 @@ export function OptegraPlate() {
  * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
  * drawn backs load after the page is up (drawn.tsx).
  */
-export function Work() {
+export function Work({ joveen }: { joveen?: string }) {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
@@ -165,7 +165,7 @@ export function Work() {
           {workPictures.heading}
         </SectionHeading>
         <BnpPlate />
-        <JoveenPlate />
+        <JoveenPlate result={joveen} />
         <OptegraPlate />
       </div>
     </section>

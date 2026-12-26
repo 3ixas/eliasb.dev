@@ -123,7 +123,7 @@
   }
 
   & .things__rows {
-    margin-top: clamp(24px, 4vw, 56px);
+    margin-top: clamp(56px, 6vw, 88px);
   }
 
   /* ---- The line ---- */
@@ -202,6 +202,9 @@
   }
   & .gallery .lb__win {
     width: calc(100% - var(--line) + 10px);
+  }
+  & .gallery .lb__win:has(.lb__tape) {
+    width: calc(100% - var(--line) + 60px);
   }
 
   /* ---- Where I'm headed: words ---- */
@@ -330,6 +333,15 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 48px;
     }
+    /* On the three columns of the words above. */
+    & .still--line {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 48px;
+      justify-items: start;
+    }
+    & .still--line .still__shade {
+      width: calc(215 * var(--u));
+    }
   }
 }
 @media (min-width: 1000px) {
@@ -367,7 +379,6 @@
     }
     & .line__drawing {
       height: 250px;
-      margin-inline: -6px;
     }
     & .headed__parts {
       gap: 26px;
@@ -406,18 +417,21 @@
     align-items: center;
 
     & .plate__text {
-      grid-column: 1 / 6;
+      grid-column: 1 / 5;
       grid-row: 1;
       align-self: center;
       padding: 0;
     }
     & .plate__pic {
-      grid-column: 7 / 13;
+      grid-column: 6 / 12;
       grid-row: 1;
       align-self: center;
       width: auto;
       margin: 0 !important;
     }
+  }
+  [data-calm="2"] .gallery .plate__line {
+    font-size: 20px;
   }
   [data-calm="2"] .plate--a {
     & .plate__text {
@@ -481,6 +495,9 @@
 @media (max-width: 720px) {
   [data-calm="2"] .gallery .plate .plate__pic {
     width: 74%;
+  }
+  [data-calm="2"] .gallery .plate--e .plate__pic {
+    width: 88%;
   }
   [data-calm="2"] .gallery .plate--d .plate__pic--threshold {
     --u: 1.02px;

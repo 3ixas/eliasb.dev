@@ -13,7 +13,8 @@ import { SayHello } from "@/components/site/say-hello";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThingsIMake } from "@/components/site/things-i-make";
 import { Work } from "@/components/site/work";
-import { pathCopy } from "@/content/stretch/path-copy";
+import { pathCopy, pathLines } from "@/content/stretch/path-copy";
+import { passRecords } from "@/content/stretch/staff-pass";
 import { work } from "@/content/stretch/work";
 
 export const levels = ["0", "1", "2", "3"] as const;
@@ -40,7 +41,7 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
         <main id="main-content" tabIndex={-1}>
           <Opening />
           <Line told={!shelf} />
-          {shelf ? <ShelfWork /> : <Work />}
+          {shelf ? <ShelfWork /> : <Work joveen={pageLoad} />}
           {shelf ? <ShelfThings /> : <ThingsIMake />}
           <Headed />
           <CalmOffTheClock year={year} />
@@ -51,8 +52,11 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
   );
 }
 
-/** The steps the line's own names don't already tell. */
-const steps = [pathCopy.beats[0], pathCopy.beats[1], pathCopy.beats[3]];
+/** The steps up to the first engineering job: the opening and "What I do now" already tell the one after it. */
+const steps = pathCopy.beats.slice(0, 3);
+
+/** Joveen's result as the path's rows say it: page load, which is what its film shows. */
+const pageLoad = pathLines.find((line) => line.row.title === passRecords.joveen.short)?.row.text;
 
 /** The path on one screen: the line, three steps along it where `told`, and what he does now. */
 function Line({ told }: { told: boolean }) {

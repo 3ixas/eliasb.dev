@@ -7,6 +7,8 @@ import { pathCopy as copy, pathLines } from "@/content/stretch/path-copy";
 
 /** How long the line takes to be drawn, once, in ms. */
 const DRAWN_IN = 2600;
+/** Room for the line's round ends, in px. */
+const EDGE = 4;
 /** How far each name stands over the line, in px: upright, then wide. */
 const LIFTS = [
   [24, 34],
@@ -43,8 +45,19 @@ export function PathLineDrawing() {
       inks = { page: ink("--page"), ink: ink("--ink"), soft: ink("--path-soft"), before: ink("--path-soft"), joveen: ink("--ink"), bank: ink("--path-green"), own: ink("--path-brown"), family: getComputedStyle(canvas).fontFamily };
       canvas.style.color = "";
     };
+    /** The still drawing, drawn out to both edges of its box: the line starts and ends on the page's own margins. */
+    const laid = () => {
+      const whole = shotAt(1, { width: canvas.clientWidth, height: canvas.clientHeight }, now, true);
+      const from = whole.place(0, 0).x;
+      const stretch = (whole.W - 2 * EDGE) / (whole.place(now, 0).x - from);
+      const place: typeof whole.place = (x, y) => {
+        const at = whole.place(x, y);
+        return { ...at, x: EDGE + (at.x - from) * stretch };
+      };
+      return { ...whole, place, month: mix(0.5, now, ease(0, 1, drawn)) };
+    };
     const paint = () => {
-      const shot = { ...shotAt(1, { width: canvas.clientWidth, height: canvas.clientHeight }, now, true), month: mix(0.5, now, ease(0, 1, drawn)) };
+      const shot = laid();
       drawPath(pen, shot, tracks, inks);
       const starts = marks.map((_, k) => shot.place(copy.marks[k].at, placeOf(pathLines[k ? 1 : 0], copy.marks[k].at)));
       marks.forEach((mark, k) => {
