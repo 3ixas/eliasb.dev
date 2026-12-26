@@ -104,6 +104,8 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
   const [held, setHeld] = useState<readonly Note[]>(counted.notes);
   const [lifted, setLifted] = useState(false);
   const fresh = useRef(0);
+  /** Whether the lid is off for notes that have yet to go in or out. */
+  const changing = useRef(false);
   const lay = useRef<readonly number[]>([]);
   const feet = pile(held.length, PILE);
   const many = held.length;
@@ -127,28 +129,50 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
   useEffect(() => {
     const jarBox = box.current;
     const next = counted.notes;
-    if (!jarBox || next.length === held.length) return;
+    if (!jarBox) return;
     const timers: number[] = [];
+    const lifts: Animation[] = [];
     const after = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
-    const still = stillness();
-    if (still) {
-      after(0, () => setHeld(next));
-      return () => timers.forEach(window.clearTimeout);
+    // An answer that changes on the way: no more notes leave, and those already out go back down.
+    const callOff = () => {
+      timers.forEach(window.clearTimeout);
+      lifts.forEach((lift) => lift.reverse());
+    };
+    const change = () => {
+      changing.current = false;
+      setHeld(next);
+    };
+    if (next.length === held.length) {
+      if (!changing.current) return;
+      // Back to the answer the jar already holds, so only the lid is left to put back.
+      after(LIFTS_MS, () => {
+        changing.current = false;
+        setLifted(false);
+      });
+      return callOff;
     }
+    if (stillness()) {
+      after(0, change);
+      return callOff;
+    }
+    changing.current = true;
     const gone = held.length - next.length;
     const gap = Math.min(110, 700 / Math.abs(gone));
     after(0, () => setLifted(true));
     if (gone > 0) {
       for (let k = held.length - 1, turn = 0; k >= next.length; k--, turn++)
-        after(LID_MS + turn * gap, () => jarBox.querySelector(`[data-lands="${k}"]`)?.animate(LIFT, { duration: LIFTS_MS, fill: "forwards" }));
-      after(LID_MS + gone * gap + LIFTS_MS, () => setHeld(next));
+        after(LID_MS + turn * gap, () => {
+          const lift = jarBox.querySelector(`[data-lands="${k}"]`)?.animate(LIFT, { duration: LIFTS_MS, fill: "forwards" });
+          if (lift) lifts.push(lift);
+        });
+      after(LID_MS + gone * gap + LIFTS_MS, change);
     } else {
       after(LID_MS, () => {
         fresh.current = held.length;
-        setHeld(next);
+        change();
       });
     }
-    return () => timers.forEach(window.clearTimeout);
+    return callOff;
   }, [counted, held]);
   useEffect(() => {
     const jarBox = box.current;

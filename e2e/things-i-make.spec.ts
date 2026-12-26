@@ -121,3 +121,27 @@ test.describe("Things I make", () => {
     }
   });
 });
+
+test.describe("Things I make with motion", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("an answer changed back while the jar's notes are leaving puts every note back and the lid on", async ({ page }) => {
+    await page.goto("/");
+    await live(page);
+    const jar = plate(page, "threshold").locator(".gj--front");
+    const shown = () => jar.locator("[data-lands]").evaluateAll((notes) => notes.map((note) => Number(getComputedStyle(note).opacity)));
+    const pick = (name: string) => room(page, name).evaluate((radio: HTMLInputElement) => radio.click());
+    await jar.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await pick("3-bed");
+    // The lid goes up for the notes and is back down once they have landed.
+    await expect(jar).toHaveAttribute("data-lid", "up");
+    await expect(jar).not.toHaveAttribute("data-lid", "up");
+    const full = (await shown()).length;
+    await pick("Room");
+    // Watched every frame, since the notes are gone within a second.
+    await page.waitForFunction(() => [...document.querySelectorAll("#threshold .gj--front [data-lands]")].some((note) => Number(getComputedStyle(note).opacity) < 0.5));
+    await pick("3-bed");
+    await expect(jar).not.toHaveAttribute("data-lid", "up");
+    await expect.poll(shown).toEqual(Array.from({ length: full }, () => 1));
+  });
+});
