@@ -637,37 +637,29 @@ body:has([data-calm="2"]) {
     --answers-wide: 42%;
   }
 }
-/* Each section opens on one thing across the page, then lays two side by side with their words under them, as large as they were:
-   from the width at which Argus Risk's three tags still hang in one row (swing-tags.css). */
-@media (min-width: 1280px) {
-  [data-calm="2"] .gallery > .frame {
+/* Where he's headed in one band: said at the left, as every project is, and the three points at the right. */
+@media (min-width: 1025px) {
+  [data-calm="2"] .headed__stage > .frame {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 48px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
 
-    & > * {
+    & > .section-heading {
       grid-column: 1 / -1;
     }
-    & > .things__all {
-      justify-self: start;
+    & > .headed__lead {
+      grid-column: 1 / 6;
     }
-    & > :is(.plate--b, .plate--c, .plate--e, .plate--f) {
-      display: grid;
-      grid-column: auto;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 44px;
-      margin-bottom: 0 !important;
-
-      & .plate__pic {
-        grid-area: 1 / 1;
-        align-self: end;
-      }
-      & .plate__text {
-        grid-area: 2 / 1;
-        align-self: start;
-      }
+    & > .headed__towards {
+      grid-column: 6 / -1;
+      margin-top: 6px;
+    }
+    & .headed__intro {
+      margin-top: 0;
+    }
+    & .headed__parts {
+      column-gap: 32px;
+      margin-top: 24px;
     }
   }
 }
