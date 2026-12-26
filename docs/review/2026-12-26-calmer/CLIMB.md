@@ -44,7 +44,8 @@ Measured on a scripted walk (a frame every 0.7 of a screen) at 390 × 844 and 14
 **Judges**: Codex (GPT-6.3 Astra, medium) and Gemini (Gemini 4 Neon, medium), each in a fresh thread that sees only the pictures. Each scores calm, one focus a screen, size and space, memorable, tells you who he is, and one family, out of 10. After the baseline each compares two versions, unlabelled and in an order swapped between the two judges.
 
 **A round is kept** when neither judge prefers the version before it, calm rises, and "memorable" and "tells you who he is" each stay within half a point of the version before it.
-**Done** when both judges give calm, focus and size at least 8.5 and memorable at least 8, with all five measures met. Then Elias decides: this is taste, and scores only help.
+**From round 3**, on Elias's words of 26 Dec ("still being the best portfolio site ever... That's the bar that we're trying to surpass"), each version also gets a `best` score against the most acclaimed portfolios (rauno.me, bruno-simon.com, lynnandtonic.com, wodniack.dev, brittanychiang.com), which the judges score too. A round that is calmer and more ordinary is not progress. Calm may slip by 0.2, the judges' own noise, if `best` rises.
+**Done** when both judges give calm, focus and size at least 8.5 and memorable at least 8, with all five measures met. Then, from round 3, `best` at 9.3 or more, level with the highest of those sites. Then Elias decides: this is taste, and scores only help.
 
 **Must not break**: WCAG AA, the 13 px floor, reduced motion, no script, every link and fact reachable, no sideways scroll.
 
@@ -91,4 +92,38 @@ Changed after judging, so not judged: the phone's scarf shortened to about a scr
 
 **What options 2 and 3 leave out**: the ten rows of "What I've worked on so far", three of the path's captions, the day's workout, the history calendar and, in 3, the interactive parts. No new words were written.
 
-Allowance spent: 4 of 14 judge sessions.
+**Elias picked option 2, "Everything still"**, 26 Dec 14:07 UTC. He quite liked 3, but its small objects lose their detail, so no object gets smaller than it is in 2.
+
+### Round 2: words nearer their objects
+
+Three steps of the path instead of the line he had already read; Joveen's words are its page load, which its film shows (a line already on the live homepage); the words stand closer to the objects; Off the clock fills its row; the path runs margin to margin. Kept: both judges preferred it on both screens.
+
+| calm / focus / size / memorable / tells / family | As picked | Round 2 |
+|---|---|---|
+| Codex, phone | 8.6 8.4 8.0 9.0 8.3 8.5 | 8.4 8.3 8.5 9.2 8.7 8.8 |
+| Codex, laptop | 8.5 8.1 7.7 9.0 8.2 8.3 | 8.7 8.6 8.3 9.3 8.6 8.9 |
+| Gemini, phone | 7.4 7.2 7.1 8.5 7.6 7.5 | 7.5 7.3 7.2 8.5 8.2 7.5 |
+| Gemini, laptop | 7.9 7.9 7.7 8.7 7.8 7.6 | 8.1 8.2 8.0 8.8 8.4 7.7 |
+
+### Round 3: one first screen, one thing that moves
+
+The whole path is on a laptop's first screen; what he does now is the end of its row; BNP Paribas's sheet plots its run once, in place, as it is reached; the smaller projects are a plain list. Kept: both preferred it on both screens.
+
+| calm / focus / size / memorable / tells / family / **best** | Round 2 | Round 3 |
+|---|---|---|
+| Codex, phone | 9.1 8.2 8.4 8.7 8.0 8.5 **8.1** | 9.0 8.6 8.6 9.1 8.5 8.7 **8.6** |
+| Codex, laptop | 9.3 8.0 7.8 8.9 7.9 8.6 **8.2** | 9.1 8.7 8.4 9.3 8.8 8.9 **8.9** |
+| Gemini, phone | 8.2 7.4 7.6 8.1 8.2 7.6 **7.8** | 8.3 8.0 8.1 8.5 8.7 7.3 **8.2** |
+| Gemini, laptop | 8.5 7.9 7.7 8.2 8.3 7.7 **8.0** | 8.4 7.6 8.0 8.6 8.8 7.4 **8.3** |
+
+`best` for the others, Codex then Gemini: bruno-simon.com 9.4, 9.0; rauno.me 9.3, 9.3; lynnandtonic.com 9.1, 9.1; brittanychiang.com 8.6, 8.2; wodniack.dev not scored, 8.6. The judges scored these from memory, not from pictures.
+
+### Round 4: a wider showpiece and a paper skyline
+
+BNP Paribas's sheet a fifth wider, Argus Risk's rail across the whole page, the skyline softened, the sheet's figures there from the start, and its run inked over a faint copy, only while the page is still. **The judges split**: Codex preferred it (best 8.7 and 9.0, against 8.5 and 8.6), Gemini preferred round 3 (8.5 and 8.7, against 8.4 and 8.4). So the wide sheet and the rail are withdrawn, and the figures wait for the run again, as both asked. The softer skyline stays (Codex; Gemini asks for just that) and so does the faint run, for smoothness: at a quarter of the cloud browser's speed, scrolling past while it plots dropped 45 to 60 of 300 frames before and at most 2 after.
+
+The result, round 3 with those two changes, has not been judged as a whole.
+
+**What still separates it from the best, both judges**: six rows laid out alike; "Where I'm headed" and Optegra are the weakest stretches (Codex); the section icons and the film are from other families (Gemini; Elias asked for the icons). The scarf and the pair of passes are what a visitor would tell a friend about.
+
+Allowance spent: 10 of 14 judge sessions, 2 of them kept to confirm.

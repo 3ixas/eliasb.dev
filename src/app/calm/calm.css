@@ -460,46 +460,6 @@
   }
 }
 
-/* Two of the six break the row's rhythm: the sheet he works on by day is wider, and Argus Risk's rail runs the whole
-   page with its words under it, its tags no bigger than before. */
-@media (min-width: 1025px) {
-  [data-calm="2"] .gallery .plate.plate--a .plate__pic {
-    grid-column: 5 / 13;
-    margin-left: 24px !important;
-  }
-  [data-calm="2"] .gallery .plate.plate--e {
-    margin-top: 32px !important;
-
-    & .plate__pic {
-      grid-column: 1 / -1;
-      margin-inline: 0 !important;
-    }
-    & .plate__text {
-      z-index: 1;
-      padding-top: 72px;
-    }
-    & .sw--front,
-    & .sw--front > * {
-      --u: 0.86px;
-    }
-    & .sw [data-k="0"] {
-      --at: 49%;
-    }
-    & .sw [data-k="1"] {
-      --at: 69%;
-    }
-    & .sw [data-k="2"] {
-      --at: 89%;
-    }
-    & .stream__src {
-      margin-left: 41.6%;
-    }
-    & .under {
-      left: 41.6%;
-    }
-  }
-}
-
 /* London cut from paper: the hour's colours let down with the page's own, and each layer lying on the one behind. */
 body:has([data-calm="2"]) {
   & .site-foot {
