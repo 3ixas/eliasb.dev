@@ -34,14 +34,13 @@ From the Take D deck (`docs/review/2026-12-07-copy-deck/TAKE-D-COPY.md`, "Site-w
 
 ### 404
 
-From the Take D deck, "404". The Visitor pass hangs beside the words and turns over to show the five sections as links; the same five follow as a list, each with the menu's drawing of its section. The address is shortened in the middle to the pass's text limit.
+From the Take D deck, "404". The Visitor pass hangs beside the words, its back punched for this month; the five sections follow as a list, each with the menu's drawing of its section. The address is shortened in the middle to the pass's text limit.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
 | Title, heading, line | Shown | Nothing here · This page doesn’t exist. · It’s moved, or it never did. Everything else is where you left it. |
 | Visitor pass print: its band, the address asked for (struck through), its line, and its metadata beside it | Shown | Visitor · {address} · Not on file · 404 |
-| Visitor pass, a button that turns over; without script a picture with no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
-| Visitor pass, its back: the section names, as links | Shown | Work · Things I make · Where I’m headed · Off the clock · Say hello |
+| Visitor pass, a button that turns over; without script it prints no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
 | Section title, note | Shown | Try one of these · The homepage, a section at a time. |
 | Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
 

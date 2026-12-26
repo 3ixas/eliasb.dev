@@ -168,7 +168,7 @@ test("the 404's lanyard runs off the top of the screen", async ({ page }) => {
   await expect
     .poll(() =>
       page
-        .locator(".visitor__lanyard > i")
+        .locator(".visitor .pass__lanyard > i")
         .first()
         .evaluate((strap) => strap.getBoundingClientRect().top + scrollY),
     )

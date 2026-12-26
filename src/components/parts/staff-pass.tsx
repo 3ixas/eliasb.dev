@@ -1,6 +1,6 @@
 import { DotLine } from "@/components/parts/dot-line";
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { siteName } from "@/content/site";
 import { roleStories } from "@/content/stretch/role-stories";
 import type { RoleStorySlug } from "@/content/stretch/role-story";
@@ -28,12 +28,17 @@ export function StaffPass({ slug, lead = false, priority = false }: { slug: Role
 type Bearer = { name: string; photo: { src: string; width: number; height: number } };
 const elias: Bearer = { name: siteName, photo: passPortrait };
 
+/** A pass made out to nobody: what stands where a name would, and its status. */
+type Blank = { who: ReactNode; status: string };
+
 type PassCardProps = {
   /** Names the clip's gradient, so two passes on a page do not share one. */
   id: string;
   name: string;
   record: Pick<PassRecord, "short" | "lanyard">;
   bearer?: Bearer;
+  /** Printed in place of the name, role and dates, and of the status, on a pass made out to nobody (the 404's). */
+  blank?: Blank;
   hang: (typeof passHang)[RoleStorySlug];
   role: string;
   dates: string;
@@ -43,7 +48,7 @@ type PassCardProps = {
 };
 
 /** The pass from the values it prints, so a fixture can print any values through the same markup. */
-export function PassCard({ id, name, record, bearer = elias, hang, role, dates, panel, lead = false, priority = false }: PassCardProps) {
+export function PassCard({ id, name, record, bearer = elias, blank, hang, role, dates, panel, lead = false, priority = false }: PassCardProps) {
   const [from, to] = dateEnds(dates);
   return (
     <button
@@ -55,7 +60,7 @@ export function PassCard({ id, name, record, bearer = elias, hang, role, dates, 
       aria-pressed="false"
       aria-describedby={`${id}-back`}
     >
-      <PassPrint id={id} record={record} bearer={bearer} state={hang.state} role={role} dates={dates} priority={priority} />
+      <PassPrint id={id} record={record} bearer={bearer} blank={blank} state={hang.state} role={role} dates={dates} priority={priority} />
       <PassBack id={id} from={from} to={to} field={panel.field} current={hang.state === "current"} />
       <PassBackNote id={`${id}-back`} from={from} to={to} />
     </button>
@@ -73,7 +78,7 @@ export function PassPicture({ slug }: { slug: RoleStorySlug }) {
 }
 
 /** A still pass from the values it prints: an employer's other pass, printed by the same markup (Optegra's Role story). */
-export function PassStill({ id, record, bearer = elias, hang, role, dates, panel, className }: Omit<PassCardProps, "name" | "lead" | "priority"> & { className?: string }) {
+export function PassStill({ id, record, bearer = elias, hang, role, dates, panel, className }: Omit<PassCardProps, "name" | "lead" | "priority" | "blank"> & { className?: string }) {
   return (
     <span className={`pass pass--still${className ? ` ${className}` : ""}`} style={passStyle(record, hang, panel)} data-state={hang.state} aria-hidden="true">
       <PassPrint id={id} record={record} bearer={bearer} state={hang.state} role={role} dates={dates} />
@@ -84,10 +89,10 @@ export function PassStill({ id, record, bearer = elias, hang, role, dates, panel
 const passStyle = (record: PassCardProps["record"], hang: PassCardProps["hang"], panel: PanelColours) =>
   ({ "--field": panel.field, "--band-ink": panel.ink, "--lanyard": record.lanyard, "--tilt": `${hang.tilt}deg` }) as CSSProperties;
 
-type PassPrintProps = Pick<PassCardProps, "id" | "record" | "role" | "dates" | "priority"> & { bearer: Bearer; state: PassCardProps["hang"]["state"] };
+type PassPrintProps = Pick<PassCardProps, "id" | "record" | "blank" | "role" | "dates" | "priority"> & { bearer: Bearer; state: PassCardProps["hang"]["state"] };
 
 /** What every pass prints and hangs by: the lanyard, the clip and the card. */
-function PassPrint({ id, record, bearer: { name, photo }, state, role, dates, priority = false }: PassPrintProps) {
+function PassPrint({ id, record, bearer: { name, photo }, blank, state, role, dates, priority = false }: PassPrintProps) {
   return (
     <>
       <span className="pass__lanyard" aria-hidden="true">
@@ -102,14 +107,18 @@ function PassPrint({ id, record, bearer: { name, photo }, state, role, dates, pr
         <i className="pass__slot" />
         <Image className="pass__photo" src={photo.src} width={photo.width} height={photo.height} alt="" sizes="80px" preload={priority} unoptimized={photo.src.startsWith("data:")} />
         <span className="pass__who">
-          <b>{name}</b>
-          <span>{role}</span>
-          <span>{unbrokenEnds(dates)}</span>
+          {blank?.who ?? (
+            <>
+              <b>{name}</b>
+              <span>{role}</span>
+              <span>{unbrokenEnds(dates)}</span>
+            </>
+          )}
         </span>
         <span className="pass__foot">
           <span className="pass__status">
-            {state === "current" && <i className="pass__holo" />}
-            <DotLine facts={passStatus(state)} />
+            {state === "current" && !blank && <i className="pass__holo" />}
+            <DotLine facts={blank?.status ?? passStatus(state)} />
           </span>
           <i className="pass__code" />
         </span>

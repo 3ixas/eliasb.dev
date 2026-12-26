@@ -1,20 +1,15 @@
 /*
  * The 404 (docs/design/DESIGN.md "The 404", R-25; components/site/not-found-view.tsx and visitor-pass.tsx), loaded by the
- * 404 alone. The title and its line, the Visitor pass hanging on its lanyard (first, on a phone), then "Try one of these" over the homepage's
- * five sections as a list, each with the menu's drawing of its section. Its print is pass.css's.
- *
- * The pass (parts/visitor-hang.ts): --sw swings the whole about the lanyard's anchor, --pl tugs the card down (a
- * translate, so the tug never shifts layout), and `aria-pressed` turns it over to its back. Each springs on the site's
- * springs (--swing-ease, --home-ease, --turn-ease, written by the script). With reduced motion nothing moves.
+ * 404 alone. The title and its line, the Visitor pass hanging on its lanyard (first, on a phone), then "Try one of these"
+ * over the homepage's five sections as a list, each with the menu's drawing of its section. The pass is pass.css's.
  */
 @layer site {
-  /* From 900 px the words on the left, the pass in its own column on the right; the last row takes any height the pass
+  /* The words on the left, the pass in its own column on the right; the last row takes any height the pass
    needs, so it never pushes the list down. */
   .not-found {
-    --pc: 288px;
-    --drop: 160px;
+    --card: 264px;
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto 1fr;
     grid-template-areas: "title pass" "line pass" "try pass";
     column-gap: 56px;
@@ -148,320 +143,72 @@
     transform: translateY(calc((1 - var(--m)) * -6px)) scale(calc(0.85 + var(--m) * 0.15));
   }
 
-  /* ---- The Visitor pass ---- */
-
-  /* Swung far, the card's corners pass the window's sides; they are cut there rather than scrolling the page sideways. */
-  [data-not-found] main {
-    overflow-x: clip;
-  }
+  /* ---- The Visitor pass, hung as the homepage's is ---- */
 
   .visitor {
     grid-area: pass;
     position: relative;
-    display: flex;
-    justify-content: center;
-    height: calc(var(--drop) + var(--pc) + 96px);
-    /* The lanyard runs up and off the top of the page: it is never seen to start. */
+    justify-self: end;
+    width: var(--card);
   }
 
-  .visitor__hang {
-    position: relative;
-    width: var(--pc);
-    height: calc(var(--drop) + var(--pc));
-    transform-origin: 50% 0;
-    rotate: var(--sw, 0deg);
-    transition: rotate var(--swing-time, 0s) var(--swing-ease, linear);
+  .visitor .pass {
+    --card: inherit;
+    --drop: 142px;
   }
 
-  /* Two plies of woven ribbon from above the stage to the clip, stretching as the card is tugged. */
-  .visitor__lanyard {
-    position: absolute;
-    top: -2px;
-    left: 50%;
-    height: calc(var(--drop) - 18px + var(--pl, 0px));
-    pointer-events: none;
-    transition: height var(--home-time, 0s) var(--home-ease, linear);
-  }
-
-  .visitor__lanyard i {
-    position: absolute;
-    bottom: 0;
-    left: -9px;
-    width: 18px;
-    height: calc(100% + 100vh);
-    transform-origin: 50% 100%;
-    background:
-      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px),
-      linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 20% 80%, rgb(0 0 0 / 0.3)), #55534d;
-  }
-
-  .visitor__lanyard i:first-child {
-    transform: rotate(-5deg);
-    filter: brightness(0.84);
-  }
-
-  .visitor__lanyard i:last-child {
-    transform: rotate(5deg);
-    box-shadow: -1px 0 3px rgb(0 0 0 / 0.25);
-  }
-
-  .visitor__clip {
-    position: absolute;
-    top: calc(var(--drop) - 32px);
-    left: 50%;
-    z-index: 5;
-    width: 44px;
-    height: 68px;
-    margin-left: -22px;
-    pointer-events: none;
-    filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.32));
-  }
-
-  .visitor__clip,
-  .visitor__flip,
-  .visitor__turn {
-    translate: 0 var(--pl, 0px);
-    transition: translate var(--home-time, 0s) var(--home-ease, linear);
-  }
-
-  .visitor__flip,
-  .visitor__turn {
-    position: absolute;
-    top: var(--drop);
-    left: 0;
-    width: var(--pc);
-    height: var(--pc);
-  }
-
-  .visitor__flip {
-    z-index: 3;
-    pointer-events: none;
-    transform-style: preserve-3d;
-    transform: perspective(1100px) rotateY(var(--fy, 0deg));
-    transition:
-      translate var(--home-time, 0s) var(--home-ease, linear),
-      transform var(--turn-time, 0s) var(--turn-ease, linear);
-  }
-
-  .visitor[data-glance] .visitor__flip {
-    --fy: var(--glance);
-  }
-
-  .visitor:has(.visitor__turn[aria-pressed="true"]) .visitor__flip {
-    --fy: 180deg;
-  }
-
-  /* Held, it follows the hand at once. */
-  .visitor[data-held] :is(.visitor__hang, .visitor__lanyard, .visitor__clip, .visitor__flip, .visitor__turn) {
-    transition: none;
-  }
-
-  .visitor__face {
-    position: absolute;
-    inset: 0;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-
-  /* The print at the pass's size. */
-  .visitor .pass--visitor {
-    --card: var(--pc);
-  }
-
-  /* The card is the control: the button lies over it, unseen; turned, the back (and its links) lies over the button. */
-  .visitor__turn {
-    z-index: 4;
-    padding: 0;
-    border: 0;
-    border-radius: calc(var(--pc) / 14.5 * 0.8);
-    background: none;
-    cursor: pointer;
-    touch-action: pan-y;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .visitor__turn[hidden] {
-    display: none;
-  }
-
-  .visitor__turn:focus-visible {
-    outline: 2px solid var(--ring, var(--cobalt));
-    outline-offset: 3px;
-  }
-
-  .visitor__turn[aria-pressed="true"] {
-    z-index: 2;
-  }
-
-  .visitor[data-held] :is(.visitor__turn, .visitor__back) {
-    cursor: grabbing;
-  }
-
-  /* Its back: the same stock, the slot, and the five sections. Printed, so it keeps its light colours in both themes. */
-  .visitor__back {
-    --ink: #141416;
-    --cobalt: #2443d6;
-    color-scheme: light;
-    overflow: hidden;
-    border-radius: calc(var(--pc) / 14.5 * 0.8);
-    color: #141416;
-    background: linear-gradient(180deg, var(--stock), var(--stock-end));
-    box-shadow:
-      0 0 0 0.5px rgb(0 0 0 / 0.28),
-      0 1.5px 0 #c9c8c1,
-      0 3px 4px -1px rgb(0 0 0 / 0.22),
-      0 22px 30px -18px var(--shadow),
-      0 44px 60px -36px var(--shadow);
-    transform: rotateY(180deg);
-  }
-
-  .visitor:has(.visitor__turn[aria-pressed="true"]) .visitor__back {
-    pointer-events: auto;
-    touch-action: pan-y;
-  }
-
-  /* The punched slot, as the front's (pass.css), in the card's units. */
-  .visitor__back .pass__slot {
-    top: calc(var(--pc) / 14.5 * 0.9);
-    width: calc(var(--pc) / 14.5 * 2.9);
-    height: calc(var(--pc) / 14.5 * 0.8);
-    margin-left: calc(var(--pc) / 14.5 * -1.45);
-    border-radius: calc(var(--pc) / 14.5 * 0.4);
-  }
-
-  .visitor__way {
-    display: grid;
-    margin: 0;
-    padding: calc(var(--pc) / 14.5 * 1.9) 10px 0;
-    list-style: none;
-  }
-
-  .visitor__way a {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: 12px;
-    align-items: center;
-    /* Five rows under the slot fill the card on the narrowest phone; never under the 44px target. */
-    min-height: clamp(44px, calc((var(--pc) * 12.6 / 14.5 - 6px) / 5), 48px);
-    padding: 0 12px;
-    border-radius: 12px;
-    color: #141416;
-    font-family: var(--serif);
-    font-optical-sizing: auto;
-    font-size: var(--type-prose);
-    line-height: 1.1;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* The back's own cobalt, the light theme's, as it is printed. */
-  .visitor__way a:focus-visible {
-    outline: 2px solid var(--ring, var(--cobalt));
-    outline-offset: 3px;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .visitor__way a:hover {
-      background: rgb(17 17 19 / 0.07);
-    }
-  }
-
-  .visitor__mark {
-    display: block;
-    width: 34px;
-    height: 26px;
-  }
-
-  .visitor__mark svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  /* "404" in cobalt by the card's lower right corner. */
+  /* "404" in cobalt by the card's lower corner: outside it on the left, where the page has room at every width but a phone's. */
   .visitor__404 {
     position: absolute;
-    top: calc(var(--drop) + var(--pc) - 20px);
-    left: calc(50% + var(--pc) / 2 + 16px);
+    bottom: 36px;
+    right: calc(100% + 24px);
     color: var(--cobalt);
     font-size: var(--type-ui);
     font-weight: 600;
     line-height: 1;
   }
 
-  /* It drops in on arrival and swings to rest. */
-  @media (prefers-reduced-motion: no-preference) {
-    .visitor__hang {
-      animation: visitor-drop 1.6s var(--spring) 0.12s backwards;
-    }
+  .visitor__rail {
+    padding-bottom: 36px;
   }
-}
 
-@keyframes visitor-drop {
-  from {
-    translate: 0 -34px;
-    rotate: 9deg;
-  }
-}
-
-@layer site {
-  /* ---- Under 900 px: no room beside the card, so its number goes under it ---- */
-
-  @media (max-width: 899.98px) {
+  /* On a phone the pass comes first, hung from the top bar's one measure (--strap-x, calm-ground.css), as on the homepage. */
+  @media (max-width: 720px) {
     .not-found {
-      grid-template-columns: minmax(0, 1fr) var(--pc);
-      column-gap: 32px;
+      --card: var(--pass-card);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: "pass" "title" "line" "try";
     }
 
-    /* On a phone the pass comes first, hung from the top bar's one measure (--strap-x, calm-ground.css): its lanyard runs
-     up between the name and Work, and its card starts on the words' own left edge. */
-    @media (max-width: 720px) {
-      .not-found {
-        --pc: calc(2 * var(--strap-x));
-        --drop: 84px;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        grid-template-areas: "pass" "title" "line" "try";
-      }
+    .visitor {
+      justify-self: start;
+      margin-left: calc(var(--strap-x) - var(--pass-card) / 2);
+    }
 
-      .visitor {
-        justify-content: flex-start;
-        height: calc(var(--drop) + var(--pc) + 52px);
-      }
-
-      .not-found__title,
-      .not-found__try {
-        padding-top: 40px;
-      }
+    .visitor .pass {
+      --drop: clamp(40px, 8svh - 10px, 66px);
     }
 
     .visitor__404 {
-      top: calc(var(--drop) + var(--pc) + 18px);
-      right: calc(100% - var(--pc));
-      left: auto;
+      right: auto;
+      left: calc(100% + 16px);
+    }
+
+    .not-found__title,
+    .not-found__try {
+      padding-top: 40px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .visitor__hang,
-    .visitor__lanyard,
-    .visitor__clip,
-    .visitor__flip,
-    .visitor__turn,
     .not-found__list a {
       transition: none;
     }
   }
 
-  /* Forced colours: the pass and its back keep their print; the rings and the list take the system's. */
+  /* Forced colours: the pass keeps its print (pass.css); the rings and the list take the system's. */
   @media (forced-colors: active) {
-    .visitor__back,
-    .visitor__lanyard,
-    .visitor__way,
     .not-found__mark {
       forced-color-adjust: none;
     }
@@ -470,8 +217,7 @@
       border: 1px solid CanvasText;
     }
 
-    .not-found,
-    .visitor__back {
+    .not-found {
       --cobalt: Highlight;
     }
   }

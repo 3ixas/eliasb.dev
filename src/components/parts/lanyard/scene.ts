@@ -294,12 +294,17 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     hits.forEach((element, i) => (element.style.display = was[2 + i]));
     return width;
   };
-  // Nearest horizontally clipping ancestor, or the window's sides and the page's top when nothing clips.
+  // The nearest ancestor that clips the sides, and the nearest that clips the top (the page's main clips only its sides, so
+  // a strap runs on up behind the bar); the window's sides and the page's top when none does.
   const clipBounds = () => {
-    for (let at = stage.parentElement; at && at !== document.documentElement; at = at.parentElement) {
-      if (getComputedStyle(at).overflowX !== "visible") return at.getBoundingClientRect();
+    let sides: DOMRect | undefined;
+    let above: DOMRect | undefined;
+    for (let at = stage.parentElement; at && at !== document.documentElement && !(sides && above); at = at.parentElement) {
+      const { overflowX, overflowY } = getComputedStyle(at);
+      if (overflowX !== "visible") sides ??= at.getBoundingClientRect();
+      if (overflowY !== "visible") above ??= at.getBoundingClientRect();
     }
-    return { left: 0, right: document.documentElement.clientWidth, top: -window.scrollY };
+    return { left: sides?.left ?? 0, right: sides?.right ?? document.documentElement.clientWidth, top: above?.top ?? -window.scrollY };
   };
   // How far the canvas draws past the stage: to its clipping bounds (the window's sides or enclosing panel), never past
   // them, BLEED below, its rise above, and not at all sideways where the stage scrolls sideways itself.
