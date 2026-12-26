@@ -19,7 +19,7 @@ type Stats = ReturnType<typeof statsOf>;
 type Engine = {
   register: (again: (() => void) | null) => void;
   again: () => void;
-  /** The first run is plotted as the sheet is first seen, in place, rather than being there already. */ onSight: boolean;
+  /** The run the page came with lies faint until the sheet is first seen, and is then inked in, in place. */ onSight: boolean;
 };
 export const EngineContext = createContext<Engine | null>(null);
 

@@ -252,7 +252,7 @@
     min-width: 3.6em;
   }
   /* While Run again plots, the last run's figures are gone: each value is an empty ruled blank until the new run prints. */
-  .sheet:is([data-plotting], [data-awaits]) .sheet__readout dd {
+  .sheet[data-plotting=""] .sheet__readout dd {
     background: linear-gradient(rgb(11 106 69 / 0.4), rgb(11 106 69 / 0.4)) 0.6em 72% / calc(100% - 1.2em) 1px no-repeat;
     color: transparent;
   }
@@ -323,9 +323,12 @@
     background: #f7f5ee;
     translate: 0 -135%;
   }
-  .sheet:is([data-plotting], [data-awaits]) .sheet__price,
-  .sheet[data-awaits] :is(.sheet__run, .sheet__ends) {
+  .sheet:is([data-plotting], [data-awaits]) .sheet__price {
     visibility: hidden;
+  }
+  .sheet[data-awaits] .sheet__run,
+  .sheet__plot .sheet__faint {
+    opacity: 0.2;
   }
   .sheet__axis {
     display: flex;

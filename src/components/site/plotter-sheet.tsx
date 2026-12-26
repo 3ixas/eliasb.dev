@@ -21,6 +21,8 @@ const STRETCH = 0.14;
 /** The plotter's own ends of a run: its rail runs on before it draws and off once it has. */
 const ARRIVES_MS = 260;
 const LEAVES_MS = 300;
+/** The page is still once it has not been scrolled for this long. The first run is plotted only while it is. */
+const STILL_MS = 140;
 const KEYS: Record<string, (scale: number) => number> = {
   ArrowRight: (at) => at + STEPS.small,
   ArrowUp: (at) => at + STEPS.small,
@@ -186,6 +188,8 @@ export function PlotterSheet({
 
     const done = (told = true) => {
       plotting = 0;
+      faint?.remove();
+      faint = null;
       paper.removeAttribute("data-plotting");
       table.removeAttribute("aria-busy");
       rail.style.transform = pen.style.transform = "";
@@ -194,20 +198,40 @@ export function PlotterSheet({
       lift();
       if (told) say();
     };
-    /** `told` is off for a run nobody asked for: a screen reader is not interrupted with its result. */
-    const again = (told = true) => {
+    /** When the page last scrolled: nothing is painted under a scroll, so the first run waits for it, and picks up after. */
+    let scrolled = -Infinity;
+    const scrolling = () => {
+      scrolled = performance.now();
+    };
+    /** The finished run, faint under the pens while the first one is inked over it. */
+    let faint: HTMLCanvasElement | null = null;
+    const underlay = () => {
+      faint = ink.cloneNode() as HTMLCanvasElement;
+      faint.className = "sheet__ink sheet__faint";
+      faint.removeAttribute("role");
+      faint.removeAttribute("aria-label");
+      faint.setAttribute("aria-hidden", "true");
+      faint.getContext("2d")?.drawImage(ink, 0, 0);
+      ink.before(faint);
+    };
+    /** Plots a new run; or, `first`, inks over the one the page came with, which lies faint on the sheet until then. */
+    const again = (first = false) => {
+      const told = !first;
+      faint?.remove();
+      faint = null;
       paper.removeAttribute("data-awaits");
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(moving);
       moving = 0;
       // As open as it was going to be: a run asked for mid-settle settles first.
-      latest.current = runAgain(openTo(latest.current, aim.current));
+      latest.current = first ? latest.current : runAgain(openTo(latest.current, aim.current));
       shown = aim.current;
       lifting++;
       if (stillness()) return done(told);
       // The last run's figures leave the readout while the new one is plotted; its own print when it is down.
-      paper.setAttribute("data-plotting", "");
-      table.setAttribute("aria-busy", "true");
+      paper.setAttribute("data-plotting", first ? "first" : "");
+      if (told) table.setAttribute("aria-busy", "true");
+      else underlay();
       const plot = plotOf(aim.current);
       const widest = read({ ...latest.current, scale: REACH.most });
       const from = { high: jaws.high.style.transform, low: jaws.low.style.transform };
@@ -216,6 +240,7 @@ export function PlotterSheet({
       // The jaws open out of the way, and close on the new run's spread as its last walks come in.
       for (const jaw of ["high", "low"] as const) {
         jaws[jaw].style.transform = closed[jaw];
+        if (first) continue;
         jaws[jaw].animate(
           [
             { transform: from[jaw], easing: "cubic-bezier(.4,0,.2,1)" },
@@ -230,11 +255,12 @@ export function PlotterSheet({
       painted = aim.current;
       const draw = plotAgain(ink, plot);
       paintEnds(ends, plot.reading.bands, 0);
-      let start = -1;
+      let ms = 0;
+      let before = -1;
       const tick = (now: number) => {
         if (!alive) return;
-        if (start < 0) start = now;
-        const ms = now - start;
+        if (before >= 0 && !(first && performance.now() - scrolled < STILL_MS)) ms += now - before;
+        before = now;
         const pose = draw(Math.max(0, ms - ARRIVES_MS));
         const off = ms < ARRIVES_MS ? (1 - ms / ARRIVES_MS) ** 2 : 0;
         const gone = Math.min(1, Math.max(0, (ms - ARRIVES_MS - PLOT_MS) / LEAVES_MS));
@@ -248,18 +274,19 @@ export function PlotterSheet({
       plotting = requestAnimationFrame(tick);
     };
     engine?.register(() => again());
-    // Until the sheet is seen it is blank paper; then its run is plotted, once. Already on screen, it is left whole.
+    // Until the sheet is seen its run is faint on it; then it is inked in, once. Already on screen, it is left whole.
     const sight = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         sight.disconnect();
-        if (paper.hasAttribute("data-awaits")) again(false);
+        if (paper.hasAttribute("data-awaits")) again(true);
       },
       { threshold: 0.6 },
     );
     if (engine?.onSight && !stillness() && paper.getBoundingClientRect().top > window.innerHeight * 0.8) {
       paper.setAttribute("data-awaits", "");
       sight.observe(paper);
+      window.addEventListener("scroll", scrolling, { passive: true });
     }
 
     const laid = still
@@ -286,6 +313,8 @@ export function PlotterSheet({
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(saying);
       sight.disconnect();
+      window.removeEventListener("scroll", scrolling);
+      faint?.remove();
       paper.removeAttribute("data-awaits");
       resized.disconnect();
       relit.disconnect();
