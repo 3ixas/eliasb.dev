@@ -7,9 +7,6 @@
 /* ======== 1: the homepage, turned down ======== */
 
 /* The path without its floating pictures, in fewer screens. */
-[data-calm="1"] .path {
-  height: 600svh;
-}
 [data-calm="1"] .path__figures {
   display: none;
 }
@@ -45,6 +42,9 @@
   --u: min(0.84px, 0.1vh);
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-calm="1"] .path {
+    height: 600svh;
+  }
   [data-calm="1"] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {
     --room: 44vh;
   }
@@ -59,9 +59,6 @@
   }
 }
 @media (max-width: 720px) {
-  [data-calm="1"] .path {
-    height: 580svh;
-  }
   [data-calm="1"] .plate--a .plate__pic--bnp {
     --sheet-w: 80%;
   }
@@ -132,7 +129,7 @@
   /* ---- The line ---- */
   & .line {
     --path-green: light-dark(#008152, #3ecf8e);
-    --path-brown: light-dark(#a8612c, #dfa068);
+    --path-brown: light-dark(#a05a26, #dfa068);
     --path-soft: light-dark(#5c5d5f, #a3a39f);
     display: grid;
     gap: clamp(36px, 4vw, 56px);
@@ -354,6 +351,11 @@
     }
   }
 }
+@media (min-width: 721px) and (max-width: 999.98px) {
+  :is([data-calm="2"], [data-calm="3"]) .scarf__stage {
+    --b: 16px;
+  }
+}
 @media (max-width: 720px) {
   :is([data-calm="2"], [data-calm="3"]) {
     & .opening {
@@ -370,6 +372,14 @@
     & .headed__parts {
       gap: 26px;
     }
+    /* The whole year in about one screen. */
+    & .scarf__stage {
+      --b: 10.5px;
+      padding-top: var(--subject-gap);
+    }
+    & .scarf__ground {
+      margin-bottom: calc(9 * var(--b));
+    }
     & .still--line {
       --u: calc((100vw - 2 * var(--gutter) - 32px) / 440);
       grid-template-columns: repeat(3, auto);
@@ -385,13 +395,6 @@
     & .still--line [data-item="ticket"] > .still__words {
       grid-row: 3;
       margin-top: 14px;
-    }
-    & .scarf__stage {
-      --b: 13px;
-      padding-top: var(--subject-gap);
-    }
-    & .scarf__ground {
-      margin-bottom: calc(9 * var(--b));
     }
   }
 }
@@ -455,6 +458,24 @@
   }
   [data-calm="2"] .gallery .plate--c .plate__pic {
     margin-block: 0 !important;
+  }
+  [data-calm="2"] .gallery .plate--b .plate__pic {
+    justify-self: start;
+  }
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  [data-calm="2"] .gallery .plate--d .plate__pic--threshold {
+    --u: 1.3px;
+    width: 100%;
+    margin: 0;
+  }
+  [data-calm="2"] .gallery .plate--f .plate__pic--flowtime {
+    --u: 0.6px;
+    --stands-at: 18%;
+    --answers-at: 52%;
+    --answers-wide: 44%;
+    width: 100%;
+    margin: 0;
   }
 }
 @media (max-width: 720px) {
@@ -545,7 +566,7 @@
     --stands-at: calc(var(--stand) / 2);
   }
 }
-@media (min-width: 721px) {
+@media (min-width: 1000px) {
   [data-calm="3"] {
     & .shelf {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -565,11 +586,12 @@
     }
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 999.98px) {
   [data-calm="3"] {
     /* Each object is laid out at a size its drawing is made for, and shown at under half of it. */
     & .shelf {
       --mini: 0.44;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
       gap: 48px;
     }
     & .shelf .plate {

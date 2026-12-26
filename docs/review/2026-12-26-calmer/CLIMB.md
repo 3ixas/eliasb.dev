@@ -8,6 +8,7 @@ Elias, passing on what his father (a creative director) and his wife said, and a
 
 - **Keep**: real objects on a calm ground, the staff pass, the type, the colours, the words and every fact. It must still be recognisably this site.
 - **Change**: pull it back until it is calm without being boring.
+- **Three first, then one** (Elias, 10:00 UTC): option 1 with barely any changes, option 2 with a few more, option 3 as a stretch. He picks one and the climb goes on from there.
 - **Scope**: the homepage. The inner pages keep their design until a direction is chosen.
 
 ## What makes it chaotic
@@ -52,3 +53,42 @@ Measured on a scripted walk (a frame every 0.7 of a screen) at 390 × 844 and 14
 **Limits of the proof**: judges see still frames, so neither can judge how it feels to scroll. Smoothness and touch need Elias's iPhone.
 
 ## Rounds
+
+### Baseline: the live homepage
+
+| | calm | focus | size | memorable | tells | family |
+|---|---|---|---|---|---|---|
+| Codex, phone | 5.8 | 6.3 | 6.1 | 9.0 | 7.5 | 7.7 |
+| Codex, laptop | 6.7 | 7.2 | 7.4 | 9.3 | 8.1 | 8.2 |
+| Gemini, phone | 4.6 | 6.2 | 5.5 | 8.6 | 8.0 | 6.1 |
+| Gemini, laptop | 5.4 | 6.6 | 6.8 | 9.0 | 8.4 | 6.4 |
+
+Both named the same culprits: the career path is too long, the objects that build themselves should stand still, and the weight stack, the history calendar and the ropes should go. Both would keep the two passes, the BNP Paribas sheet, the jar and a small scarf.
+
+### Round 1: three options, at `/calm/1`, `/calm/2` and `/calm/3` (`/calm/0` is the live homepage)
+
+1. **Turned down.** The same page and the same assemblies. Objects at about three quarters, half the hold, the path in 6 screens of scroll instead of 8 and without its floating pictures.
+2. **Everything still.** Each object arrives whole, words at the left and object at the right every time. The path is one drawing. The ropes, the weight stack and the history calendar are out, and the scarf is small and finished.
+3. **A shelf.** As option 2, with the six projects as small objects, three to a row (one small row each on a phone).
+
+| | Live | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Length on a phone, in screens | 24.7 | 20.9 | 10.9 | 7.5 |
+| Length on a laptop, in screens | 24.6 | 20.9 | 8.8 | 6.7 |
+
+Judged together by both, unlabelled and in opposite orders. Both ranked them 2, 3, 1, live.
+
+| calm / focus / size / memorable / tells / family | Live | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Codex, phone | 4.6 5.8 5.3 9.1 6.4 7.1 | 6.1 6.9 7.3 8.9 7.1 7.8 | **8.7 8.6 8.5 8.8 8.7 8.8** | 7.6 6.5 6.3 7.5 9.0 8.3 |
+| Codex, laptop | 5.3 6.2 5.9 9.3 6.7 7.3 | 6.7 7.3 7.5 9.0 7.4 8.0 | **9.0 8.9 8.2 8.9 8.6 9.0** | 8.3 7.2 7.0 8.0 9.1 8.6 |
+| Gemini, phone | 4.2 5.0 6.1 7.8 7.2 5.9 | 5.4 6.3 6.6 8.1 7.7 6.8 | **8.3 8.5 8.2 8.6 8.8 8.2** | 7.9 6.4 6.2 7.2 7.6 8.1 |
+| Gemini, laptop | 4.9 5.8 6.9 8.2 7.6 6.2 | 5.9 6.7 7.3 8.4 8.1 6.9 | **8.8 8.9 8.6 8.7 9.0 8.3** | 8.5 6.8 7.2 7.5 8.0 8.2 |
+
+Changed after judging, so not judged: the phone's scarf shortened to about a screen, one brown darkened to meet AA, and the tablet layouts.
+
+**For the next rounds, if option 2 is picked**: Off the clock leaves the right half empty on a laptop (Gemini); the words stand far from their objects on a laptop (Codex); the opening, the captions and "What I do now" say the same thing three times (Codex); Joveen's words are about the API and its object about page load (Codex); one object could keep its assembly, the BNP Paribas sheet (Codex); the skyline is from another family (Gemini, but Elias really likes it, so it stays).
+
+**What options 2 and 3 leave out**: the ten rows of "What I've worked on so far", three of the path's captions, the day's workout, the history calendar and, in 3, the interactive parts. No new words were written.
+
+Allowance spent: 4 of 14 judge sessions.
