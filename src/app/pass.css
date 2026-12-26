@@ -6,60 +6,62 @@
  * rests.
  */
 
-.pass {
-  --card: 248px;
-  /* Who and when: the band, the portrait with the name, role and dates, and the foot (#493). */
-  --card-height: 14.5em;
-  --drop: clamp(140px, 25svh, 232px);
-  position: relative;
-  display: block;
-  flex: none;
-  width: var(--card);
-  margin: 0;
-  border: 0;
-  padding: var(--drop) 0 0;
-  border-radius: 0.8em;
-  color: inherit;
-  background: none;
-  font: inherit;
-  font-size: calc(var(--card) / 14.5);
-  letter-spacing: inherit;
-  word-spacing: inherit;
-  text-align: inherit;
-  text-transform: inherit;
-  text-indent: inherit;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  text-decoration: none;
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: 50% 0;
-  transition: transform 0.8s var(--spring);
-  /* Its own layer: the swing and the lean turn the card as painted, rather than repainting its blurred shadows every frame. */
-  will-change: transform;
-}
-
-.pass--lead {
-  --card: 264px;
-}
-
-/* It swings to rest once on arrival, each 80 ms after the last; reduced motion shows it at rest. */
-@media (prefers-reduced-motion: no-preference) {
+@layer site {
   .pass {
-    animation: pass-swing 1.8s cubic-bezier(0.3, 1.35, 0.4, 1) backwards;
+    --card: 248px;
+    /* Who and when: the band, the portrait with the name, role and dates, and the foot (#493). */
+    --card-height: 14.5em;
+    --drop: clamp(140px, 25svh, 232px);
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--card);
+    margin: 0;
+    border: 0;
+    padding: var(--drop) 0 0;
+    border-radius: 0.8em;
+    color: inherit;
+    background: none;
+    font: inherit;
+    font-size: calc(var(--card) / 14.5);
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    text-align: inherit;
+    text-transform: inherit;
+    text-indent: inherit;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    transform: rotate(var(--tilt, 0deg));
+    transform-origin: 50% 0;
+    transition: transform 0.8s var(--spring);
+    /* Its own layer: the swing and the lean turn the card as painted, rather than repainting its blurred shadows every frame. */
+    will-change: transform;
   }
 
-  .pass:nth-child(2) {
-    animation-delay: 80ms;
+  .pass--lead {
+    --card: 264px;
   }
 
-  .pass:nth-child(3) {
-    animation-delay: 160ms;
-  }
+  /* It swings to rest once on arrival, each 80 ms after the last; reduced motion shows it at rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pass {
+      animation: pass-swing 1.8s cubic-bezier(0.3, 1.35, 0.4, 1) backwards;
+    }
 
-  /* On hover it leans the other way. */
-  @media (hover: hover) and (pointer: fine) {
-    .pass:hover {
-      transform: rotate(calc(var(--tilt, 0deg) * -0.7));
+    .pass:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .pass:nth-child(3) {
+      animation-delay: 160ms;
+    }
+
+    /* On hover it leans the other way. */
+    @media (hover: hover) and (pointer: fine) {
+      .pass:hover {
+        transform: rotate(calc(var(--tilt, 0deg) * -0.7));
+      }
     }
   }
 }
@@ -70,546 +72,483 @@
   }
 }
 
-/* The ring is round the face that shows: the card, or turned, its back. */
-.pass:focus-visible {
-  outline: none;
-}
+@layer site {
+  /* The ring is round the face that shows: the card, or turned, its back. */
+  .pass:focus-visible {
+    outline: none;
+  }
 
-.pass:focus-visible .pass__card,
-.pass[aria-pressed="true"]:focus-visible .pass__back {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-}
+  .pass:focus-visible .pass__card,
+  .pass[aria-pressed="true"]:focus-visible .pass__back {
+    outline: 2px solid var(--ring, var(--cobalt));
+    outline-offset: 3px;
+  }
 
-/* Two plies of woven ribbon, opening upward at 4.5° each way and running out of view at the top. */
-.pass__lanyard {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: calc(var(--drop) - 1.25em);
-}
+  /* Two plies of woven ribbon, opening upward at 4.5° each way and running out of view at the top. */
+  .pass__lanyard {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: calc(var(--drop) - 1.25em);
+  }
 
-.pass__lanyard i {
-  position: absolute;
-  bottom: 0;
-  left: -0.5em;
-  width: 1em;
-  height: calc(100% + 60px);
-  transform-origin: 50% 100%;
-  background:
-    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 18% 82%, rgb(0 0 0 / 0.28)),
-    var(--lanyard);
-}
+  .pass__lanyard i {
+    position: absolute;
+    bottom: 0;
+    left: -0.5em;
+    width: 1em;
+    height: calc(100% + 60px);
+    transform-origin: 50% 100%;
+    background:
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 18% 82%, rgb(0 0 0 / 0.28)), var(--lanyard);
+  }
 
-.pass__lanyard i:first-child {
-  transform: rotate(-4.5deg);
-  filter: brightness(0.8);
-}
+  .pass__lanyard i:first-child {
+    transform: rotate(-4.5deg);
+    filter: brightness(0.8);
+  }
 
-.pass__lanyard i:last-child {
-  transform: rotate(4.5deg);
-  box-shadow: -1px 0 2px rgb(0 0 0 / 0.25);
-}
+  .pass__lanyard i:last-child {
+    transform: rotate(4.5deg);
+    box-shadow: -1px 0 2px rgb(0 0 0 / 0.25);
+  }
 
-/* The clip: a crimp, a swivel and a loop that is threaded through the slot: its left leg lies over the card, its right leg goes behind the card
+  /* The clip: a crimp, a swivel and a loop that is threaded through the slot: its left leg lies over the card, its right leg goes behind the card
    (the notch hides it from the card's top edge to the slot) and shows again in the slot. The legs end a third of the way down the slot, where the loop turns behind the card and the slot's upper edge rests on it: the card hangs from the loop and does not float. */
-.pass__clip {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--drop) - 1.75em);
-  z-index: 2;
-  width: 2.5em;
-  height: 4.375em;
-  margin-left: -1.25em;
-  clip-path: polygon(0 0, 100% 0, 100% 1.75em, 50% 1.75em, 50% 2.65em, 100% 2.65em, 100% calc(100% - 1.425em), 0 calc(100% - 1.425em));
-  filter: drop-shadow(0 0.08em 0.06em rgb(0 0 0 / 0.45));
-}
-
-/* CR80: 14.5 by 23. White stock, a hairline edge, a 1.5 px lower edge for thickness and two soft shadows. */
-.pass__card {
-  position: relative;
-  display: block;
-  height: var(--card-height);
-  overflow: hidden;
-  border-radius: 0.8em;
-  color: #141416;
-  font-family: var(--sans);
-  line-height: 1.2;
-  background: linear-gradient(180deg, var(--stock), var(--stock-end));
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.28),
-    0 1.5px 0 #c9c8c1,
-    0 3px 4px -1px rgb(0 0 0 / 0.22),
-    0 22px 30px -18px var(--shadow),
-    0 44px 60px -36px var(--shadow);
-}
-
-.pass__band {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: 4.9em;
-  padding: 0 1.15em 0.7em;
-  color: var(--band-ink);
-  background:
-    repeating-linear-gradient(118deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 6px),
-    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 60%),
-    var(--field);
-}
-
-/* Never under 24 px, so the name stays large text on any card (the opening's are smaller) and its ink needs 3:1 on the band under the sheen. */
-.pass__band span {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: max(24px, 1.41em);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.012em;
-  /* Two lines fit under the clip; a longer name ends in an ellipsis. The padding keeps descenders from the cut. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-
-/* The punched slot shows the page through the card. */
-.pass__slot {
-  position: absolute;
-  top: 0.9em;
-  left: 50%;
-  width: 2.9em;
-  height: 0.8em;
-  margin-left: -1.45em;
-  border-radius: 0.4em;
-  background: var(--page);
-  box-shadow: inset 0 0.1em 0.14em rgb(0 0 0 / 0.5), 0 0.5px 0 rgb(255 255 255 / 0.35);
-}
-
-.pass__photo {
-  position: absolute;
-  left: 1.15em;
-  top: 5.6em;
-  width: 4.3em;
-  height: 5.2em;
-  border-radius: 0.3em;
-  background: #e9e2d6;
-  object-fit: cover;
-  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25);
-}
-
-.pass[data-state="returned"] .pass__photo {
-  filter: grayscale(1) contrast(1.05);
-}
-
-.pass__who {
-  position: absolute;
-  left: 6.15em;
-  right: 0.8em;
-  top: 5.5em;
-  display: grid;
-  gap: 0.1em;
-}
-
-.pass__who b {
-  margin-bottom: 0.14em;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: 1.24em;
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.012em;
-}
-
-.pass__who span,
-.pass__status {
-  font-size: max(13px, 0.76em);
-}
-
-.pass__who span {
-  line-height: 1.22;
-}
-
-.pass__who span:last-child {
-  color: #5c5b56;
-}
-
-.pass__foot {
-  position: absolute;
-  left: 1.15em;
-  right: 1.15em;
-  bottom: 0.78em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.pass__status {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-weight: 600;
-  color: #4b4a46;
-}
-
-.pass__holo {
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 50%;
-  background: conic-gradient(from var(--holo-turn, 20deg), #9fe8ff, #dcb8ff, #ffe39a, #a9f5c4, #9fe8ff);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 0.5px rgb(0 0 0 / 0.3);
-}
-
-.pass__code {
-  width: 4.4em;
-  height: 1.05em;
-  opacity: 0.82;
-  background: repeating-linear-gradient(90deg, #141416 0 1px, transparent 1px 3px, #141416 3px 5px, transparent 5px 6px, #141416 6px 7px, transparent 7px 10px, #141416 10px 12px, transparent 12px 13px);
-}
-
-/* The light on the laminate: it follows a fine pointer (pass-light.tsx) and brightens on hover. */
-.pass__sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.55;
-  background:
-    radial-gradient(16em circle at var(--light-x, 28%) var(--light-y, 6%), rgb(255 255 255 / 0.5), transparent 55%),
-    linear-gradient(160deg, transparent 55%, rgb(0 0 0 / 0.05));
-  transition: opacity 0.4s var(--out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pass:hover .pass__sheen {
-    opacity: 1;
+  .pass__clip {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--drop) - 1.75em);
+    z-index: 2;
+    width: 2.5em;
+    height: 4.375em;
+    margin-left: -1.25em;
+    clip-path: polygon(0 0, 100% 0, 100% 1.75em, 50% 1.75em, 50% 2.65em, 100% 2.65em, 100% calc(100% - 1.425em), 0 calc(100% - 1.425em));
+    filter: drop-shadow(0 0.08em 0.06em rgb(0 0 0 / 0.45));
   }
-}
 
-/* The drawn back (PassBack): shown in the card's place while the pass is turned, without the 3D scene (the scene's card
+  /* CR80: 14.5 by 23. White stock, a hairline edge, a 1.5 px lower edge for thickness and two soft shadows. */
+  .pass__card {
+    position: relative;
+    display: block;
+    height: var(--card-height);
+    overflow: hidden;
+    border-radius: 0.8em;
+    color: #141416;
+    font-family: var(--sans);
+    line-height: 1.2;
+    background: linear-gradient(180deg, var(--stock), var(--stock-end));
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.28),
+      0 1.5px 0 #c9c8c1,
+      0 3px 4px -1px rgb(0 0 0 / 0.22),
+      0 22px 30px -18px var(--shadow),
+      0 44px 60px -36px var(--shadow);
+  }
+
+  .pass__band {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 4.9em;
+    padding: 0 1.15em 0.7em;
+    color: var(--band-ink);
+    background: repeating-linear-gradient(118deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 6px), linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 60%), var(--field);
+  }
+
+  /* Never under 24 px, so the name stays large text on any card (the opening's are smaller) and its ink needs 3:1 on the band under the sheen. */
+  .pass__band span {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: max(24px, 1.41em);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    /* Two lines fit under the clip; a longer name ends in an ellipsis. The padding keeps descenders from the cut. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  /* The punched slot shows the page through the card. */
+  .pass__slot {
+    position: absolute;
+    top: 0.9em;
+    left: 50%;
+    width: 2.9em;
+    height: 0.8em;
+    margin-left: -1.45em;
+    border-radius: 0.4em;
+    background: var(--page);
+    box-shadow:
+      inset 0 0.1em 0.14em rgb(0 0 0 / 0.5),
+      0 0.5px 0 rgb(255 255 255 / 0.35);
+  }
+
+  .pass__photo {
+    position: absolute;
+    left: 1.15em;
+    top: 5.6em;
+    width: 4.3em;
+    height: 5.2em;
+    border-radius: 0.3em;
+    background: #e9e2d6;
+    object-fit: cover;
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25);
+  }
+
+  .pass[data-state="returned"] .pass__photo {
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  .pass__who {
+    position: absolute;
+    left: 6.15em;
+    right: 0.8em;
+    top: 5.5em;
+    display: grid;
+    gap: 0.1em;
+  }
+
+  .pass__who b {
+    margin-bottom: 0.14em;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 1.24em;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.012em;
+  }
+
+  .pass__who span,
+  .pass__status {
+    font-size: max(13px, 0.76em);
+  }
+
+  .pass__who span {
+    line-height: 1.22;
+  }
+
+  .pass__who span:last-child {
+    color: #5c5b56;
+  }
+
+  .pass__foot {
+    position: absolute;
+    left: 1.15em;
+    right: 1.15em;
+    bottom: 0.78em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pass__status {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 600;
+    color: #4b4a46;
+  }
+
+  .pass__holo {
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: conic-gradient(from var(--holo-turn, 20deg), #9fe8ff, #dcb8ff, #ffe39a, #a9f5c4, #9fe8ff);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.75),
+      0 0 0 0.5px rgb(0 0 0 / 0.3);
+  }
+
+  .pass__code {
+    width: 4.4em;
+    height: 1.05em;
+    opacity: 0.82;
+    background: repeating-linear-gradient(
+      90deg,
+      #141416 0 1px,
+      transparent 1px 3px,
+      #141416 3px 5px,
+      transparent 5px 6px,
+      #141416 6px 7px,
+      transparent 7px 10px,
+      #141416 10px 12px,
+      transparent 12px 13px
+    );
+  }
+
+  /* The light on the laminate: it follows a fine pointer (pass-light.tsx) and brightens on hover. */
+  .pass__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background: radial-gradient(16em circle at var(--light-x, 28%) var(--light-y, 6%), rgb(255 255 255 / 0.5), transparent 55%), linear-gradient(160deg, transparent 55%, rgb(0 0 0 / 0.05));
+    transition: opacity 0.4s var(--out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pass:hover .pass__sheen {
+      opacity: 1;
+    }
+  }
+
+  /* The drawn back (PassBack): shown in the card's place while the pass is turned, without the 3D scene (the scene's card
    prints it, lanyard/face.ts). Its art is drawn in the card's units; its dates are printed under the holes. */
-.pass__back {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  display: none;
-  width: 100%;
-  height: var(--card-height);
-  overflow: hidden;
-  border-radius: 0.8em;
-  color: #141416;
-  font-family: var(--sans);
-  line-height: 1.2;
-  background: linear-gradient(180deg, var(--stock), var(--stock-end));
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.28),
-    0 1.5px 0 #c9c8c1,
-    0 3px 4px -1px rgb(0 0 0 / 0.22),
-    0 22px 30px -18px var(--shadow),
-    0 44px 60px -36px var(--shadow);
-}
-
-.pass[aria-pressed="true"] .pass__card {
-  visibility: hidden;
-}
-
-.pass[aria-pressed="true"] .pass__back {
-  display: block;
-}
-
-.pass__back-art {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.pass__span {
-  position: absolute;
-  top: 6.45em;
-  right: 1.15em;
-  left: 1.15em;
-  display: flex;
-  justify-content: space-between;
-  color: #4b4a46;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.pass__span > span {
-  font-size: max(13px, 0.76em);
-}
-
-/* Where each socket's find goes, over its drawn socket. */
-.pass__board i {
-  position: absolute;
-  display: block;
-  width: 1.5em;
-  height: 1.5em;
-  translate: -50% -50%;
-}
-
-.pass__board svg,
-.pass__pins svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* All seven found: pinned to the band's free corner right of the clip like enamel pins, three over four. */
-.pass__pins {
-  --pc: 1.45em;
-  --pin: 1.65em;
-  position: absolute;
-  right: 0.45em;
-  bottom: 0.5em;
-  display: grid;
-  grid-template-columns: repeat(4, var(--pc));
-  grid-auto-rows: calc(var(--pc) + 0.1em);
-  pointer-events: none;
-}
-
-.pass__pins i {
-  display: block;
-  width: var(--pin);
-  height: var(--pin);
-  margin: calc((var(--pc) - var(--pin)) / 2);
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.5));
-}
-
-.pass__pins i:nth-child(-n + 3) {
-  grid-row: 1;
-}
-
-.pass__pins i:nth-child(1) {
-  grid-column: 2;
-}
-
-.pass__pins i:nth-child(2) {
-  grid-column: 3;
-}
-
-.pass__pins i:nth-child(3) {
-  grid-column: 4;
-}
-
-.pass__pins i:nth-child(n + 4) {
-  grid-row: 2;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pass__pins i {
-    animation: pin-in 0.55s var(--spring) backwards;
-    animation-delay: calc(0.2s + var(--k, 0) * 80ms);
+  .pass__back {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    height: var(--card-height);
+    overflow: hidden;
+    border-radius: 0.8em;
+    color: #141416;
+    font-family: var(--sans);
+    line-height: 1.2;
+    background: linear-gradient(180deg, var(--stock), var(--stock-end));
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.28),
+      0 1.5px 0 #c9c8c1,
+      0 3px 4px -1px rgb(0 0 0 / 0.22),
+      0 22px 30px -18px var(--shadow),
+      0 44px 60px -36px var(--shadow);
   }
 
-  .pass__board i svg {
-    animation: socket-in 0.5s var(--spring) backwards;
+  .pass[aria-pressed="true"] .pass__card {
+    visibility: hidden;
+  }
+
+  .pass[aria-pressed="true"] .pass__back {
+    display: block;
+  }
+
+  .pass__back-art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pass__span {
+    position: absolute;
+    top: 6.45em;
+    right: 1.15em;
+    left: 1.15em;
+    display: flex;
+    justify-content: space-between;
+    color: #4b4a46;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass__span > span {
+    font-size: max(13px, 0.76em);
   }
 }
 
-@keyframes pin-in {
-  from {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.4);
+@layer site {
+  /* A pass as a picture (PassPicture, the Résumé's objects): still, never turned; whatever holds it moves it. */
+  .pass.pass--still {
+    transform: none;
+    animation: none;
+    transition: none;
+    will-change: auto;
   }
-}
 
-@keyframes socket-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-/* A pass as a picture (PassPicture, the Résumé's objects): still, never turned; whatever holds it moves it. */
-.pass.pass--still {
-  transform: none;
-  animation: none;
-  transition: none;
-  will-change: auto;
-}
-
-/* The 404's Visitor pass (#470): the print only, which the 404 hangs, swings and turns at its own size (not-found.css). A
+  /* The 404's Visitor pass (#470): the print only, which the 404 hangs, swings and turns at its own size (not-found.css). A
    band of ink on the stock under a hairline, a silhouette in the photo's place, and the address asked for, struck
    through, over at most three lines. */
-.pass--visitor {
-  padding-top: 0;
-  transform: none;
-  animation: none;
-  transition: none;
-  will-change: auto;
-}
-
-.pass--visitor .pass__band {
-  color: #141416;
-  background: none;
-  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14);
-}
-
-.pass__silhouette {
-  overflow: hidden;
-  fill: #b9b8b1;
-}
-
-.pass__address {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  color: #4b4a46;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: 1.24em;
-  font-weight: 500;
-  line-height: 1.12;
-}
-
-/* Forced colours keep the pass as drawn: it is a picture of a printed object. Its ring is the system's highlight. */
-@media (forced-colors: active) {
-  .pass__card,
-  .pass__back {
-    forced-color-adjust: none;
-    --cobalt: Highlight;
-  }
-
-  .lanyard__ring path {
-    stroke: Highlight;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pass,
-  .pass__sheen {
+  .pass--visitor {
+    padding-top: 0;
+    transform: none;
+    animation: none;
     transition: none;
+    will-change: auto;
   }
-}
 
-/* The 3D passes (#448, parts/lanyard): the scene's canvas covers the stage from its top left, as wide as all the stage scrolls
+  .pass--visitor .pass__band {
+    color: #141416;
+    background: none;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14);
+  }
+
+  .pass__silhouette {
+    overflow: hidden;
+    fill: #b9b8b1;
+  }
+
+  .pass__address {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: #4b4a46;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 1.24em;
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  /* Forced colours keep the pass as drawn: it is a picture of a printed object. Its ring is the system's highlight. */
+  @media (forced-colors: active) {
+    .pass__card,
+    .pass__back {
+      forced-color-adjust: none;
+      --cobalt: Highlight;
+    }
+
+    .lanyard__ring path {
+      stroke: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass,
+    .pass__sheen {
+      transition: none;
+    }
+  }
+
+  /* The 3D passes (#448, parts/lanyard): the scene's canvas covers the stage from its top left, as wide as all the stage scrolls
    through and past it to the window's sides and 320 px below (the scene sets its size), and once it has drawn, the printed passes under it are kept for their names, their
    boxes and the keyboard but not seen. Their arrival swing and lean stop, so each box stays where its card was laid.
    Handling (DESIGN.md "The staff pass"): only the card as drawn and a band along each strap take a pointer, the scene's
-   hit targets or, without the scene, the flat card (or its back); each takes every touch that starts on it
-   (`touch-action: none`), so a pull never scrolls the page, and the page scrolls everywhere else. */
-.lanyard {
-  position: relative;
-}
-
-/* Held, the card is lifted over the page's next section until it is home again; below the header (50). */
-.lanyard[data-held] {
-  z-index: 40;
-}
-
-/* The canvas draws past the stage (the scene sets its offset), so a swung card is never cut at the stage's edge, and it
-   takes no pointer. */
-.lanyard__scene {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-
-/* The scene lays these over the card and each strap as drawn, every frame it draws. */
-.lanyard__hit {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  cursor: grab;
-  touch-action: none;
-  -webkit-touch-callout: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.lanyard[data-holding] .lanyard__hit {
-  cursor: grabbing;
-}
-
-/* The focus ring, traced round the card as the scene draws it. */
-.lanyard__ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  overflow: visible;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.lanyard__ring[data-on] {
-  visibility: visible;
-}
-
-.lanyard__ring path {
-  fill: none;
-  stroke: var(--cobalt);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-/* The flat pass: only its card takes a press. It follows a pull down (--pull, lanyard.ts) at once and springs home on
-   the site's spring (--home-ease, --home-time) when let go. */
-.lanyard .pass {
-  pointer-events: none;
-  translate: 0 var(--pull, 0px);
-  transition:
-    transform 0.8s var(--spring),
-    translate var(--home-time, 0s) var(--home-ease, linear);
-}
-
-.lanyard[data-pulling] .pass {
-  transition: transform 0.8s var(--spring);
-}
-
-.lanyard:not([data-lanyard="3d"]) :is(.pass__card, .pass__back) {
-  cursor: grab;
-  pointer-events: auto;
-  touch-action: none;
-  -webkit-touch-callout: none;
-  user-select: none;
-}
-
-.lanyard[data-pulling] :is(.pass__card, .pass__back) {
-  cursor: grabbing;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lanyard .pass {
-    transition: none;
+   hit targets or, without the scene, the flat card (or its back). A finger moving up or down over them is still the
+   page's; resting on them, or setting off sideways, takes hold (press.ts). */
+  .lanyard {
+    position: relative;
   }
-}
 
-.lanyard[data-lanyard="3d"] .pass {
-  transform: none;
-  animation: none;
-}
+  /* Held, the card is lifted over the page's next section until it is home again; below the header (50). */
+  .lanyard[data-held] {
+    z-index: 40;
+  }
 
-.lanyard[data-lanyard="3d"] .pass > * {
-  opacity: 0;
-}
+  /* The canvas draws past the stage (the scene sets its offset), so a swung card is never cut at the stage's edge, and it
+   takes no pointer. */
+  .lanyard__scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
 
-/* While the scene is on its way, the printed passes wait unseen, so a visitor never sees the print and then the swap.
+  /* The scene lays these over the card and each strap as drawn, every frame it draws. */
+  .lanyard__hit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lanyard[data-holding] .lanyard__hit {
+    cursor: grabbing;
+  }
+
+  /* The focus ring, traced round the card as the scene draws it. */
+  .lanyard__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    overflow: visible;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lanyard__ring[data-on] {
+    visibility: visible;
+  }
+
+  .lanyard__ring path {
+    fill: none;
+    stroke: var(--ring, var(--cobalt));
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  /* The flat pass: only its card takes a press. It follows a pull down (--pull, lanyard.ts) at once and springs home on
+   the site's spring (--home-ease, --home-time) when let go. */
+  .lanyard .pass {
+    pointer-events: none;
+    translate: 0 var(--pull, 0px);
+    transition:
+      transform 0.8s var(--spring),
+      translate var(--home-time, 0s) var(--home-ease, linear);
+  }
+
+  .lanyard[data-pulling] .pass {
+    transition: transform 0.8s var(--spring);
+  }
+
+  .lanyard:not([data-lanyard="3d"]) :is(.pass__card, .pass__back) {
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .lanyard[data-pulling] :is(.pass__card, .pass__back) {
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lanyard .pass {
+      transition: none;
+    }
+  }
+
+  .lanyard[data-lanyard="3d"] .pass {
+    transform: none;
+    animation: none;
+  }
+
+  .lanyard[data-lanyard="3d"] .pass > * {
+    opacity: 0;
+  }
+
+  /* While the scene is on its way, the printed passes wait unseen, so a visitor never sees the print and then the swap.
    The boot script marks the page (data-script) before it paints; lanyard.ts marks the stage waiting, then loading. Before
    it has, the print shows after 4 s regardless, in case the app's script never runs. The print shows at once with
    reduced motion, with no script, and when the scene cannot draw, fails or is slow (data-lanyard failed or slow). Only
    the pass's drawing waits; the pass, its name and its box stay, so nothing shifts. */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-script] .lanyard:not([data-lanyard]) .pass > * {
-    opacity: 0;
-    animation: lanyard-print 0s 4s forwards;
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-script] .lanyard:not([data-lanyard]) .pass > * {
+      opacity: 0;
+      animation: lanyard-print 0s 4s forwards;
+    }
 
-  .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass > * {
-    opacity: 0;
+    .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass > * {
+      opacity: 0;
+    }
+
+    /* Nor does it swing yet: the swing starts when the print shows, so a slow page doesn't spend it unseen or play it twice. */
+    :root[data-script] .lanyard:not([data-lanyard]) .pass,
+    .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass {
+      animation: none;
+    }
   }
 }
 

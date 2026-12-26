@@ -8,100 +8,96 @@ Language for Elias's public presence at eliasb.dev.
 Elias's public corner of the internet, containing professional work, interests, and ideas in a thoughtful, beautiful, personal experience.
 _Avoid_: Online CV, LinkedIn replacement
 
-**Passes and pictures**:
-The site's direction from 8 December 2026 ([#592](https://github.com/3ixas/eliasb.dev/issues/592); `docs/design/DESIGN.md`), built from the approved Take D prototypes ([#586](https://github.com/3ixas/eliasb.dev/issues/586), [#588](https://github.com/3ixas/eliasb.dev/issues/588) to [#591](https://github.com/3ixas/eliasb.dev/issues/591)). The opening keeps a handled **Staff pass**; after it each subject is a **Picture**, and things to **Find** are scattered through the site. It is judged against six qualities and five exclusions ([#585](https://github.com/3ixas/eliasb.dev/issues/585)), not the four rules of **Passes and panels**. It was built on `integration/passes-and-pictures` and reached `main` whole with Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)).
-_Avoid_: Take D (the name of the prototype, not of the built site)
+**Objects on a quiet page**:
+The site's direction from 24 December 2026 (`docs/design/DESIGN.md`): a near-white page set large, with one real **Object** a subject lying on it, a handled **Staff pass** in the opening, and **The path** as its one big moment. The product is Elias: every part answers "what is that telling about me".
+_Avoid_: Calm climb, v1 (the names of the prototype)
+
+**The path**:
+The homepage's one takeover, under the opening: Elias's working life drawn to scale by the scroll as one line that branches with each thing he took on, over a rule of months, ending at what he does now. Its lengths and dates are true, and `verify:path` checks them.
+_Avoid_: Timeline, journey
+
+**The price line**:
+The one green line on BNP Paribas's **Role story** that draws "The problems", from the market data to one price, with what Elias worked on standing where it belongs along it.
+_Avoid_: Diagram, flowchart
 
 **Picture**:
-The block that holds one subject on the homepage, a **Case study**'s opening and the **Work archive**: a field in the subject's own **Employer colour** or **Project colour**, with its own light and atmosphere, holding a **Scene**. On the homepage and the archive its name, role or line, figures and story link sit beside it from 1025 px and under it narrower (a case study's words sit above it); on a phone the name sits in a notch at its corner. Each picture on the homepage holds one **Object** that turns it to its **Drawn back**. A picture is not a **Surface**: it is lit by its own scene.
-_Avoid_: Panel (now only the endings of the long-form pages), plate and scene (for the block itself), tile, card
+The older name, still in the code (`plate__pic`) and in a few spoken names ("Look behind the Joveen picture"), for an **Object** with its words, on the homepage and the **Work archive**. It no longer has a field of colour behind it.
+_Avoid_: Panel, tile, card
 
 **Scene**:
-What plays inside a **Picture**: a real drawn thing that does what the subject does, such as BNP Paribas's engine running its paths, Threshold's jar filling or Flowtime's dial following the focus. It assembles in its own way (**Scroll assembly**). Screenshots may sit in a scene, never stand in for it. On a long-form page a drawn scene is a drawing in the prose that carries a figure or a moment of the story.
+A drawn thing in a long-form page's prose that carries a figure or a moment of the story, in its own unit and to scale. It assembles in its own way (**Scroll assembly**).
 _Avoid_: Illustration, animation (a scene can hold still), hero image
 
 **Object**:
-A small drawn thing of a subject's own that sits in its **Picture** and turns it to its **Drawn back**: on the homepage a chip (BNP Paribas), a stopwatch (Joveen), an eye (Optegra), a key (Threshold), an hourglass (Argus Risk) and a tomato timer (Flowtime), and on the BNP Paribas **Role story** a data file. These seven are counted by the **Receipt** and become **Pins** on the **Staff pass**. Every other long-form page has an object of its own that is not counted (Joveen's shopping bag, Optegra's eye chart, Threshold's moving box, Argus Risk's price tag, Flowtime's cup), and on the **Résumé** each subject's object is a link to its story. Drawn in paper and brass with a near-black edge. A button, named as the copy deck gives it (on the homepage, "Look behind the {subject} picture").
-_Avoid_: Handle, icon, badge, the retired 44 px objects of the **Quiet index** (history)
+The one real, drawn thing that stands for a subject, whole on the page with its own shadow: a plotter sheet (BNP Paribas), film strips on a lightbox (Joveen), a trial lens (Optegra), a savings jar (Threshold), price tags on a rail (Argus Risk) and a wind-up timer (Flowtime). It does what the subject does, is the same wherever the subject is shown, and on the homepage and the archive turns over to its **Drawn back**.
+_Avoid_: Handle, icon, badge, illustration
 
 **Drawn back**:
-What a **Picture** or a pass shows when turned over: a drawing of what is under the subject, such as the phased workflow BNP Paribas's pricers pass through, or the result behind the result. A picture's back may hold figures its front does not (Optegra's p95 page load and consultation conversion). The **Staff pass**'s back has a hole punched per month of the role and seven sockets for found **Objects**; the **Visitor pass**'s back lists the homepage's five sections.
+What an **Object** or a pass shows when turned over: a drawing of what is under the subject, or the result behind the result. The **Staff pass**'s back has a hole punched per month of the role; the 404's **Visitor pass**'s back lists the homepage's five sections.
 _Avoid_: Underside, tooltip, popover, hidden content (nothing a visitor needs is only there)
 
 **Find**:
-A hidden thing a visitor discovers by playing: pressing, holding or dragging. The seven counted **Objects** are the signature finds; smaller finds sit in pictures and prose, each with its own gesture and no two alike on a page (the pencil that writes Threshold's PRD line, the phrases that light Where I'm headed's **Strand**, the training week, the history leaf, the Role stories' and case studies' phrases). Every find is a real, named control that works from the keyboard and with reduced motion.
-_Avoid_: Discovery (the quality a find serves), Easter egg, secret
+A hidden thing a visitor discovers by playing: pressing, holding or dragging. Finds sit in the prose and beside the objects, no two alike on a page (the pencil that writes Threshold's PRD line, the phrases that light Where I'm headed's rope, the weight stack's pin, the calendar's leaf). Every find is a real, named control that works from the keyboard and with reduced motion. None is counted.
+_Avoid_: Discovery, Easter egg, secret
 
-**Receipt**:
-The line above Say hello on the homepage that keeps the visit's count: paths priced, **Objects** found (a drawn socket for each of the seven), flags flipped, and New seed, which runs the engines again. It counts across the homepage and the BNP Paribas **Role story** for the visit. Its words are in the copy deck.
-_Avoid_: Footer, score, stats
-
-**Pin**:
-A found **Object** as it sits on the **Staff pass**: each fills its socket on the pass's **Drawn back**, and with all seven found they are pins on the pass. A new thing with an old name, unrelated to the retired **Pass pin** and the Board's **Pin** (history).
-_Avoid_: Badge, award, achievement
+**Visitor's own pass**:
+The pass that hangs beside Say hello on the homepage, made out to whoever is reading and printed as the **Staff pass** is: the date, and which visitor they are where the counter answers. Not the 404's **Visitor pass**, which says "Not on file".
+_Avoid_: Receipt (the line it replaced), footer, score, stats
 
 **Strand**:
-A drawn line that ties things in order. Where I'm headed's three parts sit on one, which its lead's three phrases light. The **Work archive**'s strand runs newest first from a push pin under the title through each **Year tag** and past every project, inking in as the page is read, with a knot in each project's colour. The **Résumé**'s experience runs down one with a knot and a date tag per job.
+A drawn line that ties things in order. The **Work archive**'s runs from under its note past each year to every project, with a knot at each, inking in as the page is read. The **Résumé**'s experience runs down one with a knot and a date tag per job. Where I'm headed's are the three cords of a rope, each drawn out by its point's phrase.
 _Avoid_: Timeline (the page's arrangement, not the line), thread, rule
 
-**Year tag**:
-A year on the **Work archive**: a drawn paper card on a string that hangs on the **Strand**, rests a degree or two off square, glows softly in that year's project colours and carries one tile per project that year. It is the year's `h2`, so the year leaves each project's meta line. The Things I make share card carries one.
-_Avoid_: Year heading, label, a bare numeral
-
 **Scroll assembly**:
-How things arrive on this site: each **Picture** assembles in its own way as it is scrolled to (BNP Paribas from tiles, Optegra through a lens into focus, Flowtime by a timer's sweep), driven by the scroll rather than a timer and whole near the middle of the screen. Headings, **Strands** and Off the clock assemble too; the header and opening have a load assembly, readable by 1.3 s. Reduced motion and no script show the end state from the first frame.
-_Avoid_: Reveal on scroll, fade-in, a full-screen takeover
-
-**Held scene**:
-The one place the page holds: from 1025 px with motion, BNP Paribas's **Picture** stays in view for 0.8 of a screen while its engine runs 10, 100, then 1,000 paths. The header hides while it holds. No other surface holds, and the homepage's length past 9 and 12 screens is spent only on it.
-_Avoid_: Pinned section, scroll-jacking, takeover
+How things arrive on this site: each **Object** comes together in its own way as it is scrolled to, driven by the scroll rather than a timer and whole near the middle of the screen. It is posed once while the page is still and only moves, turns, scales or fades after that, so a phone keeps up. Reduced motion and no script show the end state from the first frame.
+_Avoid_: Reveal on scroll, fade-in
 
 **Panel**:
-In **Passes and pictures**, only the endings of the long-form pages: the next role or next project in its own colour, and Flowtime's "All projects" panel to `/things-i-make`. Everywhere else the block that holds a subject is a **Picture**. Its passes and panels sense is in History.
-_Avoid_: Using it for a picture, card (a card sits inside a panel)
+Only the endings of the long-form pages: the next role, the next project, and Flowtime's "All projects" to `/things-i-make`. Its earlier senses are in History.
+_Avoid_: Using it for an object, card
 
 **Surface**:
-The light the next-page **Panel** and a certificate's mat are drawn in ([#476](https://github.com/3ixas/eliasb.dev/issues/476); `parts.css` `.surface`): lit from above, with edges that catch the light and a shadow tinted by its own field. A surface tunes its knobs, never its own shadows. A **Picture** is not a surface; it carries its scene's own light.
+The light the next-page **Panel** and a certificate's mat are drawn in ([#476](https://github.com/3ixas/eliasb.dev/issues/476); `parts.css` `.surface`): lit from above, with edges that catch the light and a shadow tinted by its own field. A surface tunes its knobs, never its own shadows.
 _Avoid_: Elevation, shadow (one layer of it), material (the **Staff pass**'s own)
 
 **Cobalt accent**:
-The site's one accent colour (`#2443d6` in light, `#8c9eff` in dark). It marks "products of my own.", the way to say hello, the section you are in, the Résumé's pen line, focus, and the after side of a comparison on paper. It never colours a project or an employer.
+The site's one accent colour (`#2443d6` in light, `#8c9eff` in dark). It marks the chapter being read, the Résumé's pen line, focus, the visitors' lanyard, and the after side of a comparison on paper. It never colours a project or an employer.
 _Avoid_: Using it for project or employer fields, or as decoration
 
 **Eclipse**:
-The theme control in the header: an icon-only sun while the page is light and a crescent moon while it is dark, which eclipse one into the other as the page changes ([#156](https://github.com/3ixas/eliasb.dev/issues/156)). Redrawn in Take D, with no ground at rest; it keeps its focus ring and is announced as "Dark theme", pressed while dark. Pulling the **Staff pass** down is a second way to switch.
+The theme control at the foot of every page: an icon-only sun while the page is light and a crescent moon while it is dark, which eclipse one into the other as the page changes ([#156](https://github.com/3ixas/eliasb.dev/issues/156)). It has no ground at rest, keeps its focus ring and is announced as "Dark theme", pressed while dark. Pulling the **Staff pass** down is a second way to switch.
 _Avoid_: Lights pill, "Lights on / Lights off" (retired wording), a metaphor that needs a second look
 
 **Project colour**:
-The colours a project already has in its own interface: Threshold gold, Argus Risk blue, Flowtime copper. Its **Picture** takes it as its field, and the archive's **Strand** knots and **Year tag** tiles carry it. The work carries the colour; the page stays neutral.
+The colours a project already has in its own interface: Threshold gold, Argus Risk blue, Flowtime copper. Its **Object** and the one pen stroke under a link to it carry it. The work carries the colour; the page stays neutral.
 _Avoid_: Recolouring projects in the Cobalt accent
 
 **Employer colour**:
-An employer's own hue (BNP Paribas green, Joveen black, Optegra teal), worn the way a **Project colour** is: by its **Picture** in **Work**, its **Role story**'s drawn scenes, its pass's band and its lanyard. A hue only, never a logo. The page stays neutral and the Cobalt accent stays Elias's own.
+An employer's own hue (BNP Paribas green, Joveen black, Optegra teal), worn the way a **Project colour** is: by its **Object**, its pass's band and lanyard, its line on **The path**, and the pen stroke under a link to it. A hue only, never a logo. The page stays neutral and the Cobalt accent stays Elias's own.
 _Avoid_: Employer logos, recolouring employers in the Cobalt accent
 
 **Case study**:
-A project's own page at `/things-i-make/[slug]`. It opens with its words, "← Things I make" and the title with the meta, the outcome as the lede, stack chips and Live site and Code actions beside it, above the project's homepage **Picture**, large and playable (on a phone: title, meta, picture, lede, actions). The chapters follow underneath, in order: Where it started, On paper, Decisions, How it's built, Where it stands, What's next. A few drawn **Scenes** sit in them, and a sentence can set the opening picture to the state it describes, with "Back to {chapter}". It has an **Object** of its own and small **Finds** in the prose, and ends on the next project's **Panel**. Every number comes from the project's own records, and "Where it stands" says plainly what isn't launched or measured ([#112](https://github.com/3ixas/eliasb.dev/issues/112)).
+A project's own page at `/things-i-make/[slug]`. It opens with its words, "← Things I make" and the title with the meta, the outcome as the lede, stack chips and Live site and Code actions beside it, with the project's **Object** beside them, large and working (on a phone, under them). The chapters follow underneath, in order: Where it started, On paper, Decisions, How it's built, Where it stands, What's next. A few drawn **Scenes** sit in them, and a sentence can set the opening object to the state it describes, with "Back to {chapter}". It has small **Finds** in the prose, and ends on the next project's **Panel**. Every number comes from the project's own records, and "Where it stands" says plainly what isn't launched or measured ([#112](https://github.com/3ixas/eliasb.dev/issues/112)).
 _Avoid_: Case file, long write-up
 
 **Working figure**:
-A slice of a product a visitor can use rather than read about, with the product's real options and output. A **Case study**'s opening **Picture** is its main one (Threshold's calculator running the product's own calculation, Argus Risk's numbers with their price and its age, Flowtime's dial on the focus slider); Threshold's link that rewrites itself, with Copy link and Open this scenario ↗, stays in the body ([#462](https://github.com/3ixas/eliasb.dev/issues/462)). Without script it is its own still, or the screenshot it stands in for.
+A slice of a product a visitor can use rather than read about, with the product's real options and output. A **Case study**'s opening **Object** is its main one (Threshold's calculator running the product's own calculation, Argus Risk's numbers with their price and its age, Flowtime's dial on the focus slider); Threshold's link that rewrites itself, with Copy link and Open this scenario ↗, stays in the body ([#462](https://github.com/3ixas/eliasb.dev/issues/462)). Without script it is its own still, or the screenshot it stands in for.
 _Avoid_: Demo, widget, embed, interactive
 
 **How I work**:
-Elias's four habits: start from a real problem, write it down first, ship it so it's safe to undo, measure whether it works. In **Passes and pictures** they are not a section: each habit's heading and line sit beside the **Picture** that proves it (Ship it, with the flag, on BNP Paribas; Measure on Optegra; Start and Write it down on Threshold). The name stays in `/index.md`; the header link and the `#how-i-work` section are **Where I'm headed**.
-_Avoid_: Claims of users or impact, a section of habit cards
+Elias's four habits: start from a real problem, write it down first, ship it so it's safe to undo, measure whether it works. They are not a section and no page shows them as notes; each is told where it was done, as Write it down first is in Threshold's **Case study**. The name stays in `/index.md`; the header link and the `#how-i-work` section are **Where I'm headed**.
+_Avoid_: Claims of users or impact, a section of habit cards, a note beside an unrelated object
 
 **Work**:
-The first section after the opening: a staggered gallery of three **Pictures**, BNP Paribas, Joveen and Optegra, each with its name, role and dates, figures in their own units and the link to its **Role story**. BNP Paribas is first and given the most room, and is the **Held scene**. Each picture carries its employer's slug as its id. Employment leads, so Work comes before **Things I make** ([#157](https://github.com/3ixas/eliasb.dev/issues/157)).
+The first section after the opening: a staggered gallery of three **Objects**, BNP Paribas, Joveen and Optegra, each with its name, role and dates, one result and the link to its **Role story**. BNP Paribas is first and given the most room. Each carries its employer's slug as its id. Employment leads, so Work comes before **Things I make** ([#157](https://github.com/3ixas/eliasb.dev/issues/157)).
 _Avoid_: Experience, CV, calling Elias's own projects "Work"
 
 **Staff pass**:
-A laminated ID card on a woven two-ply lanyard from a metal clip (DESIGN.md "The staff pass"). Its front prints the employer's band in its **Employer colour**, Elias's portrait with his name, role and dates, and the status: "Valid · present" with a hologram on the current pass, "Returned" in greyscale on a past one. Who and when, never results ([#493](https://github.com/3ixas/eliasb.dev/issues/493)). Its **Drawn back** has a hole punched per month of the role and sockets for the found **Objects**, which become **Pins**. It hangs in the homepage's opening (the current BNP Paribas pass) and beside each **Role story**'s title. It is a button: a tap, click or key press turns it over, a hold moves it on its spring, and pulling it down switches the theme. In 3D where the browser can draw it and motion is on; otherwise the flat pass, the same print and back, which stays in the page as its name and fallback. **Print** on a pass follows the 13 px floor. It shares its input and spring module with the **Visitor pass**.
+A laminated ID card on a woven two-ply lanyard from a metal clip (DESIGN.md "The staff pass"). Its front prints the employer's band in its **Employer colour**, Elias's portrait with his name, role and dates, and the status: "Valid · present" with a hologram on the current pass, "Returned" in greyscale on a past one. Who and when, never results ([#493](https://github.com/3ixas/eliasb.dev/issues/493)). Its **Drawn back** has a hole punched per month of the role. It hangs in the homepage's opening (the current BNP Paribas pass) and beside each **Role story**'s title. It is a button: a tap, click or key press turns it over, a hold moves it on its spring, pulling it down switches the theme, and pulled further it comes off its clip and can be carried. In 3D where the browser can draw it and motion is on; otherwise the flat pass, the same print and back, which stays in the page as its name and fallback. **Print** on a pass follows the 13 px floor. It shares its input and spring module with the **Visitor pass**.
 _Avoid_: Badge, "Expired" (it can read as "let go"), employer logos, results on a pass
 
 **Visitor pass**:
-The 404's object: a pass on a lanyard that prints "Visitor", a grey silhouette, the address asked for, struck through, and "Not on file". It is handled like the **Staff pass** (it turns, swings and tugs, on the same module) and its **Drawn back** lists the homepage's five sections as links. A vertical swipe on it scrolls the page. Without script it is a still picture with no address.
+The 404's object: a pass on a lanyard that prints "Visitor", a grey silhouette, the address asked for, struck through, and "Not on file". It is handled like the **Staff pass** (it turns, swings and tugs, on the same module) and its **Drawn back** lists the homepage's five sections as links. Without script it is a still picture with no address.
 _Avoid_: Error card, Staff pass (it is no employer's)
 
 **Print**:
@@ -109,11 +105,11 @@ The text on an object, such as a **Staff pass**'s band, dates and status, a **Dr
 _Avoid_: Fine print, small print as an exception to the floor
 
 **Things I make**:
-The homepage section for Elias's own projects: **Featured work** as three **Pictures** continuing Work's gallery, then the other projects as rows with a thumbnail, newest first, then the link to the **Work archive** with the true count. It follows **Work**: reordered, not reduced. The archive and every **Case study** live under `/things-i-make`, and `/work` and the old case-study paths redirect there permanently ([#157](https://github.com/3ixas/eliasb.dev/issues/157), [#158](https://github.com/3ixas/eliasb.dev/issues/158)).
+The homepage section for Elias's own projects: **Featured work** as three **Objects** continuing Work's gallery, then the other projects as rows with a thumbnail, newest first, then the link to the **Work archive** with the true count. It follows **Work**: reordered, not reduced. The archive and every **Case study** live under `/things-i-make`, and `/work` and the old case-study paths redirect there permanently ([#157](https://github.com/3ixas/eliasb.dev/issues/157), [#158](https://github.com/3ixas/eliasb.dev/issues/158)).
 _Avoid_: Work (that means employment), On my own
 
 **Off the clock**:
-The homepage section for Elias's own time, following the theme: the Central London running photo (it opens larger); the training week, whose days can be pressed or dragged to show that day's session, the heading saying the day; the book he is reading and the film he last watched, each a picture; this week in history, whose date is a calendar leaf that turns to the next fact; and his GitHub year with **Now making**. Each item is a **Live signal** with a fallback, and stale saved data says where and when it is from.
+The homepage section for Elias's own time, following the theme: the Central London running photo (it opens larger); the training week as a weight stack, whose pin can be moved to show another day's session; the book he is reading and the film he last watched; this week in history on a tear-off calendar; and his GitHub year, knitted as a scarf, with **Now making**. Each item is a **Live signal** with a fallback, and stale saved data says where and when it is from.
 _Avoid_: Library, Personal signals, Board, a static schedule
 
 **Now making**:
@@ -121,22 +117,22 @@ What I'm building now, beside the GitHub year in **Off the clock**, that follows
 _Avoid_: Experiments, Lab
 
 **One-page home**:
-The canonical scrollable homepage, where the primary navigation moves between the sections of one narrative: the opening, **Work**, **Things I make**, **Where I'm headed**, **Off the clock** and Say hello, with the **Receipt** above Say hello ([#106](https://github.com/3ixas/eliasb.dev/issues/106), reordered in [#157](https://github.com/3ixas/eliasb.dev/issues/157), renamed in [#592](https://github.com/3ixas/eliasb.dev/issues/592)).
+The canonical scrollable homepage, where the primary navigation moves between the sections of one narrative: the opening, **The path**, **Work**, **Things I make**, **Where I'm headed**, **Off the clock** and Say hello ([#106](https://github.com/3ixas/eliasb.dev/issues/106), reordered in [#157](https://github.com/3ixas/eliasb.dev/issues/157), renamed in [#592](https://github.com/3ixas/eliasb.dev/issues/592)).
 _Avoid_: Making Library, Lab, or About separate primary destinations
 
 **Featured work**:
-The three projects with a **Case study** (Threshold, Argus Risk and Flowtime), chosen by hand and shown first in **Things I make** as **Pictures** in their **Project colour**. A featured project needs a case study, a scene and its colours.
+The three projects with a **Case study** (Threshold, Argus Risk and Flowtime), chosen by hand and shown first in **Things I make** as **Objects**. A featured project needs a case study, a scene and its colours.
 _Avoid_: Treating the homepage as a complete project archive
 
 **Work archive**:
-The `/things-i-make` page, one page for the archive and the index of Elias's projects (`/work` redirects to it, [#589](https://github.com/3ixas/eliasb.dev/issues/589)): its title and note, then every project as a **Picture** on a timeline, newest first, hung from a **Strand** with a **Year tag** per year. Busy years hang their later projects in rows of two or three from 1025 px. The three with a **Case study** link to it; the others link to the live site or the code, marked ↗, and their **Objects** replay their scenes. With more than ten projects, filters (All, Products, Systems, Experiments) appear as outline pills, and the timeline keeps the years that still hold a project.
+The `/things-i-make` page, one page for the archive and the index of Elias's projects (`/work` redirects to it, [#589](https://github.com/3ixas/eliasb.dev/issues/589)): its title and note, then every project as an **Object**, newest first, along a **Strand** that passes each year. Busy years hang their later projects in rows of two or three from 1025 px. The three with a **Case study** link to it; the others link to the live site or the code, marked ↗, and their scenes can be replayed. With more than ten projects, filters (All, Products, Systems, Experiments) appear, and the page keeps the years that still hold a project.
 _Avoid_: Limiting the archive to the homepage selection, a grid of cards
 
 **Primary audience**:
 People seeking founding engineers or product engineers who care about product thinking, design, UI, UX, and code. Elias's title is **Software Engineer**. **How I work** shows that he also decides what is worth building and checks whether it works, so the evidence makes the product claim, not the title. Fellow builders are also an important audience.
 
 **Role story**:
-An employer's own page at `/work/[employer]` (`bnp-paribas`, `joveen`, `optegra`), telling what Elias did and achieved there, as a **Case study** does for a project: Summary (the lede), The role, The problems, Decisions, What changed, then What I took with me, which bridges to the next role. It opens on `← Work`, the employer as the `h1`, the role and dates, the lede, and that employer's **Staff pass** hanging beside them, handled as on the homepage. No banner, evidence strip or chapter rail: narrow, off-centre prose alternates with drawn **Scenes** in the employer's colour, and every number is drawn once, in its own unit and to scale. BNP Paribas's story carries the pricing simulation and the seventh counted **Object**; Joveen's and Optegra's have objects of their own. It ends on the next role's **Panel**, newest to oldest, and Optegra's on `← Work`. Every employer gets one, including marketing, which is the product edge a typical computer science graduate lacks. Detail is anything he could reasonably brag about in an interview, and never proprietary. Freelance work through platforms is not an employer and gets a line inside the Joveen story ([#158](https://github.com/3ixas/eliasb.dev/issues/158)). Outside the page it reads as "{role} at {employer} · Elias Bennett", is described by its Summary, and shares as a card with its pass ([#162](https://github.com/3ixas/eliasb.dev/issues/162)).
+An employer's own page at `/work/[employer]` (`bnp-paribas`, `joveen`, `optegra`), telling what Elias did and achieved there, as a **Case study** does for a project: Summary (the lede), The role, The problems, Decisions, What changed, then What I took with me, which bridges to the next role. It opens on `← Work`, the employer as the `h1`, the role and dates, the lede, and that employer's **Staff pass** hanging beside them, handled as on the homepage. No banner, evidence strip or chapter rail: narrow, off-centre prose alternates with drawn **Scenes**, and every number is drawn once, in its own unit and to scale. BNP Paribas's story opens with the pricing simulation and draws **The price line**. It ends on the next role's **Panel**, newest to oldest, and Optegra's on `← Work`. Every employer gets one, including marketing, which is the product edge a typical computer science graduate lacks. Detail is anything he could reasonably brag about in an interview, and never proprietary. Freelance work through platforms is not an employer and gets a line inside the Joveen story ([#158](https://github.com/3ixas/eliasb.dev/issues/158)). Outside the page it reads as "{role} at {employer} · Elias Bennett", is described by its Summary, and shares as a card with its pass ([#162](https://github.com/3ixas/eliasb.dev/issues/162)).
 _Avoid_: Job description, CV entry, a confidentiality disclaimer, employer logos
 
 **Résumé**:
@@ -144,7 +140,7 @@ Elias's career on one printable sheet at `/resume`, for a recruiter who wants it
 _Avoid_: Online CV, CV page, a Google Drive link, a separately written résumé
 
 **Where I'm headed**:
-Who Elias wants to become as an engineer: the homepage section after **Things I make**, at `#how-i-work`, and the header's third link ([#592](https://github.com/3ixas/eliasb.dev/issues/592)). Its lead names judgement, depth and range; each phrase lights its part of a **Strand** below, and the three parts each have a heading, a line and a link to the story that proves it. Written as a direction of growth for product-minded builders, not a particular job or company, with no destination label, job title, ask or availability ([#352](https://github.com/3ixas/eliasb.dev/issues/352)).
+Who Elias wants to become as an engineer: the homepage section after **Things I make**, at `#how-i-work`, linked from the page's foot. One line, then the three things he is working towards, each beside its cord of a rope (his words, 24 December 2026). A direction of growth, not a particular job or company, with no job title, ask or availability ([#352](https://github.com/3ixas/eliasb.dev/issues/352)).
 _Avoid_: Timeline, CV in chronological order, level titles ("aspiring Staff"), any ask or availability signal ("Not yet issued", "Valid from", "open to"), named companies, criticism of large organisations, words that claim drive instead of showing it ("passionate", "driven")
 
 **Maker of clarity**:
@@ -181,7 +177,7 @@ _Avoid_: Calling it a stress test or an automated check
 
 ## History
 
-Terms the earlier directions retired: **Passes and panels** ([#592](https://github.com/3ixas/eliasb.dev/issues/592)), before it the **Quiet index** ([#409](https://github.com/3ixas/eliasb.dev/issues/409)), and before that the Stretch-era pages ([#300](https://github.com/3ixas/eliasb.dev/issues/300)). They stay here so older issues and `docs/design/history/` still read.
+Terms the earlier directions retired: **Passes and pictures** (coloured pictures, the seven counted objects, the receipt, pins, year tags and the held scene; `docs/design/history/PASSES-AND-PICTURES.md`), before it **Passes and panels** ([#592](https://github.com/3ixas/eliasb.dev/issues/592)), the **Quiet index** ([#409](https://github.com/3ixas/eliasb.dev/issues/409)), and before that the Stretch-era pages ([#300](https://github.com/3ixas/eliasb.dev/issues/300)). They stay here so older issues and `docs/design/history/` still read.
 
 **Passes and panels** (superseded):
 The site's direction from 13 November to 8 December 2026 ([#409](https://github.com/3ixas/eliasb.dev/issues/409)): the **Staff pass** in the opening, then a **Panel** per subject sized by importance with its proof drawn on its face, under four rules (rank by importance; proof visible without a click; text earns its place; motion has a job, nothing loops). Replaced by **Passes and pictures**; its contract is `docs/design/history/PASSES-AND-PANELS.md`, and Close-out ([#608](https://github.com/3ixas/eliasb.dev/issues/608)) deleted its parts.

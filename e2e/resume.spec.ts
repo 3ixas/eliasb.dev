@@ -1,9 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { resumeCopy, resumePdf, resumeSheet, resumeText } from "../src/content/resume";
-import { argusPositions, formatUsd, unrealisedUsd } from "../src/content/stretch/argus-provenance";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
 import { siteCopy } from "../src/content/stretch/site-copy";
-import { thingsPictures } from "../src/content/stretch/things-pictures";
 import { work } from "../src/content/stretch/work";
 import { expectEndState, runningIn } from "./support/reduced-motion";
 import { renderedContrast } from "./support/rendered-contrast";
@@ -79,9 +77,9 @@ test.describe("The Résumé", () => {
   test("shows exactly the text the PDF check expects, in that order, with the objects outside it", async ({ page }) => {
     // verify:resume holds the PDF to resumeText(); this holds the rendered sheet to it, so the page and the PDF share one source.
     // The objects (their print, and Argus Risk's Illustrative) are left out: they are drawings, screen only. CSS capitals, the
-    // comma after a role and the screen-only ↗ on links that leave the site are decoration, so case, commas and arrows are
+    // comma after a role and the screen-only ↗ on links that leave the site are decoration, as are the drawn dots, so case, commas, dots and arrows are
     // ignored; whitespace follows the layout.
-    const plain = (text: string) => text.toLowerCase().replace(/[\s,↗]+/g, "");
+    const plain = (text: string) => text.toLowerCase().replace(/[\s,·↗]+/g, "");
     await expect.poll(() => sheetText(page).then(plain)).toBe(plain(resumeText(plan).join(" ")));
   });
 
@@ -159,15 +157,15 @@ test.describe("The Résumé", () => {
     for (const object of await objects(page).all()) await expect(object).toBeVisible();
   });
 
-  test("Download PDF is the Button: an ink outline that fills with ink on hover, and scales to .97 while pressed", async ({ page }) => {
+  test("Download PDF is the Button: it answers a pointer, and scales to .97 while pressed", async ({ page }) => {
     const download = page.getByRole("link", { name: resumeCopy.download });
     await expect(download).toHaveClass(/\bbutton\b/);
     test.skip(!(await page.evaluate(() => matchMedia("(hover: hover)").matches)), "Hover needs a hovering pointer");
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    const read = () => download.evaluate((element) => ({ color: getComputedStyle(element).color, background: getComputedStyle(element).backgroundColor, transform: getComputedStyle(element).transform }));
+    const read = () => download.evaluate((element) => ({ color: getComputedStyle(element).color, background: getComputedStyle(element).backgroundColor, edge: getComputedStyle(element).borderTopColor, transform: getComputedStyle(element).transform }));
     const rest = await read();
     await download.hover();
-    await expect.poll(async () => (await read()).background).toBe(rest.color);
+    await expect.poll(async () => { const now = await read(); return now.background !== rest.background || now.edge !== rest.edge; }).toBe(true);
     await page.mouse.down();
     await expect.poll(async () => (await read()).transform).toBe("matrix(0.97, 0, 0, 0.97, 0, 0)");
     await page.mouse.move(2, 2);
@@ -225,16 +223,17 @@ test.describe("The Résumé's objects", () => {
     for (const art of await page.locator(".resume__art").all()) await expect(art).toHaveAttribute("aria-hidden", "true");
   });
 
-  test("are the live components: the three passes, Threshold's jar with its answer, Argus Risk's first tick, Flowtime's dial at its session", async ({ page }) => {
+  test("are the three passes, and the jar, the tag and the timer", async ({ page }) => {
     const passes = page.locator(".resume__rail--pass .pass.pass--still");
     await expect(passes).toHaveCount(3);
     await expect(passes.locator(".pass__band > span")).toHaveText(["BNP Paribas", "Joveen", "Optegra"]);
-    await expect(page.locator(".resume__rail--jar .jar .jar__fill s")).toHaveText(["£2,500", "£1,496", "£1,496"]);
-    const [tick] = argusPositions;
-    await expect(page.locator(".resume__rail--tag .tick .tag__sym")).toHaveText(tick.symbol);
-    await expect(page.locator(".resume__rail--tag .tick b")).toHaveText(formatUsd(unrealisedUsd(tick)));
-    // The dial draws its ticks once it is up: a minute lit for each of the session's.
-    await expect(page.locator(".resume__rail--dial .dial line.is-f")).toHaveCount(thingsPictures.flowtime.session);
+    // Each project's own object, the one its story opens with, drawn as a picture.
+    for (const kind of ["jar", "tag", "timer"]) {
+      const picture = page.locator(`.resume__rail--${kind} img`);
+      await expect(picture).toHaveCount(1);
+      await picture.scrollIntoViewIfNeeded();
+      await expect.poll(() => picture.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+    }
   });
 
   test("keep Argus Risk's Illustrative under its tag, on screen, legible and hidden from screen readers", async ({ page, browserName }) => {
@@ -261,11 +260,7 @@ test.describe("The Résumé's objects", () => {
     }
   });
 
-  test("answer for their text link: focus on Flowtime's turns its dial, and the object's own focus is ringed round the drawing", async ({ page, browserName }) => {
-    const dial = page.locator(".resume__rail--dial .resume__art");
-    await expect.poll(() => dial.evaluate((element) => getComputedStyle(element).rotate)).toMatch(/^(0deg|none)$/);
-    await page.locator('[data-subject="flowtime"] .resume__link a').focus();
-    await expect.poll(() => dial.evaluate((element) => getComputedStyle(element).rotate)).toBe("28deg");
+  test("the object's own focus is ringed round the drawing", async ({ page, browserName }) => {
     test.skip(browserName === "webkit", "WebKit leaves :focus-visible off a scripted focus after a pointer-free load");
     const object = objects(page).nth(4);
     await object.focus();

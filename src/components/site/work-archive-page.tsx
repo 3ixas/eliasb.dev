@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import { ObjectDefs } from "@/components/parts/object-art";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { archiveKeys } from "@/components/site/archive-layout";
@@ -34,7 +33,6 @@ export type ArchiveEntry = { project: Project; scene: ProjectSlug };
 export function WorkArchivePage({ entries }: { entries: readonly ArchiveEntry[] }) {
   return (
     <LongForm attrs={{ "data-work-archive": "" }}>
-      <ObjectDefs />
       <section className="frame gallery arc" aria-labelledby="work-archive-title">
         <div className="arc-top">
           <SectionHeading id="work-archive-title" className="arc-h" level={1} mark={sectionMarks["things-i-make"]}>

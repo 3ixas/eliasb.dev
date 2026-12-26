@@ -1,19 +1,17 @@
 import Link from "next/link";
-import { EclipseToggle } from "@/components/site/eclipse-toggle";
-import { HeaderBar } from "@/components/site/header-bar";
-import { SectionLinks } from "@/components/site/section-links";
-import { sectionLinks } from "@/components/site/sections";
-import { SiteGreeting } from "@/components/site/site-greeting";
+import { sectionLinks, type SectionAnchor } from "@/components/site/sections";
 import { profile } from "@/content/site";
 import { siteCopy } from "@/content/stretch/site-copy";
 
+/** The sections the header leaves out, so its links read at a glance. */
+const leftOut: readonly SectionAnchor[] = ["how-i-work", "off-the-clock"];
+
 /**
- * The header on every page (docs/design/DESIGN.md "The header (every page)"): the name, a link home; the greeting, a
- * button that says London's time; the homepage's five sections; and the Eclipse. It keeps its 68 px and hairline in the
- * page, and once script runs its bar is fixed over them (HeaderBar), so fixing it moves nothing. On the homepage the
- * links are the page's own anchors and mark the section in view; on any other page they lead to the homepage's
- * sections. Under 900 px they sit behind the page's miniature (section-links.tsx); without script they show. On the
- * homepage the name does not prefetch the page it is already on (#612).
+ * The header on every page (docs/design/DESIGN.md "The header (every page)"): the name, a link home, and the way to Work,
+ * Things I make and Say hello; the light and dark is at the end of the page (SiteFoot). It
+ * sits at the top of the page and scrolls away with it, so it needs no script. On the homepage its links are the page's
+ * own anchors; on any other page they lead to the homepage's sections. On the homepage the name does not prefetch the
+ * page it is already on (#612).
  */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
@@ -21,21 +19,24 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       <a className="skip-link" href="#main-content">
         {siteCopy.header.skip}
       </a>
-      <HeaderBar>
+      <div className="frame site-header__inner">
         <Link className="site-header__name" href="/" prefetch={home ? false : undefined}>
           {profile.name}
         </Link>
-        <SiteGreeting />
-        <div className="site-header__tools">
-          <SectionLinks
-            home={home}
-            label={home ? siteCopy.header.linksLabel : siteCopy.header.siteLinksLabel}
-            menuLabel={siteCopy.header.menuButton}
-            sections={sectionLinks}
-          />
-          <EclipseToggle />
-        </div>
-      </HeaderBar>
+        <nav aria-label={home ? siteCopy.header.linksLabel : siteCopy.header.siteLinksLabel} className="site-nav">
+          <ul>
+            {sectionLinks
+              .filter(({ id }) => !leftOut.includes(id))
+              .map(({ id, label }) => (
+                <li key={id} data-to={id}>
+                  <a href={home ? `#${id}` : `/#${id}`}>
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }

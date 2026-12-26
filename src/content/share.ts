@@ -8,7 +8,7 @@ import { siteCopy } from "./stretch/site-copy.ts";
  * make's cards are drawn on it
  * (src/app/share-card.tsx), and verify:share-assets and the share-card spec hold these same values to 4.5:1.
  */
-export const sharePage = { field: "#eeede9", ink: "#141416", cobalt: "#2443d6", quiet: "#504f4a" } as const;
+export const sharePage = { field: "#f7f7f5", ink: "#141416", cobalt: "#2443d6", quiet: "#504f4a" } as const;
 
 const { lead, emphasis } = siteCopy.socialImage;
 

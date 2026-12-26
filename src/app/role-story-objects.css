@@ -1,0 +1,957 @@
+/*
+ * Calm climb, board 6 "Take it apart" (run 35): BNP Paribas's Role story, its objects in
+ * story-objects.tsx and flag-switch.tsx. The opening is the homepage's plotter sheet (plotter.css draws it), the flag a switch on a steel plate beside the strip it switches. Only; under
+ * `main`'s page none of them shows and the story is `main`'s exactly.
+ *
+ * The switch builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`);
+ * without script and with reduced motion it is not written, and every part reads 1: whole.
+ */
+
+@layer site {
+  :is(.story-sheet, .fs, .rc, .pt, .tp, .mr) {
+    display: none;
+  }
+}
+
+@layer calm {
+  [data-role-story="bnp-paribas"] {
+    /* One light, high at the upper left, as the homepage's objects take it. */
+    --story-shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
+      drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
+  }
+
+  /* ---- The opening: the words beside the sheet, the pass not shown ---- */
+
+  [data-role-story="bnp-paribas"] :is(.scene--sim, .scene--flag) {
+    display: none;
+  }
+  [data-role-story="bnp-paribas"] .story-sheet {
+    --shade: var(--story-shade);
+    display: block;
+    min-width: 0;
+    padding-top: 18px;
+  }
+  [data-role-story="bnp-paribas"] .story-sheet__paper {
+    position: relative;
+    aspect-ratio: 297 / 210;
+  }
+  [data-role-story="bnp-paribas"] .story-sheet__again {
+    display: flex;
+  }
+  @media (min-width: 1025px) {
+    [data-role-story="bnp-paribas"] .story-open {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 48px;
+    }
+    [data-role-story="bnp-paribas"] .story-open__lede {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 1024.98px) {
+    [data-role-story="bnp-paribas"] .story-open {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* On a phone the sheet is cut squarer, as the homepage's is (plotter.css). */
+  @media (max-width: 720px) {
+    [data-role-story="bnp-paribas"] .story-sheet__paper {
+      aspect-ratio: 210 / 236;
+    }
+  }
+
+  /* ---- The flag: the switch on its plate beside the strip it switches ---- */
+
+  [data-role-story="bnp-paribas"] .fs {
+    /* The switch's share of the width: smaller than the diagram it switches. */
+    --plate: 17%;
+    --slide: clamp(0, calc(var(--a, 1) / 0.4), 1);
+    --rise: clamp(0, calc((var(--a, 1) - 0.12) / 0.38), 1);
+    --pencil: clamp(0, calc((var(--a, 1) - 0.4) / 0.32), 1);
+    --inked: clamp(0, calc((var(--a, 1) - 0.68) / 0.27), 1);
+    --say: clamp(0, calc((var(--a, 1) - 0.55) / 0.35), 1);
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  /* The plate and the strip side by side, as one drawing; on a phone the plate larger, over the strip (below). */
+  [data-role-story="bnp-paribas"] .fs__obj {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  [data-role-story="bnp-paribas"] :is(.fs__plateBox, .fs__stripBox) {
+    position: relative;
+    min-width: 0;
+  }
+  [data-role-story="bnp-paribas"] .fs__plateBox {
+    flex: 0 0 var(--plate);
+  }
+  [data-role-story="bnp-paribas"] .fs__stripBox {
+    flex: 1 1 0;
+  }
+  [data-role-story="bnp-paribas"] .fs__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  [data-role-story="bnp-paribas"] .fs__art g {
+    transform-box: view-box;
+  }
+  [data-role-story="bnp-paribas"] .fs__cast {
+    fill: light-dark(rgb(30 22 8 / 0.2), rgb(0 0 0 / 0.55));
+  }
+  [data-role-story="bnp-paribas"] .fs__contact {
+    fill: light-dark(rgb(30 22 8 / 0.28), rgb(0 0 0 / 0.6));
+  }
+  /* The two drawings are moved whole, so nothing inside them is painted again as they come. */
+  [data-role-story="bnp-paribas"] .fs__art--strip {
+    transform: translate(calc((1 - var(--slide)) * 17%), calc((1 - var(--slide)) * 5.4%)) rotate(calc((1 - var(--slide)) * 3deg));
+    transform-origin: 0 0;
+  }
+  [data-role-story="bnp-paribas"] .fs__art--plate {
+    transform: translateY(calc((1 - var(--rise)) * 28%));
+  }
+  [data-role-story="bnp-paribas"] .fs__pencil {
+    clip-path: inset(-4px calc((1 - var(--pencil)) * 100%) -4px -4px);
+  }
+  [data-role-story="bnp-paribas"] .fs__ink {
+    clip-path: inset(-4px calc((1 - var(--inked)) * 100%) -4px -4px);
+  }
+  /* The lever: up, off, where it rests; thrown, it flips through upright and its ball travels with the tip. */
+  [data-role-story="bnp-paribas"] .fs__flip {
+    transform-origin: 0 0;
+    transform: scaleY(1);
+  }
+  [data-role-story="bnp-paribas"] .fs__tip {
+    transform: translateY(-58.5px);
+  }
+  [data-role-story="bnp-paribas"] [data-on] .fs__flip {
+    transform: scaleY(-1);
+  }
+  [data-role-story="bnp-paribas"] [data-on] .fs__tip {
+    transform: translateY(58.5px);
+  }
+  /* The ink leaves one branch and runs the other. */
+  [data-role-story="bnp-paribas"] .fs__branch--up {
+    clip-path: inset(-4px -4px -4px -4px);
+  }
+  [data-role-story="bnp-paribas"] .fs__branch--down {
+    clip-path: inset(-4px 100% -4px -4px);
+  }
+  [data-role-story="bnp-paribas"] [data-on] .fs__branch--up {
+    clip-path: inset(-4px -4px -4px 100%);
+  }
+  [data-role-story="bnp-paribas"] [data-on] .fs__branch--down {
+    clip-path: inset(-4px -4px -4px -4px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-role-story="bnp-paribas"] :is(.fs__flip, .fs__tip) {
+      transition: transform 0.24s cubic-bezier(0.7, 0, 0.25, 1.35);
+    }
+    [data-role-story="bnp-paribas"] .fs__branch {
+      transition: clip-path 0.8s var(--out);
+    }
+    [data-role-story="bnp-paribas"] [data-on] .fs__branch--down {
+      transition-delay: 0.12s;
+    }
+  }
+  [data-role-story="bnp-paribas"] .fs__lab {
+    position: absolute;
+    left: 32.6%;
+    color: #5d5c55;
+    font: 500 13px/1.3 var(--sans);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: var(--say);
+  }
+  [data-role-story="bnp-paribas"] .fs__lab--live {
+    top: 40%;
+  }
+  /* Both between the paths, each beside the one it names; on a phone the second goes in the sheet's own margin. */
+  [data-role-story="bnp-paribas"] .fs__lab--new {
+    top: 60%;
+    transform: translateY(-100%);
+  }
+  [data-role-story="bnp-paribas"] .fs__obj:not([data-on]) .fs__lab--live,
+  [data-role-story="bnp-paribas"] .fs__obj[data-on] .fs__lab--new {
+    color: #0b6a45;
+  }
+  [data-role-story="bnp-paribas"] .fs__switch {
+    position: absolute;
+    top: 8%;
+    left: 10.6%;
+    width: 71.8%;
+    min-width: 44px;
+    height: 78.4%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-role-story="bnp-paribas"] .fs__switch:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  [data-role-story="bnp-paribas"] .fs__state {
+    position: absolute;
+    /* Under the plate's shadow, on the ground, so it reads at AA on either. */
+    top: calc(100% + 2px);
+    left: 10.6%;
+    width: 71.8%;
+    color: var(--muted);
+    font: 400 13px/1.3 var(--sans);
+    text-align: center;
+    white-space: nowrap;
+    opacity: var(--say);
+  }
+  body [data-role-story="bnp-paribas"] .fs .fs__cap {
+    margin: 30px 0 0 var(--plate);
+    color: var(--ink);
+    font: 400 18px/1.4 var(--serif);
+    opacity: var(--say);
+  }
+
+  @media (max-width: 719.98px) {
+    /* The diagram full width, its switch a small thing over it. */
+    [data-role-story="bnp-paribas"] .fs__obj {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    [data-role-story="bnp-paribas"] .fs__plateBox {
+      flex: none;
+      width: 27%;
+      margin-bottom: 28px;
+    }
+    [data-role-story="bnp-paribas"] .fs__stripBox {
+      flex: none;
+      width: 100%;
+    }
+    [data-role-story="bnp-paribas"] .fs__lab--live {
+      top: 40.5%;
+    }
+    [data-role-story="bnp-paribas"] .fs__lab--new {
+      top: 83.8%;
+      left: 8%;
+      transform: none;
+    }
+    body [data-role-story="bnp-paribas"] .fs .fs__cap {
+      margin: 30px 0 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-role-story="bnp-paribas"] .fs__switch {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  /* ---- The decisions: each in a row of its own beside its object (run 36) ---- */
+
+  @media (min-width: 1025px) {
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions {
+      display: grid;
+      grid-column: 1 / 13;
+      grid-template-columns: subgrid;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > :not(ul) {
+      grid-column: 2 / 8;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
+      grid-column: 1 / 13;
+      grid-template-columns: subgrid;
+      gap: var(--subject-gap) normal;
+      /* The first row straight under its heading, as any section's first words are; the rows keep the board's room between them. */
+      margin-top: 0;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision {
+      display: grid;
+      grid-column: 1 / 13;
+      grid-template-columns: subgrid;
+      align-items: center;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > * {
+      grid-row: 1;
+    }
+    /* Words left and the object right, then the other way, then back, as the board lays them. */
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > .essay__words {
+      grid-column: 2 / 6;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(odd) > :not(.essay__words) {
+      grid-column: 6 / 13;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > :not(.essay__words) {
+      grid-column: 1 / 8;
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision:nth-child(even) > .essay__words {
+      grid-column: 9 / 13;
+    }
+  }
+  :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision {
+    max-width: none;
+  }
+  :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__words {
+    display: block;
+    max-width: 34em;
+  }
+  /* Each decision's lead at the board's size: the site's 21 px step, --type-hello in tokens.css, which the variant's five
+   steps fold into prose (calm.css); here it is the site's own again (run 37). */
+  :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__words > strong {
+    --type-hello: 21px;
+    max-width: 20em;
+    margin-bottom: 10px;
+    font-family: var(--serif);
+    font-size: var(--type-hello);
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  @media (max-width: 1024.98px) {
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__prose--decisions > ul {
+      gap: var(--subject-gap);
+    }
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) .essay__decision > :not(.essay__words) {
+      margin-top: var(--inside-gap);
+    }
+  }
+}
+
+/* ---- Run again under an object, and the clock it runs from ---- */
+
+@property --run {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes story-run {
+  from {
+    --run: 0;
+  }
+  to {
+    --run: 1;
+  }
+}
+@layer calm {
+  [data-role-story="bnp-paribas"] :is(.rc, .pt) .plate__again:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-role-story="bnp-paribas"], [data-role-story="joveen"], [data-role-story="optegra"]) [data-replay][data-run] {
+      animation-duration: 1ms !important;
+    }
+  }
+
+  /* ---- The records: ten cards tied by thread, checked along it ---- */
+
+  [data-role-story="bnp-paribas"] .rc {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  [data-role-story="bnp-paribas"] .rc__obj {
+    --p: var(--a, 1);
+    --tie: clamp(0, calc((var(--p) - 0.42) / 0.2), 1);
+    --chk: clamp(0, calc((var(--p) - 0.62) / 0.3), 1);
+    --ringed: clamp(0, calc((var(--p) - 0.9) / 0.1), 1);
+    position: relative;
+  }
+  [data-role-story="bnp-paribas"] .rc__obj[data-run] {
+    --chk: clamp(0, calc(var(--run) / 0.8), 1);
+    --ringed: clamp(0, calc((var(--run) - 0.8) / 0.2), 1);
+    animation: story-run 2.6s cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  [data-role-story="bnp-paribas"] .rc__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  [data-role-story="bnp-paribas"] .rc__set {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: var(--w) / var(--h);
+  }
+  [data-role-story="bnp-paribas"] .rc__set--narrow {
+    display: none;
+  }
+  [data-role-story="bnp-paribas"] .rc__art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* The threads, the ticks and the ring, each on a sheet of its own over the cards, so they come in without the cards being painted again. */
+  [data-role-story="bnp-paribas"] .rc__art--ties {
+    opacity: var(--tie);
+  }
+  [data-role-story="bnp-paribas"] .rc__art--ticks {
+    opacity: min(1, var(--chk) * 4);
+  }
+  [data-role-story="bnp-paribas"] .rc__art--ring {
+    opacity: var(--ringed);
+  }
+  [data-role-story="bnp-paribas"] .rc__card {
+    --dealt: clamp(0, calc((var(--p) - var(--i) * 0.035) / 0.25), 1);
+    --eased: calc(var(--dealt) * (2 - var(--dealt)));
+    /* A drawing of its own, placed and dealt in the set's units. */
+    --unit: calc(100cqw / var(--w));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--cw) * var(--unit));
+    height: auto;
+    overflow: visible;
+    transform-origin: 0 0;
+    transform: translate(calc((var(--fx) + (var(--x) - var(--fx)) * var(--eased)) * var(--unit)), calc((var(--fy) + (var(--y) - var(--fy)) * var(--eased)) * var(--unit)))
+      rotate(calc(var(--r) - (1 - var(--eased)) * 7deg));
+  }
+  [data-role-story="bnp-paribas"] .rc__cast {
+    fill: light-dark(rgb(30 22 8 / 0.22), rgb(0 0 0 / 0.55));
+  }
+  [data-role-story="bnp-paribas"] .rc__n {
+    fill: #5b5548;
+    font: 600 13px var(--sans);
+    letter-spacing: 0.04em;
+  }
+  [data-role-story="bnp-paribas"] .rc__tick {
+    clip-path: inset(-6px calc((1 - clamp(0, calc(var(--chk) * 9 - var(--k)), 1)) * 100%) -6px -6px);
+  }
+  [data-role-story="bnp-paribas"] .rc__ring {
+    clip-path: inset(-8px calc((1 - var(--ringed)) * 100%) -8px -8px);
+  }
+  [data-role-story="bnp-paribas"] .rc__lab {
+    position: absolute;
+    transform: translateX(-50%);
+    color: light-dark(#b0352a, #ff8a78);
+    font: 500 16px/1.2 var(--serif);
+    white-space: nowrap;
+    opacity: var(--ringed);
+  }
+  body [data-role-story="bnp-paribas"] .rc .rc__cap {
+    margin-top: 14px;
+    color: var(--muted);
+    font: 400 13px/1.4 var(--sans);
+  }
+  @media (max-width: 719.98px) {
+    [data-role-story="bnp-paribas"] .rc__set--wide {
+      display: none;
+    }
+    [data-role-story="bnp-paribas"] .rc__set--narrow {
+      display: block;
+    }
+  }
+
+  /* ---- The phases: a wooden tray of five roll-top bays, and a slip that passes through ---- */
+
+  [data-role-story="bnp-paribas"] .pt {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  [data-role-story="bnp-paribas"] .pt__obj {
+    --p: var(--a, 1);
+    --t: calc(clamp(0, calc((var(--p) - 0.2) / 0.8), 1) * 6);
+    --up: clamp(0, calc(var(--p) / 0.22), 1);
+    --u0: clamp(0, calc((var(--t) - 0.45) / 0.55), 1);
+    --u1: clamp(0, calc((var(--t) - 1.45) / 0.55), 1);
+    --u2: clamp(0, calc((var(--t) - 2.45) / 0.55), 1);
+    --u3: clamp(0, calc((var(--t) - 3.45) / 0.55), 1);
+    --u4: clamp(0, calc((var(--t) - 4.45) / 0.55), 1);
+    --u5: clamp(0, calc((var(--t) - 5.45) / 0.55), 1);
+    /* The slip's way: where it starts, then each step's move, across and down (wide here; a phone's below). */
+    --col: calc((100cqw - 68px) / 5);
+    --bay: calc(var(--col) * 130 / 96);
+    --inbay: calc(14px + var(--bay) / 2 - 75px);
+    --below: calc(var(--bay) + 110px);
+    --x0: calc(14px + var(--col) / 2 - 58px);
+    --y0: var(--below);
+    --dx0: 10px;
+    --dy0: calc(var(--inbay) - var(--below));
+    --dx: calc(var(--col) + 10px);
+    --dy: 0px;
+    --dx5: 10px;
+    --dy5: calc(var(--below) - var(--inbay));
+    /* Between bays the slip is lifted and carried over in an arc, not slid (run 37): up here, out to the side on a phone. */
+    --arc: calc(
+      4 * (var(--u0) * (1 - var(--u0)) + var(--u1) * (1 - var(--u1)) + var(--u2) * (1 - var(--u2)) + var(--u3) * (1 - var(--u3)) + var(--u4) * (1 - var(--u4)) + var(--u5) * (1 - var(--u5)))
+    );
+    --hx: 0px;
+    --hy: -26px;
+    position: relative;
+    container-type: inline-size;
+    padding-bottom: 186px;
+  }
+  [data-role-story="bnp-paribas"] .pt__obj[data-run] {
+    --t: calc(var(--run) * 6);
+    animation: story-run 4.2s cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  [data-role-story="bnp-paribas"] .pt__tray {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 14px 12px;
+    border-radius: 10px;
+    background:
+      repeating-linear-gradient(91deg, rgb(90 52 20 / 0) 0 7px, rgb(90 52 20 / 0.07) 7px 8px, rgb(90 52 20 / 0) 8px 19px, rgb(255 230 190 / 0.08) 19px 21px),
+      linear-gradient(180deg, #d9ae78, #c4925a 40%, #b07c45);
+    box-shadow:
+      inset 1.5px 1.5px 0 rgb(255 236 200 / 0.65),
+      inset -1.5px -2px 0 rgb(80 45 15 / 0.45),
+      0 0.6px 0.8px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.6)),
+      5px 12px 16px light-dark(rgb(30 22 8 / 0.16), rgb(0 0 0 / 0.45)),
+      14px 30px 40px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.4));
+    transform: translateY(calc((1 - var(--up) * (2 - var(--up))) * 60px));
+  }
+  [data-role-story="bnp-paribas"] .pt__bay {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  [data-role-story="bnp-paribas"] .pt__well {
+    position: relative;
+    aspect-ratio: 96 / 130;
+    overflow: hidden;
+    border-radius: 4px;
+    background: linear-gradient(160deg, #5e3c1d, #7a5129 60%, #8b5e31);
+    box-shadow:
+      inset 5px 7px 10px rgb(20 10 2 / 0.6),
+      inset -1px -1px 0 rgb(255 220 170 / 0.35);
+  }
+  [data-role-story="bnp-paribas"] .pt__shutter {
+    --open: clamp(0, calc(1 - max(var(--t) - var(--i) - 0.15, var(--i) + 0.15 - var(--t)) * 1.8), 1);
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(180deg, #e2bb86 0 9px, #c9975e 9px 10.5px, #f1d3a6 10.5px 11.5px), #d6a96f;
+    box-shadow:
+      inset 0 -3px 4px rgb(60 30 5 / 0.35),
+      0 3px 6px rgb(30 15 2 / 0.5);
+    transform: translateY(calc(var(--open) * -100%));
+  }
+  [data-role-story="bnp-paribas"] .pt__pull {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    width: 26px;
+    height: 7px;
+    margin-left: -13px;
+    border-radius: 4px;
+    background: linear-gradient(#f6dfa4, #b48a3e 60%, #7d5a20);
+    box-shadow: 1px 2px 2px rgb(40 20 0 / 0.5);
+  }
+  body [data-role-story="bnp-paribas"] .pt__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: linear-gradient(#fbf6e8, #efe6cf);
+    box-shadow:
+      0 0 0 2px #c6a15a,
+      0 0 0 3px #7d5a20,
+      1px 2px 3px 2px rgb(60 30 5 / 0.45);
+    color: #2b2418;
+    font: 500 13px/1.25 var(--sans);
+  }
+  body [data-role-story="bnp-paribas"] .pt__label b {
+    color: #0b6a45;
+    font-weight: 700;
+  }
+  [data-role-story="bnp-paribas"] .pt__slip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 96px;
+    aspect-ratio: 96 / 150;
+    filter: drop-shadow(0 0.5px 0.6px rgb(30 20 10 / 0.4))
+      drop-shadow(calc(4px + var(--arc) * 8px) calc(8px + var(--arc) * 14px) calc(7px + var(--arc) * 8px) rgb(30 20 10 / calc(0.35 - var(--arc) * 0.1)));
+    transform: translate(
+        calc(
+          var(--x0) + var(--dx0) * var(--u0) * (2 - var(--u0)) + var(--dx) * (var(--u1) * (2 - var(--u1)) + var(--u2) * (2 - var(--u2)) + var(--u3) * (2 - var(--u3)) + var(--u4) * (2 - var(--u4))) +
+            var(--dx5) * var(--u5) * (2 - var(--u5))
+        ),
+        calc(
+          var(--y0) + var(--dy0) * var(--u0) * (2 - var(--u0)) + var(--dy) * (var(--u1) * (2 - var(--u1)) + var(--u2) * (2 - var(--u2)) + var(--u3) * (2 - var(--u3)) + var(--u4) * (2 - var(--u4))) +
+            var(--dy5) * var(--u5) * (2 - var(--u5))
+        )
+      )
+      translate(calc(var(--hx) * var(--arc)), calc(var(--hy) * var(--arc))) rotate(calc(-2deg + var(--arc) * 4deg)) scale(calc(1 + var(--arc) * 0.07));
+  }
+  [data-role-story="bnp-paribas"] .pt__slipart {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  [data-role-story="bnp-paribas"] .pt__stamps {
+    position: absolute;
+    z-index: 1;
+    right: 4%;
+    bottom: 14%;
+    left: 4%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    color: #0b6a45;
+  }
+  [data-role-story="bnp-paribas"] .pt__stamp {
+    clip-path: inset(0 calc((1 - clamp(0, calc((var(--t) - var(--i) + 0.05) / 0.25), 1)) * 100%) 0 0);
+  }
+  [data-role-story="bnp-paribas"] .pt__stamp svg {
+    display: block;
+    width: 100%;
+    transform: rotate(var(--r));
+  }
+  @media (max-width: 719.98px) {
+    /* A phone: the bays down the tray, short enough that the slip is through them while the tray is still in the window. */
+    [data-role-story="bnp-paribas"] .pt__obj {
+      --x0: 230px;
+      --y0: 2px;
+      --dx0: -214px;
+      --dy0: 0px;
+      --dx: 0px;
+      --dy: 80px;
+      --dx5: 0px;
+      --dy5: 100px;
+      --hx: 30px;
+      --hy: 0px;
+      padding-bottom: 134px;
+    }
+    [data-role-story="bnp-paribas"] .pt__tray {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-block: 10px;
+    }
+    [data-role-story="bnp-paribas"] .pt__bay {
+      flex-direction: row;
+      align-items: center;
+    }
+    [data-role-story="bnp-paribas"] .pt__well {
+      flex: none;
+      width: 72px;
+      height: 72px;
+      aspect-ratio: auto;
+    }
+    [data-role-story="bnp-paribas"] .pt__pull {
+      bottom: 6px;
+      width: 20px;
+      margin-left: -10px;
+    }
+    body [data-role-story="bnp-paribas"] .pt__label {
+      flex: 1;
+      height: 44px;
+    }
+    [data-role-story="bnp-paribas"] .pt__slip {
+      width: 68px;
+    }
+  }
+  @media screen and (max-width: 719.98px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    [data-role-story="bnp-paribas"] .pt {
+      position: sticky;
+      top: max(12px, calc((100svh - 610px) / 2));
+    }
+    [data-role-story="bnp-paribas"] .pt__stay::after {
+      display: block;
+      height: 125svh;
+      content: "";
+    }
+  }
+  @media (forced-colors: active) {
+    body [data-role-story="bnp-paribas"] .pt__label {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* ---- What I took with me: the certificate as a pinned print, the closing habit large beside it (run 37) ---- */
+
+  [data-role-story="bnp-paribas"] .scene--cert {
+    display: none;
+  }
+  [data-role-story="bnp-paribas"] .tp {
+    --p: var(--a, 1);
+    --laid: clamp(0, calc(var(--p) / 0.6), 1);
+    --lay: calc(1 - var(--laid) * (2 - var(--laid)));
+    --pinned: clamp(0, calc((var(--p) - 0.6) / 0.3), 1);
+    --pin: calc(1 - var(--pinned) * (2 - var(--pinned)));
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding-top: 14px;
+  }
+  [data-role-story="bnp-paribas"] .tp__obj {
+    position: relative;
+    transform: translate(calc(var(--lay) * -30px), calc(var(--lay) * 40px)) rotate(calc(-1.4deg - var(--lay) * 5deg));
+    transform-origin: 50% 4%;
+  }
+  /* The lower corners lift off the ground: their shadows reach further than the middle's. */
+  [data-role-story="bnp-paribas"] .tp__obj::before,
+  [data-role-story="bnp-paribas"] .tp__obj::after {
+    position: absolute;
+    bottom: 6px;
+    width: 38%;
+    height: 22%;
+    background: light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.6));
+    content: "";
+    filter: blur(9px);
+  }
+  [data-role-story="bnp-paribas"] .tp__obj::before {
+    left: 3%;
+    transform: translate(4px, 12px) rotate(-4deg);
+  }
+  [data-role-story="bnp-paribas"] .tp__obj::after {
+    right: 3%;
+    transform: translate(10px, 14px) rotate(4deg);
+  }
+  [data-role-story="bnp-paribas"] .tp__paper {
+    position: relative;
+    z-index: 1;
+    padding: 3.2%;
+    border-radius: 1px;
+    background: #fbfaf6;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0.5px 0.6px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5)),
+      0 0 0 0.5px rgb(0 0 0 / 0.06);
+    filter: drop-shadow(calc(5px + var(--lay) * 20px) calc(12px + var(--lay) * 28px) calc(12px + var(--lay) * 18px) light-dark(rgb(30 22 8 / 0.2), rgb(0 0 0 / 0.5)));
+  }
+  /* The print itself, not the large copy its dialog holds, which sizes itself (zoom.css). */
+  [data-role-story="bnp-paribas"] .tp__paper .zoom img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  [data-role-story="bnp-paribas"] .tp__pin {
+    position: absolute;
+    z-index: 2;
+    top: -12px;
+    left: 50%;
+    width: 34px;
+    margin-left: -17px;
+    overflow: visible;
+    pointer-events: none;
+    transform: translate(calc(var(--pin) * -14px), calc(var(--pin) * -24px)) scale(calc(1 + var(--pin) * 0.5));
+    opacity: calc(1 - var(--pin) * 0.6);
+  }
+  body [data-role-story="bnp-paribas"] .tp .tp__cap {
+    margin-top: 26px;
+    color: var(--muted);
+    font: 400 13px/1.4 var(--sans);
+  }
+  body [data-role-story="bnp-paribas"] #what-i-took-with-me.essay__prose--beside > p:last-of-type {
+    margin-top: 28px;
+    color: var(--ink);
+    font-family: var(--serif);
+    /* The variant's second step (its --type-panel), as large as the board sets it. */
+    font-size: var(--type-panel);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  @media (min-width: 1025px) {
+    [data-role-story="bnp-paribas"] #what-i-took-with-me.essay__prose--beside {
+      display: grid;
+      grid-column: 1 / 13;
+      grid-template-columns: subgrid;
+      align-content: end;
+    }
+    [data-role-story="bnp-paribas"] #what-i-took-with-me.essay__prose--beside > * {
+      grid-column: 8 / 13;
+    }
+    [data-role-story="bnp-paribas"] #what-i-took-with-me.essay__prose--beside > .tp {
+      grid-row: 1 / span 4;
+      grid-column: 1 / 7;
+      align-self: center;
+    }
+  }
+  @media (max-width: 1024.98px) {
+    [data-role-story="bnp-paribas"] .tp {
+      margin-top: 60px;
+    }
+  }
+
+  /* ---- What changed: two steel rules, a brass slide above each for before and one below for after (run 37) ---- */
+
+  [data-role-story="bnp-paribas"] .scene--six {
+    display: none;
+  }
+  [data-role-story="bnp-paribas"] .mr {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  [data-role-story="bnp-paribas"] .mr__obj {
+    --p: var(--a, 1);
+    display: grid;
+    gap: calc(var(--subject-gap) * 0.75);
+  }
+  [data-role-story="bnp-paribas"] .mr__obj[data-run] {
+    --p: var(--run);
+    animation: story-run 3.2s cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  [data-role-story="bnp-paribas"] .mr__row {
+    --laid: clamp(0, calc((var(--p) - var(--row) * 0.25) / 0.25), 1);
+    --b: clamp(0, calc((var(--p) - 0.15 - var(--row) * 0.25) / 0.35), 1);
+    --f: clamp(0, calc((var(--p) - 0.3 - var(--row) * 0.25) / 0.35), 1);
+    --go-b: calc(var(--b) * (2 - var(--b)));
+    --go-f: calc(var(--f) * (2 - var(--f)));
+  }
+  /* The sentence its rule measures. */
+  body [data-role-story="bnp-paribas"] .mr .mr__what {
+    margin: 0 0 var(--inside-gap);
+    text-wrap: pretty;
+  }
+  body [data-role-story="bnp-paribas"] .mr .mr__say {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: none;
+    margin: 0;
+    color: var(--muted);
+    font: 400 14.5px/1.4 var(--sans);
+  }
+  [data-role-story="bnp-paribas"] .mr__say b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  [data-role-story="bnp-paribas"] .mr__rule {
+    position: relative;
+    margin: 26px 0;
+    transform: translateX(calc((1 - var(--laid) * (2 - var(--laid))) * 48px));
+    opacity: calc(0.2 + var(--laid) * 0.8);
+  }
+  /* The rule: brushed steel, its long edge catching the light, its cast the homepage's. */
+  [data-role-story="bnp-paribas"] .mr__steel {
+    position: relative;
+    height: 34px;
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 2px, rgb(255 255 255 / 0.12) 2px 3px, rgb(0 0 0 / 0) 3px 7px, rgb(0 0 0 / 0.04) 7px 8px),
+      linear-gradient(180deg, #f7f8f9, #d7dade 30%, #bfc3c8 75%, #8e9399);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgb(60 64 70 / 0.6),
+      0 0.6px 0.6px light-dark(rgb(30 22 8 / 0.35), rgb(0 0 0 / 0.6)),
+      3px 7px 9px light-dark(rgb(30 22 8 / 0.18), rgb(0 0 0 / 0.5));
+  }
+  [data-role-story="bnp-paribas"] .mr__ticks {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    left: 16px;
+    width: calc(100% - 32px);
+    height: 14px;
+  }
+  [data-role-story="bnp-paribas"] .mr__nums {
+    position: absolute;
+    inset: 15px 16px 0;
+  }
+  body [data-role-story="bnp-paribas"] .mr .mr__nums span {
+    position: absolute;
+    left: calc(var(--n) * 100%);
+    color: #24282d;
+    font: 600 13px/1.2 var(--sans);
+    text-shadow: 0.6px 0.6px 0 rgb(255 255 255 / 0.8);
+    transform: translateX(-50%);
+  }
+  /* A brass slide: carried from 0 to its value, a red hairline cut at the value; a range is one slide between its two marks. */
+  [data-role-story="bnp-paribas"] .mr__slide {
+    --at: calc(var(--from) * var(--go));
+    --wide: calc((var(--to) - var(--from)) * var(--go));
+    position: absolute;
+    left: calc(16px + var(--at) * (100% - 32px) - 7px);
+    width: calc(var(--wide) * (100% - 32px) + 14px);
+    height: 19px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff1c2, #d9ad52 35%, #a77a2a 80%, #7a5518);
+    box-shadow:
+      inset 0 1px 0 rgb(255 248 220 / 0.9),
+      inset 0 -1px 0 rgb(80 50 10 / 0.6),
+      0 0.6px 0.6px rgb(40 25 5 / 0.5),
+      2px 4px 5px light-dark(rgb(30 22 8 / 0.28), rgb(0 0 0 / 0.55));
+  }
+  /* The hairlines: at the slide's ends, inset by its own half-width, so they stand on the marks. */
+  [data-role-story="bnp-paribas"] .mr__slide::before,
+  [data-role-story="bnp-paribas"] .mr__slide::after {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 6.25px;
+    width: 1.5px;
+    background: #b3261e;
+    content: "";
+  }
+  [data-role-story="bnp-paribas"] .mr__slide::after {
+    right: 6.25px;
+    left: auto;
+  }
+  [data-role-story="bnp-paribas"] .mr__slide--before {
+    --go: var(--go-b);
+    top: -21px;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 7px) 100%, 7px 100%, 0 70%);
+  }
+  [data-role-story="bnp-paribas"] .mr__slide--after {
+    --go: var(--go-f);
+    bottom: -21px;
+    clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+  }
+  /* Under 5: a bound, not a value: an arrow cut on the slide toward zero. */
+  [data-role-story="bnp-paribas"] .mr__slide--under {
+    width: 26px;
+    margin-left: -12px;
+  }
+  [data-role-story="bnp-paribas"] .mr__slide--under::before {
+    top: 6px;
+    bottom: auto;
+    left: 3px;
+    width: 9px;
+    height: 7px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+  [data-role-story="bnp-paribas"] .mr__slide--under::after {
+    right: 6.25px;
+  }
+  [data-role-story="bnp-paribas"] .mr .plate__again:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  body [data-role-story="bnp-paribas"] .mr .mr__cap {
+    margin-top: 14px;
+    color: var(--muted);
+    font: 400 13px/1.4 var(--sans);
+  }
+  @media (min-width: 1025px) {
+    [data-role-story="bnp-paribas"] #what-changed.essay__prose--told {
+      grid-column: 2 / 13;
+    }
+    [data-role-story="bnp-paribas"] .mr__row {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      column-gap: 72px;
+      align-items: center;
+    }
+    [data-role-story="bnp-paribas"] .mr :is(.mr__again, .mr__cap) {
+      margin-left: calc((100% - 72px) * 0.4 + 72px);
+    }
+  }
+  @media (max-width: 719.98px) {
+    body [data-role-story="bnp-paribas"] .mr .mr__say {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-role-story="bnp-paribas"] :is(.mr__steel, .mr__slide) {
+      border: 1px solid CanvasText;
+    }
+  }
+}

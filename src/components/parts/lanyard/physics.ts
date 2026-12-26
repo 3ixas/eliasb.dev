@@ -92,7 +92,32 @@ const HOME_RATE = 60;
 const HOME_MAX = 10;
 const HOME_K = 80;
 
-type Link = { a: number; b: number; length: number; mode: "rigid" | "rope" | "apart" };
+/**
+ * The card comes off its clip once the hand is UNCLIP card widths past the strap's length. From then
+ * it is a free body the hand carries: the held point follows on a tight spring (GRIP, rad/s), and the card trails the
+ * movement, leaning, tipping and turning on a loose one (TRAIL, rad/s, with its damping ratio). Let go, it flies to where
+ * it hangs on a spring (FLY) that tightens as it goes, so it cannot dawdle; the clip catches it as it arrives, at CATCH
+ * card widths a second at most, and the strap takes the rest of the swing. FLY_MAX seconds is the longest it may take.
+ */
+export const UNCLIP = 0.5;
+const GRIP = 62;
+const TRAIL = { rate: 12, damping: 0.42 };
+const FLY = { rate: 7, gains: 6, damping: 0.62 };
+const FLY_MAX = 1.1;
+const CATCH = 2.1;
+/** The card in the hand comes this much nearer than the wall it hangs on (card widths), so its shadow softens. */
+const LIFT = 0.16;
+/** How hard a held, still clipped card keeps itself upright in the plane of the view (rad/s² per radian). */
+const UPRIGHT = 90;
+/** With no card on it, the strap draws in to this much of its length, and the air stops its swing sooner. */
+const SLACK_STRAP = 0.93;
+const SLACK_DAMPING = 3.4;
+
+type Link = { a: number; b: number; length: number; mode: "rigid" | "rope" | "apart"; clip?: true };
+
+/** A card off its clip: its centre, its lean (in the plane of the view), tip (top towards the viewer) and turn, each with its speed. */
+type Body = { centre: Vec3; velocity: Vec3; lean: Spun; tip: Spun; turn: Spun; held: { point: Vec3; at: Vec3 } | null; flying: number };
+type Spun = { at: number; speed: number };
 
 export class Lanyard {
   readonly pos: Float64Array;
@@ -129,6 +154,12 @@ export class Lanyard {
   private recoil = GIVE_OUT;
   private homing = false;
 
+  private body: Body | null = null;
+  /** Where the clip's loop is: in the slot, or with no card on it, hanging free. */
+  private readonly loop: number;
+  private clicked = false;
+  private leant = 0;
+
   /** Where the card's centre was laid at rest, for the hold's reach (scene.ts). */
   readonly home: Vec3;
 
@@ -144,7 +175,7 @@ export class Lanyard {
       { x: 0, y: 0, z: depth },
       { x: 0, y: 0, z: -depth },
     ];
-    const count = 3 + 2 * (SEGMENTS - 1) + 5;
+    const count = 3 + 2 * (SEGMENTS - 1) + 5 + 1;
     this.pos = new Float64Array(count * 3);
     this.prev = new Float64Array(count * 3);
     this.inverseMass = new Float64Array(count);
@@ -156,6 +187,8 @@ export class Lanyard {
     this.plies = [[0, ...left, 1], [0, ...right, 2]];
     const firstCard = 3 + 2 * (SEGMENTS - 1);
     this.card = [firstCard, firstCard + 1, firstCard + 2, firstCard + 3, firstCard + 4];
+
+    this.loop = count - 1;
 
     this.set(0, rest.crimp);
     this.set(1, rest.anchors[0]);
@@ -195,9 +228,9 @@ export class Lanyard {
       for (let i = 0; i < ply.length - 2; i++) this.links.push({ a: anchor, b: ply[i], length: segment * (ply.length - 1 - i), mode: "rope" });
     }
     this.clipLength = distance(rest.crimp, this.get(this.card[0]));
-    this.links.push({ a: 0, b: this.card[0], length: this.clipLength, mode: "rigid" });
+    this.links.push({ a: 0, b: this.card[0], length: this.clipLength, mode: "rigid", clip: true });
     // The slot too is tethered to each anchor, so the heavy card cannot drag the light crimp down the clip.
-    for (const ply of this.plies) this.links.push({ a: ply[ply.length - 1], b: this.card[0], length: this.strapLength + this.clipLength, mode: "rope" });
+    for (const ply of this.plies) this.links.push({ a: ply[ply.length - 1], b: this.card[0], length: this.strapLength + this.clipLength, mode: "rope", clip: true });
     for (let i = 0; i < 5; i++) {
       for (let j = i + 1; j < 5; j++) this.links.push({ a: this.card[i], b: this.card[j], length: distance(this.local[i], this.local[j]), mode: "rigid" });
     }
@@ -219,8 +252,19 @@ export class Lanyard {
     this.pos[i + 2] = z;
   }
 
+  /** Whether the card is off its clip: in the hand, or on its way home. */
+  get free() {
+    return this.body !== null;
+  }
+
+  /** The foot of the clip's loop. */
+  get hook(): Vec3 {
+    return this.get(this.body ? this.loop : this.card[0]);
+  }
+
   /** Sets the card moving, as if it had just been let go: the arrival's one swing. */
   push(velocity: Vec3, spin = 0) {
+    if (this.body) return;
     const centre = this.cardCentre();
     this.card.forEach((index) => {
       const i = index * 3;
@@ -242,6 +286,7 @@ export class Lanyard {
    * page scrolling past, a pointer brushing by, a finger landing on it). `velocity` in card widths a second.
    */
   nudge(velocity: Vec3, spin = 0) {
+    if (this.body) return;
     const centre = this.cardCentre();
     this.card.forEach((index) => {
       const i = index * 3;
@@ -285,6 +330,7 @@ export class Lanyard {
   /** The pull cord's click: while held, the strap gives `units` more, at once. */
   click(units: number) {
     this.slack = units;
+    this.clicked = true;
     this.age = 0;
   }
 
@@ -311,12 +357,20 @@ export class Lanyard {
 
   /** Takes hold of the card at a point in its own frame; the point then follows `target` until let go. */
   hold(point: Vec3, target: Vec3) {
+    this.clicked = false;
+    if (this.body) {
+      // Caught on its way home.
+      this.body.held = { point, at: this.carried(this.body, point) };
+      this.body.flying = 0;
+    }
     // The point as an affine mix of the slot, the two corners and the front point: those weights move it with the card.
     const [o, a, b, c] = this.local;
     const weights = solveAffine(sub(a, o), sub(b, o), sub(c, o), sub(point, o));
     const reach = this.strapLength + this.clipLength + distance(point, o);
     this.grab = { weights: [1 - weights.x - weights.y - weights.z, weights.x, weights.y, weights.z], target, reach };
     this.still = 0;
+    const { y } = this.frame();
+    this.leant = Math.atan2(-y.x, y.y);
     // A hand overrides any turn.
     this.age = 0;
     this.guided = false;
@@ -329,9 +383,12 @@ export class Lanyard {
   }
 
   /** Lets go. `keep` is the face (rad) the card then settles on, whatever the strap twisted it to; it goes home
-   *  (HOME_AFTER), turning squarely to that face on the turn's own spring. */
-  release(keep?: number) {
+   *  (HOME_AFTER), turning squarely to that face on the turn's own spring. Says whether the cord had clicked with the card
+   *  still on its clip. */
+  release(keep?: number): boolean {
     const was = this.grab !== null;
+    const clicked = this.clicked && !this.body;
+    this.clicked = false;
     this.grab = null;
     this.wantGive = 1;
     // A stretched strap recoils (see RECOIL).
@@ -346,6 +403,14 @@ export class Lanyard {
       this.turning = null;
       this.guided = true;
     }
+    if (this.body) {
+      // It leaves the hand at the hand's speed, within reason.
+      const { velocity } = this.body;
+      this.body.velocity = scale(velocity, Math.min(1, 8 / (Math.hypot(velocity.x, velocity.y, velocity.z) || 1)));
+      this.body.held = null;
+      this.body.flying = 0;
+    }
+    return clicked;
   }
 
   get held() {
@@ -354,7 +419,7 @@ export class Lanyard {
 
   /** True once nothing has moved for STILL, the card is not held or turning and the strap is back to its length: the loop can sleep. */
   get asleep() {
-    return !this.grab && this.give === 1 && !this.guided && this.still > STILL / STEP;
+    return !this.grab && !this.body && this.give === 1 && !this.guided && this.still > STILL / STEP;
   }
 
   wake() {
@@ -381,25 +446,154 @@ export class Lanyard {
     return length > allowed ? add(pivot, scale(away, allowed / length)) : target;
   }
 
+  /** How far the hand is past the strap's own length. */
+  private strained({ target, reach }: { target: Vec3; reach: number }) {
+    return distance(target, midpoint(this.get(1), this.get(2))) - reach;
+  }
+
+  /** The card comes off: its body carries on from where the strap had it, and the loop hangs from the crimp on its own. */
+  private unclip(point: Vec3) {
+    const { centre, x, y } = this.frame();
+    const speed = (index: number): Vec3 => {
+      const i = index * 3;
+      return { x: (this.pos[i] - this.prev[i]) / STEP, y: (this.pos[i + 1] - this.prev[i + 1]) / STEP, z: (this.pos[i + 2] - this.prev[i + 2]) / STEP };
+    };
+    const front = speed(this.card[3]);
+    const back = speed(this.card[4]);
+    // Its frame as a turn about the vertical, then a tip and a lean in the plane of the view (see `carried`).
+    const lean = Math.atan2(-y.x, y.y);
+    const tip = Math.asin(Math.max(-1, Math.min(1, y.z)));
+    const level = { x: x.x * Math.cos(lean) + x.y * Math.sin(lean), y: -x.x * Math.sin(lean) + x.y * Math.cos(lean), z: x.z };
+    const turn = Math.atan2(level.z * Math.cos(tip) - level.y * Math.sin(tip), level.x);
+    this.body = {
+      centre,
+      velocity: midpoint(front, back),
+      lean: { at: lean, speed: 0 },
+      tip: { at: tip, speed: 0 },
+      turn: { at: this.yaw + wrap(turn - this.yaw), speed: 0 },
+      held: null,
+      flying: 0,
+    };
+    this.body.held = { point, at: this.carried(this.body, point) };
+    this.place(this.loop, this.get(this.card[0]), this.card[0]);
+    this.inverseMass[this.loop] = 1 / CRIMP_MASS;
+    this.slack = 0;
+    this.clicked = false;
+    this.recoil = RECOIL;
+  }
+
+  /** The clip catches the card: its loop and the crimp meet the slot where it is, and the strap has it again. */
+  private catch(body: Body) {
+    const speed = Math.hypot(body.velocity.x, body.velocity.y, body.velocity.z);
+    const keep = Math.min(1, CATCH / (speed || 1));
+    this.body = null;
+    this.card.forEach((index) => {
+      for (let i = index * 3; i < index * 3 + 3; i++) this.prev[i] = this.pos[i] - (this.pos[i] - this.prev[i]) * keep;
+    });
+    const slot = this.get(this.card[0]);
+    const { y } = this.frame();
+    this.inverseMass[this.loop] = 0;
+    this.place(0, add(slot, scale(y, this.clipLength)), this.card[0]);
+    // However far it was caught from its place, the strap has that much give and takes it back, so nothing jerks.
+    const pivot = midpoint(this.get(1), this.get(2));
+    this.give = Math.max(1, (distance(pivot, slot) - this.clipLength) / this.strapLength);
+    this.wantGive = 1;
+    this.recoil = GIVE_OUT / 2;
+    this.yawLast = this.yaw;
+    this.homing = true;
+    this.guided = true;
+    this.turning = null;
+    this.age = 0;
+    this.still = 0;
+  }
+
+  /** Puts a particle somewhere, moving as another does. */
+  private place(index: number, at: Vec3, like: number) {
+    const speed = [0, 1, 2].map((k) => this.pos[like * 3 + k] - this.prev[like * 3 + k]);
+    this.set(index, at);
+    speed.forEach((value, k) => (this.prev[index * 3 + k] = this.pos[index * 3 + k] - value));
+  }
+
+  /** A point of the free card (in its own frame) in world space: turned about the vertical, tipped, then leant. */
+  private carried({ centre, lean, tip, turn }: Body, point: Vec3): Vec3 {
+    return add(centre, spun(point, lean.at, tip.at, turn.at));
+  }
+
+  /** One step of a card off its clip (see UNCLIP). */
+  private roam(body: Body) {
+    const { held } = body;
+    const was = body.centre;
+    if (held && this.grab) {
+      // The held point keeps to the hand, a little nearer the viewer than the wall.
+      const target = { ...this.grab.target, z: this.grab.target.z + LIFT };
+      const pace = { x: body.velocity.x, y: body.velocity.y, z: body.velocity.z };
+      for (const k of ["x", "y", "z"] as const) {
+        pace[k] += (GRIP * GRIP * (target[k] - held.at[k]) - 2 * GRIP * pace[k]) * STEP;
+        held.at[k] += pace[k] * STEP;
+      }
+      body.velocity = pace;
+    } else {
+      body.flying += STEP;
+      const rate = FLY.rate + FLY.gains * body.flying;
+      for (const k of ["x", "y", "z"] as const) {
+        body.velocity[k] += (rate * rate * (this.home[k] - body.centre[k]) - 2 * FLY.damping * rate * body.velocity[k]) * STEP;
+      }
+      body.centre = add(body.centre, scale(body.velocity, STEP));
+    }
+    // It trails the movement: the far end lags, the air tips it and turns it a little off its face.
+    const { velocity } = body;
+    const within = (value: number, most: number) => Math.max(-most, Math.min(most, value));
+    // Held off its middle, it hangs a little to that side.
+    const hang = held ? within(held.point.x * Math.cos(body.turn.at) * 0.35, 0.16) : 0;
+    const toward = (angle: Spun, target: number, rate: number, damping: number) => {
+      angle.speed += (rate * rate * (target - angle.at) - 2 * damping * rate * angle.speed) * STEP;
+      angle.at += angle.speed * STEP;
+    };
+    const settle = held ? 1 : Math.max(0, 1 - distance(body.centre, this.home) * 2);
+    const trail = held ? 1 : 1 - settle;
+    toward(body.lean, hang + within(-velocity.x * 0.045, 0.42) * trail, TRAIL.rate, TRAIL.damping);
+    toward(body.tip, within(-velocity.y * 0.04, 0.4) * trail, TRAIL.rate, TRAIL.damping);
+    toward(body.turn, this.side + within(velocity.x * 0.04, 0.42) * trail, TRAIL.rate, 0.6);
+    // The held point stays under the hand however the card leans about it.
+    if (held) body.centre = sub(held.at, spun(held.point, body.lean.at, body.tip.at, body.turn.at));
+    this.card.forEach((index, i) => {
+      for (let k = index * 3; k < index * 3 + 3; k++) this.prev[k] = this.pos[k];
+      this.set(index, this.carried(body, this.local[i]));
+    });
+    this.yaw = this.yawLast = body.turn.at;
+    if (held) return;
+    // Home: at its place, or just past it.
+    const gap = distance(body.centre, this.home);
+    const past = dot(sub(this.home, body.centre), sub(body.centre, was)) <= 0;
+    if (gap < 0.04 || (past && gap < 0.3) || body.flying > FLY_MAX) this.catch(body);
+  }
+
   step() {
+    if (this.grab && !this.body && this.strained(this.grab) > UNCLIP) {
+      const [slot, left, right, front] = this.grab.weights;
+      const at = [slot, left, right, front].reduce((sum, weight, i) => add(sum, scale(this.local[i], weight)), { x: 0, y: 0, z: 0 });
+      this.unclip(at);
+    }
     const { pos, prev, inverseMass } = this;
     // The strap's give follows the pull, quickly while held and more slowly as it springs back.
     // Plus the pull cord's click, `slack`.
-    if (this.grab) this.wantGive = this.pulled(this.grab) + this.slack / this.strapLength;
+    if (this.body) this.wantGive = SLACK_STRAP;
+    else if (this.grab) this.wantGive = this.pulled(this.grab) + this.slack / this.strapLength;
     const ease = this.wantGive > this.give ? GIVE_IN : this.grab ? GIVE_OUT : this.recoil;
     this.give += (this.wantGive - this.give) * Math.min(1, STEP / ease);
     if (Math.abs(this.give - this.wantGive) < 1e-4) {
       this.give = this.wantGive;
       if (this.give === 1) this.recoil = GIVE_OUT;
     }
-    const aim = this.grab && this.withinReach(this.grab);
+    const free = this.body;
+    const aim = this.grab && !free && this.withinReach(this.grab);
     const card = new Set(this.card);
     let fastest = 0;
     // See CALM_AFTER.
     this.age += STEP;
     const calm = this.grab ? 0 : Math.min(CALM_MAX, Math.max(0, (this.age - CALM_AFTER) * CALM_RATE));
     // Going home (see HOME_AFTER).
-    const home = this.grab || !this.homing ? 0 : Math.min(HOME_MAX, Math.max(0, (this.age - HOME_AFTER) * HOME_RATE));
+    const home = free || this.grab || !this.homing ? 0 : Math.min(HOME_MAX, Math.max(0, (this.age - HOME_AFTER) * HOME_RATE));
     let draw: Vec3 | null = null;
     if (home > 0 && HOME_K > 0) {
       const centre = this.cardCentre();
@@ -407,8 +601,8 @@ export class Lanyard {
       draw = { x: (this.home.x - centre.x) * k, y: (this.home.y - centre.y) * k, z: (this.home.z - centre.z) * k };
     }
     for (let index = 0; index < inverseMass.length; index++) {
-      if (inverseMass[index] === 0) continue;
-      const keep = 1 - ((card.has(index) ? CARD_DAMPING : STRAP_DAMPING) + Math.max(calm, home)) * STEP;
+      if (inverseMass[index] === 0 || (free && card.has(index))) continue;
+      const keep = 1 - ((card.has(index) ? CARD_DAMPING : free ? SLACK_DAMPING : STRAP_DAMPING) + Math.max(calm, home)) * STEP;
       const i = index * 3;
       for (let k = 0; k < 3; k++) {
         const velocity = (pos[i + k] - prev[i + k]) * keep;
@@ -417,9 +611,15 @@ export class Lanyard {
         fastest = Math.max(fastest, Math.abs(velocity));
       }
     }
-    this.face();
+    if (free) {
+      this.roam(free);
+      this.still = 0;
+      // Caught this step, the strap takes it from the next.
+      if (!this.body) return;
+    } else this.face();
     for (let iteration = 0; iteration < ITERATIONS; iteration++) {
-      for (const link of this.links) this.solve(link);
+      for (const link of this.links) if (!free || !link.clip) this.solve(link);
+      if (free) this.solve({ a: 0, b: this.loop, length: this.clipLength, mode: "rigid" });
       if (this.grab && aim) this.pull(this.grab.weights, aim);
     }
     this.still = fastest < 2e-5 ? this.still + 1 : 0;
@@ -435,7 +635,10 @@ export class Lanyard {
     const delta = wrap(now - this.yawLast);
     this.yawLast = now;
     this.yaw += delta;
-    if (this.grab) return;
+    if (this.grab) {
+      this.upright();
+      return;
+    }
     let target = this.side;
     // The timed turn: the hand's path and its speed (see TURN_TIME).
     let rate = 0;
@@ -465,6 +668,24 @@ export class Lanyard {
       const dz = this.pos[i + 2] - centre.z;
       this.pos[i] = centre.x + dx * cos + dz * sin;
       this.pos[i + 2] = centre.z - dx * sin + dz * cos;
+    }
+  }
+
+  /** In the hand with the strap slack, nothing but the hand holds the card: it keeps itself upright, as a wrist would. */
+  private upright() {
+    const { centre, y } = this.frame();
+    const lean = Math.atan2(-y.x, y.y);
+    const speed = wrap(lean - this.leant) / STEP;
+    this.leant = lean;
+    const angle = -(UPRIGHT * lean + 2 * 0.6 * Math.sqrt(UPRIGHT) * speed) * STEP * STEP;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    for (const index of this.card) {
+      const i = index * 3;
+      const dx = this.pos[i] - centre.x;
+      const dy = this.pos[i + 1] - centre.y;
+      this.pos[i] = centre.x + dx * cos - dy * sin;
+      this.pos[i + 1] = centre.y + dx * sin + dy * cos;
     }
   }
 
@@ -516,6 +737,13 @@ export const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y:
 export const distance = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 export const midpoint = (a: Vec3, b: Vec3): Vec3 => scale(add(a, b), 0.5);
 export const normalise = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(a.x, a.y, a.z) || 1));
+/** A vector turned about the vertical (counted as `Lanyard.turned` is), tipped (top towards the viewer), then leant in the view's plane. */
+function spun({ x, y, z }: Vec3, lean: number, tip: number, turn: number): Vec3 {
+  const across = x * Math.cos(turn) - z * Math.sin(turn);
+  const out = x * Math.sin(turn) + z * Math.cos(turn);
+  const up = y * Math.cos(tip) - out * Math.sin(tip);
+  return { x: across * Math.cos(lean) - up * Math.sin(lean), y: across * Math.sin(lean) + up * Math.cos(lean), z: y * Math.sin(tip) + out * Math.cos(tip) };
+}
 /** An angle brought into (-π, π]. */
 const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
 

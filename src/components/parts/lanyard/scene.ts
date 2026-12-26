@@ -4,6 +4,11 @@
  * scrolling with it where the rail scrolls; the card is laid where its CSS card is, at the same size, so nothing moves
  * when the scene takes over. Then it hangs from its two plies, swings once and settles.
  *
+ * The strap runs on up past the top of the window, and the card roams: pulled past the strap's
+ * stretch it comes off its clip (physics.ts UNCLIP) and goes wherever the pointer does, the canvas reaching to the
+ * window's edges while it is out; let go, it flies home to the clip. There the theme switches only when the card is let
+ * go still clipped after the cord's click.
+ *
  * Handling (DESIGN.md "The staff pass"): only the card as drawn and a band along each ply take a pointer (hit targets laid
  * over them each frame, read by ../press.ts). A tap turns the card over, and the next turns it back; a press that moves
  * takes hold, and the card follows on its strap within reach of where it hangs; pulled down past press.ts's PULL, the
@@ -14,7 +19,6 @@
  * card to turn over, cast only round the card; in the dark the wall takes a faint pool of the same light. The page
  * scrolling past and a mouse brushing by nudge the card a little; the loop then sleeps within seconds.
  */
-import { subscribeFinds } from "@/components/parts/visit";
 import {
   AmbientLight,
   BackSide,
@@ -40,7 +44,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { handlePresses, type Press } from "../press";
+import { HAND_HELD, handlePresses, type Press } from "../press";
 import { HangingPass, type Look as Laminate } from "./hanging";
 import { FACE_Z, em } from "./models";
 import { STEP, type Vec3 } from "./physics";
@@ -89,19 +93,18 @@ const LOOK = {
   blur: 14,
   soften: 70,
   pool: 0.075,
-  hold: { side: 0.6, down: 0.3, up: 0.45 },
   strapReach: 10,
   click: 0.07,
   holoEnv: 2.4,
   holoFilm: [280, 820] as [number, number],
-  /** The shadow's map (texels a side) and blur samples, and how far its region reaches round the card (card widths). */
-  shadowMap: 256,
-  blurSamples: 16,
-  reach: 1.5,
+  blurSamples: 32,
   /** How big the dark theme's pool of light is (card widths, at most). */
   poolSize: 2.6,
   /** In the dark, an even light on the strap's dyed weave, so it reads as a lit lanyard against the dark ground. */
   strapGlowDark: 0.8,
+  /** The shadow's map: how many texels make a card width, and the most a side. */
+  shadowTexels: 85,
+  shadowMost: 1024,
 };
 
 export type Mount = {
@@ -177,7 +180,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const key = new DirectionalLight(0xffffff, LOOK.key);
   const caster = new DirectionalLight(0xffffff, 0);
   caster.castShadow = true;
-  caster.shadow.mapSize.set(LOOK.shadowMap, LOOK.shadowMap);
   caster.shadow.radius = LOOK.blur;
   caster.shadow.blurSamples = LOOK.blurSamples;
   // Without a little bias the wall shadows itself in a fine grain where the light meets it this squarely.
@@ -185,6 +187,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   scene.add(key, key.target, caster, caster.target, new AmbientLight(0xffffff, LOOK.ambient));
 
   const shadow = new ShadowMaterial();
+  // The blur falls away in a straight line, so its far side would show as a faint outline: the shadow eases
+  // out instead, and has no edge anywhere.
+  shadow.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace("opacity * ( 1.0 - getShadowMask() )", "opacity * smoothstep( 0.0, 1.0, 1.0 - getShadowMask() )");
+  };
   const backdrop = new Mesh(new PlaneGeometry(1, 1), shadow);
   backdrop.receiveShadow = true;
   backdrop.position.z = -LOOK.wall;
@@ -203,7 +210,15 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const edge = new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3 });
   const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMap: environment, envMapIntensity: LOOK.metalEnv });
   const rivet = new MeshPhysicalMaterial({ color: 0x55565c, metalness: 1, roughness: 0.4, envMap: environment, envMapIntensity: 1 });
-  const look: Laminate = { holoEnv: LOOK.holoEnv, holoFilm: LOOK.holoFilm, clearcoat: LOOK.clearcoat, clearcoatRoughness: LOOK.clearcoatRoughness, faceEnv: LOOK.faceEnv, printRoughness: LOOK.printRoughness, printSpecular: LOOK.printSpecular };
+  const look: Laminate = {
+    holoEnv: LOOK.holoEnv,
+    holoFilm: LOOK.holoFilm,
+    clearcoat: LOOK.clearcoat,
+    clearcoatRoughness: LOOK.clearcoatRoughness,
+    faceEnv: LOOK.faceEnv,
+    printRoughness: LOOK.printRoughness,
+    printSpecular: LOOK.printSpecular,
+  };
   let fabric: MeshPhysicalMaterial | null = null;
   const anisotropy = renderer.capabilities.getMaxAnisotropy();
   let webbing: ReturnType<typeof createWebbing> | null = null;
@@ -264,12 +279,13 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
 
   // Laying out: the stage's pixels map to world units at the card's plane, where its width is 1 (`view.unit` px). Where the
   // stage scrolls sideways (the homepage's rail on a phone), the canvas spans all it scrolls through. `top` is how far
-  // the canvas reaches above the stage (its --rise, where the strap fades in, pass.css).
+  // the canvas reaches above the stage (to the page's own top).
   let view = { width: 0, height: 0, unit: 0, left: 0, right: 0, bottom: 0, top: 0 };
   const measure = () => ({ width: contentWidth(), height: stage.clientHeight, unit: pass.printed.offsetWidth, ...bleed() });
   // The canvas and the hit targets overflow the stage at its last size, so they are taken out of the measure: a narrower
-  // stage shrinks them.
+  // stage shrinks them. A stage that doesn't scroll is its own width: the tilted card pokes past it.
   const contentWidth = () => {
+    if (getComputedStyle(stage).overflowX === "visible") return stage.clientWidth;
     const was = [canvas.style.width, ringSvg.style.width, ...hits.map((element) => element.style.display)];
     canvas.style.width = ringSvg.style.width = "0";
     hits.forEach((element) => (element.style.display = "none"));
@@ -278,18 +294,21 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     hits.forEach((element, i) => (element.style.display = was[2 + i]));
     return width;
   };
-  // Nearest horizontally clipping ancestor, or the window's sides when nothing clips.
+  // Nearest horizontally clipping ancestor, or the window's sides and the page's top when nothing clips.
   const clipBounds = () => {
     for (let at = stage.parentElement; at && at !== document.documentElement; at = at.parentElement) {
       if (getComputedStyle(at).overflowX !== "visible") return at.getBoundingClientRect();
     }
-    return { left: 0, right: document.documentElement.clientWidth };
+    return { left: 0, right: document.documentElement.clientWidth, top: -window.scrollY };
   };
   // How far the canvas draws past the stage: to its clipping bounds (the window's sides or enclosing panel), never past
   // them, BLEED below, its rise above, and not at all sideways where the stage scrolls sideways itself.
   const bleed = () => {
     const style = getComputedStyle(stage);
-    const top = Math.max(0, Math.round(parseFloat(style.getPropertyValue("--rise")) || 0));
+    // The canvas starts at the top of what the pass hangs in, the page or the panel that clips it, so the strap is never
+    // seen to begin.
+    const rise = stage.getBoundingClientRect().top - clipBounds().top;
+    const top = Math.max(0, Math.round(rise || 0));
     if (style.overflowX !== "visible") return { left: 0, right: 0, bottom: 0, top };
     const { left, right } = stage.getBoundingClientRect();
     const bounds = clipBounds();
@@ -297,17 +316,20 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     return { left: side(left - bounds.left), right: side(bounds.right - right), bottom: BLEED, top };
   };
   const size = () => ({ width: view.left + view.width + view.right, height: view.top + view.height + view.bottom });
+  // The canvas as drawn: the size above, and while the card is out, on down to the window's foot. The camera's view is
+  // the size above either way (fit()), so nothing in the scene moves when the canvas grows.
+  let reach = 0;
+  const shown = () => ({ width: size().width, height: size().height + reach });
   // A point in the stage, in world units: the camera looks at the middle of the canvas, which reaches past the stage.
   const toWorld = (x: number, y: number): Vec3 => {
     const { width, height } = size();
     return { x: (view.left + x - width / 2) / view.unit, y: (height / 2 - view.top - y) / view.unit, z: 0 };
   };
 
-  // The state the draw reads: the caster's offset from the card, the canvas's top edge in world units, the shadow's region.
+  // The state the draw reads: the caster's offset from the card, the canvas's top edge in world units.
   let texelsPerCard = 100;
   const castFrom = new Vector3();
   let canvasTop = 1;
-  let region = { left: 0, right: 0, top: 0, bottom: 0 };
   let shadowBase: number = LOOK.shadow.light;
   let ringOn = false;
   let glint = 0;
@@ -316,7 +338,9 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   function layout(arrive: boolean) {
     view = measure();
     const { width, height } = size();
+    reach = 0;
     renderer.setSize(width, height);
+    camera.clearViewOffset();
     canvas.style.left = `${-view.left}px`;
     canvas.style.top = `${-view.top}px`;
     ringSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
@@ -332,8 +356,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     castFrom.set(tall * LOOK.caster[0], tall * LOOK.caster[1], tall * LOOK.caster[2]);
     canvasTop = tall / 2;
     Object.assign(caster.shadow.camera, { near: 0.1, far: tall * 4 });
-    // VSM's blur is in shadow-map texels; this many texels make one card width.
-    texelsPerCard = LOOK.shadowMap / (2 * LOOK.reach);
+    lightAll(wide, tall);
 
     const card = pass.printed;
     const { left, top } = offsetWithin(card, stage);
@@ -350,15 +373,66 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     draw();
   }
 
+  /** Grows the canvas down to the window's foot (`out`), or puts it back, without moving anything in the scene. */
+  function fit(out: boolean) {
+    const { width, height } = size();
+    const foot = window.innerHeight - canvas.getBoundingClientRect().top;
+    const next = out ? Math.max(0, Math.ceil(foot - height)) : 0;
+    if (next === reach) return;
+    reach = next;
+    renderer.setSize(width, height + reach);
+    if (reach) camera.setViewOffset(width, height, 0, 0, width, height + reach);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+
+  /**
+   * One light covers everywhere it can go: the canvas and a window's height below it. Nothing about
+   * the shadow follows the card, so it has no edge to show, at rest or in the hand.
+   */
+  function lightAll(wide: number, tall: number) {
+    const below = window.innerHeight / view.unit;
+    const across = wide + 2;
+    const high = tall + below + 2;
+    const density = Math.min(LOOK.shadowTexels, LOOK.shadowMost / Math.max(across, high));
+    caster.shadow.map?.dispose();
+    caster.shadow.map = null;
+    caster.shadow.mapPass?.dispose();
+    caster.shadow.mapPass = null;
+    caster.shadow.mapSize.set(Math.round(across * density), Math.round(high * density));
+    // VSM's blur is in shadow-map texels; this many texels make one card width.
+    texelsPerCard = density;
+    Object.assign(caster.shadow.camera, { left: -across / 2, right: across / 2, top: high / 2, bottom: -high / 2 });
+    caster.shadow.camera.updateProjectionMatrix();
+    caster.target.position.set(0, -below / 2, 0);
+    caster.position.copy(castFrom).add(caster.target.position);
+    caster.target.updateMatrixWorld();
+  }
+
+  /** The wall round all that casts a shadow now, well past where each fades, and on past the canvas's top. */
+  function wallBehind() {
+    const { lanyard } = pass;
+    const box = { left: Infinity, right: -Infinity, bottom: Infinity };
+    for (let index = 0; index < lanyard.pos.length; index += 3) {
+      box.left = Math.min(box.left, lanyard.pos[index]);
+      box.right = Math.max(box.right, lanyard.pos[index]);
+      box.bottom = Math.min(box.bottom, lanyard.pos[index + 1]);
+    }
+    const margin = 1.3;
+    const top = canvasTop + margin;
+    backdrop.scale.set(box.right - box.left + 2 * margin, top - box.bottom + margin, 1);
+    backdrop.position.set((box.left + box.right) / 2, (top + box.bottom - margin) / 2, -LOOK.wall);
+  }
+
   function draw() {
     pass.draw();
     // The shadow softens and fades as the card swings away from the wall; the clip glints when the cord clicks; the
     // ring and the hit targets follow the card.
     const centre = pass.lanyard.cardCentre();
     const away = Math.max(0.02, centre.z + LOOK.wall);
-    caster.shadow.radius = (LOOK.blur + LOOK.soften * (away - LOOK.wall)) * (texelsPerCard / 100);
+    caster.shadow.radius = (LOOK.blur + LOOK.soften * 0.5 * (away - LOOK.wall)) * (texelsPerCard / 100);
     shadow.opacity = shadowBase * Math.min(1.15, Math.sqrt(LOOK.wall / away));
-    follow(centre);
+    wallBehind();
     const shine = glint ? Math.max(0, 1 - (performance.now() - glint) / 380) : 0;
     metal.emissive.setScalar(0.55 * shine * shine);
     if (!shine) glint = 0;
@@ -370,7 +444,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // A point in world space, in the stage's pixels.
   const onStage = new Vector3();
   const stagePoint = (at: Vec3) => {
-    const { width, height } = size();
+    const { width, height } = shown();
     onStage.set(at.x, at.y, at.z).project(camera);
     return { x: ((onStage.x + 1) / 2) * width - view.left, y: ((1 - onStage.y) / 2) * height - view.top };
   };
@@ -379,7 +453,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const { lanyard } = pass;
     const now = stagePoint(lanyard.cardCentre());
     const rest = stagePoint(lanyard.home);
-    return !lanyard.held && Math.hypot(now.x - rest.x, now.y - rest.y) <= 2 && Math.abs(lanyard.turned - lanyard.settlesOn) <= Math.PI / 180;
+    return !lanyard.held && !lanyard.free && Math.hypot(now.x - rest.x, now.y - rest.y) <= 2 && Math.abs(lanyard.turned - lanyard.settlesOn) <= Math.PI / 180;
   };
   const lay = (element: HTMLElement, a: { x: number; y: number }, b: { x: number; y: number }, wide: number) => {
     const dx = b.x - a.x;
@@ -399,7 +473,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const { top, bottom } = pass.outline();
     lay(hits[0], stagePoint(top), stagePoint(bottom), view.unit);
     const { lanyard } = pass;
-    const slot = stagePoint(lanyard.get(lanyard.card[0]));
+    const slot = stagePoint(lanyard.hook);
     const wide = view.unit * em + 2 * LOOK.strapReach;
     lanyard.plies.forEach((ply, i) => {
       // From the crimp up the ply to where it crosses the stage's top edge (above it the page is the page's).
@@ -418,29 +492,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     });
   }
 
-  /**
-   * The shadow is cast and caught only round the card: the caster and its camera, and the wall that catches it, follow
-   * the card's centre, reaching LOOK.reach card widths to either side and below it, and up to the canvas's top edge so
-   * the strap's shadow is never cut short.
-   */
-  function follow(centre: Vec3) {
-    const r = LOOK.reach;
-    const next = { left: -r, right: r, bottom: -r, top: Math.max(r, canvasTop - centre.y + 0.1) };
-    caster.position.set(centre.x + castFrom.x, centre.y + castFrom.y, castFrom.z);
-    caster.target.position.set(centre.x, centre.y, 0);
-    caster.target.updateMatrixWorld();
-    if (next.top !== region.top || next.left !== region.left) {
-      region = next;
-      Object.assign(caster.shadow.camera, next);
-      caster.shadow.camera.updateProjectionMatrix();
-    }
-    // The wall's shadow falls a little down and to the right of the card, the way the caster's light runs.
-    backdrop.scale.set(next.right - next.left + 0.6, next.top - next.bottom + 0.6, 1);
-    backdrop.position.set(centre.x + 0.08, centre.y + (next.top + next.bottom) / 2 - 0.1, -LOOK.wall);
-  }
-
   function traceRing() {
-    const { width, height } = size();
+    const { width, height } = shown();
     const out = 5 / view.unit;
     pass.card.updateMatrixWorld();
     const d = roundedOutline(0.5 + out, pass.halfHeight + out, 0.8 * em + out)
@@ -458,8 +511,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let owed = 0;
   let visible = true;
   let lift = 0;
+  let out = false;
+  // A card off its clip is drawn all the way home, even when the stage it hangs in has scrolled away.
+  const live = () => visible || pass.lanyard.free;
   const run = () => {
-    if (frame || !visible) return;
+    if (frame || !live()) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   };
@@ -473,6 +529,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
       pass.lanyard.step();
       owed -= STEP;
     }
+    // The clip glints as it lets the card go, and as it catches it.
+    if (out !== pass.lanyard.free) {
+      out = pass.lanyard.free;
+      glint = performance.now();
+    }
     draw();
     // A glint still fading or a strap still unwinding keeps it going. Off screen the loop ends here; the observer starts
     // it again when the stage returns.
@@ -481,12 +542,16 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     if (!presses.pressed && (!moving || placed())) {
       clearTimeout(lift);
       delete stage.dataset.held;
+      if (reach) {
+        fit(false);
+        draw();
+      }
     }
-    if (visible && moving) frame = requestAnimationFrame(tick);
+    if (live() && moving) frame = requestAnimationFrame(tick);
   }
 
   // Holding a card: the point pressed follows the pointer in the card's plane until let go, within reach of where it
-  // hangs at rest (`home`); let go, the card settles on the face it had when the press began (`side`).
+  // is; let go, the card settles on the face it had when the press began (`side`).
   const raycaster = new Raycaster();
   const pointer = new Vector2();
   const plane = new Plane(new Vector3(0, 0, 1), 0);
@@ -495,7 +560,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const box = canvas.getBoundingClientRect();
     raycaster.setFromCamera(pointer.set(((x - box.left) / box.width) * 2 - 1, -((y - box.top) / box.height) * 2 + 1), camera);
   };
-  type Hold = { point: Vector3; offset: Vector3; home: Vector3; side: number };
+  type Hold = { point: Vector3; offset: Vector3; side: number };
   let held: Hold | null = null;
 
   /** Where a press takes hold: the point of the card under it, or (on the strap, or a card turned edge-on) the slot, or the card's middle. */
@@ -519,66 +584,69 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     aim(press.x, press.y);
     plane.constant = -at.z;
     const offset = raycaster.ray.intersectPlane(plane, hit) ? at.clone().sub(hit) : new Vector3();
-    const centre = pass.lanyard.cardCentre();
-    const { home: rest } = pass.lanyard;
-    const home = at.clone().sub(new Vector3(centre.x - rest.x, centre.y - rest.y, centre.z - rest.z));
-    return { point: at, offset, home, side: pass.lanyard.settlesOn };
+    return { point: at, offset, side: pass.lanyard.settlesOn };
   };
   let gripped: Hold | null = null;
 
-  const presses = handlePresses(hits, () => view.unit, {
-    begin: (press) => {
-      gripped = grip(press);
-      // A finger landing on the card presses it back a little: it is there to take. Not on the strap, where the push
-      // tipped the card back over its slot as the pull took hold.
-      if (press.kind !== "touch" || press.target.dataset.part === "strap") return;
-      pass.lanyard.nudge({ x: 0, y: 0, z: -0.2 });
-      run();
+  const presses = handlePresses(
+    hits,
+    () => view.unit,
+    {
+      begin: (press) => {
+        gripped = grip(press);
+        // A finger landing on the card presses it back a little: it is there to take. Not on the strap, where the push
+        // tipped the card back over its slot as the pull took hold.
+        if (press.kind !== "touch" || press.target.dataset.part === "strap") return;
+        pass.lanyard.nudge({ x: 0, y: 0, z: -0.2 });
+        run();
+      },
+      hold: (press) => {
+        if (!gripped) return;
+        held = gripped;
+        plane.constant = -held.point.z;
+        pass.hold(held.point);
+        stage.dataset.holding = press.target.dataset.part;
+        // Held, the card is lifted over the page's next section (pass.css), until it is home.
+        clearTimeout(lift);
+        stage.dataset.held = "";
+        fit(true);
+        draw();
+        run();
+      },
+      // A finger that has rested on it has hold of it: the card gives under it, so the hand knows.
+      rest: () => {
+        pass.lanyard.nudge({ x: 0, y: 0.05, z: -0.45 });
+        run();
+      },
+      move: (_press, x, y) => {
+        if (!held) return;
+        aim(x, y);
+        if (!raycaster.ray.intersectPlane(plane, hit)) return;
+        hit.add(held.offset);
+        pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
+      },
+      // The cord clicks once: the strap gives a little more at once, the clip glints, the lights change. The card is still
+      // held, and goes home when let go; the lights wait for it to be let go still clipped (release).
+      pull: () => {
+        if (!held || pass.lanyard.free) return;
+        pass.lanyard.click(LOOK.click);
+        glint = performance.now();
+      },
+      tap: onTap,
+      release: (_press, lifted) => {
+        delete stage.dataset.holding;
+        if (!held) return;
+        const clicked = pass.lanyard.release(held.side);
+        if (lifted && clicked) onPull();
+        held = gripped = null;
+        run();
+        // Back under the page's next section once home (tick()), or after 4 s whatever happens.
+        clearTimeout(lift);
+        lift = window.setTimeout(() => delete stage.dataset.held, 4000);
+      },
     },
-    hold: (press) => {
-      if (!gripped) return;
-      held = gripped;
-      plane.constant = -held.point.z;
-      pass.hold(held.point);
-      stage.dataset.holding = press.target.dataset.part;
-      // Held, the card is lifted over the page's next section (pass.css), until it is home.
-      clearTimeout(lift);
-      stage.dataset.held = "";
-      run();
-    },
-    move: (_press, x, y) => {
-      if (!held) return;
-      aim(x, y);
-      if (!raycaster.ray.intersectPlane(plane, hit)) return;
-      hit.add(held.offset);
-      // Within reach of where the held point hangs: never a card's height below it, never off past the strap's swing.
-      const { home } = held;
-      const unit = pass.outline().width;
-      const { side, down, up } = LOOK.hold;
-      hit.x = Math.min(home.x + side * unit, Math.max(home.x - side * unit, hit.x));
-      hit.y = Math.min(home.y + up * unit, Math.max(home.y - down * unit, hit.y));
-      pass.lanyard.move({ x: hit.x, y: hit.y, z: hit.z });
-    },
-    // The cord clicks once: the strap gives a little more at once, the clip glints, the lights change. The card is still
-    // held, and goes home when let go.
-    pull: () => {
-      if (!held) return;
-      pass.lanyard.click(LOOK.click);
-      glint = performance.now();
-      onPull();
-    },
-    tap: onTap,
-    release: () => {
-      delete stage.dataset.holding;
-      if (!held) return;
-      pass.lanyard.release(held.side);
-      held = gripped = null;
-      run();
-      // Back under the page's next section once home (tick()), or after 2.5 s whatever happens.
-      clearTimeout(lift);
-      lift = window.setTimeout(() => delete stage.dataset.held, 2500);
-    },
-  });
+    HAND_HELD,
+  );
 
   // The reader's draught. The page scrolling past sways the card a little, and a mouse moving close by brushes it; both
   // are small, and neither runs with reduced motion (the scene is not there).
@@ -647,6 +715,9 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     fabric?.emissive.setScalar(dark ? LOOK.strapGlowDark : 0);
     const stock = getComputedStyle(pass.printed).getPropertyValue("--stock-end").trim() || "#f5f4f0";
     edge.color.set(stock).lerp(EDGE, 0.6);
+    // The card's sides face away from every light: so they carry a little of their own, so the thin line of
+    // them seen past the print reads as white board, not a black hair.
+    edge.emissive.set(EDGE).multiplyScalar(dark ? 0.3 : 0.45);
   };
   // A theme change shades the scene at once and prints the card again once its stock has settled: with motion on, the
   // palette crossfades while the root carries data-theme-changing (theme.ts), so the print waits for that mark to go.
@@ -669,12 +740,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   const schemeChanged = () => void rethemed();
   scheme.addEventListener("change", schemeChanged);
-  // A find fills a socket on the back (and the seventh pins the band): print again once the page has drawn it.
-  let refinding = 0;
-  const unfind = subscribeFinds(() => {
-    cancelAnimationFrame(refinding);
-    refinding = requestAnimationFrame(() => void rethemed());
-  });
 
   const dispose = () => {
     disposed = true;
@@ -692,8 +757,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     window.removeEventListener("pointermove", onPointer);
     themed.disconnect();
     scheme.removeEventListener("change", schemeChanged);
-    unfind();
-    cancelAnimationFrame(refinding);
     cleanupInit();
   };
 

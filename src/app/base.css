@@ -1,4 +1,4 @@
-@layer theme, base, components, utilities;
+@layer theme, base, components, utilities, site, calm, shared;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 
@@ -45,5 +45,15 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border-width: 0;
+  }
+}
+
+/*
+ * Keep a rule here, last. With none after it Tailwind ends this sheet on `@layer site,calm,shared` and no semicolon,
+ * and the webpack build, which joins the sheets, then loses the whole block that follows: every token.
+ */
+@layer shared {
+  :root {
+    --layered: 1;
   }
 }

@@ -14,7 +14,12 @@ import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */
 const never = () => () => {};
-export const useReady = () => useSyncExternalStore(never, () => true, () => false);
+export const useReady = () =>
+  useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Enter and Space press a span with the button's role, as they would a button. */
@@ -76,7 +81,11 @@ export function Runs() {
   const { phrase, paths, said: words } = roleStoryScenes["bnp-paribas"].runs;
   const [run, setRun] = useState(0);
   const [said, say] = useSaid();
-  const [before, between, after] = [phrase.slice(0, phrase.indexOf(paths[0])), phrase.slice(phrase.indexOf(paths[0]) + paths[0].length, phrase.indexOf(paths[1])), phrase.slice(phrase.indexOf(paths[1]) + paths[1].length)];
+  const [before, between, after] = [
+    phrase.slice(0, phrase.indexOf(paths[0])),
+    phrase.slice(phrase.indexOf(paths[0]) + paths[0].length, phrase.indexOf(paths[1])),
+    phrase.slice(phrase.indexOf(paths[1]) + paths[1].length),
+  ];
   return (
     <>
       <PhraseButton
@@ -128,6 +137,8 @@ export function Phased({ text }: { text: string }) {
   let at = 0;
   phases.forEach((phase, index) => {
     const found = text.indexOf(phase, at);
+    // The short form leaves the phases to the tray beside it.
+    if (found < 0) return;
     parts.push(text.slice(at, found));
     parts.push(
       <span key={phase} className="ph" data-done={index < done ? "" : undefined}>
@@ -149,110 +160,6 @@ export function Phased({ text }: { text: string }) {
       {parts}
       <Status>{said}</Status>
     </span>
-  );
-}
-
-/** The months from July 2025 to this one, at least seven. */
-const monthsSinceJuly2025 = () => {
-  const now = new Date();
-  return Math.max(7, (now.getFullYear() - 2025) * 12 + now.getMonth() - 6 + 1);
-};
-
-/**
- * Hold on to the six months: they run from July 2025, a month at a time; at six, production code; held on, to now. Let
- * go before six and they stop where they are. From the keyboard, the first press runs on to now, the next back through
- * the six months. The months are drawn once the page is up, since they count to today.
- */
-export function HoldSix({ value, label }: { value: string; label: string }) {
-  const { name, said: words } = roleStoryScenes["bnp-paribas"].six;
-  const ready = useReady();
-  const [total] = useState(() => (typeof window === "undefined" ? 7 : monthsSinceJuly2025()));
-  const [shown, setShown] = useState(6);
-  const [running, setRunning] = useState(false);
-  const [said, setSaid] = useState("");
-  const run = useRef({ n: 6, to: 6, held: false, timer: 0 });
-
-  useEffect(() => () => clearInterval(run.current.timer), []);
-  const show = (value_: number) => {
-    run.current.n = value_;
-    setShown(value_);
-  };
-  const tell = () => setSaid(run.current.n >= total ? words.now : words.six);
-  const go = (from: number) => {
-    const state = run.current;
-    clearInterval(state.timer);
-    show(from);
-    if (reduced()) {
-      show(state.to);
-      tell();
-      return;
-    }
-    setRunning(true);
-    state.timer = window.setInterval(() => {
-      if (state.n === 6 && state.held) state.to = total;
-      if (state.n >= state.to) {
-        clearInterval(state.timer);
-        state.timer = 0;
-        setRunning(false);
-        tell();
-        return;
-      }
-      show(state.n + 1);
-    }, 105);
-  };
-  const down = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.button) return;
-    const state = run.current;
-    state.held = true;
-    state.to = reduced() ? total : 6;
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {}
-    go(reduced() ? 6 : 0);
-  };
-  const up = () => {
-    const state = run.current;
-    if (!state.held) return;
-    state.held = false;
-    if (state.n >= 6 && state.timer) state.to = state.n;
-  };
-  return (
-    <p className="essay__stat">
-      <button
-        type="button"
-        className="hold6"
-        aria-label={`${value}${name}`}
-        data-six={shown >= 6 ? "" : undefined}
-        data-now={shown >= total ? "" : undefined}
-        data-running={running ? "" : undefined}
-        onPointerDown={down}
-        onPointerUp={up}
-        onPointerCancel={up}
-        onContextMenu={(event) => event.preventDefault()}
-        onClick={(event) => {
-          if (event.detail) return;
-          const state = run.current;
-          state.held = false;
-          if (state.n >= total) {
-            state.to = 6;
-            go(0);
-          } else {
-            state.to = total;
-            go(state.n);
-          }
-        }}
-      >
-        <strong>{value}</strong>
-        <span className="months" aria-hidden="true">
-          {ready &&
-            Array.from({ length: total }, (_, month) => (
-              <i key={month} data-six={month === 5 ? "" : undefined} data-now={month === total - 1 ? "" : undefined} data-on={month < shown ? "" : undefined} />
-            ))}
-        </span>
-      </button>
-      <span>{label}</span>
-      <Status>{said}</Status>
-    </p>
   );
 }
 

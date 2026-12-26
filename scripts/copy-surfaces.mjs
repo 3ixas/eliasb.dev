@@ -13,16 +13,16 @@
 // Since Close-out (Take D 13) every surface is on, with nothing left `without`, and verify-copy.mjs holds it there.
 import { featuredSlugs, HOMEPAGE_INDEX_ROWS, projectIndex, projects } from "../src/content/projects.ts";
 import { ageText, argusPositions, argusProvenanceCopy, convertedAt, pricedAt } from "../src/content/stretch/argus-provenance.ts";
-import { foundLine, objectName, receiptCopy } from "../src/content/stretch/finds.ts";
+import { objectName } from "../src/content/stretch/finds.ts";
 import { breakMinutes, flowtimeBreakCopy } from "../src/content/stretch/flowtime-break.ts";
 import { caseStudies } from "../src/content/stretch/case-studies.ts";
 import { caseStudyCopy, caseStudySectionLabels } from "../src/content/stretch/case-study.ts";
 import { answerSaid, caseStudyPictures, caseStudyStory } from "../src/content/stretch/case-study-pictures.ts";
 import { calculateUpfront } from "../src/content/stretch/threshold-calculator.ts";
 import { filmLine } from "../src/content/stretch/film-line.ts";
-import { habits, howIWork, shortPrdDate } from "../src/content/stretch/how-i-work.ts";
+import { habits, howIWork } from "../src/content/stretch/how-i-work.ts";
 import { offTheClock } from "../src/content/stretch/off-the-clock.ts";
-import { shownSource, work } from "../src/content/stretch/work.ts";
+import { work } from "../src/content/stretch/work.ts";
 import { KNOWN_HOSTS } from "../src/components/site/host-label.ts";
 import { homepageMarkdown, llmsTxt } from "../src/content/markdown.ts";
 import { resumeCopy, resumeSheet, resumeText } from "../src/content/resume.ts";
@@ -33,14 +33,14 @@ import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories
 import { roleStoryBack, roleStoryCopy, roleStoryName, roleStorySectionLabels } from "../src/content/stretch/role-story.ts";
 import { roleStoryScenes } from "../src/content/stretch/role-story-scenes.ts";
 import { simulationCopy } from "../src/content/stretch/simulation-copy.ts";
-import { notFound, sayHello, siteCopy, thingsIMake, workArchive } from "../src/content/stretch/site-copy.ts";
+import { notFound, sayHello, siteCopy, thingsIMake, visitorPass, workArchive } from "../src/content/stretch/site-copy.ts";
 import { passBackNote, passRecords } from "../src/content/stretch/staff-pass.ts";
 import { workObjects } from "../src/content/stretch/work-picture-facts.ts";
 import { caseStudyLink, thingsPictures } from "../src/content/stretch/things-pictures.ts";
 import { thresholdLinkCopy, thresholdLinkParts, thresholdStart } from "../src/content/stretch/threshold-link.ts";
 import { storyLink, workPictures } from "../src/content/stretch/work-pictures.ts";
 
-const { titleHome, description, menu, header, greeting } = siteCopy;
+const { titleHome, description, menu, header } = siteCopy;
 const menuLabel = (id) => menu.find((item) => item.id === id).label;
 const workSlugs = Object.keys(workObjects);
 // The words of the simulation that Work's BNP Paribas picture shows; its heading, caption and controls are the Role story's.
@@ -59,7 +59,7 @@ const llms = llmsTxt();
 const index = homepageMarkdown();
 // The Role stories as their pages show them: each story's opening and chapters, and its figures' words (its images'
 // addresses and sizes, and its measures' amounts, are data); the scenes' words, less the phrases the finds sit on, which
-// are the story's own words (roleStorySceneProblems holds them); the simulation and the flag the story shares with Work.
+// are the story's own words (roleStorySceneProblems holds them); the simulation the story shares with Work.
 const stories = roleStorySlugs.map((slug) => roleStories[slug]);
 const figureWords = (figure) => {
   if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state, figure.caption];
@@ -71,7 +71,7 @@ const figureWords = (figure) => {
 const storyWords = stories.map(({ employer, role, dates, setting, sections, figures }) => ({ employer, role, dates, setting, sections, figures: Object.values(figures ?? {}).flatMap(figureWords) }));
 const { "bnp-paribas": bnpScenes, joveen: joveenScenes, optegra: optegraScenes } = roleStoryScenes;
 const sceneWords = {
-  bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said, won: bnpScenes.won },
+  bnp: { object: bnpScenes.object, back: bnpScenes.back, runs: bnpScenes.runs.said, skip: bnpScenes.skip.said, flagOn: bnpScenes.flagOn, six: bnpScenes.six.said },
   joveen: { object: joveenScenes.object, strata: joveenScenes.strata, back: joveenScenes.back },
   optegra: { object: optegraScenes.object, back: optegraScenes.back.keys.map(({ text }) => text), description: optegraScenes.back.description },
 };
@@ -85,7 +85,9 @@ const studyWords = Object.values(caseStudies).map(({ description, stack, note, s
   sections: Object.values(sections).map(({ heading, paragraphs, points }) => ({ heading, paragraphs, points })),
   prd,
 }));
-const studyMeta = Object.keys(caseStudies).map((slug) => projects.find((project) => project.slug === slug)).map(({ type, year }) => `${type} · ${year}`);
+const studyMeta = Object.keys(caseStudies)
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .map(({ type, year }) => `${type} · ${year}`);
 const { threshold: thresholdPicture, "argus-risk": argusPicture, flowtime: flowtimePicture } = caseStudyPictures;
 // The calculator's words; its months are said through `months`, built below.
 const calculatorWords = Object.fromEntries(Object.entries(thresholdPicture.calculator).filter(([, value]) => typeof value !== "function"));
@@ -93,14 +95,27 @@ const pictureWords = {
   threshold: {
     calculator: calculatorWords,
     box: { look: thresholdPicture.box.look, back: thresholdPicture.box.back, heading: thresholdPicture.box.heading, keys: thresholdPicture.box.keys },
-    totals: { caption: thresholdPicture.totals.caption, piles: thresholdPicture.totals.piles.map(({ label, rows }) => [label, rows.map((row) => row.label)]), description: thresholdPicture.totals.description },
+    totals: {
+      caption: thresholdPicture.totals.caption,
+      piles: thresholdPicture.totals.piles.map(({ label, rows }) => [label, rows.map((row) => row.label)]),
+      description: thresholdPicture.totals.description,
+    },
     deposit: thresholdPicture.finds.deposit.said,
     link: thresholdLinkCopy,
   },
   argus: {
     object: argusPicture.object,
     heading: argusPicture.back.heading,
-    figure: [argusProvenanceCopy.label, argusProvenanceCopy.from, argusProvenanceCopy.topic, argusProvenanceCopy.age, argusProvenanceCopy.stale, argusProvenanceCopy.newEvent, argusProvenanceCopy.caption, argusProvenanceCopy.description],
+    figure: [
+      argusProvenanceCopy.label,
+      argusProvenanceCopy.from,
+      argusProvenanceCopy.topic,
+      argusProvenanceCopy.age,
+      argusProvenanceCopy.stale,
+      argusProvenanceCopy.newEvent,
+      argusProvenanceCopy.caption,
+      argusProvenanceCopy.description,
+    ],
     shot: { alt: caseStudies["argus-risk"].sections.decisions.figure.alt, caption: caseStudies["argus-risk"].sections.decisions.figure.caption },
   },
   flowtime: {
@@ -119,12 +134,16 @@ export const copySurfaces = {
   // Close-out: a picture that opens large, its name and its open view's.
   "Site-wide": {
     on: true,
-    modules: { titleHome, description, menu, header, greeting, notFound, larger: siteCopy.larger },
-    built: [siteCopy.title("{Page}"), header.londonTime("{14:28}"), siteCopy.newTab("{host label}"), siteCopy.larger.name("{its description}"), passName("bnp-paribas"), passBackNote("{Jul 2025}", "{now}", "{0}"),
+    modules: { titleHome, description, menu, header, notFound, larger: siteCopy.larger },
+    built: [
+      siteCopy.title("{Page}"),
+      siteCopy.londonTime("{14:28}"),
+      siteCopy.newTab("{host label}"),
+      siteCopy.larger.name("{its description}"),
+      passName("bnp-paribas"),
+      passBackNote("{Jul 2025}", "{now}"),
       objectName("{subject}", false),
       objectName("{subject}", true),
-      foundLine("{chip}", 1),
-      foundLine("{data file}", 7),
       notFound.passName("{address}"),
       notFound.passName(null),
       // Take D 12: the share cards' words and their names (src/app/share-card.tsx and each route's opengraph-image.tsx).
@@ -138,10 +157,9 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/site-header.tsx",
-      "src/components/site/header-bar.tsx",
-      "src/components/site/section-links.tsx",
-      "src/components/site/site-greeting.tsx",
-      "src/components/site/greeting-scene.tsx",
+      "src/components/site/site-foot.tsx",
+      "src/components/site/skyline.tsx",
+      "src/components/site/london.tsx",
       "src/components/site/eclipse-toggle.tsx",
       "src/components/parts/staff-pass.tsx",
       "src/components/parts/pass-back.tsx",
@@ -173,7 +191,7 @@ export const copySurfaces = {
       simulationCopy.settled("{1,000}", 0.012, 0.871),
       simulationCopy.settled("{10}", 0, 0.871),
     ],
-    files: ["src/components/site/work.tsx", "src/components/site/work-figures.tsx", "src/components/site/work-backs.tsx", "src/components/site/bnp-engine.tsx"],
+    files: ["src/components/site/work.tsx", "src/components/site/bnp-engine.tsx"],
   },
   // Take D 5: Threshold, Argus Risk and Flowtime as pictures with their working controls and drawn backs; the rows.
   "Things I make": {
@@ -198,29 +216,17 @@ export const copySurfaces = {
       flowtimeBreakCopy.minutes(session),
       flowtimeBreakCopy.valueText(session, breakMinutes(session)),
     ],
-    files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx", "src/components/site/work-backs.tsx"],
+    files: ["src/components/site/things-i-make.tsx", "src/components/site/things-plates.tsx"],
   },
-  // Take D 6: Where I'm headed, whose ends light its strands, and the four habits as notes on the pictures that prove them.
+  // Where I'm headed; the four habits are /index.md's alone.
   "Where I’m headed and the four habits": {
     on: true,
     modules: {
-      headed: { heading: headed.heading, line: headed.line, nouns: headed.nouns, ends: headed.ends },
-      strands: headed.bars.map(({ title, soFar }) => [title, soFar.text]),
-      habits: habits.map(({ habit, note }) => [habit, note]),
-      flag: howIWork.flag,
-      pencil: howIWork.pencil.name,
+      headed: { heading: headed.heading, line: headed.line, intro: headed.intro, towards: headed.towards.map(({ aim, rest }) => `**${aim}**${rest}`) },
     },
-    built: [
-      ...headed.bars.map(({ source }) => shownSource(source).link.label),
-      `${howIWork.prd.title}, ${shortPrdDate(caseStudies.threshold.prd.date)}`,
-      howIWork.pencil.said("{quote}", "{16 April 2026}"),
-    ],
     files: [
       "src/components/site/where-im-headed.tsx",
-      "src/components/site/headed-lead.tsx",
-      "src/components/site/habit-notes.tsx",
-      "src/components/site/habit-pencil.tsx",
-      "src/components/site/how-flag-switch.tsx",
+      "src/components/site/headed-scene.tsx",
     ],
   },
   // Take D 6: the running photo and the week, the book and the film, this week in history and the GitHub year. The
@@ -247,19 +253,13 @@ export const copySurfaces = {
       github.contributions("{1,221}"),
       github.name("{1,221}"),
     ],
-    files: [
-      "src/components/site/off-the-clock.tsx",
-      "src/components/site/off-the-clock-cells.tsx",
-      "src/components/site/training-today.tsx",
-      "src/components/site/history-band.tsx",
-      "src/components/site/github-year.tsx",
-    ],
+    files: ["src/components/site/off-the-clock.tsx", "src/components/site/off-the-clock-cells.tsx", "src/components/site/github-year.tsx"],
   },
   Receipt: {
     on: true,
-    modules: { seed: receiptCopy.seed },
-    built: [receiptCopy.paths("{0}"), ...[0, 3, 7].map(receiptCopy.found), receiptCopy.flags("{0}")],
-    files: ["src/components/site/receipt.tsx"],
+    modules: { title: visitorPass.title, you: visitorPass.you, unknown: visitorPass.unknown },
+    built: [visitorPass.nth("{1,204th}"), visitorPass.dates("{Dec 2026}"), visitorPass.name(visitorPass.nth("{1,204th}")), visitorPass.name(visitorPass.unknown)],
+    files: ["src/components/site/guest-pass.tsx", "src/components/site/guest-pass-slot.tsx"],
   },
   "Say hello": {
     on: true,
@@ -312,10 +312,6 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/case-study.tsx",
-      "src/components/site/case-study-picture.tsx",
-      "src/components/site/case-study-threshold.tsx",
-      "src/components/site/case-study-argus.tsx",
-      "src/components/site/case-study-flowtime.tsx",
       "src/components/site/case-study-scenes.tsx",
       "src/components/site/case-study-finds.tsx",
       "src/components/site/case-study-marks.tsx",
@@ -344,26 +340,15 @@ export const copySurfaces = {
       simulationCopy.settled("{10}", 0, 0.871),
       siteCopy.newTab("{host label}"),
     ],
-    files: [
-      "src/components/site/role-story.tsx",
-      "src/components/site/role-story-scenes.tsx",
-      "src/components/site/role-story-marks.tsx",
-      "src/components/site/story-finds.tsx",
-      "src/components/site/flag-lanes.tsx",
-      "src/components/site/simulation-plot.tsx",
-    ],
+    files: ["src/components/site/role-story.tsx", "src/components/site/role-story-marks.tsx", "src/components/site/story-finds.tsx"],
   },
   // Take D 11: the sheet, word for word as its PDF holds it (resumeText), the desk's one button, and each subject's
   // object's name and Argus Risk's Illustrative, on screen only.
   Résumé: {
     on: true,
     modules: { resumeCopy },
-    built: [
-      ...resumeText(resumeSheet()),
-      ...resumeSheet().experience.map(({ object }) => object),
-      ...resumeSheet().projects.map(({ object }) => object),
-    ],
-    files: ["src/components/site/resume.tsx", "src/components/site/price-tick.tsx", "src/components/site/savings-jar.tsx"],
+    built: [...resumeText(resumeSheet()), ...resumeSheet().experience.map(({ object }) => object), ...resumeSheet().projects.map(({ object }) => object)],
+    files: ["src/components/site/resume.tsx"],
   },
   // Take D 6: llms.txt, unchanged, and what /index.md says that the page does not (S2); the host labels.
   "Machine surfaces": {
@@ -371,7 +356,6 @@ export const copySurfaces = {
     built: [
       ...lines(llms.slice(0, llms.indexOf("## Work")) + llms.slice(llms.indexOf("## Contact"))),
       ...indexOffTheClock,
-      headed.bars.map(({ label }) => label).join(" · "),
       howIWork.heading,
       ...habits.map(({ proof }) => proof),
       ...Object.entries(KNOWN_HOSTS).map((pair) => pair.join(" → ")),

@@ -29,7 +29,7 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
   copy.style.animation = "none";
   copy.style.transition = "none";
   copy.style.opacity = "1";
-  // Its pins and sockets are printed where they rest, not caught part way through their own entrance (pass.css).
+  // Its parts are printed where they rest, not caught part way through their own entrance (pass.css).
   copy.querySelectorAll<HTMLElement | SVGElement>("*").forEach(({ style }) => {
     style.animation = "none";
     style.transition = "none";
@@ -56,7 +56,6 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
       }),
     );
     const print = paint(card, copy.dataset.state === "returned", foilImage, holo);
-    await paintPins(print.canvas, card);
     paintSlotShadow(print.canvas, card);
     if (!back) throw new Error("The pass has no back to paint");
     return { ...print, back: await paintBack(back, print.canvas.height) };
@@ -144,7 +143,12 @@ function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement
     context.globalAlpha = Number(getComputedStyle(code).opacity);
     context.fillStyle = "#141416";
     for (let left = 0; left < w / s; left += 13) {
-      for (const [from, to] of [[0, 1], [3, 5], [6, 7], [10, 12]]) {
+      for (const [from, to] of [
+        [0, 1],
+        [3, 5],
+        [6, 7],
+        [10, 12],
+      ]) {
         const start = left + from;
         if (start >= w / s) break;
         context.fillRect(x + start * s, y, (Math.min(left + to, w / s) - start) * s, h);
@@ -323,10 +327,12 @@ async function paintBack(card: HTMLElement, height: number) {
   const parts = [...card.querySelectorAll<HTMLElement | SVGSVGElement>("*")].filter((element) => !element.parentElement?.closest("svg"));
   const drawings = new Map(
     await Promise.all(
-      parts.filter((part): part is SVGSVGElement => part instanceof SVGSVGElement).map(async (svg) => {
-        const rect = at(svg.getBoundingClientRect());
-        return [svg, { image: await svgImage(svg, rect.w, rect.h), rect }] as const;
-      }),
+      parts
+        .filter((part): part is SVGSVGElement => part instanceof SVGSVGElement)
+        .map(async (svg) => {
+          const rect = at(svg.getBoundingClientRect());
+          return [svg, { image: await svgImage(svg, rect.w, rect.h), rect }] as const;
+        }),
     ),
   );
   for (const element of parts) {
@@ -360,29 +366,6 @@ async function paintBack(card: HTMLElement, height: number) {
   }
   paintWords(context, card, box, s);
   return canvas;
-}
-
-/** The pins the pass wears once all seven are found (PassPins), each drawn where the band holds it. */
-async function paintPins(canvas: HTMLCanvasElement, card: HTMLElement) {
-  const pins = [...card.querySelectorAll<SVGSVGElement>(".pass__pins svg")];
-  if (!pins.length) return;
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  const box = card.getBoundingClientRect();
-  const s = canvas.width / box.width;
-  const drawn = await Promise.all(
-    pins.map(async (svg) => {
-      const rect = svg.getBoundingClientRect();
-      const at = { x: (rect.left - box.left) * s, y: (rect.top - box.top) * s, w: rect.width * s, h: rect.height * s };
-      return { image: await svgImage(svg, at.w, at.h), at };
-    }),
-  );
-  context.save();
-  context.shadowColor = "rgb(0 0 0 / 0.5)";
-  context.shadowBlur = 1.5 * s;
-  context.shadowOffsetY = s;
-  for (const { image, at } of drawn) if (image.naturalWidth) context.drawImage(image, at.x, at.y, at.w, at.h);
-  context.restore();
 }
 
 /**

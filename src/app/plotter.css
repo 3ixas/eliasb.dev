@@ -1,0 +1,776 @@
+/*
+ * Calm climb, crafted objects: BNP Paribas's plotter sheet (src/components/site/plotter-sheet.tsx, its drawn parts in
+ * plotter-parts.tsx and what is painted on it in sheet-ink.ts). Only; elsewhere it is not shown and the
+ * baseline is `main` exactly. The sheet is printed matter: its colours are the same in both themes, as the pass's are;
+ * the wires that lift off it take the light of the page they hang over.
+ *
+ * Everything here is the sheet whole, face on and still: the assembly engine (plotter-sheet-build.ts) moves the parts
+ * with animations of their own, and no value here changes as the page scrolls.
+ */
+
+@layer site {
+  :is(.sheet, .pl-defs, .sheet__again) {
+    display: none;
+  }
+  .pl-defs {
+    position: absolute;
+  }
+}
+
+@layer calm {
+  .pl-defs {
+    display: block;
+  }
+  body .gallery .plate--a .plate__pic--bnp:not(.plate__pic--crafted),
+  body .plate--a .plate__links .plate__again {
+    display: none;
+  }
+  body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
+    /* Eight columns of twelve, or as tall as two thirds of the screen. */
+    --sheet-w: min(calc((100% - 264px) / 12 * 8 + 168px), 94vh);
+    --below: 64px;
+    --room: 0px;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    container-type: normal;
+    margin-top: 28px;
+    padding: 0;
+    perspective: none;
+  }
+  /* A percentage of the row's own width, so the row is measured through its parts and not itself. */
+  body .gallery .plate--a .plate__pic--bnp::before {
+    content: "";
+    position: static;
+    display: block;
+    width: var(--sheet-w);
+    margin-bottom: calc(var(--below) + var(--room));
+    aspect-ratio: 297 / 210;
+  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
+      --room: 88vh;
+    }
+  }
+  body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under) {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: var(--sheet-w);
+    height: auto;
+    aspect-ratio: 297 / 210;
+  }
+  body .plate__pic--crafted.plate__pic--bnp > .turn__front {
+    cursor: pointer;
+    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
+  }
+  /* Flat until it turns: the sheet's own depth is drawn in a perspective of its own. */
+  body .plate__pic--crafted.plate__pic--bnp:not([data-open]) > .turn__front {
+    transform: none;
+    backface-visibility: visible;
+  }
+  body .plate__pic--crafted.plate__pic--bnp > .under {
+    transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
+  }
+  /* Pressed, the sheet itself turns over; its button is the same press for the keyboard, ringed round the sheet. */
+  body .plate__pic--crafted.plate__pic--bnp > .handle:is([aria-expanded]) {
+    top: 0;
+    transform: none;
+    right: 0;
+    left: auto !important;
+    width: var(--sheet-w);
+    height: auto;
+    aspect-ratio: 297 / 210;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  body .plate__pic--crafted.plate__pic--bnp > .handle::before,
+  body .plate__pic--crafted.plate__pic--bnp > .handle::after {
+    display: none;
+  }
+  .sheet__again {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--room));
+    display: flex;
+    align-items: end;
+    width: var(--sheet-w);
+    height: var(--below);
+  }
+  .plate__pic[data-open] .sheet__again {
+    visibility: hidden;
+  }
+
+  /* The words over it: who and what on the left, the two comparisons on the right, so they take little height. */
+  @media (min-width: 1025px) {
+    body .gallery .plate--a .plate__text {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      padding-top: 4px;
+    }
+    body .gallery .plate--a .plate__text > * {
+      grid-column: 1 / 5;
+    }
+    body .gallery .plate--a .plate__text > .pics {
+      grid-column: 5 / -1;
+      grid-row: 1 / 5;
+      grid-template-columns: repeat(2, max-content);
+      gap: 24px 56px;
+      align-self: start;
+      max-width: none;
+      margin-top: 0;
+    }
+  }
+
+  /* ---- The sheet ---- */
+
+  .sheet {
+    --paper-ink: #0b6a45;
+    --paper-deep: #08482f;
+    --rule: rgb(11 106 69 / 0.42);
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: inline-size;
+    color: var(--paper-ink);
+  }
+  .sheet--front {
+    /* How it lies on the desk before it turns: where, how large, how far back and how far round. */
+    --desk-x: -10;
+    --desk-y: -14;
+    --desk-scale: 0.84;
+    --desk-back: 58;
+    --desk-round: -36;
+    /* Where the calliper lies on the paper until it is picked up, in its own widths and heights. */
+    --rest-x: -252;
+    --rest-y: 40;
+    /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
+    --fold: 0.33;
+    /* How long a jaw of the calliper is, from its point to the end of its pad. */
+    --jaw: 160px;
+    /* What its wires are made of, over paper and page alike. */
+    --wire: light-dark(#0b6a45, #12955f);
+    --lit: light-dark(#8fd6b4, #9fe8c6);
+    perspective: 1900px;
+    perspective-origin: 50% 40%;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .sheet--front[data-held="sheet"] {
+    cursor: ew-resize;
+  }
+  .sheet--front[data-held]:not([data-held="sheet"]) {
+    cursor: ns-resize;
+  }
+  .sheet :is(.sheet__stage, .sheet__print, .sheet__plot) {
+    transform-style: preserve-3d;
+  }
+  .sheet__stage {
+    position: absolute;
+    inset: 0;
+  }
+  /* Drawn once, at their full size, and only moved from then on. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet :is(.sheet__stage, .sheet__paper, .sheet__wires, .sheet__shadow, .sheet__pins, .sheet__taut, .sheet__bite, .sheet__calliper, .sheet__jaw, .sheet__ink) {
+      will-change: transform;
+    }
+  }
+  .sheet__paper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: var(--shade);
+  }
+  .sheet__paper--narrow {
+    display: none;
+  }
+  /* The clip bites the top edge, a little right of centre, as a hand puts it on. */
+  .sheet__clip {
+    position: absolute;
+    z-index: 3;
+    top: -6.4%;
+    left: 52%;
+    width: 18%;
+    overflow: visible;
+    translate: -50% 0;
+    rotate: -1.2deg;
+  }
+  .sheet__bite {
+    position: absolute;
+    inset: 0;
+    transform-origin: 52% 0;
+    pointer-events: none;
+  }
+
+  /* The print, set inside the grid's margin: the readout, the plot, its axis. Its background is the paper's, so its
+   words are measured against what they sit on. */
+  .sheet__print {
+    position: absolute;
+    inset: 12% 5.2% 6.5% 5.2%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1.6cqi, 12px);
+    font-family: var(--sans);
+    font-size: clamp(13px, 1.9cqi, 15px);
+    line-height: 1.2;
+  }
+  .sheet__readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    margin: 0;
+    padding: 0 0 1px 1px;
+  }
+  .sheet__readout > div {
+    display: flex;
+    margin: 0 0 -1px -1px;
+    border: 1px solid var(--rule);
+  }
+  .sheet__readout :is(dt, dd) {
+    margin: 0;
+    padding: 0.28em 0.6em 0.24em;
+    white-space: nowrap;
+  }
+  .sheet__readout dt {
+    border-right: 1px solid rgb(11 106 69 / 0.22);
+    background: rgb(0 150 94 / 0.08);
+    color: var(--paper-ink);
+  }
+  .sheet__readout dd {
+    color: #10241a;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  /* One price's box keeps its width as its figure changes under the hand. */
+  .sheet__readout > div:nth-child(2) dd {
+    min-width: 8.2em;
+  }
+  .sheet__readout > div:nth-child(3) dd {
+    min-width: 3.6em;
+  }
+  /* While Run again plots, the last run's figures are gone: each value is an empty ruled blank until the new run prints. */
+  .sheet[data-plotting] .sheet__readout dd {
+    background: linear-gradient(rgb(11 106 69 / 0.4), rgb(11 106 69 / 0.4)) 0.6em 72% / calc(100% - 1.2em) 1px no-repeat;
+    color: transparent;
+  }
+
+  .sheet__plot {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat;
+  }
+  .sheet__plot canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: var(--paper-ink);
+    pointer-events: none;
+  }
+  .sheet__run {
+    position: absolute;
+    inset: 0;
+  }
+  /* Everything that lifts is hinged at Today; until it does, only the ink is there. */
+  .sheet__plot :is(.sheet__wires, .sheet__shadow, .sheet__taut) {
+    transform-origin: 0 50%;
+    opacity: 0;
+  }
+  .sheet__plot .sheet__wires {
+    color: var(--wire);
+  }
+  .sheet__plot .sheet__shadow {
+    color: #23362b;
+  }
+  .sheet__plot .sheet__ends {
+    left: calc(83% + 6px);
+    width: calc(var(--jaw) * 0.6);
+  }
+  /* The wall of pins, lying on its side from the horizon until it stands. */
+  .sheet__plot .sheet__pins {
+    left: 83%;
+    width: 46%;
+    color: var(--wire);
+    transform-origin: 0 50%;
+    opacity: 0;
+  }
+  .sheet__taut {
+    position: absolute;
+    left: 0;
+    width: 83%;
+    height: 5px;
+    margin-top: -2.5px;
+    /* Dark against the paper, with a lit edge that carries it over a dark page. */
+    background: linear-gradient(light-dark(#8fa79b, #fff) 30%, #0c1a14 50%);
+  }
+  .sheet__price {
+    position: absolute;
+    top: 0;
+    right: 19%;
+    color: var(--paper-deep);
+    font-weight: 500;
+    pointer-events: none;
+  }
+  .sheet__price > span {
+    display: block;
+    padding: 0 0.35em;
+    background: #f7f5ee;
+    translate: 0 -135%;
+  }
+  .sheet[data-plotting] .sheet__price {
+    visibility: hidden;
+  }
+  .sheet__axis {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding-right: 17%;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.3em;
+    color: var(--paper-ink);
+    font-weight: 500;
+  }
+
+  /* ---- The calliper, lying on the sheet past the horizon: the spread, in the visitor's hand ---- */
+
+  .sheet__calliper {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(83% - 2px);
+    width: calc(17% + 34px);
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .sheet__beam {
+    position: absolute;
+    top: 17%;
+    left: calc(var(--jaw) * 0.64);
+    width: calc(var(--jaw) * 0.15);
+    height: 66%;
+    filter: drop-shadow(1.5px 3px 2px rgb(20 30 24 / 0.32));
+  }
+  .sheet__jaw {
+    position: absolute;
+    top: calc(var(--jaw) * -0.3125);
+    left: 0;
+    width: var(--jaw);
+    height: calc(var(--jaw) * 0.625);
+  }
+  .sheet__jaw > span {
+    position: absolute;
+    inset: 0;
+  }
+  .sheet__calliper svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* Ringed round the tool itself, jaws and beam, wherever the hand has them. The paper is white by day and by night, so the
+   ring keeps the day's cobalt in both: the night's is 2.2:1 on it. The outline is forced colours' own. */
+  .sheet__calliper:focus-visible {
+    --ring: var(--ring-on-paper);
+    outline: none;
+    filter: drop-shadow(1.5px 0 var(--ring)) drop-shadow(-1.5px 0 var(--ring)) drop-shadow(0 1.5px var(--ring)) drop-shadow(0 -1.5px var(--ring));
+  }
+  .sheet__calliper:focus-visible .sheet__beam {
+    filter: none;
+  }
+  /* Forced colours drop the silhouette, so there it takes the plain ring. */
+  @media (forced-colors: active) {
+    .sheet__calliper:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 3px;
+      filter: none;
+    }
+  }
+  /* Its own soft shadow would be ringed too. */
+  .sheet__calliper:focus-visible .sheet__jaw [filter="url(#pl-soft)"] {
+    display: none;
+  }
+
+  /* ---- The plotter, there only while it draws ---- */
+
+  :is(.sheet__rail, .sheet__pen) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sheet[data-plotting] :is(.sheet__rail, .sheet__pen) {
+    visibility: visible;
+    will-change: transform;
+  }
+  .sheet__rail {
+    top: -2%;
+    width: 13px;
+    height: 104%;
+    margin-left: 8px;
+    filter: drop-shadow(3px 4px 3px rgb(20 30 24 / 0.35));
+  }
+  .sheet__pen {
+    width: 48px;
+    height: 40px;
+    margin: -20px 0 0 -24px;
+  }
+  :is(.sheet__rail, .sheet__pen) svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* ---- On a phone the sheet is cut squarer, so there is room on it for a thumb ---- */
+
+  @media (max-width: 720px) {
+    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
+      --sheet-w: min(100%, 62vh);
+      margin-top: 12px;
+    }
+    body .gallery .plate--a .plate__pic--bnp::before,
+    body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under, .handle:is([aria-expanded])) {
+      aspect-ratio: 210 / 236;
+    }
+    .sheet__paper--wide {
+      display: none;
+    }
+    .sheet__paper--narrow {
+      display: block;
+    }
+    .sheet--front {
+      --desk-x: -3;
+      --desk-y: -7;
+      --desk-scale: 0.7;
+      --rest-x: -165;
+      --rest-y: 35;
+      --jaw: 88px;
+      --fold: 0.54;
+    }
+    .sheet__rail {
+      width: 10px;
+      margin-left: 6px;
+    }
+    .sheet__pen {
+      width: 36px;
+      height: 30px;
+      margin: -15px 0 0 -18px;
+    }
+    .sheet__clip {
+      width: 27%;
+    }
+    .sheet__print {
+      inset: 11% 6% 6%;
+    }
+    .sheet__calliper {
+      width: calc(17% + 30px);
+    }
+  }
+  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
+      --room: 70vh;
+    }
+  }
+
+  /* ---- The back: the sheet turned over, the paths through the paper, the routing slip clipped on, and the engine it leads to ---- */
+
+  body .plate__pic--crafted.plate__pic--bnp {
+    /* How much longer the back is than the front. */
+    --longer: 0px;
+  }
+  /* Everything here hangs on the fifth stamp: the slip's parts have set heights, so where that stamp stands is known, and
+   the plan is placed for its new box to be on a level with it. */
+  .sheet--back {
+    --slip-top: 5.4cqi;
+    --slip-pad: clamp(18px, 4.2cqi, 30px);
+    --slip-side: clamp(12px, 2.8cqi, 22px);
+    --slip-wide: 44cqi;
+    --slip-size: clamp(13px, 2cqi, 16px);
+    --slip-title: clamp(15px, 2.75cqi, 22px);
+    --slip-head: calc(var(--slip-title) * 2.4 + 12px);
+    --slip-row: clamp(26px, 5.2cqi, 42px);
+    --fifth: calc(var(--slip-top) + var(--slip-pad) + var(--slip-head) + 8px + var(--slip-row) * 4.5);
+    --plan-wide: 43.5cqi;
+    bottom: calc(var(--longer) * -1);
+  }
+  @media (min-width: 721px) and (max-width: 900px) {
+    body .plate__pic--crafted.plate__pic--bnp {
+      --longer: 28px;
+    }
+  }
+  /* The same press for the keyboard, ringed round the clip as well as the sheet. */
+  body .plate__pic--crafted.plate__pic--bnp > .handle:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  body .plate__pic--crafted.plate__pic--bnp > .handle:focus-visible::after {
+    display: block;
+    inset: -3.2% 0 0;
+    z-index: auto;
+    border-radius: 3px;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  body .plate__pic--crafted.plate__pic--bnp > .handle[aria-expanded="true"]:focus-visible::after {
+    bottom: calc(var(--longer) * -1);
+  }
+  .sheet__ghost {
+    position: absolute;
+    inset: 12% 5.2% 6.5%;
+    display: block;
+    width: 89.6%;
+    height: 81.5%;
+    color: var(--paper-ink);
+    opacity: 0.12;
+    filter: blur(0.4px);
+    transform: scaleX(-1);
+  }
+  .slip {
+    position: absolute;
+    top: var(--slip-top);
+    left: 5cqi;
+    box-sizing: border-box;
+    width: var(--slip-wide);
+    padding: var(--slip-pad) var(--slip-side) clamp(12px, 2.8cqi, 22px);
+    background:
+      linear-gradient(#00965e, #00965e) 0 0 / 100% clamp(6px, 1.4cqi, 10px) no-repeat,
+      #eaf2ea;
+    box-shadow:
+      0 0.5px 0.5px rgb(0 0 0 / 0.16),
+      0 10px 18px -8px rgb(20 40 30 / 0.3);
+    rotate: 0.8deg;
+    font-family: var(--sans);
+    font-size: var(--slip-size);
+    line-height: 1.25;
+  }
+  .slip__h {
+    box-sizing: border-box;
+    height: var(--slip-head);
+    margin: 0 0 8px;
+    border-bottom: 1px solid var(--paper-ink, #0b6a45);
+    font-family: var(--serif);
+    font-size: var(--slip-title);
+    line-height: 1.2;
+    color: #0c1a14;
+  }
+  .slip__phases {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slip__phases li {
+    display: grid;
+    grid-template-columns: 1.4em 1fr auto;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--slip-row);
+    border-bottom: 1px solid rgb(11 106 69 / 0.3);
+  }
+  .slip__n {
+    color: #0b6a45;
+    font-variant-numeric: tabular-nums;
+  }
+  .slip__box {
+    position: relative;
+    display: block;
+    width: clamp(34px, 7cqi, 56px);
+    height: clamp(20px, 4.4cqi, 35px);
+    border: 1px solid rgb(11 106 69 / 0.35);
+  }
+  .slip__ink {
+    position: absolute;
+    inset: -42% -14%;
+    color: #0b6e47;
+    opacity: var(--o);
+    translate: var(--x) var(--y);
+    rotate: var(--r);
+  }
+  .slip__stamp {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* The stamp's numeral: one thick stroke of its ink, whole whatever the build has reached. */
+  .slip__cut :is(.engraved, .engraved > g) {
+    opacity: 1;
+  }
+  .slip__cut .engraved__cut {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .slip__cut .engraved__lip {
+    display: none;
+  }
+  .slip__labels {
+    display: grid;
+    gap: 0.2em;
+    margin: 0.8em 0 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+  .slip__labels :is(dt, dd) {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+  }
+  .slip__labels div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+  }
+  .slip__labels dt {
+    color: #0b6a45;
+    font-weight: 500;
+  }
+  .slip__labels dd {
+    margin: 0;
+    color: #1d2a24;
+  }
+  /* The engine, on the paper itself: its new box lies at 0.66 of its height. */
+  .plan {
+    position: absolute;
+    top: calc(var(--fifth) - var(--plan-wide) * 148 / 128 * 0.66);
+    right: 3.4cqi;
+    width: var(--plan-wide);
+    color: var(--paper-ink);
+  }
+  .plan__drawing {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.42;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .plan__drawing--narrow {
+    display: none;
+  }
+  .plan__link {
+    stroke-width: 0.3;
+    stroke-opacity: 0.5;
+  }
+  .plan__fine {
+    stroke-width: 0.3;
+    stroke-opacity: 0.6;
+  }
+  .plan__new {
+    fill: #00965e;
+    stroke: none;
+  }
+  .plan__added {
+    stroke: #00804f;
+    stroke-width: 0.95;
+  }
+  .plan__name {
+    margin: 1.2cqi 0 0;
+    font-family: var(--sans);
+    font-size: var(--slip-size);
+    line-height: 1.25;
+    color: #1d2a24;
+  }
+  .plan__name b {
+    margin-right: 0.35em;
+    color: #0b6a45;
+    font-weight: 500;
+  }
+  /* The route: one line of the same pen, off the slip by the fifth stamp, over the paper and into the new box. */
+  .sheet__route {
+    --pen: max(1.75px, 0.36cqi);
+    position: absolute;
+    top: calc(var(--fifth) - var(--pen) / 2 + 0.2cqi);
+    right: calc(3.4cqi + var(--plan-wide) - 0.4cqi);
+    left: calc(5cqi + var(--slip-wide) - var(--slip-side) + 0.8cqi);
+    height: 0;
+    border-top: var(--pen) solid #00804f;
+  }
+  @media (max-width: 720px) {
+    body .plate__pic--crafted.plate__pic--bnp {
+      --longer: 40px;
+    }
+    .sheet--back {
+      --slip-top: 12px;
+      --slip-pad: 32px;
+      --slip-side: 13px;
+      --slip-wide: 87cqi;
+      --slip-title: 15.5px;
+      --slip-head: 44px;
+      --slip-row: 25px;
+      --plan-top: calc(var(--fifth) + 99px);
+    }
+    .slip {
+      left: 3cqi;
+      padding-bottom: 8px;
+      rotate: 0.5deg;
+    }
+    .slip__labels {
+      margin-top: 7px;
+      gap: 0;
+      line-height: 1.2;
+    }
+    .plan {
+      top: var(--plan-top);
+      right: 3cqi;
+      width: 93cqi;
+    }
+    .plan__drawing--wide {
+      display: none;
+    }
+    .plan__drawing--narrow {
+      display: block;
+      stroke-width: 0.55;
+    }
+    .plan__drawing--narrow :is(.plan__link, .plan__fine) {
+      stroke-width: 0.42;
+    }
+    .plan__name {
+      margin-top: 5px;
+    }
+    /* Off the slip to the paper's edge, down past it, and into the new box from above. */
+    .sheet__route {
+      right: 5.9cqi;
+      left: calc(90cqi - var(--slip-side) + 2px);
+      height: calc(var(--plan-top) - var(--fifth) + 3px);
+      border-right: var(--pen) solid #00804f;
+      border-top-right-radius: 5px;
+    }
+    .sheet__readout :is(dt, dd) {
+      padding-inline: 0.42em;
+    }
+  }
+  /* On the narrowest phones the back is as tall as its words and its drawing. */
+  @media (max-width: 360px) {
+    body .plate__pic--crafted.plate__pic--bnp {
+      --longer: 84px;
+    }
+  }
+  .sheet--back .sheet__clip {
+    left: 27%;
+  }
+
+  /* The sheet is a picture on pale paper: it keeps its own ink, which is dark on it whatever the system's colours are. */
+  @media (forced-colors: active) {
+    .sheet {
+      forced-color-adjust: none;
+    }
+  }
+}

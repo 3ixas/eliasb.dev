@@ -1,71 +1,56 @@
 {
-  "version": 2,
+  "version": 3,
   "assets": {
     "pass-bnp-paribas.png": {
       "width": 650,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "22c1b2a70916f51479d67e9dfbe2886605c60df30cfdc40335de9bbe618886ad"
+      "fingerprint": "c3a4905a4db68e069e47759ce954e15c4a3d40019810f92d5f84afb2710f0728"
     },
     "pass-joveen.png": {
       "width": 654,
       "height": 1180,
       "shadowPadX": 56,
-      "fingerprint": "f05d00e306962198da4be992e876f21c084c768c40c91274833c9a46ada74ebb"
+      "fingerprint": "60f6aeaea8cd7fe25e4d24e4f9a91e522286bc96372177513b5837e69308b090"
     },
     "pass-optegra.png": {
       "width": 652,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "27498f7cf3970c637e18a3e5eaa4d474262f157b91d1eae46272580233167140"
+      "fingerprint": "216a103dec628bbd518f56163902c6d488e0b956af639a8c8890b6a29d32e1c2"
     },
-    "jar-home.png": {
-      "width": 336,
-      "height": 1044,
+    "jar.png": {
+      "width": 864,
+      "height": 1228,
+      "box": {
+        "x": -17,
+        "y": -2,
+        "width": 726,
+        "height": 1191
+      },
+      "fingerprint": "04e71efe26d43296b273076a8dda76d9e51c930cde6b54b437b6b119486dd773"
+    },
+    "swing-tag.png": {
+      "width": 574,
+      "height": 1294,
       "box": {
         "x": 0,
-        "y": 0,
-        "width": 337,
-        "height": 1043
+        "y": 390,
+        "width": 570,
+        "height": 895
       },
-      "fingerprint": "82f10bda3d01ae3bf13c70ae2e6e0091fc6321768cb9335c91f3aafa0ed3b26f"
+      "fingerprint": "3ab1d2f058e83e3e249e5fb55fbce94be3d4fb254096748ca9d1126ac798f9fe"
     },
-    "argus-stream.png": {
-      "width": 994,
-      "height": 365,
+    "timer.png": {
+      "width": 1192,
+      "height": 1332,
       "box": {
-        "x": 29,
-        "y": 49,
-        "width": 936,
-        "height": 257
+        "x": -80,
+        "y": -19,
+        "width": 1344,
+        "height": 1344
       },
-      "fingerprint": "c6e00c2134564bb309104c4fc8baad043640fedae89a0c9f28a51a250132f1eb"
-    },
-    "dial-flowtime.png": {
-      "width": 758,
-      "height": 702,
-      "box": {
-        "x": 84,
-        "y": 42,
-        "width": 590,
-        "height": 590
-      },
-      "fingerprint": "04d9091337408071af831610f045538107b4b50912fc2e1bb947a3f072c0b2a2"
-    },
-    "tag-2026.png": {
-      "width": 701,
-      "height": 486,
-      "box": {
-        "x": 26,
-        "y": 109,
-        "width": 645,
-        "height": 282
-      },
-      "anchor": {
-        "x": 339,
-        "y": 20
-      },
-      "fingerprint": "6e6b6e9140dace0a01e6fb31fb6edee0818a88da96bf740643f4ae4e4b65f705"
+      "fingerprint": "0c00d4a3ec9877df10165862c5a0d3ee879aa2fbe9b80ebc36bd11c587c1f8bb"
     }
   }
 }

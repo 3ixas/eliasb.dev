@@ -1,0 +1,1117 @@
+/*
+ * Calm climb, board 7 (run 38): Joveen's Role story, its objects in joveen-objects.tsx. The opening is
+ * the homepage's lightbox (lightbox.css draws it); the role a cutaway of its three layers; each decision beside its
+ * object (role-story-objects.css lays the rows, shared with BNP Paribas's); What changed on steel rules; the tally pad.
+ * Only; under `main`'s page none of them shows and the story is `main`'s exactly.
+ *
+ * Every object builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`); without script
+ * and with reduced motion it is not written, and every part reads 1: whole. Run again sets `data-run`, and the object
+ * runs from --run instead (role-story-objects.css), then rests where the scroll has it.
+ */
+
+@layer site {
+  :is(.story-lb, .st, .pf, .dw, .dv, .cg, .jr, .ty) {
+    display: none;
+  }
+}
+
+@layer calm {
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) {
+    --story-shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
+      drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
+    --contact: light-dark(rgb(30 22 8 / 0.35), rgb(0 0 0 / 0.6));
+    --cast: light-dark(rgb(30 22 8 / 0.18), rgb(0 0 0 / 0.5));
+    --cast-far: light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.4));
+  }
+  [data-role-story="joveen"] :is(.scene--shop, .scene--front, .scene--back-end) {
+    display: none;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.st, .pf, .dw, .dv, .cg, .jr, .ty) {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.st, .pf, .dw, .dv, .cg, .jr, .ty) .plate__again:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.st__obj, .pf__obj, .dw__obj, .dv__obj, .cg__obj, .jr__obj) {
+    --p: var(--a, 1);
+    position: relative;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.st__obj, .pf__obj, .dw__obj, .dv__obj, .cg__obj, .jr__obj)[data-run] {
+    --p: var(--run);
+    animation: story-run var(--run-ms, 3s) cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .st__obj[data-run] {
+    --run-ms: 2.4s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .pf__obj[data-run] {
+    --run-ms: 3.6s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .dw__obj[data-run] {
+    --run-ms: 4.8s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .dv__obj[data-run] {
+    --run-ms: 3.6s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .cg__obj[data-run] {
+    --run-ms: 2.6s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__obj[data-run] {
+    --run-ms: 3.2s;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .pf__cap {
+    margin-top: 14px;
+    color: var(--muted);
+    font: 400 13px/1.4 var(--sans);
+  }
+
+  /* ---- The opening: the words beside the lightbox, the pass not shown ---- */
+
+  [data-role-story="joveen"] .story-lb {
+    --shade: var(--story-shade);
+    display: block;
+    min-width: 0;
+    padding-top: 18px;
+  }
+  @media (min-width: 1025px) {
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) .story-open {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 48px;
+    }
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) .story-open__lede {
+      margin-left: 0;
+    }
+  }
+  @media (min-width: 1025px) {
+    /* The film's curl hangs past the lightbox's left edge: the words keep a gap from the curl, not from the box. */
+    [data-role-story="joveen"] .story-open {
+      column-gap: 84px;
+    }
+  }
+  @media (max-width: 1024.98px) {
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) .story-open {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* Its cord rises out of the box, clear of the words over it. */
+    [data-role-story="joveen"] .story-lb {
+      padding-top: 48px;
+    }
+  }
+
+  /* ---- The role: the cutaway, beside its words ---- */
+
+  [data-role-story="joveen"] .st {
+    grid-column: 8 / 13;
+    align-self: start;
+    /* Clear of The problems under it at any width: its foot ends above the next row's heading. */
+    margin-bottom: 24px;
+  }
+  [data-role-story="joveen"] .st__obj {
+    --say: clamp(0, calc((var(--p) - 0.7) / 0.3), 1);
+  }
+  [data-role-story="joveen"] .st__art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 620 / 400;
+    /* The layers come down from above the drawing's own top edge, never over the words above it. */
+    overflow: hidden;
+  }
+  /* Each layer is a drawing of its own, so it comes down without the others, or itself, being painted again. */
+  [data-role-story="joveen"] .st__art > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  [data-role-story="joveen"] :is(.st__layer, .st__onto) {
+    --k: clamp(0, calc((var(--p) - var(--i) * 0.22) / 0.34), 1);
+    --e: calc(var(--k) * (2 - var(--k)));
+  }
+  [data-role-story="joveen"] .st__layer {
+    transform: translateY(calc((1 - var(--e)) * (-42.5% - var(--i) * 10%)));
+  }
+  [data-role-story="joveen"] .st__shade {
+    fill: light-dark(rgb(30 22 8), #000);
+  }
+  [data-role-story="joveen"] .st__ground {
+    opacity: 0.26;
+  }
+  /* The shade a layer throws on the one under it: it lies still and deepens as the layer comes down. */
+  [data-role-story="joveen"] .st__onto {
+    opacity: calc(var(--e) * 0.32);
+  }
+  [data-role-story="joveen"] .st__names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-role-story="joveen"] .st__names li {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - var(--x));
+    color: var(--ink);
+    font: 500 14px/1.3 var(--sans);
+    opacity: var(--say);
+    transform: translateY(-50%);
+  }
+  [data-role-story="joveen"] .st__names li::before {
+    flex: none;
+    width: 22px;
+    height: 1px;
+    background: var(--muted);
+    content: "";
+  }
+  @media (max-width: 1024.98px) {
+    [data-role-story="joveen"] .st {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 719.98px) {
+    [data-role-story="joveen"] .st__names {
+      display: grid;
+      gap: 6px;
+      /* Right under the drawing: up over the empty foot of its widened frame (165% of 400 / 620, less the stack's 355). */
+      margin-top: -12%;
+    }
+    [data-role-story="joveen"] .st__names li {
+      position: static;
+      max-width: none;
+      font: 500 13px/1.3 var(--sans);
+      transform: none;
+    }
+  }
+
+  /* ---- The page proofs on a steel rule ---- */
+
+  [data-role-story="joveen"] .pf__obj {
+    --t: calc(clamp(0, (var(--p) - 0.2) / 0.8, 1) * 104);
+    --now: min(var(--t), 100);
+    --sa: clamp(0, calc(var(--a, 1) / 0.28), 1);
+    --ra: clamp(0, calc((var(--a, 1) - 0.1) / 0.26), 1);
+  }
+  [data-role-story="joveen"] .pf__desk {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    padding-top: 6px;
+    transform: translateY(calc((1 - var(--sa) * (2 - var(--sa))) * 46px));
+  }
+  [data-role-story="joveen"] .pf__sheet {
+    position: relative;
+    padding: 7% 5% 12%;
+    border-radius: 1px;
+    background: #f7f5ee;
+    box-shadow:
+      0 0.5px 0.6px var(--contact),
+      2px 5px 7px var(--cast),
+      6px 16px 26px var(--cast-far);
+  }
+  [data-role-story="joveen"] .pf__sheet::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0.04));
+    content: "";
+    pointer-events: none;
+  }
+  [data-role-story="joveen"] .pf__sheet--before {
+    transform: rotate(-1.1deg);
+  }
+  [data-role-story="joveen"] .pf__sheet--after {
+    transform: rotate(0.7deg) translateY(10px);
+  }
+  body [data-role-story="joveen"] .pf__key {
+    position: absolute;
+    bottom: 2%;
+    left: 5%;
+    color: #4d4c46;
+    font: 500 13px/1.3 var(--sans);
+  }
+  [data-role-story="joveen"] .pf__page {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    background: #fdfdfb;
+    box-shadow: 0 0 0 0.5px rgb(60 58 50 / 0.25);
+  }
+  [data-role-story="joveen"] :is(.pf__pencil, .pf__part, .pf__crop) {
+    position: absolute;
+    display: block;
+  }
+  [data-role-story="joveen"] .pf__pencil {
+    background: repeating-linear-gradient(135deg, transparent 0 5px, rgb(110 108 100 / 0.12) 5px 5.7px);
+    box-shadow: inset 0 0 0 0.7px rgb(110 108 100 / 0.55);
+  }
+  [data-role-story="joveen"] .pf__part {
+    --k: clamp(0, calc((var(--t) - var(--from)) / (var(--to) - var(--from))), 1);
+    --kk: calc(var(--k) * (2 - var(--k)));
+    background-repeat: no-repeat;
+    clip-path: inset(0 0 calc((1 - var(--kk)) * 100%) 0);
+    transform: translateY(calc((1 - var(--kk)) * -6px));
+  }
+  [data-role-story="joveen"] .pf__part--words {
+    z-index: 2;
+  }
+  [data-role-story="joveen"] .pf__crop {
+    width: 12px;
+    height: 12px;
+    border: 0 solid #5f5e5a;
+  }
+  [data-role-story="joveen"] .pf__crop--tl {
+    top: calc(7% - 16px);
+    left: calc(5% - 16px);
+    border-width: 0 0.8px 0.8px 0;
+  }
+  [data-role-story="joveen"] .pf__crop--tr {
+    top: calc(7% - 16px);
+    right: calc(5% - 16px);
+    border-width: 0 0 0.8px 0.8px;
+  }
+  [data-role-story="joveen"] .pf__crop--bl {
+    bottom: calc(12% - 16px);
+    left: calc(5% - 16px);
+    border-width: 0.8px 0.8px 0 0;
+  }
+  [data-role-story="joveen"] .pf__crop--br {
+    right: calc(5% - 16px);
+    bottom: calc(12% - 16px);
+    border-width: 0.8px 0 0 0.8px;
+  }
+  [data-role-story="joveen"] .pf__rule {
+    position: relative;
+    margin: 62px 0 36px;
+    transform: translateX(calc((1 - var(--ra) * (2 - var(--ra))) * 48px));
+  }
+  [data-role-story="joveen"] .pf__track {
+    position: absolute;
+    inset: 0 8px;
+    container-type: inline-size;
+    pointer-events: none;
+  }
+  [data-role-story="joveen"] .pf__needle {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: -0.75px;
+    display: block;
+    width: 1.5px;
+    background: #b3261e;
+    box-shadow: 1px 1px 1px rgb(0 0 0 / 0.25);
+    transform: translateX(calc(var(--now) * 1cqw));
+  }
+  [data-role-story="joveen"] .pf__slide {
+    position: absolute;
+    left: -7px;
+    width: 14px;
+    height: 19px;
+    transform: translateX(calc(min(var(--now), var(--done)) * 1cqw));
+  }
+  [data-role-story="joveen"] .pf__slide i {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff1c2, #d9ad52 35%, #a77a2a 80%, #7a5518);
+    box-shadow:
+      inset 0 1px 0 rgb(255 248 220 / 0.9),
+      inset 0 -1px 0 rgb(80 50 10 / 0.6);
+  }
+  [data-role-story="joveen"] .pf__slide i::after {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 6.25px;
+    width: 1.5px;
+    background: #b3261e;
+    content: "";
+  }
+  [data-role-story="joveen"] .pf__slide--before {
+    top: -22px;
+  }
+  [data-role-story="joveen"] .pf__slide--before i {
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  }
+  [data-role-story="joveen"] .pf__slide--after {
+    bottom: -22px;
+  }
+  [data-role-story="joveen"] .pf__slide--after i {
+    clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+  }
+  [data-role-story="joveen"] .pf__slide b {
+    position: absolute;
+    right: calc(100% + 8px);
+    color: var(--muted);
+    font: 500 13px/19px var(--sans);
+    white-space: nowrap;
+  }
+  [data-role-story="joveen"] .pf__slide--after b {
+    right: auto;
+    left: calc(100% + 8px);
+    color: var(--ink);
+  }
+
+  /* ---- The steel shared by the proofs and What changed ---- */
+
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__steel {
+    position: relative;
+    height: 34px;
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 2px, rgb(255 255 255 / 0.12) 2px 3px, rgb(0 0 0 / 0) 3px 7px, rgb(0 0 0 / 0.04) 7px 8px),
+      linear-gradient(180deg, #f7f8f9, #d7dade 30%, #bfc3c8 75%, #8e9399);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgb(60 64 70 / 0.6),
+      0 0.6px 0.6px var(--contact),
+      3px 7px 9px var(--cast);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__ticks {
+    position: absolute;
+    top: 0;
+    left: 8px;
+    display: block;
+    width: calc(100% - 16px);
+    height: 14px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__nums {
+    position: absolute;
+    inset: 15px 8px 0;
+  }
+  body :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__nums span {
+    position: absolute;
+    left: calc(var(--n) * 100%);
+    color: #24282d;
+    font: 600 13px/1.2 var(--sans);
+    text-shadow: 0.6px 0.6px 0 rgb(255 255 255 / 0.8);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__nums span:first-child {
+    transform: translateX(2px);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__rule:not(.jr__rule--pct) .jr__nums span:last-child,
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .pf__rule .jr__nums span:last-child {
+    transform: translateX(calc(-100% - 2px));
+  }
+
+  /* ---- The drawer cabinets ---- */
+
+  [data-role-story="joveen"] .dw__obj {
+    --m: calc(clamp(0, (var(--p) - 0.1) / 0.85, 1) * 8);
+  }
+  [data-role-story="joveen"] .dw__box {
+    position: relative;
+    height: 48.2cqw;
+    container-type: inline-size;
+  }
+  [data-role-story="joveen"] .dw__obj {
+    container-type: inline-size;
+  }
+  [data-role-story="joveen"] .dw__cab {
+    position: absolute;
+    top: 5cqw;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 8.1cqw;
+    gap: 1.6cqw;
+    width: 40cqw;
+    padding: 3cqw;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 12%), linear-gradient(90deg, #b9bcb6, #d6d8d2 22%, #c4c7c0 70%, #a3a69f);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      inset 0 -2px 0 rgb(60 62 58 / 0.45),
+      inset 1px 0 0 rgb(255 255 255 / 0.4),
+      inset -1px 0 0 rgb(60 62 58 / 0.3),
+      0 0.6px 0.6px var(--contact),
+      4px 10px 14px var(--cast),
+      10px 24px 40px var(--cast-far);
+  }
+  [data-role-story="joveen"] .dw__cab--php {
+    left: 0;
+  }
+  [data-role-story="joveen"] .dw__cab--sb {
+    right: 0;
+  }
+  body [data-role-story="joveen"] .dw__plate {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    padding: 2px 10px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #f6e3a8, #d4a955 45%, #b08436);
+    box-shadow:
+      inset 0 1px 0 rgb(255 250 225 / 0.9),
+      inset 0 -1px 0 rgb(80 50 10 / 0.5),
+      0 1px 1.5px rgb(40 25 5 / 0.4);
+    color: #3a2a0c;
+    font: 600 13px/1.3 var(--sans);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] .dw__bay {
+    display: block;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #1b1c1d, #353633 70%, #4a4b47);
+    box-shadow:
+      inset 0 3px 5px rgb(0 0 0 / 0.7),
+      inset 0 -1px 0 rgb(255 255 255 / 0.25);
+  }
+  [data-role-story="joveen"] .dw__drawer {
+    --k: clamp(0, calc((var(--m) - var(--i)) / 0.72), 1);
+    --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+    --lift: calc(4 * var(--e) * (1 - var(--e)));
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: calc(1 + round(up, var(--lift), 1) * 10);
+    width: 16.2cqw;
+    height: 8.1cqw;
+    transform: translate(calc((3 + var(--c) * 17.8 + var(--e) * 60) * 1cqw), calc((8 + var(--r) * 9.7) * 1cqw - var(--lift) * 6cqw)) scale(calc(1 + var(--lift) * 0.06));
+  }
+  [data-role-story="joveen"] .dw__drawer::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: #000;
+    content: "";
+    filter: blur(calc(1px + var(--lift) * 6px));
+    opacity: calc(0.25 + var(--lift) * 0.2);
+    transform: translate(calc(1px + var(--lift) * 10px), calc(1.5px + var(--lift) * 16px));
+  }
+  [data-role-story="joveen"] :is(.dw__face, .dw__pull) {
+    position: absolute;
+    display: block;
+  }
+  [data-role-story="joveen"] .dw__face {
+    inset: 0;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #e3e5df, #cfd2cb 55%, #b7bab3);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1.5px 0 rgb(70 72 66 / 0.55),
+      inset 1px 0 0 rgb(255 255 255 / 0.6),
+      inset -1px 0 0 rgb(70 72 66 / 0.3);
+  }
+  body [data-role-story="joveen"] .dw__card {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 46%;
+    height: 52%;
+    border-radius: 1px;
+    background: #fbf8ee;
+    box-shadow:
+      0 0 0 1.6px #b48a3e,
+      0 0 0 2.4px #7d5a1e,
+      inset 0 1px 2px rgb(0 0 0 / 0.15);
+    color: #2c2b27;
+    font: 600 13px/1 var(--sans);
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] .dw__pull {
+    bottom: 6%;
+    left: 50%;
+    width: 30%;
+    height: 16%;
+    border-radius: 0 0 40% 40% / 0 0 100% 100%;
+    background: linear-gradient(180deg, #7a5518, #d9ad52 40%, #fff1c2 60%, #a77a2a);
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.35);
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] .dw__log {
+    display: flex;
+    gap: 2px;
+    margin: 26px 0 0 60cqw;
+    padding: 0;
+    list-style: none;
+  }
+  [data-role-story="joveen"] .dw__log li {
+    --k: clamp(0, calc((var(--m) - var(--i) - 0.72) / 0.22), 1);
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    height: 36px;
+    padding-bottom: 2px;
+    background: #f7f5ee;
+    box-shadow:
+      0 0.5px 0.6px var(--contact),
+      1px 3px 4px var(--cast);
+  }
+  body [data-role-story="joveen"] .dw__log span {
+    color: #55534c;
+    font: 500 13px/1 var(--sans);
+  }
+  [data-role-story="joveen"] .dw__log svg {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 18px;
+    height: 15px;
+    clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0);
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- The devices and their tags ---- */
+
+@layer calm {
+  [data-role-story="joveen"] .dv__obj {
+    --u: calc(100cqw / 640);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(14 * var(--u));
+    padding: 80px 6px 40px;
+    clip-path: inset(-200px -80px 0 -80px);
+  }
+  [data-role-story="joveen"] .dv {
+    container-type: inline-size;
+  }
+  [data-role-story="joveen"] .dv__slot {
+    --in: clamp(0, calc((var(--a, 1) - var(--i) * 0.05) / 0.22), 1);
+    --pin: clamp(0, calc((var(--p) - 0.28 - var(--b) * 0.05) / 0.18), 1);
+    --k: clamp(0, calc((var(--p) - 0.6 - var(--b) * 0.1) / 0.16), 1);
+    position: relative;
+    flex: none;
+    width: calc(var(--w) * var(--u));
+    transform: translateY(calc((1 - var(--in) * (2 - var(--in))) * 90px));
+  }
+  [data-role-story="joveen"] .dv__dev {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: calc(var(--h) * var(--u));
+    padding: calc(7 * var(--u));
+    border-radius: calc(15 * var(--u));
+    background: light-dark(linear-gradient(135deg, #4a4c52, #1b1c20 30%, #111214 70%, #2b2d31), linear-gradient(135deg, #8a8d95, #4a4c53 30%, #34363c 70%, #63666e));
+    box-shadow:
+      inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.3)),
+      inset 1.5px 1.5px 0 light-dark(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.4)),
+      0 1px 1px var(--contact),
+      4px 8px 12px var(--cast),
+      10px 20px 30px var(--cast-far);
+  }
+  [data-role-story="joveen"] .dv__dev--tablet {
+    padding: calc(10 * var(--u));
+    border-radius: calc(12 * var(--u));
+  }
+  [data-role-story="joveen"] .dv__dev--round {
+    border-radius: calc(20 * var(--u));
+  }
+  [data-role-story="joveen"] .dv__dev--small {
+    padding: calc(20 * var(--u)) calc(6 * var(--u));
+    border-radius: calc(12 * var(--u));
+  }
+  [data-role-story="joveen"] .dv__dev--small::after {
+    position: absolute;
+    bottom: calc(5 * var(--u));
+    left: 50%;
+    width: calc(11 * var(--u));
+    height: calc(11 * var(--u));
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    content: "";
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] :is(.dv__dev--tall, .dv__dev--round)::after {
+    position: absolute;
+    top: calc(11 * var(--u));
+    left: 50%;
+    width: calc(26 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 99px;
+    background: #050506;
+    content: "";
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] .dv__screen {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(9 * var(--u));
+    background: #fff;
+  }
+  [data-role-story="joveen"] :is(.dv__dev--tablet, .dv__dev--small) .dv__screen {
+    border-radius: calc(3 * var(--u));
+  }
+  [data-role-story="joveen"] .dv__screen::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 38%);
+    content: "";
+    pointer-events: none;
+  }
+  [data-role-story="joveen"] .dv__page {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: 50% 0 / cover no-repeat #fff;
+    transform-origin: 0 0;
+  }
+  [data-role-story="joveen"] .dv__dev--tablet .dv__page {
+    background-size: 100% auto;
+  }
+  [data-role-story="joveen"] .dv__page--wide {
+    transform: translateX(calc((1 - var(--k)) * 16%)) scale(calc(1 + (1 - var(--k)) * 0.42));
+  }
+  [data-role-story="joveen"] .dv__page--drop {
+    transform: translateY(calc((1 - var(--k)) * -15%)) scale(calc(1 + (1 - var(--k)) * 0.12), 1);
+  }
+  [data-role-story="joveen"] .dv__menu {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9%;
+    width: 72%;
+    padding: 16% 10%;
+    background: #111;
+    box-shadow: 4px 0 10px rgb(0 0 0 / 0.3);
+    transform: translateX(calc(var(--k) * -102%));
+  }
+  [data-role-story="joveen"] .dv__menu i {
+    display: block;
+    width: 70%;
+    height: 4px;
+    border-radius: 1px;
+    background: #e8e8e8;
+  }
+  [data-role-story="joveen"] .dv__menu i:nth-child(2n) {
+    width: 52%;
+  }
+  [data-role-story="joveen"] .dv__tag {
+    position: absolute;
+    top: -6px;
+    right: calc(-10 * var(--u));
+    z-index: 3;
+    width: calc(52 * var(--u));
+    min-width: 30px;
+    transform: translate(calc(var(--k) * 26px), calc(var(--k) * 34px)) rotate(calc((1 - var(--pin)) * -40deg + var(--k) * 14deg));
+    opacity: calc(1 - var(--k));
+    transform-origin: 50% 2px;
+    pointer-events: none;
+  }
+  [data-role-story="joveen"] .dv__tag svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(1.5px 3px 2px rgb(0 0 0 / 0.3));
+  }
+  [data-role-story="joveen"] .dv__tick {
+    display: block;
+    width: 16px;
+    height: 13px;
+    margin: 14px auto 0;
+    clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0);
+    color: var(--ink);
+  }
+
+  /* ---- The card-catalogue drawer ---- */
+
+  [data-role-story="joveen"] .cg__obj {
+    --pull: clamp(0, calc(var(--a, 1) / 0.35), 1);
+    --up: clamp(0, calc((var(--p) - 0.45) / 0.4), 1);
+    --upe: calc(var(--up) * (2 - var(--up)));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 6%;
+    padding-top: 24px;
+  }
+  [data-role-story="joveen"] .cg__drawer {
+    position: relative;
+    padding: 0 7% 0;
+    transform: translateY(calc((1 - var(--pull) * (2 - var(--pull))) * -36px));
+  }
+  /* The drawer's two oak sides and its floor, seen from above and in front. */
+  [data-role-story="joveen"] .cg__cards {
+    position: relative;
+    display: grid;
+    grid-template-rows: repeat(30, 7px);
+    padding: 18px 8px 0;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #8a5a2b, #a87843 6%, #6c4520 6.1%, #3b2a1a 8%, #2b1f14 92%, #6c4520 93.9%, #a87843 94%, #8a5a2b);
+    box-shadow: 0 0.6px 0.6px var(--contact);
+  }
+  [data-role-story="joveen"] .cg__card {
+    position: relative;
+    display: block;
+    height: 40px;
+    margin: 0 4px;
+    border-radius: 2px 2px 0 0;
+    background: #f6f3ea;
+    box-shadow:
+      0 -2px 3px rgb(0 0 0 / 0.16),
+      inset 0 0.8px 0 #fff;
+  }
+  [data-role-story="joveen"] .cg__card--guide {
+    margin: 0;
+    background: #e4e0d4;
+  }
+  [data-role-story="joveen"] .cg__card--guide::before {
+    position: absolute;
+    top: -11px;
+    left: calc(14% + var(--t) * 28%);
+    width: 26%;
+    height: 12px;
+    border-radius: 3px 3px 0 0;
+    background: #e4e0d4;
+    box-shadow:
+      inset 0 0.8px 0 #fff,
+      0 -1px 2px rgb(0 0 0 / 0.12);
+    content: "";
+  }
+  [data-role-story="joveen"] .cg__card--found {
+    transform: translateY(calc(var(--upe) * -10px));
+  }
+  [data-role-story="joveen"] .cg__front {
+    position: relative;
+    z-index: 2;
+    display: block;
+    height: 62px;
+    margin: -34px -2% 0;
+    border-radius: 2px 2px 4px 4px;
+    background: linear-gradient(180deg, #d9b07a, #c29257 50%, #9c6d38);
+    box-shadow:
+      inset 0 1px 0 rgb(255 240 210 / 0.8),
+      inset 0 -2px 0 rgb(70 40 10 / 0.5),
+      0 1px 1px var(--contact),
+      4px 10px 14px var(--cast),
+      10px 24px 34px var(--cast-far);
+  }
+  [data-role-story="joveen"] .cg__holder {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    display: block;
+    width: 34%;
+    height: 20px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff1c2, #d9ad52 35%, #a77a2a 80%, #7a5518);
+    box-shadow: 0 1px 1.5px rgb(40 25 5 / 0.5);
+    transform: translateX(-50%);
+  }
+  [data-role-story="joveen"] .cg__label {
+    position: absolute;
+    inset: 3px 4px;
+    display: block;
+    background: #fbf8ee;
+  }
+  [data-role-story="joveen"] .cg__pull {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    display: block;
+    width: 22%;
+    height: 12px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: linear-gradient(180deg, #7a5518, #d9ad52 40%, #fff1c2 60%, #a77a2a);
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.35);
+    transform: translateX(-50%);
+  }
+  /* The card that came up: a real catalogue card, its red head line and blue rules, its punched hole, a typed line. */
+  [data-role-story="joveen"] .cg__lifted {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    aspect-ratio: 5 / 3;
+    padding: 10% 8% 0;
+    border-radius: 2px;
+    background:
+    /* The punched hole: the ground through it, a rod's width, its cut edge shaded and then bright where the paper turns. */
+      radial-gradient(circle at 50% 88%, var(--page) 0 2.8%, color-mix(in srgb, var(--page) 50%, #7d7567) 3.5%, rgb(255 255 255 / 0.9) 4%, rgb(60 52 40 / 0.12) 4.5%, transparent 5%),
+      linear-gradient(transparent calc(30% - 1px), #d0685a calc(30% - 1px) 30%, transparent 30%),
+      repeating-linear-gradient(transparent 0 calc(15% - 1px), rgb(143 179 207 / 0.8) calc(15% - 1px) 15%) 0 30% / 100% 100% no-repeat,
+      #fbf9f2;
+    box-shadow:
+      0 0.6px 0.6px var(--contact),
+      3px 8px 12px var(--cast),
+      8px 22px 32px var(--cast-far);
+    transform: translate(calc((1 - var(--upe)) * -60%), calc((1 - var(--upe)) * 40%)) rotate(calc(-2deg + (1 - var(--upe)) * 6deg));
+    /* Behind the drawer front until it is up; then open past its foot, so its corner and its shadow are whole. */
+    clip-path: inset(-40px -60px calc((1 - var(--upe)) * 70% - var(--upe) * 60px) -40px);
+  }
+  body [data-role-story="joveen"] .cg__lifted span {
+    color: #23221f;
+    letter-spacing: 0.01em;
+  }
+  body [data-role-story="joveen"] .cg__head {
+    font:
+      700 15px/1.3 "Courier New",
+      ui-monospace,
+      monospace;
+  }
+  body [data-role-story="joveen"] .cg__line {
+    margin-top: 6%;
+    font:
+      400 15px/1.3 "Courier New",
+      ui-monospace,
+      monospace;
+  }
+  @media (max-width: 719.98px) {
+    [data-role-story="joveen"] .cg__obj {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    [data-role-story="joveen"] .cg__lifted {
+      width: 86%;
+      margin-left: 7%;
+    }
+  }
+
+  /* ---- What changed: two rules in their units, and one from 100 for the three changes ---- */
+
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__obj {
+    display: grid;
+    gap: 54px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__row {
+    --laid: clamp(0, calc((var(--p) - var(--row) * 0.22) / 0.24), 1);
+    --b: clamp(0, calc((var(--p) - 0.12 - var(--row) * 0.22) / 0.32), 1);
+    --f: clamp(0, calc((var(--p) - 0.26 - var(--row) * 0.22) / 0.34), 1);
+  }
+  body :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__what {
+    margin: 0 0 46px;
+    color: var(--ink);
+    font: 500 18px/1.35 var(--serif);
+  }
+  body :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__row--pct .jr__what {
+    color: var(--muted);
+    font: 400 14.5px/1.4 var(--sans);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__rule {
+    position: relative;
+    margin-bottom: 30px;
+    transform: translateX(calc((1 - var(--laid) * (2 - var(--laid))) * 48px));
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide {
+    --go: calc(var(--b) * (2 - var(--b)));
+    position: absolute;
+    left: calc(8px + var(--to) * var(--go) * (100% - 16px) - 7px);
+    width: 14px;
+    height: 19px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff1c2, #d9ad52 35%, #a77a2a 80%, #7a5518);
+    box-shadow:
+      inset 0 1px 0 rgb(255 248 220 / 0.9),
+      inset 0 -1px 0 rgb(80 50 10 / 0.6),
+      0 0.6px 0.6px rgb(40 25 5 / 0.5),
+      2px 4px 5px var(--cast);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide::before {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 6.25px;
+    width: 1.5px;
+    background: #b3261e;
+    content: "";
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--before {
+    top: -21px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--after {
+    --go: calc(var(--f) * (2 - var(--f)));
+    bottom: -21px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--under {
+    width: 26px;
+    margin-left: -12px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--under::before {
+    top: 6px;
+    bottom: auto;
+    left: 3px;
+    width: 9px;
+    height: 7px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide b {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    color: var(--ink);
+    font: 500 14px/1.3 var(--sans);
+    white-space: nowrap;
+    /* Centred on its slide, and drawn back inside the rule as it nears either end. */
+    transform: translateX(calc(-10% - var(--to) * 80%));
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--before b {
+    color: var(--muted);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--after b {
+    top: calc(100% + 4px);
+    bottom: auto;
+  }
+  /* The rule from 100: a red line cut at 100, and three slides carried from it, each to where its measure landed. */
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__hundred {
+    position: absolute;
+    /* Through the graduations and no further: the 100 under it is read whole. */
+    top: -10px;
+    height: 24px;
+    left: calc(8px + var(--to) * (100% - 16px) - 0.75px);
+    display: block;
+    width: 1.5px;
+    background: #b3261e;
+    opacity: var(--laid);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--pct {
+    --g: clamp(0, calc((var(--p) - 0.55 - var(--k) * 0.1) / 0.3), 1);
+    --go: calc(var(--g) * (2 - var(--g)));
+    top: auto;
+    bottom: calc(-21px - var(--k) * 30px);
+    left: calc(8px + (var(--from) + (var(--to) - var(--from)) * var(--go)) * (100% - 16px) - 7px);
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--pct::after {
+    position: absolute;
+    bottom: 100%;
+    left: 6.25px;
+    width: 1.5px;
+    height: calc(var(--k) * 30px);
+    background: rgb(80 50 10 / 0.55);
+    content: "";
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--pct b {
+    top: 0;
+    bottom: auto;
+    right: calc(100% + 8px);
+    left: auto;
+    color: var(--muted);
+    font: 400 13px/19px var(--sans);
+    transform: none;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__slide--pct b em {
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 600;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__rule--pct {
+    margin-bottom: 110px;
+  }
+  :is([data-role-story="joveen"], [data-role-story="optegra"]) .jr__rule--pct .jr__nums span:last-child {
+    transform: translateX(-50%);
+  }
+
+  /* ---- What I took with me: the tally pad ---- */
+
+  [data-role-story="joveen"] .ty {
+    --laid: clamp(0, calc(var(--a, 1) / 0.3), 1);
+    --le: calc(1 - var(--laid) * (2 - var(--laid)));
+  }
+  [data-role-story="joveen"] .ty__obj {
+    --p: var(--a, 1);
+    display: block;
+  }
+  [data-role-story="joveen"] .ty__obj[data-run] {
+    --p: var(--run);
+    animation: story-run 2.6s cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  [data-role-story="joveen"] .ty__art {
+    display: block;
+    /* The pad is laid down whole, about its own middle, so its pencil is not painted again on the way. */
+    transform: translate(calc(var(--le) * -14.3%), calc(var(--le) * 5%)) rotate(calc(-2.2deg - var(--le) * 5deg));
+    transform-origin: 47.6% 48.8%;
+    width: min(100%, 440px);
+    height: auto;
+    overflow: visible;
+  }
+  [data-role-story="joveen"] .ty__cast {
+    fill: light-dark(rgb(30 22 8 / 0.25), rgb(0 0 0 / 0.6));
+  }
+  [data-role-story="joveen"] .ty__row {
+    --k: clamp(0, calc((var(--p) - 0.2 - var(--i) * 0.025) / 0.03), 1);
+    clip-path: inset(-10px calc((1 - var(--k)) * 100%) -10px -10px);
+  }
+  [data-role-story="joveen"] .ty__words text {
+    fill: #2d2c29;
+    font: 500 26px var(--serif);
+  }
+  [data-role-story="joveen"] .ty__words .ty__pc {
+    fill: #a3271f;
+  }
+  [data-role-story="joveen"] .ty__words {
+    opacity: clamp(0, calc((var(--p) - 0.72) / 0.08), 1);
+  }
+  [data-role-story="joveen"] .ty__ring {
+    clip-path: inset(-6px calc((1 - clamp(0, (var(--p) - 0.8) / 0.15, 1)) * 100%) -6px -6px);
+  }
+
+  /* ---- Where the two chapters hold their objects ---- */
+
+  @media (min-width: 1025px) {
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) #what-changed.essay__prose--beside,
+    [data-role-story="joveen"] #what-i-took-with-me.essay__prose--beside {
+      display: grid;
+      grid-column: 1 / 13;
+      grid-template-columns: subgrid;
+      align-content: start;
+    }
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) #what-changed.essay__prose--beside > * {
+      grid-column: 2 / 7;
+    }
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) #what-changed.essay__prose--beside > .jr {
+      grid-row: 1 / span 4;
+      grid-column: 8 / 13;
+      align-self: center;
+    }
+    /* Optegra's figures say it without a paragraph, so they stand under their heading and not across from an empty column. */
+    [data-role-story="optegra"] #what-changed.essay__prose--beside > .jr {
+      grid-row: auto;
+      grid-column: 2 / 9;
+      margin-top: 32px;
+    }
+    [data-role-story="joveen"] #what-i-took-with-me.essay__prose--beside > * {
+      grid-column: 8 / 12;
+    }
+    [data-role-story="joveen"] #what-i-took-with-me.essay__prose--beside > .ty {
+      grid-row: 1 / span 4;
+      grid-column: 1 / 7;
+      align-self: center;
+    }
+  }
+  @media (max-width: 1024.98px) {
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.jr, .ty) {
+      margin-top: 40px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is([data-role-story="joveen"], [data-role-story="optegra"]) :is(.jr__steel, .jr__slide, .dw__cab, .dv__dev, .pf__sheet, .cg__lifted) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* On a phone the cutaway fills the width, its names listed under it. */
+  @media (max-width: 719.98px) {
+    [data-role-story="joveen"] .st__art {
+      width: 165%;
+      max-width: none;
+      margin-left: -7%;
+    }
+  }
+
+  /* The lightbox's films and switch take the site's cobalt ring here as they do on the homepage. */
+  [data-role-story="joveen"] .story-lb :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}

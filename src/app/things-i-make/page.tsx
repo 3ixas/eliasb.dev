@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "../jar.css";
+import "../swing-tags.css";
+import "../wind-up-timer.css";
 import "../archive.css";
 import { WorkArchivePage } from "@/components/site/work-archive-page";
 import { catalogue, projectIndex } from "@/content/projects";

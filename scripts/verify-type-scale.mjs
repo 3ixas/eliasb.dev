@@ -1,7 +1,6 @@
-// Every `font-size` in src/app/*.css must be one the check can vouch for (docs/design/DESIGN.md, "Type"):
-// a type token in tokens.css, a px size of 24 or more, or a clamp() that never goes under 24 px. Text under
-// 24 px stays on the steps, so a clamp() that dips below 24 px would sit between them. Anything else (rem,
-// em, %, a bare vw) fails.
+// Every size in src/app/*.css, in `font-size` or in the `font` shorthand, must be one the check can vouch for
+// (docs/design/DESIGN.md, "Type"). Page text under 24 px is a type token from tokens.css; from 24 px, display type may be
+// a px size or a clamp(). Print on an object may be any size, in the object's own unit. Nothing is under 13 px.
 import { readdirSync, readFileSync } from "node:fs";
 
 const dir = new URL("../src/app/", import.meta.url);
@@ -19,14 +18,15 @@ readFileSync(new URL("tokens.css", dir), "utf8").split("\n").forEach((line, inde
   const [, name, value] = line.match(/^\s*(--type-[\w-]+):\s*([^;]+);/) ?? [];
   if (!name) return;
   typeTokens.add(name);
+  if (/^var\(--type-[\w-]+\)$/.test(value.trim())) return;
   const least = Number(value.trim().match(/^(?:clamp\(\s*)?(\d*\.?\d+)px/)?.[1]);
   if (!(least >= floor)) problems.push(`tokens.css:${index + 1} ${name}: ${value.trim()} is not a px size or clamp() of at least ${floor} px`);
 });
 // The scale's steps, by name (DESIGN.md "Type"). A step added to or taken from tokens.css is added to or taken from this
 // list in the same change, so the count always follows the tokens. Close-out retires the steps only the old surfaces read.
 const scale = [
-  "heading", "opening", "title", "section", "panel", "employer", "figure", "prose", "lede", "lead", "quote",
-  "row", "hello", "name", "link", "body", "ui", "small", "label",
+  "heading", "opening", "title", "section", "panel", "figure", "prose", "takeaway", "aside", "lede", "lead", "quote",
+  "row", "hello", "name", "link", "body", "ui", "note", "small", "label",
 ].map((step) => `--type-${step}`);
 const missing = scale.filter((name) => !typeTokens.has(name));
 const extra = [...typeTokens].filter((name) => !scale.includes(name));
@@ -34,35 +34,34 @@ if (missing.length) problems.push(`tokens.css lacks ${missing.join(", ")}, which
 if (extra.length) problems.push(`tokens.css defines ${extra.join(", ")}, which the scale in verify-type-scale.mjs does not name`);
 
 /**
- * A staff pass is drawn in em of its card's width ÷ 14.5 (pass.css), so it prints the same at any card width. Its em is
- * the card's width ÷ 14.5, its sizes are 1 em or more,
- * its small print is floored at the 13 px floor, and the band's name at 24 px, so it stays large text. Only pass.css may
- * size text this way.
+ * Print on an object is drawn to the object, in its own unit (`--u`, `cqi`, `em` of a card), so it may be any size from the
+ * floor up. These stylesheets draw objects; every other one sets the page, whose text stays on the steps.
  */
-const passSize = /^(calc\(var\(--card\) \/ 14\.5\)|1(\.\d+)?em|max\(13px, 0\.\d+em\)|max\(24px, 1\.\d+em\))$/;
+const objects = new Set([
+  "argus-objects", "flowtime-objects", "jar", "joveen-objects", "lightbox", "optegra-objects", "pass", "plotter", "price-line",
+  "role-story-objects", "scarf", "still-life", "swing-tags", "threshold-objects", "trial-lens", "wind-up-timer",
+].map((name) => `${name}.css`));
+
+/** The least size a value can come to in px, or undefined where it follows a unit this can't resolve. */
+const least = (size) => {
+  const px = size.match(/^(?:(?:clamp|max)\(\s*)?(\d*\.?\d+)px/)?.[1];
+  return px === undefined ? undefined : Number(px);
+};
 
 for (const file of readdirSync(dir).filter((name) => name.endsWith(".css"))) {
   readFileSync(new URL(file, dir), "utf8").split("\n").forEach((line, index) => {
-    const size = line.match(/^\s*font-size:\s*([^;]+);/)?.[1].trim();
-    if (!size) return;
+    // The size in `font-size`, or in the `font` shorthand: what stands before the line height or the face.
+    const size = (line.match(/^\s*font-size:\s*([^;]+);/)?.[1] ?? line.match(/^\s*font:\s*(?:(?:italic|normal|\d{3})\s+)*((?:[\w-]+\((?:[^()]|\([^()]*\))*\)|[\d.]+[a-z%]+))\s*(?:\/|var|[A-Z"'])/)?.[1])?.trim();
+    if (!size || size === "0" || size === "inherit") return;
     const at = `${file}:${index + 1} font-size: ${size}`;
-    if (file === "pass.css" && passSize.test(size)) return;
     const token = size.match(/^var\((--type-[\w-]+)\)$/)?.[1];
     if (token) {
       if (!typeTokens.has(token)) problems.push(`${at} uses ${token}, which is not a type token`);
       return;
     }
-    const px = size.match(/^(\d*\.?\d+)px$/)?.[1];
-    if (px) {
-      if (Number(px) < displayFrom) problems.push(`${at} is under ${displayFrom} px and not a token`);
-      return;
-    }
-    const least = size.match(/^clamp\(\s*(\d*\.?\d+)px\s*,/)?.[1];
-    if (least) {
-      if (Number(least) < displayFrom) problems.push(`${at} can fall under ${displayFrom} px, between the text steps; make it a --type-* token or fluid from the width where it clears ${displayFrom} px`);
-      return;
-    }
-    problems.push(`${at} is not a token, a px size or a clamp() with a px minimum`);
+    const px = least(size);
+    if (px !== undefined && px < floor) problems.push(`${at} can fall under the ${floor} px floor`);
+    else if (!objects.has(file) && !(px >= displayFrom)) problems.push(`${at} is page text off the steps`);
   });
 }
 
@@ -70,4 +69,4 @@ if (problems.length) {
   console.error(`${problems.join("\n")}\nUse a --type-* token from tokens.css.`);
   process.exit(1);
 }
-console.log(`Type scale check passed: every font-size is a type token (${typeTokens.size} type tokens, none under ${floor} px) or a display size of ${displayFrom} px or more.`);
+console.log(`Type scale check passed: every font-size is a type token (${typeTokens.size}, none under ${floor} px), a display size of ${displayFrom} px or more, or print on an object.`);

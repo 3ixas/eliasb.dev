@@ -7,8 +7,8 @@ import { smooth } from "@/components/parts/assembly";
  * year: from 1025 px in the gutter between each picture and its words, tied to the picture's edge with a knot; narrower,
  * down the lane each picture leaves open; and across the top of a busy year's rows, each picture hanging from its own
  * stitch. It inks in as the page is read, down to a line two thirds of the way down the screen: reaching a tag, the tag
- * swings (`data-swung`) and its glow rises (`data-lit`); reaching a project, its knot and stitch and its tile on the tag
- * take its colour (`data-lit`).
+ * swings (`data-swung`) and its glow rises (`data-lit`); reaching a project, its knot and stitch take its
+ * colour (`data-lit`).
  *
  * The course is worked out from offsets, never transforms or the viewport's height, so it comes out the same however
  * often it is drawn, and again whenever the timeline's size changes. With reduced motion the strand is drawn whole and
@@ -48,7 +48,6 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
     const years = [...tl.querySelectorAll(".yr")].map((section) => ({
       head: q<HTMLElement>("[data-yr]", section),
       tag: q<HTMLElement>(".yr__tag", section),
-      tiles: [...section.querySelectorAll<HTMLElement>(".yr__tiles i")],
       entries: [...section.querySelectorAll<HTMLElement>("[data-entry]")],
     }));
 
@@ -65,7 +64,7 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
 
     let length = 1;
     let table: Point[] = [[0, 0]];
-    let knots: { g: SVGGElement; y: number; tile?: HTMLElement; lit: boolean | null }[] = [];
+    let knots: { g: SVGGElement; y: number; lit: boolean | null }[] = [];
     let tags: { head: HTMLElement; y: number; lit: boolean | null }[] = [];
     let built = "";
 
@@ -111,10 +110,15 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
           } else {
             const left = entry.dataset.lane === "l";
             edge = left ? px : px + pw;
-            x = left ? px / 2 : (px + pw + width) / 2;
+            // Down the middle of the lane the picture leaves, or, where it leaves none, the page's own margin beside it.
+            const lane = left ? px : width - px - pw;
+            const off = lane > 0 ? lane / 2 : -10;
+            x = left ? off : width - off;
             bottom = pos(entry)[1] + entry.offsetHeight;
           }
-          nodes.push({ kind: "entry", yi, pi, x, top: py, bottom, knots: [{ pi, key, y: knotY, edge }] });
+          // Where the words stand over the picture, the strand is beside the project from its first word.
+          const top = wide ? py : Math.min(py, pos(q<HTMLElement>(".plate__text", entry))[1]);
+          nodes.push({ kind: "entry", yi, pi, x, top, bottom, knots: [{ pi, key, y: knotY, edge }] });
         });
       });
       if (!nodes.length) return;
@@ -250,7 +254,7 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
               circle.setAttribute("cy", f(k.y));
               circle.setAttribute("r", wide ? "6" : "5.5");
               g.append(line, circle);
-              return { g, y: k.y, tile: years[n.yi].tiles[k.pi], lit: null };
+              return { g, y: k.y, lit: null };
             }),
       );
       ties.replaceChildren(...knots.map(({ g }) => g));
@@ -287,7 +291,6 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
         if (on === knot.lit) continue;
         knot.lit = on;
         knot.g.toggleAttribute("data-lit", on);
-        knot.tile?.toggleAttribute("data-lit", on);
       }
       for (const tag of tags) {
         const on = front >= tag.y;

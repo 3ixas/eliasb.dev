@@ -24,8 +24,28 @@ const movedProjectPaths = [
 // Production never allows eval: scripts/verify-release.mjs checks the header.
 const devScriptEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
 
+// Vercel's toolbar, so comments can be left on a preview by clicking the page. Preview deployments only: production and
+// local builds keep the site's own policy. The sources are the ones Vercel documents for the toolbar.
+const toolbar = process.env.VERCEL_ENV === "preview";
+const onPreview = (sources: string) => (toolbar ? ` ${sources}` : "");
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "object-src 'none'",
+  `script-src 'self' 'unsafe-inline'${devScriptEval}${onPreview("https://vercel.live")}`,
+  `style-src 'self' 'unsafe-inline'${onPreview("https://vercel.live")}`,
+  `img-src 'self' data: blob: https://i.gr-assets.com https://a.ltrbxd.com${onPreview("https://vercel.live https://vercel.com")}`,
+  `font-src 'self' data:${onPreview("https://vercel.live https://assets.vercel.com")}`,
+  `connect-src 'self'${onPreview("https://vercel.live wss://ws-us3.pusher.com")}`,
+  `frame-src ${toolbar ? "https://vercel.live" : "'none'"}`,
+  "media-src 'self'",
+].join("; ");
+
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'${devScriptEval}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.gr-assets.com https://a.ltrbxd.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self';` },
+  { key: "Content-Security-Policy", value: `${contentSecurityPolicy};` },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

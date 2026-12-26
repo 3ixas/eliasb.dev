@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import "../../jar.css";
+import "../../swing-tags.css";
+import "../../wind-up-timer.css";
 import "../../story.css";
 import "../../objects.css";
 import "../../role-story.css";
 import "../../story-finds.css";
 import "../../case-study.css";
+import "../../case-calm.css";
+import "../../threshold-objects.css";
+import "../../flowtime-objects.css";
+import "../../argus-objects.css";
 import { CaseStudyPage } from "@/components/site/case-study";
 import { pageTitle, siteName } from "@/content/site";
 import { projects } from "@/content/projects";
@@ -18,11 +25,7 @@ export function generateStaticParams() {
   return caseStudySlugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudyFor(slug);
   if (!study) return {};
@@ -47,11 +50,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyRoute({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CaseStudyRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const study = caseStudyFor(slug);
   if (!study) notFound();

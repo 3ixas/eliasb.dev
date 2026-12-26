@@ -46,7 +46,8 @@ test.describe("Work archive frame time", () => {
 
   test("the layout test scrolls within twice the homepage's frame time, under 4x CPU slowdown", async ({ page, browserName }, info) => {
     test.skip(browserName !== "chromium" || !/-(390|1440)-light$/.test(info.project.name), "Chromium at 390 and 1440 px");
-    test.slow();
+    // Three pages at 24 px a frame, four times slower than they run: the homepage alone is some 500 frames.
+    test.setTimeout(180_000);
     const figures = {
       "layout test": await frameTimes(page, "/fixtures/work-archive"),
       archive: await frameTimes(page, "/things-i-make"),

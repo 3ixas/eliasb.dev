@@ -36,8 +36,6 @@ export const siteCopy = {
     skip: "Skip to content",
     darkTheme: "Dark theme",
     backToWork: "← Work",
-    /** Shown under the greeting on hover, and said when it is pressed: London's time, as {HH:MM}. */
-    londonTime: (time: string) => `It’s ${time} here in London`,
     /** The header's links, named for the homepage when on it, and for the site on inner routes. */
     linksLabel: "On this page",
     siteLinksLabel: "Site",
@@ -48,14 +46,8 @@ export const siteCopy = {
   newTab: (host: string) => `opens ${host} in a new tab`,
   /** A photo or picture that opens large: the button's name, from the image's description; the open view's name and its button. */
   larger: { name: (description: string) => `${description} (view larger)`, dialog: "Larger view", close: "Close" },
-  /** The header's greeting, by the visitor's own time of day. `hello` is the line before the browser has read it, and without script. The afternoon alone knows the day: Saturday and Sunday are the visitor's own. */
-  greeting: {
-    hello: "Hello",
-    morning: "Kettle’s on.",
-    afternoon: { weekday: "Nearly five?", weekend: "Nowhere to be?" },
-    evening: "Home yet?",
-    late: "Still up?",
-  },
+  /** At the end of every page: London's time, as {HH:MM}. */
+  londonTime: (time: string) => `It’s ${time} here in London`,
 } as const;
 
 export const notFound = {
@@ -73,7 +65,7 @@ export const notFound = {
   tryLines: {
     work: "BNP Paribas, Joveen and Optegra",
     "things-i-make": "Threshold, Argus Risk, Flowtime and more",
-    "how-i-work": "Judgement, depth and range",
+    "how-i-work": "What I’m working towards",
     "off-the-clock": "Training, a book, a film, this week in history",
     "say-hello": "The email, the résumé, GitHub and LinkedIn",
   },
@@ -102,6 +94,18 @@ export const sayHello = {
     { id: "github", label: "GitHub" },
     { id: "linkedin", label: "LinkedIn" },
   ],
+} as const;
+
+/** The visitor's own pass, at the end of the homepage (calm climb). Its counts and New seed are the receipt's words. */
+export const visitorPass = {
+  title: "Visitor",
+  you: "You",
+  /** Which visitor this is, or, when that is not known, what they are doing here. */
+  nth: (ordinal: string) => `The ${ordinal} visitor`,
+  unknown: "Just visiting",
+  dates: (month: string) => `${month} – now`,
+  /** The pass's name for assistive technology: what it prints. */
+  name: (role: string) => `Visitor pass. You. ${role}.`,
 } as const;
 
 /** The archive at /things-i-make. */

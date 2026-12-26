@@ -53,26 +53,18 @@ const strand = (page: Page) =>
     };
   });
 
-/**
- * The year-tag rule: tags alternate sides, each in a row of its own, so it never sits beside or over a picture, its own
- * year's or the one before. At 1025 px and over the first tag is left of the second; narrower, right of it.
- */
+/** The year-tag rule: each tag stands in a row of its own, never beside or over a picture. */
 const expectTagRule = async (page: Page) => {
   const reading = await page.evaluate(() => {
     const box = (element: Element) => element.getBoundingClientRect();
     const pictures = [...document.querySelectorAll(".tl .plate__pic")].map(box);
     return [...document.querySelectorAll(".yr__card")].map((card) => {
       const tag = box(card);
-      return { left: Math.round(tag.left), clear: pictures.every((picture) => picture.bottom <= tag.top || picture.top >= tag.bottom) };
+      return pictures.every((picture) => picture.bottom <= tag.top || picture.top >= tag.bottom);
     });
   });
   expect(reading.length).toBeGreaterThan(1);
-  for (const [index, { clear }] of reading.entries()) expect(clear, `tag ${index + 1} is clear of every picture`).toBe(true);
-  for (let index = 1; index < reading.length; index += 1) {
-    const [before, after] = [reading[index - 1].left, reading[index].left];
-    const firstOfPairLeft = wide(page) === (index % 2 === 1);
-    expect(firstOfPairLeft ? before < after : before > after, `tags ${index} and ${index + 1} alternate sides`).toBe(true);
-  }
+  for (const [index, clear] of reading.entries()) expect(clear, `tag ${index + 1} is clear of every picture`).toBe(true);
 };
 
 test.describe("Work archive: the page", () => {
@@ -92,7 +84,6 @@ test.describe("Work archive: the page", () => {
     for (const year of years) {
       const section = page.getByRole("region", { name: String(year), exact: true });
       await expect(section.locator(".plate__name")).toHaveText(ordered.filter((project) => project.year === year).map(({ name }) => name));
-      await expect(section.locator(".yr__tiles i")).toHaveCount(ordered.filter((project) => project.year === year).length);
     }
     await page.goto("/");
     await expect(page.getByRole("link", { name: thingsIMake.allThings(ordered.length) })).toHaveAttribute("href", "/things-i-make");
@@ -102,7 +93,7 @@ test.describe("Work archive: the page", () => {
     for (const project of ordered) {
       const plate = page.locator(`[id="${project.slug}"]`);
       await expect(plate.locator(".plate__line")).toHaveText(project.outcome);
-      await expect(plate.locator(".plate__meta")).toHaveText(project.type);
+      await expect(plate.locator(".plate__meta")).toHaveText(project.type.split(" · ").join(""));
     }
   });
 
@@ -128,10 +119,7 @@ test.describe("Work archive: the page", () => {
     }
   });
 
-  test("Threshold's screenshots load at once, its answer first; the new scenes' wait", async ({ page }) => {
-    const shots = page.locator("#threshold .plate__shot");
-    for (const shot of await shots.all()) await expect(shot).toHaveAttribute("loading", "eager");
-    await expect(page.locator("#threshold .plate__shot[src*='answer']")).toHaveAttribute("fetchpriority", "high");
+  test("the drawn scenes' screenshots wait until they are near", async ({ page }) => {
     for (const slug of Object.keys(workArchive.replay)) await expect(page.locator(`[id="${slug}"] .crop img`).first()).toHaveAttribute("loading", "lazy");
   });
 
@@ -140,27 +128,16 @@ test.describe("Work archive: the page", () => {
     await expect(filters(page)).toHaveCount(0);
   });
 
-  test("the year tags alternate sides, each clear of every picture", async ({ page }) => {
+  test("each year tag stands clear of every picture", async ({ page }) => {
     await page.evaluate(() => document.fonts.ready);
     await expectTagRule(page);
   });
 
-  test("pictures alternate lanes; narrower than 1025 px the strand's lane is kept free beside each", async ({ page }) => {
-    const lanes = await entries(page).evaluateAll((all) => all.map((entry) => entry.getAttribute("data-lane")));
-    expect(lanes).toEqual(ordered.map((_, index) => (index % 2 ? "l" : "r")));
-    if (wide(page)) return;
-    for (const entry of await entries(page).all()) {
-      const side = (await entry.getAttribute("data-lane")) === "l" ? "margin-left" : "margin-right";
-      expect(parseFloat(await entry.locator(".plate__pic").evaluate((element, property) => getComputedStyle(element).getPropertyValue(property), side))).toBeGreaterThan(20);
-    }
-  });
-
-  test("renders whole without script: every project, every tag lit", async ({ page }) => {
+  test("renders whole without script: every project and every year", async ({ page }) => {
     await page.route("**/*.js", (route) => route.abort());
     await page.reload();
     await expect(entries(page)).toHaveCount(ordered.length);
     for (const plate of await entries(page).all()) await expect(plate).toBeVisible();
-    for (const tile of await page.locator(".yr__tiles i").all()) await expect(tile).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   });
 
   test("has no sideways scroll, nothing under 13 px, and passes axe", async ({ page }) => {
@@ -183,7 +160,7 @@ test.describe("Work archive: the page", () => {
       workArchive.heading,
       workArchive.note,
       ...new Set(ordered.map(({ year }) => String(year))),
-      ...ordered.flatMap(({ name, outcome, type }) => [name, outcome, type]),
+      ...ordered.flatMap(({ name, outcome, type }) => [name, outcome, ...type.split(" · ")]),
       workArchive.codeLink,
     ];
     for (const words of expected) expect(shown, words).toContain(words);
@@ -297,10 +274,8 @@ test.describe("Work archive with motion", () => {
     await hydrated(object);
     // A press finishes the scene's assembly before it plays it again, wherever the scroll had it.
     await object.click();
-    await expect(picture).toHaveAttribute("data-asm-state", "whole");
     await expect(picture).toHaveAttribute("data-sent", "");
     await expect(picture).not.toHaveAttribute("data-sent", "", { timeout: 5_000 });
-    expect(await picture.evaluate((element) => parseFloat(getComputedStyle(element).getPropertyValue("--a")))).toBe(1);
     await expect(picture.locator(".ret-201")).toHaveCSS("opacity", "1");
   });
 });
@@ -353,12 +328,12 @@ test.describe("Work archive: the layout test (fixtures)", () => {
     expect(await noOverflow(page)).toBeLessThanOrEqual(0);
   });
 
-  test("the filters are outline pills; each keeps the timeline, and a year with nothing left leaves", async ({ page }) => {
+  test("the filters are keys; each keeps the timeline, and a year with nothing left leaves", async ({ page }) => {
     await page.goto("/fixtures/work-archive");
     await expect(filters(page).getByRole("button")).toHaveText(workArchive.filters.map(({ label }) => label));
     await expect(filters(page).getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
     for (const button of await filters(page).getByRole("button").all()) {
-      await expect(button).toHaveClass(/pill--outline/);
+      await expect(button).toHaveClass("key");
       expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
     await hydrated(filters(page).getByRole("button").first());

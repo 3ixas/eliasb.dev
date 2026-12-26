@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import "../../plotter.css";
+import "../../lightbox.css";
+import "../../trial-lens.css";
+import "../../price-line.css";
 import "../../pass.css";
 import "../../story.css";
-import "../../simulation.css";
 import "../../objects.css";
 import "../../role-story.css";
+import "../../role-story-objects.css";
+import "../../joveen-objects.css";
+import "../../optegra-objects.css";
 import "../../story-finds.css";
 import { RoleStoryPage } from "@/components/site/role-story";
 import { pageTitle, siteName } from "@/content/site";
@@ -18,11 +24,7 @@ export function generateStaticParams() {
   return roleStorySlugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) return {};
@@ -39,11 +41,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function RoleStoryRoute({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function RoleStoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) notFound();

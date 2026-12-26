@@ -9,6 +9,13 @@ import "./shell.css";
 import "./parts.css";
 import "./ground.css";
 import "./say-hello.css";
+import "./calm.css";
+import "./crafted.css";
+import "./calm-ground.css";
+import "./glance.css";
+import "./ending.css";
+import "./shared.css";
+import { CountVisitor } from "@/components/site/count-visitor";
 
 // Both faces are self-hosted, so no request goes to Google when a visitor loads a page.
 // Passes and panels (docs/design/DESIGN.md "Type"): Newsreader for headings, figures and prose, with its
@@ -34,13 +41,13 @@ const instrumentSans = Instrument_Sans({
 });
 
 // Boot script run synchronously in <head> before paint:
-// - Sets data-script so header links may wait behind Menu on phones (shell.css); without script they show.
+// - Sets data-script so the path and the objects may wait for it (path.css, pass.css); without script they show whole.
 // - Restores remembered theme (elias-theme) and sets data-lights so the theme controller decides when the room changes.
 // - On a fresh visit to the homepage with motion (no hash, no return through history, no scroll), sets data-arrive for
 //   the opening's arrival (opening.css), lifted after 3 s, once everything has played, or at the first key press.
 // - Creates <meta name="theme-color"> matching TOOLBAR_COLOUR (components/site/theme.ts; theme.spec.ts keeps them level)
 //   imperatively rather than in JSX so React does not recreate a hoisted meta whose content script has changed.
-const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#eeede9';document.head.appendChild(m);}catch(_){}`;
+const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';if(location.pathname==='/'&&!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){r.dataset.arrive='pass';const done=()=>{delete r.dataset.arrive;removeEventListener('keydown',done);};setTimeout(done,3000);addEventListener('keydown',done);}const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0d0d0f':'#f7f7f5';document.head.appendChild(m);}catch(_){}`;
 
 /**
  * The document every page is drawn in: the shared stylesheets, the two faces and the theme boot script. The root layout
@@ -48,12 +55,7 @@ const siteBootScript = `try{const r=document.documentElement;r.dataset.script=''
  */
 export function SiteDocument({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-GB"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${instrumentSans.variable}`}
-    >
+    <html lang="en-GB" suppressHydrationWarning data-scroll-behavior="smooth" className={`${newsreader.variable} ${instrumentSans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: siteBootScript }} />
       </head>
@@ -61,6 +63,7 @@ export function SiteDocument({ children }: Readonly<{ children: React.ReactNode 
         {children}
         {/* Field Core Web Vitals from real visitors (Vercel Speed Insights, free tier). No cookies; loads from /_vercel/, after the page. */}
         <SpeedInsights />
+        <CountVisitor />
       </body>
     </html>
   );

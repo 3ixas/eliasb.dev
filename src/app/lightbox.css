@@ -1,0 +1,809 @@
+/*
+ * Calm climb, crafted objects: Joveen's lightbox (src/components/site/lightbox.tsx, its drawn parts in lightbox-parts.tsx
+ * and its films painted in film-ink.ts). Only; elsewhere it is not shown and the baseline is `main`
+ * exactly. Its place on the ground is crafted.css's.
+ *
+ * Everything here is the box whole, lit and still: the assembly engine (lightbox-build.ts) moves the parts with
+ * animations of their own, and no value here changes as the page scrolls. Its sizes are shares of its own width (cqi),
+ * so the films' registers hold at every width; on a phone it stands taller and shows two frames across.
+ */
+
+@layer site {
+  :is(.lb, .lb-defs) {
+    display: none;
+  }
+  .lb-defs {
+    position: absolute;
+  }
+}
+
+@layer calm {
+  .lb-defs {
+    display: block;
+  }
+
+  /* ---- Its place: beside Joveen's words, seven columns wide, with the films running on to the screen's edge ---- */
+
+  body .plate .plate__pic--crafted.plate__pic--joveen {
+    container-type: normal;
+    padding: 0;
+    perspective: none;
+  }
+  body .plate__pic--crafted.plate__pic--joveen > .under {
+    inset: 0;
+  }
+  /* On a tablet it keeps in from the left, so the curls have their room, and never outgrows the screen. */
+  @media (min-width: 721px) and (max-width: 1024px) {
+    body .plate .plate__pic--crafted.plate__pic--joveen {
+      width: min(92%, 92vh);
+      margin-left: auto;
+    }
+  }
+  /* Where the columns are narrowest the words keep clear of the curls. */
+  @media (min-width: 1025px) and (max-width: 1160px) {
+    body .gallery .plate--b .plate__text {
+      padding-right: 52px;
+    }
+  }
+  /* It turns over only once the films have run out of it, and they run in again as it turns back. */
+  body .plate__pic--crafted.plate__pic--joveen {
+    --away: clamp(0, calc(var(--rv, 0) / 0.34), 1);
+    --over: clamp(0, calc((var(--rv, 0) - 0.3) / 0.7), 1);
+  }
+  body .plate__pic--crafted.plate__pic--joveen > .turn__front {
+    cursor: pointer;
+    opacity: clamp(0, calc((0.5 - var(--over)) * 1000), 1);
+    transform: perspective(1800px) rotateY(calc(var(--over) * 180deg));
+  }
+  body .plate__pic--crafted.plate__pic--joveen:not([data-open]) > .turn__front {
+    transform: none;
+    backface-visibility: visible;
+  }
+  body .plate__pic--crafted.plate__pic--joveen > .under {
+    opacity: clamp(0, calc((var(--over) - 0.5) * 1000), 1);
+    transform: perspective(1800px) rotateY(calc((var(--over) - 1) * 180deg));
+  }
+  .plate__pic--joveen[data-open] .lb__run {
+    translate: calc(var(--away) * 150vw);
+  }
+  .plate__pic--joveen[data-open] .lb__curl {
+    scale: calc(1 - clamp(0, calc(var(--rv, 0) / 0.1), 1)) 1;
+  }
+  /* Pressed, the box itself turns over; its button is the same press for the keyboard, ringed round the box. */
+  body .plate__pic--crafted.plate__pic--joveen > .handle:is([aria-expanded]) {
+    inset: 0;
+    left: 0 !important;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    transform: none;
+    pointer-events: none;
+  }
+  body .plate__pic--crafted.plate__pic--joveen > .handle::before,
+  body .plate__pic--crafted.plate__pic--joveen > .handle::after {
+    display: none;
+  }
+
+  /* ---- The box ---- */
+
+  .lb {
+    /* Its frame's three thin lengths, and the deeper one at its foot that carries the switch. */
+    --rail: 3.5cqi;
+    --foot: 5.7cqi;
+    --high: 73cqi;
+    /* A film's frame, the film's height (its picture, and a band of holes and print either side), and where each lies. */
+    --f: 25cqi;
+    --tall: calc(var(--f) * 0.8604);
+    --film-0: 9.2cqi;
+    --film-1: 37.4cqi;
+    --register: 46cqi;
+    /* Where the films go round, and how big the curl is at rest. */
+    --line: -0.4cqi;
+    --curl: 8.4cqi;
+    /* Out: too little light to see, and enough that its layers are kept ready. */
+    --unlit: 0.003;
+    /* The room round a film on its canvas, for its shadow. */
+    --room: 8px;
+    /* Brushed aluminium, by the light it gets: mid-grey on the pale ground, dark on the dark one. */
+    --alu-a: light-dark(#e6e8ea, #4b4b53);
+    --alu-b: light-dark(#c3c6ca, #303037);
+    --alu-c: light-dark(#a9acb1, #26262c);
+    --alu-d: light-dark(#8d9095, #1c1c21);
+    --alu-e: light-dark(#63666c, #0f0f12);
+    position: relative;
+    display: block;
+    aspect-ratio: 100 / 73;
+    container-type: inline-size;
+  }
+  .lb :is(span, i, svg) {
+    display: block;
+  }
+  .lb--front {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lb__box {
+    position: absolute;
+    inset: 0;
+  }
+  .lb__box > i {
+    position: absolute;
+  }
+  /* Its near side, just showing under the frame, and two rubber feet. */
+  .lb__side {
+    inset: auto 0.3cqi -1.3cqi;
+    height: 4cqi;
+    border-radius: 0 0 7px 7px;
+    background: linear-gradient(light-dark(#7a7d83, #141417) 62%, light-dark(#4b4e53, #08080a));
+  }
+  .lb__foot {
+    bottom: -2.2cqi;
+    width: 7cqi;
+    height: 2cqi;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(#202024, #050506);
+  }
+  .lb__foot--a {
+    left: 6cqi;
+  }
+  .lb__foot--b {
+    right: 6cqi;
+  }
+  /* Four lengths of one extrusion, mitred at the corners: a lit outer edge, a brushed face, a groove, and the lip that
+   holds the glass. Each takes the light from the upper left its own way. */
+  .lb__rail {
+    --way: to bottom;
+    --face: var(--alu-b);
+    background: linear-gradient(
+      var(--way),
+      var(--edge, var(--alu-a)) 0 1px,
+      var(--alu-a) 3px,
+      var(--face) 22%,
+      var(--face) 68%,
+      var(--alu-d) 73%,
+      var(--alu-e) 76%,
+      var(--alu-a) 79%,
+      var(--alu-c) 90%,
+      var(--alu-e)
+    );
+  }
+  .lb__rail svg {
+    position: absolute;
+    inset: 0;
+    opacity: light-dark(0.3, 0.45);
+    opacity: 0.32;
+  }
+  .lb__rail--top,
+  .lb__rail--foot {
+    right: 0;
+    left: 0;
+  }
+  .lb__rail--top {
+    top: 0;
+    height: var(--rail);
+    border-radius: 7px 7px 0 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--rail)) 100%, var(--rail) 100%);
+  }
+  .lb__rail--foot {
+    --way: to top;
+    --edge: var(--alu-e);
+    --face: var(--alu-c);
+    bottom: 0;
+    height: var(--foot);
+    border-radius: 0 0 7px 7px;
+    clip-path: polygon(var(--rail) 0, calc(100% - var(--rail)) 0, 100% 100%, 0 100%);
+  }
+  .lb__rail--left,
+  .lb__rail--right {
+    top: 0;
+    bottom: 0;
+    width: var(--rail);
+  }
+  .lb__rail--left {
+    --way: to right;
+    left: 0;
+    border-radius: 7px 0 0 7px;
+    clip-path: polygon(0 0, 100% var(--rail), 100% calc(100% - var(--foot)), 0 100%);
+  }
+  .lb__rail--right {
+    --way: to left;
+    --edge: var(--alu-e);
+    --face: var(--alu-c);
+    right: 0;
+    border-radius: 0 7px 7px 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 calc(100% - var(--foot)), 0 var(--rail));
+  }
+  .lb__bevel {
+    inset: 0;
+    border-radius: 7px;
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.3)),
+      inset 1px 0 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.14)),
+      inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  }
+
+  /* ---- Its light: the glass, the bloom on the frame and the light on the ground, each painted once ---- */
+
+  .lb__cast {
+    position: absolute;
+    inset: 3% 0.5% -1%;
+    border-radius: 10px;
+    box-shadow:
+      1.5px 5px 5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.6)),
+      8px 20px 26px light-dark(rgb(30 22 8 / 0.24), rgb(0 0 0 / 0.7)),
+      14px 40px 60px light-dark(rgb(30 22 8 / 0.14), rgb(0 0 0 / 0.5));
+  }
+  .lb__lamp {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .lb[data-dark] [data-lamp] {
+    opacity: var(--unlit);
+  }
+  .lb__glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow:
+      0 0 9px light-dark(rgb(255 255 255 / 0.9), rgb(246 249 255 / 0.42)),
+      0 3px 34px 2px light-dark(rgb(255 255 255 / 0.8), rgb(226 237 255 / 0.26)),
+      0 12px 100px 10px light-dark(rgb(255 255 255 / 0.75), rgb(206 223 255 / 0.15)),
+      0 30px 230px 30px light-dark(rgb(255 255 255 / 0.4), rgb(190 211 255 / 0.085));
+  }
+  .lb__glass {
+    position: absolute;
+    inset: var(--rail) var(--rail) var(--foot);
+    border-radius: 2px;
+    background: linear-gradient(170deg, light-dark(#b4b8b6, #45484b), light-dark(#c2c6c3, #52565a) 60%, light-dark(#b0b4b1, #3f4245));
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+  /* The tube behind the opal: its ends strike first. */
+  .lb__ends {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(34% 46% at 2% 50%, rgb(255 246 232 / 0.95), rgb(255 238 214 / 0.35) 48%, transparent),
+      radial-gradient(34% 46% at 98% 50%, rgb(255 246 232 / 0.95), rgb(255 238 214 / 0.35) 48%, transparent);
+    opacity: var(--unlit);
+  }
+  .lb__opal {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: radial-gradient(78% 86% at 50% 47%, #fff, #fcfdfc 52%, #eef1f0 84%, #dfe4e4);
+    /* Spilling over the lip on to the frame. */
+    box-shadow:
+      0 0 5px rgb(255 255 255 / 0.9),
+      0 0 2cqi light-dark(rgb(255 255 255 / 0.7), rgb(236 243 255 / 0.55)),
+      0 0 5cqi light-dark(rgb(255 255 255 / 0.3), rgb(226 236 255 / 0.26));
+  }
+  /* The glass: ruled faintly for lining film up, under the frame's own shadow. */
+  .lb__rules {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgb(70 110 135 / 0.14) 0 1px, transparent 1px 4.4cqi) 1.1cqi 0,
+      repeating-linear-gradient(rgb(70 110 135 / 0.14) 0 1px, transparent 1px 4.4cqi) 0 1.1cqi;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 1px 0 3px rgb(0 0 0 / 0.14);
+  }
+  .lb__word {
+    position: absolute;
+    left: 2cqi;
+    width: 90px;
+    height: 34px;
+    overflow: visible;
+  }
+  .lb__word--0 {
+    top: calc(var(--film-0) - var(--rail) - 36px);
+  }
+  .lb__word--1 {
+    top: calc(var(--film-1) - var(--rail) - 36px);
+  }
+
+  /* ---- The cord: out of the top edge and away past the screen's, above the films ---- */
+
+  .lb__cord {
+    position: absolute;
+    top: -50px;
+    left: calc(100% - 92px);
+    width: 2400px;
+    height: 60px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .lb__cord path {
+    fill: none;
+  }
+  .lb__cord-run {
+    stroke: light-dark(#2a2a2f, #232329);
+    stroke-width: 6;
+  }
+  .lb__cord-shade {
+    stroke: rgb(0 0 0 / 0.16);
+    stroke-width: 7;
+  }
+  .lb__cord-light {
+    stroke: rgb(255 255 255 / 0.3);
+    stroke-width: 1.2;
+  }
+  .lb__cord-boot {
+    fill: light-dark(#1d1d21, #18181c);
+  }
+
+  /* Off the screen means off the glass: a scrollbar's room kept where no bar is drawn would stop the films short of it. The
+   homepage is always longer than the screen and opens nothing over itself, so it has none to keep (shell.css). */
+  html:has([data-home]) {
+    scrollbar-gutter: auto;
+  }
+
+  /* ---- The films: from the screen's edge, over the glass, round into a curl past the box's other edge ---- */
+
+  /* Open to the right as far as any screen goes (the section clips it there), shut where the films go round. */
+  .lb__win {
+    position: absolute;
+    top: -40px;
+    bottom: -60px;
+    left: var(--line);
+    width: 100vw;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .lb__pane {
+    position: absolute;
+    inset: var(--rail) var(--rail) var(--foot);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .lb__run {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: calc(var(--tall) + var(--room) * 2);
+  }
+  .lb__run[data-k="0"] {
+    top: calc(var(--film-0) - var(--room) + var(--from, 40px));
+  }
+  .lb__run[data-k="1"] {
+    top: calc(var(--film-1) - var(--room) + var(--from, 40px));
+  }
+  .lb__pane .lb__run {
+    --from: calc(-1 * var(--rail));
+  }
+  :is(.lb__film, .lb__fall) {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+  /* Off the box a film hangs over the ground, so its shadow falls lower and softer there. */
+  .lb__fall {
+    inset-block: var(--room);
+    translate: 4px 15px;
+    background: light-dark(rgb(40 30 14 / 0.32), rgb(0 0 0 / 0.62));
+    filter: blur(9px);
+  }
+  /* Where the films and the pencil lie is worked out at the box's own size; until then they are not on it. */
+  :root[data-script] .lb:not([data-laid]) :is(.lb__film, .lb__fall, .lb__pencil) {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lb :is(.lb__film, .lb__fall, .lb__run, .lb__curl, .lb__glow, .lb__opal, .lb__ends, [data-lamp]) {
+      will-change: transform, opacity;
+    }
+  }
+  /* The curl: as much film as has gone round into it. */
+  .lb__curl {
+    position: absolute;
+    left: calc(var(--line) + 1.5cqi - var(--curl));
+    width: var(--curl);
+    height: calc(var(--tall) * 1.11);
+    transform-origin: 100% 50%;
+    pointer-events: none;
+  }
+  .lb__curl[data-k="0"] {
+    top: calc(var(--film-0) - var(--tall) * 0.035);
+  }
+  .lb__curl[data-k="1"] {
+    top: calc(var(--film-1) - var(--tall) * 0.035);
+  }
+  .lb__curl > div {
+    position: absolute;
+    inset: 0;
+    transform-origin: 100% 50%;
+  }
+  .lb__curl > div::before {
+    content: "";
+    position: absolute;
+    inset: 5% 8% 4% 4%;
+    border-radius: 8px;
+    box-shadow: 4px 14px 16px 3px light-dark(rgb(40 30 14 / 0.4), rgb(0 0 0 / 0.75));
+  }
+  .lb__coil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---- The grease pencil: a ring round the sixth frame, and the tape on the film it writes on ---- */
+
+  .lb__pencil {
+    position: absolute;
+    top: var(--room);
+    width: 0;
+    height: var(--tall);
+  }
+  .lb__pencil :is(div, svg) {
+    position: absolute;
+  }
+  .lb__half {
+    top: calc(var(--tall) / 2 - var(--f) * 0.6);
+    width: calc(var(--f) * 0.72);
+    height: calc(var(--f) * 1.2);
+    overflow: hidden;
+  }
+  .lb__half--near {
+    left: -0.4px;
+  }
+  .lb__half--far {
+    right: 0;
+  }
+  /* Half a plane turning about the ring's middle, and the ring turned back as far, so it is uncovered where it stands. */
+  .lb__sweep {
+    top: calc(var(--f) * -0.3);
+    width: calc(var(--f) * 0.9);
+    height: calc(var(--f) * 1.8);
+    overflow: hidden;
+    transform: rotate(180deg);
+  }
+  .lb__half--near .lb__sweep {
+    right: 100%;
+    transform-origin: 100% 50%;
+  }
+  .lb__half--far .lb__sweep {
+    left: 100%;
+    transform-origin: 0 50%;
+  }
+  .lb__still {
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(-180deg);
+  }
+  .lb__half--near .lb__still {
+    left: 100%;
+  }
+  .lb__half--far .lb__still {
+    left: 0;
+  }
+  .lb__still svg {
+    left: calc(var(--f) * -0.6857);
+    top: calc(var(--f) * -0.5143);
+    width: calc(var(--f) * 1.3714);
+    height: calc(var(--f) * 1.0286);
+  }
+  .lb__tab {
+    top: calc(100% - 9px);
+    left: calc(var(--f) * -0.16);
+    width: 176px;
+    height: 40px;
+    rotate: -1.6deg;
+  }
+  .lb__tab svg {
+    inset: 0;
+    width: 176px;
+    height: 40px;
+  }
+  .lb__tab > div {
+    inset: 0;
+    overflow: hidden;
+  }
+  .lb__write > div {
+    inset: 0;
+  }
+
+  /* ---- The hand: the films pulled, the light switched ---- */
+
+  /* Where the sixth frame is in register; only measured. */
+  .lb__gate {
+    position: absolute;
+    top: var(--film-0);
+    left: calc(var(--register) - var(--f) / 2);
+    width: var(--f);
+    height: var(--tall);
+    visibility: hidden;
+  }
+  .lb__grip {
+    position: absolute;
+    top: var(--film-0);
+    left: -7cqi;
+    width: 110vw;
+    height: calc(var(--film-1) - var(--film-0) + var(--tall));
+    cursor: grab;
+    touch-action: pan-y;
+    outline: none;
+  }
+  .lb__grip[data-held] {
+    cursor: grabbing;
+  }
+  /* Ringed round the whole glass they cross, clear of every word on it; on white, so black by night too. */
+  .lb__grip:focus-visible::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--rail) - var(--film-0) + 4px);
+    left: calc(var(--rail) + 7cqi + 4px);
+    width: calc(100cqi - var(--rail) * 2 - 8px);
+    height: calc(var(--high) - var(--rail) - var(--foot) - 8px);
+    border-radius: 2px;
+    --ring: var(--ring-on-paper);
+    outline: 2px solid var(--ring);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  }
+  .lb__switch {
+    position: absolute;
+    right: calc(var(--rail) - 4px);
+    bottom: calc(var(--foot) / 2 - 22px);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 72px;
+    height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .lb__switch:focus-visible {
+    outline: none;
+  }
+  .lb__switch:focus-visible .lb__rocker {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* A neon beside it, in a drilled hole. */
+  .lb__neon {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #8a7350, #4a3517 60%);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+  }
+  .lb__neon span {
+    height: 100%;
+  }
+  .lb__neon [data-part] {
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff3d0, #ffb13b 45%, #d9720e);
+    box-shadow: 0 0 7px 2px rgb(255 168 58 / 0.65);
+  }
+  /* The rocker, in its bezel: pressed in at one end, standing proud at the other. */
+  .lb__rocker {
+    width: 44px;
+    height: 23px;
+    padding: 2.5px;
+    border-radius: 4px;
+    background: linear-gradient(#050506, #2b2b30);
+    box-shadow:
+      0 1px 0 light-dark(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.16)),
+      0 0 0 0.5px #000;
+  }
+  .lb__rocker i {
+    position: relative;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #0b0b0d, #19191c 48%, #46464e 52%, #2d2d33 88%, #6a6a73);
+  }
+  .lb[data-dark] .lb__rocker i {
+    background: linear-gradient(90deg, #6a6a73, #2d2d33 12%, #46464e 48%, #19191c 52%, #0b0b0d);
+  }
+  /* The two marks moulded in it: a bar and a ring. */
+  .lb__rocker i::before,
+  .lb__rocker i::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .lb__rocker i::before {
+    left: 25%;
+    width: 1.5px;
+    height: 8px;
+    background: #e9e9ec;
+  }
+  .lb__rocker i::after {
+    left: 75%;
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid #e9e9ec;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 720px) {
+    .lb {
+      --rail: 4.2cqi;
+      --foot: 11cqi;
+      --high: 124.5cqi;
+      --f: 42cqi;
+      --film-0: 14.6cqi;
+      --film-1: 62.4cqi;
+      --register: 49cqi;
+      --line: 0cqi;
+      --curl: 6.8cqi;
+      aspect-ratio: 100 / 124.5;
+    }
+    .lb__cord {
+      left: calc(100% - 74px);
+    }
+  }
+
+  /* ---- The back: its plate off, the lamp and three trays inside ---- */
+
+  /* Turned over, its feet point at you. */
+  .lb--back .lb__foot {
+    display: none;
+  }
+}
+
+@layer site {
+  /* Lying on its glass, its light still gets out all round. */
+  .plate__pic--joveen[data-unlit] .lb--back .lb__glow {
+    display: none;
+  }
+}
+
+@layer calm {
+  /* White enamel inside, deep in its frame, and as bright as its lamp makes it. */
+  .lb__inside {
+    position: absolute;
+    inset: var(--rail) var(--rail) var(--foot);
+    overflow: hidden;
+    background: radial-gradient(90% 46% at 50% 17%, rgb(255 255 255 / 0.95), transparent), linear-gradient(light-dark(#e9ecee, #c3c9cf), light-dark(#b9bec3, #7d838a));
+  }
+  .plate__pic--joveen[data-unlit] .lb__inside {
+    background: linear-gradient(light-dark(#b9bdc1, #5f646a), light-dark(#989da2, #43474c));
+  }
+  /* The frame's own shadow, over everything in it. */
+  .lb__inside::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.6),
+      inset 0 9px 12px -4px rgb(0 0 0 / 0.5),
+      inset 8px 0 11px -5px rgb(0 0 0 / 0.42),
+      inset -5px 0 9px -5px rgb(0 0 0 / 0.3);
+  }
+  .lb__inside > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 1.6cqi 2.2cqi 1.8cqi;
+  }
+  /* Words are printed labels, stuck on. */
+  :is(.lb__title, .lb__label) {
+    margin: 0;
+    padding: 0.28em 0.6em 0.32em;
+    border-radius: 2px;
+    background: linear-gradient(#fbf9f2, #efece1);
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.25),
+      0 1px 2px rgb(0 0 0 / 0.35);
+    color: #1a1a1f;
+    line-height: 1.2;
+  }
+  .lb__title {
+    align-self: flex-start;
+    font-family: var(--serif);
+    font-size: clamp(16px, 3cqi, 22px);
+  }
+  .lb__label {
+    position: relative;
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-family: var(--sans);
+    font-size: clamp(13px, 2.1cqi, 15px);
+    font-weight: 500;
+  }
+  .lb__lamp-tube {
+    flex: none;
+    width: 100%;
+    overflow: visible;
+  }
+  .lb__tube-glow {
+    fill: #fff;
+    filter: blur(9px);
+  }
+  .plate__pic--joveen[data-unlit] .lb__tube-glow {
+    display: none;
+  }
+  .plate__pic--joveen[data-unlit] .lb__tube {
+    filter: brightness(0.78);
+  }
+  /* A tray: folded steel, dark inside, its near lip bright, screwed to the box at either end. */
+  .lb__tray {
+    position: relative;
+    display: grid;
+    grid-template-columns: max(24%, 10.9em) minmax(0, 1fr);
+    gap: 1.6cqi;
+    align-items: center;
+    padding: 1cqi 2.4cqi 1.6cqi 2.4cqi;
+    font-size: clamp(13px, 2.1cqi, 15px);
+    border-radius: 3px;
+    background:
+      linear-gradient(#f4f5f6, #a9adb2 45%, #6d7177) 0 100% / 100% 0.75cqi no-repeat,
+      linear-gradient(#17181b, #2b2d32 30%, #33363c);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.55),
+      inset 0 2px 5px rgb(0 0 0 / 0.75),
+      0 1.1cqi 1.4cqi -0.4cqi rgb(0 0 0 / 0.42);
+  }
+  .lb__tray::before,
+  .lb__tray::after {
+    content: "";
+    position: absolute;
+    top: 1.1cqi;
+    left: 0.7cqi;
+    width: 1.15cqi;
+    height: 1.15cqi;
+    border-radius: 50%;
+    background: linear-gradient(115deg, transparent 44%, #3c3f44 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #fff, #9da1a7);
+  }
+  .lb__tray::after {
+    right: 0.7cqi;
+    left: auto;
+  }
+  .lb__tray > svg {
+    width: 100%;
+    overflow: visible;
+  }
+  /* A request, from the page down to its row. */
+  :is(.lb__request, .lb__request-shade) {
+    fill: none;
+    stroke: #e5401b;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .lb__request-shade {
+    stroke: rgb(0 0 0 / 0.4);
+    translate: 2px 2px;
+  }
+  .lb__request--label {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .lb__request--label {
+      display: block;
+    }
+    .lb__inside > div {
+      padding: 7px 8px 8px;
+    }
+    .lb__tray {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+      padding: 5px 12px 8px;
+    }
+    .lb__label {
+      padding-block: 0.16em 0.2em;
+      font-size: var(--type-label);
+    }
+    /* Lower over its socket, clear of the label. */
+    .lb__lifted {
+      translate: 0 14px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* A picture, and its words are ink on white glass: it keeps its own colours, its rings' too. */
+    :is(.lb--front, .lb--back) {
+      forced-color-adjust: none;
+    }
+  }
+}

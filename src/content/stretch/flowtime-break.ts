@@ -34,3 +34,6 @@ export const pomodoro = { focus: 25, rest: 5 } as const;
 
 /** The slider, in whole minutes: a short sitting to an hour and a half, starting well past where a Pomodoro stops. */
 export const focusRange = { min: 5, max: 90, start: 45 } as const;
+
+/** The one session the homepage's timer starts on and its back draws (D7): illustrative minutes. */
+export const pictureSession = 38;

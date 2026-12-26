@@ -12,13 +12,12 @@ export function generateStaticParams() {
   return roleStorySlugs.map((slug) => ({ slug }));
 }
 
-/** A Role story's card: its employer's field and ink, its pass hanging at the left, the employer and role at the right. */
+/** A Role story's card: its pass hanging at the left, the employer and role at the right. */
 export default async function RoleStoryImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const story = roleStoryFor(slug);
   if (!story) notFound();
   return innerCard({
-    ...story.panel,
     object: await hangingPass(slug, -2),
     name: story.employer,
     // A long employer breaks over three lines in the column's measure.

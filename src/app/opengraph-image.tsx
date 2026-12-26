@@ -28,8 +28,6 @@ for (const run of opening.headlineRuns) {
  */
 export default async function OpenGraphImage() {
   return shareCard({
-    field: sharePage.field,
-    ink: sharePage.ink,
     children: (
       <>
         {await hangingPass("bnp-paribas", 590)}
