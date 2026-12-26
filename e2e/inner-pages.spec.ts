@@ -71,7 +71,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
 
     await page.goto("/nothing-here");
     await expect(page.locator(".not-found")).toHaveCSS("display", "grid");
-    await expect(page.locator(".visitor")).toHaveCSS("display", "flex");
+    await expect(page.locator(".visitor")).toHaveCSS("position", "relative");
   });
 
   test("client navigation loads target route styles and keeps cascade intact", async ({ page }) => {

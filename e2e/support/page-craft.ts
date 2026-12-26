@@ -37,7 +37,7 @@ const frames = [
   [".crop, .crop__in", "an enlarged piece of a page on the archive, cut to its own edges"],
   [".field", "a framed picture on a long-form page"],
   [".lb__pane", "the lightbox's glass: the films are lit only where they pass over it"],
-  [".pass__card, .visitor__face", "a pass holds its photo and light inside its card"],
+  [".pass__card", "a pass holds its photo and light inside its card"],
   [".next-panel", "the next page's panel holds its colour inside its corners"],
   [".story-open__meta, .dot-line", "a line of parts hides the dot that would start a line"],
 ] as const;

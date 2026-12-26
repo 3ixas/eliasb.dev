@@ -33,7 +33,7 @@ The one real, drawn thing that stands for a subject, whole on the page with its 
 _Avoid_: Handle, icon, badge, illustration
 
 **Drawn back**:
-What an **Object** or a pass shows when turned over: a drawing of what is under the subject, or the result behind the result. The **Staff pass**'s back has a hole punched per month of the role; the 404's **Visitor pass**'s back lists the homepage's five sections.
+What an **Object** or a pass shows when turned over: a drawing of what is under the subject, or the result behind the result. The **Staff pass**'s back has a hole punched per month of the role; the visitors' passes have one, for this month.
 _Avoid_: Underside, tooltip, popover, hidden content (nothing a visitor needs is only there)
 
 **Find**:
@@ -93,11 +93,11 @@ The first section after the opening: a staggered gallery of three **Objects**, B
 _Avoid_: Experience, CV, calling Elias's own projects "Work"
 
 **Staff pass**:
-A laminated ID card on a woven two-ply lanyard from a metal clip (DESIGN.md "The staff pass"). Its front prints the employer's band in its **Employer colour**, Elias's portrait with his name, role and dates, and the status: "Valid · present" with a hologram on the current pass, "Returned" in greyscale on a past one. Who and when, never results ([#493](https://github.com/3ixas/eliasb.dev/issues/493)). Its **Drawn back** has a hole punched per month of the role. It hangs in the homepage's opening (the current BNP Paribas pass) and beside each **Role story**'s title. It is a button: a tap, click or key press turns it over, a hold moves it on its spring, pulling it down switches the theme, and pulled further it comes off its clip and can be carried. In 3D where the browser can draw it and motion is on; otherwise the flat pass, the same print and back, which stays in the page as its name and fallback. **Print** on a pass follows the 13 px floor. It shares its input and spring module with the **Visitor pass**.
+A laminated ID card on a woven two-ply lanyard from a metal clip (DESIGN.md "The staff pass"). Its front prints the employer's band in its **Employer colour**, Elias's portrait with his name, role and dates, and the status: "Valid · present" with a hologram on the current pass, "Returned" in greyscale on a past one. Who and when, never results ([#493](https://github.com/3ixas/eliasb.dev/issues/493)). Its **Drawn back** has a hole punched per month of the role. It hangs in the homepage's opening (the current BNP Paribas pass) and beside each **Role story**'s title. It is a button: a tap, click or key press turns it over, a hold moves it on its spring, pulling it down switches the theme, and pulled further it comes off its clip and can be carried. In 3D where the browser can draw it and motion is on; otherwise the flat pass, the same print and back, which stays in the page as its name and fallback. **Print** on a pass follows the 13 px floor. The visitors' passes are the same card, printed for a visitor.
 _Avoid_: Badge, "Expired" (it can read as "let go"), employer logos, results on a pass
 
 **Visitor pass**:
-The 404's object: a pass on a lanyard that prints "Visitor", a grey silhouette, the address asked for, struck through, and "Not on file". It is handled like the **Staff pass** (it turns, swings and tugs, on the same module) and its **Drawn back** lists the homepage's five sections as links. Without script it is a still picture with no address.
+The 404's object: the **Staff pass** itself, on the same stock as the **Visitor's own pass**, printed "Visitor" with a silhouette, the address asked for, struck through, and "Not on file". Without script it prints no address.
 _Avoid_: Error card, Staff pass (it is no employer's)
 
 **Print**:

@@ -225,18 +225,41 @@ function paintWords(context: CanvasRenderingContext2D, card: HTMLElement, box: D
     context.fillStyle = computed.color;
     if ("letterSpacing" in context) context.letterSpacing = computed.letterSpacing === "normal" ? "0px" : computed.letterSpacing;
     const text = node.textContent ?? "";
+    const struck = computed.textDecorationLine.includes("line-through");
+    const size = parseFloat(computed.fontSize);
     for (const match of text.matchAll(/\S+/g)) {
       range.setStart(node, match.index);
       range.setEnd(node, match.index + match[0].length);
-      const rect = range.getClientRects()[0];
-      if (!rect || !rect.width) continue;
-      const middle = rect.top + rect.height / 2;
-      if (clip && (middle < clip.top || middle > clip.bottom)) continue;
-      const metrics = context.measureText(match[0]);
-      context.fillText(match[0], rect.left - box.left, rect.bottom - box.top - metrics.fontBoundingBoxDescent, rect.width);
+      const rects = [...range.getClientRects()].filter(({ width }) => width);
+      const lines = rects.length > 1 ? brokenLines(range, node, match.index, match[0]) : rects.map((rect) => ({ text: match[0], rect }));
+      for (const { text: line, rect } of lines) {
+        const middle = rect.top + rect.height / 2;
+        if (clip && (middle < clip.top || middle > clip.bottom)) continue;
+        const metrics = context.measureText(line);
+        const [left, baseline] = [rect.left - box.left, rect.bottom - box.top - metrics.fontBoundingBoxDescent];
+        context.fillText(line, left, baseline, rect.width);
+        if (struck) context.fillRect(left, baseline - size * 0.27, rect.width, Math.max(1, size * 0.06));
+      }
     }
   }
   context.restore();
+}
+
+/** A word too long for its line (the address on the 404's pass), as the browser broke it: each line's letters and box. */
+function brokenLines(range: Range, node: Node, start: number, word: string) {
+  const lines: { text: string; rect: DOMRect }[] = [];
+  let at = start;
+  for (const letter of word) {
+    range.setStart(node, at);
+    range.setEnd(node, (at += letter.length));
+    const rect = range.getBoundingClientRect();
+    const line = lines.at(-1);
+    if (line && Math.abs(line.rect.top - rect.top) < rect.height / 2) {
+      line.text += letter;
+      line.rect = new DOMRect(line.rect.left, line.rect.top, rect.right - line.rect.left, line.rect.height);
+    } else lines.push({ text: letter, rect });
+  }
+  return lines;
 }
 
 /** The nearest box between the text and the card that hides what overflows it (the band's two-line clamp). */
