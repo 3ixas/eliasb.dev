@@ -126,4 +126,28 @@ The result, round 3 with those two changes, has not been judged as a whole.
 
 **What still separates it from the best, both judges**: six rows laid out alike; "Where I'm headed" and Optegra are the weakest stretches (Codex); the section icons and the film are from other families (Gemini; Elias asked for the icons). The scarf and the pair of passes are what a visitor would tell a friend about.
 
-Allowance spent: 10 of 14 judge sessions, 2 of them kept to confirm.
+Elias on this version (26 Dec, 14:44), on his own devices: "Feel is good, joveen wording is good, cuts are fine, overall it's nice continue with the hill climb & the github contributions on mobile looks quite empty".
+
+### Round 5: the scarf's words beside it on a phone, and projects in pairs on a laptop
+
+On a phone the year's total, the day touched and what he's building now stand down the right of the scarf, which is a seventh larger, and touching a day says what it was (before, it was hidden). On a laptop Joveen and Optegra, and Argus Risk and Flowtime, stood side by side with their words under them. "In the past year" is said once, by the heading.
+
+| best | round 4's result | round 5 |
+| --- | --- | --- |
+| Codex, phone / laptop | 8.7 / 9.1 | 8.9 / 8.7 |
+| Gemini, phone / laptop | 8.2 / 8.7 | 8.5 / 8.2 |
+
+**Kept on the phone, withdrawn on the laptop**, by both judges: two detailed objects side by side compete.
+
+### Confirmation, with "Where I'm headed" in one band on a laptop
+
+| best | round 4's result | this |
+| --- | --- | --- |
+| Codex, phone / laptop | 8.6 / 8.9 | 8.8 / 8.8 |
+| Gemini, phone / laptop | 8.4 / 8.7 | 8.7 / 8.8 |
+
+The phone is confirmed. The band split the judges and is withdrawn. Both found the day's bare number unclear, so it now says "contribution"; that has not been judged.
+
+**Where it stands**: calm is met on Codex's scores (9.1 and up) and just short on Gemini's (8.3 to 8.7); memorable is met; `best` is 8.7 to 9.1 against a target of 9.3. The last three laptop layouts tried were withdrawn, so layout has stopped paying. What both now ask for is evidence: the opening's five short columns made three beats, and (Codex, both times) one specific thing he personally changed for each job, with its consequence.
+
+Allowance spent: 14 of 14 judge sessions.

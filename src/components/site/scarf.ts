@@ -1,6 +1,7 @@
 import { assemble } from "@/components/parts/assembly-engine";
 import { formatContributionDate } from "@/components/site/contribution-calendar-model";
 import { makeScarf, type Scarf, type Stand } from "@/components/site/scarf-ink";
+import { offTheClock } from "@/content/stretch/off-the-clock";
 import { counted, dayAt, middle, newest, reach, stepped, type Lie, type Year } from "@/components/site/scarf-state";
 
 /*
@@ -23,6 +24,7 @@ const HOLD = { ms: 220, px: 8 } as const;
 /** How much of a frame the making takes: idle time up to this, and this when it is about to be seen. */
 const SLICE_MS = { idle: 5, soon: 10 } as const;
 
+const units = offTheClock.github.unit;
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 /** Says something new in the words' own text node: a node taken out and put in restyles the page, and this runs as it scrolls. */
@@ -32,10 +34,10 @@ const write = (element: HTMLElement, words: string) => {
 };
 
 /** What the scarf is given of the page: its stretch of it, what stands in it, the ground, and where the words say a day. */
-export type ScarfParts = { row: HTMLElement; stage: HTMLElement; ground: HTMLElement; hit: HTMLElement; total: HTMLElement; day: HTMLElement; swatch: HTMLElement; count: HTMLElement; date: HTMLElement };
+export type ScarfParts = { row: HTMLElement; stage: HTMLElement; ground: HTMLElement; hit: HTMLElement; total: HTMLElement; day: HTMLElement; swatch: HTMLElement; count: HTMLElement; unit: HTMLElement; date: HTMLElement };
 
 /** Lays the year on its ground; returns how to take it away. */
-export function layScarf(year: Year, { row, stage, ground, hit, total, day, swatch, count, date }: ScarfParts) {
+export function layScarf(year: Year, { row, stage, ground, hit, total, day, swatch, count, unit, date }: ScarfParts) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const months = [...ground.querySelectorAll<HTMLElement>("[data-week]")];
   const today = year.days.length - 1;
@@ -75,6 +77,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     said = at;
     const { count: many, date: on, level } = year.days[at];
     write(count, grouped(many));
+    write(unit, many === 1 ? units.one : units.many);
     write(date, formatContributionDate(on, { month: drawnLie.across ? "long" : "short" }));
     if (showing !== level) scarf.swatches.forEach((one, n) => (one.style.display = n === level ? "" : "none"));
     showing = level;

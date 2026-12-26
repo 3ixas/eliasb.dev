@@ -68,8 +68,9 @@ export const offTheClock = {
     heading: "GitHub, the past year",
     sourceName: "GitHub",
     contributions: (count: string) => `${count} contributions in the past year`,
-    /** The same line in its two parts, for where the heading over it has already said the second. */
-    contributed: ["contributions", "in the past year"],
+    /** The same line's parts: what is counted, and over what, which the heading over it may have said. */
+    unit: { one: "contribution", many: "contributions" },
+    over: "in the past year",
     /** The grid is one named picture (S6). */
     name: (count: string) => `GitHub contributions over the past year: ${count}.`,
   },

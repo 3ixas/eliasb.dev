@@ -44,6 +44,7 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
               day: part("day"),
               swatch: part("swatch"),
               count: part("count"),
+              unit: part("unit"),
               date: part("date"),
             });
           }),
@@ -68,8 +69,8 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
               <p className="scarf__total" data-long={words.total.length > 5 ? "" : undefined}>
                 <span className="sr-only">{copy.contributions(words.total)}</span>
                 <span aria-hidden="true">
-                  <span className="scarf__number">{words.total}</span> {copy.contributed[0]}
-                  <span className="scarf__over"> {copy.contributed[1]}</span>
+                  <span className="scarf__number">{words.total}</span> {copy.unit.many}
+                  <span className="scarf__over"> {copy.over}</span>
                 </span>
               </p>
               {stale}
@@ -99,6 +100,7 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
             <div className="scarf__day">
               <span className="scarf__swatch" />
               <span className="scarf__count" />
+              <span className="scarf__unit" />
               <span className="scarf__date" />
             </div>
           </div>
