@@ -184,7 +184,7 @@ export function PlotterSheet({
       moving = requestAnimationFrame(step);
     };
 
-    const done = () => {
+    const done = (told = true) => {
       plotting = 0;
       paper.removeAttribute("data-plotting");
       table.removeAttribute("aria-busy");
@@ -192,9 +192,11 @@ export function PlotterSheet({
       show(latest.current.scale, true);
       setSheet(latest.current);
       lift();
-      say();
+      if (told) say();
     };
-    const again = () => {
+    /** `told` is off for a run nobody asked for: a screen reader is not interrupted with its result. */
+    const again = (told = true) => {
+      paper.removeAttribute("data-awaits");
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(moving);
       moving = 0;
@@ -202,7 +204,7 @@ export function PlotterSheet({
       latest.current = runAgain(openTo(latest.current, aim.current));
       shown = aim.current;
       lifting++;
-      if (stillness()) return done();
+      if (stillness()) return done(told);
       // The last run's figures leave the readout while the new one is plotted; its own print when it is down.
       paper.setAttribute("data-plotting", "");
       table.setAttribute("aria-busy", "true");
@@ -241,11 +243,24 @@ export function PlotterSheet({
         rail.style.opacity = pen.style.opacity = String((1 - off) * (1 - Math.max(gone, pose.priced)));
         if (pose.ends) paintEnds(ends, plot.reading.bands, pose.ends);
         if (gone < 1) plotting = requestAnimationFrame(tick);
-        else done();
+        else done(told);
       };
       plotting = requestAnimationFrame(tick);
     };
-    engine?.register(again);
+    engine?.register(() => again());
+    // Until the sheet is seen it is blank paper; then its run is plotted, once. Already on screen, it is left whole.
+    const sight = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        sight.disconnect();
+        if (paper.hasAttribute("data-awaits")) again(false);
+      },
+      { threshold: 0.6 },
+    );
+    if (engine?.onSight && !stillness() && paper.getBoundingClientRect().top > window.innerHeight * 0.8) {
+      paper.setAttribute("data-awaits", "");
+      sight.observe(paper);
+    }
 
     const laid = still
       ? null
@@ -270,6 +285,8 @@ export function PlotterSheet({
       cancelAnimationFrame(moving);
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(saying);
+      sight.disconnect();
+      paper.removeAttribute("data-awaits");
       resized.disconnect();
       relit.disconnect();
       engine?.register(null);

@@ -16,14 +16,18 @@ export const opening = () => (first ??= simulate(SIM.seed, MOST));
 
 type Stats = ReturnType<typeof statsOf>;
 /** Where Run again finds the engine: the canvas registers its run, the button calls it. */
-type Engine = { register: (again: (() => void) | null) => void; again: () => void };
+type Engine = {
+  register: (again: (() => void) | null) => void;
+  again: () => void;
+  /** The first run is plotted as the sheet is first seen, in place, rather than being there already. */ onSight: boolean;
+};
 export const EngineContext = createContext<Engine | null>(null);
 
 /**
  * BNP Paribas's picture's engine (DESIGN.md "Pictures"; Take D 4): its canvas and readout in the picture, and Run again
  * beside it, share one run through this provider, so the plate's words stay the server's.
  */
-export function BnpEngine({ children }: { children: ReactNode }) {
+export function BnpEngine({ children, onSight = false }: { children: ReactNode; onSight?: boolean }) {
   const [engine] = useState<Engine>(() => {
     let run: (() => void) | null = null;
     return {
@@ -31,6 +35,7 @@ export function BnpEngine({ children }: { children: ReactNode }) {
         run = again;
       },
       again: () => run?.(),
+      onSight,
     };
   });
   return <EngineContext value={engine}>{children}</EngineContext>;

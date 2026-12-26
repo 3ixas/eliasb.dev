@@ -41,7 +41,7 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
         <main id="main-content" tabIndex={-1}>
           <Opening />
           <Line told={!shelf} />
-          {shelf ? <ShelfWork /> : <Work joveen={pageLoad} />}
+          {shelf ? <ShelfWork /> : <Work joveen={pageLoad} onSight />}
           {shelf ? <ShelfThings /> : <ThingsIMake />}
           <Headed />
           <CalmOffTheClock year={year} />
@@ -58,7 +58,7 @@ const steps = pathCopy.beats.slice(0, 3);
 /** Joveen's result as the path's rows say it: page load, which is what its film shows. */
 const pageLoad = pathLines.find((line) => line.row.title === passRecords.joveen.short)?.row.text;
 
-/** The path on one screen: the line, three steps along it where `told`, and what he does now. */
+/** The path on one screen: the line and what he does now; where `told`, three steps along it lead up to that in one row. */
 function Line({ told }: { told: boolean }) {
   const { heading, bank, own } = pathCopy.now;
   return (

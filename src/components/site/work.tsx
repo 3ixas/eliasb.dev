@@ -61,9 +61,9 @@ export function Result({ slug, at, said = homeGlance.results[slug] }: { slug: ke
 
 /* ---- BNP Paribas ---- */
 
-function BnpPlate() {
+function BnpPlate({ onSight }: { onSight?: boolean }) {
   return (
-    <BnpEngine>
+    <BnpEngine onSight={onSight}>
       <article className="plate plate--a" id={bnp.slug}>
         {/* The papers' grain and shading. */}
         <PlotterDefs />
@@ -157,14 +157,14 @@ function OptegraPlate() {
  * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
  * drawn backs load after the page is up (drawn.tsx).
  */
-export function Work({ joveen }: { joveen?: string }) {
+export function Work({ joveen, onSight }: { joveen?: string; /** BNP Paribas's sheet is plotted as it is first seen. */ onSight?: boolean }) {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
         <SectionHeading id="work-heading" mark={sectionMarks.work}>
           {workPictures.heading}
         </SectionHeading>
-        <BnpPlate />
+        <BnpPlate onSight={onSight} />
         <JoveenPlate result={joveen} />
         <OptegraPlate />
       </div>
