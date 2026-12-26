@@ -15,15 +15,24 @@ const TILT = 10;
 type GroupFrame = { x: number; y: number; w: number; h: number };
 type TransitionSample = { duration: number; start: GroupFrame; mid: GroupFrame; end: GroupFrame };
 
-/** The screenshot is working, and the page has come to rest: the site scrolls smoothly, so a scroll to a screenshot far down takes a moment. */
+/**
+ * The screenshot is working and has come to rest: the site scrolls smoothly, and the print it lies on glides home after the
+ * scroll. Playwright scrolls a thing that is still moving to somewhere else and tries again, which would count as the page moving.
+ */
 async function waitForHydration(locator: Locator) {
   await expect.poll(() => locator.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
   await expect
     .poll(() =>
-      locator.page().evaluate(async () => {
-        const before = window.scrollY;
+      locator.evaluate(async (element) => {
+        const place = () => {
+          const { x, y } = element.getBoundingClientRect();
+          return `${window.scrollY} ${x} ${y}`;
+        };
+        const before = place();
         await new Promise((resolve) => setTimeout(resolve, 100));
-        return window.scrollY === before;
+        // A slow runner may not have drawn in that time.
+        for (let frame = 0; frame < 3; frame++) await new Promise((resolve) => requestAnimationFrame(resolve));
+        return place() === before;
       }),
     )
     .toBe(true);
@@ -366,10 +375,14 @@ test.describe("Touch pinch, pan and double tap on a phone", () => {
 
     // Double tap near the right edge zooms to that point with a 220 ms FLIP animation.
     const rightSpot = { x: Math.round(fitted.width * 0.85), y: Math.round(fitted.height * 0.5) };
-    await image.tap({ position: rightSpot });
-    await image.tap({ position: rightSpot });
-
-    await expect(stage).toHaveAttribute("data-zoomed", "");
+    // A slow runner can put the two taps too far apart to be one double tap; they are then made again.
+    await expect(async () => {
+      if ((await stage.getAttribute("data-zoomed")) === null) {
+        await image.tap({ position: rightSpot });
+        await image.tap({ position: rightSpot });
+      }
+      await expect(stage).toHaveAttribute("data-zoomed", "", { timeout: 1000 });
+    }).toPass();
     await expect.poll(async () => (await image.boundingBox())!.width).toBeGreaterThanOrEqual(fitted.width * 2 - 1);
 
     // The stage scrolled right to keep the tapped right side under the finger, while the page behind never moved.
