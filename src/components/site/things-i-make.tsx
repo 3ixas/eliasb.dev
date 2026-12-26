@@ -22,7 +22,7 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** A row's line: the shorter one the homepage gives a project, else its own outcome. */
 const rowOutcomes: Readonly<Partial<Record<string, string>>> = thingsIMake.rowOutcomes;
-const rowLine = (project: Project) => rowOutcomes[project.slug] ?? project.outcome;
+export const rowLine = (project: Project) => rowOutcomes[project.slug] ?? project.outcome;
 
 const project = (slug: string) => projects.find((entry) => entry.slug === slug)!;
 
@@ -56,7 +56,7 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
 /** Where a plate's next part comes in its words' order: after the line, and the type when it shows. */
 export const after = ({ meta }: PlateShow, at: number) => (meta ? at + 1 : at);
 
-function CaseStudyLink({ project: entry, at }: { project: Project; at: number }) {
+export function CaseStudyLink({ project: entry, at }: { project: Project; at: number }) {
   const transition = projectPanelTransition(entry.slug);
   return (
     <Link className="plate__link" href={entry.links.caseStudy!} style={order(at)} transitionTypes={transition && titleLinkTypes(transition.name)}>

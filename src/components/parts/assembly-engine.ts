@@ -11,6 +11,8 @@
  * Keyboard focus inside the object brings it whole, on top of the scroll's animations, until focus leaves; so does a hand
  * on it, through `hold`.
  *
+ * Inside `[data-rest]` an object stays whole, as with reduced motion: it is a page that keeps its objects still.
+ *
  * An object to convert: put `data-engine` on its picture, so ScrollAssembly leaves it alone, `data-part` on each moving
  * part, and call `assemble` with its tracks (wind-up-timer-build.ts is the first).
  */
@@ -90,6 +92,8 @@ function keyframes({ keys }: Track): Keyframe[] {
  */
 export function assemble(row: HTMLElement, { tracks, range, paint, exact = false }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const rests = row.closest("[data-rest]") !== null;
+  const still = () => rests || reduced.matches;
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
   const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: typeof track.part === "string" ? [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] : track.part }));
   let parts = cast(tracks);
@@ -126,9 +130,9 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
         animation.currentTime = asked * SPAN;
       });
   };
-  const repaint = () => paint?.(reduced.matches || holds.length ? 1 : shown);
+  const repaint = () => paint?.(still() || holds.length ? 1 : shown);
   const tell = () => {
-    if (!reduced.matches) settled?.(shown);
+    if (!still()) settled?.(shown);
   };
   /** Straight to where the scroll says. */
   const catchUp = () => {
@@ -182,7 +186,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
     running = [];
     riding = [];
     flatten();
-    if (reduced.matches || aside) return repaint();
+    if (still() || aside) return repaint();
     at = range();
     if (!near && !holds.length) return catchUp();
     look();
@@ -203,7 +207,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
    * taken away a few at a time, in what each frame has left over.
    */
   const layAside = () => {
-    if (typeof requestIdleCallback !== "function" || reduced.matches || aside || holds.length) return lay();
+    if (typeof requestIdleCallback !== "function" || still() || aside || holds.length) return lay();
     const mine = ++turn;
     const old = [...running.map(({ animation }) => animation), ...riding];
     running = [];
@@ -228,7 +232,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
 
   // Focus: one more animation over each part, from wherever the scroll has it to its own style, and back when it leaves.
   const hold = () => {
-    if (reduced.matches || holds.length) return;
+    if (still() || holds.length) return;
     holds = parts
       .filter(({ track }) => !track.rides)
       .flatMap(({ track, elements }) => {
@@ -257,7 +261,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
   const onFocusOut = () => requestAnimationFrame(letGo);
 
   const onScroll = () => {
-    if (near && !aside && !reduced.matches) follow(follower);
+    if (near && !aside && !still()) follow(follower);
   };
 
   // The row's own size sets the range, so a changed width, a turned phone or late faces lay the build again.

@@ -45,7 +45,7 @@ function Words({ label, name, href, line, stale }: { label: ReactNode; name: str
   );
 }
 
-function Book({ reading, now }: { reading: ReadingSignal; now: Date }) {
+export function Book({ reading, now }: { reading: ReadingSignal; now: Date }) {
   const { book, href } = reading;
   const { label, fallback, sourceName, coverAlt } = copy.reading;
   if (!book) {
@@ -65,7 +65,7 @@ function Book({ reading, now }: { reading: ReadingSignal; now: Date }) {
   );
 }
 
-function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
+export function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
   const { film } = signal;
   const { label, fallback, sourceName, posterAlt } = copy.watched;
   if (!film) {

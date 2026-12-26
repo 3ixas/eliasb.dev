@@ -21,7 +21,7 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const { bnp, joveen, optegra } = workPictures;
 
 /** The screenshots a picture shows: its Role story's own, with their descriptions. */
-function screens(slug: RoleStorySlug) {
+export function screens(slug: RoleStorySlug) {
   const figure = roleStories[slug].figures?.["the-role"];
   return figure?.kind === "screens" ? figure.images : [];
 }
@@ -42,7 +42,7 @@ function Head({ slug }: { slug: RoleStorySlug }) {
   );
 }
 
-function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
+export function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
   return (
     <Link className="plate__link" href={`/work/${slug}`} style={at === undefined ? undefined : order(at)} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
       {storyLink(passRecords[slug].short)}
@@ -51,7 +51,7 @@ function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
 }
 
 /** What a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
-function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
+export function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
   return (
     <p className="plate__result" style={order(at)}>
       {homeGlance.results[slug]}
@@ -61,7 +61,7 @@ function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: numbe
 
 /* ---- BNP Paribas ---- */
 
-function BnpPlate() {
+export function BnpPlate() {
   return (
     <BnpEngine>
       <article className="plate plate--a" id={bnp.slug}>
@@ -96,7 +96,7 @@ function BnpPlate() {
 
 /* ---- Joveen ---- */
 
-function JoveenPlate() {
+export function JoveenPlate() {
   const [desktop] = screens(joveen.slug);
   const { filmstrip } = joveen;
   return (
@@ -127,7 +127,7 @@ export const lensRates = {
   after: { rate: optegra.vitals.rate.after, words: `${optegra.vitals.after.name} ${optegra.vitals.after.value}` },
 };
 
-function OptegraPlate() {
+export function OptegraPlate() {
   const [home] = screens(optegra.slug);
   const { vitals } = optegra;
   return (
