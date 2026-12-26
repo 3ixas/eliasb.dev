@@ -311,6 +311,10 @@
   & .scarf__beside {
     visibility: hidden;
   }
+  /* The heading over it says it. */
+  & .scarf__over {
+    display: none;
+  }
 }
 
 @keyframes calm-arrive {
@@ -383,14 +387,6 @@
     & .headed__parts {
       gap: 26px;
     }
-    /* The whole year in about one screen. */
-    & .scarf__stage {
-      --b: 10.5px;
-      padding-top: var(--subject-gap);
-    }
-    & .scarf__ground {
-      margin-bottom: calc(9 * var(--b));
-    }
     & .still--line {
       --u: calc((100vw - 2 * var(--gutter) - 32px) / 440);
       grid-template-columns: repeat(3, auto);
@@ -406,6 +402,74 @@
     & .still--line [data-item="ticket"] > .still__words {
       grid-row: 3;
       margin-top: 14px;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  :root[data-script] :is([data-calm="2"], [data-calm="3"]) #off-the-clock:not([data-scarf="none"]) {
+    /* The whole year in about one screen, down the left, and what is said of it down the right. */
+    & .scarf__stage {
+      --b: 12px;
+      --cloth: calc(48px + 7 * var(--b));
+      display: grid;
+      grid-template: auto 1fr auto auto / var(--cloth) minmax(0, 1fr);
+      column-gap: 32px;
+      padding: var(--subject-gap) var(--gutter) 0;
+    }
+    & .scarf__words {
+      grid-area: 1 / 2;
+      margin: 0;
+    }
+    /* Over the needle's end. */
+    & .scarf__making {
+      grid-area: 3 / 2;
+      margin: 0 0 calc(5 * var(--b));
+    }
+    & .scarf__number {
+      display: block;
+      margin-bottom: 4px;
+      font-size: clamp(46px, 14.4vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    & .scarf__ground {
+      grid-area: 1 / 1 / 4 / 2;
+      margin: calc(3.2 * var(--b)) 0 0 calc(48px + 3.5 * var(--b));
+    }
+    & .scarf__stage::after {
+      grid-area: 4 / 1;
+      height: calc(9 * var(--b));
+      content: "";
+    }
+    /* The day touched, or today, between the two. */
+    & .scarf__ground > .scarf__beside {
+      top: calc(16.5 * var(--b));
+      left: calc(3.5 * var(--b) + 32px);
+      height: auto;
+    }
+    & .scarf__day {
+      position: static;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 8px;
+      width: calc(100cqw - 2 * var(--gutter) - var(--cloth) - 32px);
+    }
+    & .scarf__swatch {
+      grid-row: 1 / 3;
+      width: 56px;
+      height: 56px;
+      margin: 0 4px 0 -6px;
+    }
+    & .scarf__date {
+      white-space: normal;
+    }
+    & .scarf__count {
+      align-self: end;
+      font-size: 28px;
+    }
+    & .scarf[data-drawn] .scarf__beside {
+      visibility: visible;
     }
   }
 }
@@ -571,6 +635,40 @@ body:has([data-calm="2"]) {
     --stands-at: 23%;
     --answers-at: 58%;
     --answers-wide: 42%;
+  }
+}
+/* Each section opens on one thing across the page, then lays two side by side with their words under them, as large as they were:
+   from the width at which Argus Risk's three tags still hang in one row (swing-tags.css). */
+@media (min-width: 1280px) {
+  [data-calm="2"] .gallery > .frame {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+    & > .things__all {
+      justify-self: start;
+    }
+    & > :is(.plate--b, .plate--c, .plate--e, .plate--f) {
+      display: grid;
+      grid-column: auto;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 44px;
+      margin-bottom: 0 !important;
+
+      & .plate__pic {
+        grid-area: 1 / 1;
+        align-self: end;
+      }
+      & .plate__text {
+        grid-area: 2 / 1;
+        align-self: start;
+      }
+    }
   }
 }
 [data-calm="2"] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {

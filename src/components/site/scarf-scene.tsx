@@ -68,7 +68,8 @@ export function ScarfScene({ year, activity, words, stale, children }: { year: P
               <p className="scarf__total" data-long={words.total.length > 5 ? "" : undefined}>
                 <span className="sr-only">{copy.contributions(words.total)}</span>
                 <span aria-hidden="true">
-                  <span className="scarf__number">{words.total}</span> {copy.contributions("").trim()}
+                  <span className="scarf__number">{words.total}</span> {copy.contributed[0]}
+                  <span className="scarf__over"> {copy.contributed[1]}</span>
                 </span>
               </p>
               {stale}
