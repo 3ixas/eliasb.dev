@@ -1,0 +1,650 @@
+/*
+ * The three calmer homepages (components/site/calm/calm-homepage.tsx; docs/review/2026-12-26-calmer/CLIMB.md), each on its
+ * own page and nowhere else. It stands outside every layer, so it has the last word over the homepage's own sheets. The
+ * objects keep their drawing: only their size, their room and their place change.
+ */
+
+/* ======== 1: the homepage, turned down ======== */
+
+/* The path without its floating pictures, in fewer screens. */
+[data-calm="1"] .path__figures {
+  display: none;
+}
+[data-calm="1"] .path__captions b {
+  max-width: 11em;
+  font-size: clamp(26px, 3.1vw, 44px);
+}
+[data-calm="1"] .headed__lead {
+  font-size: clamp(24px, 2.6vw, 38px);
+}
+[data-calm="1"] .section-heading {
+  font-size: clamp(26px, 3vw, 42px);
+}
+
+/* The objects at about three quarters, with half the hold. */
+[data-calm="1"] .plate--a .plate__pic--bnp {
+  --sheet-w: min(calc((100% - 264px) / 12 * 6 + 120px), 74vh);
+}
+[data-calm="1"] :is(.plate--b, .plate--c) .plate__pic {
+  width: 76%;
+}
+[data-calm="1"] .plate--b .plate__pic {
+  justify-self: end;
+}
+[data-calm="1"] .plate--d .plate__pic--threshold {
+  --u: min(1.85px, 0.22vh);
+}
+[data-calm="1"] .plate--e .plate__pic {
+  width: 78%;
+  justify-self: end;
+}
+[data-calm="1"] .plate--f .plate__pic--flowtime {
+  --u: min(0.84px, 0.1vh);
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-calm="1"] .path {
+    height: 600svh;
+  }
+  [data-calm="1"] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {
+    --room: 44vh;
+  }
+}
+[data-calm="1"] .scarf__number {
+  font-size: clamp(56px, 5vw, 76px);
+}
+
+@media (max-width: 1024px) {
+  [data-calm="1"] :is(.plate--b, .plate--c, .plate--e) .plate__pic {
+    justify-self: start;
+  }
+}
+@media (max-width: 720px) {
+  [data-calm="1"] .plate--a .plate__pic--bnp {
+    --sheet-w: 80%;
+  }
+  [data-calm="1"] .plate--a :is(.turn__front, .under, .handle, .sheet__again) {
+    right: auto;
+    left: 0 !important;
+  }
+  [data-calm="1"] :is(.plate--b, .plate--c, .plate--e) .plate__pic {
+    width: 78%;
+  }
+  [data-calm="1"] .plate--d .plate__pic--threshold {
+    --u: min(1.25px, 0.33vw, 0.19vh);
+  }
+  [data-calm="1"] .plate--f .plate__pic--flowtime {
+    --u: min(0.56px, 0.145vw, 0.09vh);
+    --stands-at: 32%;
+  }
+  [data-calm="1"] .scarf__stage {
+    --b: min(21px, calc((100cqw - 180px) / 9));
+  }
+  [data-calm="1"] .still {
+    --stack-u: calc(0.6 * var(--u));
+  }
+}
+
+/* ======== 2 and 3: every object whole and still, one thing at a time ======== */
+
+:is([data-calm="2"], [data-calm="3"]) {
+  --section-gap: clamp(112px, 11vw, 160px);
+  --subject-gap: clamp(88px, 8vw, 120px);
+
+  /* One soft arrival, the same for each object, and only where the browser can play it without script. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(.gallery .plate__pic, .still--line, .scarf__ground, .line__now) {
+        animation: calm-arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
+  & .section-heading {
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+  /* As it stands over the path on the homepage (path.css). */
+  & .opening {
+    min-height: min(80svh, 760px);
+    margin-top: -69px;
+    padding-top: 69px;
+  }
+  & .opening__text {
+    align-self: start;
+    margin-top: calc(17svh - 69px);
+  }
+  & .plate {
+    margin-block: 0 var(--subject-gap) !important;
+  }
+  & .gallery .plate:last-child,
+  & .things .plate--f {
+    margin-bottom: 0 !important;
+  }
+
+  & .things__rows {
+    margin-top: clamp(56px, 6vw, 88px);
+  }
+
+  /* ---- The line ---- */
+  & .line {
+    --path-green: light-dark(#008152, #3ecf8e);
+    --path-brown: light-dark(#a05a26, #dfa068);
+    --path-soft: light-dark(#5c5d5f, #a3a39f);
+    display: grid;
+    gap: clamp(36px, 4vw, 56px);
+    padding-top: clamp(24px, 5vw, 72px);
+  }
+  & .line__drawing {
+    position: relative;
+    height: clamp(230px, 24vw, 330px);
+  }
+  & .line__drawing canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--sans);
+  }
+  & .line .path__mark {
+    transition: opacity 0.5s ease;
+  }
+  & .line__steps {
+    display: grid;
+    gap: 24px 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .line__steps li {
+    font: 400 var(--type-prose) / 1.4 var(--serif);
+  }
+  & .line__steps b {
+    display: block;
+    color: var(--ink);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  & .line__steps span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 17px;
+    text-wrap: pretty;
+  }
+  & .line__now {
+    display: grid;
+    gap: 28px 48px;
+  }
+  & .line__now h2 {
+    margin: 0;
+    font: 400 clamp(24px, 2.4vw, 34px) / 1.15 var(--serif);
+    letter-spacing: -0.012em;
+  }
+  & .line__now h3 {
+    margin: 0 0 6px;
+    color: var(--path-green);
+    font: 400 21px/1.25 var(--serif);
+  }
+  & .line__now div:last-child h3 {
+    color: var(--path-brown);
+  }
+  & .line__now p {
+    max-width: 26em;
+    margin: 0;
+    font: 400 var(--type-prose) / 1.45 var(--serif);
+    text-wrap: pretty;
+  }
+
+  /* The film is cut just past the light table's edge, and nothing trails across the page. */
+  & .gallery .lb__cord {
+    display: none;
+  }
+  & .gallery .lb__win {
+    width: calc(100% - var(--line) + 10px);
+  }
+  & .gallery .lb__win:has(.lb__tape) {
+    width: calc(100% - var(--line) + 60px);
+  }
+
+  /* ---- Where I'm headed: words ---- */
+  & .headed {
+    margin-top: 0;
+  }
+  & .headed__stage {
+    display: block;
+    padding: var(--section-gap) 0 0;
+  }
+  & .headed__stage > .frame {
+    display: block;
+    padding-block: 0;
+  }
+  & .headed__lead {
+    max-width: 20em;
+    margin: 0;
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.2;
+  }
+  & .headed__towards {
+    margin-top: 40px;
+  }
+  & .headed__strand {
+    width: 44px;
+    height: 2px;
+    margin-bottom: 14px;
+  }
+  & .headed__strand::after {
+    content: none;
+  }
+  & .headed__parts > li {
+    max-width: 22em;
+  }
+  & .headed__parts p {
+    font-size: var(--type-prose);
+    line-height: 1.4;
+  }
+
+  /* ---- Off the clock: three things on one line, then the year ---- */
+  & #off-the-clock {
+    scroll-margin-top: 0;
+    padding-top: var(--section-gap);
+  }
+  & .still--line {
+    --u: 0.92px;
+    --lean-print: -3deg;
+    --lean-ticket: 4deg;
+    display: grid;
+    grid-template-columns: repeat(3, auto) 1fr;
+    column-gap: 72px;
+    align-items: end;
+    padding-top: 24px;
+  }
+  & .still--line :is(.still__thing, .still__shade, .still__words) {
+    position: static;
+    margin: 0;
+  }
+  & .still--line .still__thing {
+    inset: auto;
+    position: relative;
+    grid-row: 1;
+  }
+  & .still--line::after {
+    content: none;
+  }
+  & .still--line .still__shade {
+    grid-row: 1;
+    justify-self: start;
+    width: 100%;
+    margin-bottom: calc(-16 * var(--u));
+    contain: inline-size;
+    opacity: 0.8;
+  }
+  & .still--line .still__words {
+    grid-row: 2;
+    align-self: start;
+    width: calc(190 * var(--u));
+    margin-top: 28px;
+  }
+  & .still--line [data-item="print"] > * {
+    grid-column: 1;
+  }
+  & .still--line [data-item="book"] > * {
+    grid-column: 2;
+  }
+  & .still--line [data-item="ticket"] > * {
+    grid-column: 3;
+  }
+
+  & .scarf:not(.scarf--none) {
+    height: auto;
+  }
+  & .scarf__total {
+    margin-top: 6px;
+    font-size: 20px;
+  }
+  & .scarf__number {
+    display: inline;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  & .scarf__beside {
+    visibility: hidden;
+  }
+}
+
+@keyframes calm-arrive {
+  from {
+    opacity: 0.15;
+    translate: 0 18px;
+  }
+}
+
+@media (min-width: 721px) {
+  :is([data-calm="2"], [data-calm="3"]) {
+    & .line__steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    & .line__now {
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 32px;
+    }
+    & .headed__parts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    /* On the three columns of the words above. */
+    & .still--line {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 48px;
+      justify-items: start;
+    }
+    & .still--line .still__shade {
+      width: calc(215 * var(--u));
+    }
+  }
+}
+@media (min-width: 1000px) {
+  :is([data-calm="2"], [data-calm="3"]) {
+    & .scarf__stage {
+      --b: min(17px, calc(100cqw / 76));
+      --top: var(--subject-gap);
+      --middle: calc(var(--subject-gap) + 13 * var(--b) + 56px);
+      position: relative;
+      height: calc(var(--subject-gap) + 23 * var(--b) + 96px);
+    }
+    & .scarf__ground {
+      left: calc(max(var(--gutter), (100cqw - var(--frame)) / 2) + 48px + 3.1 * var(--b));
+    }
+    & .scarf__making {
+      position: absolute;
+      top: var(--top);
+      right: 0;
+    }
+  }
+}
+@media (min-width: 721px) and (max-width: 999.98px) {
+  :is([data-calm="2"], [data-calm="3"]) .scarf__stage {
+    --b: 16px;
+  }
+}
+@media (max-width: 720px) {
+  :is([data-calm="2"], [data-calm="3"]) {
+    & .opening {
+      min-height: 0;
+      padding-bottom: 48px;
+    }
+    & .opening__text {
+      margin-top: 0;
+    }
+    & .line__drawing {
+      height: 250px;
+    }
+    & .headed__parts {
+      gap: 26px;
+    }
+    /* The whole year in about one screen. */
+    & .scarf__stage {
+      --b: 10.5px;
+      padding-top: var(--subject-gap);
+    }
+    & .scarf__ground {
+      margin-bottom: calc(9 * var(--b));
+    }
+    & .still--line {
+      --u: calc((100vw - 2 * var(--gutter) - 32px) / 440);
+      grid-template-columns: repeat(3, auto);
+      column-gap: 16px;
+      justify-content: start;
+    }
+    & .still--line .still__words {
+      grid-column: 1 / -1 !important;
+      contain: inline-size;
+      width: auto;
+      margin-top: 22px;
+    }
+    & .still--line [data-item="ticket"] > .still__words {
+      grid-row: 3;
+      margin-top: 14px;
+    }
+  }
+}
+
+/* ======== 2: words at the left, the object at the right, the same way every time ======== */
+
+@media (min-width: 1025px) {
+  [data-calm="2"] .gallery .plate {
+    align-items: center;
+
+    & .plate__text {
+      grid-column: 1 / 5;
+      grid-row: 1;
+      align-self: center;
+      padding: 0;
+    }
+    & .plate__pic {
+      grid-column: 6 / 12;
+      grid-row: 1;
+      align-self: center;
+      width: auto;
+      margin: 0 !important;
+    }
+  }
+  [data-calm="2"] .gallery .plate__line {
+    font-size: 20px;
+  }
+  [data-calm="2"] .plate--a {
+    & .plate__text {
+      display: flex;
+      flex-direction: column;
+    }
+    & .plate__pic--bnp {
+      --sheet-w: 100%;
+    }
+  }
+  [data-calm="2"] .plate--d .plate__pic--threshold {
+    --u: 1.5px;
+    --stands-at: 14%;
+    --answers-at: 53%;
+    --answers-rest: center;
+
+    & .ja__type {
+      padding-inline: 6px;
+    }
+  }
+  [data-calm="2"] .plate--f .plate__pic--flowtime {
+    --u: 0.68px;
+    --stands-at: 23%;
+    --answers-at: 58%;
+    --answers-wide: 42%;
+  }
+}
+[data-calm="2"] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {
+  --room: 0px;
+}
+@media (max-width: 1024px) {
+  [data-calm="2"] .gallery .plate .plate__pic {
+    width: min(68%, 460px);
+  }
+  [data-calm="2"] .plate--a .plate__pic--bnp {
+    --sheet-w: 100%;
+    margin-top: 0;
+  }
+  [data-calm="2"] .gallery .plate--c .plate__pic {
+    margin-block: 0 !important;
+  }
+  [data-calm="2"] .gallery .plate--b .plate__pic {
+    justify-self: start;
+  }
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  [data-calm="2"] .gallery .plate--d .plate__pic--threshold {
+    --u: 1.3px;
+    width: 100%;
+    margin: 0;
+  }
+  [data-calm="2"] .gallery .plate--f .plate__pic--flowtime {
+    --u: 0.6px;
+    --stands-at: 18%;
+    --answers-at: 52%;
+    --answers-wide: 44%;
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 720px) {
+  [data-calm="2"] .gallery .plate .plate__pic {
+    width: 74%;
+  }
+  [data-calm="2"] .gallery .plate--e .plate__pic {
+    width: 88%;
+  }
+  [data-calm="2"] .gallery .plate--d .plate__pic--threshold {
+    --u: 1.02px;
+    --stands-at: 51px;
+    width: auto;
+    margin: 0;
+  }
+  [data-calm="2"] .gallery .plate--f .plate__pic--flowtime {
+    --u: 0.42px;
+    --stands-at: 84px;
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* ======== 3: a shelf ======== */
+
+[data-calm="3"] {
+  & .shelf {
+    display: grid;
+    gap: 64px 56px;
+    margin-bottom: clamp(56px, 6vw, 88px);
+  }
+  & .shelf .plate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0 !important;
+  }
+  & .shelf .plate__pic {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0 !important;
+    --room: 0px;
+    --below: 0px;
+  }
+  & .shelf .plate__text {
+    display: block;
+    grid-area: 2 / 1;
+    padding: 0;
+  }
+  & .shelf .plate__name {
+    font-size: 24px;
+  }
+  & .shelf :is(.plate__result, .plate__line) {
+    margin: 6px 0 0 !important;
+    max-width: 24ch;
+    font-size: 17px !important;
+    line-height: 1.4;
+  }
+  & .shelf .plate__link {
+    margin-top: 8px !important;
+  }
+  /* Small, an object is a picture of itself: what could only be read large is left to its story. */
+  & .shelf :is(.sw__wall, .sheet__readout, .stream button) {
+    display: none;
+  }
+  & .shelf .plate__pic--bnp {
+    --sheet-w: 100%;
+  }
+  & .shelf .sheet__calliper {
+    display: none;
+  }
+  /* Two tags, on one short string each. */
+  & .shelf .plate__pic--argus {
+    & [data-k="1"] {
+      display: none;
+    }
+    & :is(.sw--front, .sw > *) {
+      --len: 34px;
+    }
+    & .stream__src {
+      display: none;
+    }
+    & .sw--front {
+      height: calc(var(--mid) + var(--len) + 14px + 322 * var(--u));
+    }
+  }
+  & .shelf .plate__pic--threshold {
+    --stands-at: calc(var(--wide) / 2);
+  }
+  & .shelf .plate__pic--flowtime {
+    --stands-at: calc(var(--stand) / 2);
+  }
+}
+@media (min-width: 1000px) {
+  [data-calm="3"] {
+    & .shelf {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .shelf .plate {
+      grid-template-rows: 290px auto;
+      row-gap: 36px;
+    }
+    & .shelf .plate__pic {
+      width: 84%;
+    }
+    & .shelf .plate__pic--threshold {
+      --u: 1.42px;
+    }
+    & .shelf .plate__pic--flowtime {
+      --u: 0.58px;
+    }
+  }
+}
+@media (max-width: 999.98px) {
+  [data-calm="3"] {
+    /* Each object is laid out at a size its drawing is made for, and shown at under half of it. */
+    & .shelf {
+      --mini: 0.44;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+      gap: 48px;
+    }
+    & .shelf .plate {
+      grid-template-columns: 146px minmax(0, 1fr);
+      column-gap: 20px;
+      align-items: center;
+      min-height: 150px;
+    }
+    & .shelf .plate__pic {
+      align-self: center;
+      justify-self: start;
+      width: 330px;
+      margin: -200px calc(-330px * (1 - var(--mini))) -200px 0 !important;
+      scale: var(--mini);
+      transform-origin: 0 50%;
+    }
+    & .shelf .plate__text {
+      grid-area: 1 / 2;
+    }
+    & .shelf .plate__name {
+      font-size: 21px;
+    }
+    & .shelf .plate__link {
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    & .shelf .plate__pic--threshold {
+      --u: 1.7px;
+      --stands-at: 50%;
+    }
+    & .shelf .plate__pic--flowtime {
+      --u: 0.7px;
+      --stands-at: 50%;
+    }
+    & .shelf .gj__hang {
+      display: none;
+    }
+  }
+}

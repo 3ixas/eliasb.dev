@@ -21,7 +21,7 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const { bnp, joveen, optegra } = workPictures;
 
 /** The screenshots a picture shows: its Role story's own, with their descriptions. */
-function screens(slug: RoleStorySlug) {
+export function screens(slug: RoleStorySlug) {
   const figure = roleStories[slug].figures?.["the-role"];
   return figure?.kind === "screens" ? figure.images : [];
 }
@@ -42,7 +42,7 @@ function Head({ slug }: { slug: RoleStorySlug }) {
   );
 }
 
-function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
+export function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
   return (
     <Link className="plate__link" href={`/work/${slug}`} style={at === undefined ? undefined : order(at)} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
       {storyLink(passRecords[slug].short)}
@@ -51,10 +51,10 @@ function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
 }
 
 /** What a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
-function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
+export function Result({ slug, at, said = homeGlance.results[slug] }: { slug: keyof typeof homeGlance.results; at: number; said?: string }) {
   return (
     <p className="plate__result" style={order(at)}>
-      {homeGlance.results[slug]}
+      {said}
     </p>
   );
 }
@@ -96,7 +96,7 @@ function BnpPlate() {
 
 /* ---- Joveen ---- */
 
-function JoveenPlate() {
+function JoveenPlate({ result }: { result?: string }) {
   const [desktop] = screens(joveen.slug);
   const { filmstrip } = joveen;
   return (
@@ -112,7 +112,7 @@ function JoveenPlate() {
       <div className="plate__text" data-asm="0.55">
         <Head slug={joveen.slug} />
 
-        <Result slug={joveen.slug} at={2} />
+        <Result slug={joveen.slug} at={2} said={result} />
         <StoryLink slug={joveen.slug} at={3} />
       </div>
     </article>
@@ -157,7 +157,7 @@ function OptegraPlate() {
  * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
  * drawn backs load after the page is up (drawn.tsx).
  */
-export function Work() {
+export function Work({ joveen }: { joveen?: string }) {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
@@ -165,7 +165,7 @@ export function Work() {
           {workPictures.heading}
         </SectionHeading>
         <BnpPlate />
-        <JoveenPlate />
+        <JoveenPlate result={joveen} />
         <OptegraPlate />
       </div>
     </section>

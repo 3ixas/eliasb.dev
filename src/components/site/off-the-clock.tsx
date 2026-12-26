@@ -8,10 +8,10 @@ import { getGitHubSignal, getLatestRepositorySignal } from "@/integrations/githu
 import { getReadingSignal } from "@/integrations/goodreads";
 import { getCachedHistorySignal } from "@/integrations/history-cache";
 import { getFilmSignal } from "@/integrations/letterboxd";
-import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types";
+import type { FilmSignal, GitHubSignal, LatestRepositorySignal, ReadingSignal } from "@/integrations/types";
 
-/** GitHub's two signals, for a page that has them already. */
-export type Year = { github: GitHubSignal; latest: LatestRepositorySignal };
+/** GitHub's two signals, for a page that has them already, and what he reads and watches, for one that has those too. */
+export type Year = { github: GitHubSignal; latest: LatestRepositorySignal; reading?: ReadingSignal; film?: FilmSignal };
 
 /**
  * Off the clock (DESIGN.md "The homepage, in order" 6): its heading, then a still life of the running photo, the training
@@ -23,8 +23,8 @@ export async function OffTheClock({ year }: { year?: Year }) {
   const now = new Date();
   const [history, reading, film, latest, github] = await Promise.all([
     getCachedHistorySignal(),
-    getReadingSignal(),
-    getFilmSignal(),
+    year?.reading ?? getReadingSignal(),
+    year?.film ?? getFilmSignal(),
     year?.latest ?? getLatestRepositorySignal(),
     year?.github ?? getGitHubSignal(),
   ]);
