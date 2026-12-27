@@ -250,6 +250,9 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     following.delete(follower);
   };
   const onReduced = () => {
+    // Nothing still on its way may write over what is laid now, and it is all to be written again.
+    following.delete(follower);
+    wrote = -1;
     clear();
     lay();
   };
