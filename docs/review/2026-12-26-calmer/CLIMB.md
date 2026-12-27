@@ -164,3 +164,18 @@ Elias, 27 December: "what is more impressive is the work I'm doing with pricers,
 **The judges split, within a tenth.** Both say it tells more about him (up 0.3 to 0.4) and both want it at half the length, without "pricers" being explained mid-sentence. It stays on the preview, as his choice, while a shorter one is put to him. Both ask again for the five short columns under the path to be cut to three.
 
 Allowance spent: 16 of 18 judge sessions.
+
+### Round 7: three short columns, and the shorter pricer line
+
+Elias, 27 December, chose the shorter line: "I generate and integrate the code that prices trades. One piece took me days instead of about two weeks." The five short columns under the path became three: marketing, coding in his spare time, and "In my own time". The BNP Paribas column repeated the opening. Tablets now get the three in one row too.
+
+| best | five columns, longer line | three columns, shorter line |
+| --- | --- | --- |
+| Codex, phone / laptop | 8.7 / 8.9 | 8.8 / 9.0 |
+| Gemini, phone / laptop | 8.5 / 8.7 | 8.6 / 8.8 |
+
+**Kept**: both prefer it, and calm rises 0.4 to 0.5 with both. `tells` slips 0.1 to 0.4, inside the rule. Both name the same real loss, the first engineering job that August, so the second column now says it, in his approved words, in place of the line about a friend. That fold has not been judged. On the sentence they split: Gemini prefers the shorter, Codex the longer, and both find "One piece" vague ("One pricer" is Gemini's fix).
+
+Still asked for by both: a change of rhythm in the middle, where six objects share one layout. Codex also wants something specific under "Where I'm headed"; Gemini wants Threshold's raw address made a label, and a lighter Flowtime.
+
+Allowance spent: 18 of 18 judge sessions.

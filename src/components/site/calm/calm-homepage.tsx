@@ -54,7 +54,8 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
 }
 
 /** How he came to it: the opening and Work already tell both engineering jobs. */
-const steps = pathCopy.beats.slice(0, 2);
+const [marketing, coding, firstJob] = pathCopy.beats;
+const steps = [marketing, { lead: coding.lead, text: firstJob.lead }];
 
 /** Joveen's result as the path's rows say it: page load, which is what its film shows. */
 const pageLoad = pathLines.find((line) => line.row.title === passRecords.joveen.short)?.row.text;
