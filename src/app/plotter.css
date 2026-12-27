@@ -272,7 +272,9 @@
   .sheet__run {
     position: absolute;
     inset: 0;
-    /* The build slides the run in under its right edge; a run opened by hand may stand past its top and foot. */
+  }
+  /* The build slides the run in under its right edge; a run opened by hand may stand past its top and foot. */
+  .sheet__run[data-part="run"] {
     overflow-x: clip;
   }
   .sheet__plot .sheet__ends {

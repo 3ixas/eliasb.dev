@@ -37,6 +37,7 @@ const frames = [
   [".crop, .crop__in", "an enlarged piece of a page on the archive, cut to its own edges"],
   [".field", "a framed picture on a long-form page"],
   [".lb__win, .lb__pane", "the lightbox's window and glass: a film runs past the light table and is lit only over the glass"],
+  [".sheet__run", "the plotter's run: the plot's own width, uncovered from Today to Horizon as it is drawn"],
   [".pass__card", "a pass holds its photo and light inside its card"],
   [".next-panel", "the next page's panel holds its colour inside its corners"],
   [".story-open__meta, .dot-line", "a line of parts hides the dot that would start a line"],
