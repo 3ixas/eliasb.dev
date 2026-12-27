@@ -513,6 +513,28 @@
     line-height: 1.4;
   }
 }
+/* Two steps and his own time, in one row. */
+@media (min-width: 721px) {
+  [data-calm="2"] .line {
+    grid-template-columns: 2fr 1fr;
+    column-gap: 40px;
+
+    & .line__drawing {
+      grid-column: 1 / -1;
+    }
+    & .line__steps,
+    & .line__now {
+      column-gap: 40px;
+      padding: 0;
+    }
+    & .line__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    & .line__now {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
 @media (min-width: 1025px) {
   /* The claim, the pass and the whole line are the first screen. */
   [data-calm="2"] .opening {
@@ -524,20 +546,6 @@
   [data-calm="2"] .line {
     row-gap: 40px;
     padding-top: 0;
-    grid-template-columns: 3fr 2fr;
-    column-gap: 40px;
-
-    & .line__drawing {
-      grid-column: 1 / -1;
-    }
-    & .line__steps,
-    & .line__now {
-      column-gap: 40px;
-      padding: 0;
-    }
-    & .line__now {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
 }
 

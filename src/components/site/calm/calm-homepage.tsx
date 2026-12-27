@@ -53,13 +53,13 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
   );
 }
 
-/** The steps up to the first engineering job: the opening and "What I do now" already tell the one after it. */
-const steps = pathCopy.beats.slice(0, 3);
+/** How he came to it: the opening and Work already tell both engineering jobs. */
+const steps = pathCopy.beats.slice(0, 2);
 
 /** Joveen's result as the path's rows say it: page load, which is what its film shows. */
 const pageLoad = pathLines.find((line) => line.row.title === passRecords.joveen.short)?.row.text;
 
-/** The path on one screen: the line and what he does now; where `told`, three steps along it lead up to that in one row. */
+/** The path on one screen: the line and what he does now; where `told`, two steps lead up to what he does in his own time, in one row. */
 function Line({ told }: { told: boolean }) {
   const { heading, bank, own } = pathCopy.now;
   return (
@@ -76,7 +76,7 @@ function Line({ told }: { told: boolean }) {
       )}
       <div className="line__now">
         <h2 id="line-heading">{heading}</h2>
-        {[bank, own].map(({ where, text }) => (
+        {(told ? [own] : [bank, own]).map(({ where, text }) => (
           <div key={where}>
             <h3>{where}</h3>
             <p>{noticed(text)}</p>

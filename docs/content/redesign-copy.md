@@ -423,7 +423,7 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | Under the opening line | DRAFT | I started coding in early 2024. **Now I’m the team’s only C# engineer.** |
 | BNP Paribas, on the line under its problems | DRAFT | Java · C# · Live pricing no longer goes through the file. |
 | Work, the result beside BNP Paribas | DRAFT | I work on the engines that price trades by simulating what markets could do |
-| Work, the result beside BNP Paribas on the calmer homepage | APPROVED 27 December 2026 | I generate pricers, the code that works out what a trade is worth, and integrate them into a new framework. One took a couple of days instead of about two weeks. |
+| Work, the result beside BNP Paribas on the calmer homepage | APPROVED 27 December 2026 | I generate and integrate the code that prices trades. One piece took me days instead of about two weeks. |
 | Work, the result beside Joveen | DRAFT | Cut a key API from 520 ms to 230 ms |
 | Work, the result beside Optegra | DRAFT | Took the Core Web Vitals pass rate from 62% to 88% |
 | BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
