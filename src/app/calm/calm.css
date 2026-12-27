@@ -493,24 +493,19 @@
 
 /* ======== 2: words at the left, the object at the right, the same way every time ======== */
 
-/* The one thing that is made as you scroll: the scarf, knitted while it goes by. */
+/* The one thing that is made as you scroll: the scarf, knitted while it goes by, and never undone. */
 [data-calm="2"] .scarf {
+  --keeps: 1;
   --passes: 0.62;
 }
-/* Down a phone the needles reach over the words beside the cloth, so each of those comes in once they have gone by:
-   they work 64% down the window (NEEDLES_AT, scarf.ts), and the right one points up from there. */
-@supports (animation-timeline: view()) {
-  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-    :root[data-script] [data-calm="2"] #off-the-clock:not([data-scarf="none"]) :is(.scarf__words, .scarf__day, .scarf__making):not(:focus-within) {
-      animation: calm-beside linear both;
-      animation-timeline: view(block auto calc(36% + 40px));
-      animation-range: entry 100% entry calc(100% + 56px);
+/* Down a phone the needles reach over the words beside the cloth, so each of those comes in once they have gone by. */
+@media (max-width: 720px) {
+  [data-calm="2"] .scarf[data-drawn] :is(.scarf__words, .scarf__day, .scarf__making) {
+    transition: opacity 0.3s ease;
+
+    &:not([data-passed], :focus-within) {
+      opacity: 0;
     }
-  }
-}
-@keyframes calm-beside {
-  from {
-    opacity: 0;
   }
 }
 

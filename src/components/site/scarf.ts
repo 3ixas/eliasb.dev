@@ -17,6 +17,8 @@ const STANDS_AT = 0.16;
 /** The room over the needles where the day stands on a phone, of the window, and what the day needs of it in px. */
 const DAY_ROOM = NEEDLES_AT - 0.28;
 const DAY_PX = 190;
+/** How far the right needle's end stands over the row it works, in days. */
+const NEEDLE_RISES = 4;
 /** How long keyboard focus takes to knit what is left, in ms. */
 const FINISH_MS = 700;
 /** A finger this still for this long has taken hold of the cloth; one that moves sooner has the page, or the cloth if it sets off across. */
@@ -47,6 +49,10 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   let groundAt = 0;
   /** How much of the window it goes by in as it is knitted, across a window that doesn't stand still for it. */
   let passes = 0.5;
+  /** Whether what is knitted stays so on the way back up the page. */
+  let keeps = false;
+  /** What stands beside the cloth, and how far the knitting is when the needles, which reach over it, have gone by. */
+  const words = [...row.querySelectorAll<HTMLElement>(".scarf__words, .scarf__day, .scarf__making")].map((element) => ({ element, clear: 0 }));
   /** Whether the day stands in the room beside the cloth, above the needles, and not among the words. */
   let beside = false;
   let scarf: Scarf | null = null;
@@ -153,6 +159,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     // Down a phone the day stands beside the cloth, once there is cloth for it to stand beside.
     day.style.opacity = beside && Math.min(window.innerHeight * DAY_ROOM, along) < DAY_PX ? "0" : "";
 
+    for (const { element, clear } of words) element.toggleAttribute("data-passed", whole || along >= clear);
+
     now = whole ? today : newest(year, drawnLie, along);
     write(total, grouped(counted(year, now)));
     if (chosen > now) choose(-1);
@@ -222,10 +230,12 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const style = getComputedStyle(row);
     const across = style.getPropertyValue("--across").trim() === "1";
     passes = Number(style.getPropertyValue("--passes")) || 0.5;
+    keeps = style.getPropertyValue("--keeps").trim() === "1";
     lie = { b: (across ? over.width : over.height) / year.weeks, across, weeks: year.weeks };
     const box = ground.getBoundingClientRect();
     groundAt = box.top - row.getBoundingClientRect().top;
     beside = !across && day.getBoundingClientRect().left > box.left;
+    for (const one of words) one.clear = across ? 0 : one.element.getBoundingClientRect().bottom - box.top + NEEDLE_RISES * lie.b;
     make();
   };
   measure();
@@ -241,7 +251,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     },
     exact: true,
     paint: (at) => {
-      progress = at;
+      progress = keeps ? Math.max(progress, at) : at;
       knit();
     },
   });
