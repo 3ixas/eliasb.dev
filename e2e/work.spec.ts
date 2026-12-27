@@ -30,20 +30,6 @@ const light = (page: Page) => plate(page, "joveen").getByRole("switch");
 const loupe = (page: Page) => plate(page, "joveen").getByRole("slider");
 const lever = (page: Page) => plate(page, "optegra").getByRole("slider");
 
-/** A reading once it has stopped changing. */
-async function settled<T>(read: () => Promise<T>) {
-  let last = await read();
-  await expect
-    .poll(async () => {
-      await new Promise((done) => setTimeout(done, 300));
-      const before = last;
-      last = await read();
-      return last === before;
-    }, { timeout: 30_000 })
-    .toBe(true);
-  return last;
-}
-
 /** Every object live: each one's code comes as the page nears it, and a control answers only then. */
 const live = async (page: Page) => {
   for (const control of [again(page), light(page), lever(page)]) await hydrated(control);
@@ -130,13 +116,16 @@ test.describe("Work with motion", () => {
       plate(page, slug)
         .locator(".plate__pic")
         .evaluate((element, share) => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY - innerHeight * share, behavior: "instant" }), share);
+    // Loaded with reduced motion no movement ever starts, which leaves each object's own drawing: how it is read.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await live(page);
+    const drawn = { joveen: await pose("joveen"), optegra: await pose("optegra") };
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.reload();
+    await live(page);
     for (const slug of ["joveen", "optegra"] as const) {
-      // Reduced motion takes the movement away and leaves the object's own drawing, which is how it is read.
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      const whole = await settled(() => pose(slug));
-      await page.emulateMedia({ reducedMotion: "no-preference" });
+      const whole = drawn[slug];
       await at(slug, 0.9);
       await expect.poll(() => pose(slug), { ...glide, message: `${slug}, coming in` }).not.toBe(whole);
       await at(slug, 0.02);

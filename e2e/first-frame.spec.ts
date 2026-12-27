@@ -17,7 +17,8 @@ declare global {
  * hold mark left on the document. It skips what is meant to be out of sight
  * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London and its windows), hidden,
  * template or closed-dialog content, an object still coming in at the foot of the screen (`comes-in`, which CSS plays
- * by the scroll with no script to wait for), and a picture's back while it is turned away. On a fresh visit with motion
+ * by the scroll with no script to wait for), BNP Paribas's run while its sheet is below the fold (`data-awaits`: it is
+ * inked in when it is seen), and a picture's back while it is turned away. On a fresh visit with motion
  * only the pass arrives. A switch, a slider or a radio button is unseen where a drawing of it stands in its place, so it
  * is skipped, and so is what is drawn in a thin ink: a stamp's face, a tag's light and shade. A copy button holds both of
  * its words in one place and shows one.
@@ -27,7 +28,7 @@ const findHeld = (): Sample => {
   const describe = (element: Element) => element.tagName.toLowerCase() + (element.className ? `.${String(element.className).split(" ")[0]}` : "");
   const held: string[] = [];
   for (const element of document.querySelectorAll("body *")) {
-    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-under]:not([data-open]) > .under, .sw__stamps, .sw__own, .sw__face, .copy-button__word, input, [inert]")) continue;
+    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-under]:not([data-open]) > .under, .sheet[data-awaits] .sheet__run, .sw__stamps, .sw__own, .sw__face, .copy-button__word, input, [inert]")) continue;
     const style = getComputedStyle(element);
     if (style.display === "none") continue;
     const arriving = (node: Element | null): boolean => !!node && (getComputedStyle(node).animationName.split(", ").some((name) => name.startsWith("arrive-")) || arriving(node.parentElement));
