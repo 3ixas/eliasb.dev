@@ -1,6 +1,5 @@
 import { DotLine } from "@/components/parts/dot-line";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
 import { TitleTransition, employerPanelTransition, employerTitleTransition, titleLinkTypes } from "@/components/parts/title-transition";
@@ -17,7 +16,6 @@ import { passRecords } from "@/content/stretch/staff-pass";
 import { workObjects } from "@/content/stretch/work-picture-facts";
 import { storyLink, workPictures } from "@/content/stretch/work-pictures";
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const { bnp, joveen, optegra } = workPictures;
 
 /** The screenshots a picture shows: its Role story's own, with their descriptions. */
@@ -35,25 +33,25 @@ function Head({ slug }: { slug: RoleStorySlug }) {
       <TitleTransition name={name} share={share}>
         <h3 className="plate__name">{passRecords[slug].short}</h3>
       </TitleTransition>
-      <p className="plate__meta" style={order(1)}>
+      <p className="plate__meta">
         <DotLine facts={[role, dates]} />
       </p>
     </>
   );
 }
 
-export function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
+export function StoryLink({ slug }: { slug: RoleStorySlug }) {
   return (
-    <Link className="plate__link" href={`/work/${slug}`} style={at === undefined ? undefined : order(at)} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
+    <Link className="plate__link" href={`/work/${slug}`} transitionTypes={titleLinkTypes(employerTitleTransition(slug))}>
       {storyLink(passRecords[slug].short)}
     </Link>
   );
 }
 
 /** What a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
-export function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
+export function Result({ slug }: { slug: keyof typeof homeGlance.results }) {
   return (
-    <p className="plate__result" style={order(at)}>
+    <p className="plate__result">
       {homeGlance.results[slug]}
     </p>
   );
@@ -75,17 +73,17 @@ function BnpPlate() {
           ms={1150}
           front={<PlotterSheet description={bnp.simulation.description} />}
           between={
-            <div className="sheet__again" data-part="ride">
+            <div className="sheet__again">
               <RunAgain />
             </div>
           }
           back={<PlotterBack />}
         />
-        <div className="plate__text" data-asm="0.55">
+        <div className="plate__text">
           <Head slug={bnp.slug} />
 
-          <Result slug={bnp.slug} at={3} />
-          <div className="plate__links" style={order(4)}>
+          <Result slug={bnp.slug} />
+          <div className="plate__links">
             <StoryLink slug={bnp.slug} />
           </div>
         </div>
@@ -109,11 +107,11 @@ function JoveenPlate() {
         front={desktop && <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop.src} />}
         back={<LightboxBack />}
       />
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <Head slug={joveen.slug} />
 
-        <Result slug={joveen.slug} at={2} />
-        <StoryLink slug={joveen.slug} at={3} />
+        <Result slug={joveen.slug} />
+        <StoryLink slug={joveen.slug} />
       </div>
     </article>
   );
@@ -133,11 +131,11 @@ function OptegraPlate() {
   return (
     <article className="plate plate--c" id={optegra.slug}>
       {/* The words come first: they stand at the picture's right, and are read before it. */}
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <Head slug={optegra.slug} />
 
-        <Result slug={optegra.slug} at={2} />
-        <StoryLink slug={optegra.slug} at={3} />
+        <Result slug={optegra.slug} />
+        <StoryLink slug={optegra.slug} />
       </div>
       <Turnable
         className="plate__pic plate__pic--optegra plate__pic--crafted"

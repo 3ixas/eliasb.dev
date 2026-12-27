@@ -12,8 +12,8 @@ import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types"
 
 /*
  * Off the clock's cells (DESIGN.md "The homepage, in order" 6; D6, D7). Each takes its integration's signal as it is,
- * live, saved or fallen back, and is complete in every state, so the grid keeps its shape. Each assembles with the
- * scroll (`data-asm`). Styles are in off-the-clock.css.
+ * live, saved or fallen back, and is complete in every state, so the grid keeps its shape. Styles are in
+ * off-the-clock.css.
  */
 
 /** Saved data gone stale says so, dated: "From Goodreads, as of 2 Nov", heard with the full date. Live data says nothing. */
@@ -71,7 +71,7 @@ export function GitHubCell({ github, latest, now }: { github: GitHubSignal; late
   const making = nowMakingEntry(latest.repository, projects);
   const activity = status.kind !== "removed" ? packContributionActivity(github.activity) : null;
   return (
-    <div className="otc__gh" data-otc="github" data-state={status.kind === "stale" ? "stale" : "current"} data-asm="0.55">
+    <div className="otc__gh" data-otc="github" data-state={status.kind === "stale" ? "stale" : "current"}>
       <h3 className="otc__k">{copy.github.heading}</h3>
       {making && <Making making={making} live={latest.state === "live"} />}
       {activity && <GitHubYear activity={activity} total={github.total} />}

@@ -6,7 +6,7 @@ import { HAND_HELD, handlePresses } from "@/components/parts/press";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
-import { buildLens, gentleLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
+import { buildLens, lensTracks, type Lever } from "@/components/site/trial-lens-build";
 import {
   BLURS,
   flip,
@@ -77,7 +77,6 @@ export function TrialLens({
   glass: number;
 }) {
   const object = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const lens = useRef<Lens>(lensStart);
   const reach = useRef<Reach>({ x: [0, PRINT.wide], y: [0, PRINT.high] });
@@ -106,8 +105,8 @@ export function TrialLens({
     /** What each page was last drawn for, so a still one is not drawn again. */
     const drawn = BLURS.map(() => "");
     let filling = 0;
-    /** Where the lens was when the build was last told. */
-    let laidFor = "";
+    /** Where the lever lay when the build was last told. */
+    let laidFor: Stop | null = null;
 
     const show = () => {
       const { x, y, swing } = lens.current;
@@ -140,37 +139,19 @@ export function TrialLens({
       filling = alive && resting(lens.current) && pages.some((_, k) => look(k)) ? requestAnimationFrame(fill) : 0;
     };
 
-    /** The lens on this screen, for the build: it opens from where the glass lies, and swings only if it is at After. */
-    const bench = (): Bench => {
-      const { to, stop: at } = lens.current;
-      const style = getComputedStyle(here);
-      const number = (name: string) => Number(style.getPropertyValue(name));
-      const mm = here.offsetWidth / PRINT.wide;
-      return {
-        unit: grip.offsetWidth / 200,
-        along: number("--along"),
-        scale: number("--open-scale"),
-        spread: number("--open-spread"),
-        off: { x: (PRINT.wide * number("--open-x") - to.x) * mm, y: (PRINT.high * number("--open-y") - to.y) * mm },
-        stop: at ?? "after",
-        swing: lever.swing,
-      };
-    };
-    const laid = () => `${lens.current.to.x} ${lens.current.to.y} ${lens.current.stop}`;
+    /** Where the lever lies, for the build: it swings only if it is at After. */
+    const lies = (): Lever => ({ stop: lens.current.stop ?? "after", swing: lever.swing });
     const lay = () => {
-      laidFor = laid();
+      laidFor = lens.current.stop;
       build.current?.stop();
-      build.current = buildLens(row, bench(), (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
+      build.current = buildLens(row, lies());
     };
-    /** Still, and out of the hand: the build is told where the lens lies now, and the lens is the scroll's again. */
+    /** Still, and out of the hand: the build is told where the lever lies now, and the lens is the scroll's again. */
     const rested = () => {
       if (lens.current.held || lens.current.stop === null) return;
-      if (laidFor !== laid()) {
-        laidFor = laid();
-        build.current?.retell(lensTracks(bench()), gentleLens(bench()));
+      if (laidFor !== lens.current.stop) {
+        laidFor = lens.current.stop;
+        build.current?.retell(lensTracks(lies()));
       }
       build.current?.letGo();
     };
@@ -415,7 +396,6 @@ export function TrialLens({
           />
         </div>
       </div>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

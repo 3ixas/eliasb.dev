@@ -306,7 +306,7 @@ export const copySurfaces = {
     ],
     files: [
       "src/components/site/case-study.tsx",
-      "src/components/site/case-study-scenes.tsx",
+      "src/components/site/case-objects.tsx",
       "src/components/site/case-study-finds.tsx",
       "src/components/site/case-study-marks.tsx",
       "src/components/site/threshold-link.tsx",

@@ -151,24 +151,3 @@ test.describe("Optegra's story", () => {
     await expect(stub).toHaveAttribute("aria-checked", "true");
   });
 });
-
-test.describe("Run again, with motion", () => {
-  test.use({ reducedMotion: "no-preference" });
-  for (const slug of ["bnp-paribas", "joveen", "optegra"] as const) {
-    test(`each object on ${slug} plays once more from its own button, then rests whole`, async ({ page }) => {
-      test.slow();
-      await page.goto(`/work/${slug}`);
-      const buttons = page.locator(".essay .plate__again:visible");
-      const count = await buttons.count();
-      expect(count).toBeGreaterThan(2);
-      for (let index = 0; index < count; index++) {
-        const again = buttons.nth(index);
-        await hydrated(again);
-        const object = again.locator("xpath=..").locator("[data-replay]").first();
-        await again.click();
-        await expect(object).toHaveAttribute("data-run", "");
-        await expect(object).not.toHaveAttribute("data-run", "", { timeout: 12_000 });
-      }
-    });
-  }
-});

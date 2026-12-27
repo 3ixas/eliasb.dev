@@ -1,15 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-// The page's length (DESIGN.md "Layout"): about 13.9 screens at 1440 × 900 and 18 at 390 × 844 with nothing held. The guard sits a little past that, so a section can't grow unnoticed, and each run reports the length.
+// The page's length (DESIGN.md "Layout"): about 8.4 screens at 1440 × 900 and 10.5 at 390 × 844. The guard sits a little past that, so a section can't grow unnoticed, and each run reports the length.
 
-const heightBudget = { 1440: 14.25 * 900, 390: 18.4 * 844 } as const;
+const heightBudget = { 1440: 8.7 * 900, 390: 10.8 * 844 } as const;
 
 test.describe("Homepage sign-off", () => {
   test("the page fits the length budget", async ({ page }) => {
     const width = page.viewportSize()!.width;
     test.skip(!(width in heightBudget), "The budget is set at 1440 × 900 and 390 × 844");
     await page.goto("/");
-    await expect(page.locator("#main-content > section")).toHaveCount(5);
+    await expect(page.locator("#main-content > section")).toHaveCount(6);
     const budget = heightBudget[width as keyof typeof heightBudget];
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(budget);
     const length = await page.evaluate(() => document.documentElement.scrollHeight);

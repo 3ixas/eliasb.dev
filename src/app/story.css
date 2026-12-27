@@ -1,8 +1,8 @@
 /*
  * Long-form pages (docs/design/DESIGN.md "Long-form pages"; components/site/role-story.tsx, case-study.tsx and
- * story-parts.tsx): the back link, a Role story's opening beside its hanging Staff pass (its essay and scenes are
- * role-story.css; a case study's opening and picture are case-study.css), the figures a Role story's scenes share, and
- * the next page (or archive) as a panel. The panel's surface, the bars and their arrival are parts.css's.
+ * story-parts.tsx): the back link, a Role story's opening beside its hanging Staff pass (the
+ * chapters are essay.css; a case study's opening and picture are case-study.css), and the next page (or archive) as a
+ * panel. The panel's surface, the bars and their arrival are parts.css's.
  */
 
 @layer site {
@@ -68,68 +68,12 @@
 
   .story-open__lede {
     max-width: 30em;
-    margin: 0 0 0 clamp(0px, 8vw, 104px);
+    margin: 0;
     font-family: var(--serif);
     font-optical-sizing: auto;
     font-size: var(--type-lede);
     line-height: 1.4;
     text-wrap: pretty;
-  }
-
-  /* ---- Figures ---- */
-
-  /*
- * The flag (#461): today's path solid, the new one dashed behind a switch that is off. Switched on, the new path is
- * solid and today's is dashed, and a request travels the path taken: one value arriving, never a loop.
- */
-  .lanes {
-    display: grid;
-    gap: 26px;
-  }
-
-  .lane {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px 14px;
-    margin: 0;
-    font-size: var(--type-small);
-    font-weight: 500;
-  }
-
-  .lane > span:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .lane i {
-    position: relative;
-    grid-column: 1 / -1;
-    height: 0;
-    border-top: 3px solid var(--panel-ink);
-    border-radius: 2px;
-    transition: opacity 0.2s var(--out);
-  }
-
-  .lanes[data-on] .lane i {
-    grid-column: 2;
-    border-top: 2px dashed var(--panel-ink);
-    opacity: 0.55;
-  }
-
-  .lanes[data-on] .lane i {
-    grid-column: 1 / -1;
-  }
-
-  .lane b {
-    font-weight: 600;
-  }
-}
-
-@layer site {
-  @media (prefers-reduced-motion: reduce) {
-    .lane i {
-      transition: none;
-    }
   }
 
   /* ---- The next page ---- */
@@ -180,10 +124,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--inside-gap);
     }
-
-    .story-open__lede {
-      margin-left: 0;
-    }
   }
 
   /* ---- Phone ---- */
@@ -199,13 +139,6 @@
   @media (prefers-reduced-motion: reduce) {
     .next-panel__name .arrow {
       transition: none;
-    }
-  }
-
-  /* Forced colours keep the flag distinct (R-29). */
-  @media (forced-colors: active) {
-    .lane i {
-      border-color: CanvasText;
     }
   }
 }

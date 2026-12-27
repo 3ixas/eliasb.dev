@@ -5,9 +5,6 @@
  */
 
 [data-home] {
-  --section-gap: clamp(112px, 11vw, 160px);
-  --subject-gap: clamp(88px, 8vw, 120px);
-
   /* One soft arrival, the same for each object, and only where the browser can play it without script. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -65,7 +62,7 @@
   }
   & .scarf__total {
     margin-top: 6px;
-    font-size: 20px;
+    font-size: var(--type-name);
   }
   & .scarf__number {
     display: inline;
@@ -79,13 +76,6 @@
   /* The heading over it says it. */
   & .scarf__over {
     display: none;
-  }
-}
-
-@keyframes comes-in {
-  from {
-    opacity: 0.15;
-    translate: 0 18px;
   }
 }
 
@@ -191,7 +181,7 @@
     & .scarf__unit {
       display: block;
       align-self: baseline;
-      font: 400 14px/1.2 var(--sans);
+      font: 400 var(--type-note)/1.2 var(--sans);
     }
     & .scarf[data-drawn] .scarf__beside {
       visibility: visible;
@@ -238,40 +228,6 @@
   }
 }
 
-/* London cut from paper: the hour's colours let down with the page's own, and each layer lying on the one behind. */
-body:has([data-home]) {
-  & .site-foot {
-    --paper-cut: light-dark(#f3f0e8, #1d1d1f);
-    --cut-far: color-mix(in oklab, var(--city-far), var(--paper-cut) 34%);
-    --cut-near: color-mix(in oklab, var(--city), var(--paper-cut) 12%);
-  }
-  & .site-foot__sky {
-    background: linear-gradient(
-      in oklab,
-      transparent,
-      color-mix(in oklab, var(--sky-high) 26%, transparent) 26%,
-      color-mix(in oklab, var(--sky-high) 52%, transparent) 62%,
-      color-mix(in oklab, var(--sky-low) 60%, transparent)
-    );
-  }
-  & .skyline {
-    overflow: visible;
-  }
-  & .skyline__far {
-    fill: var(--cut-far);
-    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.55)) drop-shadow(0 3px 5px rgb(20 30 50 / 0.28));
-  }
-  & .skyline__near {
-    fill: var(--cut-near);
-    stroke: var(--cut-near);
-    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.4)) drop-shadow(0 4px 6px rgb(20 30 50 / 0.36));
-  }
-  & .site-foot .site-foot__time.site-foot__time {
-    background: var(--cut-near);
-    box-shadow: 0 0 0 100vmax var(--cut-near);
-  }
-}
-
 /* The film lies on a lit table, so the light comes through its black. */
 [data-home] .gallery .lb__run {
   opacity: 0.86;
@@ -294,12 +250,6 @@ body:has([data-home]) {
     }
   }
 }
-@keyframes rights {
-  from {
-    rotate: var(--tips);
-  }
-}
-
 /* The rest of what he's made: each with its picture, which opens large. */
 [data-home] .pictured {
   display: grid;
@@ -308,8 +258,8 @@ body:has([data-home]) {
   align-items: center;
   padding-block: 14px;
 
+  /* Never clipped: the picture's button draws its focus ring outside this edge. */
   & .pictured__shot {
-    overflow: hidden;
     border-radius: var(--r-small);
     box-shadow: var(--raised);
   }
@@ -362,7 +312,7 @@ body:has([data-home]) {
     }
   }
   [data-home] .gallery :is(.plate__line, .plate__result) {
-    font-size: 23px;
+    font-size: var(--type-aside);
     line-height: 1.3;
   }
   [data-home] .plate--a {
@@ -379,25 +329,6 @@ body:has([data-home]) {
       --sheet-w: 100%;
     }
   }
-  [data-home] .plate--d .plate__pic--threshold {
-    --u: 1.5px;
-    --stands-at: 14%;
-    --answers-at: 53%;
-    --answers-rest: center;
-
-    & .ja__type {
-      padding-inline: 6px;
-    }
-  }
-  [data-home] .plate--f .plate__pic--flowtime {
-    --u: 0.68px;
-    --stands-at: 23%;
-    --answers-at: 58%;
-    --answers-wide: 42%;
-  }
-}
-[data-home] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {
-  --room: 0px;
 }
 @media (max-width: 1024px) {
   [data-home] .gallery .plate .plate__pic {
@@ -413,19 +344,9 @@ body:has([data-home]) {
   [data-home] .gallery .plate--b .plate__pic {
     justify-self: start;
   }
-}
-@media (min-width: 721px) and (max-width: 1024px) {
-  [data-home] .gallery .plate--d .plate__pic--threshold {
-    --u: 1.3px;
-    width: 100%;
-    margin: 0;
-  }
-  [data-home] .gallery .plate--f .plate__pic--flowtime {
-    --u: 0.6px;
-    --stands-at: 18%;
-    --answers-at: 52%;
-    --answers-wide: 44%;
-    width: 100%;
+  /* The jar and the timer have their answers beside them, so they take the row. */
+  [data-home] .gallery .plate:is(.plate--d, .plate--f) .plate__pic {
+    width: auto;
     margin: 0;
   }
 }
@@ -433,35 +354,5 @@ body:has([data-home]) {
   /* From one edge of the words to the other, with what each object reaches past itself. */
   [data-home] .gallery .plate .plate__pic {
     width: 88%;
-  }
-  [data-home] .gallery .plate--d .plate__pic--threshold {
-    --u: min(1.36px, 0.35vw);
-    --stands-at: calc(50 * var(--u));
-    width: auto;
-    margin: 0;
-  }
-  [data-home] .gallery .plate--f .plate__pic--flowtime {
-    --u: 0.42px;
-    --stands-at: 84px;
-    --below: 100px;
-    width: auto;
-    margin: 0;
-  }
-  /* The break it works out reads beside the dial, over the finger that sets it. */
-  [data-home] .plate--f .wa {
-    position: relative;
-  }
-  [data-home] .plate--f .wa__break {
-    position: absolute;
-    bottom: calc(100% + 20px + var(--stand) * 0.52);
-    left: max(56%, 172px);
-    width: min-content;
-    margin: 0;
-    font-size: 36px;
-    line-height: 1.08;
-    translate: 0 50%;
-  }
-  [data-home] .plate--f .wa__break span {
-    white-space: nowrap;
   }
 }

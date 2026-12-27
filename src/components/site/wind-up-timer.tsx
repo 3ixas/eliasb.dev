@@ -59,7 +59,6 @@ const SHAKE: Keyframe[] = Array.from({ length: 29 }, (_, k) => {
  */
 export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind: (minutes: number) => void; release: () => void; grab: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const held = useRef<{ x: number; y: number; fromX: number; fromY: number; angle: number; minutes: number; way: 1 | -1; winding: boolean; middle: boolean; lastX: number } | null>(null);
   const turned = useRef(false);
@@ -73,10 +72,7 @@ export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind
     const timerBox = box.current;
     const row = timerBox?.closest<HTMLElement>("[data-engine]");
     if (!timerBox || !row) return;
-    const laid = buildTimer(row, timerBox, (progress) => {
-      // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-      mark.current?.style.setProperty("--a", progress.toFixed(3));
-    });
+    const laid = buildTimer(row, timerBox);
     build.current = laid;
     return () => {
       build.current = null;
@@ -254,7 +250,6 @@ export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind
         onClick={press}
         onKeyDown={nudge}
       />
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

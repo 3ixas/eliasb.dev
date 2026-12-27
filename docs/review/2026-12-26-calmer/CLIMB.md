@@ -196,3 +196,20 @@ Not judged by Codex or Gemini: the allowance is spent.
 Elias, 27 December, on round 8: "Looks good, the github contributions should knit down as you scroll, assembly for that makes the most sense imo". So the scarf is the one object that is made as you scroll: down the page on a phone and a tablet, across it on a laptop, where the window doesn't stand still for it. On a phone each group of words beside it comes in once the needles have gone by. Not judged by Codex or Gemini.
 
 Elias, on trying it: "once the scroll assembly happens for the github contributions it should stay laid out and not be undone on a scroll up again". What is knitted stays knitted, part way or whole, until the page is loaded again.
+
+## Outcome: option 2, on every page
+
+Elias, 27 December: "This one feels good, and I got good feedback on it, so I think we can move forward with this." Asked whether to publish the homepage first, he chose to calm every page first. `/calm/2` became the homepage, the trial pages were removed, and the same approach went to the other pages: whole objects with one small movement each, words at the left and the object at the right, and fewer objects a page. Every word on those pages stays.
+
+Taken off, each because the words beside it already say it:
+
+- **BNP Paribas**: the strung record cards, the two rulers under "What changed".
+- **Joveen**: the page proofs, the card catalogue, the three rulers, the tally pad.
+- **Optegra**: the rulers, and with them the "What changed" heading (the results at the top say it).
+- **Threshold**: the ruler with its three stamps, the strip of city deposits.
+- **Argus Risk**: the single tag, the maths receipt, the reconciliation slip.
+- **Flowtime**: the ratio rulers, the second time card.
+- **Homepage**: the rope, the weight stack, the history calendar, and the path's hold on the screen.
+- **Everywhere**: the scroll assemblies, "Run again" on the drawings that only replayed one, and the line that marked the section being read.
+
+The last version with all of them is `a69edef` on main. Screens, laptop then phone, before and after: BNP Paribas 8.2 and 10.7 to 7.1 and 8.4; Joveen 7.8 and 9.5 to 5.9 and 6.3; Optegra 5.9 and 6.4 to 4.7 and 5.0; Threshold 7.0 and 8.3 to 5.6 and 6.7; Argus Risk 6.9 and 8.3 to 5.3 and 6.6; Flowtime 6.5 and 7.4 to 5.3 and 6.1; the archive 5.2 and 6.2 to 4.6 and 5.8. Not judged by Codex or Gemini: the allowance is spent.

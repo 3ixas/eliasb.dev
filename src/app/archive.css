@@ -2,8 +2,8 @@
  * The Work archive (DESIGN.md "The Work archive"; Take D 9), from the prototype (docs/review/2026-12-07-archive/final/
  * and shared/): the homepage's plates and their pictures, hung on a timeline. Everything it adds to the shared sheets,
  * in one request, as home.css does for the homepage:
- *   1. The title and its note, and the filters.  2. The three new scenes, each reading --a (0 to 1) from ScrollAssembly
- *   as it assembles, and from SceneReplay when its object plays it again.  3. The timeline: years as tags on one strand,
+ *   1. The title and its note, and the filters.  2. The three new scenes, each reading --a (0 to 1) from SceneReplay when its
+ *   object is pressed.  3. The timeline: years as tags on one strand,
  *   each project strung on it (archive-strand.ts).  4. Narrower: a lane beside each picture for the strand.
  *   5. Forced colours and reduced motion.
  * Without script, before it runs and with reduced motion, every scene shows its end, and every tag and tile is lit.
@@ -95,25 +95,6 @@
     .plate--i .plate__text {
       grid-column: 8 / 12;
     }
-  }
-
-  /* Each picture's entrance: Home Secretary's board is set down, Risk Event Tracker's is wiped in from the left, and Ask
-   Professor Past's study brightens as its lamp comes up. */
-  .plate--g .plate__pic {
-    --k: clamp(0, calc(var(--a, 1) / 0.26), 1);
-    opacity: var(--k);
-    transform: translateY(calc((1 - var(--k)) * 34px)) rotate(calc((1 - var(--k)) * 1.4deg));
-  }
-  .plate--h .plate__pic[data-asm-state="assembling"] {
-    --k: clamp(0, calc(var(--a, 1) / 0.3), 1);
-    clip-path: inset(-80px -80px -80px calc((1 - var(--k)) * (100% + 80px) - 80px));
-  }
-  .plate--i .plate__pic {
-    --k: clamp(0, calc(var(--a, 1) / 0.3), 1);
-    opacity: var(--k);
-  }
-  .plate--i .plate__pic[data-asm-state="assembling"] {
-    filter: brightness(calc(0.55 + var(--k) * 0.45));
   }
 
   /* A crop of a real screenshot: its box is the crop's own ratio, and the image inside is moved, never stretched. Each sets
@@ -407,7 +388,7 @@
   }
 
   /* The three pictures lie on the page itself, so nothing in them is cut at a frame: the board's shadow, the quill's tip. */
-  :is(.plate__pic--hs, .plate__pic--ret, .plate__pic--apl):not([data-asm-state="assembling"]) {
+  :is(.plate__pic--hs, .plate__pic--ret, .plate__pic--apl) {
     overflow: visible;
   }
 

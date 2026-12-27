@@ -14,7 +14,7 @@
 
   /* ---- Buttons: one height, one corner, one edge, one voice ---- */
 
-  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open) {
     min-height: var(--control);
     padding-block: 0;
     border-width: 1px;
@@ -22,22 +22,22 @@
     font: 500 var(--type-ui) / 1.2 var(--sans);
     letter-spacing: 0;
   }
-  body :is(.button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+  body :is(.button, .plate__again, .key, .case-open__act, .tlink__open) {
     padding-inline: 18px;
   }
-  body :is(.key--field, .afr__key) {
+  body .key--field {
     border-color: var(--hair);
     background: none;
     color: var(--ink);
   }
   /* Under a pointer every one of them darkens a little: a filled one lightens by as much. */
-  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key) {
+  body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open) {
     transition:
       background-color 150ms var(--out),
       transform 150ms var(--out);
   }
   @media (hover: hover) and (pointer: fine) {
-    body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open, .afr__key):hover {
+    body :is(.button, .copy-button, .plate__again, .key, .case-open__act, .tlink__open):hover {
       background: color-mix(in srgb, currentColor 6%, transparent);
     }
     body .theme-control:hover {
@@ -52,77 +52,11 @@
     content: none;
   }
 
-  /* Run again stands one distance under what its object shows, whatever room the object's box keeps under its drawing for a
-   shadow or a corner: `--foot` is that room. */
+  /* Run again stands one distance under what its object shows. */
   body [data-role-story] .plate__again {
     display: block;
     width: fit-content;
-    margin-top: calc(32px - var(--foot, 0px));
-  }
-  .story-sheet {
-    --foot: 1px;
-  }
-  .rc {
-    --foot: 2px;
-  }
-  .pt {
-    --foot: 6px;
-  }
-  .mr {
-    --foot: 5px;
-  }
-  .st {
-    --foot: 47px;
-  }
-  .pf {
-    --foot: -18px;
-  }
-  .dv {
-    --foot: 38px;
-  }
-  .cg {
-    --foot: -6px;
-  }
-  .jr {
-    --foot: 28px;
-  }
-  .ty {
-    --foot: 44px;
-  }
-  .ps {
-    --foot: 40px;
-  }
-  .rl {
-    --foot: 40px;
-  }
-  .sp {
-    --foot: -14px;
-  }
-  [data-role-story="optegra"] .jr {
-    --foot: 58px;
-  }
-  @media (max-width: 719.98px) {
-    .story-sheet {
-      --foot: 1px;
-    }
-    .rc {
-      --foot: 11px;
-    }
-    .pt {
-      --foot: 41px;
-    }
-    .st {
-      --foot: 4px;
-    }
-    .ty {
-      --foot: 30px;
-    }
-    .rl {
-      --foot: 12px;
-    }
-    .sp {
-      --foot: -8px;
-    }
+    margin-top: 32px;
   }
 
   /* A copy button holds both of its words in one place, so it is as wide as the longer and never changes size. */
@@ -139,13 +73,10 @@
     display: none;
   }
 
-  /* ---- Corners: boxes and pictures 12, thumbnails 6 ---- */
+  /* ---- Corners: boxes and pictures 12 ---- */
 
-  body :is(.path__figure img, .scene--shot .zoom, .scene--shot .zoom img, .tlink select, .next-panel) {
+  body :is(.tlink select, .next-panel) {
     border-radius: var(--r-small);
-  }
-  body :is(.path__rows :is(img, i), .things__rows .row__thumb, .things__rows .row__thumb img) {
-    border-radius: var(--r-thumb);
   }
 
   /* ---- The way back, and the links to more of the work: 16 px, one stroke of a pen under them (calm-ground.css) ---- */

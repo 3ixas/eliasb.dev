@@ -195,8 +195,7 @@ for (const route of rolePages) {
       page.locator("main .plate__again:visible").evaluateAll((buttons) =>
         buttons
           .filter((button) => {
-            // The two rulers stand to the right of their sentences, and their button under the rulers.
-            const figure = button.closest(".mr")?.querySelector(".mr__steel") ?? button.closest("figure") ?? button.parentElement!;
+            const figure = button.closest("figure") ?? button.parentElement!;
             return Math.abs(button.getBoundingClientRect().left - figure.getBoundingClientRect().left) > 1;
           })
           .map((button) => button.className),
@@ -205,17 +204,15 @@ for (const route of rolePages) {
   });
 }
 
-for (const route of ["/things-i-make/threshold", "/things-i-make/flowtime"]) {
-  test(`${route}'s choices start on the edge of what they choose for`, async ({ page }) => {
-    await atRest(page, route);
-    const gaps = await page.locator(".case-seg:visible").evaluateAll((all) =>
-      all.map((group) => {
-        const word = document.createRange();
-        word.selectNodeContents(group.querySelector("button")!);
-        return Math.abs(word.getBoundingClientRect().left - group.parentElement!.getBoundingClientRect().left);
-      }),
-    );
-    expect(gaps.length).toBeGreaterThan(0);
-    expect(gaps.filter((gap) => gap > 1)).toEqual([]);
-  });
-}
+test("Threshold's choices start on the edge of what they choose for", async ({ page }) => {
+  await atRest(page, "/things-i-make/threshold");
+  const gaps = await page.locator(".case-seg:visible").evaluateAll((all) =>
+    all.map((group) => {
+      const word = document.createRange();
+      word.selectNodeContents(group.querySelector("button")!);
+      return Math.abs(word.getBoundingClientRect().left - group.parentElement!.getBoundingClientRect().left);
+    }),
+  );
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(gaps.filter((gap) => gap > 1)).toEqual([]);
+});

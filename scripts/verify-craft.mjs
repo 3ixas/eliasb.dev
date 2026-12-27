@@ -40,7 +40,6 @@ const motionTransitions = [
   ['::view-transition-group(.route-title)', 'a panel title carries across to its page (DESIGN.md "Motion")'],
   ['::view-transition-group(.route-title-swap)', 'a short panel name crossfades into a longer page title (DESIGN.md "Motion")'],
   [':root[data-theme-changing]', 'the theme changes'],
-  ['.section-heading__mark::after', "the current section's cobalt line draws under its heading (DESIGN.md \"Section headings\")"],
   ['.copy-button__room', 'Copy rolls up and Copied rolls in under it, as on a departure board'],
   ['.handle', "a picture's object moves aside as the picture turns, on a spring (DESIGN.md \"Pictures\")"],
   ['.plate__pic::after', 'a picture catches the light where the pointer is, and lets it go'],
@@ -48,13 +47,10 @@ const motionTransitions = [
   ['.book__box', "Off the clock's book turns a little to its pointer (calm climb)"],
   ['.ticket', "Off the clock's ticket is drawn up a little from its ground (calm climb)"],
   ['.print__paper', "Off the clock's print comes up large from where it leans, and goes back (calm climb)"],
-  ['.headed__aim', "a phrase of Where I'm headed is underlined in its cord's colour as the cord is drawn out"],
-  ['.headed__parts p', "a part of Where I'm headed comes forward with its cord, at the cord's pace"],
   ['.fs__branch', "BNP Paribas's Role story's flag: the ink leaves one path and runs the other as the switch is thrown (calm climb)"],
   ['.yr__head::before', "a year's air comes up behind its tag as the archive's strand reaches it"],
   ['.tl__ties', "a project's knot fills and its stitch draws as the archive's strand reaches it"],
   ['.resume__art', "a Résumé object lifts, tips or turns on a spring under a hover or its text link's focus"],
-  ['.tro-dp__note', "Threshold's deposit notes are laid on their weeks, or lifted off them, a note at a time"],
   ['.fsx__div', "Flowtime's card-index divider lifts out of its box, or drops back, under a press of its tab"],
 ];
 

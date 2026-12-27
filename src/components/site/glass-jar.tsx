@@ -67,9 +67,9 @@ function Banknote({ note, k, up }: { note: Note; k: number; up: number }) {
   // A sum is cut as large as its panel takes, whatever its length.
   const size = Math.min(7.6, 45 / note.amount.length);
   return (
-    <div className="gj__note" data-part={`note-${k}`} data-of={note.of} style={{ transform: lies(k, up) }}>
+    <div className="gj__note" data-of={note.of} style={{ transform: lies(k, up) }}>
       <div className="gj__lands" data-lands={k}>
-        <div className="gj__leaf gj__leaf--low" data-part={`low-${k}`}>
+        <div className="gj__leaf gj__leaf--low">
           {leaf(h / 2, null, "gj-leaf-low")}
         </div>
         <div className="gj__leaf">
@@ -97,7 +97,6 @@ function Banknote({ note, k, up }: { note: Note; k: number; up: number }) {
  */
 export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; reading: Reading; counted: Reading; put: (jar: Jar) => void; newTab: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const place = districtAt(jar);
   // The notes in the jar: they follow the answer once it has settled, a few at a time, under a lifted lid.
@@ -114,16 +113,13 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
     const jarBox = box.current;
     const row = jarBox?.closest<HTMLElement>("[data-engine]");
     if (!jarBox || !row) return;
-    const laid = buildJar(row, jarBox, pile(many, PILE), (progress) => {
-      // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-      mark.current?.style.setProperty("--a", progress.toFixed(3));
-    });
+    const laid = buildJar(row);
     build.current = laid;
     return () => {
       build.current = null;
       laid.stop();
     };
-  }, [many]);
+  }, []);
 
   // More notes fall in one after another, from over the mouth; fewer leave the way they came, the last in first.
   useEffect(() => {
@@ -322,16 +318,15 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
   return (
     <div ref={box} className="gj gj--front" data-lid={lifted ? "up" : off ? "off" : "on"}>
       {art.defs}
-      <span className="gj__stands" data-part="stands" aria-hidden="true" />
-      <span className="gj__floats" data-part="floats" aria-hidden="true" />
-      <div className="gj__stage" data-part="stage">
+      <span className="gj__stands" aria-hidden="true" />
+      <div className="gj__stage">
         <div className="gj__art" aria-hidden="true">
-          <div className="gj__glass" data-part="glass">
+          <div className="gj__glass">
             {art.far}
           </div>
           {art.farTwine}
           {/* What the glass bends of the notes into each side, and what its base does. */}
-          <div className="gj__bent" data-part="bent" style={{ "--full": Math.min(1, (feet[feet.length - 1] + 18) / 66) } as CSSProperties}>
+          <div className="gj__bent" style={{ "--full": Math.min(1, (feet[feet.length - 1] + 18) / 66) } as CSSProperties}>
             <i />
             <i />
             <i />
@@ -339,12 +334,12 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
           {printed.map((note, k) => (
             <Banknote key={k} note={note} k={k} up={feet[k]} />
           ))}
-          <div className="gj__glass gj__glass--near" data-part="glass">
+          <div className="gj__glass gj__glass--near">
             {art.near}
           </div>
           {art.nearTwine}
         </div>
-        <div className="gj__hang" data-part="twine">
+        <div className="gj__hang">
           <svg className="gj__string" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true">
             <path d="M0 0C30 4 88 20 100 100" />
             <path d="M0 0C30 4 88 20 100 100" />
@@ -409,7 +404,6 @@ export function GlassJar({ jar, reading, counted, put, newTab }: { jar: Jar; rea
           </div>
         </div>
       </div>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

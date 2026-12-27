@@ -52,7 +52,9 @@ async function sampleZoomTransition(page: Page, action: () => Promise<void>): Pr
         document.startViewTransition = original;
         const vt = original(updateCallback);
         vt.ready
-          .then(() => {
+          .then(async () => {
+            // Where the scroll puts the print is known a frame after the page has moved, and the browser follows it there.
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             const group = document.getAnimations().find((animation) => (animation.effect as KeyframeEffect | null)?.pseudoElement === "::view-transition-group(zoom-shot)");
             if (!group) {
               vt.skipTransition();

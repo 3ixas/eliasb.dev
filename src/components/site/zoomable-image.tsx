@@ -239,8 +239,8 @@ export function ZoomableImage({ src, alt, width, height, sizes, preload }: { src
         dialogEl.close();
         delete inlineImg.dataset.zoomHidden;
         flushSync(resetZoomState);
-        // If the page moved while the dialog was open and carried the thumbnail out of view, bring it back before the new snapshot.
-        if (!isInViewport(inlineImg)) inlineImg.scrollIntoView({ block: "nearest", behavior: "instant" });
+        // If the page moved while the dialog was open and carried the thumbnail out of view, bring it back before the new snapshot, to the middle: at the window's edge its object is still coming in.
+        if (!isInViewport(inlineImg)) inlineImg.scrollIntoView({ block: "center", behavior: "instant" });
         inlineImg.dataset.zooming = "";
         inlineImg.style.viewTransitionName = "zoom-shot";
         restoreFocus(true);

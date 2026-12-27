@@ -30,6 +30,20 @@ const light = (page: Page) => plate(page, "joveen").getByRole("switch");
 const loupe = (page: Page) => plate(page, "joveen").getByRole("slider");
 const lever = (page: Page) => plate(page, "optegra").getByRole("slider");
 
+/** A reading once it has stopped changing. */
+async function settled<T>(read: () => Promise<T>) {
+  let last = await read();
+  await expect
+    .poll(async () => {
+      await new Promise((done) => setTimeout(done, 300));
+      const before = last;
+      last = await read();
+      return last === before;
+    }, { timeout: 30_000 })
+    .toBe(true);
+  return last;
+}
+
 /** Every object live: each one's code comes as the page nears it, and a control answers only then. */
 const live = async (page: Page) => {
   for (const control of [again(page), light(page), lever(page)]) await hydrated(control);
@@ -107,34 +121,28 @@ test.describe("Work", () => {
 test.describe("Work with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("each object builds as it climbs the screen, comes apart the same way back, and is whole by the time it is read", async ({ page }) => {
-    // A build glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow:
-    // Playwright's WebKit paints in software, at 3 to 15 frames a second here, and BNP Paribas's build is some 50 frames long.
-    test.setTimeout(300_000);
-    const glide = { timeout: 45_000 };
+  test("each object has one small movement as it climbs the screen, and stands whole by the time it is read", async ({ page }) => {
+    // A movement glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow.
+    test.slow();
+    const glide = { timeout: 30_000 };
+    const pose = (slug: Slug) => plate(page, slug).locator("[data-part]").evaluateAll((parts) => parts.map((part) => new DOMMatrix(getComputedStyle(part).transform).toString()).join(" "));
+    const at = (slug: Slug, share: number) =>
+      plate(page, slug)
+        .locator(".plate__pic")
+        .evaluate((element, share) => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY - innerHeight * share, behavior: "instant" }), share);
     await page.goto("/");
     await live(page);
-    for (const slug of slugs) {
-      const mark = plate(page, slug).locator('[data-asm="engine"]').first();
-      const built = () => mark.evaluate((element) => Number(getComputedStyle(element).getPropertyValue("--a")));
-      const at = (share: number) =>
-        plate(page, slug)
-          .locator(".plate__pic")
-          .evaluate((element, share) => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY - innerHeight * share, behavior: "instant" }), share);
-      // Its top at the foot of the screen, then a tenth of a screen at a time until its foot is four tenths of the way down.
-      const last = await plate(page, slug)
-        .locator(".plate__pic")
-        .evaluate((element) => 0.4 - element.getBoundingClientRect().height / innerHeight);
-      await at(0.98);
-      await expect.poll(built, { ...glide, message: `${slug}, coming in` }).toBeLessThan(0.2);
-      for (let share = 0.9; share > last && (await built()) < 1; share -= 0.1) {
-        await at(share);
-        await page.waitForTimeout(120);
-      }
-      // The page has stopped; a slow runner draws the last step a frame later.
-      await expect.poll(built, { ...glide, message: `${slug}, read` }).toBe(1);
-      await at(0.98);
-      await expect.poll(built, { ...glide, message: `${slug}, going back` }).toBeLessThan(0.2);
+    for (const slug of ["joveen", "optegra"] as const) {
+      await at(slug, 0.02);
+      const read = await settled(() => pose(slug));
+      await at(slug, 0.9);
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, coming in` }).not.toBe(read);
+      await at(slug, 0.02);
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, read again` }).toBe(read);
+      // Reduced motion takes the movement away and leaves the object's own drawing: the same as when it is read.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, whole` }).toBe(read);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
     }
   });
 });

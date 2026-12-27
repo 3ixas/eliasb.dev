@@ -29,7 +29,6 @@
     /* Eight columns of twelve, or as tall as two thirds of the screen. */
     --sheet-w: min(calc((100% - 264px) / 12 * 8 + 168px), 94vh);
     --below: 64px;
-    --room: 0px;
     grid-row: 2;
     grid-column: 1 / -1;
     container-type: normal;
@@ -43,13 +42,8 @@
     position: static;
     display: block;
     width: var(--sheet-w);
-    margin-bottom: calc(var(--below) + var(--room));
+    margin-bottom: var(--below);
     aspect-ratio: 297 / 210;
-  }
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
-      --room: 88vh;
-    }
   }
   body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under) {
     position: absolute;
@@ -89,7 +83,7 @@
   .sheet__again {
     position: absolute;
     right: 0;
-    bottom: calc(var(--room));
+    bottom: 0;
     display: flex;
     align-items: end;
     width: var(--sheet-w);
@@ -136,16 +130,8 @@
   }
   .sheet--front {
     /* How it lies on the desk before it turns: where, how large, how far back and how far round. */
-    --desk-x: -10;
-    --desk-y: -14;
-    --desk-scale: 0.84;
-    --desk-back: 58;
-    --desk-round: -36;
     /* Where the calliper lies on the paper until it is picked up, in its own widths and heights. */
-    --rest-x: -252;
-    --rest-y: 40;
     /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
-    --fold: 0.33;
     /* How long a jaw of the calliper is, from its point to the end of its pad. */
     --jaw: 160px;
     /* What its wires are made of, over paper and page alike. */
@@ -172,7 +158,7 @@
   }
   /* Drawn once, at their full size, and only moved from then on. */
   @media (prefers-reduced-motion: no-preference) {
-    .sheet :is(.sheet__stage, .sheet__paper, .sheet__wires, .sheet__shadow, .sheet__pins, .sheet__taut, .sheet__bite, .sheet__calliper, .sheet__jaw, .sheet__ink) {
+    .sheet :is(.sheet__jaw, .sheet__ink) {
       will-change: transform;
     }
   }
@@ -277,37 +263,9 @@
     position: absolute;
     inset: 0;
   }
-  /* Everything that lifts is hinged at Today; until it does, only the ink is there. */
-  .sheet__plot :is(.sheet__wires, .sheet__shadow, .sheet__taut) {
-    transform-origin: 0 50%;
-    opacity: 0;
-  }
-  .sheet__plot .sheet__wires {
-    color: var(--wire);
-  }
-  .sheet__plot .sheet__shadow {
-    color: #23362b;
-  }
   .sheet__plot .sheet__ends {
     left: calc(83% + 6px);
     width: calc(var(--jaw) * 0.6);
-  }
-  /* The wall of pins, lying on its side from the horizon until it stands. */
-  .sheet__plot .sheet__pins {
-    left: 83%;
-    width: 46%;
-    color: var(--wire);
-    transform-origin: 0 50%;
-    opacity: 0;
-  }
-  .sheet__taut {
-    position: absolute;
-    left: 0;
-    width: 83%;
-    height: 5px;
-    margin-top: -2.5px;
-    /* Dark against the paper, with a lit edge that carries it over a dark page. */
-    background: linear-gradient(light-dark(#8fa79b, #fff) 30%, #0c1a14 50%);
   }
   .sheet__price {
     position: absolute;
@@ -450,13 +408,7 @@
       display: block;
     }
     .sheet--front {
-      --desk-x: -3;
-      --desk-y: -7;
-      --desk-scale: 0.7;
-      --rest-x: -165;
-      --rest-y: 35;
       --jaw: 88px;
-      --fold: 0.54;
     }
     .sheet__rail {
       width: 10px;
@@ -475,11 +427,6 @@
     }
     .sheet__calliper {
       width: calc(17% + 30px);
-    }
-  }
-  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
-      --room: 70vh;
     }
   }
 
@@ -709,7 +656,8 @@
   }
   @media (max-width: 720px) {
     body .plate__pic--crafted.plate__pic--bnp {
-      --longer: 40px;
+      /* As tall as its words, which keep their size, and its drawing, which narrows with the screen. */
+      --longer: max(36px, 414px - 90vw);
     }
     .sheet--back {
       --slip-top: 12px;
@@ -759,12 +707,6 @@
     }
     .sheet__readout :is(dt, dd) {
       padding-inline: 0.42em;
-    }
-  }
-  /* On the narrowest phones the back is as tall as its words and its drawing. */
-  @media (max-width: 360px) {
-    body .plate__pic--crafted.plate__pic--bnp {
-      --longer: 84px;
     }
   }
   .sheet--back .sheet__clip {

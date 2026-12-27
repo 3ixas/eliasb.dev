@@ -6,7 +6,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, t
 import type { Assembly } from "@/components/parts/assembly-engine";
 import type { ArgusTick } from "@/components/site/argus-prices";
 import { halfTurn, paintString } from "@/components/site/string-ink";
-import { buildTags, castOf, lightOn, OPENS_STALE, stageAt } from "@/components/site/swing-tags-build";
+import { buildTags, castOf, lightOn, stageAt } from "@/components/site/swing-tags-build";
 import { flick, knock, letGo, pull, resting, run, settle, tagsStart, take, turnOver, type Rig, type Tag } from "@/components/site/swing-tags-state";
 import { ageText, argusPositions, argusProvenanceCopy as copy, formatUsd, isStale, numberName, priceText, STALE_AFTER_S, sumParts, sumText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { thingsPictures } from "@/content/stretch/things-pictures";
@@ -50,7 +50,7 @@ function Front({ tick, index }: { tick: ArgusTick; index: number }) {
         {thingsPictures.argus.mark}
       </p>
       {/* Always on the page and shown when it is due, so the stamp lands without a node being added mid-swing. */}
-      <div className="sw__stamps" data-stale={stale || undefined} data-part={index === OPENS_STALE ? "stamp" : undefined}>
+      <div className="sw__stamps" data-stale={stale || undefined}>
         <span className="sw__stamp">{copy.stale}</span>
       </div>
     </div>
@@ -105,7 +105,6 @@ export function SwingTags({
   /** The visitor has pulled for a price. */ asked: () => void;
 }) {
   const object = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const tags = useRef<readonly Tag[]>(tagsStart(ticks.length));
   const rig = useRef<Rig>({ hangs: ticks.map(() => ({ at: 0, long: 1, row: 0 })), wide: 1, high: 1, thick: 1 });
@@ -282,10 +281,7 @@ export function SwingTags({
         hangs: parts.map(({ hung, drop }) => ({ at: hung.offsetLeft, long: drop.offsetTop + card.offsetHeight / 2, row: Number(getComputedStyle(hung).getPropertyValue("--row")) })),
       };
       build.current?.stop();
-      build.current = buildTags(row, (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
+      build.current = buildTags(row);
       if (near) paint();
     };
     fit();
@@ -430,7 +426,6 @@ export function SwingTags({
           </li>
         ))}
       </ul>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

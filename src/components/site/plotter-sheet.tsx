@@ -5,7 +5,7 @@ import { useContext, useEffect, useRef, useState, type KeyboardEvent, type Mouse
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { EngineContext, grouped, readout } from "@/components/site/bnp-engine";
 import { buildSheet } from "@/components/site/plotter-sheet-build";
-import { PLOT_MS, paintEnds, paintInk, paintPins, paintShadow, paintWires, plotAgain, type Plot } from "@/components/site/sheet-ink";
+import { PLOT_MS, paintEnds, paintInk, plotAgain, type Plot } from "@/components/site/sheet-ink";
 import { openTo, REACH, read, runAgain, runOf, scaleAt, sheetStart, spreadAt, STEPS, WALKS, type Sheet } from "@/components/site/sheet-state";
 import { simulationCopy as copy } from "@/content/stretch/simulation-copy";
 
@@ -35,11 +35,10 @@ const KEYS: Record<string, (scale: number) => number> = {
 };
 const stillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const opening = readout(read(sheetStart));
-const LAYERS = [0, 1, 2] as const;
 
 /**
  * BNP Paribas's plotter sheet (calm climb, crafted objects): a thousand possible paths in green ink under a bulldog clip,
- * which lift off the paper and lie down again as the page scrolls (plotter-sheet-build.ts). The spread is in the visitor's
+ * with a calliper that closes on them as the page scrolls (plotter-sheet-build.ts). The spread is in the visitor's
  * hand: pull the calliper's jaws, or drag sideways anywhere on the sheet, and every path opens or closes about today's
  * level, its end moves, and one price and the readout follow. Run again has the plotter draw a new run, as open as the
  * last. A finger that sets off up or down scrolls the page instead, unless it has the calliper; a press is the picture's,
@@ -56,7 +55,6 @@ export function PlotterSheet({
 }) {
   const engine = useContext(EngineContext);
   const box = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const [sheet, setSheet] = useState<Sheet>(sheetStart);
   const [said, setSaid] = useState("");
@@ -73,19 +71,15 @@ export function PlotterSheet({
     const find = <T extends HTMLElement>(name: string) => picture.querySelector<T>(name)!;
     const ink = find<HTMLCanvasElement>(".sheet__ink");
     const ends = find<HTMLCanvasElement>(".sheet__ends");
-    const pins = find<HTMLCanvasElement>(".sheet__pins");
     // The run seen through the paper from its back, where the sheet has one to turn to (not on the Role story).
     const ghost = picture.querySelector<HTMLCanvasElement>(".sheet__ghost");
     const label = find(".sheet__price");
-    const taut = find(".sheet__taut");
     const table = find(".sheet__readout");
     const values = [...table.querySelectorAll("dd")].map((value) => value.firstChild as Text);
     const slider = find('[role="slider"]');
     const jaws = { high: find('[data-jaw="high"]'), low: find('[data-jaw="low"]') };
     const rail = find(".sheet__rail");
     const pen = find(".sheet__pen");
-    const wires = LAYERS.map((k) => find<HTMLCanvasElement>(`.sheet__wires[data-layer="${k}"]`));
-    const shadows = LAYERS.map((k) => find<HTMLCanvasElement>(`.sheet__shadow[data-layer="${k}"]`));
 
     let alive = true;
     let shown = latest.current.scale;
@@ -96,7 +90,7 @@ export function PlotterSheet({
     let last = 0;
     let plotting = 0;
     let saying = 0;
-    let lifting = 0;
+    let haunting = 0;
     let plotH = 1;
 
     const plotOf = (scale: number): Plot => ({ run: runOf(latest.current), reading: read({ ...latest.current, scale }) });
@@ -122,25 +116,11 @@ export function PlotterSheet({
       });
       slider.setAttribute("aria-valuetext", texts[2]);
     };
-    // The run lifted off the paper, and its ghost through the back, painted once it has settled: a canvas at a time, when the page is idle.
+    // The run's ghost through the back is painted once it has settled, when the page is idle.
     const idle = (run: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(run, { timeout: 600 }) : setTimeout(run, 60));
-    const lift = () => {
-      const mine = ++lifting;
-      const plot = plotOf(latest.current.scale);
-      const jobs = [
-        () => {
-          paintPins(pins, plot.reading.bands);
-          taut.style.top = `${at(plot.reading.price).toFixed(2)}px`;
-        },
-        ...LAYERS.flatMap((k) => [() => paintWires(wires[k], plot, k), () => paintShadow(shadows[k], plot, k)]),
-        () => ghost && paintInk(ghost, plot),
-      ];
-      const next = () => {
-        if (!alive || mine !== lifting) return;
-        jobs.shift()?.();
-        if (jobs.length) idle(next);
-      };
-      idle(next);
+    const haunt = () => {
+      const mine = ++haunting;
+      if (ghost) idle(() => alive && mine === haunting && paintInk(ghost, plotOf(latest.current.scale)));
     };
     const say = () => {
       // Emptied first, so the same line twice is still read.
@@ -155,7 +135,7 @@ export function PlotterSheet({
       show(aim.current, true);
       latest.current = openTo(latest.current, aim.current);
       setSheet(latest.current);
-      lift();
+      haunt();
       say();
     };
     const step = (now: number) => {
@@ -195,7 +175,7 @@ export function PlotterSheet({
       rail.style.transform = pen.style.transform = "";
       show(latest.current.scale, true);
       setSheet(latest.current);
-      lift();
+      haunt();
       if (told) say();
     };
     /** When the page last scrolled: nothing is painted under a scroll, so the first run waits for it, and picks up after. */
@@ -226,7 +206,7 @@ export function PlotterSheet({
       // As open as it was going to be: a run asked for mid-settle settles first.
       latest.current = first ? latest.current : runAgain(openTo(latest.current, aim.current));
       shown = aim.current;
-      lifting++;
+      haunting++;
       if (stillness()) return done(told);
       // The last run's figures leave the readout while the new one is plotted; its own print when it is down.
       paper.setAttribute("data-plotting", first ? "first" : "");
@@ -291,22 +271,16 @@ export function PlotterSheet({
 
     const laid = still
       ? null
-      : buildSheet(picture, paper, (progress) => {
-          // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-          mark.current?.style.setProperty("--a", progress.toFixed(3));
-        });
+      : buildSheet(picture);
     build.current = laid;
 
     const resized = new ResizeObserver(() => {
       plotH = ink.offsetHeight;
       if (plotting) return;
       show(shown, true);
-      lift();
+      haunt();
     });
     resized.observe(ink);
-    // The wires take the light of the page they hang over, so a changed theme paints them again.
-    const relit = new MutationObserver(lift);
-    relit.observe(document.documentElement, { attributeFilter: ["data-theme", "data-lights"] });
     return () => {
       alive = false;
       cancelAnimationFrame(moving);
@@ -317,7 +291,6 @@ export function PlotterSheet({
       faint?.remove();
       paper.removeAttribute("data-awaits");
       resized.disconnect();
-      relit.disconnect();
       engine?.register(null);
       open.current = () => {};
       build.current = null;
@@ -383,10 +356,10 @@ export function PlotterSheet({
   };
   return (
     <div ref={box} className="sheet sheet--front" onPointerDown={hold} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop} onClick={press}>
-      <div className="sheet__stage" data-part="turn">
+      <div className="sheet__stage">
         {art.paper}
         <div className="sheet__print">
-          <dl className="sheet__readout" data-part="readout">
+          <dl className="sheet__readout">
             {[copy.paths, copy.price, copy.spread].map((name, index) => (
               <div key={name}>
                 <dt>{name}</dt>
@@ -395,20 +368,12 @@ export function PlotterSheet({
             ))}
           </dl>
           <div className="sheet__plot">
-            {LAYERS.map((k) => (
-              <canvas key={k} className="sheet__shadow" data-layer={k} data-part={`shadow-${k}`} aria-hidden="true" />
-            ))}
-            <div className="sheet__run" data-part="ink">
+            <div className="sheet__run">
               <canvas className="sheet__ink" role="img" aria-label={description} />
             </div>
-            <canvas className="sheet__ends" data-part="ends" aria-hidden="true" />
-            <canvas className="sheet__pins" data-part="pins" aria-hidden="true" />
-            {LAYERS.map((k) => (
-              <canvas key={k} className="sheet__wires" data-layer={k} data-part={`wires-${k}`} aria-hidden="true" />
-            ))}
-            <span className="sheet__taut" data-part="taut" aria-hidden="true" />
+            <canvas className="sheet__ends" aria-hidden="true" />
             <span className="sheet__price" aria-hidden="true">
-              <span data-part="readout">{copy.price}</span>
+              <span>{copy.price}</span>
             </span>
             <span className="sheet__rail" aria-hidden="true">
               {art.rail}
@@ -418,7 +383,7 @@ export function PlotterSheet({
             </span>
             <div
               className="sheet__calliper"
-              data-part="calliper"
+             
               role="slider"
               tabIndex={0}
               aria-label={copy.spread}
@@ -442,11 +407,10 @@ export function PlotterSheet({
             <span>{copy.end}</span>
           </p>
         </div>
-        <div className="sheet__bite" data-part="clip">
+        <div className="sheet__bite">
           {art.clip}
         </div>
       </div>
-      <span ref={mark} hidden data-asm="engine" />
       <p className="sr-only" aria-live="polite">
         {said}
       </p>

@@ -32,7 +32,7 @@ export function GitHubYear({ activity, total }: { activity: CompactActivity; tot
       <p className="otc__count">
         {copy.contributions(totalText)}
       </p>
-      <div ref={scroller} className="gh-year" data-asm="picture" data-picture="" role="img" aria-label={copy.name(totalText)} tabIndex={0} data-github-scroll>
+      <div ref={scroller} className="gh-year" data-picture="" role="img" aria-label={copy.name(totalText)} tabIndex={0} data-github-scroll>
         <div className="gh-year__sheet" style={{ "--weeks": weekCount } as CSSProperties}>
           <div className="gh-year__months">
             {calendar.monthLabels.map(({ column, label, row, span }) => (

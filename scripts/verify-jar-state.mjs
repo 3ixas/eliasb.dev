@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { choose, districtAt, handfuls, jarStart, pile, read, restore, save, turnTo } from "../src/components/site/jar-state.ts";
+import { choose, districtAt, jarStart, pile, read, restore, save, turnTo } from "../src/components/site/jar-state.ts";
 import { answerSaid } from "../src/content/stretch/threshold-answer.ts";
 import { calculatorDistricts, propertyTypes, thresholdAnswer, thresholdScenario } from "../src/content/stretch/threshold-calculator.ts";
 import { thresholdCities } from "../src/content/stretch/threshold-link.ts";
@@ -42,15 +42,11 @@ assert.deepEqual([...reached].sort(), ["saving", "short"], "the site's pay and s
 assert.deepEqual([amounts({ ...jarStart, savings: 6000 }), read({ ...jarStart, savings: 6000 }).lid], [["£6,000"], "off"]);
 assert.deepEqual([amounts({ ...jarStart, pay: 800 }), read({ ...jarStart, pay: 800 }).lid], [["£2,500"], "on"]);
 
-// However many there are, they stay inside the jar, in order, and come out in no more than eight handfuls.
+// However many there are, they stay inside the jar, in order.
 for (const notes of [1, 2, 3, 8, 9, 15, 33, 41, 200]) {
   const feet = pile(notes, { apart: 17, most: 84 });
   assert.equal(feet.length, notes);
   assert.ok(feet.every((foot, k) => foot <= 84 + 1e-9 && (k === 0 || foot > feet[k - 1])), `${notes} notes`);
-  const held = handfuls(notes, 8);
-  assert.equal(held.length, notes);
-  assert.ok(Math.max(...held) <= 7 && held.every((hand, k) => k === 0 || hand - held[k - 1] <= 1));
-  assert.equal(held.filter((hand) => hand === 0).length, 1);
 }
 
 // Kept for the visit and read back; anything else is ignored.

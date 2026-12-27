@@ -13,7 +13,7 @@ The site's direction from 24 December 2026 (`docs/design/DESIGN.md`): a near-whi
 _Avoid_: Calm climb, v1 (the names of the prototype)
 
 **The path**:
-The homepage's one takeover, under the opening: Elias's working life drawn to scale by the scroll as one line that branches with each thing he took on, over a rule of months, ending at what he does now. Its lengths and dates are true, and `verify:path` checks them.
+The homepage's one line under the opening: Elias's working life drawn to scale, whole on one screen, branching with each thing he took on, over a rule of months. It draws itself once as it is first seen and never holds the page. Its lengths and dates are true, and `verify:path` checks them.
 _Avoid_: Timeline, journey
 
 **The price line**:
@@ -25,7 +25,7 @@ The older name, still in the code (`plate__pic`) and in a few spoken names ("Loo
 _Avoid_: Panel, tile, card
 
 **Scene**:
-A drawn thing in a long-form page's prose that carries a figure or a moment of the story, in its own unit and to scale. It assembles in its own way (**Scroll assembly**).
+A drawn thing in a long-form page's prose that carries a figure or a moment of the story, in its own unit and to scale. It stands whole.
 _Avoid_: Illustration, animation (a scene can hold still), hero image
 
 **Object**:
@@ -37,7 +37,7 @@ What an **Object** or a pass shows when turned over: a drawing of what is under 
 _Avoid_: Underside, tooltip, popover, hidden content (nothing a visitor needs is only there)
 
 **Find**:
-A hidden thing a visitor discovers by playing: pressing, holding or dragging. Finds sit in the prose and beside the objects, no two alike on a page (the pencil that writes Threshold's PRD line, the phrases that light Where I'm headed's rope, the weight stack's pin, the calendar's leaf). Every find is a real, named control that works from the keyboard and with reduced motion. None is counted.
+A hidden thing a visitor discovers by playing: pressing, holding or dragging. Finds sit in the prose and beside the objects, no two alike on a page (the book that opens, the ticket that turns to his stars, the nineteen Wohnviertel in Threshold's prose). Every find is a real, named control that works from the keyboard and with reduced motion. None is counted.
 _Avoid_: Discovery, Easter egg, secret
 
 **Visitor's own pass**:
@@ -45,12 +45,12 @@ The pass that hangs beside Say hello on the homepage, made out to whoever is rea
 _Avoid_: Receipt (the line it replaced), footer, score, stats
 
 **Strand**:
-A drawn line that ties things in order. The **Work archive**'s runs from under its note past each year to every project, with a knot at each, inking in as the page is read. The **Résumé**'s experience runs down one with a knot and a date tag per job. Where I'm headed's are the three cords of a rope, each drawn out by its point's phrase.
+A drawn line that ties things in order. The **Work archive**'s runs from under its note past each year to every project, with a knot at each, inking in as the page is read. The **Résumé**'s experience runs down one with a knot and a date tag per job.
 _Avoid_: Timeline (the page's arrangement, not the line), thread, rule
 
-**Scroll assembly**:
-How things arrive on this site: each **Object** comes together in its own way as it is scrolled to, driven by the scroll rather than a timer and whole near the middle of the screen. It is posed once while the page is still and only moves, turns, scales or fades after that, so a phone keeps up. Reduced motion and no script show the end state from the first frame.
-_Avoid_: Reveal on scroll, fade-in
+**Small movement**:
+How an **Object** lives on this site: whole from the first frame, it makes one small movement of its own as it is scrolled in, and undoes it on the way back (the jar's lid screws down, the lens comes into focus). It only moves, turns, scales or fades, so a phone keeps up. The scarf is the one object that is made by the scroll. Reduced motion and no script show the end state from the first frame.
+_Avoid_: Reveal on scroll, scroll assembly (what it replaced on 27 December 2026)
 
 **Panel**:
 Only the endings of the long-form pages: the next role, the next project, and Flowtime's "All projects" to `/things-i-make`. Its earlier senses are in History.
@@ -89,7 +89,7 @@ Elias's four habits: start from a real problem, write it down first, ship it so 
 _Avoid_: Claims of users or impact, a section of habit cards, a note beside an unrelated object
 
 **Work**:
-The first section after the opening: a staggered gallery of three **Objects**, BNP Paribas, Joveen and Optegra, each with its name, role and dates, one result and the link to its **Role story**. BNP Paribas is first and given the most room. Each carries its employer's slug as its id. Employment leads, so Work comes before **Things I make** ([#157](https://github.com/3ixas/eliasb.dev/issues/157)).
+The first section after the opening: three **Objects**, BNP Paribas, Joveen and Optegra, each at the right of its name, role and dates, one result and the link to its **Role story**. BNP Paribas is first. Each carries its employer's slug as its id. Employment leads, so Work comes before **Things I make** ([#157](https://github.com/3ixas/eliasb.dev/issues/157)).
 _Avoid_: Experience, CV, calling Elias's own projects "Work"
 
 **Staff pass**:
@@ -109,7 +109,7 @@ The homepage section for Elias's own projects: **Featured work** as three **Obje
 _Avoid_: Work (that means employment), On my own
 
 **Off the clock**:
-The homepage section for Elias's own time, following the theme: the Central London running photo (it opens larger); the training week as a weight stack, whose pin can be moved to show another day's session; the book he is reading and the film he last watched; this week in history on a tear-off calendar; and his GitHub year, knitted as a scarf, with **Now making**. Each item is a **Live signal** with a fallback, and stale saved data says where and when it is from.
+The homepage section for Elias's own time, following the theme: the Central London running photo (it opens larger); the book he is reading and the film he last watched; and his GitHub year, knitted as a scarf, with **Now making**. Each item is a **Live signal** with a fallback, and stale saved data says where and when it is from.
 _Avoid_: Library, Personal signals, Board, a static schedule
 
 **Now making**:
@@ -140,7 +140,7 @@ Elias's career on one printable sheet at `/resume`, for a recruiter who wants it
 _Avoid_: Online CV, CV page, a Google Drive link, a separately written résumé
 
 **Where I'm headed**:
-Who Elias wants to become as an engineer: the homepage section after **Things I make**, at `#how-i-work`, linked from the page's foot. One line, then the three things he is working towards, each beside its cord of a rope (his words, 24 December 2026). A direction of growth, not a particular job or company, with no job title, ask or availability ([#352](https://github.com/3ixas/eliasb.dev/issues/352)).
+Who Elias wants to become as an engineer: the homepage section after **Things I make**, at `#how-i-work`, linked from the page's foot. One line, then the three things he is working towards, in a row (his words, 24 December 2026). A direction of growth, not a particular job or company, with no job title, ask or availability ([#352](https://github.com/3ixas/eliasb.dev/issues/352)).
 _Avoid_: Timeline, CV in chronological order, level titles ("aspiring Staff"), any ask or availability signal ("Not yet issued", "Valid from", "open to"), named companies, criticism of large organisations, words that claim drive instead of showing it ("passionate", "driven")
 
 **Maker of clarity**:
@@ -195,7 +195,7 @@ _Avoid_: Grid of every project, filters on the homepage
 **Signature motion** (superseded):
 The one motion a surface is remembered by, and the only motion that belongs to it: the **Signature entrance** (in the history below) for the hero, an employer's **Staff pass** lean (a pendulum on touch screens) for **Work** and each **Role story**, the screenshot straightening for **Things I make**, **Margin notes** (in the history below) drawing for **How I work**, the Now making pulse for **Off the clock**, Elias filling with cobalt in the footer for the end of the page ([#200](https://github.com/3ixas/eliasb.dev/issues/200)), and nothing on the 404, which holds still. An object brings its signature with it wherever it appears. The self-issued pass for **Where I'm headed** holds still, so Work's one signature stays the employer passes' lean ([#190](https://github.com/3ixas/eliasb.dev/issues/190)). Everything else that moves is shared (scroll sway, a **Fastener**'s reaction, the theme crossfade) or feedback (a state change that only shows what is hovered, focused or chosen, such as an index row turning cobalt with its arrow nudge), and never counts against a surface's one. A signature is defined by what moves, not by what starts it: a hover can start a signature, as it starts the lean and the straightening ([#199](https://github.com/3ixas/eliasb.dev/issues/199)).
 Superseded on the homepage: the **Quiet index**'s signature is the **Margin** itself, and each **Closer look** moves the way its own thing would ([#279](https://github.com/3ixas/eliasb.dev/issues/279)). The inner pages followed on 26 October 2026 ([#301](https://github.com/3ixas/eliasb.dev/issues/301)); in the Passes and panels refinement ([#521](https://github.com/3ixas/eliasb.dev/issues/521), R-52), both the homepage opening and each Role story keep the hanging 3D **Staff pass** (`PassLight` + `StaffPass`).
-Superseded on 8 December 2026 by **Scroll assembly**, in which every **Picture** arrives its own way, and by the handled passes, including the 404's **Visitor pass**, which no longer holds still ([#592](https://github.com/3ixas/eliasb.dev/issues/592)).
+Superseded on 8 December 2026 by Scroll assembly (retired on 27 December 2026 for **Small movement**), in which every **Picture** arrives its own way, and by the handled passes, including the 404's **Visitor pass**, which no longer holds still ([#592](https://github.com/3ixas/eliasb.dev/issues/592)).
 _Avoid_: Calling shared or feedback motion a section's signature, two signatures on one surface
 
 **Stretch direction** (superseded):
@@ -209,7 +209,7 @@ _Avoid_: Bottom sheet, drawer, a closer look that appears as the page scrolls
 
 **Reading line** (retired):
 Retired ([#302](https://github.com/3ixas/eliasb.dev/issues/302)). It was the line 38% down a phone screen that put the row crossing it in focus. Nothing on a phone now happens because of where a row sits on the screen.
-Since 8 December 2026, **Scroll assembly** and the Work archive's **Strand** follow where things sit on the screen again, under their own names.
+From 8 December 2026, Scroll assembly, until **Small movement** replaced it, and the Work archive's **Strand** follow where things sit on the screen again, under their own names.
 _Avoid_: Scroll trigger
 
 **Quiet index** (retired):

@@ -48,7 +48,10 @@ const roles: LongForm[] = (Object.keys(roleStories) as RoleStorySlug[]).map((slu
     back: roleStoryBack,
     meta: [story.role, story.dates, ...(story.setting?.split(" · ") ?? [])],
     lede: plain(roleGlance[slug].lede),
-    chapters: (Object.keys(roleStorySectionLabels) as RoleStoryChapter[]).map((id) => ({ id, label: roleStorySectionLabels[id], leads: (story.sections[id].points ?? []).map(({ lead }) => lead) })),
+    // A chapter whose words the results at the top have already said has no place of its own.
+    chapters: (Object.keys(roleStorySectionLabels) as RoleStoryChapter[])
+      .filter((id) => story.sections[id].points || roleGlance[slug].sections[id]?.paragraphs?.some((short) => short !== null) !== false)
+      .map((id) => ({ id, label: roleStorySectionLabels[id], leads: (story.sections[id].points ?? []).map(({ lead }) => lead) })),
     end: story.next
       ? { nav: roleStoryCopy.nextRole, href: `/work/${story.next}`, says: passRecords[story.next].short }
       : { nav: roleStoryCopy.backToWork, href: roleStoryBack.href, says: roleStoryBack.label },
@@ -106,7 +109,7 @@ for (const { route, name, title, description, back, meta, lede, chapters, end, o
     test("its chapters are in order under their headings, each point under its lead", async ({ page }) => {
       const sections = page.locator(".essay section.essay__prose");
       await expect(sections.locator("h2")).toHaveText(chapters.map(({ label }) => label));
-      for (const { id, leads } of chapters) await expect(page.locator(`section#${id} li > strong, section#${id} li > span > strong`)).toHaveText(leads);
+      for (const { id, leads } of chapters) await expect(page.locator(`section#${id} li .essay__words > strong`)).toHaveText(leads);
     });
 
     test("a chapter's address opens on that chapter and focuses it", async ({ page }) => {
@@ -129,13 +132,10 @@ for (const { route, name, title, description, back, meta, lede, chapters, end, o
       expect((await on.boundingBox())!.y).toBeLessThan((await page.locator("#say-hello").boundingBox())!.y);
     });
 
-    test("with reduced motion everything is whole at once", async ({ page }) => {
+    test("with reduced motion nothing moves by the scroll", async ({ page }) => {
       await live(page);
-      const unfinished = () =>
-        page
-          .locator("main [data-asm]")
-          .evaluateAll((marks) => marks.filter((mark) => !["", "1"].includes(getComputedStyle(mark).getPropertyValue("--a").trim())).map((mark) => mark.className || mark.id));
-      await expect.poll(unfinished).toEqual([]);
+      expect(await page.evaluate(() => document.getAnimations().filter(({ timeline }) => !(timeline instanceof DocumentTimeline)).length)).toBe(0);
+      expect(await page.locator("main [data-part]").evaluateAll((parts) => parts.flatMap((part) => part.getAnimations()).length)).toBe(0);
     });
 
     test("without script its chapters and its objects are there", async ({ browser, baseURL }) => {

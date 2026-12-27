@@ -19,11 +19,10 @@ const oldest = (held: readonly Held[]) => held.reduce((a, b) => (b.at < a.at || 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The prices held, ageing while `box` is on screen and an age on show still counts: a fresh price's, or the one named by
- * `open` past stale, and never before `awake`. `newEvent` brings the next price for the oldest, or for the one named, and returns
+ * The prices held, ageing while `box` is on screen and one of them is still fresh, and never before `awake`. `newEvent` brings the next price for the oldest, or for the one named, and returns
  * it; `reset` brings back the prices the page opened with, at the ages they had.
  */
-export function useArgusPrices(box: RefObject<HTMLElement | null>, open: string | null = null, awake = true) {
+export function useArgusPrices(box: RefObject<HTMLElement | null>, awake = true) {
   const [held, setHeld] = useState(opening);
   const [clock, setClock] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -39,7 +38,7 @@ export function useArgusPrices(box: RefObject<HTMLElement | null>, open: string 
 
   const ticks = held.map((tick) => shown(tick, clock));
 
-  const ageing = awake && seen && ticks.some((tick) => !isStale(tick.age) || tick.symbol === open);
+  const ageing = awake && seen && ticks.some((tick) => !isStale(tick.age));
   useEffect(() => {
     if (!ageing) return;
     const timer = window.setInterval(() => setClock((now) => now + 1), 1000);

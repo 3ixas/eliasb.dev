@@ -45,7 +45,6 @@ const DIES: Keyframe[] = [{ opacity: 1, easing: "cubic-bezier(0,.7,.2,1)" }, { o
  */
 export function Lightbox({ description, of, name, shot }: { description: string; of: string; name: string; shot: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const films = useRef<Films>(filmsStart);
   const [frame, setFrame] = useState(frameAt(filmsStart));
@@ -122,10 +121,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
         }
       }
       build.current?.stop();
-      build.current = buildLightbox(row, here, gate, (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
+      build.current = buildLightbox(row, gate);
       show();
       here.setAttribute("data-laid", "");
       if (!picture) return;
@@ -245,7 +241,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       {art.defs}
       <span className="lb__cast" aria-hidden="true" />
       <span className="lb__lamp" data-lamp="" aria-hidden="true">
-        <span className="lb__glow" data-part="light" />
+        <span className="lb__glow" />
       </span>
       {art.cord}
       <div className="lb__win" aria-hidden="true">
@@ -258,8 +254,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       {art.frame}
       <div className="lb__glass" role="img" aria-label={description}>
         <span className="lb__lamp" data-lamp="">
-          <span className="lb__ends" data-part="ends" />
-          <span className="lb__opal" data-part="light" />
+          <span className="lb__opal" />
         </span>
         <span className="lb__rules" />
         {art.words}
@@ -273,7 +268,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       </div>
       <div className="lb__pane" aria-hidden="true">
         <div className="lb__lamp" data-lamp="">
-          <div className="lb__lamp" data-part="light">
+          <div className="lb__lamp">
             {BOTH.map((k) => (
               <div key={k} className="lb__run" data-k={k} data-part={`film-${k}`}>
                 <canvas className="lb__film" data-film={k} />
@@ -287,14 +282,14 @@ export function Lightbox({ description, of, name, shot }: { description: string;
           <div className="lb__pencil" data-film="">
             <div className="lb__tab">
               {art.tape}
-              <div className="lb__write" data-part="write">
-                <div data-part="written">{art.written}</div>
+              <div className="lb__write">
+                <div>{art.written}</div>
               </div>
             </div>
             {(["near", "far"] as const).map((side) => (
               <div key={side} className={`lb__half lb__half--${side}`}>
-                <div className="lb__sweep" data-part={`sweep-${side}`}>
-                  <div className="lb__still" data-part={`still-${side}`}>
+                <div className="lb__sweep">
+                  <div className="lb__still">
                     {art.ring}
                   </div>
                 </div>
@@ -326,14 +321,13 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       <button type="button" className="lb__switch" role="switch" aria-checked={lit} aria-label={`${of}, ${name}`} onClick={flick}>
         <span className="lb__neon" aria-hidden="true">
           <span data-lamp="">
-            <span data-part="light" />
+            <span />
           </span>
         </span>
         <span className="lb__rocker" aria-hidden="true">
           <i />
         </span>
       </button>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { DotLine } from "@/components/parts/dot-line";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -18,7 +17,6 @@ import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink } from "@/content/stretch/things-pictures";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** A row's line: the shorter one the homepage gives a project, else its own outcome. */
 const rowOutcomes: Readonly<Partial<Record<string, string>>> = thingsIMake.rowOutcomes;
@@ -41,11 +39,11 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
       <TitleTransition name={transition?.name} share={transition?.share}>
         <h3 className="plate__name">{entry.name}</h3>
       </TitleTransition>
-      <p className="plate__line" style={order(1)}>
+      <p className="plate__line">
         {line}
       </p>
       {meta && (
-        <p className="plate__meta" style={order(2)}>
+        <p className="plate__meta">
           <DotLine facts={meta} />
         </p>
       )}
@@ -53,13 +51,10 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
   );
 }
 
-/** Where a plate's next part comes in its words' order: after the line, and the type when it shows. */
-export const after = ({ meta }: PlateShow, at: number) => (meta ? at + 1 : at);
-
-export function CaseStudyLink({ project: entry, at }: { project: Project; at: number }) {
+export function CaseStudyLink({ project: entry }: { project: Project }) {
   const transition = projectPanelTransition(entry.slug);
   return (
-    <Link className="plate__link" href={entry.links.caseStudy!} style={order(at)} transitionTypes={transition && titleLinkTypes(transition.name)}>
+    <Link className="plate__link" href={entry.links.caseStudy!} transitionTypes={transition && titleLinkTypes(transition.name)}>
       {caseStudyLink(entry.name)}
     </Link>
   );
@@ -81,9 +76,9 @@ export function ThresholdPlate(show: PlateShow) {
         between={<ThresholdAnswer />}
         back={<NotebookBack />}
       />
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 3)} />
+        <CaseStudyLink project={entry} />
       </div>
     </ThresholdFrame>
   );
@@ -104,9 +99,9 @@ export function ArgusPlate(show: PlateShow) {
         front={<ArgusStream />}
         back={<WiringCard />}
       />
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 2)} />
+        <CaseStudyLink project={entry} />
       </div>
     </article>
   );
@@ -119,9 +114,9 @@ export function FlowtimePlate(show: PlateShow) {
   const entry = show.project;
   return (
     <FlowtimeFrame className="plate plate--f" id={entry.slug}>
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 3)} />
+        <CaseStudyLink project={entry} />
       </div>
       <Turnable
         className="plate__pic plate__pic--flowtime plate__pic--crafted"
@@ -192,13 +187,13 @@ export function ThingsIMake() {
         <ArgusPlate project={project("argus-risk")} line={rowLine(project("argus-risk"))} />
         <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />
         {others.length > 0 && (
-          <ul className="rows things__rows" data-asm="0.55">
+          <ul className="rows things__rows">
             {others.map((entry) => (
               <ProjectRow key={entry.slug} project={entry} />
             ))}
           </ul>
         )}
-        <Link className="text-link things__all" href="/things-i-make" data-asm="0.55">
+        <Link className="text-link things__all" href="/things-i-make">
           {thingsIMake.allThings(projects.length)}
           <Arrow />
         </Link>

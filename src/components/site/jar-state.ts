@@ -51,12 +51,6 @@ export function pile(notes: number, { apart, most }: { apart: number; most: numb
   return Array.from({ length: notes }, (_, k) => (k === 0 ? 0 : apart + (k - 1) * rest));
 }
 
-/** The notes taken out in at most `most` handfuls: which one each note is in. What is saved is always one of its own. */
-export function handfuls(notes: number, most: number): number[] {
-  const each = Math.ceil((notes - 1) / (most - 1));
-  return Array.from({ length: notes }, (_, k) => (k === 0 ? 0 : 1 + Math.floor((k - 1) / each)));
-}
-
 export const save = (jar: Jar): string => JSON.stringify(jar);
 
 /** Reads a kept jar back; null for anything that is not one. */

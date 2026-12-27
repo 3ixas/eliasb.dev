@@ -2,23 +2,19 @@ import { assemble, type Pose, type Track } from "@/components/parts/assembly-eng
 import { STAGES, WINDOW } from "@/components/site/string-ink";
 
 /*
- * How Argus Risk's tags open (calm climb): they hang from their rail edge on, their strings a little wound. As the page
- * scrolls each turns to face you, slowly, the next on its way before the last is still, like one breath of air along the
- * rail; and as they come to rest the stale one takes its stamp. In place, in under a screen.
+ * Argus Risk's tags hang from their rail, printed and stamped, their strings a little wound: as they come up the screen
+ * each turns the last of the way to face you, the next on its way before the last is still, like one breath of air along
+ * the rail.
  */
 
-/** The least room over the rail, in px, once the tags are whole. */
-const RAIL_CLEAR = 110;
-/** The tag that opens already stale, whose stamp is the build's last moment; any other is stamped as its price ages. */
-export const OPENS_STALE = 2;
-/** Each tag: how far round it is wound, in degrees, and when it sets off and is still. Each starts edge on. */
+/** Each tag: how far round it is wound, in degrees, and when it sets off and is still. */
 const SPINS = [
-  { wound: 90, from: 0.06, until: 0.66 },
-  { wound: -90, from: 0.16, until: 0.78 },
-  { wound: 90, from: 0.26, until: 0.9 },
+  { wound: 38, from: 0.06, until: 0.66 },
+  { wound: -38, from: 0.16, until: 0.78 },
+  { wound: 38, from: 0.26, until: 0.9 },
 ] as const;
-const STAMPS = 0.86;
-/** How much shorter a wound string is, in px. */
+/** A quarter turn winds a string as far as its strip is drawn, and shortens it by this, in px. */
+const QUARTER = 90;
 const WINDS_UP = 7;
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
@@ -47,11 +43,10 @@ const READY = 0.003;
 
 const sampled = (part: string, places: number, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: places + 1 }, (_, k) => ({ at: k / places, ...poseAt(k / places) })) });
 
-/** The strings run down from a `share` of a quarter turn. */
-function unwinding(share = 1): Track[] {
+function unwinding(): Track[] {
   return SPINS.flatMap(({ wound, from, until }, k): Track[] => {
-    const angle = (t: number) => wound * share * unwound(between(t, from, until));
-    const tight = (t: number) => Math.abs(angle(t) / wound);
+    const angle = (t: number) => wound * unwound(between(t, from, until));
+    const tight = (t: number) => Math.abs(angle(t)) / QUARTER;
     const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, 90, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
     // The strip is stepped, never slid: each place shows one stage of the twist.
     const stages: { at: number; stage: number }[] = [];
@@ -73,35 +68,4 @@ function unwinding(share = 1): Track[] {
   });
 }
 
-export const tagTracks = (): Track[] => [
-  ...unwinding(),
-  // The ink comes up as the stamp is eased down on to the paper.
-  {
-    part: "stamp",
-    keys: [
-      { at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" },
-      { at: STAMPS + 0.12, opacity: 1, transform: "scale(1)" },
-    ],
-  },
-];
-
-/** Gently: printed and stamped, they only turn the last of the way to face you. */
-const settles = () => unwinding(0.42);
-
-export function buildTags(row: HTMLElement, settled: (progress: number) => void) {
-  return assemble(
-    row,
-    {
-      tracks: tagTracks(),
-      gently: settles,
-      // From the rail showing at the foot of the screen to the whole of it standing well above the middle, or, where it
-      // is nearly as tall as the screen, to its rail nearing the top: the stamp lands while all three tags are in view.
-      range: () => {
-        const start = row.offsetHeight * 0.1;
-        const whole = Math.min(window.innerHeight * 0.62 + row.offsetHeight / 2, window.innerHeight - RAIL_CLEAR);
-        return { start, length: whole - start };
-      },
-    },
-    settled,
-  );
-}
+export const buildTags = (row: HTMLElement) => assemble(row, { tracks: unwinding() });

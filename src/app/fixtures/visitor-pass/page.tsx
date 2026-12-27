@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@/app/home.css";
-import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { GuestPassSlot } from "@/components/site/guest-pass-slot";
 import { SayHello } from "@/components/site/say-hello";
 import { counted } from "@/components/site/visitor-number";
@@ -22,7 +21,6 @@ export default async function VisitorPassFixture({ searchParams }: { searchParam
         <div style={{ height: "500vh" }} />
         <SayHello pass={<GuestPassSlot visitor={counted(Number((await searchParams).visitor))} />} />
       </main>
-      <ScrollAssembly />
     </div>
   );
 }

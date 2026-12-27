@@ -1,5 +1,5 @@
 /* The small finds in the role stories' words: each plays once pressed, and the case-study page counts the ones that
-   count. Loaded with role-story.css on the case-study page. */
+   count. Loaded with essay.css on the case-study page. */
 @layer site {
   /* ---- The small finds in the words ---- */
 
@@ -31,7 +31,7 @@
     vertical-align: -0.12em;
   }
 
-  /* "both CPU and GPU": the same tests land on each, a tick over each word. */
+  /* "both CPU and GPU": the same tests land on each, and each word goes green. */
   .essay .runs {
     --ok: light-dark(#00764a, #3ecf8e);
   }
@@ -39,26 +39,8 @@
     position: relative;
     transition: color 0.2s ease;
   }
-  .essay .runs__p::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 1px);
-    width: 6px;
-    height: 10px;
-    margin-left: -3px;
-    border: solid var(--ok);
-    border-width: 0 2.4px 2.4px 0;
-    opacity: 0;
-    transform: rotate(45deg) scale(0.3);
-    pointer-events: none;
-  }
   .essay .runs[data-run] .runs__p {
     color: var(--ok);
-  }
-  .essay .runs[data-run] .runs__p::after {
-    opacity: 1;
-    transform: rotate(45deg);
   }
 
   /* "Give AI work phases": each phase marked in turn, as its own stage. */
@@ -261,15 +243,6 @@
   /* ---- Motion: the finds play; with reduced motion each is drawn at its end ---- */
 
   @media (prefers-reduced-motion: no-preference) {
-    .essay .runs[data-run] .runs__p::after {
-      animation: story-tick 0.45s var(--spring) backwards;
-    }
-    .essay .runs[data-run] .runs__p:first-of-type::after {
-      animation-delay: 0.25s;
-    }
-    .essay .runs[data-run] .runs__p:last-of-type::after {
-      animation-delay: 0.8s;
-    }
     .essay .skip[data-held] {
       animation: story-no 0.45s ease;
     }

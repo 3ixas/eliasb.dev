@@ -48,11 +48,11 @@ test("an inner page's header links lead to the homepage's sections", async ({ pa
 test.describe("route stylesheet loading and client navigation (#572)", () => {
   test("every route loads its own stylesheets on direct navigation", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".path > .opening")).toHaveCSS("display", /^(grid|flex)$/);
+    await expect(page.locator(".opening")).toHaveCSS("display", /^(grid|flex)$/);
     await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".things__rows").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".headed__parts").first()).toHaveCSS("list-style-type", "none");
-    await expect(page.locator(".still__scene").first()).toHaveCSS("position", /^(absolute|relative)$/);
+    await expect(page.locator(".still__paints")).toHaveCSS("position", "absolute");
 
     await page.goto("/things-i-make");
     await expect(page.locator(".yr__card").first()).toHaveCSS("text-decoration-line", "none");
@@ -87,16 +87,16 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
 
     await page.locator(".site-header__name").click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator(".path > .opening")).toHaveCSS("display", /^(grid|flex)$/);
+    await expect(page.locator(".opening")).toHaveCSS("display", /^(grid|flex)$/);
     await expect(page.locator(".plate").first()).toHaveCSS("display", "grid");
     await expect(page.locator(".headed__parts").first()).toHaveCSS("list-style-type", "none");
-    await expect(page.locator(".still__scene").first()).toHaveCSS("position", /^(absolute|relative)$/);
+    await expect(page.locator(".still__paints")).toHaveCSS("position", "absolute");
 
-    // The homepage's styles are already loaded here: the story's essay, its scenes and its object still take role-story.css.
+    // The homepage's styles are already loaded here: the story's essay, its scenes and its object still take essay.css.
     await page.locator('a[href="/work/bnp-paribas"]').first().click();
     await expect(page).toHaveURL(/\/work\/bnp-paribas$/);
     await expect(page.locator(".price-line__cut").first()).toHaveCSS("fill", "none");
-    await expect(page.locator(".essay")).toHaveCSS("display", "grid");
+    await expect(page.locator(".essay__prose ul").last()).toHaveCSS("display", "grid");
 
     await page.locator('a[href="/resume"]').first().click();
     await expect(page).toHaveURL(/\/resume$/);

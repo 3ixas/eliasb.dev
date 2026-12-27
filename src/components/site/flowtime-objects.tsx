@@ -1,14 +1,10 @@
 "use client";
 
-import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
-import { Steel } from "@/components/site/case-steel";
-import { breakSeconds, DEFAULT_BREAK_RATIO, flowtimeBreakCopy as copy, focusRange, pomodoro } from "@/content/stretch/flowtime-break";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 
 /*
- * Flowtime's case study (calm climb, board 8, run 41): the decisions' objects and the card index
- * of How it's built, drawn whole on the server. The scroll lays each from --a, which the page's assembly writes both
- * ways (`data-asm="picture"`); without script or with reduced motion --a is not written and each rests finished. Their
- * code comes as they approach (flowtime-deferred.tsx). Styles in flowtime-objects.css.
+ * Flowtime's case study: the time card beside its first decision and the card index of How it's built, drawn whole on the
+ * server. Their code comes as they approach (flowtime-deferred.tsx). Styles in flowtime-objects.css.
  */
 
 const style = (props: Record<string, string | number>) => props as CSSProperties;
@@ -44,29 +40,9 @@ function since(ms: number) {
   return h ? `${h}:${two(m)}:${two(s)}` : `${m}:${two(s)}`;
 }
 
-/** A buff time card: its band, its numbered lines, in and out. */
-function Card({ name, stamp, out, total, rows }: { name: string; stamp: string | null; out?: ReactNode; total?: string; rows: number }) {
-  return (
-    <div className="ft-card" role="img" aria-label={name}>
-      <span className="ft-card__notch" />
-      <span className="ft-card__band" />
-      {Array.from({ length: rows }, (_, line) => (
-        <span key={line} className="ft-card__row">
-          <span>{line + 1}</span>
-          <span>{line === 0 && stamp && <b className="ft-card__ink">{stamp}</b>}</span>
-          <span>{line === 0 && out}</span>
-        </span>
-      ))}
-      {total !== undefined && (
-        <span className="ft-card__total">
-          <b>{total}</b>
-        </span>
-      )}
-    </div>
-  );
-}
+const LINES = 6;
 
-/** The card stamped the moment this visit began; its total is now minus that stamp, so a sleeping tab loses nothing. */
+/** A buff time card stamped the moment this visit began; its total is now minus that stamp, so a sleeping tab loses nothing. */
 export function TimeCard() {
   const arrival = useArrival();
   const now = useNow();
@@ -74,116 +50,20 @@ export function TimeCard() {
   const total = arrival === null || now === null ? "0:00" : since(now - arrival);
   return (
     <div className="ftc__obj">
-      <Card name={stamp ? `${stamp} · ${total}` : total} stamp={stamp} total={total} rows={6} />
-    </div>
-  );
-}
-
-/* ---- The break follows the focus: two steel rules to one scale, the share settable ---- */
-
-const RATIOS = [
-  [3, "⅓"],
-  [4, "¼"],
-  [5, "⅕"],
-  [6, "⅙"],
-  [7, "⅐"],
-  [8, "⅛"],
-] as const;
-const MOST = focusRange.max;
-const MARKS = [0, 30, 60, 90];
-
-/** How long you focused, set by hand; the break it earns by Flowtime's own rule at the share chosen, a fifth by default. */
-export function Breaks() {
-  const [focus, setFocus] = useState<number>(focusRange.start);
-  const [ratio, setRatio] = useState<number>(DEFAULT_BREAK_RATIO);
-  const [own, setOwn] = useState(false);
-  const rest = breakSeconds(focus * 60, ratio) / 60;
-  return (
-    <div className="fbk__obj" data-own={own ? "" : undefined}>
-      <p className="fbk__big" aria-hidden="true">
-        {copy.break} {copy.minutes(rest)}
-      </p>
-      <div className="fbk__rule">
-        <p className="fbk__say">
-          <label htmlFor="fbk-focus">{copy.slider}</label>
-          <b aria-hidden="true">{copy.minutes(focus)}</b>
-        </p>
-        <Steel
-          max={MOST}
-          every={1}
-          mid={10}
-          marks={MARKS}
-          value={focus}
-          range={{
-            id: "fbk-focus",
-            min: focusRange.min,
-            step: 1,
-            valueText: `${focus} min, ${copy.break} ${copy.minutes(rest)}`,
-            onChange: (minutes) => {
-              setOwn(true);
-              setFocus(minutes);
-            },
-          }}
-        >
-          <span className="fbk__pom" style={style({ "--n": pomodoro.focus / MOST })} aria-hidden="true">
-            <i>{copy.pomodoro}</i>
+      <div className="ft-card" role="img" aria-label={stamp ? `${stamp} · ${total}` : total}>
+        <span className="ft-card__notch" />
+        <span className="ft-card__band" />
+        {Array.from({ length: LINES }, (_, line) => (
+          <span key={line} className="ft-card__row">
+            <span>{line + 1}</span>
+            <span>{line === 0 && stamp && <b className="ft-card__ink">{stamp}</b>}</span>
+            <span />
           </span>
-        </Steel>
-      </div>
-      <div className="fbk__rule fbk__rule--break">
-        <p className="fbk__say">
-          <span>{copy.break}</span>
-          <b aria-hidden="true">{copy.minutes(rest)}</b>
-        </p>
-        <Steel max={MOST} every={1} mid={10} marks={MARKS} value={rest}>
-          <span className="fbk__pom" style={style({ "--n": pomodoro.rest / MOST })} aria-hidden="true" />
-        </Steel>
-      </div>
-      <div className="case-seg fbk__ratios" role="group" aria-label={copy.break}>
-        {RATIOS.map(([share, glyph]) => (
-          <button
-            key={share}
-            type="button"
-            aria-pressed={share === ratio}
-            onClick={() => {
-              setOwn(true);
-              setRatio(share);
-            }}
-          >
-            {glyph}
-          </button>
         ))}
+        <span className="ft-card__total">
+          <b>{total}</b>
+        </span>
       </div>
-      <p className="sr-only" role="status">
-        {own ? `${copy.break} ${copy.minutes(rest)}` : ""}
-      </p>
-    </div>
-  );
-}
-
-/* ---- Ask, don't assume: the same card, left unfinished, a question pencilled where it should end ---- */
-
-/** In when this visit began, nothing out: a "?" pencilled in the out column. Flowtime's own answers aren't in the words, so it asks without them. */
-export function Unfinished() {
-  const arrival = useArrival();
-  const stamp = arrival === null ? null : clock(arrival);
-  const ask = (
-    <svg className="fak__q" viewBox="0 0 54 76" aria-hidden="true" focusable="false">
-      <path pathLength={1} d="M10 20C10 9 18 4 27 4s17 6 17 15c0 12-15 14-16 27v6" />
-      <path className="fak__dot" d="M27.6 66.5l.4.6" />
-    </svg>
-  );
-  return (
-    <div className="fak__obj">
-      <Card name={stamp ? `${stamp} · ?` : "?"} stamp={stamp} out={ask} rows={5} />
-      <svg className="fak__pencil" viewBox="0 0 240 22" aria-hidden="true" focusable="false">
-        <path d="M0 11L24 3V19Z" fill="#e8c9a0" />
-        <path d="M0 11L8 8.3V13.7Z" fill="#3a3a3a" />
-        <rect x="24" y="3" width="176" height="16" fill="#e6b532" />
-        <rect x="24" y="3" width="176" height="5" fill="#f3cf62" />
-        <rect x="200" y="2" width="20" height="18" fill="#bfc2c6" />
-        <rect x="220" y="2" width="18" height="18" rx="3" fill="#d9827a" />
-      </svg>
     </div>
   );
 }

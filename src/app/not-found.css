@@ -130,19 +130,6 @@
     text-wrap: pretty;
   }
 
-  /* Each row's drawing comes together as the list climbs the screen, a row at a time (ScrollAssembly's --a); whole without
-   script, with reduced motion and once it has assembled. The last row's last piece arrives by --a 1. */
-  .not-found__list .mark {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-  }
-
-  .not-found__list[data-asm-state="assembling"] .mark {
-    --m: clamp(0, calc((var(--a, 1) - var(--row, 0) * 0.08) * 5 - var(--k, 0) * 0.33), 1);
-    opacity: var(--m);
-    transform: translateY(calc((1 - var(--m)) * -6px)) scale(calc(0.85 + var(--m) * 0.15));
-  }
-
   /* ---- The Visitor pass, hung as the homepage's is ---- */
 
   .visitor {

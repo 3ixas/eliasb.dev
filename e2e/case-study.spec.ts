@@ -45,29 +45,6 @@ test.describe("Threshold's case study", () => {
     expect((await both())[1]).toBeGreaterThan(monthly);
   });
 
-  test("pay and savings give each of the three answers, and each is said", async ({ page }) => {
-    const pay = chapter(page, "decisions").getByRole("slider", { name: "Monthly take-home pay" });
-    const savings = chapter(page, "decisions").getByRole("slider", { name: "Current savings" });
-    const said = chapter(page, "decisions")
-      .getByRole("listitem")
-      .filter({ has: page.getByRole("slider", { name: "Monthly take-home pay" }) })
-      .getByRole("status");
-    await hydrated(pay);
-    const answers = new Set<string>();
-    for (const [control, key] of [
-      [savings, "End"],
-      [savings, "Home"],
-      [pay, "Home"],
-    ] as const) {
-      const before = await said.innerText();
-      await control.press(key);
-      await expect(said).not.toHaveText(before);
-      await expect(said).not.toHaveText("");
-      answers.add(await said.innerText());
-    }
-    expect(answers.size).toBe(3);
-  });
-
   test("each choice rewrites the link", async ({ page }) => {
     const link = page.locator("#threshold-link");
     const city = link.getByRole("combobox", { name: thresholdLinkCopy.city });
@@ -149,18 +126,6 @@ test.describe("Flowtime's case study", () => {
     const most = await slider.inputValue();
     await dial.press("ArrowLeft");
     await expect(slider).not.toHaveValue(most);
-  });
-
-  test("the share picked sets the break beside its decision", async ({ page }) => {
-    const third = chapter(page, "decisions").getByRole("button", { name: "⅓" });
-    await hydrated(third);
-    const said = chapter(page, "decisions")
-      .getByRole("listitem")
-      .filter({ has: page.getByRole("button", { name: "⅓" }) })
-      .getByRole("status");
-    await third.click();
-    await expect(third).toHaveAttribute("aria-pressed", "true");
-    await expect(said).toContainText(/\b15\b/);
   });
 
   test("its cards come forward one at a time", async ({ page }) => {

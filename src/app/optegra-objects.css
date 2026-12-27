@@ -1,54 +1,19 @@
 /*
- * Calm climb, board 7 (run 39): Optegra's Role story, its objects in optegra-objects.tsx. The opening
- * is the homepage's trial lens (trial-lens.css draws it); the role its two staff passes (pass.css prints them); each
- * decision beside its object (role-story-objects.css lays the rows); What changed on Joveen's steel rules
- * (joveen-objects.css draws them for both pages); What I took with me set large, with no object. Only;
- * under `main`'s page none of them shows and the story is `main`'s exactly.
- *
- * Every object builds from --a, which the page's scroll assembly writes both ways (`data-asm="picture"`); without script
- * and with reduced motion it is not written, and every part reads 1: whole. Run again sets `data-run`, and the object
- * runs from --run instead, then rests where the scroll has it.
+ * Optegra's Role story: its objects, drawn by optegra-objects.tsx. The opening is the homepage's trial lens (trial-lens.css
+ * draws it); the role its two staff passes (pass.css prints them); the scoping tickets on a steel rail; the split test two
+ * prints under one light. joveen-objects.css holds the light the two pages share.
  */
 
-@layer site {
-  :is(.story-tl, .ps, .rl, .sp) {
-    display: none;
-  }
-}
-
 @layer calm {
-  [data-role-story="optegra"] :is(.scene--homepage, .scene--amd, .scene--results) {
-    display: none;
-  }
-  [data-role-story="optegra"] :is(.ps, .rl, .sp) {
-    display: block;
-    min-width: 0;
-    margin: 0;
-  }
-  [data-role-story="optegra"] :is(.ps, .rl, .sp) .plate__again:focus-visible,
   [data-role-story="optegra"] .story-tl :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
   [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj) {
-    --p: var(--a, 1);
     position: relative;
   }
-  [data-role-story="optegra"] :is(.ps__obj, .rl__obj, .sp__obj)[data-run] {
-    --p: var(--run);
-    animation: story-run var(--run-ms, 3s) cubic-bezier(0.4, 0, 0.4, 1) both;
-  }
-  [data-role-story="optegra"] .ps__obj[data-run] {
-    --run-ms: 2.2s;
-  }
-  [data-role-story="optegra"] .rl__obj[data-run] {
-    --run-ms: 4.2s;
-  }
-  [data-role-story="optegra"] .sp__obj[data-run] {
-    --run-ms: 3.4s;
-  }
 
-  /* ---- The opening: the words beside the trial lens over its print, the pass not shown ---- */
+  /* ---- The opening: the words beside the trial lens over its print ---- */
 
   [data-role-story="optegra"] .story-tl {
     display: block;
@@ -63,33 +28,23 @@
   }
 
   /* ---- The role: two staff passes, the second laid on the first ---- */
-
-  [data-role-story="optegra"] .ps {
-    grid-column: 8 / 13;
-    align-self: start;
-    margin-bottom: 24px;
-  }
   [data-role-story="optegra"] .ps__obj {
     --card: 188px;
     height: calc(var(--card) * 1.12 + 150px);
   }
   [data-role-story="optegra"] .ps__at {
-    --k: clamp(0, calc((var(--p) - var(--i) * 0.4) / 0.5), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     top: 0;
     left: 6%;
     transform-origin: 50% 30%;
   }
-  /* Kensington Medical's, first: it comes in from the left, up on to the ground. */
   [data-role-story="optegra"] .ps__at--0 {
-    transform: translate(calc((1 - var(--e)) * -70px), calc((1 - var(--e)) * 34px)) rotate(calc(-5deg + (1 - var(--e)) * -4deg));
+    transform: rotate(-5deg);
   }
-  /* Optegra's, a year on: it slides in from the right and is laid over it. */
   [data-role-story="optegra"] .ps__at--1 {
     top: 92px;
     left: calc(6% + var(--card) * 0.8);
-    transform: translateX(calc((1 - var(--e)) * 180px)) rotate(calc(3.5deg + (1 - var(--e)) * 8deg));
+    transform: rotate(3.5deg);
   }
   [data-role-story="optegra"] .ps .pass {
     --drop: 34px;
@@ -108,15 +63,9 @@
     font-size: max(13px, 1.06em);
     white-space: nowrap;
   }
-  @media (max-width: 1024.98px) {
-    [data-role-story="optegra"] .ps {
-      grid-column: 1 / -1;
-      margin-top: 32px;
-    }
-  }
   @media (max-width: 719.98px) {
     [data-role-story="optegra"] .ps__obj {
-      --card: 168px;
+      --card: min(168px, 48vw);
     }
     [data-role-story="optegra"] .ps__at {
       left: 2%;
@@ -138,21 +87,16 @@
   [data-role-story="optegra"] .rl__row {
     position: absolute;
     inset: 0;
-    /* The tickets come out of the rail's end, never from past it. */
     clip-path: inset(-20px -40px -80px 0);
   }
   [data-role-story="optegra"] .rl__t {
-    --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
-    --b: clamp(0, calc((var(--p) - 0.5 - var(--i) * 0.05) / 0.06), 1);
-    --m: clamp(0, calc((var(--p) - 0.76 - var(--i) * 0.045) / 0.06), 1);
     position: absolute;
     top: 2.4cqi;
     left: calc(4.5cqi + var(--i) * 19cqi);
     width: 15.5cqi;
     filter: drop-shadow(0 0.5px 0.5px var(--contact)) drop-shadow(2px 5px 5px var(--cast));
     transform-origin: 50% 0;
-    transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc(var(--lean) + (1 - var(--e)) * -5deg));
+    transform: rotate(var(--lean));
   }
   [data-role-story="optegra"] .rl__paper {
     display: block;
@@ -168,11 +112,9 @@
   }
   [data-role-story="optegra"] .rl__tick--0 {
     left: 18%;
-    clip-path: inset(-20% calc((1 - var(--b)) * 100%) -20% -20%);
   }
   [data-role-story="optegra"] .rl__tick--1 {
     left: 63%;
-    clip-path: inset(-20% calc((1 - var(--m)) * 100%) -20% -20%);
   }
   [data-role-story="optegra"] .rl__rail {
     position: absolute;
@@ -184,8 +126,6 @@
     filter: drop-shadow(0 0.6px 0.6px var(--contact)) drop-shadow(2px 5px 6px var(--cast));
   }
   [data-role-story="optegra"] .rl__balls i {
-    --k: clamp(0, calc((var(--p) - var(--i) * 0.07) / 0.22), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     top: 2.15cqi;
     left: calc(4.5cqi + var(--i) * 19cqi + 7.75cqi - 1.1cqi);
@@ -196,8 +136,6 @@
     box-shadow:
       0 0.5px 0.6px rgb(0 0 0 / 0.5),
       1px 2px 2px rgb(0 0 0 / 0.25);
-    /* Each ball rides in with its ticket, rolling along the channel. */
-    transform: translateX(calc((1 - var(--e)) * (-20.5cqi - var(--i) * 19cqi))) rotate(calc((1 - var(--e)) * -540deg));
   }
   [data-role-story="optegra"] .rl__balls {
     position: absolute;
@@ -233,20 +171,16 @@
     background: radial-gradient(closest-side, light-dark(rgb(255 252 240 / 0.85), rgb(255 238 200 / 0.085)), transparent);
   }
   [data-role-story="optegra"] .sp__fork {
-    --f: clamp(0, calc((var(--p) - 0.42) / 0.2), 1);
     position: absolute;
     top: 0.5cqi;
     left: 12.5cqi;
     width: 75cqi;
     height: auto;
-    clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0);
   }
   [data-role-story="optegra"] .sp__fork path {
     stroke: light-dark(#4a4842, #b9b6ad);
   }
   [data-role-story="optegra"] .sp__print {
-    --k: clamp(0, calc((var(--p) - var(--i) * 0.14) / 0.3), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     top: 14cqi;
     left: calc(2.5cqi + var(--i) * 50.5cqi);
@@ -257,7 +191,7 @@
       0 0.6px 0.6px var(--contact),
       2px 5px 7px var(--cast),
       6px 16px 24px var(--cast-far);
-    transform: translateY(calc((1 - var(--e)) * 9cqi)) rotate(calc(var(--r) + (1 - var(--e)) * var(--r) * 3));
+    transform: rotate(var(--r));
   }
   [data-role-story="optegra"] .sp__print--0 {
     --r: -1.4deg;
@@ -281,15 +215,13 @@
     pointer-events: none;
   }
   [data-role-story="optegra"] .sp__pencil {
-    --k: clamp(0, calc((var(--p) - 0.55) / 0.3), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     top: 58cqi;
     left: 14cqi;
     width: 44cqi;
     height: auto;
     filter: drop-shadow(0 0.6px 0.5px var(--contact)) drop-shadow(1.5px 4px 3px var(--cast));
-    transform: translateX(calc((1 - var(--e)) * 14cqi)) rotate(calc(-5deg + (1 - var(--e)) * 9deg));
+    transform: rotate(-5deg);
   }
   [data-role-story="optegra"] .sp__pile {
     position: absolute;
@@ -299,8 +231,6 @@
     aspect-ratio: 120 / 190;
   }
   [data-role-story="optegra"] .sp__pile i {
-    --k: clamp(0, calc((var(--p) - 0.22 - var(--k-index, 0) * 0.08) / 0.2), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     inset: 0;
     background:
@@ -311,27 +241,20 @@
       1px 2px 3px var(--cast);
   }
   [data-role-story="optegra"] .sp__pile i:nth-child(1) {
-    --k-index: 0;
     translate: 0.6cqi 1.1cqi;
     rotate: 3deg;
   }
   [data-role-story="optegra"] .sp__pile i:nth-child(2) {
-    --k-index: 1;
     translate: -0.3cqi 0.7cqi;
     rotate: -2deg;
   }
   [data-role-story="optegra"] .sp__pile i:nth-child(3) {
-    --k-index: 2;
     translate: 0.3cqi 0.35cqi;
     rotate: 1.2deg;
   }
   [data-role-story="optegra"] .sp__pile i:nth-child(4) {
-    --k-index: 3;
     translate: 0 0;
     rotate: -0.6deg;
-  }
-  [data-role-story="optegra"] .sp__pile i {
-    transform: translateY(calc((1 - var(--e)) * 6cqi));
   }
   /* The top one: the next to be built, its two boxes still empty. */
   [data-role-story="optegra"] .sp__pile i:last-child::before,
@@ -348,26 +271,6 @@
   }
   [data-role-story="optegra"] .sp__pile i:last-child::after {
     left: 9cqi;
-  }
-
-  /* ---- What I took with me: the closing story set large, with no object ---- */
-
-  body [data-role-story="optegra"] #what-i-took-with-me > p {
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: var(--type-panel);
-    font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: -0.012em;
-    text-wrap: pretty;
-  }
-  @media (min-width: 1025px) {
-    [data-role-story="optegra"] #what-i-took-with-me {
-      grid-column: 2 / 11;
-    }
-    [data-role-story="optegra"] #what-i-took-with-me > p {
-      max-width: 26em;
-    }
   }
 
   @media (forced-colors: active) {

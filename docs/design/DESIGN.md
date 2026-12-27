@@ -2,7 +2,7 @@
 
 The design contract for all of eliasb.dev: the homepage, the shell (header, theme and Say hello), the Role stories, the Case studies, the Work archive, the Résumé, the 404 and the share cards. It is the only live design reference. When this file and anything else disagree, a prototype included, this file wins.
 
-**Where it stands.** Live since 26 December 2026. It replaced passes and pictures (`history/PASSES-AND-PICTURES.md`).
+**Where it stands.** Live since 26 December 2026, and made calmer on every page after it: whole objects in place of scroll assemblies, one arrangement, fewer objects a page. The calmer version was climbed from outside feedback that the first was "too in your face, a bit too big and a bit too chaotic"; its record is `docs/review/2026-12-26-calmer/CLIMB.md`. It replaced passes and pictures (`history/PASSES-AND-PICTURES.md`).
 
 **Keeping it current.** A tweak edits this file in place, in the same pull request as the change. A new direction first copies this file into `history/` with a superseded note at the top, then rewrites it. The directions it replaced are in `history/`: passes and pictures (`PASSES-AND-PICTURES.md`), passes and panels (`PASSES-AND-PANELS.md`), the quiet index (`QUIET-INDEX.md`), the Stretch direction (`STRETCH.md`), the Board (`BOARD.md`) and the Cabinet of Curiosities (`SELECTED-DIRECTION.md`).
 
@@ -12,7 +12,7 @@ The design contract for all of eliasb.dev: the homepage, the shell (header, them
 
 | Surface | Reference |
 |---|---|
-| Homepage, BNP Paribas Role story, the Staff pass, header, section headings, scroll assembly | `docs/review/2026-12-04-takes/take-d/` (`index.html`, `bnp.html`, `take.css`, `take.js`, `pass3d/`; the pass's source and its diff against the site in `pass3d-src/`), with `shared/`; the record is `CLIMB.md` |
+| Homepage, BNP Paribas Role story, the Staff pass, header, section headings | `docs/review/2026-12-04-takes/take-d/` (`index.html`, `bnp.html`, `take.css`, `take.js`, `pass3d/`; the pass's source and its diff against the site in `pass3d-src/`), with `shared/`; the record is `CLIMB.md` |
 | Joveen and Optegra Role stories; Threshold, Argus Risk and Flowtime case studies | `docs/review/2026-12-06-stories/final/` with `shared-stories/` |
 | Work archive (`/things-i-make`) | `docs/review/2026-12-07-archive/final/` (`scale.html` is the 14-entry layout test), with `shared/` |
 | Say hello, the 404, share cards | `docs/review/2026-12-07-endings/final/` (`hello/`, `404/`, `cards/`: the eight stills, their HTML in `cards/src/`, and `index.html` beside today's cards in `../cards/held/`) |
@@ -24,7 +24,7 @@ The design contract for all of eliasb.dev: the homepage, the shell (header, them
 
 The product is Elias. A visitor stays for a few seconds, scans and scrolls, and should leave thinking that the site looks amazing, that he does, and that they should hire him. No line asks for work.
 
-The page is near-white, set large, and quiet. On it lie real, beautifully made **objects**, one a subject, each doing what the subject does. The first screen is the opening line and the current **Staff pass** on its lanyard; one big moment follows, **the path**, which shows how fast he learns; then the work.
+The page is near-white, set large, and quiet. On it lie real, beautifully made **objects**, one a subject, each doing what the subject does. The first screen is the opening line and the current **Staff pass** on its lanyard; under it is **the path**, his working life as one line, which shows how fast he learns; then the work.
 
 ## Qualities
 
@@ -32,9 +32,9 @@ Every surface is judged against these six ([#585](https://github.com/3ixas/elias
 
 1. **The work performs.** A subject demonstrates itself: the plotter draws the pricing paths, Flowtime's timer follows the focus.
 2. **Objects are real.** Drawn with weight, light and material, whole on the page with their own shadow, and never in a coloured box.
-3. **Things worth handling.** The passes, the jar, the tags, the timer and the weight stack answer a hand; smaller finds sit in the prose of the stories.
-4. **Choreographed scroll.** How things arrive as the page scrolls is part of the look, and it is smooth or it is not there. The path is the one place that takes the screen.
-5. **Objects do the talking.** They carry the page in staggered, off-centre arrangements, with few words in support.
+3. **Things worth handling.** The passes, the jar, the tags and the timer answer a hand; smaller finds sit in the prose of the stories.
+4. **Whole, and alive.** Every object stands whole, and makes one small movement of its own as it is scrolled in. It is smooth or it is not there. One thing is made by the scroll: the scarf.
+5. **Objects do the talking.** They carry the page in one plain arrangement, words at the left and the object at the right, with few words in support.
 6. **Calm ground, something going on.** A quiet page colour, colour that is neither dull nor harsh, and never an empty stretch.
 
 ## What this design avoids
@@ -44,8 +44,9 @@ Every surface is judged against these six ([#585](https://github.com/3ixas/elias
 3. Stark single-typeface fields.
 4. Harsh saturated colour, and dull colour.
 5. Coloured panels behind the work, and pills round every control.
-6. Any second takeover beside the path.
-7. Things too big. An object stays inside the text's column on a phone with the page showing round it, and type is no larger than it needs to lead: homepage headings 36 to 64 px, the GitHub year's figure 80 to 112 px, the address 52 px at most (Elias, 25 December 2026: "a lot of space to breathe").
+6. Taking the screen over. Nothing holds the page still while it plays, and nothing is put together in front of a visitor but the scarf.
+   Nor an object for every point: a page has the one it opens with and two or three more, where one says something the words don't.
+7. Things too big. An object stays inside the text's column on a phone with the page showing round it, and type is no larger than it needs to lead: section headings 24 to 34 px, the address 52 px at most (Elias, 25 December 2026: "a lot of space to breathe").
 
 ## Hard gates
 
@@ -55,16 +56,16 @@ These hold whatever the design does, and a change that fails one is not finished
 
 - **The page**: `max-width: 1216px` (`--frame`), with gutters of `clamp(20px, 3.8vw, 48px)` (`--gutter`). Prose keeps a measure of 640 px or less; objects are placed off-centre in the frame.
 - **Breakpoints.** Three for the site, each written as the prototype writes it:
-  - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): objects and their words sit side by side in the gallery's stagger, and the archive hangs busy years in rows. At 1024 px and under, a subject's words come first with its object under them, and openings stack.
+  - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): objects and their words sit side by side, words in columns 1 to 4 and the object in 6 to 12, the same way round every time, and the archive hangs busy years in rows. At 1024 px and under, a subject's words come first with its object under them, and openings stack.
   - **Tablet, under 900 px** (`max-width: 899px`): the case studies' openings change their columns.
   - **Phone, 720 px and under** (`max-width: 720px`): 20 px gutters, and the header leaves "Things I make" to the page.
   A part may add a width of its own where its content needs one, named here when it shapes a page: the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the opening line's underlined phrases wrapping under 360 px) stay local to their part.
-- **Sections** open with a section heading (below) and share one distance between them (`--section-gap`, 144 to 176 px). Inside one, two subjects stand `--subject-gap` apart (120 to 144 px), an object and its words `--inside-gap` (32 to 40 px), and a heading 16 px above what it names. Empty space is what stops two things competing, so a page that feels crowded gets more of it before anything is made louder (Elias, 25 December 2026).
-- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 22 screens at 1440 × 900 and 21 at 390 × 844, of which the opening and the path take about 8. Without its holds (reduced motion) it is about 13.9 and 18, which `homepage-signoff.spec.ts` keeps.
+- **Sections** open with a section heading (below) and share one distance between them (`--section-gap`, 112 to 160 px). Inside one, two subjects stand `--subject-gap` apart (88 to 120 px), an object and its words `--inside-gap` (32 to 40 px), and a heading 16 px above what it names. Empty space is what stops two things competing, so a page that feels crowded gets more of it before anything is made louder (Elias, 25 December 2026).
+- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 8.5 screens at 1440 × 900 and 10.5 at 390 × 844, which `homepage-signoff.spec.ts` keeps; a story or a case study for 5 to 8.5.
 
 ## Section headings
 
-A section opens with its `h2` in Newsreader. Every one has a small drawing of its own beside it, on every page, as the sign that a new part starts (Elias, 25 December 2026); the Résumé, a printed document, has none. A cobalt line under the drawing marks the chapter being read. A heading assembles as it arrives. Notes under a heading appear only where the copy deck keeps them.
+A section opens with its `h2` in Newsreader. Every one has a small drawing of its own beside it, on every page, as the sign that a new part starts (Elias, 25 December 2026); the Résumé, a printed document, has none. Nothing about a heading moves or changes as the page is read. Notes under a heading appear only where the copy deck keeps them.
 
 ## A subject
 
@@ -94,10 +95,10 @@ The block that holds one employer or project on the homepage and the archive, an
 1. **Header.**
 2. **The opening**: the opening line as the `h1`, with a pen stroke under "BNP Paribas" (the bank's green) and one under "products of my own." (the brown of his own work), each phrase a link to its section; the supporting line; and the live **Staff pass**, at the right from 721 px and at the left above the words on a phone. There are no buttons.
 3. **The path** (below).
-4. **Work**: BNP Paribas, Joveen and Optegra, a staggered gallery. BNP Paribas is first and has the most room.
-5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows with a thumbnail, newest first; then the archive link with the true count.
-6. **Where I'm headed**: one line, then the three things he is working towards, beside the three ends of a rope. The phrase to remember in each is a button that draws its cord out of the lay. It says what he wants to get better at, and never what he has done, which the path has told. Its anchor stays `#how-i-work`.
-7. **Off the clock**: a still life. The training week is a weight stack whose plates are the days, with the pin in today's; beside it the running photo (it opens larger), the book, the film, and this week in history on a tear-off calendar. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
+4. **Work**: BNP Paribas, Joveen and Optegra, the words at the left and the object at the right of each.
+5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows, newest first, each with its picture, which opens large; then the archive link with the true count.
+6. **Where I'm headed**: one line, then the three things he is working towards in a row. It says what he wants to get better at, and never what he has done, which the path has told. Its anchor stays `#how-i-work`.
+7. **Off the clock**: the running photo (it opens larger), the book and the film, side by side. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now; it is knitted as it is scrolled to, and stays knitted. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
 8. **Say hello**, with the **visitor's pass** beside it: printed as the Staff pass is, with which visitor this is where the counter answers. London closes the page.
 
 Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each employer in Work keeps its slug as its id.
@@ -108,23 +109,20 @@ Most visitors open the site, scan and scroll on, so every page is made for a few
 
 - **The takeaway is on the first screen.** The homepage says how fast he got here; a Role story gives its three results under its lede, before anything has to be scrolled.
 - **Bold leads and headings carry the point**, so a page read by them alone still says it. No paragraph runs past 35 words, and nothing is said twice on a page.
-- **One thing is emphasised a paragraph, and one is loud a screen**: the fact to remember, what he built or what changed, said first where it can be. It is in ink at 500 against softer words, about as strong as the path's ruler: seen without looking for it, and never competing. A figure keeps its meaning inside the emphasis. Adjectives and skill names never get it, and a heading already large needs none beside it. Read on their own, the emphasised words still tell his story (Elias, 24 December 2026).
+- **One thing is emphasised a paragraph, and one is loud a screen**: the fact to remember, what he built or what changed, said first where it can be. It is in ink at 500 against softer words, about as strong as a name: seen without looking for it, and never competing. A figure keeps its meaning inside the emphasis. Adjectives and skill names never get it, and a heading already large needs none beside it. Read on their own, the emphasised words still tell his story (Elias, 24 December 2026).
 - **Short forms** live in `src/content/stretch/glance.ts`. They cut words and never add a fact.
-- **A hold is only as long as its scene needs.** An empty shelf says nothing.
+- An empty shelf says nothing.
 - **Every employer and project in the homepage's gallery has its object.** BNP Paribas's is the plotter sheet, the one its story opens with.
 
 ## The path
 
-The homepage holds under the opening (8.1 screens with it, 7.7 on a phone) while the scroll draws Elias's working life to scale, as one line that branches with each thing he took on. It is the page's one takeover, and the one place that may be.
+Under the opening, Elias's working life is one line, drawn to scale and whole on one screen, that branches with each thing he took on (`path-line.tsx`).
 
 - **What it says**: how fast he learns. Everything in it is real: the dates are the Role stories', each line's length is its true length, and `verify:path` checks both.
-- **In order**: a caption a beat, with what that step led to beside it, as large as the page allows, out of the line's tip and back into it; then a row a line, each leading to its story; then the lines gather into the two he follows now, the bank's and his own, each ending at what he does there today.
+- **It is drawn once**, over 2.6 s as it is first seen, and is still from then on. It never holds the page. With reduced motion it is there from the start.
 - **The line's colours**: marketing in the soft ink, Joveen in ink, the bank in green, his own work in brown. An ended job's line goes on, thin and faint. The opening's two pen strokes are in the bank's green and the brown.
-- **The time scale** runs along the foot: a rule of months with its years, in ink as far as the story has got and faint from there to today. A stem drops to it from the lines' tips, and the month they have reached stands there in the page's boldest small type. A caption that names a month comes in that month.
-- **The scroll is the only clock.** It runs both ways and stops when the visitor does. Nothing plays by itself.
-- **Smooth before anything else.** An effect that can't glide on a phone is made simpler or taken out. Each line is filled as one shape, never stroked piece by piece; words have their resting width before they move; the turn to the rows and the gathering take twice the scroll of the other beats (`PACE`, path-model.ts); and only the objects near the screen hold running animations (assembly-engine.ts).
-- **Focus** on a row takes the page to where the rows stand. What is not shown takes no press.
-- **Still** (reduced motion, or a screen under 600 px tall): nothing holds. The captions, the finished drawing, the rows and what he does now stand in order.
+- **The time scale** runs along the foot: a rule of months with its years.
+- **Under it** three short texts say what the opening doesn't: marketing, the first engineering job, the degree.
 
 ## The price line
 
@@ -137,7 +135,7 @@ BNP Paribas's Role story draws "The problems" as one green line, from the market
 
 ## Finds
 
-- **Small finds** sit in the prose and beside the objects, each answering to its own gesture (press, hold or drag), and no two on a page alike: the pencil that writes Threshold's PRD line, the rope's phrases, the weight stack's pin, the calendar's leaf, and the finds in the Role stories and case studies.
+- **Small finds** sit in the prose and beside the objects, each answering to its own gesture (press, hold or drag), and no two on a page alike: the book and the ticket off the clock, and the finds in the Role stories and case studies.
 - **A tap plays the book and the ticket.** The book's cover opens, its pages turn and it closes; the ticket flicks round to his stars and back (`press-to-play.tsx`). Neither leaves the page: the title under each is the link. The press is for a pointer alone and does nothing with reduced motion.
 - **Nothing is counted.**
 - A find or an object that can be worked is always a real control: named, reachable by keyboard, at least 44 px unless it is a phrase inside running text, and complete with reduced motion and without script. Nothing a visitor needs is only in a find.
@@ -169,7 +167,7 @@ At the top of the page, and it scrolls away with it. The name in Newsreader 500 
 |---|---|
 | Button | One button everywhere (`shared.css`): 44 px tall, 12 px corners, 18 px side padding, Instrument Sans 16 px / 500, a 1 px edge. A changing label (Copy → Copied) keeps the longer word's width, with zero shift |
 | Link that leads on | The way back, "The … story", "Everything I've built": Instrument Sans 16 px / 500 with one stroke of a pen under it |
-| Row | Things I make's other projects: thumbnail, name, line and arrow; the whole row takes the tint on hover |
+| Row | Things I make's other projects: picture, name, line and arrow. The picture opens large; the rest of the row is its link |
 | Choice | A row of words, the chosen one with a stroke of its subject's colour under it; "How long you focused" is a slider |
 | Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
 | Switch | The flag: a `button` with `role="switch"`, named by its path's words, 44 px around the drawn switch, which is never wider than a third of its diagram |
@@ -192,9 +190,9 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 | Buttons, links that lead on, the opening's lede and its line of facts | `shared.css`, the last cascade layer, so no page's sheet can draw another | `page-craft.spec.ts` |
 | Facts with a dot between them | `DotLine` (`parts/dot-line.tsx`); never a dot typed in a string on the page | `page-craft.spec.ts` |
 | The way back, the next page's panel | `StoryBack` and `NextPanel` (`story-parts.tsx`), on Role stories and case studies alike | `page-craft.spec.ts` |
-| Run again and New event | On the left edge of their object, 32 px under what it shows. An object whose box keeps empty room under its drawing says how much with `--foot` | side: `page-craft.spec.ts`; distance: by eye |
+| Run again and New event | On the left edge of their object, 32 px under what it shows. | side: `page-craft.spec.ts`; distance: by eye |
 | A project's object | The same jar, tags and timer wherever the project is shown. The Résumé's are stills of them (`public/work/objects`, `pnpm share:assets`), taken again when an object changes | by eye |
-| Months | Three letters ("Jun 2023"), on the path's ruler too | `verify:path` |
+| Months | Three letters ("Jun 2023") | `verify:path` |
 | Edges | Headings and paragraphs start on the page's edge or a grid line; 20 px from the screen's edge on a phone | `page-craft.spec.ts` |
 
 - **Only the screen's edge cuts anything off.** A page clips sideways on its outermost element and nowhere inside it, so a tilted paper, a tag or a shadow is always whole. An exception is a frame that is meant to crop, named with its reason in `e2e/support/page-craft.ts`.
@@ -204,8 +202,10 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 
 ## Long-form pages
 
-- **A Role story** (`/work/[employer]`): `← Work`, the employer as the `h1`, the role and dates, the summary as the lede, and that employer's Staff pass hanging beside them, handled as on the homepage. No banner, evidence strip or chapter rail. The chapters keep their order and titles in narrow, off-centre prose that alternates sides with drawn objects. Every number in its evidence is drawn once, in its own unit and to scale, with its scale caption. Its three results stand under the lede. BNP Paribas's opens with the plotter and draws The problems as the price line. Small finds sit in the prose.
-- **A case study** (`/things-i-make/[slug]`): "← Things I make", the title with the meta, lede, stack chips and actions beside the project's object, large and working. On a phone the words come first. Threshold's calculator runs the product's own calculation, Argus Risk's numbers show the price they came from and its age, and Flowtime's dial follows the focus slider. The chapters read underneath with a few drawn objects; a sentence can set the opening object to the state it describes, with "Back to {chapter}" to return. Threshold's working link stays in the body, under "The link is the save file.".
+- **One arrangement** (`essay.tsx`, `essay.css`): a chapter's words start on the page's left edge, and the object they are about stands at their right, the same way every time. Under 1025 px the object comes under its words. A chapter without an object is words alone.
+- **Few objects.** A page has its opening object and about three more: those that show what the words can't. A point that its own words make has no drawing (Elias, 26 December 2026: "too much happening").
+- **A Role story** (`/work/[employer]`): `← Work`, the employer as the `h1`, the role and dates and the summary as the lede, beside its homepage object; its three results in a row; then its chapters. BNP Paribas's opens with the plotter, draws The problems as the price line, and has the flag, the tray of phases and the award. Joveen's has the cutaway, the two cabinets and the five devices; Optegra's the returned passes, the ticket rail and the split test. Small finds sit in the prose.
+- **A case study** (`/things-i-make/[slug]`): "← Things I make", the title with the meta, lede, stack and actions beside the project's object, large and working. Threshold's calculator runs the product's own calculation, Argus Risk's numbers show the price they came from and its age, and Flowtime's dial follows the focus slider. The chapters read underneath with the sheet from the project's spec and two more objects. Threshold's working link stays in the body, under "The link is the save file.".
 - **Endings**: the next role or project as a **panel** ("Next role" in the role's colour, "Next project" in one dark), then Say hello. The last Role story (Optegra) ends on `← Work`; the last case study (Flowtime) ends on an "All projects" panel to `/things-i-make`.
 - Prose is Newsreader 19 px (18 px under 720 px) at line height 1.5. No section numbers.
 
@@ -213,9 +213,9 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 
 `/things-i-make` is one page, the archive and the index of Elias's projects (`/work` redirects to it): the `h1` and its note, then every project on a timeline, newest first.
 
-- **The strand** is one thin line that runs from under the title's note, past each year, to every project in turn with a knot at each, and inks in as the page is read. It stays clear of the words.
+- **The strand** is one thin line that runs from under the title's note, past each year, to every project in turn with a knot at each, and inks in as the page is read. It is a pale hairline, and stays clear of the words.
 - **A year** is a plain numeral on the strand and the section's `h2`; project names are `h3`. The year leaves each project's meta line.
-- **Every project is an object** that arrives in its own way. Threshold, Argus Risk and Flowtime are their homepage objects; Home Secretary (a pinned noticeboard), Risk Event Tracker (a request sent and its 201 returned) and Ask Professor Past (an answer written by a quill) have scenes that can be replayed.
+- **Every project is an object.** Threshold, Argus Risk and Flowtime are their homepage objects, at the homepage's size, since the case study is where they are large; Home Secretary (a pinned noticeboard), Risk Event Tracker (a request sent and its 201 returned) and Ask Professor Past (an answer written by a quill) have scenes that can be replayed.
 - **From 1025 px** the strand drops between each project's words and its object. A year shows its first four projects in full, then hangs the rest in rows of two or three. **Narrower**, the words come first, the object under them, and the strand crosses from side to side between projects.
 - **Filters**: with more than ten projects, All, Products, Systems and Experiments appear as keys under the note. A filter keeps the order: projects of other kinds leave, a year with none left leaves with them, and the strand runs through what remains. With ten or fewer there are no filters.
 
@@ -262,8 +262,8 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 ## Colour rules
 
-- **Cobalt** is his own accent: the current chapter's line, the Résumé's pen line, focus, the Visitor passes' lanyard and "404", and the after side of a comparison on paper.
-- **Employer and project colours** are on their objects, the pass's band and lanyard, the path's lines, the rope's strands, and the one pen stroke under a link to that subject. As text they appear only where the path names "At BNP Paribas" and "In my own time", in tones that hold 4.5:1 in each theme. They are never a stripe along one edge of a block, or a field behind an object.
+- **Cobalt** is his own accent: the Résumé's pen line, focus, the Visitor passes' lanyard and "404", and the after side of a comparison on paper.
+- **Employer and project colours** are on their objects, the pass's band and lanyard, the path's lines, and the one pen stroke under a link to that subject. They never colour text. They are never a stripe along one edge of a block, or a field behind an object.
 - **The opening keeps both strokes**: green for the bank, brown for his own work.
 - **GitHub's greens** appear only on the GitHub year.
 - **Colour never carries meaning alone**: a bar has its value written, a level has a text alternative, a line has its name beside it.
@@ -281,18 +281,19 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 ## Motion
 
 - **Easings**: `--out: cubic-bezier(.22, 1, .36, 1)` for things that settle, `--spring: cubic-bezier(.3, 1.5, .4, 1)` for things that swing; the passes' handling uses the spring module (`components/site/spring.ts`, held by `verify:springs`).
-- **Scroll assembly**: each object comes together in its own way, driven by the scroll rather than a timer, and spends the climb from its first edge showing to well above the middle of the screen on it. It starts as it comes into view and never waits and then rushes (Elias, 25 December 2026): the rope is capped at 0.4 of its build a second (`PACE`, rope-state.ts), however fast the page is flung. Something with more to show than that stretch gives, such as the training week or Give AI work phases, stands still in view while it builds (`data-stay`), with its section's heading over it, so nothing assembles off screen or in a rush. Headings, the rope, Off the clock and the archive's strand assemble too. What has assembled stays whole.
-- **It flows, it never falls** (Elias, 25 December 2026): a piece travels on one continuous curve from where it starts to where it rests, with its slide, its drop and its turn happening together, and never in legs. The next piece is already on its way as the last one lands. Everything eases out of rest and into it: no bounce, overshoot, knock, flicker or full spin, and nothing arrives from above under its own weight. The build follows the scroll a little behind and at no more than a set speed (`FOLLOWS` and `MOST`, assembly-engine.ts), so a thumb's stops and starts don't show and what is on its way glides home. An object built by its stylesheet has its parts' stretches lengthened and eased for it (`flowing`, scroll-bake.ts). Swinging is kept for what really hangs, the passes, and for what a hand has just moved.
-- **Nothing is painted by the scroll**: what builds as the page moves may only move, turn, scale or fade. Each object whose stylesheet builds it from `--a` is posed once while the page is still, and what its parts do is played as native animations (`scroll-bake.ts`, on the assembly engine). A wipe comes in as a fade, a shadow keeps its resting shape, and a drawing whose shapes would move inside one `<svg>` is split into a drawing for each part, or rises whole. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near, which is just as the one before it leaves.
-- **The path** is the only thing that holds the screen (see "The path").
+- **One small movement each.** An object is whole from the first frame. As it is scrolled in it comes up softly (`comes-in`) and does one small thing of its own, and undoes it on the way back: the calliper closes on the run, the film winds its last frame, the lens comes into focus, the jar's lid screws down, the tags unwind, the timer turns to face you, and paper rights itself (`rights`). The crafted objects' movements are their builds' tracks (`assembly-engine.ts`); the rest are the two keyframes on a `view()` timeline, and where a browser has none, the object is simply there.
+- **The scarf is the one thing made as you scroll** (Elias, 27 December 2026): it is knitted down the page on a phone and across it on a laptop. What is knitted stays knitted until the page is loaded again.
+- **It flows, it never falls** (Elias, 25 December 2026): a piece travels on one continuous curve from where it starts to where it rests, never in legs. Everything eases out of rest and into it: no bounce, overshoot, knock, flicker or full spin, and nothing arrives from above under its own weight. A crafted object's movement follows the scroll a little behind and at no more than a set speed (`FOLLOWS` and `MOST`, assembly-engine.ts), so a thumb's stops and starts don't show. Swinging is kept for what really hangs, the passes, and for what a hand has just moved.
+- **Nothing is painted by the scroll**: what moves with the page may only move, turn, scale or fade, as a native animation, and a shadow keeps its resting shape. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near.
+- **Nothing holds the screen.**
 - **An object** holds still once it is whole, until it is worked or turned over; the turn plays the subject's own reveal.
 - **The passes** drop onto their lanyards on arrival, and swing, tug and turn on a spring when handled.
 - **Nothing runs on its own** once it has arrived.
-- **Figures** arrive once, in their own unit, and never roll. The simulation runs as its sheet is scrolled to; after that it moves only when Run again is pressed, and a screen reader is told each settled run.
+- **Figures** arrive once, in their own unit, and never roll. The simulation runs as its sheet is first seen; after that it moves only when Run again is pressed, and a screen reader is told each settled run.
 - **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).
 - **Between pages** only the title is carried across: a pass's employer, or a project's name on the homepage or in a next-page panel, becomes its page's title in under 300 ms, and at once with reduced motion (`transitions.css`). Everything else changes at once, and the page that opens plays its own arrival. Browser Back keeps native history.
 - **Theme changes** crossfade over 0.3 s.
-- **Reduced motion** shows every end state from the first frame: nothing assembles, holds, swings or draws; the passes hang still and turn at once; finds still work. Content never waits for motion.
+- **Reduced motion** shows every end state from the first frame: nothing comes in, swings or draws; the passes hang still and turn at once; finds still work. Content never waits for motion.
 
 ## Craft bar
 

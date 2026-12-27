@@ -1,9 +1,8 @@
 /*
  * The plate (DESIGN.md "The picture"), shared by Work and Things I make on the homepage and by the Work archive: a
- * picture beside its words on a twelve-column grid from 1025 px, the picture over its words narrower. A picture reads
- * its assembly from --a (ScrollAssembly, `data-asm-state`), its drift from --p, its turn from --rv (Turnable:
- * `data-open`, then `data-shown`), and the pointer's light from --lx and --ly (`data-lit`). Without script, before it
- * runs and with reduced motion, each reads its end state. Each surface's sheet places its own plates and draws their
+ * picture beside its words on a twelve-column grid from 1025 px, the picture over its words narrower. A picture
+ * reads its turn from --rv (Turnable: `data-open`, then `data-shown`) and the pointer's light from --lx and --ly
+ * (`data-lit`). Each surface's sheet places its own plates and draws their
  * scenes; this one is imported before them.
  */
 
@@ -47,7 +46,6 @@
   .plate__pic::before {
     z-index: -1;
     background: var(--air);
-    opacity: var(--a, 1);
   }
   .plate__pic::after {
     z-index: 1;
@@ -69,14 +67,6 @@
     gap: 14px;
     align-items: flex-start;
     padding-bottom: 8px;
-  }
-  .plate__text > * {
-    --t: clamp(0, calc(var(--a, 1) * 2.2 - var(--i, 0) * 0.28), 1);
-    opacity: var(--t);
-    transform: translateY(calc((1 - var(--t)) * 16px));
-  }
-  .plate__text > .plate__name {
-    transform: translateY(calc((1 - var(--t)) * 26px));
   }
   .plate__name {
     margin: 0;

@@ -5,9 +5,9 @@ import { smooth } from "@/components/parts/assembly";
 
 /**
  * A new scene's own object on the Work archive (Home Secretary's Add event, Risk Event Tracker's rack, Ask Professor
- * Past's inkwell): pressing it plays the scene again, running its picture's --a from `from` to 1 over `ms` (less for
- * less of the way), the stages the stylesheet reads as the picture assembles. `data-sent` is on while it plays. With
- * reduced motion the scene is already whole, and a press leaves it so.
+ * Past's inkwell): pressing it plays the scene, running its picture's --a from `from` to 1 over `ms` (less for
+ * less of the way). `data-sent` is on while it plays. With
+ * reduced motion a press leaves the scene whole, as it stands.
  */
 export function SceneReplay({ className, name, from, ms, children }: { className: string; name: string; from: number; ms: number; children?: ReactNode }) {
   const button = useRef<HTMLButtonElement>(null);
@@ -17,9 +17,6 @@ export function SceneReplay({ className, name, from, ms, children }: { className
   const play = () => {
     const picture = button.current?.closest<HTMLElement>("[data-scene]");
     if (!picture || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Focus inside a picture finishes its assembly (ScrollAssembly), so the scroll stops writing --a over the replay.
-    // A click does not focus a button in Safari, so it is focused here.
-    button.current?.focus({ preventScroll: true });
     stop.current();
     const span = Math.max(1, ms * (1 - from));
     let frame = 0;

@@ -5,9 +5,12 @@ import "@/app/pass.css";
 import "@/app/home.css";
 import "@/app/price-line.css";
 import "@/app/story.css";
-import "@/app/role-story.css";
+import "@/app/essay.css";
 import "@/app/case-study.css";
+import "@/app/threshold-objects.css";
 import { PassCard } from "@/components/parts/staff-pass";
+import { LinkFolder } from "@/components/site/case-objects";
+import { EssayChapter } from "@/components/site/essay";
 import { NextPanel } from "@/components/site/story-parts";
 import { ProjectRow } from "@/components/site/things-i-make";
 import { ThresholdLinkView } from "@/components/site/threshold-link";
@@ -16,7 +19,7 @@ import { projects, type Project } from "@/content/projects";
 import { roleStories } from "@/content/stretch/role-stories";
 import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { TEXT_LIMITS } from "@/content/stretch/story";
-import { thresholdLinkCopy, type ThresholdChoice } from "@/content/stretch/threshold-link";
+import type { ThresholdChoice } from "@/content/stretch/threshold-link";
 import { work } from "@/content/stretch/work";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -75,31 +78,26 @@ export default async function WorstCaseFixtures() {
         </div>
 
         <section className="section essay" aria-labelledby="figures-working" data-case="working">
-          <h2 id="figures-working" style={{ gridColumn: "1 / -1" }}>
+          <h2 id="figures-working">
             Threshold&apos;s link
           </h2>
-          <figure className="essay__scene essay__scene--full scene--link">
-            <div className="field field--threshold">
+          <div data-case-study="threshold">
+            <LinkFolder>
               <ThresholdLinkView choice={longChoice} />
-            </div>
-            <figcaption>{thresholdLinkCopy.caption}</figcaption>
-          </figure>
+            </LinkFolder>
+          </div>
         </section>
 
-        <section className="section essay" aria-labelledby="cards" data-case="cards">
-          <h2 id="cards" style={{ gridColumn: "1 / -1" }}>
-            Chapter points
-          </h2>
-          <div className="essay__prose essay__prose--l">
-            <ul>
-              <li>
-                <strong>{sentence}.</strong> {sentence}, {sentence.toLowerCase()}.
-              </li>
-              <li>
-                <strong>Replace {identifier}.</strong> {identifier} resolved every dependency at start-up.
-              </li>
-            </ul>
-          </div>
+        <section className="section essay" aria-labelledby="points-heading" data-case="cards">
+          <EssayChapter
+            id="points"
+            label="Chapter points"
+            mark={null}
+            points={[
+              { key: "long", lead: `${sentence}.`, text: `${sentence}, ${sentence.toLowerCase()}.` },
+              { key: "unbroken", lead: `Replace ${identifier}.`, text: `${identifier} resolved every dependency at start-up.` },
+            ]}
+          />
         </section>
 
         <section className="section" aria-labelledby="rows" data-case="rows">

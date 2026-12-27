@@ -2,13 +2,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { thingsPictures } from "@/content/stretch/things-pictures";
 import { breakMinutes } from "@/content/stretch/flowtime-break";
 import { at, patch, r2, SHELL, ShellDefs } from "@/components/site/wind-up-timer-parts";
-import { TRAIN } from "@/components/site/wind-up-timer-build";
 
 /*
  * Flowtime's wind-up timer in its layers, back to front (calm climb): the steel case back with its bell, the enamel shell
- * on its foot, the gilt movement and its going train, the mainspring in its barrel, the dial, the hand on its ring, the
- * bezel with its crystal, and the ribbed knob. Each is a group (`data-part`) that stands at its own depth, in the timer's
- * units, and the build moves the groups (wind-up-timer-build.ts). Face on it is the same timer as ever.
+ * on its foot, the dial, the hand on its ring, the bezel with its crystal, and the ribbed knob. Each stands at its own
+ * depth, in the timer's units, and the whole timer leans a little as it's read past (wind-up-timer-build.ts).
  *
  * Thickness is real. A part is its face over a stack of caps, each lit as the wall at its place would be, so every edge
  * turns through the light as the timer leans, and a ring shows its inside wall through its opening. The light is at the
@@ -94,25 +92,11 @@ function Paints() {
             </linearGradient>
           </g>
         ))}
-        <linearGradient id="wm-plate" x1=".1" y1=".05" x2=".9" y2=".95">
-          <stop offset="0" stopColor="#fbeecb" />
-          <stop offset=".3" stopColor="#e3c88d" />
-          <stop offset=".55" stopColor="#c8a765" />
-          <stop offset=".74" stopColor="#e0c589" />
-          <stop offset="1" stopColor="#a27f43" />
-        </linearGradient>
         <linearGradient id="wm-wheel" x1=".1" y1=".05" x2=".9" y2=".95">
           <stop offset="0" stopColor="#fff3cb" />
           <stop offset=".34" stopColor="#e5bd68" />
           <stop offset=".62" stopColor="#b98b38" />
           <stop offset="1" stopColor="#e2bc6c" />
-        </linearGradient>
-        <linearGradient id="wm-sheet" x1=".1" y1=".05" x2=".9" y2=".95">
-          <stop offset="0" stopColor="#fafafa" />
-          <stop offset=".38" stopColor="#d4d5d6" />
-          <stop offset=".6" stopColor="#b3b5b8" />
-          <stop offset=".8" stopColor="#dcdddf" />
-          <stop offset="1" stopColor="#94979b" />
         </linearGradient>
         {/* The case back: darker than the ground it stands before, so its edge holds in the light. */}
         <linearGradient id="wm-back" x1=".1" y1=".05" x2=".9" y2=".95">
@@ -143,54 +127,6 @@ function Paints() {
           <stop offset=".5" stopColor="#a9abaf" />
           <stop offset="1" stopColor="#5c5e63" />
         </radialGradient>
-        <radialGradient id="wm-jewel" cx=".36" cy=".3" r=".8">
-          <stop offset="0" stopColor="#ffc2cf" />
-          <stop offset=".45" stopColor="#c92a50" />
-          <stop offset="1" stopColor="#5d0a1f" />
-        </radialGradient>
-        <radialGradient id="wm-blued" cx=".34" cy=".28" r=".85">
-          <stop offset="0" stopColor="#a9c4ea" />
-          <stop offset=".4" stopColor="#3c5f97" />
-          <stop offset="1" stopColor="#131f3a" />
-        </radialGradient>
-        {/* Blued spring steel: the light lies across every coil in the same two bands. */}
-        <linearGradient id="wm-spring" gradientUnits="userSpaceOnUse" x1="-60" y1="-60" x2="60" y2="60">
-          <stop offset="0" stopColor="#eaf3ff" />
-          <stop offset=".16" stopColor="#86a6d2" />
-          <stop offset=".36" stopColor="#2c4673" />
-          <stop offset=".52" stopColor="#1a2a49" />
-          <stop offset=".7" stopColor="#4a6b9f" />
-          <stop offset=".82" stopColor="#b4cbea" />
-          <stop offset="1" stopColor="#2b4470" />
-        </linearGradient>
-        {/* Perlage: the overlapping spots a movement's plate is finished with. */}
-        <radialGradient id="wm-spot">
-          <stop offset="0" stopColor="#fff" stopOpacity=".34" />
-          <stop offset=".7" stopColor="#fff" stopOpacity=".04" />
-          <stop offset=".9" stopColor="#4a3004" stopOpacity=".13" />
-          <stop offset="1" stopColor="#4a3004" stopOpacity="0" />
-        </radialGradient>
-        <pattern id="wm-perlage" width="11" height="19" patternUnits="userSpaceOnUse">
-          {[
-            [0, 0],
-            [11, 0],
-            [5.5, 9.5],
-            [0, 19],
-            [11, 19],
-          ].map(([x, y]) => (
-            <circle key={`${x} ${y}`} cx={x} cy={y} r="7.4" fill="url(#wm-spot)" />
-          ))}
-        </pattern>
-        {/* Geneva stripes: broad, even passes of the grindstone across the nickel. */}
-        <linearGradient id="wm-stripe">
-          <stop offset="0" stopColor="#b9bcc0" />
-          <stop offset=".45" stopColor="#f4f5f6" />
-          <stop offset=".96" stopColor="#d3d5d8" />
-          <stop offset="1" stopColor="#8f9398" />
-        </linearGradient>
-        <pattern id="wm-stripes" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-          <rect width="11" height="11" fill="url(#wm-stripe)" />
-        </pattern>
         <filter id="wm-cast" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="2.6" />
         </filter>
@@ -200,11 +136,11 @@ function Paints() {
 }
 
 /** A slotted screw set at its own turn, with the recess it sits in. */
-function Screw({ x, y, r = 5, turn, paint = "wm-blued" }: { x: number; y: number; r?: number; turn: number; paint?: string }) {
+function Screw({ x, y, r = 5, turn }: { x: number; y: number; r?: number; turn: number }) {
   return (
     <g transform={`translate(${r2(x)} ${r2(y)}) rotate(${turn})`}>
       <circle r={r + 1.5} fill="#2c1c04" opacity=".55" />
-      <circle r={r} fill={`url(#${paint})`} />
+      <circle r={r} fill="url(#wm-screw)" />
       <path d={`M${-r} 0H${r}`} stroke="#0b1020" strokeWidth={r2(r * 0.34)} />
       <path d={`M${-r} ${r2(r * 0.22)}H${r}`} stroke="#fff" strokeOpacity=".45" strokeWidth=".5" />
     </g>
@@ -238,7 +174,7 @@ function CaseBack() {
         <circle r="147.4" fill="none" stroke="#22242a" strokeOpacity=".7" strokeWidth="1.5" />
         <circle cx=".9" cy=".9" r="148.4" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1" />
         {around(137, [45, 135, 225, 315]).map(([x, y], k) => (
-          <Screw key={k} x={x} y={y} r={6.4} turn={k * 47 + 20} paint="wm-screw" />
+          <Screw key={k} x={x} y={y} r={6.4} turn={k * 47 + 20} />
         ))}
         <circle cx="7" cy="9" r="76" fill="#15161a" opacity=".42" filter="url(#wm-cast)" />
       </Face>
@@ -253,7 +189,7 @@ function CaseBack() {
           </g>
         ))}
         <path d={patch(43, 61, 296, 340)} fill="#fff" opacity=".5" filter="url(#wt-soft)" />
-        <Screw x={0} y={0} r={9} turn={-32} paint="wm-screw" />
+        <Screw x={0} y={0} r={9} turn={-32} />
       </Face>
     </Part>
   );
@@ -319,222 +255,6 @@ function ShellLayer() {
         {/* The bezel sits in the shell: a dark line round it and the shade it throws down and to the right. */}
         <circle cx="2.4" cy="4" r="149" fill="none" stroke="#000" strokeWidth="5.5" opacity=".62" filter="url(#wt-soft)" />
         <circle r={HOLE} fill="none" stroke="#b99a80" strokeOpacity=".5" strokeWidth=".8" />
-      </Face>
-    </Part>
-  );
-}
-
-/* ---- The movement: a gilt plate and its going train, every wheel at its real count, so the teeth mesh ---- */
-
-/**
- * A wheel's outline: `n` teeth of module `m` on its pitch circle, one of them pointing at `from` degrees, with `arms`
- * crossed out of it.
- */
-function wheel(n: number, m: number, from: number, arms: number) {
-  const pitch = (n * m) / 2;
-  const step = 360 / n;
-  const point = (r: number, degrees: number) => {
-    const angle = (degrees * Math.PI) / 180;
-    return `${r2(Math.cos(angle) * r)} ${r2(Math.sin(angle) * r)}`;
-  };
-  const tip = pitch + m * 0.95;
-  const root = pitch - m * 1.15;
-  const teeth = Array.from({ length: n }, (_, k) => {
-    const middle = from + k * step;
-    return [point(root, middle - step * 0.29), point(pitch, middle - step * 0.235), point(tip, middle - step * 0.1), point(tip, middle + step * 0.1), point(pitch, middle + step * 0.235), point(root, middle + step * 0.29)].join("L");
-  });
-  const outer = root - Math.max(3, pitch * 0.13);
-  const hub = Math.max(3.4, pitch * 0.2);
-  const gap = 360 / Math.max(1, arms);
-  const windows = Array.from({ length: arms }, (_, k) => {
-    const half = (r: number) => gap / 2 - (Math.asin(Math.min(1, (pitch * 0.055 + 0.7) / r)) * 180) / Math.PI;
-    const mid = from + (k + 0.5) * gap;
-    return `M${point(outer, mid - half(outer))}A${r2(outer)} ${r2(outer)} 0 0 1 ${point(outer, mid + half(outer))}L${point(hub, mid + half(hub))}A${r2(hub)} ${r2(hub)} 0 0 0 ${point(hub, mid - half(hub))}Z`;
-  });
-  return { path: `M${teeth.join("L")}Z${windows.join("")}`, reach: r2(tip + 1), pitch };
-}
-/** The escape wheel: fifteen raked teeth. */
-const escapePath = (n: number, r: number) =>
-  `M${Array.from({ length: n }, (_, k) => {
-    const a = (k / n) * 360;
-    return `${at(r * 0.72, a)}L${at(r, a + 9)}L${at(r * 0.97, a + 11)}L${at(r * 0.7, a + 15)}`;
-  }).join("L")}Z${circle(r * 0.5)}`;
-
-/** Each pair's line of centres, in degrees, and where that puts every arbor. */
-const M1 = 1.9;
-const M2 = 1.5;
-const M3 = 1.25;
-const LINES = { third: 208, fourth: 300, escape: 8 };
-const step = (from: readonly [number, number], distance: number, degrees: number): [number, number] => [from[0] + Math.cos((degrees * Math.PI) / 180) * distance, from[1] + Math.sin((degrees * Math.PI) / 180) * distance];
-const CENTRE = [0, 0] as const;
-const THIRD = step(CENTRE, ((TRAIN.centre + TRAIN.centrePinion) * M1) / 2, LINES.third);
-const FOURTH = step(THIRD, ((TRAIN.third + TRAIN.thirdPinion) * M2) / 2, LINES.fourth);
-const ESCAPE = step(FOURTH, ((TRAIN.fourth + TRAIN.fourthPinion) * M3) / 2, LINES.escape);
-const BALANCE = [62, -72] as const;
-
-/** The bridge's middle line, round the foot of the plate, clear of the centre wheel. */
-const BRIDGE = `M${at(92, 117)}A92 92 0 0 1 ${at(92, 237)}`;
-
-/** A wheel on its arbor, with thickness; `pinion` is the small one on the same arbor that the wheel before it drives. */
-function Wheel({ part, place, z, path, reach, pinion, pinionZ = 0 }: { part: string; place: readonly [number, number]; z: number; path: string; reach: number; pinion?: { path: string; reach: number }; pinionZ?: number }) {
-  return (
-    <div className="wt__at" style={{ "--x": r2(place[0]), "--y": r2(place[1]) } as CSSProperties}>
-      <div className="wt__turns" data-part={part}>
-        {pinion && (
-          <>
-            <Face r={pinion.reach} z={pinionZ - 3}>
-              <path d={pinion.path} fill="#55585e" />
-            </Face>
-            <Face r={pinion.reach} z={pinionZ}>
-              <path d={pinion.path} fill="url(#wm-sheet)" />
-            </Face>
-          </>
-        )}
-        {[0, 1.3, 2.6].map((up) => (
-          <Face key={up} r={reach} z={z - 4 + up}>
-            <path d={path} fillRule="evenodd" fill="#7b5818" />
-          </Face>
-        ))}
-        <Face r={reach} z={z}>
-          <path d={path} fillRule="evenodd" fill="url(#wm-wheel)" stroke="#fff3c9" strokeOpacity=".65" strokeWidth=".5" />
-          <circle r={Math.min(4.4, reach * 0.14)} fill="url(#wm-sheet)" stroke="#5a5c61" strokeWidth=".5" />
-        </Face>
-      </div>
-    </div>
-  );
-}
-
-function Movement() {
-  const centre = wheel(TRAIN.centre, M1, LINES.third, 6);
-  const meet = (n: number, line: number) => line + 180 + 180 / n;
-  const thirdPinion = wheel(TRAIN.centrePinion, M1, meet(TRAIN.centrePinion, LINES.third), 0);
-  const third = wheel(TRAIN.third, M2, LINES.fourth, 5);
-  const fourthPinion = wheel(TRAIN.thirdPinion, M2, meet(TRAIN.thirdPinion, LINES.fourth), 0);
-  const fourth = wheel(TRAIN.fourth, M3, LINES.escape, 5);
-  const escapePinion = wheel(TRAIN.fourthPinion, M3, meet(TRAIN.fourthPinion, LINES.escape), 0);
-  const casts: [readonly [number, number], number][] = [
-    [CENTRE, centre.pitch],
-    [THIRD, third.pitch],
-    [FOURTH, fourth.pitch],
-    [ESCAPE, 17],
-    [BALANCE, 33],
-  ];
-  return (
-    <Part part="movement">
-      <Body r={126} z={-66} deep={6} caps={2} metal="gilt" />
-      <Face r={126} z={-60}>
-        <circle r="126" fill="url(#wm-plate)" />
-        <circle r="118" fill="url(#wm-perlage)" />
-        <circle r="125" fill="none" stroke="#fffaf0" strokeOpacity=".9" strokeWidth="1.3" />
-        <circle r="118" fill="none" stroke="#6b4b14" strokeOpacity=".55" strokeWidth=".9" />
-        <g opacity=".5" filter="url(#wm-cast)" fill="#2c1b02">
-          {casts.map(([[x, y], r], k) => (
-            <circle key={k} cx={x + 4} cy={y + 5.5} r={r} />
-          ))}
-        </g>
-        <path d={BRIDGE} transform="translate(4 6)" fill="none" stroke="#2c1b02" strokeOpacity=".5" strokeWidth="46" strokeLinecap="round" filter="url(#wm-cast)" />
-        {around(109, [72, 284]).map(([x, y], k) => (
-          <Screw key={k} x={x} y={y} r={5.4} turn={k * 53 + 14} />
-        ))}
-      </Face>
-      {/* The barrel's bridge: nickel, striped, its edges turned over, with the name cut into it. */}
-      {[-58, -56, -54].map((z) => (
-        <Face key={z} r={118} z={z}>
-          <path d={BRIDGE} fill="none" stroke="#6f7277" strokeWidth="45" strokeLinecap="round" />
-        </Face>
-      ))}
-      <Face r={118} z={-52}>
-        <path d={BRIDGE} fill="none" stroke="url(#wm-sheet)" strokeWidth="46" strokeLinecap="round" />
-        <path d={BRIDGE} fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="44" strokeLinecap="round" />
-        <path d={BRIDGE} fill="none" stroke="url(#wm-stripes)" strokeWidth="42" strokeLinecap="round" />
-        <g className="wt__cut">
-          <path id="wm-arc" d={`M${at(98, 232)}A98 98 0 0 0 ${at(98, 128)}`} fill="none" />
-          <text className="wt__cut-lit" dy="1">
-            <textPath href="#wm-arc" startOffset="50%" textAnchor="middle">
-              {thingsPictures.flowtime.back.flowtime.name}
-            </textPath>
-          </text>
-          <text>
-            <textPath href="#wm-arc" startOffset="50%" textAnchor="middle">
-              {thingsPictures.flowtime.back.flowtime.name}
-            </textPath>
-          </text>
-        </g>
-        {around(92, [117, 237]).map(([x, y], k) => (
-          <Screw key={k} x={x} y={y} r={7.4} turn={k * 71 + 24} />
-        ))}
-      </Face>
-      <Wheel part="third" place={THIRD} z={-50} path={third.path} reach={third.reach} pinion={thirdPinion} pinionZ={-41} />
-      <Wheel part="fourth" place={FOURTH} z={-41} path={fourth.path} reach={fourth.reach} pinion={fourthPinion} pinionZ={-49} />
-      <Wheel part="centre" place={CENTRE} z={-41} path={centre.path} reach={centre.reach} />
-      <Wheel part="escape" place={ESCAPE} z={-49} path={escapePath(TRAIN.escape, 18)} reach={19} pinion={escapePinion} pinionZ={-41} />
-      {/* The balance: a heavy rim on two arms, its hairspring, and the bridge that holds it. */}
-      <div className="wt__at" style={{ "--x": BALANCE[0], "--y": BALANCE[1] } as CSSProperties}>
-        {[-50, -48.5].map((z) => (
-          <Face key={z} r={34} z={z}>
-            <path d={ring(33, 27.5)} fillRule="evenodd" fill="#7b5818" />
-            <path d="M-28 0H28" stroke="#7b5818" strokeWidth="4.4" />
-          </Face>
-        ))}
-        <Face r={34} z={-47}>
-          <circle r="30.2" fill="none" stroke="url(#wm-wheel)" strokeWidth="5.6" />
-          <circle r="32.8" fill="none" stroke="#fff3c9" strokeOpacity=".7" strokeWidth=".5" />
-          <path d="M-28 0H28" stroke="url(#wm-wheel)" strokeWidth="4.4" />
-          {Array.from({ length: 12 }, (_, k) => (
-            <circle key={k} cx={r2(Math.cos((k * Math.PI) / 6 + 0.26) * 30.2)} cy={r2(Math.sin((k * Math.PI) / 6 + 0.26) * 30.2)} r="1.5" fill="#6b4b14" />
-          ))}
-          <path d={spiral(4, 17, 6)} fill="none" stroke="#27406b" strokeWidth=".8" />
-          <circle r="4.4" fill="url(#wm-jewel)" stroke="#e9c986" strokeWidth="1.5" />
-        </Face>
-      </div>
-      {[THIRD, FOURTH, ESCAPE].map(([x, y], k) => (
-        <div key={k} className="wt__at" style={{ "--x": r2(x), "--y": r2(y) } as CSSProperties}>
-          <Face r={6} z={-38}>
-            <circle r="5.2" fill="url(#wm-bell)" />
-            <circle r="3.1" fill="url(#wm-jewel)" />
-            <circle cx="-1" cy="-1.1" r=".8" fill="#fff" opacity=".85" />
-          </Face>
-        </div>
-      ))}
-    </Part>
-  );
-}
-
-/* ---- The mainspring, blued, coiled in its barrel ---- */
-
-/** A spiral from radius `from` to `to` in `coils`, its coils closing up towards the outside as a wound spring's do. */
-function spiral(from: number, to: number, coils: number) {
-  const points = Math.round(coils * 30);
-  return `M${Array.from({ length: points + 1 }, (_, k) => {
-    const t = k / points;
-    return at(from + (to - from) * (1 - (1 - t) ** 1.25), t * coils * 360);
-  }).join("L")}`;
-}
-
-function Mainspring() {
-  const coil = spiral(15, 76, 9);
-  return (
-    <Part part="spring">
-      <Body r={90} z={-36} deep={4} caps={1} metal="gilt" />
-      <Face r={90} z={-32}>
-        <circle r="90" fill="url(#wm-plate)" />
-        <circle r="90" fill="#150e06" opacity=".86" />
-      </Face>
-      <Body r={90} hole={82} z={-32} deep={15} caps={5} metal="gilt" ribs={72} />
-      {[-30, -27, -24, -21].map((z) => (
-        <Face key={z} r={82} z={z}>
-          <path d={coil} fill="none" stroke="#0e1930" strokeWidth="3.1" />
-        </Face>
-      ))}
-      <Face r={90} z={-17}>
-        <path d={coil} fill="none" stroke="#0c1529" strokeWidth="3.5" />
-        <path d={coil} fill="none" stroke="url(#wm-spring)" strokeWidth="2.3" />
-        <path d={ring(90, 82)} fillRule="evenodd" fill="url(#wm-plate)" />
-        <circle r="89.2" fill="none" stroke="#fffaf0" strokeOpacity=".85" strokeWidth=".9" />
-        <circle r="82" fill="none" stroke="#6b4b14" strokeWidth=".8" />
-        {/* The arbor the knob winds: squared, with the spring's inner end hooked on it. */}
-        <circle r="14" fill="url(#wm-sheet)" stroke="#4d5056" strokeWidth=".9" />
-        <rect x="-6.4" y="-6.4" width="12.8" height="12.8" rx="1" fill="#70737a" stroke="#fff" strokeOpacity=".7" strokeWidth=".8" transform="rotate(18)" />
       </Face>
     </Part>
   );
@@ -627,7 +347,7 @@ function Bezel() {
         <path d={patch(121.5, 123, 122, 160)} fill="#fff" opacity=".6" filter="url(#wt-soft)" />
       </Face>
       {/* What the knob throws on the crystal, once it is home. */}
-      <div className="wt__f wt__shade" data-part="shade" style={{ "--r": 56, "--z": 12.5 } as CSSProperties} />
+      <div className="wt__f wt__shade" style={{ "--r": 56, "--z": 12.5 } as CSSProperties} />
     </Part>
   );
 }
@@ -667,14 +387,11 @@ function Knob() {
 export const timerArt = (
   <>
     <Paints />
-    <span className="wt__stands" data-part="stands" />
-    <span className="wt__floats" data-part="floats" />
+    <span className="wt__stands" />
     <div className="wt__shake" data-shakes="">
       <div className="wt__turn" data-part="turn">
         <CaseBack />
         <ShellLayer />
-        <Movement />
-        <Mainspring />
         <Dial />
         <Hand />
         <Bezel />

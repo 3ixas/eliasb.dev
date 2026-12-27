@@ -1,24 +1,17 @@
 import type { CSSProperties } from "react";
 import { PassStill } from "@/components/parts/staff-pass";
 import { TrialLens } from "@/components/site/deferred-objects";
-import { MeasureRules } from "@/components/site/joveen-objects";
 import { PlotterDefs } from "@/components/site/plotter-parts";
-import { PassesAgain, RailAgain, SplitAgain } from "@/components/site/story-deferred";
 import { GLASS, LEVER } from "@/components/site/trial-lens-parts";
 import { lensRates } from "@/components/site/work";
 import { roleStories } from "@/content/stretch/role-stories";
-import { simulationCopy } from "@/content/stretch/simulation-copy";
 import { passHang, passRecords } from "@/content/stretch/staff-pass";
 import { workPictures } from "@/content/stretch/work-pictures";
 
 /*
- * Optegra's Role story (calm climb, board 7, run 39), in the same parts as Joveen's: the homepage's
- * trial lens over the June 2024 print at the opening, the role as its two staff passes laid one on the other, each
- * decision beside its object (the ticket rail, the split test being set up), What changed on the steel rules Joveen's
- * page measures with, and What I took with me set large, with no object. Every object is drawn on the server and built
- * by the scroll, both ways, from --a (`data-asm="picture"`); Run again runs it once more from its own clock
- * (story-replay.tsx). Without script or with reduced motion each rests finished. Styles in optegra-objects.css; only
- *.
+ * Optegra's Role story: the homepage's trial lens over the June 2024 print at the opening, the role as its two staff
+ * passes laid one on the other, and each decision beside its object, the ticket rail and the split test being set up.
+ * Every object is drawn on the server, finished. Styles in optegra-objects.css.
  */
 
 const style = (props: Record<string, string | number>) => props as CSSProperties;
@@ -27,7 +20,6 @@ const { vitals } = workPictures.optegra;
 const home = story.figures?.["the-role"]?.kind === "screens" ? story.figures["the-role"].images[0] : undefined;
 const amd = story.figures?.decisions?.kind === "screens" ? story.figures.decisions.images[0] : undefined;
 const [scope, test] = story.sections.decisions.points ?? [];
-const lead = (point: typeof scope) => point?.lead.replace(/\.$/, "") ?? "";
 
 /* ---- The opening: the homepage's trial lens over its print, whole ---- */
 
@@ -63,15 +55,14 @@ const PASSES = [
 export function Passes() {
   const said = story.sections["the-role"].paragraphs?.[0] ?? "";
   return (
-    <figure className="ps" data-asm="picture" data-picture="">
-      <div className="ps__obj" data-replay="" role="img" aria-label={said.slice(0, said.indexOf(", I did"))}>
+    <figure className="ps" data-picture="">
+      <div className="ps__obj" role="img" aria-label={said.slice(0, said.indexOf(", I did"))}>
         {PASSES.map(({ id, record, panel, dates, className }, index) => (
           <span key={id} className={`ps__at ps__at--${index}`} style={style({ "--i": index })}>
             <PassStill id={id} record={record} hang={{ ...passHang.optegra, tilt: 0 }} role={story.role} dates={dates} panel={panel} className={className} />
           </span>
         ))}
       </div>
-      <PassesAgain className="ps__again" label={`${simulationCopy.again}: ${PASSES.map(({ record }) => record.short).join(", ")}`} ms={2200} />
     </figure>
   );
 }
@@ -124,8 +115,8 @@ function Tick({ box }: { box: 0 | 1 }) {
  */
 export function TicketRail() {
   return (
-    <figure className="rl" data-asm="picture" data-picture="">
-      <div className="rl__obj" data-replay="" role="img" aria-label={scope?.text ?? ""}>
+    <figure className="rl" data-picture="">
+      <div className="rl__obj" role="img" aria-label={scope?.text ?? ""}>
         <svg className="rl__defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="rl-tuck" x1="0" y1="0" x2="0" y2="1">
@@ -176,7 +167,6 @@ export function TicketRail() {
         <span className="rl__screw rl__screw--l" aria-hidden="true" />
         <span className="rl__screw rl__screw--r" aria-hidden="true" />
       </div>
-      <RailAgain className="rl__again" label={`${simulationCopy.again}: ${lead(scope)}`} ms={4200} />
     </figure>
   );
 }
@@ -191,8 +181,8 @@ export function TicketRail() {
 export function SplitTest() {
   if (!amd) return null;
   return (
-    <figure className="sp" data-asm="picture" data-picture="">
-      <div className="sp__obj" data-replay="" role="img" aria-label={`${test?.text ?? ""} ${amd.alt}`}>
+    <figure className="sp" data-picture="">
+      <div className="sp__obj" role="img" aria-label={`${test?.text ?? ""} ${amd.alt}`}>
         <i className="sp__light" aria-hidden="true" />
         <svg className="sp__fork" viewBox="0 0 400 70" aria-hidden="true" focusable="false">
           <g fill="none" stroke="#4a4842" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" filter="url(#pl-ink)">
@@ -225,29 +215,6 @@ export function SplitTest() {
           ))}
         </span>
       </div>
-      <SplitAgain className="sp__again" label={`${simulationCopy.again}: ${lead(test)}`} ms={3400} />
     </figure>
-  );
-}
-
-/* ---- What changed: the pass rate on a rule in per cent, the two changes from 100 ---- */
-
-function scaleRows() {
-  const figure = story.figures?.["what-changed"];
-  if (figure?.kind !== "scale") throw new Error('Role story "optegra": its what-changed figure should be a scale');
-  return figure.rows;
-}
-const [rate, p95, conversion] = scaleRows();
-
-/** What changed, on Joveen's instrument: the Core Web Vitals pass rate on a rule in per cent, and p95 page load and consultation conversion as two slides on one rule drawn from 100. */
-export function OptegraRules() {
-  const said = p95.description ?? "";
-  return (
-    <MeasureRules
-      own={[{ row: rate, max: 100, every: 2, big: 10, labels: [0, 50, 100] }]}
-      changes={[p95, conversion].map(({ what, after }) => ({ what, label: after.label, amount: after.amount }))}
-      said={said.slice(said.indexOf(". ") + 2)}
-      again={`${simulationCopy.again}: ${rate.what}`}
-    />
   );
 }

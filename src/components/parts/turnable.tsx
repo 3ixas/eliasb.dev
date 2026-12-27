@@ -128,16 +128,16 @@ export function Turnable({
   }, []);
 
   return (
-    <div ref={picture} className={className} data-asm="picture" data-under={under} data-engine="">
+    <div ref={picture} className={className} data-under={under} data-engine="">
       {before}
-      <div className="turn__front" data-part="ride" inert={open} onClick={() => turnTo(true)}>
+      <div className="turn__front" inert={open} onClick={() => turnTo(true)}>
         {front}
       </div>
       {between}
-      <button ref={button} type="button" className="handle" data-part="ride" aria-expanded={open} aria-controls={backId} onClick={() => turnTo(!open)}>
+      <button ref={button} type="button" className="handle" aria-expanded={open} aria-controls={backId} onClick={() => turnTo(!open)}>
         <span className="sr-only">{open ? names.back : names.look}</span>
       </button>
-      <div ref={backBox} className="under" data-part="ride" id={backId} inert={!open}>
+      <div ref={backBox} className="under" id={backId} inert={!open}>
         {back}
       </div>
     </div>

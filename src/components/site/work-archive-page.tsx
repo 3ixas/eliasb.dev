@@ -38,7 +38,7 @@ export function WorkArchivePage({ entries }: { entries: readonly ArchiveEntry[] 
           <SectionHeading id="work-archive-title" className="arc-h" level={1} mark={sectionMarks["things-i-make"]}>
             {workArchive.heading}
           </SectionHeading>
-          <p className="arc-note" data-asm="0.45">
+          <p className="arc-note">
             {workArchive.note}
           </p>
         </div>

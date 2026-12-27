@@ -1,0 +1,206 @@
+/*
+ * A long-form page's chapters (docs/design/DESIGN.md "Long-form pages"; components/site/essay.tsx): words at the page's
+ * left, the object they are about at their right, the same way every time, and the drawings beside the chapters'
+ * headings. A page's opening is story.css's or case-study.css's, and its objects are in sheets of their own.
+ */
+
+@layer calm {
+  .essay__prose {
+    margin-top: var(--section-gap);
+  }
+  .essay__prose :is(p, li strong, .essay__words) {
+    max-width: 34em;
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: var(--type-prose);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .essay__prose .essay__words > p + p {
+    margin-top: 1em;
+  }
+  .essay__prose .essay__lead {
+    color: var(--ink);
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  .essay__prose .essay__words > .essay__lead + p {
+    margin-top: 14px;
+  }
+  .essay__prose ul {
+    display: grid;
+    gap: 40px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .essay__prose li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  /* A point with an object is a subject, and stands clear of its neighbours. */
+  .essay__prose li:has(figure) {
+    margin-bottom: calc(var(--subject-gap) - 40px);
+  }
+  .essay__prose li:has(figure):last-child {
+    margin-bottom: 0;
+  }
+  .essay__prose li:not(:has(figure)) + li:has(figure) {
+    margin-top: calc(var(--subject-gap) - 40px);
+  }
+
+  .essay__row > figure {
+    min-width: 0;
+    margin: 0;
+  }
+  @media (min-width: 1025px) {
+    .essay__row:has(> figure) {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: center;
+    }
+    .essay__row > .essay__words {
+      grid-column: 1 / 5;
+    }
+    .essay__row > figure {
+      grid-column: 6 / 13;
+    }
+  }
+  @media (max-width: 1024.98px) {
+    .essay__row > figure {
+      margin-top: var(--inside-gap);
+    }
+  }
+
+  /* One soft arrival, as on the homepage, and one small thing of the object's own. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .essay__prose:not(.essay__prose--line) .essay__row > figure {
+        animation: comes-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+      .essay :is(.tp__obj, .pt__slip, .ps__at--1, .rl__t, .sp__print--1, .tro-rc__slip--1, .tlink__print, .prd-sheet, .ft-card, .fsx__csv) {
+        --tips: 4deg;
+        animation: rights linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 52%;
+      }
+      .essay :is(.tp__obj, .pt__slip, .ft-card) {
+        --tips: -4deg;
+      }
+    }
+  }
+}
+@layer site {
+  /* ---- The chapters' drawings, in the employer's colours ---- */
+
+  .essay .mark--paper {
+    fill: var(--paper);
+    stroke: color-mix(in srgb, var(--ink) 50%, transparent);
+    stroke-width: 1.5;
+  }
+  .essay .mark--line {
+    fill: color-mix(in srgb, var(--ink) 42%, transparent);
+  }
+  .essay .mark--wire {
+    fill: none;
+    stroke: light-dark(#00965e, #2fbf80);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .essay .mark--orphan {
+    fill: none;
+    stroke: color-mix(in srgb, var(--ink) 60%, transparent);
+    stroke-width: 1.8;
+    stroke-dasharray: 2.6 2.2;
+  }
+  .essay .mark--soft {
+    fill: color-mix(in srgb, #00965e 40%, transparent);
+  }
+  .essay rect:is(.mark--bnp, .mark--jov) {
+    stroke: var(--page);
+    stroke-width: 1.6;
+  }
+  .essay .mark--jov {
+    fill: light-dark(#2c2c34, #55556a);
+  }
+  .essay .mark--jov2 {
+    fill: light-dark(#45455a, #77778f);
+  }
+  .essay .mark--soft-jov {
+    fill: light-dark(color-mix(in srgb, #2c2c34 35%, transparent), color-mix(in srgb, #8a8aa4 45%, transparent));
+  }
+  .essay :is(.mark--crack, .mark--hand, .mark--code, .mark--code2) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .essay :is(.mark--crack, .mark--hand, .mark--code2) {
+    stroke: var(--cobalt);
+  }
+  .essay .mark--sweep {
+    fill: light-dark(#2c2c34, #8a8aa4);
+  }
+  .essay .mark--opt {
+    fill: light-dark(#07535b, #0f7f8a);
+  }
+  .essay .mark--opt-ring {
+    fill: none;
+    stroke: light-dark(#07535b, #4fc4cd);
+    stroke-width: 2.6;
+  }
+  .essay .mark--opt-arc {
+    fill: none;
+    stroke: light-dark(#07535b, #4fc4cd);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+  }
+  .essay .mark--tick {
+    fill: none;
+    stroke: var(--cobalt);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (forced-colors: active) {
+    .essay .section-heading__mark svg {
+      forced-color-adjust: none;
+    }
+    .essay .mark--paper {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+    .essay :is(.mark--line, .mark--soft, .mark--soft-jov) {
+      fill: GrayText;
+    }
+    .essay :is(.mark--bnp, .mark--jov, .mark--jov2, .mark--sweep, .mark--opt) {
+      fill: CanvasText;
+    }
+    .essay rect:is(.mark--bnp, .mark--jov) {
+      stroke: Canvas;
+    }
+    .essay :is(.mark--wire, .mark--code, .mark--opt-ring, .mark--opt-arc) {
+      stroke: CanvasText;
+    }
+    .essay .mark--orphan {
+      stroke: GrayText;
+    }
+    .essay :is(.mark--crack, .mark--hand, .mark--code2, .mark--tick) {
+      stroke: Highlight;
+    }
+  }
+}

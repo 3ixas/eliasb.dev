@@ -36,7 +36,7 @@ const frames = [
   [".plate__pic", "a framed picture: its scene is cropped by its frame"],
   [".crop, .crop__in", "an enlarged piece of a page on the archive, cut to its own edges"],
   [".field", "a framed picture on a long-form page"],
-  [".lb__pane", "the lightbox's glass: the films are lit only where they pass over it"],
+  [".lb__win, .lb__pane", "the lightbox's window and glass: a film runs past the light table and is lit only over the glass"],
   [".pass__card", "a pass holds its photo and light inside its card"],
   [".next-panel", "the next page's panel holds its colour inside its corners"],
   [".story-open__meta, .dot-line", "a line of parts hides the dot that would start a line"],
@@ -45,7 +45,6 @@ const frames = [
 /** Text that lies under other text by design. */
 const layered = [
   [".sw", "Argus Risk's tags hang from bars whose words pass behind them"],
-  [".leaf-face", "Off the clock's calendar leaves lie on each other"],
 ] as const;
 
 /** Parts that must keep clear of the words beside them, and by how many pixels. A pair is only read where both are shown side by side. */

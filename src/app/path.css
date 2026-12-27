@@ -31,7 +31,7 @@
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.25s ease;
   }
   [data-home] .line .line__mark.line__mark {
     color: var(--path-soft);
@@ -71,7 +71,7 @@
   [data-home] .line .line__steps span {
     margin-top: 4px;
     color: var(--muted);
-    font-size: 17px;
+    font-size: var(--type-ui);
     text-wrap: pretty;
   }
 

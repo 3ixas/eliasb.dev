@@ -7,9 +7,8 @@
  */
 
 export type Tilt = { s: number; c: number };
-/** How it stands, and how far it leans to show its mouth, its thread and its base. */
+/** How it stands. */
 export const STANDS: Tilt = { s: 0.26, c: 0.966 };
-export const LEANS: Tilt = { s: 0.5, c: 0.866 };
 
 export const AXIS = 50;
 export const FOOT = 158;

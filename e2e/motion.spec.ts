@@ -256,7 +256,7 @@ test.describe("Panel to page title transitions", () => {
     await page.goto("/");
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
     await page.evaluate(() => document.fonts.ready);
-    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    // The words, not the whole picture: on a phone the plate is taller than the screen.
     await page.locator("#threshold .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     const thresholdLink = page.locator("#threshold .plate__link");
     await waitForHydration(page, "#threshold .plate__link");
@@ -301,7 +301,7 @@ test.describe("Panel to page title transitions", () => {
     await page.evaluate(() => document.fonts.ready);
 
     // Center Joveen so both its visible title (.plate__name) and story link stay on-screen.
-    // The words, not the whole picture: on a phone the plate is taller than the screen, and its words assemble as they climb.
+    // The words, not the whole picture: on a phone the plate is taller than the screen.
     await page.locator("#joveen .plate__text").evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     await waitForHydration(page, "#joveen .plate__link");
     await waitForArrival(page.locator("#joveen .plate__link"));

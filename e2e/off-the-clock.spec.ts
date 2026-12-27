@@ -165,8 +165,8 @@ test.describe("Off the clock without script", () => {
     await expect(home.locator("[data-item='print'] img").first()).toBeVisible();
     await scarf(page);
     await expect(home.locator(".gh-year")).toBeVisible();
-    // The scarf's own ground, four screens tall, goes with the scarf.
-    expect((await home.locator(".scarf").boundingBox())!.height).toBeLessThan(700);
+    // The scarf's own ground, screens tall, goes with the scarf.
+    expect((await home.locator(".scarf").boundingBox())!.height).toBeLessThan(page.viewportSize()!.height);
   });
 });
 
