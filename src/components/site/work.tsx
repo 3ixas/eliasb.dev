@@ -61,7 +61,7 @@ export function Result({ slug, at, said = homeGlance.results[slug] }: { slug: ke
 
 /* ---- BNP Paribas ---- */
 
-function BnpPlate({ onSight }: { onSight?: boolean }) {
+function BnpPlate({ result, onSight }: { result?: string; onSight?: boolean }) {
   return (
     <BnpEngine onSight={onSight}>
       <article className="plate plate--a" id={bnp.slug}>
@@ -84,7 +84,7 @@ function BnpPlate({ onSight }: { onSight?: boolean }) {
         <div className="plate__text" data-asm="0.55">
           <Head slug={bnp.slug} />
 
-          <Result slug={bnp.slug} at={3} />
+          <Result slug={bnp.slug} at={3} said={result} />
           <div className="plate__links" style={order(4)}>
             <StoryLink slug={bnp.slug} />
           </div>
@@ -157,15 +157,15 @@ function OptegraPlate() {
  * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
  * drawn backs load after the page is up (drawn.tsx).
  */
-export function Work({ joveen, onSight }: { joveen?: string; /** BNP Paribas's sheet is plotted as it is first seen. */ onSight?: boolean }) {
+export function Work({ results, onSight }: { /** Other lines for these jobs than the homepage's own. */ results?: { bnp: string; joveen?: string }; /** BNP Paribas's sheet is plotted as it is first seen. */ onSight?: boolean }) {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
         <SectionHeading id="work-heading" mark={sectionMarks.work}>
           {workPictures.heading}
         </SectionHeading>
-        <BnpPlate onSight={onSight} />
-        <JoveenPlate result={joveen} />
+        <BnpPlate result={results?.bnp} onSight={onSight} />
+        <JoveenPlate result={results?.joveen} />
         <OptegraPlate />
       </div>
     </section>

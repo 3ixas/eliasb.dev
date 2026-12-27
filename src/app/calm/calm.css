@@ -633,6 +633,11 @@ body:has([data-calm="2"]) {
       display: flex;
       flex-direction: column;
     }
+    /* Two sentences, in the whole of their column. */
+    & .plate__result.plate__result {
+      max-width: none;
+      text-wrap: pretty;
+    }
     & .plate__pic--bnp {
       --sheet-w: 100%;
     }

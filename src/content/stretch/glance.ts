@@ -23,6 +23,8 @@ export const homeGlance = {
     joveen: "Cut a key API from 520 ms to 230 ms",
     optegra: "Took the Core Web Vitals pass rate from 62% to 88%",
   },
+  /** BNP Paribas's line on the calmer homepage: what he does there, and what came of it. */
+  pricers: "I generate pricers, the code that works out what a trade is worth, and integrate them into a new framework. One took a couple of days instead of about two weeks.",
 } as const;
 
 /** What the line under BNP Paribas's problems says for itself; its other words are the story's (price-line.tsx). */

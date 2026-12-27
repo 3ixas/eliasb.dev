@@ -13,6 +13,7 @@ import { SayHello } from "@/components/site/say-hello";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThingsIMake } from "@/components/site/things-i-make";
 import { Work } from "@/components/site/work";
+import { homeGlance } from "@/content/stretch/glance";
 import { pathCopy, pathLines } from "@/content/stretch/path-copy";
 import { passRecords } from "@/content/stretch/staff-pass";
 import { work } from "@/content/stretch/work";
@@ -41,7 +42,7 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
         <main id="main-content" tabIndex={-1}>
           <Opening />
           <Line told={!shelf} />
-          {shelf ? <ShelfWork /> : <Work joveen={pageLoad} onSight />}
+          {shelf ? <ShelfWork /> : <Work results={{ bnp: homeGlance.pricers, joveen: pageLoad }} onSight />}
           {shelf ? <ShelfThings /> : <ThingsIMake />}
           <Headed />
           <CalmOffTheClock year={year} />
