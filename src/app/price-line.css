@@ -1,26 +1,26 @@
 /*
  * The price line on BNP Paribas's Role story (docs/design/DESIGN.md "The price line"; price-line.tsx). The
- * drawing never moves: a sheet of the page's own colour stands over the foot of the screen and the
- * drawing scrolls out from under it, so it is drawn by the scroll, both ways, with nothing to compute on the way.
+ * drawing never moves: a sheet of the page's own colour stands over what the scroll has yet to draw and slides down off
+ * it (object-builds.ts), so it is drawn once and stays drawn. Without script there is no sheet, and it is whole.
  */
 @layer calm {
   .essay__prose--line {
     /* The bank's green, as on the homepage's path. */
     --line: light-dark(#008152, #3ecf8e);
   }
-  .essay__prose--line > ul {
+  .essay__along {
     position: relative;
-    display: block;
     overflow-y: clip;
   }
-  .essay__prose--line > ul::before {
-    content: "";
-    position: sticky;
-    z-index: 1;
-    top: 74vh;
+  .essay__along > ul {
     display: block;
-    height: 100vh;
-    margin-bottom: -100vh;
+  }
+  .essay__cover {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 200vh;
+    opacity: 0;
     background: linear-gradient(transparent, var(--page) 16vh);
     pointer-events: none;
   }

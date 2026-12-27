@@ -107,7 +107,7 @@ test.describe("Work", () => {
 test.describe("Work with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("each object has one small movement as it climbs the screen, and stands whole by the time it is read", async ({ page }) => {
+  test("each object is built as it climbs the screen, is whole by the time it is read, and stays whole", async ({ page }) => {
     // A movement glides after the scroll a set distance a frame at most, so on a slow runner one jump takes seconds to follow.
     test.slow();
     const glide = { timeout: 30_000 };
@@ -122,14 +122,21 @@ test.describe("Work with motion", () => {
     await live(page);
     const drawn = { joveen: await pose("joveen"), optegra: await pose("optegra") };
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.reload();
-    await live(page);
     for (const slug of ["joveen", "optegra"] as const) {
       const whole = drawn[slug];
-      await at(slug, 0.9);
+      // A page of its own for each, so it has not been scrolled past.
+      await page.goto("/");
+      await page.evaluate(() => window.scrollTo({ top: 1, behavior: "instant" }));
+      // From below the screen: an object that is jumped to stands whole.
+      await at(slug, 1.2);
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, to come` }).not.toBe(whole);
+      await at(slug, 0.8);
       await expect.poll(() => pose(slug), { ...glide, message: `${slug}, coming in` }).not.toBe(whole);
       await at(slug, 0.02);
       await expect.poll(() => pose(slug), { ...glide, message: `${slug}, read` }).toBe(whole);
+      await at(slug, 0.9);
+      await page.waitForTimeout(500);
+      expect(await pose(slug), `${slug}, scrolled back`).toBe(whole);
     }
   });
 });

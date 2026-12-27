@@ -101,45 +101,49 @@ const TALL: Layout = {
   kafka: [142, 170],
 };
 
-/** One drawing of the four services, the stream and the pulses, as `layout` lays them. */
+/** One drawing of the four services, the stream and the pulses, as `layout` lays them: a sheet for the pipes and one for each plate, so each comes to its place by itself (object-builds.ts). */
 function Plates({ layout, names, stream, kind }: { layout: Layout; names: readonly string[]; stream: string; kind: string }) {
   const [kx, ky] = layout.kafka;
   return (
-    <svg className={`asr__svg asr__svg--${kind}`} viewBox={layout.box} aria-hidden="true" focusable="false">
-      <g className="asr__pipes" fill="none" strokeLinecap="round">
-        {layout.pipes.map((d) => (
-          <g key={d}>
-            <path className="asr__shadow" d={d} pathLength={1} transform="translate(4 7)" />
-            <path className="asr__pipe" d={d} pathLength={1} stroke="url(#asr-pipe)" />
-          </g>
-        ))}
-      </g>
-      <g className="asr__kafka">
-        <rect x={kx} y={ky} width="76" height="30" rx="3" />
-        <text x={kx + 38} y={ky + 20} textAnchor="middle">
-          {stream}
-        </text>
-      </g>
-      {layout.pipes.map((d, i) => (
-        <circle key={d} className="asr__pulse" r="5" style={style({ offsetPath: `path("${d}")`, "--d": `${-i * 0.15}s` })} />
-      ))}
-      {layout.at.map(([x, y], i) => (
-        <g key={i} className="asr__plate">
-          <rect x={x} y={y} width="130" height="80" rx="8" fill="url(#asr-plate)" stroke="#8e9399" />
-          {[
-            [9, 9],
-            [121, 9],
-            [9, 71],
-            [121, 71],
-          ].map(([a, b]) => (
-            <circle key={`${a}-${b}`} cx={x + a} cy={y + b} r="3.6" fill="url(#asr-dome)" stroke="#666" strokeWidth=".4" />
+    <div className={`asr__plan asr__plan--${kind}`} aria-hidden="true">
+      <svg className="asr__svg" viewBox={layout.box} focusable="false">
+        <g fill="none" strokeLinecap="round">
+          {layout.pipes.map((d) => (
+            <g key={d}>
+              <path className="asr__shadow" d={d} pathLength={1} transform="translate(4 7)" />
+              <path className="asr__pipe" d={d} pathLength={1} stroke="url(#asr-pipe)" />
+            </g>
           ))}
-          <text x={x + 65} y={y + 46} textAnchor="middle" className="asr__name">
-            {upper(names[i])}
+        </g>
+        <g className="asr__kafka">
+          <rect x={kx} y={ky} width="76" height="30" rx="3" />
+          <text x={kx + 38} y={ky + 20} textAnchor="middle">
+            {stream}
           </text>
         </g>
+        {layout.pipes.map((d, i) => (
+          <circle key={d} className="asr__pulse" r="5" style={style({ offsetPath: `path("${d}")`, "--d": `${-i * 0.15}s` })} />
+        ))}
+      </svg>
+      {layout.at.map(([x, y], i) => (
+        <svg key={i} className="asr__svg asr__svg--plate" viewBox={layout.box} focusable="false">
+          <g className="asr__plate">
+            <rect x={x} y={y} width="130" height="80" rx="8" fill="url(#asr-plate)" stroke="#8e9399" />
+            {[
+              [9, 9],
+              [121, 9],
+              [9, 71],
+              [121, 71],
+            ].map(([a, b]) => (
+              <circle key={`${a}-${b}`} cx={x + a} cy={y + b} r="3.6" fill="url(#asr-dome)" stroke="#666" strokeWidth=".4" />
+            ))}
+            <text x={x + 65} y={y + 46} textAnchor="middle" className="asr__name">
+              {upper(names[i])}
+            </text>
+          </g>
+        </svg>
       ))}
-    </svg>
+    </div>
   );
 }
 

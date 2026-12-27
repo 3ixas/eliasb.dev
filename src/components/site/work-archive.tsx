@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { archiveYears, type ArchiveKey } from "@/components/site/archive-layout";
 import { useStrand } from "@/components/site/archive-strand";
+import { buildObjects } from "@/components/site/object-builds";
 import type { ProjectCategory } from "@/content/projects";
 import { workArchive } from "@/content/stretch/site-copy";
 
@@ -33,7 +34,9 @@ export function ArchiveTimeline({ items }: { items: readonly ArchiveItem[] }) {
   const timeline = useRef<HTMLDivElement>(null);
   const filtered = items.length > workArchive.filtersAfter;
   const shown = category ? items.filter((item) => item.category === category) : items;
-  useStrand(timeline, shown.map(({ slug }) => slug).join(" "));
+  const layout = shown.map(({ slug }) => slug).join(" ");
+  useStrand(timeline, layout);
+  useEffect(() => buildObjects(timeline.current!), [layout]);
 
   let position = 0;
   let rows = 0;

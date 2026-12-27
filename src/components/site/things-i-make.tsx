@@ -11,6 +11,7 @@ import { TagWall } from "@/components/site/tag-wall";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
+import { ObjectBuilder } from "@/components/site/object-builder";
 import { ZoomableImage } from "@/components/site/zoomable-image";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
@@ -198,6 +199,7 @@ export function ThingsIMake() {
           <Arrow />
         </Link>
       </div>
+      <ObjectBuilder within=".things__rows" />
     </section>
   );
 }

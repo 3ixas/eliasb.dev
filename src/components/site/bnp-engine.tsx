@@ -19,7 +19,6 @@ type Stats = ReturnType<typeof statsOf>;
 type Engine = {
   register: (again: (() => void) | null) => void;
   again: () => void;
-  /** The run the page came with lies faint until the sheet is first seen, and is then inked in, in place. */ onSight: boolean;
 };
 export const EngineContext = createContext<Engine | null>(null);
 
@@ -27,7 +26,7 @@ export const EngineContext = createContext<Engine | null>(null);
  * BNP Paribas's picture's engine (DESIGN.md "Pictures"; Take D 4): its canvas and readout in the picture, and Run again
  * beside it, share one run through this provider, so the plate's words stay the server's.
  */
-export function BnpEngine({ children, onSight = false }: { children: ReactNode; onSight?: boolean }) {
+export function BnpEngine({ children }: { children: ReactNode }) {
   const [engine] = useState<Engine>(() => {
     let run: (() => void) | null = null;
     return {
@@ -35,7 +34,6 @@ export function BnpEngine({ children, onSight = false }: { children: ReactNode; 
         run = again;
       },
       again: () => run?.(),
-      onSight,
     };
   });
   return <EngineContext value={engine}>{children}</EngineContext>;

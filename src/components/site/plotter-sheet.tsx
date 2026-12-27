@@ -21,8 +21,6 @@ const STRETCH = 0.14;
 /** The plotter's own ends of a run: its rail runs on before it draws and off once it has. */
 const ARRIVES_MS = 260;
 const LEAVES_MS = 300;
-/** The page is still once it has not been scrolled for this long. The first run is plotted only while it is. */
-const STILL_MS = 140;
 const KEYS: Record<string, (scale: number) => number> = {
   ArrowRight: (at) => at + STEPS.small,
   ArrowUp: (at) => at + STEPS.small,
@@ -38,7 +36,7 @@ const opening = readout(read(sheetStart));
 
 /**
  * BNP Paribas's plotter sheet (calm climb, crafted objects): a thousand possible paths in green ink under a bulldog clip,
- * with a calliper that closes on them as the page scrolls (plotter-sheet-build.ts). The spread is in the visitor's
+ * plotted as the page scrolls, with a calliper that closes on them (plotter-sheet-build.ts). The spread is in the visitor's
  * hand: pull the calliper's jaws, or drag sideways anywhere on the sheet, and every path opens or closes about today's
  * level, its end moves, and one price and the readout follow. Run again has the plotter draw a new run, as open as the
  * last. A finger that sets off up or down scrolls the page instead, unless it has the calliper; a press is the picture's,
@@ -166,52 +164,30 @@ export function PlotterSheet({
       moving = requestAnimationFrame(step);
     };
 
-    const done = (told = true) => {
+    const done = () => {
       plotting = 0;
-      faint?.remove();
-      faint = null;
       paper.removeAttribute("data-plotting");
       table.removeAttribute("aria-busy");
       rail.style.transform = pen.style.transform = "";
       show(latest.current.scale, true);
       setSheet(latest.current);
       haunt();
-      if (told) say();
+      say();
     };
-    /** When the page last scrolled: nothing is painted under a scroll, so the first run waits for it, and picks up after. */
-    let scrolled = -Infinity;
-    const scrolling = () => {
-      scrolled = performance.now();
-    };
-    /** The finished run, faint under the pens while the first one is inked over it. */
-    let faint: HTMLCanvasElement | null = null;
-    const underlay = () => {
-      faint = ink.cloneNode() as HTMLCanvasElement;
-      faint.className = "sheet__ink sheet__faint";
-      faint.removeAttribute("role");
-      faint.removeAttribute("aria-label");
-      faint.setAttribute("aria-hidden", "true");
-      faint.getContext("2d")?.drawImage(ink, 0, 0);
-      ink.before(faint);
-    };
-    /** Plots a new run; or, `first`, inks over the one the page came with, which lies faint on the sheet until then. */
-    const again = (first = false) => {
-      const told = !first;
-      faint?.remove();
-      faint = null;
-      paper.removeAttribute("data-awaits");
+    /** Plots a new run. */
+    const again = () => {
+      build.current?.finish();
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(moving);
       moving = 0;
       // As open as it was going to be: a run asked for mid-settle settles first.
-      latest.current = first ? latest.current : runAgain(openTo(latest.current, aim.current));
+      latest.current = runAgain(openTo(latest.current, aim.current));
       shown = aim.current;
       haunting++;
-      if (stillness()) return done(told);
+      if (stillness()) return done();
       // The last run's figures leave the readout while the new one is plotted; its own print when it is down.
-      paper.setAttribute("data-plotting", first ? "first" : "");
-      if (told) table.setAttribute("aria-busy", "true");
-      else underlay();
+      paper.setAttribute("data-plotting", "");
+      table.setAttribute("aria-busy", "true");
       const plot = plotOf(aim.current);
       const widest = read({ ...latest.current, scale: REACH.most });
       const from = { high: jaws.high.style.transform, low: jaws.low.style.transform };
@@ -220,7 +196,6 @@ export function PlotterSheet({
       // The jaws open out of the way, and close on the new run's spread as its last walks come in.
       for (const jaw of ["high", "low"] as const) {
         jaws[jaw].style.transform = closed[jaw];
-        if (first) continue;
         jaws[jaw].animate(
           [
             { transform: from[jaw], easing: "cubic-bezier(.4,0,.2,1)" },
@@ -239,7 +214,7 @@ export function PlotterSheet({
       let before = -1;
       const tick = (now: number) => {
         if (!alive) return;
-        if (before >= 0 && !(first && performance.now() - scrolled < STILL_MS)) ms += now - before;
+        if (before >= 0) ms += now - before;
         before = now;
         const pose = draw(Math.max(0, ms - ARRIVES_MS));
         const off = ms < ARRIVES_MS ? (1 - ms / ARRIVES_MS) ** 2 : 0;
@@ -249,29 +224,12 @@ export function PlotterSheet({
         rail.style.opacity = pen.style.opacity = String((1 - off) * (1 - Math.max(gone, pose.priced)));
         if (pose.ends) paintEnds(ends, plot.reading.bands, pose.ends);
         if (gone < 1) plotting = requestAnimationFrame(tick);
-        else done(told);
+        else done();
       };
       plotting = requestAnimationFrame(tick);
     };
-    engine?.register(() => again());
-    // Until the sheet is seen its run is faint on it; then it is inked in, once. Already on screen, it is left whole.
-    const sight = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        sight.disconnect();
-        if (paper.hasAttribute("data-awaits")) again(true);
-      },
-      { threshold: 0.6 },
-    );
-    if (engine?.onSight && !stillness() && paper.getBoundingClientRect().top > window.innerHeight * 0.8) {
-      paper.setAttribute("data-awaits", "");
-      sight.observe(paper);
-      window.addEventListener("scroll", scrolling, { passive: true });
-    }
-
-    const laid = still
-      ? null
-      : buildSheet(picture);
+    engine?.register(again);
+    const laid = still ? null : buildSheet(picture);
     build.current = laid;
 
     const resized = new ResizeObserver(() => {
@@ -286,10 +244,6 @@ export function PlotterSheet({
       cancelAnimationFrame(moving);
       cancelAnimationFrame(plotting);
       cancelAnimationFrame(saying);
-      sight.disconnect();
-      window.removeEventListener("scroll", scrolling);
-      faint?.remove();
-      paper.removeAttribute("data-awaits");
       resized.disconnect();
       engine?.register(null);
       open.current = () => {};
@@ -326,7 +280,7 @@ export function PlotterSheet({
       }
       grip.opening = true;
       turned.current = true;
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.setAttribute("data-held", grip.jaw ?? "sheet");
     }
     if (!grip.jaw) return open.current(grip.scale + across / (grip.wide * ACROSS), true);
@@ -340,7 +294,6 @@ export function PlotterSheet({
     gripped.current = null;
     event.currentTarget.removeAttribute("data-held");
     if (!grip?.opening) return;
-    build.current?.letGo();
     open.current(aim.current);
   };
   // A drag ends in a click, which is not a press, and the calliper is pulled, not pressed.
@@ -359,7 +312,7 @@ export function PlotterSheet({
       <div className="sheet__stage">
         {art.paper}
         <div className="sheet__print">
-          <dl className="sheet__readout">
+          <dl className="sheet__readout" data-part="readout">
             {[copy.paths, copy.price, copy.spread].map((name, index) => (
               <div key={name}>
                 <dt>{name}</dt>
@@ -368,12 +321,17 @@ export function PlotterSheet({
             ))}
           </dl>
           <div className="sheet__plot">
-            <div className="sheet__run">
-              <canvas className="sheet__ink" role="img" aria-label={description} />
+            <div className="sheet__run" data-part="run">
+              <div className="sheet__run" data-part="inked">
+                <canvas className="sheet__ink" role="img" aria-label={description} />
+              </div>
             </div>
-            <canvas className="sheet__ends" aria-hidden="true" />
+            <span className="sheet__across" data-part="rail" aria-hidden="true">
+              <span data-part="carriage">{art.rail}</span>
+            </span>
+            <canvas className="sheet__ends" data-part="ends" aria-hidden="true" />
             <span className="sheet__price" aria-hidden="true">
-              <span>{copy.price}</span>
+              <span data-part="price">{copy.price}</span>
             </span>
             <span className="sheet__rail" aria-hidden="true">
               {art.rail}
@@ -383,7 +341,6 @@ export function PlotterSheet({
             </span>
             <div
               className="sheet__calliper"
-             
               role="slider"
               tabIndex={0}
               aria-label={copy.spread}
@@ -407,7 +364,7 @@ export function PlotterSheet({
             <span>{copy.end}</span>
           </p>
         </div>
-        <div className="sheet__bite">
+        <div className="sheet__bite" data-part="clip">
           {art.clip}
         </div>
       </div>

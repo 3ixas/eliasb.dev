@@ -6,7 +6,7 @@ import { HAND_HELD, handlePresses } from "@/components/parts/press";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
-import { buildLens, lensTracks, type Lever } from "@/components/site/trial-lens-build";
+import { buildLens } from "@/components/site/trial-lens-build";
 import {
   BLURS,
   flip,
@@ -105,8 +105,6 @@ export function TrialLens({
     /** What each page was last drawn for, so a still one is not drawn again. */
     const drawn = BLURS.map(() => "");
     let filling = 0;
-    /** Where the lever lay when the build was last told. */
-    let laidFor: Stop | null = null;
 
     const show = () => {
       const { x, y, swing } = lens.current;
@@ -139,21 +137,10 @@ export function TrialLens({
       filling = alive && resting(lens.current) && pages.some((_, k) => look(k)) ? requestAnimationFrame(fill) : 0;
     };
 
-    /** Where the lever lies, for the build: it swings only if it is at After. */
-    const lies = (): Lever => ({ stop: lens.current.stop ?? "after", swing: lever.swing });
     const lay = () => {
-      laidFor = lens.current.stop;
       build.current?.stop();
-      build.current = buildLens(row, lies());
-    };
-    /** Still, and out of the hand: the build is told where the lever lies now, and the lens is the scroll's again. */
-    const rested = () => {
-      if (lens.current.held || lens.current.stop === null) return;
-      if (laidFor !== lens.current.stop) {
-        laidFor = lens.current.stop;
-        build.current?.retell(lensTracks(lies()));
-      }
-      build.current?.letGo();
+      const along = Number(getComputedStyle(here).getPropertyValue("--along"));
+      build.current = buildLens(row, { unit: grip.offsetWidth / 200, along, stop: lens.current.stop ?? "after", swing: lever.swing });
     };
 
     const tick = (now: number) => {
@@ -162,14 +149,14 @@ export function TrialLens({
       last = now;
       moving = resting(lens.current) ? 0 : requestAnimationFrame(tick);
       show();
-      if (!moving) rested();
     };
     go.current = () => {
+      build.current?.finish();
       if (stillness()) lens.current = put(lens.current);
       if (lens.current.stop) shown(lens.current.stop);
       show();
       if (moving) return;
-      if (resting(lens.current)) return rested();
+      if (resting(lens.current)) return;
       last = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -293,7 +280,6 @@ export function TrialLens({
         // A finger that has rested on the glass has it: it comes up off the print, so the hand knows.
         rest: () => onGlass && here.setAttribute("data-held", "glass"),
         hold: ({ x, y }) => {
-          build.current?.hold();
           here.setAttribute("data-held", onGlass ? "glass" : "lever");
           at = { x: lens.current.x, y: lens.current.y };
           from = round(x, y) - lens.current.swing;
@@ -314,7 +300,6 @@ export function TrialLens({
         tap: () => {
           here.removeAttribute("data-held");
           if (onGlass) return;
-          build.current?.hold();
           lens.current = flip(lens.current);
           go.current();
         },

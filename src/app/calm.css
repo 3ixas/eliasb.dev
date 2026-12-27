@@ -613,16 +613,3 @@
     height: 20px;
   }
 }
-
-/* The two small movements every object is given: it comes in softly, and what leans as it comes rights itself. */
-@keyframes comes-in {
-  from {
-    opacity: 0.15;
-    translate: 0 18px;
-  }
-}
-@keyframes rights {
-  from {
-    rotate: var(--tips);
-  }
-}

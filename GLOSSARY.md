@@ -48,9 +48,9 @@ _Avoid_: Receipt (the line it replaced), footer, score, stats
 A drawn line that ties things in order. The **Work archive**'s runs from under its note past each year to every project, with a knot at each, inking in as the page is read. The **Résumé**'s experience runs down one with a knot and a date tag per job.
 _Avoid_: Timeline (the page's arrangement, not the line), thread, rule
 
-**Small movement**:
-How an **Object** lives on this site: whole from the first frame, it makes one small movement of its own as it is scrolled in, and undoes it on the way back (the jar's lid screws down, the lens comes into focus). It only moves, turns, scales or fades, so a phone keeps up. The scarf is the one object that is made by the scroll. Reduced motion and no script show the end state from the first frame.
-_Avoid_: Reveal on scroll, scroll assembly (what it replaced on 27 December 2026)
+**Build**:
+How an **Object** lives on this site: it comes together from its own pieces as it is scrolled to, once, in its own place, and stays whole (the notes go into the jar and the lid screws down, the lens closes into focus, the scarf is knitted). It only moves, turns, scales or fades, so a phone keeps up. Reduced motion and no script show the end state from the first frame.
+_Avoid_: Reveal on scroll, scroll assembly (the larger one, which held the screen, retired on 27 December 2026), small movement (what stood between them that day)
 
 **Panel**:
 Only the endings of the long-form pages: the next role, the next project, and Flowtime's "All projects" to `/things-i-make`. Its earlier senses are in History.
@@ -195,7 +195,7 @@ _Avoid_: Grid of every project, filters on the homepage
 **Signature motion** (superseded):
 The one motion a surface is remembered by, and the only motion that belongs to it: the **Signature entrance** (in the history below) for the hero, an employer's **Staff pass** lean (a pendulum on touch screens) for **Work** and each **Role story**, the screenshot straightening for **Things I make**, **Margin notes** (in the history below) drawing for **How I work**, the Now making pulse for **Off the clock**, Elias filling with cobalt in the footer for the end of the page ([#200](https://github.com/3ixas/eliasb.dev/issues/200)), and nothing on the 404, which holds still. An object brings its signature with it wherever it appears. The self-issued pass for **Where I'm headed** holds still, so Work's one signature stays the employer passes' lean ([#190](https://github.com/3ixas/eliasb.dev/issues/190)). Everything else that moves is shared (scroll sway, a **Fastener**'s reaction, the theme crossfade) or feedback (a state change that only shows what is hovered, focused or chosen, such as an index row turning cobalt with its arrow nudge), and never counts against a surface's one. A signature is defined by what moves, not by what starts it: a hover can start a signature, as it starts the lean and the straightening ([#199](https://github.com/3ixas/eliasb.dev/issues/199)).
 Superseded on the homepage: the **Quiet index**'s signature is the **Margin** itself, and each **Closer look** moves the way its own thing would ([#279](https://github.com/3ixas/eliasb.dev/issues/279)). The inner pages followed on 26 October 2026 ([#301](https://github.com/3ixas/eliasb.dev/issues/301)); in the Passes and panels refinement ([#521](https://github.com/3ixas/eliasb.dev/issues/521), R-52), both the homepage opening and each Role story keep the hanging 3D **Staff pass** (`PassLight` + `StaffPass`).
-Superseded on 8 December 2026 by Scroll assembly (retired on 27 December 2026 for **Small movement**), in which every **Picture** arrives its own way, and by the handled passes, including the 404's **Visitor pass**, which no longer holds still ([#592](https://github.com/3ixas/eliasb.dev/issues/592)).
+Superseded on 8 December 2026 by Scroll assembly (retired on 27 December 2026 for the **Build**), in which every **Picture** arrives its own way, and by the handled passes, including the 404's **Visitor pass**, which no longer holds still ([#592](https://github.com/3ixas/eliasb.dev/issues/592)).
 _Avoid_: Calling shared or feedback motion a section's signature, two signatures on one surface
 
 **Stretch direction** (superseded):
@@ -209,7 +209,7 @@ _Avoid_: Bottom sheet, drawer, a closer look that appears as the page scrolls
 
 **Reading line** (retired):
 Retired ([#302](https://github.com/3ixas/eliasb.dev/issues/302)). It was the line 38% down a phone screen that put the row crossing it in focus. Nothing on a phone now happens because of where a row sits on the screen.
-From 8 December 2026, Scroll assembly, until **Small movement** replaced it, and the Work archive's **Strand** follow where things sit on the screen again, under their own names.
+From 8 December 2026, Scroll assembly, until the **Build** replaced it, and the Work archive's **Strand** follow where things sit on the screen again, under their own names.
 _Avoid_: Scroll trigger
 
 **Quiet index** (retired):

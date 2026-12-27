@@ -2,6 +2,7 @@ import { DotLine } from "@/components/parts/dot-line";
 import { Fragment, type ReactNode } from "react";
 import { Brief, shortened } from "@/components/parts/brief";
 import { projectPanelTransition, projectTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
+import { ObjectBuilder } from "@/components/site/object-builder";
 import { CityFind, Cut, Deposit, Latency, Sleep, Speed, ThresholdLinkState, Wohnviertel } from "@/components/site/case-study-finds";
 import { caseStudyMarks } from "@/components/site/case-study-marks";
 import { ArgusStream, FocusTimer } from "@/components/site/things-plates";
@@ -173,6 +174,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         colours={nextColours}
         transition={next ? projectPanelTransition(next.slug) : undefined}
       />
+      <ObjectBuilder within="#main-content" />
     </LongForm>
   );
 }

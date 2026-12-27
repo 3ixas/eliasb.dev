@@ -277,13 +277,15 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
       const [y1, l1] = table[hi];
       return l0 + (l1 - l0) * (y1 > y0 ? (y - y0) / (y1 - y0) : 1);
     };
+    /** How far down it has been read: what is inked stays inked. */
+    let read = 0;
     let intro = reduced.matches || arrived.current ? 1 : 0;
     const draw = () => {
       let front = Infinity;
       if (!reduced.matches) {
         // At the page's foot the whole strand is read.
         const rest = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-        front = rest < 4 ? Infinity : (window.innerHeight * (narrow.matches ? 0.7 : 0.66) - tl.getBoundingClientRect().top) * intro;
+        front = read = rest < 4 ? Infinity : Math.max(read, (window.innerHeight * (narrow.matches ? 0.7 : 0.66) - tl.getBoundingClientRect().top) * intro);
       }
       ink.style.strokeDashoffset = f(length - lengthAt(front));
       for (const knot of knots) {

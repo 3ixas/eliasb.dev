@@ -209,10 +209,17 @@
     height: auto;
     overflow: visible;
   }
+  [data-case-study="argus-risk"] .asr__plan {
+    position: relative;
+  }
+  [data-case-study="argus-risk"] .asr__svg--plate {
+    position: absolute;
+    inset: 0;
+  }
   [data-case-study="argus-risk"] .asr__defs {
     position: absolute;
   }
-  [data-case-study="argus-risk"] .asr__svg--tall {
+  [data-case-study="argus-risk"] .asr__plan--tall {
     display: none;
   }
   [data-case-study="argus-risk"] .asr__plate {
@@ -262,10 +269,10 @@
 }
 @layer calm {
   @media (max-width: 760px) {
-    [data-case-study="argus-risk"] .asr__svg--wide {
+    [data-case-study="argus-risk"] .asr__plan--wide {
       display: none;
     }
-    [data-case-study="argus-risk"] .asr__svg--tall {
+    [data-case-study="argus-risk"] .asr__plan--tall {
       display: block;
       max-width: 360px;
     }

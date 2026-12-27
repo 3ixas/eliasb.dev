@@ -2,20 +2,26 @@ import { assemble, type Pose, type Track } from "@/components/parts/assembly-eng
 import { STAGES, WINDOW } from "@/components/site/string-ink";
 
 /*
- * Argus Risk's tags hang from their rail, printed and stamped, their strings a little wound: as they come up the screen
- * each turns the last of the way to face you, the next on its way before the last is still, like one breath of air along
- * the rail.
+ * Argus Risk's tags, hung as they come up the screen: each is slid along the rail to its place edge on, its string wound,
+ * and turns to face you as the string runs down, the next on its way before the last is still, like one breath of air
+ * along the rail; and as they come to rest the stale one takes its stamp.
  */
+
+/** The tag that opens already stale, whose stamp is the build's last moment; any other is stamped as its price ages. */
+export const OPENS_STALE = 2;
 
 /** Each tag: how far round it is wound, in degrees, and when it sets off and is still. */
 const SPINS = [
-  { wound: 38, from: 0.06, until: 0.66 },
-  { wound: -38, from: 0.16, until: 0.78 },
-  { wound: 38, from: 0.26, until: 0.9 },
+  { wound: 90, from: 0.04, until: 0.64 },
+  { wound: -90, from: 0.14, until: 0.76 },
+  { wound: 90, from: 0.24, until: 0.88 },
 ] as const;
 /** A quarter turn winds a string as far as its strip is drawn, and shortens it by this, in px. */
 const QUARTER = 90;
 const WINDS_UP = 7;
+const STAMPS = 0.84;
+/** How far along the rail the first comes, in px, and each after it that much further. */
+const SLIDES = 34;
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const between = (t: number, from: number, until: number) => clamp((t - from) / (until - from));
@@ -64,8 +70,12 @@ function unwinding(): Track[] {
       face("front", 0, "lit"),
       face("back", 180, "dark"),
       face("back", 180, "lit"),
+      { part: `rail-${k}`, keys: [{ at: from - 0.04, translate: `${SLIDES * (k + 1)}px 0`, ease: "cubic-bezier(.3,0,.2,1)" }, { at: until - 0.12, translate: "0px 0" }] },
     ];
-  });
+  }).concat(
+    // The ink comes up as the stamp is eased down on to the paper.
+    { part: "stamp", keys: [{ at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" }, { at: 1, opacity: 1, transform: "scale(1)" }] },
+  );
 }
 
 export const buildTags = (row: HTMLElement) => assemble(row, { tracks: unwinding() });

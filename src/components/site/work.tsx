@@ -61,7 +61,7 @@ export function Result({ slug }: { slug: keyof typeof homeGlance.results }) {
 
 function BnpPlate() {
   return (
-    <BnpEngine onSight>
+    <BnpEngine>
       <article className="plate plate--a" id={bnp.slug}>
         {/* The papers' grain and shading. */}
         <PlotterDefs />

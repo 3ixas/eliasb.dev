@@ -1,38 +1,40 @@
 /**
- * What moves the crafted objects as the page scrolls (DESIGN.md "Motion"). An object stands whole, and has one small
- * movement of its own: it declares the parts that make it and, for each, where in the scroll they move and how. Each part
- * is one native animation of `transform` or `opacity`, held still and set to its place, so a frame moves layers and
- * paints nothing. The movement does not copy the scroll: it follows it, a little behind and never faster than `MOST`, so
- * a thumb's stops and starts and a wheel's steps don't show, and what is on its way glides home after the page has
- * stopped. Out of sight there is nothing to follow, and it is simply where the scroll says. Every object is read before
- * any is moved, once a frame, and only while one has somewhere to go.
+ * What builds the objects as the page scrolls (DESIGN.md "Motion"). An object comes together in its own place as it comes
+ * up the screen, once: it declares the parts that make it and, for each, where in the scroll they move and how. Each part
+ * is one native animation of its transform or opacity, held still and set to its place, so a frame moves layers and
+ * paints nothing. The build does not copy the scroll: it follows it, a little behind and never faster than `MOST`, so a
+ * thumb's stops and starts and a wheel's steps don't show, and what is on its way glides home after the page has stopped.
+ * What is built stays built: scrolled back, it waits where it had got to, and once whole its animations are taken away
+ * and nothing is left listening. Every object is read before any is moved, once a frame, and only while one has somewhere
+ * to go.
  *
- * At rest, without script and with reduced motion, nothing is written: every part's own style is the object whole.
- * Keyboard focus inside the object brings it whole, on top of the scroll's animations, until focus leaves; so does a hand
- * on it, through `hold`.
+ * Whole is every part's own style, so without script and with reduced motion nothing is written. An object already in
+ * view when the script comes, or behind the reader, is whole from the start; keyboard focus inside it, or a hand on it
+ * (`finish`), brings it whole at once.
  *
- * An object to give a movement: put `data-engine` on its picture, `data-part` on each moving part, and call `assemble`
- * with its tracks (wind-up-timer-build.ts is the shortest).
+ * An object to build: `data-engine` on its row, `data-part` on each moving part (or pass the elements themselves), and
+ * call `assemble` with its tracks (wind-up-timer-build.ts is the shortest).
  */
 
-export type Pose = { transform?: string; opacity?: number };
+export type Pose = { transform?: string; translate?: string; rotate?: string; scale?: string; opacity?: number };
 /** One moment in a part's movement: its place in the scroll, 0 to 1, and how it eases on to the next. */
 export type Key = Pose & { at: number; ease?: string };
-/** Every element with this `data-part`, and its movement. Its last pose is its own style: whole. */
-export type Track = { part: string; keys: readonly Key[] };
+/** Every element with this `data-part`, or the ones given, and their movement. Its last pose is its own style: whole. */
+export type Track = { part: string | readonly HTMLElement[]; keys: readonly Key[] };
 
 export type Build = {
-  tracks: readonly Track[];
+  /** Or how to tell them, asked for each time the build is laid: for pieces that are found on the page. */
+  tracks: readonly Track[] | (() => readonly Track[]);
   /** The scroll the build has, in px: where it starts, from the row's top reaching the foot of the screen, and its length. */
   range?: () => { start: number; length: number };
-  /** For what is painted and not moved: hears how far the build is, as it changes; held whole, 1. */
+  /** For what is painted and not moved: hears how far the build is, as it changes. */
   paint?: (progress: number) => void;
-  /** Keeps to the scroll exactly: for what follows it in a way of its own (scarf-state.ts). */
+  /** Keeps to the scroll exactly, whatever is in view when it is laid, and has its own way with focus: for what is painted (scarf.ts). */
   exact?: boolean;
 };
 
-/** A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), and taken away. */
-export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[]) => void; stop: () => void };
+/** A laid build: brought whole at once by a hand, and taken away. */
+export type Assembly = { finish: () => void; stop: () => void };
 
 /** How fast the build catches up with the scroll, per second, and the most of the page it goes through in one, in px. */
 const FOLLOWS = 7;
@@ -43,8 +45,8 @@ const THERE = 0.4;
 const SPAN = 1000;
 /** How near the window a row is, in windows, when its animations are laid; further off they are taken away. */
 const NEAR = 1.5;
-/** How long focus takes to bring the object whole, in ms. */
-const HOLD_MS = 320;
+/** How long a hand or focus takes to bring the object whole, in ms. */
+const FINISH_MS = 420;
 /** An animation of the build's, the stretch of the build it moves in, and where it was last put: outside its stretch it is left alone. */
 type Moved = { animation: Animation; from: number; to: number; put: number };
 
@@ -75,38 +77,48 @@ function keyframes({ keys }: Track): Keyframe[] {
   return [...(first.offset > 0 ? [{ ...first, offset: 0, easing: "linear" }] : []), ...frames, ...(last.offset < 1 ? [{ ...last, offset: 1 }] : [])];
 }
 
-/** The scroll an object's movement has: from a little of it showing to its middle standing over the window's. */
+/** The scroll an object's build has: from a little of it showing to its middle standing over the window's. */
 function crossing(row: HTMLElement) {
   const start = row.offsetHeight * 0.15;
   return { start, length: window.innerHeight * 0.6 + row.offsetHeight / 2 - start };
 }
 
 /**
- * Builds `row`'s object as the row crosses the screen; returns how to stop. `row` is the whole stretch of page the object
- * has to itself.
+ * Builds `row`'s object as the row crosses the screen. `row` is the whole stretch of page the object has to itself.
  */
 export function assemble(row: HTMLElement, { tracks, range = () => crossing(row), paint, exact = false }: Build): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const still = () => reduced.matches;
-  const cast = (told: readonly Track[]) => told.map((track) => ({ keys: track.keys, frames: keyframes(track), elements: [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] }));
-  let parts = cast(tracks);
+  const cast = () =>
+    (typeof tracks === "function" ? tracks() : tracks).map((track) => ({
+      keys: track.keys,
+      frames: keyframes(track),
+      elements: typeof track.part === "string" ? [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] : track.part,
+    }));
+  let parts: ReturnType<typeof cast> = [];
   let running: Moved[] = [];
-  let holds: Animation[] = [];
   let at = { start: 0, length: 1 };
+
+  /** How far the scroll has ever asked the build to be, how far it has got, and whether it is over. */
+  let asked = 0;
+  let shown = 0;
+  let whole = row.hasAttribute("data-built");
 
   // Every animation laid is stepped on every frame, wherever its object is, so only an object near the window has any.
   const box = row.getBoundingClientRect();
   let near = box.top < window.innerHeight * (1 + NEAR) && box.bottom > -window.innerHeight * NEAR;
 
-  const drop = (animations: Animation[]) => animations.forEach((animation) => animation.cancel());
-
-  /** How far the build is by the scroll, how far it has got, and whether any of it can be seen. */
-  let asked = 0;
-  let shown = 0;
+  /** Where the scroll has the build now; says whether any of it can be seen. */
   const look = () => {
     const { top, bottom } = row.getBoundingClientRect();
-    asked = Math.min(1, Math.max(0, (window.innerHeight - top - at.start) / at.length));
+    asked = Math.max(asked, Math.min(1, Math.max(0, (window.innerHeight - top - at.start) / at.length)));
     return top < window.innerHeight && bottom > 0;
+  };
+  /** The foot of the page is as far as anyone can scroll, so an object that stands there is whole by then. */
+  const measure = () => {
+    at = range();
+    const page = document.documentElement;
+    const most = window.innerHeight - row.getBoundingClientRect().top + (page.scrollHeight - window.innerHeight - window.scrollY) - at.start;
+    at.length = Math.max(1, Math.min(at.length, most));
   };
   const place = () => {
     running.forEach((moved) => {
@@ -116,13 +128,31 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
       moved.animation.currentTime = put * SPAN;
     });
   };
-  const repaint = () => paint?.(still() || holds.length ? 1 : shown);
-  /** Straight to where the scroll says. */
-  const catchUp = () => {
-    look();
-    shown = asked;
-    place();
-    repaint();
+
+  let turn = 0;
+  const clear = () => {
+    turn++;
+    running.forEach(({ animation }) => animation.cancel());
+    running = [];
+    parts.forEach(({ elements }) => elements.forEach((element) => element.style.removeProperty("will-change")));
+  };
+  const lead = (element: HTMLElement, { keys, frames }: (typeof parts)[number]) => {
+    const animation = element.animate(frames, { fill: "both", duration: SPAN });
+    animation.pause();
+    animation.currentTime = shown * SPAN;
+    running.push({ animation, from: keys[0].at, to: keys[keys.length - 1].at, put: -1 });
+    // Set and not run, a part keeps a layer of its own only by asking for one.
+    if (keys.some((key) => key.transform || key.translate || key.rotate || key.scale)) element.style.willChange = "transform";
+  };
+
+  /** Whole, for good: every part is its own style again, and nothing listens any more but for a new size. */
+  const settle = () => {
+    whole = true;
+    shown = asked = 1;
+    row.setAttribute("data-built", "");
+    clear();
+    unlisten();
+    paint?.(1);
   };
 
   let wrote = -1;
@@ -130,71 +160,47 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     read: (seconds) => {
       const seen = look();
       const left = asked - shown;
-      if (exact || !seen || Math.abs(left) * at.length < THERE) shown = asked;
-      else {
-        const most = (MOST / at.length) * seconds;
-        shown += Math.min(most, Math.max(-most, left * (1 - Math.exp(-FOLLOWS * seconds))));
-      }
+      if (exact || !seen || left * at.length < THERE) shown = asked;
+      else shown += Math.min((MOST / at.length) * seconds, left * (1 - Math.exp(-FOLLOWS * seconds)));
       return shown !== asked;
     },
     write: () => {
-      if (shown === wrote) return;
+      if (whole || shown === wrote) return;
       wrote = shown;
+      if (shown === 1) return settle();
       place();
-      repaint();
+      paint?.(shown);
     },
   };
 
-  let turn = 0;
-  const lead = (element: HTMLElement, { keys, frames }: (typeof parts)[number]) => {
-    const animation = element.animate(frames, { fill: "both", duration: SPAN });
-    animation.pause();
-    animation.currentTime = shown * SPAN;
-    running.push({ animation, from: keys[0].at, to: keys[keys.length - 1].at, put: -1 });
-    // Set and not run, a part keeps a layer of its own only by asking for one.
-    if (frames.some((frame) => frame.transform)) element.style.willChange = "transform";
-  };
-  const flatten = () => parts.forEach(({ elements }) => elements.forEach((element) => element.style.removeProperty("will-change")));
   const lay = () => {
-    turn++;
-    drop(running.map(({ animation }) => animation));
-    running = [];
-    flatten();
-    if (still()) return repaint();
-    at = range();
-    if (!near && !holds.length) return catchUp();
+    measure();
+    if (whole || reduced.matches) return paint?.(1);
+    clear();
     look();
-    // Laid again on the way there, it goes on from where it was.
-    if (!following.has(follower)) shown = asked;
-    parts.forEach((part) => part.elements.forEach((element) => lead(element, part)));
-    repaint();
-    // The newest animation wins, so what is held whole is held again over the new lot, at once.
-    if (!holds.length) return;
-    drop(holds);
-    holds = [];
-    hold();
-    holds.forEach((animation) => animation.finish());
+    if (near) {
+      parts = cast();
+      parts.forEach((part) => part.elements.forEach((element) => lead(element, part)));
+    }
+    follow(follower);
   };
-
   /**
    * The same, for a row that has come near or gone: the scroll is on another object then, so its animations are laid or
    * taken away a few at a time, in what each frame has left over.
    */
   const layAside = () => {
-    if (typeof requestIdleCallback !== "function" || still() || holds.length) return lay();
-    const mine = ++turn;
-    const old = running.map(({ animation }) => animation);
-    running = [];
-    const jobs = old.map((animation) => () => animation.cancel());
-    if (near) {
-      at = range();
-      look();
-      shown = asked;
-      jobs.push(...parts.flatMap((part) => part.elements.map((element) => () => lead(element, part))));
-    } else jobs.push(flatten);
+    if (typeof requestIdleCallback !== "function" || whole || reduced.matches) return lay();
+    if (!near) return clear();
+    clear();
+    measure();
+    // Come upon all at once, by a link or a search, it stands whole.
+    if (look() && asked > shown && !exact) return settle();
+    parts = cast();
+    const mine = turn;
+    const jobs = parts.flatMap((part) => part.elements.map((element) => () => lead(element, part)));
     const some = (left: IdleDeadline) => {
-      // Laid again meanwhile, by a new size or a focus: only the old lot is still to go.
-      if (mine !== turn) return drop(old);
+      // Laid again meanwhile, by a new size, or whole.
+      if (mine !== turn) return;
       const until = performance.now() + (left.didTimeout ? 3 : Math.min(4, left.timeRemaining()));
       while (jobs.length && performance.now() < until) jobs.shift()!();
       if (jobs.length) requestIdleCallback(some, { timeout: 120 });
@@ -203,39 +209,29 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     requestIdleCallback(some, { timeout: 120 });
   };
 
-  // Focus: one more animation over each part, from wherever the scroll has it to its own style, and back when it leaves.
-  const hold = () => {
-    if (still() || holds.length) return;
-    holds = parts.flatMap(({ frames, elements }) =>
-      elements.map((element) => element.animate([{ ...frames[frames.length - 1], offset: 1 }], { duration: HOLD_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" })),
+  const finish = () => {
+    if (whole) return;
+    if (reduced.matches || !running.length) return settle();
+    // From wherever the scroll has each part to its own style.
+    const ways = parts.flatMap(({ frames, elements }) =>
+      elements.map((element) => element.animate([{ ...frames[frames.length - 1], offset: 1 }], { duration: FINISH_MS, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" })),
     );
-    repaint();
-  };
-  const focused = () => row.querySelector(":focus-visible") !== null;
-  const letGo = () => {
-    if (focused()) return;
-    const leaving = holds;
-    holds = [];
-    leaving.forEach((animation) => {
-      animation.reverse();
-      animation.onfinish = () => animation.cancel();
+    whole = true;
+    paint?.(1);
+    Promise.allSettled(ways.map((way) => way.finished)).then(() => {
+      settle();
+      ways.forEach((way) => way.cancel());
     });
-    if (leaving.length) repaint();
   };
-
   const onFocusIn = () => {
-    if (focused()) hold();
+    if (!exact && row.querySelector(":focus-visible")) finish();
   };
-  // Focus has landed, if it is landing anywhere, a frame after it leaves.
-  const onFocusOut = () => requestAnimationFrame(letGo);
-
   const onScroll = () => {
-    if (near && !still()) follow(follower);
+    if (near && !reduced.matches) follow(follower);
   };
 
   // The row's own size sets the range, so a changed width, a turned phone or late faces lay the build again.
   const resized = new ResizeObserver(lay);
-  resized.observe(row);
   const nearing = new IntersectionObserver(
     (entries) => {
       const comes = entries[entries.length - 1].isIntersecting;
@@ -245,27 +241,39 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     },
     { rootMargin: `${NEAR * 100}% 0px` },
   );
-  nearing.observe(row);
-  reduced.addEventListener("change", lay);
-  row.addEventListener("focusin", onFocusIn);
-  row.addEventListener("focusout", onFocusOut);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onFocusIn();
-  const stop = () => {
-    turn++;
-    resized.disconnect();
+  const unlisten = () => {
     nearing.disconnect();
-    reduced.removeEventListener("change", lay);
+    reduced.removeEventListener("change", onReduced);
     row.removeEventListener("focusin", onFocusIn);
-    row.removeEventListener("focusout", onFocusOut);
     window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("beforeprint", settle);
     following.delete(follower);
-    drop([...running.map(({ animation }) => animation), ...holds]);
-    flatten();
   };
-  const retell: Assembly["retell"] = (told) => {
-    parts = cast(told);
+  const onReduced = () => {
+    clear();
     lay();
   };
-  return { hold, letGo, retell, stop };
+
+  nearing.observe(row);
+  reduced.addEventListener("change", onReduced);
+  row.addEventListener("focusin", onFocusIn);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  // On paper everything is whole.
+  window.addEventListener("beforeprint", settle);
+  measure();
+  look();
+  // Built before, at another size; or seen already, and not to be taken apart under the reader's eyes.
+  if (whole || (asked > 0 && !exact && !reduced.matches)) settle();
+  resized.observe(row);
+  onFocusIn();
+
+  return {
+    finish,
+    stop: () => {
+      resized.disconnect();
+      unlisten();
+      clear();
+      whole = true;
+    },
+  };
 }

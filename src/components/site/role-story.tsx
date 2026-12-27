@@ -2,6 +2,7 @@ import { DotLine } from "@/components/parts/dot-line";
 import type { ReactNode } from "react";
 import { Brief, noticed, shortened } from "@/components/parts/brief";
 import { employerPanelTransition, employerTitleStyle, employerTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
+import { ObjectBuilder } from "@/components/site/object-builder";
 import { EssayChapter } from "@/components/site/essay";
 import { LongForm } from "@/components/site/long-form";
 import { chapterMarks } from "@/components/site/role-story-marks";
@@ -152,6 +153,7 @@ export function RoleStoryPage({ story }: { story: RoleStory }) {
           <StoryBack href={roleStoryBack.href} label={roleStoryBack.label} transitionTypes={titleLinkTypes(titleName)} />
         </nav>
       )}
+      <ObjectBuilder within="#main-content" />
     </LongForm>
   );
 }

@@ -49,8 +49,6 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   let groundAt = 0;
   /** How much of the window it goes by in as it is knitted, across a window that doesn't stand still for it. */
   let passes = 0.5;
-  /** Whether what is knitted stays so on the way back up the page. */
-  let keeps = false;
   /** What stands beside the cloth, and how far the knitting is when the needles, which reach over it, have gone by. */
   const words = [...row.querySelectorAll<HTMLElement>(".scarf__words, .scarf__day, .scarf__making")].map((element) => ({ element, clear: 0 }));
   /** Whether the day stands in the room beside the cloth, above the needles, and not among the words. */
@@ -58,7 +56,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   let scarf: Scarf | null = null;
   let drawnLie = lie;
   let progress = 0;
-  /** How far a hand on the keyboard has it towards whole, over the scroll's progress. */
+  /** How far a hand on the keyboard has it towards whole, over the scroll's progress; begun, it is finished. */
   let finished = 0;
   let near = false;
 
@@ -230,7 +228,6 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const style = getComputedStyle(row);
     const across = style.getPropertyValue("--across").trim() === "1";
     passes = Number(style.getPropertyValue("--passes")) || 0.5;
-    keeps = style.getPropertyValue("--keeps").trim() === "1";
     lie = { b: (across ? over.width : over.height) / year.weeks, across, weeks: year.weeks };
     const box = ground.getBoundingClientRect();
     groundAt = box.top - row.getBoundingClientRect().top;
@@ -251,7 +248,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     },
     exact: true,
     paint: (at) => {
-      progress = keeps ? Math.max(progress, at) : at;
+      progress = at;
       knit();
     },
   });
@@ -351,10 +348,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     finishing = requestAnimationFrame(run);
   });
   on("blur", () => {
-    cancelAnimationFrame(finishing);
-    finished = 0;
+    if (finished) finish();
     choose(-1);
-    knit();
   });
   on("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;

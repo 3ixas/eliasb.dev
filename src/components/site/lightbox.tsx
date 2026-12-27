@@ -195,7 +195,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       grip.at = films.current.at;
       grip.x = event.clientX;
       films.current = grab(films.current);
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.setAttribute("data-held", "");
     }
     grip.trail = [...grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS), { x: event.clientX, t: event.timeStamp }];
@@ -210,7 +210,6 @@ export function Lightbox({ description, of, name, shot }: { description: string;
     const [first] = grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS);
     const span = first ? (event.timeStamp - first.t) / 1000 : 0;
     films.current = letGo(films.current, span > 0.008 ? -(event.clientX - first.x) / grip.pitch / span : 0);
-    build.current?.letGo();
     go.current();
   };
   // A drag ends in a click, which is not a press; nor is one on the film lying out past the box.
@@ -241,7 +240,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       {art.defs}
       <span className="lb__cast" aria-hidden="true" />
       <span className="lb__lamp" data-lamp="" aria-hidden="true">
-        <span className="lb__glow" />
+        <span className="lb__glow" data-part="light" />
       </span>
       {art.cord}
       <div className="lb__win" aria-hidden="true">
@@ -254,7 +253,8 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       {art.frame}
       <div className="lb__glass" role="img" aria-label={description}>
         <span className="lb__lamp" data-lamp="">
-          <span className="lb__opal" />
+          <span className="lb__ends" data-part="ends" />
+          <span className="lb__opal" data-part="light" />
         </span>
         <span className="lb__rules" />
         {art.words}
@@ -268,7 +268,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       </div>
       <div className="lb__pane" aria-hidden="true">
         <div className="lb__lamp" data-lamp="">
-          <div className="lb__lamp">
+          <div className="lb__lamp" data-part="light">
             {BOTH.map((k) => (
               <div key={k} className="lb__run" data-k={k} data-part={`film-${k}`}>
                 <canvas className="lb__film" data-film={k} />
@@ -282,14 +282,14 @@ export function Lightbox({ description, of, name, shot }: { description: string;
           <div className="lb__pencil" data-film="">
             <div className="lb__tab">
               {art.tape}
-              <div className="lb__write">
-                <div>{art.written}</div>
+              <div className="lb__write" data-part="write">
+                <div data-part="written">{art.written}</div>
               </div>
             </div>
             {(["near", "far"] as const).map((side) => (
               <div key={side} className={`lb__half lb__half--${side}`}>
-                <div className="lb__sweep">
-                  <div className="lb__still">
+                <div className="lb__sweep" data-part={`sweep-${side}`}>
+                  <div className="lb__still" data-part={`still-${side}`}>
                     {art.ring}
                   </div>
                 </div>
@@ -321,7 +321,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       <button type="button" className="lb__switch" role="switch" aria-checked={lit} aria-label={`${of}, ${name}`} onClick={flick}>
         <span className="lb__neon" aria-hidden="true">
           <span data-lamp="">
-            <span />
+            <span data-part="light" />
           </span>
         </span>
         <span className="lb__rocker" aria-hidden="true">

@@ -80,26 +80,6 @@
       margin-top: var(--inside-gap);
     }
   }
-
-  /* One soft arrival, as on the homepage, and one small thing of the object's own. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .essay__prose:not(.essay__prose--line) .essay__row > figure {
-        animation: comes-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 45%;
-      }
-      .essay :is(.tp__obj, .pt__slip, .ps__at--1, .rl__t, .sp__print--1, .tro-rc__slip--1, .tlink__print, .prd-sheet, .ft-card, .fsx__csv) {
-        --tips: 4deg;
-        animation: rights linear both;
-        animation-timeline: view();
-        animation-range: entry 40% cover 52%;
-      }
-      .essay :is(.tp__obj, .pt__slip, .ft-card) {
-        --tips: -4deg;
-      }
-    }
-  }
 }
 @layer site {
   /* ---- The chapters' drawings, in the employer's colours ---- */

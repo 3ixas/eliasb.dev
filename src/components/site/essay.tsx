@@ -39,6 +39,22 @@ export function EssayChapter({
   object?: ReactNode;
   along?: "line";
 }) {
+  const list = points && (
+    <ul>
+      {points.map((point) => (
+        <li key={point.key}>
+          <Row
+            words={
+              <>
+                <strong>{point.lead}</strong> {point.text}
+              </>
+            }
+            object={point.object}
+          />
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section className={along ? `essay__prose essay__prose--${along}` : "essay__prose"} id={id} aria-labelledby={`${id}-heading`} tabIndex={-1}>
       <Row
@@ -55,21 +71,13 @@ export function EssayChapter({
         }
         object={object}
       />
-      {points && (
-        <ul>
-          {points.map((point) => (
-            <li key={point.key}>
-              <Row
-                words={
-                  <>
-                    <strong>{point.lead}</strong> {point.text}
-                  </>
-                }
-                object={point.object}
-              />
-            </li>
-          ))}
-        </ul>
+      {along ? (
+        <div className="essay__along">
+          {list}
+          <span className="essay__cover" aria-hidden="true" />
+        </div>
+      ) : (
+        list
       )}
     </section>
   );

@@ -5,17 +5,6 @@
  */
 
 [data-home] {
-  /* One soft arrival, the same for each object, and only where the browser can play it without script. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      & :is(.gallery .plate__pic, .still, .line__steps) {
-        animation: comes-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 45%;
-      }
-    }
-  }
-
   & .section-heading {
     font-size: clamp(24px, 2.4vw, 34px);
   }
@@ -202,9 +191,8 @@
 
 /* ======== Words at the left, the object at the right, the same way every time ======== */
 
-/* The one thing that is made as you scroll: the scarf, knitted while it goes by, and never undone. */
+/* The scarf, knitted while it goes by, and never undone. */
 [data-home] .scarf {
-  --keeps: 1;
   --passes: 0.62;
 }
 /* Down a phone the needles reach over the words beside the cloth, so each of those comes in once they have gone by. */
@@ -233,23 +221,6 @@
   opacity: 0.86;
 }
 
-/* What stands on the last shelf leans as it comes in, and rights itself as you scroll. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-home] .still__thing {
-      --tips: -5deg;
-      animation: rights linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 52%;
-    }
-    [data-home] .still__thing[data-thing="ticket"] {
-      --tips: 7deg;
-    }
-    [data-home] .still__thing[data-thing="book"] {
-      --tips: 3deg;
-    }
-  }
-}
 /* The rest of what he's made: each with its picture, which opens large. */
 [data-home] .pictured {
   display: grid;

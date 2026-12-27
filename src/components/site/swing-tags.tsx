@@ -6,7 +6,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, t
 import type { Assembly } from "@/components/parts/assembly-engine";
 import type { ArgusTick } from "@/components/site/argus-prices";
 import { halfTurn, paintString } from "@/components/site/string-ink";
-import { buildTags, castOf, lightOn, stageAt } from "@/components/site/swing-tags-build";
+import { buildTags, castOf, lightOn, OPENS_STALE, stageAt } from "@/components/site/swing-tags-build";
 import { flick, knock, letGo, pull, resting, run, settle, tagsStart, take, turnOver, type Rig, type Tag } from "@/components/site/swing-tags-state";
 import { ageText, argusPositions, argusProvenanceCopy as copy, formatUsd, isStale, numberName, priceText, STALE_AFTER_S, sumParts, sumText, unrealisedUsd } from "@/content/stretch/argus-provenance";
 import { thingsPictures } from "@/content/stretch/things-pictures";
@@ -50,7 +50,7 @@ function Front({ tick, index }: { tick: ArgusTick; index: number }) {
         {thingsPictures.argus.mark}
       </p>
       {/* Always on the page and shown when it is due, so the stamp lands without a node being added mid-swing. */}
-      <div className="sw__stamps" data-stale={stale || undefined}>
+      <div className="sw__stamps" data-stale={stale || undefined} data-part={index === OPENS_STALE ? "stamp" : undefined}>
         <span className="sw__stamp">{copy.stale}</span>
       </div>
     </div>
@@ -133,7 +133,7 @@ export function SwingTags({
   const bring = (tick: ArgusTick) => {
     const index = ticks.findIndex(({ symbol }) => symbol === tick.symbol);
     waiting.current[index] = tick;
-    build.current?.hold();
+    build.current?.finish();
     tags.current = flick(tags.current, index, WAYS[index]);
     go.current();
   };
@@ -225,8 +225,6 @@ export function SwingTags({
         part.far.style.opacity = `calc(${(SHADE.far * (1 + off * 0.35)).toFixed(3)} * var(--cast-more))`;
       });
 
-    /** Hanging still, and out of the hand: the tags are the scroll's again. */
-    const rested = () => build.current?.letGo();
     const moved = (to: readonly Tag[]) => {
       const was = tags.current;
       tags.current = to;
@@ -240,15 +238,11 @@ export function SwingTags({
       last = now;
       moving = resting(on.tags) ? 0 : requestAnimationFrame(tick);
       moved(on.tags);
-      if (!moving) rested();
     };
     go.current = () => {
       if (stillness()) moved(settle(tags.current));
       if (moving) return;
-      if (resting(tags.current)) {
-        show();
-        return rested();
-      }
+      if (resting(tags.current)) return show();
       last = left = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -333,7 +327,7 @@ export function SwingTags({
         return;
       }
       grip.pulling = true;
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.closest(".sw__hung")!.setAttribute("data-held", "");
       tags.current = take(tags.current, index);
     }
@@ -355,7 +349,7 @@ export function SwingTags({
     // The tags are worked, not pressed through: only the rail turns the picture over.
     event.stopPropagation();
     if (pulledJustNow.current && event.detail > 0) return;
-    build.current?.hold();
+    build.current?.finish();
     tags.current = turnOver(tags.current, index);
     setTurned((all) => all.map((on, at) => (at === index ? !on : on)));
     go.current();
@@ -371,7 +365,7 @@ export function SwingTags({
     <div ref={object} className="sw sw--front">
       <div className="sw__casts" aria-hidden="true">
         {ticks.map(({ symbol }, index) => (
-          <div key={symbol} className="sw__cast" data-k={index}>
+          <div key={symbol} className="sw__cast" data-k={index} data-part={`rail-${index}`}>
             <div data-part={`cast-${index}`}>
               <div className="sw__cast-turn">
                 <div className="sw__near">{art.near}</div>
@@ -384,7 +378,7 @@ export function SwingTags({
       {art.rail}
       <ul className="sw__tags" aria-label={copy.description}>
         {shown.map((tick, index) => (
-          <li key={tick.symbol} className="sw__hung" data-k={index} style={{ "--k": index } as CSSProperties}>
+          <li key={tick.symbol} className="sw__hung" data-k={index} data-part={`rail-${index}`} style={{ "--k": index } as CSSProperties}>
             <div className="sw__twine" aria-hidden="true">
               <div data-part={`twist-${index}`}>
                 <div className="sw__half">

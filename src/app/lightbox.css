@@ -258,6 +258,14 @@
     background: linear-gradient(170deg, light-dark(#b4b8b6, #45484b), light-dark(#c2c6c3, #52565a) 60%, light-dark(#b0b4b1, #3f4245));
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
   }
+  .lb__ends {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(34% 46% at 2% 50%, rgb(255 246 232 / 0.95), rgb(255 238 214 / 0.35) 48%, transparent),
+      radial-gradient(34% 46% at 98% 50%, rgb(255 246 232 / 0.95), rgb(255 238 214 / 0.35) 48%, transparent);
+    opacity: var(--unlit);
+  }
   .lb__opal {
     position: absolute;
     inset: 0;

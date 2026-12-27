@@ -4,6 +4,7 @@ import { GitHubScarf } from "@/components/site/github-scarf";
 import { Hand } from "@/components/site/hand";
 import { GitHubCell } from "@/components/site/off-the-clock-cells";
 import { RunPrint } from "@/components/site/run-print";
+import { ObjectBuilder } from "@/components/site/object-builder";
 import { Book, Film } from "@/components/site/still-life";
 import { StillPaints, StillThing } from "@/components/site/still-thing";
 import { offTheClock as copy } from "@/content/stretch/off-the-clock";
@@ -60,6 +61,7 @@ export async function OffTheClock({ year }: { year?: Year }) {
           <GitHubCell github={github} latest={latest} now={now} />
         </div>
       </div>
+      <ObjectBuilder within="#off-the-clock" />
     </section>
   );
 }

@@ -194,7 +194,7 @@ export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind
       grip.winding = true;
       turned.current = true;
       grab();
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.setAttribute("data-held", "");
     }
     const dx = event.clientX - grip.x;
@@ -216,7 +216,6 @@ export function WindUpTimer({ timer, wind, release, grab }: { timer: Timer; wind
     held.current = null;
     event.currentTarget.removeAttribute("data-held");
     if (!grip?.winding) return;
-    build.current?.letGo();
     release();
   };
   // A drag ends in a click, which is not a press.

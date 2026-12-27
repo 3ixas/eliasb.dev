@@ -210,6 +210,15 @@ Taken off, each because the words beside it already say it:
 - **Argus Risk**: the single tag, the maths receipt, the reconciliation slip.
 - **Flowtime**: the ratio rulers, the second time card.
 - **Homepage**: the rope, the weight stack, the history calendar, and the path's hold on the screen.
-- **Everywhere**: the scroll assemblies, "Run again" on the drawings that only replayed one, and the line that marked the section being read.
+- **Everywhere**: the scroll assemblies that held the screen, "Run again" on the drawings that only replayed one, and the line that marked the section being read.
 
 The last version with all of them is `a69edef` on main. Screens, laptop then phone, before and after: BNP Paribas 8.2 and 10.7 to 7.1 and 8.4; Joveen 7.8 and 9.5 to 5.9 and 6.3; Optegra 5.9 and 6.4 to 4.7 and 5.0; Threshold 7.0 and 8.3 to 5.6 and 6.7; Argus Risk 6.9 and 8.3 to 5.3 and 6.6; Flowtime 6.5 and 7.4 to 5.3 and 6.1; the archive 5.2 and 6.2 to 4.6 and 5.8. Not judged by Codex or Gemini: the allowance is spent.
+
+### Round 10: every object is built as you scroll
+
+Elias, 27 December, on the calmer version of every page: "I think everything needs motion and assembly when I scroll but not as excessive as it was before. A great example is what we now have with the github contributions". So the one small movement each is gone, and every object on every page is built the way the scarf is: as it is scrolled to, once, in its own place and size, and never undone. Nothing holds the screen, and no object, word or layout changed.
+
+- **The six crafted objects** have their builds back, in a small form: the plotter draws the run and the calliper closes on it, the films wind into the lightbox, the lens's parts close and turn into focus, the notes go into the jar and its lid screws down, the tags slide along the rail and unwind, the timer's layers close and it winds.
+- **Every other drawing** is in one table (`object-builds.ts`), including the photo, book and ticket and the small screenshots.
+
+Not judged by Codex or Gemini: the allowance is spent.
