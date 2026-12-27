@@ -93,7 +93,7 @@
   /* One soft arrival, the same for each object, and only where the browser can play it without script. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      & :is(.gallery .plate__pic, .still--line, .scarf__ground, .line__now, .line__steps) {
+      & :is(.gallery .plate__pic, .still--line, .line__now, .line__steps) {
         animation: calm-arrive linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 45%;
@@ -492,6 +492,27 @@
 }
 
 /* ======== 2: words at the left, the object at the right, the same way every time ======== */
+
+/* The one thing that is made as you scroll: the scarf, knitted while it goes by. */
+[data-calm="2"] .scarf {
+  --passes: 0.62;
+}
+/* Down a phone the needles reach over the words beside the cloth, so each of those comes in once they have gone by:
+   they work 64% down the window (NEEDLES_AT, scarf.ts), and the right one points up from there. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+    :root[data-script] [data-calm="2"] #off-the-clock:not([data-scarf="none"]) :is(.scarf__words, .scarf__day, .scarf__making):not(:focus-within) {
+      animation: calm-beside linear both;
+      animation-timeline: view(block auto calc(36% + 40px));
+      animation-range: entry 100% entry calc(100% + 56px);
+    }
+  }
+}
+@keyframes calm-beside {
+  from {
+    opacity: 0;
+  }
+}
 
 [data-calm="2"] .line__steps b {
   font: 400 var(--type-prose) / 1.3 var(--serif);

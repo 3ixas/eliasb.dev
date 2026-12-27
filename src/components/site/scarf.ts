@@ -45,6 +45,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   let alive = true;
   let lie: Lie = { b: 1, across: true, weeks: year.weeks };
   let groundAt = 0;
+  /** How much of the window it goes by in as it is knitted, across a window that doesn't stand still for it. */
+  let passes = 0.5;
   /** Whether the day stands in the room beside the cloth, above the needles, and not among the words. */
   let beside = false;
   let scarf: Scarf | null = null;
@@ -217,7 +219,9 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const over = hit.getBoundingClientRect();
     // On paper it has no box, and what is drawn stays for when the page is back.
     if (!over.height) return;
-    const across = getComputedStyle(row).getPropertyValue("--across").trim() === "1";
+    const style = getComputedStyle(row);
+    const across = style.getPropertyValue("--across").trim() === "1";
+    passes = Number(style.getPropertyValue("--passes")) || 0.5;
     lie = { b: (across ? over.width : over.height) / year.weeks, across, weeks: year.weeks };
     const box = ground.getBoundingClientRect();
     groundAt = box.top - row.getBoundingClientRect().top;
@@ -233,7 +237,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
       if (!lie.across) return { start: high * (1 - NEEDLES_AT) + groundAt, length: lie.b * lie.weeks };
       // The window stands still while it is knitted, for as long as the row has room over what stands in it.
       const room = row.offsetHeight - stage.offsetHeight;
-      return room > 1 ? { start: high * (1 - STANDS_AT), length: high * STANDS_AT + room * 0.94 } : { start: groundAt + 2 * lie.b, length: high * 0.5 };
+      return room > 1 ? { start: high * (1 - STANDS_AT), length: high * STANDS_AT + room * 0.94 } : { start: groundAt + 2 * lie.b, length: high * passes };
     },
     exact: true,
     paint: (at) => {

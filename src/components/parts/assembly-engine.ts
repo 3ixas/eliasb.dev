@@ -12,7 +12,7 @@
  * on it, through `hold`.
  *
  * Inside `[data-rest]` an object stays whole, as with reduced motion: it is a page that keeps its objects still. Where
- * that says `gently`, an object with a gentle movement of its own makes that one instead of its build, and stays whole.
+ * that says `gently`, an object with a gentle movement of its own makes that one, whole, and one without has its build.
  *
  * An object to convert: put `data-engine` on its picture, so ScrollAssembly leaves it alone, `data-part` on each moving
  * part, and call `assemble` with its tracks (wind-up-timer-build.ts is the first).
@@ -103,7 +103,7 @@ export function assemble(row: HTMLElement, { tracks, gently, range, paint, exact
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rest = row.closest<HTMLElement>("[data-rest]")?.dataset.rest;
   const gentle = rest === "gently" && gently !== undefined;
-  const rests = rest !== undefined && !gentle;
+  const rests = rest === "";
   const still = () => rests || reduced.matches;
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
   const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: typeof track.part === "string" ? [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] : track.part }));

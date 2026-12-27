@@ -190,3 +190,7 @@ Elias, 27 December: "I feel like information is being repeated here" (the openin
 - **Projects.** Each has its screenshot in its row, which opens large.
 
 Not judged by Codex or Gemini: the allowance is spent.
+
+### Round 9: the scarf is knitted again
+
+Elias, 27 December, on round 8: "Looks good, the github contributions should knit down as you scroll, assembly for that makes the most sense imo". So the scarf is the one object that is made as you scroll: down the page on a phone and a tablet, across it on a laptop, where the window doesn't stand still for it. On a phone each group of words beside it comes in once the needles have gone by. Not judged by Codex or Gemini.
