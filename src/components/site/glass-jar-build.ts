@@ -30,23 +30,22 @@ const trip = (part: string, rest: Pose, out: Pose, [leaves, gone, back, home]: r
 });
 const move = (x: number, y: number, turn = 0, scale = 1) => ({ transform: `translate(${u(x)}, ${u(y)}) rotate(${turn}deg) scale(${scale})` });
 
-/** The lid's turn on its thread, told by the knurls that pass as it goes: each frame of the film in its turn. */
+type Span = readonly [from: number, to: number];
 const PASSES = 24;
-function screw(): Track[] {
-  const turn = PASSES * PITCH;
-  const away = [0.01, 0.12] as const;
-  const home = [0.71, DONE - 0.005] as const;
+/** The lid's turn on its thread, told by the knurls that pass as it goes: each frame of the film in its turn. Without `away` it starts part undone. */
+function screw(passes: number, home: Span, away?: Span): Track[] {
+  const turn = passes * PITCH;
   const film = Array.from({ length: FILM }, (_, frame): Track => {
     const keys: Key[] = [{ at: 0, opacity: frame === 0 ? 1 : 0, ease: "step-end" }];
-    const steps = PASSES * FILM;
-    const pass = ([from, to]: readonly [number, number], place: (step: number) => number) => {
+    const steps = passes * FILM;
+    const pass = ([from, to]: Span, place: (step: number) => number) => {
       for (let step = 1; step <= steps; step++) {
         const shown = ((place(step) % FILM) + FILM) % FILM === frame;
         const last = keys[keys.length - 1].opacity === 1;
         if (shown !== last) keys.push({ at: from + ((to - from) * step) / steps, opacity: shown ? 1 : 0, ease: "step-end" });
       }
     };
-    pass(away, (step) => step);
+    if (away) pass(away, (step) => step);
     pass(home, (step) => -step);
     return { part: `film-${frame}`, keys };
   });
@@ -54,8 +53,12 @@ function screw(): Track[] {
     {
       part: "spin",
       keys: [
-        { at: away[0], transform: "rotate(0deg)", ease: "linear" },
-        { at: away[1], transform: `rotate(${-turn}deg)`, ease: "linear" },
+        ...(away
+          ? [
+              { at: away[0], transform: "rotate(0deg)", ease: "linear" },
+              { at: away[1], transform: `rotate(${-turn}deg)`, ease: "linear" },
+            ]
+          : []),
         { at: home[0], transform: `rotate(${-turn}deg)`, ease: "linear" },
         { at: home[1], transform: "rotate(0deg)" },
       ],
@@ -160,6 +163,16 @@ function notes(feet: readonly number[], air: Air): Track[] {
   });
 }
 
+/** Gently: its lid screws down the last of its thread, and the tag on its neck comes to hang straight. */
+const closes = (): Track[] => {
+  const home: Span = [0.1, 0.9];
+  return [
+    ...screw(7, home),
+    { part: "lid", keys: [{ at: home[0], ...move(0, -1.6), ease: "linear" }, { at: home[1], ...move(0, 0) }] },
+    { part: "tag", keys: [{ at: 0, transform: "rotate(9deg) scale(1)", ease: "cubic-bezier(.45,0,.25,1)" }, { at: 1, transform: "rotate(0deg) scale(1)" }] },
+  ];
+};
+
 /**
  * The jar's row is taller than the jar by the room it gains: it starts up with the page, slows to about a quarter of the
  * scroll's speed while it is open, and leaves with the page again. Over the range it rises at about 40% of it, as the
@@ -219,7 +232,7 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
         { at: DONE - 0.005, ...move(0, 0) },
       ],
     },
-    ...screw(),
+    ...screw(PASSES, [0.71, DONE - 0.005], [0.01, 0.12]),
     ...lean(number("--roll")),
     ...peel({ x: number("--label-x"), y: number("--label-y"), turn: number("--label-turn"), scale: number("--label-scale"), by: number("--label-by") }),
     trip("twine", move(0, 0), move(number("--twine-x"), number("--twine-y"), 4, 1.26), [0.13, 0.28, 0.56, 0.7]),
@@ -244,6 +257,7 @@ export function buildJar(row: HTMLElement, object: HTMLElement, feet: readonly n
     row,
     {
       tracks,
+      gently: closes,
       range: () => {
         const length = spareRoom(row) / (1 - RISE);
         return { start: startToRestInTheMiddle(row, object, { ...RESTS, length }), length };

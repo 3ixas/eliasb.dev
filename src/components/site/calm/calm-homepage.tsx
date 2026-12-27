@@ -4,6 +4,7 @@ import { sectionMarks } from "@/components/parts/section-marks";
 import { noticed } from "@/components/parts/brief";
 import { PathLineDrawing } from "@/components/site/calm/path-line";
 import { CalmOffTheClock } from "@/components/site/calm/calm-off-the-clock";
+import { PicturedRow } from "@/components/site/calm/pictured-row";
 import { ShelfThings, ShelfWork } from "@/components/site/calm/shelf";
 import { GuestPassSlot } from "@/components/site/guest-pass-slot";
 import { Homepage } from "@/components/site/homepage";
@@ -36,14 +37,14 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
     );
   const shelf = level === "3";
   return (
-    <div data-calm={level} data-rest="">
+    <div data-calm={level} data-rest={shelf ? "" : "gently"}>
       <div data-site data-home="">
         <SiteHeader home />
         <main id="main-content" tabIndex={-1}>
           <Opening />
-          <Line told={!shelf} />
+          {shelf ? <PathToNow /> : <Path steps={homeGlance.path} />}
           {shelf ? <ShelfWork /> : <Work results={{ bnp: homeGlance.pricers, joveen: pageLoad }} onSight />}
-          {shelf ? <ShelfThings /> : <ThingsIMake />}
+          {shelf ? <ShelfThings /> : <ThingsIMake Row={PicturedRow} />}
           <Headed />
           <CalmOffTheClock year={year} />
           <SayHello pass={<GuestPassSlot />} />
@@ -53,31 +54,36 @@ export function CalmHomepage({ level, year }: { level: Level; year?: Year }) {
   );
 }
 
-/** How he came to it: the opening and Work already tell both engineering jobs. */
-const [marketing, coding, firstJob] = pathCopy.beats;
-const steps = [marketing, { lead: coding.lead, text: firstJob.lead }];
-
 /** Joveen's result as the path's rows say it: page load, which is what its film shows. */
 const pageLoad = pathLines.find((line) => line.row.title === passRecords.joveen.short)?.row.text;
 
-/** The path on one screen: the line and what he does now; where `told`, two steps lead up to what he does in his own time, in one row. */
-function Line({ told }: { told: boolean }) {
+type Step = { lead: string; text: string };
+
+/** The path on one screen, and under it how he came to it in three `steps`: what he does now, the opening over it says. */
+function Path({ steps }: { steps: readonly Step[] }) {
+  return (
+    <div className="line frame">
+      <PathLineDrawing />
+      <ol className="line__steps">
+        {steps.map(({ lead, text }) => (
+          <li key={lead}>
+            <b>{lead}</b> <span>{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** The path on one screen, and what he does now. */
+function PathToNow() {
   const { heading, bank, own } = pathCopy.now;
   return (
     <section className="line frame" aria-labelledby="line-heading">
       <PathLineDrawing />
-      {told && (
-        <ol className="line__steps">
-          {steps.map(({ lead, text }) => (
-            <li key={lead}>
-              <b>{lead}</b> <span>{text}</span>
-            </li>
-          ))}
-        </ol>
-      )}
       <div className="line__now">
         <h2 id="line-heading">{heading}</h2>
-        {(told ? [own] : [bank, own]).map(({ where, text }) => (
+        {[bank, own].map(({ where, text }) => (
           <div key={where}>
             <h3>{where}</h3>
             <p>{noticed(text)}</p>

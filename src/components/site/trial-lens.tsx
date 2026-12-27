@@ -6,7 +6,7 @@ import { HAND_HELD, handlePresses } from "@/components/parts/press";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
-import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
+import { buildLens, gentleLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
 import {
   BLURS,
   flip,
@@ -170,7 +170,7 @@ export function TrialLens({
       if (lens.current.held || lens.current.stop === null) return;
       if (laidFor !== laid()) {
         laidFor = laid();
-        build.current?.retell(lensTracks(bench()));
+        build.current?.retell(lensTracks(bench()), gentleLens(bench()));
       }
       build.current?.letGo();
     };

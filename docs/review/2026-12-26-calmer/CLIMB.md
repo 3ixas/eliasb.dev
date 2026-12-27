@@ -179,3 +179,14 @@ Elias, 27 December, chose the shorter line: "I generate and integrate the code t
 Still asked for by both: a change of rhythm in the middle, where six objects share one layout. Codex also wants something specific under "Where I'm headed"; Gemini wants Threshold's raw address made a label, and a lighter Flowtime.
 
 Allowance spent: 18 of 18 judge sessions.
+
+### Round 8: Elias's notes from his iPhone
+
+Elias, 27 December: "I feel like information is being repeated here" (the opening and the three texts under the path); "As I scroll I should still get some motion/animation of the objects - not a complete assembly but something so it is not completely static"; "On mobile, is there a reason everything is lined up on the left?"; "Each of the everything I've built projects should still get an image that you can tap and expand".
+
+- **Motion.** Each object stands whole and makes one small movement of its own as it is scrolled in, and back: the calliper closes on the run, the film winds its last frame, the lens's ring turns from 62% to 88% and the page comes into focus, the jar's lid screws down, the tags unwind, the timer turns to face you and winds, and the three things off the clock right themselves. `data-rest="gently"` picks a build's `gently` tracks. So "everything still" is no longer the rule for 2: nothing assembles, but nothing is a photograph.
+- **Words.** The texts under the path say only what the opening doesn't: marketing, the first job at Joveen, the degree.
+- **Phone.** One left edge for words and objects stays. The objects were drawn at three quarters without the room being used, so they now reach about nine tenths across, and Flowtime's answer stands beside its dial.
+- **Projects.** Each has its screenshot in its row, which opens large.
+
+Not judged by Codex or Gemini: the allowance is spent.

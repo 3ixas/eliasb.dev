@@ -60,16 +60,27 @@ const PLACES = 64;
 const sampled = (part: string, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: PLACES + 1 }, (_, k) => ({ at: k / PLACES, ...poseAt(k / PLACES) })) });
 const px = (value: number) => `${value.toFixed(2)}px`;
 
-/** The lever's way round, 0 to 1. */
-const swung = (t: number) => smooth(between(t, SWINGS.from, SWINGS.until));
+type Swing = { from: number; until: number };
+/** The lever swings round between two moments of the build, and the page comes into focus with it. */
+function leverTracks({ stop, swing }: Bench, { from, until }: Swing): Track[] {
+  const swung = (t: number) => smooth(between(t, from, until));
+  // Lying at Before already, it has nowhere to swing: it lands with the page soft under it, and that is whole.
+  const swings = stop === "after" ? swing : 0;
+  const turning = (t: number) => -swings * (1 - swung(t));
+  return [
+    sampled("swing", (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
+    sampled("still", (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
+    ...BLURS.slice(1).map((_, index) => sampled(`focus-${index + 1}`, (t) => ({ opacity: stop === "after" ? seen(shownAt(focusAt(swung(t)), index + 1)) : 1 }))),
+  ];
+}
+
+/** Gently: the lens lies where it is and only its lever swings, over most of the scroll. */
+export const gentleLens = (bench: Bench) => () => leverTracks(bench, { from: 0.15, until: 1 });
 
 export function lensTracks(bench: Bench): Track[] {
   const a = (bench.along * Math.PI) / 180;
   const axis = `${(-Math.sin(a)).toFixed(4)}, ${Math.cos(a).toFixed(4)}, 0`;
   const home = (t: number, index: number) => away(between(t, HOME.from + HOME.apart * index, HOME.from + HOME.apart * index + HOME.takes));
-  // Lying at Before already, it has nowhere to swing: it lands with the page soft under it, and that is whole.
-  const swings = bench.stop === "after" ? bench.swing : 0;
-  const turning = (t: number) => -swings * (1 - swung(t));
   return [
     sampled("turn", (t) => {
       const { x, y, scale, tilt } = pose(t, bench);
@@ -88,9 +99,7 @@ export function lensTracks(bench: Bench): Track[] {
     ]),
     { part: "lies", keys: [{ at: LANDS - 0.14, opacity: READY }, { at: LANDS, opacity: 1 }] },
     { part: "takes", keys: [{ at: LANDS - 0.1, opacity: READY }, { at: LANDS - 0.01, opacity: 1 }] },
-    sampled("swing", (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
-    sampled("still", (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
-    ...BLURS.slice(1).map((_, index) => sampled(`focus-${index + 1}`, (t) => ({ opacity: bench.stop === "after" ? seen(shownAt(focusAt(swung(t)), index + 1)) : 1 }))),
+    ...leverTracks(bench, SWINGS),
   ];
 }
 
@@ -99,6 +108,7 @@ export function buildLens(row: HTMLElement, bench: Bench, settled: (progress: nu
     row,
     {
       tracks: lensTracks(bench),
+      gently: gentleLens(bench),
       // From a little of it showing at the foot of the screen to its standing well above the middle.
       range: () => {
         const start = row.offsetHeight * 0.1;

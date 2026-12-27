@@ -1,7 +1,7 @@
 import { DotLine } from "@/components/parts/dot-line";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -136,33 +136,44 @@ export function FlowtimePlate(show: PlateShow) {
   );
 }
 
-/** One of the other projects: a bordered paper strip with a 60 × 40 px thumbnail, name, line and year, marked ↗ when it leaves the site. */
-export function ProjectRow({ project: entry, at = 0 }: { project: Project; at?: number }) {
+/** One of the other projects' name, line and year as one link, marked ↗ when it leaves the site; `children` go first in it. */
+export function RowLink({ project: entry, children }: { project: Project; children?: ReactNode }) {
   const href = projectHref(entry);
   const external = !isInternalHref(href);
   return (
+    <SiteLink href={href} className="row">
+      {children}
+      <span className="row__name">{entry.name}</span>
+      <span className="row__line">{rowLine(entry)}</span>
+      <span className="row__meta">
+        {entry.year}
+        {external && (
+          <>
+            {" "}
+            <span className="arrow arrow--out" aria-hidden="true">
+              {OUT}
+            </span>
+            <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
+          </>
+        )}
+      </span>
+    </SiteLink>
+  );
+}
+
+type RowShow = { project: Project; at?: number };
+
+/** One of the other projects: a bordered paper strip with a 60 × 40 px thumbnail, name, line and year. */
+export function ProjectRow({ project: entry, at = 0 }: RowShow) {
+  return (
     <li style={order(at)}>
-      <SiteLink href={href} className="row">
+      <RowLink project={entry}>
         {entry.screenshot && (
           <span className="row__thumb" aria-hidden="true">
             <Image src={entry.screenshot.src} alt="" width={120} height={80} sizes="60px" />
           </span>
         )}
-        <span className="row__name">{entry.name}</span>
-        <span className="row__line">{rowLine(entry)}</span>
-        <span className="row__meta">
-          {entry.year}
-          {external && (
-            <>
-              {" "}
-              <span className="arrow arrow--out" aria-hidden="true">
-                {OUT}
-              </span>
-              <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
-            </>
-          )}
-        </span>
-      </SiteLink>
+      </RowLink>
     </li>
   );
 }
@@ -173,7 +184,7 @@ export function ProjectRow({ project: entry, at = 0 }: { project: Project; at?: 
  * projects as rows with a thumbnail, newest first; then the archive link with the true count. Styles are in things.css
  * and objects.css; the drawn backs load after the page is up (drawn.tsx).
  */
-export function ThingsIMake() {
+export function ThingsIMake({ Row = ProjectRow }: { Row?: ComponentType<RowShow> }) {
   const others = projectIndex(projects, featuredSlugs).slice(0, HOMEPAGE_INDEX_ROWS);
   return (
     <section id="things-i-make" className="section gallery things" aria-labelledby="things-i-make-heading">
@@ -187,7 +198,7 @@ export function ThingsIMake() {
         {others.length > 0 && (
           <ul className="rows things__rows" data-asm="0.55">
             {others.map((entry, index) => (
-              <ProjectRow key={entry.slug} project={entry} at={index} />
+              <Row key={entry.slug} project={entry} at={index} />
             ))}
           </ul>
         )}

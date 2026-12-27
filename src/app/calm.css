@@ -136,6 +136,7 @@
       .story-lb *,
       .story-tl *,
       .path__pin *,
+      .zoom__close,
       .theme-control,
       .theme-control *
     ),
@@ -162,6 +163,7 @@
       .story-lb *,
       .story-tl *,
       .path__pin *,
+      .zoom__close,
       .theme-control,
       .theme-control *
     ) {

@@ -23,10 +23,10 @@ const part = (name: string, keys: Key[]): Track => ({ part: name, keys });
 
 /** How many places a film's run is told in: enough that it reads as a curve. */
 const PLACES = 48;
-/** A film's run: slowing all the way into its place. */
-function run(gate: Gate, k: number, from: number, until: number): Track[] {
-  // It starts with its cut end lying just past the box.
-  const start = filmsStart.at - (gate.right + gate.frame * 0.1 - headOf(gate, filmsStart.at)) / (PITCH * gate.frame);
+/** The frame a film's run starts at with its cut end lying just past the box. */
+const outside = (gate: Gate) => filmsStart.at - (gate.right + gate.frame * 0.1 - headOf(gate, filmsStart.at)) / (PITCH * gate.frame);
+/** A film's run from frame `start`: slowing all the way into its place. */
+function run(gate: Gate, k: number, from: number, until: number, start = outside(gate)): Track[] {
   const places = Array.from({ length: PLACES + 1 }, (_, i) => {
     const t = i / PLACES;
     const along = start + (filmsStart.at - start) * (1 - (1 - t) ** 2.8);
@@ -65,6 +65,8 @@ export function buildLightbox(row: HTMLElement, box: HTMLElement, gate: Gate, se
         part("write", [{ at: 0.86, transform: "translateX(-100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 0.98, transform: "translateX(0%)" }]),
         part("written", [{ at: 0.86, transform: "translateX(100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 0.98, transform: "translateX(0%)" }]),
       ],
+      // Gently: the light is on, and both films wind on by their last frame or two.
+      gently: () => [...run(gate, 0, 0, 0.92, filmsStart.at - 1.4), ...run(gate, 1, 0.06, 1, filmsStart.at - 1.8)],
       // From its top edge coming up at the foot of the screen to the box standing well above the middle of it.
       range: () => ({ start: 0, length: window.innerHeight * 0.64 + box.offsetHeight / 2 }),
     },

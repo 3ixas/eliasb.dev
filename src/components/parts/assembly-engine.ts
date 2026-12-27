@@ -11,7 +11,8 @@
  * Keyboard focus inside the object brings it whole, on top of the scroll's animations, until focus leaves; so does a hand
  * on it, through `hold`.
  *
- * Inside `[data-rest]` an object stays whole, as with reduced motion: it is a page that keeps its objects still.
+ * Inside `[data-rest]` an object stays whole, as with reduced motion: it is a page that keeps its objects still. Where
+ * that says `gently`, an object with a gentle movement of its own makes that one instead of its build, and stays whole.
  *
  * An object to convert: put `data-engine` on its picture, so ScrollAssembly leaves it alone, `data-part` on each moving
  * part, and call `assemble` with its tracks (wind-up-timer-build.ts is the first).
@@ -25,6 +26,8 @@ export type Track = { part: string | readonly HTMLElement[]; keys: readonly Key[
 
 export type Build = {
   tracks: readonly Track[];
+  /** The one small thing it does, never apart, where the page asks for that (`data-rest="gently"`). */
+  gently?: () => readonly Track[];
   /** The scroll the build has, in px: where it starts, from the row's top reaching the foot of the screen, and its length. */
   range: () => { start: number; length: number };
   /** For what is painted and not moved: hears how far the build is, as it changes; held whole, 1. */
@@ -37,7 +40,7 @@ export type Build = {
  * A laid build: brought whole and let go by hand, told new movements (what is held whole stays whole), set aside while
  * something else moves its parts, and taken away.
  */
-export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[]) => void; setAside: (aside: boolean) => void; stop: () => void };
+export type Assembly = { hold: () => void; letGo: () => void; retell: (tracks: readonly Track[], gently?: Build["gently"]) => void; setAside: (aside: boolean) => void; stop: () => void };
 
 /** How fast the build catches up with the scroll, per second, and the most of the page it goes through in one, in px. */
 const FOLLOWS = 7;
@@ -86,17 +89,26 @@ function keyframes({ keys }: Track): Keyframe[] {
   return [...(first.offset > 0 ? [{ ...first, offset: 0, easing: "linear" }] : []), ...frames, ...(last.offset < 1 ? [{ ...last, offset: 1 }] : [])];
 }
 
+/** The scroll a gentle movement has: from a little of the object showing to its middle standing over the window's. */
+function gentleRange(row: HTMLElement) {
+  const start = row.offsetHeight * 0.15;
+  return { start, length: window.innerHeight * 0.6 + row.offsetHeight / 2 - start };
+}
+
 /**
  * Builds `row`'s object as the row crosses the screen; returns how to stop. `row` is the whole stretch of page the object
  * has to itself. `settled` hears how far the build is each time it comes to rest.
  */
-export function assemble(row: HTMLElement, { tracks, range, paint, exact = false }: Build, settled?: (progress: number) => void): Assembly {
+export function assemble(row: HTMLElement, { tracks, gently, range, paint, exact = false }: Build, settled?: (progress: number) => void): Assembly {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const rests = row.closest("[data-rest]") !== null;
+  const rest = row.closest<HTMLElement>("[data-rest]")?.dataset.rest;
+  const gentle = rest === "gently" && gently !== undefined;
+  const rests = rest !== undefined && !gentle;
   const still = () => rests || reduced.matches;
   const Timeline = (window as unknown as { ViewTimeline?: ViewTimelineClass }).ViewTimeline;
   const cast = (told: readonly Track[]) => told.map((track) => ({ track, frames: keyframes(track), elements: typeof track.part === "string" ? [...row.querySelectorAll<HTMLElement>(`[data-part="${track.part}"]`)] : track.part }));
-  let parts = cast(tracks);
+  const chosen = (told: readonly Track[], small: Build["gently"]) => cast(gentle && small ? small() : told);
+  let parts = chosen(tracks, gently);
   /** What the build moves, and what rides with the page. */
   let running: Moved[] = [];
   let riding: Animation[] = [];
@@ -187,7 +199,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
     riding = [];
     flatten();
     if (still() || aside) return repaint();
-    at = range();
+    at = gentle ? gentleRange(row) : range();
     if (!near && !holds.length) return catchUp();
     look();
     // Laid again on the way there, it goes on from where it was.
@@ -214,7 +226,7 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
     riding = [];
     const jobs = old.map((animation) => () => animation.cancel());
     if (near) {
-      at = range();
+      at = gentle ? gentleRange(row) : range();
       look();
       shown = asked;
       jobs.push(...parts.flatMap((part) => part.elements.map((element) => () => lead(element, part))));
@@ -297,8 +309,8 @@ export function assemble(row: HTMLElement, { tracks, range, paint, exact = false
     drop([...running.map(({ animation }) => animation), ...riding, ...holds]);
     flatten();
   };
-  const retell = (told: readonly Track[]) => {
-    parts = cast(told);
+  const retell: Assembly["retell"] = (told, small) => {
+    parts = chosen(told, small);
     lay();
   };
   const setAside = (now: boolean) => {

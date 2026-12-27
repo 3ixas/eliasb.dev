@@ -25,6 +25,12 @@ export const homeGlance = {
   },
   /** BNP Paribas's line on the calmer homepage: what he does there, and what came of it. */
   pricers: "I generate and integrate the code that prices trades. One piece took me days instead of about two weeks.",
+  /** Under the path on the calmer homepage: only what the opening over it doesn't say. */
+  path: [
+    { lead: "I started out in marketing.", text: "The best part was working with the engineers." },
+    { lead: "In August 2024 I got my first job as a software engineer.", text: "It was at Joveen, an online shop." },
+    { lead: "I’m completing a computing degree.", text: "Part-time, in my own time." },
+  ],
 } as const;
 
 /** What the line under BNP Paribas's problems says for itself; its other words are the story's (price-line.tsx). */

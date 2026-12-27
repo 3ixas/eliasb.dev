@@ -73,6 +73,18 @@ function turn(lean: { x: number; y: number }, open: { x: number; y: number; scal
   };
 }
 
+/** Gently: whole, it turns the last of the way to face you as its knob is wound. */
+const winds = (lean: { x: number; y: number }) => (): Track[] => [
+  {
+    part: "turn",
+    keys: [
+      { at: 0, transform: `rotate3d(${lean.x}, ${lean.y}, 0, 22deg)`, ease: HOME },
+      { at: 0.9, transform: `rotate3d(${lean.x}, ${lean.y}, 0, 0deg)` },
+    ],
+  },
+  { part: "knob", keys: [{ at: 0.1, transform: z(0, -70), ease: HOME }, { at: 1, transform: z(0) }] },
+];
+
 /** One shadow for the timer standing and one, wider and fainter, for it open: they cross-fade, and neither changes. */
 const fades = (part: string, keys: Key[]): Track => ({ part, keys });
 
@@ -99,12 +111,14 @@ export function buildTimer(row: HTMLElement, object: HTMLElement, settled: (prog
       { at: 1, translate: slip(1) },
     ],
   };
+  const lean = { x: number("--lean-x"), y: number("--lean-y") };
   return assemble(
     row,
     {
+      gently: winds(lean),
       tracks: [
         ride,
-        turn({ x: number("--lean-x"), y: number("--lean-y") }, { x: number("--open-x"), y: number("--open-y"), scale: number("--open-scale") }),
+        turn(lean, { x: number("--open-x"), y: number("--open-y"), scale: number("--open-scale") }),
         ...parts(number("--open-spread")),
         ...train,
         fades("stands", [

@@ -238,7 +238,7 @@ export function FocusAnswer() {
           </p>
         </div>
         <p className="wa__break" data-part="words">
-          {flowCopy.break} {flowCopy.minutes(shown.break)}
+          {flowCopy.break} <span>{flowCopy.minutes(shown.break)}</span>
         </p>
       </div>
     </div>

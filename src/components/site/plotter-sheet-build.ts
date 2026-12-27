@@ -69,6 +69,12 @@ function turn(desk: { x: number; y: number; scale: number; back: number; round: 
   };
 }
 
+/** Gently: the calliper closes on the run. */
+const measures = (): Track[] => [
+  part("jaw-high", [{ at: 0.2, transform: "translateY(-34%)", ease: LIE }, { at: 1, transform: "translateY(0%)" }]),
+  part("jaw-low", [{ at: 0.2, transform: "translateY(34%)", ease: LIE }, { at: 1, transform: "translateY(0%)" }]),
+];
+
 /** The row is taller than the sheet by the room it gains, as the timer's is: over the range it rises at about 40% of the scroll's speed. */
 const RISE = 0.43;
 
@@ -150,6 +156,7 @@ export function buildSheet(row: HTMLElement, object: HTMLElement, settled: (prog
           { at: DONE, transform: "translateY(0%)" },
         ]),
       ],
+      gently: measures,
       // It starts opening with a quarter of it on the screen.
       range: () => ({ start: object.offsetHeight / 4, length: spareRoom(row) / (1 - RISE) }),
     },

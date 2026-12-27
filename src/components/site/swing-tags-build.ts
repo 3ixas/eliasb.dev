@@ -47,9 +47,10 @@ const READY = 0.003;
 
 const sampled = (part: string, places: number, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: places + 1 }, (_, k) => ({ at: k / places, ...poseAt(k / places) })) });
 
-export function tagTracks(): Track[] {
+/** The strings run down from a `share` of a quarter turn. */
+function unwinding(share = 1): Track[] {
   return SPINS.flatMap(({ wound, from, until }, k): Track[] => {
-    const angle = (t: number) => wound * unwound(between(t, from, until));
+    const angle = (t: number) => wound * share * unwound(between(t, from, until));
     const tight = (t: number) => Math.abs(angle(t) / wound);
     const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, 90, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
     // The strip is stepped, never slid: each place shows one stage of the twist.
@@ -69,23 +70,30 @@ export function tagTracks(): Track[] {
       face("back", 180, "dark"),
       face("back", 180, "lit"),
     ];
-  }).concat(
-    // The ink comes up as the stamp is eased down on to the paper.
-    {
-      part: "stamp",
-      keys: [
-        { at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" },
-        { at: STAMPS + 0.12, opacity: 1, transform: "scale(1)" },
-      ],
-    },
-  );
+  });
 }
+
+export const tagTracks = (): Track[] => [
+  ...unwinding(),
+  // The ink comes up as the stamp is eased down on to the paper.
+  {
+    part: "stamp",
+    keys: [
+      { at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" },
+      { at: STAMPS + 0.12, opacity: 1, transform: "scale(1)" },
+    ],
+  },
+];
+
+/** Gently: printed and stamped, they only turn the last of the way to face you. */
+const settles = () => unwinding(0.42);
 
 export function buildTags(row: HTMLElement, settled: (progress: number) => void) {
   return assemble(
     row,
     {
       tracks: tagTracks(),
+      gently: settles,
       // From the rail showing at the foot of the screen to the whole of it standing well above the middle, or, where it
       // is nearly as tall as the screen, to its rail nearing the top: the stamp lands while all three tags are in view.
       range: () => {
