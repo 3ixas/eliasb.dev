@@ -6,8 +6,6 @@
 
 @layer calm {
   :is([data-role-story="joveen"], [data-role-story="optegra"]) {
-    --story-shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
-      drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
     --contact: light-dark(rgb(30 22 8 / 0.35), rgb(0 0 0 / 0.6));
     --cast: light-dark(rgb(30 22 8 / 0.18), rgb(0 0 0 / 0.5));
     --cast-far: light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.4));
@@ -19,7 +17,6 @@
   /* ---- The opening: the words beside the lightbox ---- */
 
   [data-role-story="joveen"] .story-lb {
-    --shade: var(--story-shade);
     display: block;
     min-width: 0;
     padding-top: 18px;

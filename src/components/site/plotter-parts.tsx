@@ -29,6 +29,11 @@ export function PlotterDefs() {
           <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.24  0 0 0 -0.7 0.42" />
           <feComposite in2="SourceGraphic" operator="in" />
         </filter>
+        {/* The sheet's stock, its grain and fibre: a pattern, so an engine works the noise out once rather than at every paint. */}
+        <pattern id="pl-stock" width="297" height="210" patternUnits="userSpaceOnUse">
+          <rect width="297" height="210" filter="url(#pl-grain)" opacity=".26" />
+          <rect width="297" height="210" filter="url(#pl-fibre)" opacity=".1" />
+        </pattern>
         <filter id="pl-ink" x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="t" />
           <feDisplacementMap in="SourceGraphic" in2="t" scale="0.9" result="d" />
@@ -122,8 +127,7 @@ function Paper({ w, h, cut, reverse }: { w: number; h: number; cut: "wide" | "na
   return (
     <svg className={`sheet__paper sheet__paper--${cut}`} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d={outline} fill={reverse ? "#f0eee6" : "#f7f5ee"} />
-      <path d={outline} filter="url(#pl-grain)" opacity=".26" />
-      <path d={outline} filter="url(#pl-fibre)" opacity=".1" />
+      <path d={outline} fill="url(#pl-stock)" />
       {!reverse && (
         <>
           <rect x="9" y="9" width={w - 18} height={h - 20} fill="url(#pl-grid)" />
@@ -143,6 +147,7 @@ function Paper({ w, h, cut, reverse }: { w: number; h: number; cut: "wide" | "na
 export function SheetPaper({ reverse = false }: { reverse?: boolean }) {
   return (
     <>
+      <span className="sheet__cast" aria-hidden="true" />
       <Paper cut="wide" w={297} h={210} reverse={reverse} />
       <Paper cut="narrow" w={210} h={236} reverse={reverse} />
     </>

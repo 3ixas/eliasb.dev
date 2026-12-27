@@ -162,13 +162,23 @@
       will-change: transform;
     }
   }
+  /* The one light's shadow, down and a little to the right. It is a box's, since a filter on the paper would blur the
+     whole drawing again each time it is painted; its corner is rounded until the arc meets the curl's cut. */
+  .sheet__cast {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 8.3% 0 / 0 0 13.8% 0;
+    box-shadow:
+      0 0.5px 1px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5)),
+      1.5px 3px 5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)),
+      5px 15px 30px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55));
+  }
   .sheet__paper {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: var(--shade);
   }
   .sheet__paper--narrow {
     display: none;
@@ -401,6 +411,9 @@
     body .gallery .plate--a .plate__pic--bnp::before,
     body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under, .handle:is([aria-expanded])) {
       aspect-ratio: 210 / 236;
+    }
+    .sheet__cast {
+      border-radius: 0 0 11.7% 0 / 0 0 12.2% 0;
     }
     .sheet__paper--wide {
       display: none;

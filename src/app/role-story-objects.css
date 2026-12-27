@@ -5,15 +5,8 @@
  */
 
 @layer calm {
-  [data-role-story="bnp-paribas"] {
-    /* One light, high at the upper left, as the homepage's objects take it. */
-    --story-shade: drop-shadow(0 0.5px 0.5px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5))) drop-shadow(1.5px 3px 2.5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)))
-      drop-shadow(5px 15px 15px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55)));
-  }
-
   /* ---- The opening: the words beside the sheet, */
   [data-role-story="bnp-paribas"] .story-sheet {
-    --shade: var(--story-shade);
     display: block;
     min-width: 0;
     padding-top: 18px;

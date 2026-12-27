@@ -115,8 +115,7 @@ function Paths() {
           <rect className="fs__cast" x="1.5" y="2.6" width="180" height="80" filter="url(#pl-soft)" />
           <rect className="fs__contact" x=".2" y=".5" width="180" height="80" filter="url(#pl-soft)" />
           <path d={PAPER} fill="#f7f5ee" />
-          <path d={PAPER} filter="url(#pl-grain)" opacity=".26" />
-          <path d={PAPER} filter="url(#pl-fibre)" opacity=".1" />
+          <path d={PAPER} fill="url(#pl-stock)" />
           <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid)" />
           <rect x="9" y="9" width="162" height="60" fill="url(#pl-grid25)" />
           <rect x="9" y="9" width="162" height="60" fill="none" stroke="#2f8a6a" strokeOpacity=".34" strokeWidth=".25" />
