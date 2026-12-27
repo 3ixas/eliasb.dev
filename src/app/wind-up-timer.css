@@ -31,6 +31,9 @@
     --stand: calc(400 * var(--u));
     /* Where the middle of the timer stands across its row. */
     --stands-at: 23%;
+    /* Its back's cards stand out past the case, so where the timer is near the edge its back stands further in. */
+    --back-wide: 480px;
+    --back-at: max(var(--stands-at), var(--back-wide) / 2);
     /* Where its answer stands: beside it, its middle level with the dial's. */
     --answers-at: 58%;
     --answers-y: 0px;
@@ -71,6 +74,7 @@
     backface-visibility: visible;
   }
   body .plate__pic--crafted.plate__pic--flowtime > .under {
+    left: calc(var(--back-at) - var(--stand) / 2);
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
   /* Pressed, the timer itself turns over; its button is the same press for the keyboard, ringed round the timer. */
@@ -84,11 +88,10 @@
   }
   /* Turned over, its cards stand out past the case, and the ring goes round them too. */
   body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
-    --around: 536px;
     top: -6px;
-    left: calc(var(--stands-at) - var(--around) / 2) !important;
-    width: var(--around);
-    height: calc(var(--stand) + 12px);
+    left: calc(var(--back-at) - var(--back-wide) / 2 - 8px) !important;
+    width: calc(var(--back-wide) + 16px);
+    height: calc(100% + 40px);
   }
   body .plate__pic--crafted.plate__pic--flowtime > .handle::before,
   body .plate__pic--crafted.plate__pic--flowtime > .handle::after {
@@ -114,6 +117,8 @@
       --u: 0.42px;
       --stands-at: 84px;
       --below: 100px;
+      /* Its cards go from one edge of the column to the other. */
+      --back-wide: calc(100vw - 2 * var(--gutter));
       --answers-at: 0%;
       --answers-wide: 100%;
       --answers-y: calc(var(--stand) + 20px);
@@ -123,11 +128,6 @@
       --lean-x: -0.9781;
       --lean-y: 0.2079;
       --lit: -1;
-    }
-    /* Its cards go from one edge of the column to the other. */
-    body .plate__pic--crafted.plate__pic--flowtime > .handle[aria-expanded="true"] {
-      left: -8px !important;
-      width: calc(100% + 16px);
     }
   }
 
@@ -522,24 +522,35 @@
     translate: -50% 0;
   }
   .wt__stamped--h {
-    top: calc(64 * var(--u));
-    width: calc(206 * var(--u));
+    top: calc(56 * var(--u));
+    width: calc(236 * var(--u));
     font-family: var(--serif);
-    font-size: max(16px, calc(19.4 * var(--u)));
+    font-size: var(--type-label);
     line-height: 1.16;
     text-wrap: balance;
   }
+  /* The mark is a slip of its own, under the shorter card. */
   .wt__stamped--mark {
-    top: calc(117 * var(--u));
-    left: calc(50% - 61 * var(--u));
-    width: 112px;
+    top: 124px;
+    left: 14px;
+    width: max-content;
+    padding: 1px 10px 2px;
+    border-radius: 1.5px;
+    background: #f6f0e2;
+    box-shadow:
+      0 0.5px 0.5px rgb(0 0 0 / 0.4),
+      1px 3px 4px rgb(30 22 8 / 0.26);
+    rotate: -0.8deg;
+    translate: none;
   }
   .wt__stamped--mark span {
     white-space: nowrap;
   }
   .wt__cards {
+    /* Clear of the two stamped lines over them. */
+    --hung: calc(56 * var(--u) + 37px);
     position: absolute;
-    top: calc(117 * var(--u));
+    top: var(--hung);
     left: 50%;
     display: flex;
     align-items: flex-start;
@@ -549,7 +560,7 @@
   }
   .wt__card {
     /* One minute on both cards' bars. */
-    --min: 4.6px;
+    --min: 4.3px;
     box-sizing: border-box;
     width: calc(46 * var(--min) + 32px);
     padding: 22px 16px 14px;
@@ -621,9 +632,9 @@
   /* The clip: one spring-steel bar across both cards, held by a screw at each end. */
   .wt__clip {
     position: absolute;
-    top: calc(117 * var(--u) - 6px);
+    top: calc(56 * var(--u) + 31px);
     left: 50%;
-    width: min(88cqi, 470px);
+    width: 88cqi;
     height: 16px;
     border-radius: 4px;
     background:
@@ -638,26 +649,20 @@
   /* On a phone the cards hang one under the other, across the column, and the mark is a slip of its own below them. */
   @media (max-width: 720px) {
     .wt__stamped--h {
-      top: calc(49 * var(--u));
-      font-size: var(--type-ui);
+      width: 116px;
     }
     .wt__cards {
-      --wide: calc(100cqi + 10px);
-      top: calc(102 * var(--u));
-      left: calc(200 * var(--u) - 50cqi - 18px);
+      --hung: calc(56 * var(--u) + 51px);
       flex-direction: column;
       gap: 3px;
-      width: var(--wide);
-      translate: none;
+      width: var(--back-wide);
     }
     .wt__clip {
-      top: calc(102 * var(--u) - 7px);
-      left: calc(200 * var(--u) - 13px);
-      width: calc(100cqi - 8px);
+      top: calc(56 * var(--u) + 45px);
       height: 14px;
     }
     .wt__card {
-      --min: calc((var(--wide) - 26px) / 46);
+      --min: calc((var(--back-wide) - 26px) / 46);
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -688,33 +693,10 @@
     .wt__stamped--mark {
       position: static;
       align-self: flex-start;
-      width: max-content;
       margin-left: 10px;
-      padding: 1px 10px 2px;
-      border-radius: 1.5px;
-      background: #f6f0e2;
-      box-shadow:
-        0 0.5px 0.5px rgb(0 0 0 / 0.4),
-        1px 3px 4px rgb(30 22 8 / 0.26);
-      rotate: -0.8deg;
-      translate: none;
     }
     .wt__vents {
       display: none;
-    }
-  }
-  /* The narrowest phones: the stamped words a step smaller, so they keep to the plate, and the cards a little lower. */
-  @media (max-width: 360px) {
-    .wt__stamped--h {
-      top: calc(55 * var(--u));
-      width: 142px;
-      font-size: var(--type-label);
-    }
-    .wt__cards {
-      top: calc(116 * var(--u));
-    }
-    .wt__clip {
-      top: calc(116 * var(--u) - 7px);
     }
   }
 

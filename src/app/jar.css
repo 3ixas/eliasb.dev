@@ -35,8 +35,8 @@
     --answers-y: 0px;
     --answers-tall: var(--tall);
     --answers-rest: center;
-    /* The notebook behind it, and where that starts. */
-    --sheet: min(584px, 100%);
+    /* The notebook behind it, as wide as leaves it about as tall as the jar, and where that starts. */
+    --sheet: min(440px, 100%);
     --sheet-at: max(0px, calc(var(--stands-at) - var(--sheet) / 2));
     height: calc(var(--tall) + var(--below));
     padding: 0;
@@ -71,13 +71,6 @@
     width: var(--sheet);
     container-type: inline-size;
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
-  }
-  /* Beside Threshold's notes it keeps to the five columns before them. */
-  @media (min-width: 1025px) {
-    body .things .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --sheet: min(584px, 40%);
-      --sheet-at: 0px;
-    }
   }
   /* Pressed, the jar itself turns over; its button is the same press for the keyboard, ringed round the jar. */
   body .plate__pic--crafted.plate__pic--threshold > .handle:is([aria-expanded]) {
@@ -537,7 +530,7 @@
   }
   .nb__page {
     box-sizing: border-box;
-    padding: var(--rule) 4.4cqi 0 calc(var(--wire) * 1.5);
+    padding: calc(var(--rule) * 0.8) 12px 4px calc(var(--wire) * 1.5);
     border-radius: 2px 9px 9px 2px;
     /* A margin rule, then the feint lines, on cream paper; two more leaves under it. */
     background:
@@ -562,18 +555,15 @@
     padding: 0;
   }
   .nb__h {
-    margin-bottom: var(--rule);
+    margin-bottom: calc(var(--rule) * 0.5);
     font-family: var(--serif);
     font-size: clamp(17px, 3.7cqi, 24px);
     line-height: inherit;
   }
-  .nb__row {
-    margin-bottom: var(--rule);
-  }
   .nb__row svg {
     display: block;
     width: 100%;
-    height: calc(var(--rule) * var(--lines));
+    height: calc(var(--rule) * (var(--lines) - 1));
     stroke: #3a3936;
     stroke-width: 1.1;
     overflow: visible;
@@ -615,18 +605,6 @@
       width: 97%;
       min-height: 100%;
       rotate: -0.6deg;
-    }
-    .nb__page {
-      padding: calc(var(--rule) * 0.8) 12px 4px calc(var(--wire) * 1.5);
-    }
-    .nb__h {
-      margin-bottom: calc(var(--rule) * 0.5);
-    }
-    .nb__row {
-      margin-bottom: 0;
-    }
-    .nb__row svg {
-      height: calc(var(--rule) * (var(--lines) - 1));
     }
   }
 

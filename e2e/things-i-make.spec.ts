@@ -100,6 +100,20 @@ test.describe("Things I make", () => {
     for (const slug of slugs) await turned(handle(page, slug), handle(page, slug, true));
   });
 
+  test("turned over, each picture keeps to the page and clear of what comes next", async ({ page }) => {
+    await live(page);
+    for (const slug of slugs) {
+      await handle(page, slug).press("Enter");
+      const reach = () =>
+        plate(page, slug).evaluate((element) => {
+          const words = [...element.querySelectorAll(".under :is(p, dd, dt)")].map((part) => part.getBoundingClientRect()).filter(({ width }) => width);
+          const next = element.nextElementSibling!.getBoundingClientRect().top;
+          return { left: Math.min(...words.map(({ left }) => left)) >= 0, right: Math.max(...words.map(({ right }) => right)) <= innerWidth, clear: Math.max(...words.map(({ bottom }) => bottom)) < next };
+        });
+      await expect.poll(reach, { message: slug }).toEqual({ left: true, right: true, clear: true });
+    }
+  });
+
   test("nothing in the section, its backs included, breaks an axe rule, and every text passes AA in both schemes", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Measured in Chromium");
     test.slow();

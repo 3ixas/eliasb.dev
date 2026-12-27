@@ -356,3 +356,9 @@
     width: 88%;
   }
 }
+/* Turned over, Optegra's print is as tall as its words, which on the narrowest phones reach further down. */
+@media (max-width: 360px) {
+  [data-home] .gallery .plate.plate--c:last-child {
+    margin-bottom: 72px !important;
+  }
+}

@@ -133,16 +133,14 @@ test.describe("Work with motion", () => {
     await page.goto("/");
     await live(page);
     for (const slug of ["joveen", "optegra"] as const) {
-      await at(slug, 0.02);
-      const read = await settled(() => pose(slug));
-      await at(slug, 0.9);
-      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, coming in` }).not.toBe(read);
-      await at(slug, 0.02);
-      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, read again` }).toBe(read);
-      // Reduced motion takes the movement away and leaves the object's own drawing: the same as when it is read.
+      // Reduced motion takes the movement away and leaves the object's own drawing, which is how it is read.
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, whole` }).toBe(read);
+      const whole = await settled(() => pose(slug));
       await page.emulateMedia({ reducedMotion: "no-preference" });
+      await at(slug, 0.9);
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, coming in` }).not.toBe(whole);
+      await at(slug, 0.02);
+      await expect.poll(() => pose(slug), { ...glide, message: `${slug}, read` }).toBe(whole);
     }
   });
 });
