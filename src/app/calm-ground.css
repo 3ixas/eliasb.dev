@@ -138,7 +138,7 @@
    */
   body .site-foot .theme-control.theme-control {
     position: absolute;
-    inset: 92px auto auto -7px;
+    inset: 92px auto auto calc(var(--gutter) - 7px);
     color: color-mix(in srgb, #f4efdc calc(var(--moon) * 100%), #ffd873);
     translate: calc((100cqw - 30px) * var(--at)) calc(-240px * var(--at) * (1 - var(--at)));
   }
