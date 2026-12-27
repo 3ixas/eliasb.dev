@@ -32,7 +32,8 @@ function Drawing() {
     const now = monthOf(Date.now());
     const tracks = layTracks(pathLines, now);
     let inks: Inks;
-    let drawn = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let drawn = reduced.matches ? 1 : 0;
     let frame = 0;
     let relitUntil = 0;
 
@@ -90,6 +91,13 @@ function Drawing() {
       { threshold: 0.6 },
     );
     seen.observe(element);
+    const onReduced = () => {
+      if (!reduced.matches) return;
+      cancelAnimationFrame(frame);
+      drawn = 1;
+      paint();
+    };
+    reduced.addEventListener("change", onReduced);
     const resized = new ResizeObserver(fit);
     resized.observe(element);
     const relighting = new MutationObserver(() => {
@@ -100,6 +108,7 @@ function Drawing() {
     return () => {
       cancelAnimationFrame(frame);
       seen.disconnect();
+      reduced.removeEventListener("change", onReduced);
       resized.disconnect();
       relighting.disconnect();
     };

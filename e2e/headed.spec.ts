@@ -28,7 +28,8 @@ for (const javaScriptEnabled of [true, false]) {
 
 test("nothing scrolls sideways, and axe finds no violations", async ({ page }) => {
   await page.goto("/");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.waitForLoadState("networkidle");
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect((await new AxeBuilder({ page }).include("#how-i-work").analyze()).violations).toEqual([]);
 });
 

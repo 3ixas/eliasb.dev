@@ -23,6 +23,18 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
   });
 }
 
+test("asked for reduced motion before it is drawn, the path is whole at once", async ({ page }) => {
+  // No frame ever comes, so the drawing waits at its start however slow the machine.
+  await page.addInitScript(() => (window.requestAnimationFrame = () => 0));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator(drawing).evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+  const last = page.locator(".line__mark").last();
+  await expect(last).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(last).toHaveCSS("opacity", "1");
+});
+
 test("without script the three steps say it, and nothing is held open for the drawing", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();

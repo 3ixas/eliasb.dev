@@ -189,7 +189,7 @@ test.describe("Off the clock: contrast, sizes and layout", () => {
   test("nothing scrolls sideways, whatever the feeds send, and axe finds no violations", async ({ page }) => {
     for (const name of ["plain", "book-long", "film-long", "none"]) {
       await still(page, name);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(width(page));
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(width(page));
     }
     await page.goto("/");
     expect((await new AxeBuilder({ page }).include("#off-the-clock").analyze()).violations).toEqual([]);
