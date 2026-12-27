@@ -130,7 +130,7 @@ BNP Paribas's Role story draws "The problems" as one green line, from the market
 
 - **What it says**: what he does at the bank. It never teaches a visitor about options or shows a price in pounds: the simulation is where he works, and he is the subject.
 - **What stands along it**: the files through the loaders, the file the line no longer goes through, his code as one of around 70 projects, then the same paths on CPU and GPU, which come to one price. Its words are the story's own.
-- **Drawn by the scroll with nothing to compute**: the drawing never moves. A sheet of the page's colour stands over the foot of the screen and the drawing scrolls out from under it, both ways. With reduced motion it is whole.
+- **Drawn by the scroll with nothing to compute**: the drawing never moves. A sheet of the page's colour stands over what is still to come and slides down off it as the page scrolls, once. With reduced motion it is whole.
 - **Two cuts**: beside its words from 1025 px, and running down beside them under that.
 
 ## Finds
