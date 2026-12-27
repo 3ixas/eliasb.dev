@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { caseStudies } from "../src/content/stretch/case-studies";
 import { homeGlance } from "../src/content/stretch/glance";
-import { pathCopy } from "../src/content/stretch/path-copy";
 import { roleStorySlugs } from "../src/content/stretch/role-stories";
 import { passRecords } from "../src/content/stretch/staff-pass";
 import { work } from "../src/content/stretch/work";
@@ -33,7 +32,7 @@ test.describe("Contrast, measured from the rendered page", () => {
     });
   }
 
-  test("the path's end, Work's results and the strands are among the text measured on /", async ({ page }) => {
+  test("the path's steps, Work's results and the points are among the text measured on /", async ({ page }) => {
     await page.goto("/");
     const readings = await renderedContrast(page);
     // A long run is recorded by its opening words, so match each long line by its first 30 characters.
@@ -45,7 +44,7 @@ test.describe("Contrast, measured from the rendered page", () => {
       work.headed.line.slice(0, 30),
       ...work.headed.towards.map(({ aim }) => aim.slice(0, 20)),
       ...Object.values(homeGlance.results).map((result) => result.slice(0, 20)),
-      pathCopy.now.heading,
+      ...homeGlance.path.map(({ lead }) => lead.slice(0, 20)),
     ];
     for (const text of targets) expect(measured, `"${text}" is measured`).toContain(normal(text));
     const ofTargets = readings.filter((reading) => targets.some((text) => normal(reading.text).includes(normal(text)) || normal(text).includes(normal(reading.text))));

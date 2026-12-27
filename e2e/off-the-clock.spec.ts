@@ -6,35 +6,29 @@ import { renderedContrast } from "./support/rendered-contrast";
 import { expectStableUnderResize } from "./support/resize";
 
 /*
- * Off the clock (docs/design/DESIGN.md "The homepage, in order"): the still life, whose weight stack is the training week,
- * with the book, the ticket, the tear-off calendar and the running photo; and GitHub's year as a scarf. The homepage shows
- * it on live feeds; `/fixtures/still-life` and `/fixtures/scarf` show what each feed can send, one case at a time, on a
- * Saturday. Loaded with reduced motion (the config's default) unless a test says otherwise.
+ * Off the clock (docs/design/DESIGN.md "The homepage, in order"): the running photo, the book and the ticket on one
+ * line, and GitHub's year as a scarf. The homepage shows it on live feeds; `/fixtures/still-life` and `/fixtures/scarf`
+ * show what each feed can send, one case at a time. Loaded with reduced motion (the config's default) unless a test says otherwise.
  */
 
-const { training, reading, watched, curiosity, github, nowMaking } = offTheClock;
-const { days } = training;
-const SATURDAY = 5;
+const { reading, watched, github, nowMaking } = offTheClock;
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
 const section = (page: Page) => page.locator("section#off-the-clock");
-const item = (page: Page, name: "stack" | "book" | "ticket" | "calendar" | "print") => section(page).locator(`.still__item[data-item='${name}']`);
-const day = (page: Page, index: number) => section(page).getByRole("radiogroup", { name: training.week }).getByRole("radio", { name: `${days[index].long}: ${days[index].session}` });
-const title = (page: Page) => item(page, "stack").locator(".still__label");
-const session = (page: Page) => item(page, "stack").locator(".still__session");
+const item = (page: Page, name: "book" | "ticket" | "print") => section(page).locator(`.still__item[data-item='${name}']`);
 
-/** Opens a case of the still life, answering: the fixture pins the day, so its week is a set of days before script runs. */
+/** Opens a case of the three things, answering: its things and its print have been hydrated. */
 async function still(page: Page, name = "plain") {
   await page.goto(`/fixtures/still-life?case=${name}`);
-  await expect(section(page).locator(".stack[data-live]")).toBeVisible();
+  await expect.poll(() => item(page, "print").getByRole("button").evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps$")))).toBe(true);
 }
 const scarf = (page: Page, name = "plain") => page.goto(`/fixtures/scarf?case=${name}`);
 
 test.describe("Off the clock: on the homepage", () => {
-  test("its heading, then the week, the book, the film, this week in history, the photo and GitHub's year, with no note", async ({ page }) => {
+  test("its heading, then the photo, the book, the film and GitHub's year, with no note", async ({ page }) => {
     await page.goto("/");
     await expect(section(page).getByRole("heading", { level: 2 })).toHaveText(offTheClock.heading);
     await expect(section(page).locator(".section__note")).toHaveCount(0);
-    expect(await section(page).locator(".still__item").evaluateAll((all) => all.map((element) => (element as HTMLElement).dataset.item))).toEqual(["stack", "book", "ticket", "calendar", "print"]);
+    expect(await section(page).locator(".still__item").evaluateAll((all) => all.map((element) => (element as HTMLElement).dataset.item))).toEqual(["print", "book", "ticket"]);
     await expect(section(page).locator(".scarf")).toHaveCount(1);
   });
 });
@@ -61,56 +55,7 @@ test.describe("Off the clock: the book and the ticket play when pressed", () => 
   });
 });
 
-test.describe("Off the clock: the training week", () => {
-  test("today is marked and chosen, and the heading is today's workout", async ({ page }) => {
-    await still(page);
-    await expect(day(page, SATURDAY)).toHaveAttribute("aria-checked", "true");
-    await expect(day(page, SATURDAY)).toHaveAttribute("data-today", "");
-    await expect(item(page, "stack").locator("[data-today]")).toHaveCount(1);
-    await expect(title(page)).toHaveText(training.title);
-    await expect(session(page)).toHaveText(days[SATURDAY].session);
-  });
-
-  test("a day can be pressed, or reached with the arrow keys, Home and End; the heading says the day", async ({ page }) => {
-    await still(page);
-    await day(page, 2).click();
-    await expect(day(page, 2)).toHaveAttribute("aria-checked", "true");
-    await expect(title(page)).toHaveText(training.dayTitle(days[2].long));
-    await expect(session(page)).toHaveText(days[2].session);
-    await page.keyboard.press("ArrowDown");
-    await expect(day(page, 3)).toBeFocused();
-    await expect(title(page)).toHaveText(training.dayTitle(days[3].long));
-    await page.keyboard.press("End");
-    await expect(day(page, 6)).toBeFocused();
-    await page.keyboard.press("Home");
-    await expect(day(page, 0)).toBeFocused();
-    await expect(day(page, 0)).toHaveAttribute("tabindex", "0");
-    await expect(day(page, SATURDAY)).toHaveAttribute("tabindex", "-1");
-    // Back on today, the heading is today's workout again.
-    await day(page, SATURDAY).click();
-    await expect(title(page)).toHaveText(training.title);
-  });
-
-  test("the pin drags to another day, and a press that starts on a plate drags nothing", async ({ page }) => {
-    await still(page);
-    const middle = async (locator: ReturnType<typeof day>) => {
-      const { x, y, width, height } = (await locator.boundingBox())!;
-      return { x: x + width / 2, y: y + height / 2 };
-    };
-    const pin = item(page, "stack").locator(".stack__pin");
-    await pin.scrollIntoViewIfNeeded();
-    const [from, saturday, tuesday] = [await middle(pin), await middle(day(page, SATURDAY)), await middle(day(page, 1))];
-    await page.mouse.move(from.x, from.y);
-    await page.mouse.down();
-    await page.mouse.move(from.x, from.y + (tuesday.y - saturday.y), { steps: 8 });
-    await page.mouse.up();
-    await expect(day(page, 1)).toHaveAttribute("aria-checked", "true");
-    await expect(session(page)).toHaveText(days[1].session);
-    // Only the pin is held from the page: a finger on a plate still scrolls.
-    await expect(pin).toHaveCSS("touch-action", "none");
-    await expect(day(page, 1)).not.toHaveCSS("touch-action", "none");
-  });
-
+test.describe("Off the clock: the running photo", () => {
   test("the running photo comes up large where it is, and Escape puts it back with focus kept", async ({ page }) => {
     await still(page);
     const print = item(page, "print").getByRole("button");
@@ -169,49 +114,6 @@ test.describe("Off the clock: the book and the film", () => {
   });
 });
 
-test.describe("Off the clock: this week in history", () => {
-  const leaf = (page: Page, date: string) => item(page, "calendar").getByRole("button", { name: curiosity.nextFact(date) });
-  const credit = (page: Page) => item(page, "calendar").locator(".still__credits > [data-shown]");
-
-  test("live: it says so and credits its picture, and its leaf tears to the next fact, politely announced, and round again", async ({ page }) => {
-    await still(page);
-    await expect(item(page, "calendar").getByRole("heading", { level: 3 })).toHaveText(curiosity.label);
-    await expect(credit(page)).toContainText(offTheClock.live(curiosity.sourceName));
-    await expect(credit(page)).toContainText(`${curiosity.imageCredit} The Museum of Flight`);
-    await expect(item(page, "calendar").locator("[aria-live='polite']")).toHaveText("The first Ford Model T is built.");
-    await leaf(page, "28 September 1924").click();
-    await expect(item(page, "calendar").locator("[aria-live='polite']")).toHaveText(/^A team from the United States Army/);
-    await expect(credit(page)).not.toContainText(curiosity.imageCredit);
-    await item(page, "calendar").getByRole("button").click();
-    await expect(item(page, "calendar").locator("[aria-live='polite']")).toHaveText("The first Ford Model T is built.");
-  });
-
-  test("tearing a leaf moves nothing around it", async ({ page }) => {
-    await still(page);
-    const boxes = () => section(page).locator(".still__item, .still__words, .pad").evaluateAll((all) => all.map((element) => Object.values(element.getBoundingClientRect().toJSON() as object).map(Math.round)));
-    await item(page, "calendar").scrollIntoViewIfNeeded();
-    const before = await boxes();
-    for (let turn = 0; turn < 3; turn += 1) {
-      await item(page, "calendar").getByRole("button").click();
-      expect(await boxes(), `turn ${turn + 1}`).toEqual(before);
-    }
-  });
-
-  test("from the archive it says so; with one fact there is nothing to tear; with none there is no calendar", async ({ page }) => {
-    await still(page, "saved");
-    await expect(credit(page)).toContainText(curiosity.fallback);
-    await still(page, "fact-wide");
-    await expect(item(page, "calendar").getByRole("button")).toHaveCount(0);
-    await still(page, "fact-none");
-    await expect(item(page, "calendar")).toHaveCount(0);
-  });
-
-  test("a birth is said to be one", async ({ page }) => {
-    await still(page, "fact-birth");
-    await expect(leaf(page, curiosity.born("28 September 1852"))).toHaveCount(1);
-  });
-});
-
 test.describe("Off the clock: GitHub's year and what I'm building now", () => {
   test("the year is one slider with its total, moved a day at a time, and says each day", async ({ page }) => {
     await scarf(page);
@@ -257,13 +159,10 @@ test.describe("Off the clock: GitHub's year and what I'm building now", () => {
 test.describe("Off the clock without script", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("it is whole: the seven days as a plain list, the photo, the first fact and the plain year", async ({ page }) => {
+  test("it is whole: the photo and the plain year", async ({ page }) => {
     await page.goto("/");
     const home = section(page);
-    await expect(home.locator(".stack__week").first().getByRole("listitem")).toHaveCount(7);
-    await expect(home.getByRole("radio")).toHaveCount(0);
     await expect(home.locator("[data-item='print'] img").first()).toBeVisible();
-    await expect(home.locator(".pad__tear")).toHaveCount(0);
     await scarf(page);
     await expect(home.locator(".gh-year")).toBeVisible();
     // The scarf's own ground, four screens tall, goes with the scarf.
@@ -273,21 +172,19 @@ test.describe("Off the clock without script", () => {
 
 test.describe("Off the clock: contrast, sizes and layout", () => {
   for (const scheme of ["light", "dark"] as const) {
-    test(`every text passes AA, measured on the rendered page, with another day chosen (${scheme})`, async ({ page, browserName }, info) => {
+    test(`every text passes AA, measured on the rendered page (${scheme})`, async ({ page, browserName }, info) => {
       test.skip(!info.project.name.endsWith(`-${scheme}`) || browserName !== "chromium", `Measured in Chromium, in the ${scheme} projects`);
       await still(page);
-      await day(page, 2).click();
       expect((await renderedContrast(page)).filter(({ median, worst, needs }) => median < needs || worst < needs)).toEqual([]);
     });
   }
 
   test("nothing scrolls sideways, whatever the feeds send, and axe finds no violations", async ({ page }) => {
-    for (const name of ["plain", "book-long", "film-long", "fact-long-wide", "none"]) {
+    for (const name of ["plain", "book-long", "film-long", "none"]) {
       await still(page, name);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(width(page));
     }
     await page.goto("/");
-    await expect(section(page).getByRole("radio").first()).toBeAttached();
     expect((await new AxeBuilder({ page }).include("#off-the-clock").analyze()).violations).toEqual([]);
   });
 });
@@ -313,7 +210,7 @@ test.describe("Off the clock under resizing", () => {
     const at = await section(page).evaluate((element) => Math.round(element.getBoundingClientRect().top + window.scrollY));
     const measure = () =>
       section(page).evaluate((root) =>
-        [...root.querySelectorAll<HTMLElement>(".still, .still__item, .stack, .still__thing")].map((element) => [element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight]),
+        [...root.querySelectorAll<HTMLElement>(".still, .still__thing")].map((element) => [element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight]),
       );
     await expectStableUnderResize(page, measure, { at });
   });

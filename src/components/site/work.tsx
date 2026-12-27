@@ -51,19 +51,19 @@ export function StoryLink({ slug, at }: { slug: RoleStorySlug; at?: number }) {
 }
 
 /** What a job changed, in one line that says it on its own (docs/design/DESIGN.md "Read at a glance"). */
-export function Result({ slug, at, said = homeGlance.results[slug] }: { slug: keyof typeof homeGlance.results; at: number; said?: string }) {
+export function Result({ slug, at }: { slug: keyof typeof homeGlance.results; at: number }) {
   return (
     <p className="plate__result" style={order(at)}>
-      {said}
+      {homeGlance.results[slug]}
     </p>
   );
 }
 
 /* ---- BNP Paribas ---- */
 
-function BnpPlate({ result, onSight }: { result?: string; onSight?: boolean }) {
+function BnpPlate() {
   return (
-    <BnpEngine onSight={onSight}>
+    <BnpEngine onSight>
       <article className="plate plate--a" id={bnp.slug}>
         {/* The papers' grain and shading. */}
         <PlotterDefs />
@@ -84,7 +84,7 @@ function BnpPlate({ result, onSight }: { result?: string; onSight?: boolean }) {
         <div className="plate__text" data-asm="0.55">
           <Head slug={bnp.slug} />
 
-          <Result slug={bnp.slug} at={3} said={result} />
+          <Result slug={bnp.slug} at={3} />
           <div className="plate__links" style={order(4)}>
             <StoryLink slug={bnp.slug} />
           </div>
@@ -96,7 +96,7 @@ function BnpPlate({ result, onSight }: { result?: string; onSight?: boolean }) {
 
 /* ---- Joveen ---- */
 
-function JoveenPlate({ result }: { result?: string }) {
+function JoveenPlate() {
   const [desktop] = screens(joveen.slug);
   const { filmstrip } = joveen;
   return (
@@ -112,7 +112,7 @@ function JoveenPlate({ result }: { result?: string }) {
       <div className="plate__text" data-asm="0.55">
         <Head slug={joveen.slug} />
 
-        <Result slug={joveen.slug} at={2} said={result} />
+        <Result slug={joveen.slug} at={2} />
         <StoryLink slug={joveen.slug} at={3} />
       </div>
     </article>
@@ -152,20 +152,19 @@ function OptegraPlate() {
 }
 
 /**
- * Work (DESIGN.md "The homepage, in order" 3; Take D 4): its heading, then the staggered gallery of three pictures, each
- * lit, running the thing it is about, with a drawn back behind its object. BNP Paribas's is held while its engine runs
- * (wide, with motion). Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
+ * Work (DESIGN.md "The homepage, in order" 3; Take D 4): its heading, then three objects, each doing the thing it is about,
+ * with a drawn back behind it. BNP Paribas's sheet is plotted as it is first seen. Each plate carries its employer's slug as its id. Styles are in work.css and objects.css; the
  * drawn backs load after the page is up (drawn.tsx).
  */
-export function Work({ results, onSight }: { /** Other lines for these jobs than the homepage's own. */ results?: { bnp: string; joveen?: string }; /** BNP Paribas's sheet is plotted as it is first seen. */ onSight?: boolean }) {
+export function Work() {
   return (
     <section id="work" className="section gallery" aria-labelledby="work-heading">
       <div className="frame">
         <SectionHeading id="work-heading" mark={sectionMarks.work}>
           {workPictures.heading}
         </SectionHeading>
-        <BnpPlate result={results?.bnp} onSight={onSight} />
-        <JoveenPlate result={results?.joveen} />
+        <BnpPlate />
+        <JoveenPlate />
         <OptegraPlate />
       </div>
     </section>

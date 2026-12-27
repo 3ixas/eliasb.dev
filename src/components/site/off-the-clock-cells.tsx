@@ -7,8 +7,8 @@ import { projects } from "@/content/projects";
 import { profile } from "@/content/site";
 import { nowMakingEntry, offTheClock as copy } from "@/content/stretch/off-the-clock";
 import { siteCopy } from "@/content/stretch/site-copy";
-import { asOfDate, pinStatus, type PinStatus } from "@/integrations/pin-rules";
-import type { GitHubSignal, HistorySignal, LatestRepositorySignal } from "@/integrations/types";
+import { pinStatus, type PinStatus } from "@/integrations/pin-rules";
+import type { GitHubSignal, LatestRepositorySignal } from "@/integrations/types";
 
 /*
  * Off the clock's cells (DESIGN.md "The homepage, in order" 6; D6, D7). Each takes its integration's signal as it is,
@@ -40,12 +40,6 @@ export function Out({ href }: { href: string }) {
       <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
     </>
   );
-}
-
-/** The oddity's date as written: "28 September 1924", or "Born 28 September 1852"; the year alone for the archive. */
-export function printedDate(event: HistorySignal["events"][number], day: ReturnType<typeof asOfDate> | null) {
-  const date = day ? `${day.long} ${event.year}` : String(event.year);
-  return event.kind === "birth" ? copy.curiosity.born(date) : date;
 }
 
 /** What I'm building now: its heading and live mark, then the project or repository, linked, and its line (S6). */

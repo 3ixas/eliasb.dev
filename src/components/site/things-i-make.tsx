@@ -1,7 +1,6 @@
 import { DotLine } from "@/components/parts/dot-line";
-import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType, CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -13,6 +12,7 @@ import { TagWall } from "@/components/site/tag-wall";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
+import { ZoomableImage } from "@/components/site/zoomable-image";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink } from "@/content/stretch/things-pictures";
@@ -136,13 +136,12 @@ export function FlowtimePlate(show: PlateShow) {
   );
 }
 
-/** One of the other projects' name, line and year as one link, marked ↗ when it leaves the site; `children` go first in it. */
-export function RowLink({ project: entry, children }: { project: Project; children?: ReactNode }) {
+/** One of the other projects' name, line and year as one link, marked ↗ when it leaves the site. */
+function RowLink({ project: entry }: { project: Project }) {
   const href = projectHref(entry);
   const external = !isInternalHref(href);
   return (
     <SiteLink href={href} className="row">
-      {children}
       <span className="row__name">{entry.name}</span>
       <span className="row__line">{rowLine(entry)}</span>
       <span className="row__meta">
@@ -161,19 +160,16 @@ export function RowLink({ project: entry, children }: { project: Project; childr
   );
 }
 
-type RowShow = { project: Project; at?: number };
-
-/** One of the other projects: a bordered paper strip with a 60 × 40 px thumbnail, name, line and year. */
-export function ProjectRow({ project: entry, at = 0 }: RowShow) {
+/** One of the other projects with its screenshot beside it, which a press opens large; the words are the link. */
+export function ProjectRow({ project: entry }: { project: Project }) {
   return (
-    <li style={order(at)}>
-      <RowLink project={entry}>
-        {entry.screenshot && (
-          <span className="row__thumb" aria-hidden="true">
-            <Image src={entry.screenshot.src} alt="" width={120} height={80} sizes="60px" />
-          </span>
-        )}
-      </RowLink>
+    <li className="pictured">
+      {entry.screenshot && (
+        <div className="pictured__shot">
+          <ZoomableImage {...entry.screenshot} sizes="(max-width: 720px) 112px, 144px" />
+        </div>
+      )}
+      <RowLink project={entry} />
     </li>
   );
 }
@@ -181,10 +177,10 @@ export function ProjectRow({ project: entry, at = 0 }: RowShow) {
 /**
  * Things I make (DESIGN.md "The homepage, in order" 4; Take D 5): its heading in the gallery's run, then Threshold,
  * Argus Risk and Flowtime as pictures, each doing what the product does with a drawn back behind its object; the other
- * projects as rows with a thumbnail, newest first; then the archive link with the true count. Styles are in things.css
+ * projects as rows, each with its screenshot, newest first; then the archive link with the true count. Styles are in things.css
  * and objects.css; the drawn backs load after the page is up (drawn.tsx).
  */
-export function ThingsIMake({ Row = ProjectRow }: { Row?: ComponentType<RowShow> }) {
+export function ThingsIMake() {
   const others = projectIndex(projects, featuredSlugs).slice(0, HOMEPAGE_INDEX_ROWS);
   return (
     <section id="things-i-make" className="section gallery things" aria-labelledby="things-i-make-heading">
@@ -197,8 +193,8 @@ export function ThingsIMake({ Row = ProjectRow }: { Row?: ComponentType<RowShow>
         <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />
         {others.length > 0 && (
           <ul className="rows things__rows" data-asm="0.55">
-            {others.map((entry, index) => (
-              <Row key={entry.slug} project={entry} at={index} />
+            {others.map((entry) => (
+              <ProjectRow key={entry.slug} project={entry} />
             ))}
           </ul>
         )}

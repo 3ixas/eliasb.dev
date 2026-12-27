@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ease, mix, monthOf, placeOf, shotAt } from "@/components/site/path-model";
+import { ease, monthOf, placeOf, shotAt } from "@/components/site/path-model";
 import { drawPath, layTracks, type Inks } from "@/components/site/path-scene";
+import { homeGlance } from "@/content/stretch/glance";
 import { pathCopy as copy, pathLines } from "@/content/stretch/path-copy";
 
 /** How long the line takes to be drawn, once, in ms. */
 const DRAWN_IN = 2600;
-/** Room for the line's round ends, in px. */
-const EDGE = 4;
 /** How far each name stands over the line, in px: upright, then wide. */
 const LIFTS = [
   [24, 34],
@@ -18,10 +17,10 @@ const LIFTS = [
 ] as const;
 
 /**
- * The path as one drawing (the calmer versions): Elias's working life to scale, whole on one screen. It is drawn once, as
+ * The path as one drawing (DESIGN.md "The path"): Elias's working life to scale, whole on one screen. It is drawn once, as
  * it is first seen, and is still from then on; with reduced motion it is there from the start.
  */
-export function PathLineDrawing() {
+function Drawing() {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,7 +28,7 @@ export function PathLineDrawing() {
     const canvas = element?.querySelector("canvas");
     const pen = canvas?.getContext("2d");
     if (!element || !canvas || !pen) return;
-    const marks = [...element.querySelectorAll<HTMLElement>(".path__mark")];
+    const marks = [...element.querySelectorAll<HTMLElement>(".line__mark")];
     const now = monthOf(Date.now());
     const tracks = layTracks(pathLines, now);
     let inks: Inks;
@@ -42,22 +41,11 @@ export function PathLineDrawing() {
         canvas.style.color = `var(${name})`;
         return getComputedStyle(canvas).color;
       };
-      inks = { page: ink("--page"), ink: ink("--ink"), soft: ink("--path-soft"), before: ink("--path-soft"), joveen: ink("--ink"), bank: ink("--path-green"), own: ink("--path-brown"), family: getComputedStyle(canvas).fontFamily };
+      inks = { page: ink("--page"), ink: ink("--ink"), before: ink("--path-soft"), joveen: ink("--ink"), bank: ink("--path-green"), own: ink("--path-brown"), family: getComputedStyle(canvas).fontFamily };
       canvas.style.color = "";
     };
-    /** The still drawing, drawn out to both edges of its box: the line starts and ends on the page's own margins. */
-    const laid = () => {
-      const whole = shotAt(1, { width: canvas.clientWidth, height: canvas.clientHeight }, now, true);
-      const from = whole.place(0, 0).x;
-      const stretch = (whole.W - 2 * EDGE) / (whole.place(now, 0).x - from);
-      const place: typeof whole.place = (x, y) => {
-        const at = whole.place(x, y);
-        return { ...at, x: EDGE + (at.x - from) * stretch };
-      };
-      return { ...whole, place, month: mix(0.5, now, ease(0, 1, drawn)) };
-    };
     const paint = () => {
-      const shot = laid();
+      const shot = shotAt({ width: canvas.clientWidth, height: canvas.clientHeight }, now, now * ease(0, 1, drawn));
       drawPath(pen, shot, tracks, inks);
       const starts = marks.map((_, k) => shot.place(copy.marks[k].at, placeOf(pathLines[k ? 1 : 0], copy.marks[k].at)));
       marks.forEach((mark, k) => {
@@ -122,11 +110,27 @@ export function PathLineDrawing() {
       <canvas role="img" aria-label={copy.description} />
       <div aria-hidden="true">
         {copy.marks.map(({ name }) => (
-          <span key={name} className="path__mark">
+          <span key={name} className="line__mark">
             {name}
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** The path on one screen, and under it how he came to it in three steps: what he does now, the opening over it says. */
+export function PathLine() {
+  return (
+    <div className="line frame">
+      <Drawing />
+      <ol className="line__steps">
+        {homeGlance.path.map(({ lead, text }) => (
+          <li key={lead}>
+            <b>{lead}</b> <span>{text}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

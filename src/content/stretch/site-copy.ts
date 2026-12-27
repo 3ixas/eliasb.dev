@@ -66,7 +66,7 @@ export const notFound = {
     work: "BNP Paribas, Joveen and Optegra",
     "things-i-make": "Threshold, Argus Risk, Flowtime and more",
     "how-i-work": "What I’m working towards",
-    "off-the-clock": "Training, a book, a film, this week in history",
+    "off-the-clock": "A run, a book, a film, my GitHub year",
     "say-hello": "The email, the résumé, GitHub and LinkedIn",
   },
 } as const;

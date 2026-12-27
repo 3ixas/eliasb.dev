@@ -1,0 +1,467 @@
+/*
+ * The homepage's own arrangement (docs/design/DESIGN.md "The homepage, in order"): every object whole, in one place each
+ * time, with room round it. It stands outside every layer, so it has the last word over the sheets the homepage shares
+ * with the archive. The objects keep their drawing: only their size, their room and their place change.
+ */
+
+[data-home] {
+  --section-gap: clamp(112px, 11vw, 160px);
+  --subject-gap: clamp(88px, 8vw, 120px);
+
+  /* One soft arrival, the same for each object, and only where the browser can play it without script. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(.gallery .plate__pic, .still, .line__steps) {
+        animation: comes-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
+  & .section-heading {
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+  /* The header's own height is part of it. */
+  & .opening {
+    min-height: min(80svh, 760px);
+    margin-top: -69px;
+    padding-top: 69px;
+  }
+  & .opening__text {
+    align-self: start;
+    margin-top: calc(17svh - 69px);
+  }
+  & .plate {
+    margin-block: 0 var(--subject-gap) !important;
+  }
+  & .gallery .plate:last-child,
+  & .things .plate--f {
+    margin-bottom: 0 !important;
+  }
+
+  & .things__rows {
+    margin-top: clamp(56px, 6vw, 88px);
+  }
+
+  /* The film is cut just past the light table's edge, and nothing trails across the page. */
+  & .gallery .lb__cord {
+    display: none;
+  }
+  & .gallery .lb__win {
+    width: calc(100% - var(--line) + 10px);
+  }
+  & .gallery .lb__win:has(.lb__tape) {
+    width: calc(100% - var(--line) + 60px);
+  }
+
+  /* ---- Off the clock: three things on one line, then the year ---- */
+  & #off-the-clock {
+    scroll-margin-top: 0;
+    padding-top: var(--section-gap);
+  }
+  & .scarf:not(.scarf--none) {
+    height: auto;
+  }
+  & .scarf__total {
+    margin-top: 6px;
+    font-size: 20px;
+  }
+  & .scarf__number {
+    display: inline;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  & .scarf__beside {
+    visibility: hidden;
+  }
+  /* The heading over it says it. */
+  & .scarf__over {
+    display: none;
+  }
+}
+
+@keyframes comes-in {
+  from {
+    opacity: 0.15;
+    translate: 0 18px;
+  }
+}
+
+@media (min-width: 1000px) {
+  [data-home] {
+    & .scarf__stage {
+      --b: min(17px, calc(100cqw / 76));
+      --top: var(--subject-gap);
+      --middle: calc(var(--subject-gap) + 13 * var(--b) + 56px);
+      position: relative;
+      height: calc(var(--subject-gap) + 23 * var(--b) + 96px);
+    }
+    & .scarf__ground {
+      left: calc(max(var(--gutter), (100cqw - var(--frame)) / 2) + 48px + 3.1 * var(--b));
+    }
+    & .scarf__making {
+      position: absolute;
+      top: var(--top);
+      right: 0;
+    }
+  }
+}
+@media (min-width: 721px) and (max-width: 999.98px) {
+  [data-home] .scarf__stage {
+    --b: 16px;
+  }
+}
+@media (max-width: 720px) {
+  [data-home] {
+    & .opening {
+      min-height: 0;
+      padding-bottom: 48px;
+    }
+    & .opening__text {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  :root[data-script] [data-home] #off-the-clock:not([data-scarf="none"]) {
+    /* The whole year in about one screen, down the left, and what is said of it down the right. */
+    & .scarf__stage {
+      --b: 12px;
+      --cloth: calc(48px + 7 * var(--b));
+      display: grid;
+      grid-template: auto 1fr auto auto / var(--cloth) minmax(0, 1fr);
+      column-gap: 32px;
+      padding: var(--subject-gap) var(--gutter) 0;
+    }
+    & .scarf__words {
+      grid-area: 1 / 2;
+      margin: 0;
+    }
+    /* Over the needle's end. */
+    & .scarf__making {
+      grid-area: 3 / 2;
+      margin: 0 0 calc(5 * var(--b));
+    }
+    & .scarf__number {
+      display: block;
+      margin-bottom: 4px;
+      font-size: clamp(46px, 14.4vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    & .scarf__ground {
+      grid-area: 1 / 1 / 4 / 2;
+      margin: calc(3.2 * var(--b)) 0 0 calc(48px + 3.5 * var(--b));
+    }
+    & .scarf__stage::after {
+      grid-area: 4 / 1;
+      height: calc(9 * var(--b));
+      content: "";
+    }
+    /* The day touched, or today, between the two: its number, what that counts, and its date. */
+    & .scarf__ground > .scarf__beside {
+      top: calc(16.5 * var(--b));
+      left: calc(3.5 * var(--b) + 32px);
+      height: auto;
+    }
+    & .scarf__day {
+      position: static;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      column-gap: 5px;
+      width: calc(100cqw - 2 * var(--gutter) - var(--cloth) - 32px);
+    }
+    & .scarf__swatch {
+      grid-row: 1 / 3;
+      width: 56px;
+      height: 56px;
+      margin: 0 6px 0 -6px;
+    }
+    & .scarf__date {
+      grid-column: 2 / -1;
+    }
+    & .scarf__count {
+      align-self: baseline;
+      padding-top: 5px;
+      font-size: 24px;
+    }
+    & .scarf__unit {
+      display: block;
+      align-self: baseline;
+      font: 400 14px/1.2 var(--sans);
+    }
+    & .scarf[data-drawn] .scarf__beside {
+      visibility: visible;
+    }
+  }
+}
+/* No room for its wool as well. */
+@media (max-width: 374.98px) {
+  :root[data-script] [data-home] #off-the-clock .scarf__day {
+    & > .scarf__swatch {
+      display: none;
+    }
+    & > .scarf__date.scarf__date {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* ======== Words at the left, the object at the right, the same way every time ======== */
+
+/* The one thing that is made as you scroll: the scarf, knitted while it goes by, and never undone. */
+[data-home] .scarf {
+  --keeps: 1;
+  --passes: 0.62;
+}
+/* Down a phone the needles reach over the words beside the cloth, so each of those comes in once they have gone by. */
+@media (max-width: 720px) {
+  [data-home] .scarf[data-drawn] :is(.scarf__words, .scarf__day, .scarf__making) {
+    transition: opacity 0.3s ease;
+
+    &:not([data-passed], :focus-within) {
+      opacity: 0;
+    }
+  }
+}
+
+@media (min-width: 1025px) {
+  /* The claim, the pass and the whole line are the first screen. */
+  [data-home] .opening {
+    min-height: min(60svh, 580px);
+  }
+  [data-home] .opening__text {
+    margin-top: calc(13svh - 69px);
+  }
+}
+
+/* London cut from paper: the hour's colours let down with the page's own, and each layer lying on the one behind. */
+body:has([data-home]) {
+  & .site-foot {
+    --paper-cut: light-dark(#f3f0e8, #1d1d1f);
+    --cut-far: color-mix(in oklab, var(--city-far), var(--paper-cut) 34%);
+    --cut-near: color-mix(in oklab, var(--city), var(--paper-cut) 12%);
+  }
+  & .site-foot__sky {
+    background: linear-gradient(
+      in oklab,
+      transparent,
+      color-mix(in oklab, var(--sky-high) 26%, transparent) 26%,
+      color-mix(in oklab, var(--sky-high) 52%, transparent) 62%,
+      color-mix(in oklab, var(--sky-low) 60%, transparent)
+    );
+  }
+  & .skyline {
+    overflow: visible;
+  }
+  & .skyline__far {
+    fill: var(--cut-far);
+    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.55)) drop-shadow(0 3px 5px rgb(20 30 50 / 0.28));
+  }
+  & .skyline__near {
+    fill: var(--cut-near);
+    stroke: var(--cut-near);
+    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.4)) drop-shadow(0 4px 6px rgb(20 30 50 / 0.36));
+  }
+  & .site-foot .site-foot__time.site-foot__time {
+    background: var(--cut-near);
+    box-shadow: 0 0 0 100vmax var(--cut-near);
+  }
+}
+
+/* The film lies on a lit table, so the light comes through its black. */
+[data-home] .gallery .lb__run {
+  opacity: 0.86;
+}
+
+/* What stands on the last shelf leans as it comes in, and rights itself as you scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-home] .still__thing {
+      --tips: -5deg;
+      animation: rights linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 52%;
+    }
+    [data-home] .still__thing[data-thing="ticket"] {
+      --tips: 7deg;
+    }
+    [data-home] .still__thing[data-thing="book"] {
+      --tips: 3deg;
+    }
+  }
+}
+@keyframes rights {
+  from {
+    rotate: var(--tips);
+  }
+}
+
+/* The rest of what he's made: each with its picture, which opens large. */
+[data-home] .pictured {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+  padding-block: 14px;
+
+  & .pictured__shot {
+    overflow: hidden;
+    border-radius: var(--r-small);
+    box-shadow: var(--raised);
+  }
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  & .row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) 5em;
+  }
+}
+@media (max-width: 720px) {
+  [data-home] .pictured {
+    grid-template-columns: min(112px, 27vw) minmax(0, 1fr);
+    column-gap: 18px;
+
+    & .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 0;
+    }
+    & .row__name {
+      grid-area: 1 / 1;
+    }
+    & .row__meta {
+      grid-area: 1 / 2;
+    }
+    & .row__line {
+      grid-area: 2 / 1 / 2 / -1;
+    }
+  }
+}
+
+@media (min-width: 1025px) {
+  [data-home] .gallery .plate {
+    align-items: center;
+
+    & .plate__text {
+      grid-column: 1 / 5;
+      grid-row: 1;
+      align-self: center;
+      padding: 0;
+    }
+    & .plate__pic {
+      grid-column: 6 / 12;
+      grid-row: 1;
+      align-self: center;
+      width: auto;
+      margin: 0 !important;
+    }
+  }
+  [data-home] .gallery :is(.plate__line, .plate__result) {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+  [data-home] .plate--a {
+    & .plate__text {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Two sentences, in the whole of their column. */
+    & .plate__result.plate__result {
+      max-width: none;
+      text-wrap: pretty;
+    }
+    & .plate__pic--bnp {
+      --sheet-w: 100%;
+    }
+  }
+  [data-home] .plate--d .plate__pic--threshold {
+    --u: 1.5px;
+    --stands-at: 14%;
+    --answers-at: 53%;
+    --answers-rest: center;
+
+    & .ja__type {
+      padding-inline: 6px;
+    }
+  }
+  [data-home] .plate--f .plate__pic--flowtime {
+    --u: 0.68px;
+    --stands-at: 23%;
+    --answers-at: 58%;
+    --answers-wide: 42%;
+  }
+}
+[data-home] :is(.plate--a .plate__pic--bnp, .plate--d .plate__pic--threshold, .plate--f .plate__pic--flowtime) {
+  --room: 0px;
+}
+@media (max-width: 1024px) {
+  [data-home] .gallery .plate .plate__pic {
+    width: min(68%, 460px);
+  }
+  [data-home] .plate--a .plate__pic--bnp {
+    --sheet-w: 100%;
+    margin-top: 0;
+  }
+  [data-home] .gallery .plate--c .plate__pic {
+    margin-block: 0 !important;
+  }
+  [data-home] .gallery .plate--b .plate__pic {
+    justify-self: start;
+  }
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  [data-home] .gallery .plate--d .plate__pic--threshold {
+    --u: 1.3px;
+    width: 100%;
+    margin: 0;
+  }
+  [data-home] .gallery .plate--f .plate__pic--flowtime {
+    --u: 0.6px;
+    --stands-at: 18%;
+    --answers-at: 52%;
+    --answers-wide: 44%;
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 720px) {
+  /* From one edge of the words to the other, with what each object reaches past itself. */
+  [data-home] .gallery .plate .plate__pic {
+    width: 88%;
+  }
+  [data-home] .gallery .plate--d .plate__pic--threshold {
+    --u: min(1.36px, 0.35vw);
+    --stands-at: calc(50 * var(--u));
+    width: auto;
+    margin: 0;
+  }
+  [data-home] .gallery .plate--f .plate__pic--flowtime {
+    --u: 0.42px;
+    --stands-at: 84px;
+    --below: 100px;
+    width: auto;
+    margin: 0;
+  }
+  /* The break it works out reads beside the dial, over the finger that sets it. */
+  [data-home] .plate--f .wa {
+    position: relative;
+  }
+  [data-home] .plate--f .wa__break {
+    position: absolute;
+    bottom: calc(100% + 20px + var(--stand) * 0.52);
+    left: max(56%, 172px);
+    width: min-content;
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.08;
+    translate: 0 50%;
+  }
+  [data-home] .plate--f .wa__break span {
+    white-space: nowrap;
+  }
+}

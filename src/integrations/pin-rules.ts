@@ -12,26 +12,21 @@ import type { SignalState } from "./types";
  */
 
 export type PinKey =
-  | "clipping"
   | "making"
   | "github"
-  | "training"
   | "reading"
   | "film";
 
 /**
  * Days before a pin's saved data counts as stale (approved by Elias,
  * 2 October 2026). null means the pin never goes stale: it is authored, live,
- * or already has its own windows and fallbacks. Training became an authored
- * plan on 3 October 2026, when Strava's API went subscriber-only.
+ * or already has its own windows and fallbacks.
  */
 export const staleAfterDays: Record<PinKey, number | null> = {
-  training: null,
   github: 3,
   reading: 60,
   film: 60,
   making: null,
-  clipping: null,
 };
 
 export type PinSource = {

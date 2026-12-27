@@ -2,7 +2,6 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { offTheClock } from "../src/content/stretch/off-the-clock";
 import { opening } from "../src/content/stretch/opening";
-import { pathCopy } from "../src/content/stretch/path-copy";
 import { siteCopy, thingsIMake } from "../src/content/stretch/site-copy";
 import { work } from "../src/content/stretch/work";
 import { renderedContrast } from "./support/rendered-contrast";
@@ -23,7 +22,7 @@ test.describe("Homepage shell", () => {
     expect(await main.locator("> section").evaluateAll((all) => all.map((section) => section.id))).toEqual(sections.map(({ id }) => id));
     await expect(main.locator("> section#how-i-work")).toHaveAttribute("aria-labelledby", "headed-heading");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(opening.headline);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText([pathCopy.now.heading, ...sections.map(({ heading }) => heading)]);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections.map(({ heading }) => heading));
   });
 
   // No homepage section has a subheading (the Take D deck): each opens with its title alone.

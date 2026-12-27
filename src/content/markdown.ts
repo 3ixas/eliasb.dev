@@ -12,7 +12,7 @@ import { work } from "./stretch/work.ts";
  * The site as Markdown, for people and agents who would rather read text than a page: `/index.md` is the homepage, and
  * `/llms.txt` is the short index that points at it and the pages under it (the llms.txt convention, https://llmstxt.org).
  * Both are built from the same typed content the pages are, so they cannot drift from them. Only what is authored goes in:
- * the live signals (the GitHub year, the book, the film, the history row, Now making) are on the page, which says where
+ * the live signals (the GitHub year, the book, the film, Now making) are on the page, which says where
  * they come from.
  */
 export const siteUrl = "https://www.eliasb.dev";
@@ -39,7 +39,6 @@ export function homepageMarkdown(): string {
       return `- ${name} (${project.year}): ${project.outcome}`;
     });
   const habitLines = habits.map(({ habit, proof }, index) => `${index + 1}. **${habit}** ${proof}`);
-  const week = offTheClock.training.days.map(({ long, session }) => `- ${long}: ${session}`);
 
   return [
     `# ${siteName}`,
@@ -75,11 +74,7 @@ export function homepageMarkdown(): string {
     "",
     `## ${offTheClock.heading}`,
     "",
-    "My usual training week:",
-    "",
-    ...week,
-    "",
-    `The page also shows what I’m reading, the last film I watched, an odd fact from this week in history, what I’m building now and my GitHub year, live from ${offTheClock.reading.sourceName}, ${offTheClock.watched.sourceName}, ${offTheClock.curiosity.sourceName} and GitHub.`,
+    `The page shows what I’m reading, the last film I watched, what I’m building now and my GitHub year, live from ${offTheClock.reading.sourceName}, ${offTheClock.watched.sourceName} and GitHub.`,
     "",
     "## Say hello",
     "",

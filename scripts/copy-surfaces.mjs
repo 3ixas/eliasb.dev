@@ -51,7 +51,7 @@ const rowed = projectIndex(projects, featuredSlugs).slice(0, HOMEPAGE_INDEX_ROWS
 const link = thresholdLinkParts(thresholdStart);
 const session = thingsPictures.flowtime.session;
 const { headed } = work;
-const { training, reading, watched, curiosity, nowMaking, github } = offTheClock;
+const { training, reading, watched, nowMaking, github } = offTheClock;
 const watchedOn = filmLine({ short: "{9 Oct}", long: "{9 October}" }, 3, watched.label);
 // /index.md and llms.txt as a machine reads them: llms.txt's own lines, and the lines /index.md has that the page does not.
 const lines = (text) => text.split("\n").filter(Boolean);
@@ -226,29 +226,23 @@ export const copySurfaces = {
     },
     files: [
       "src/components/site/where-im-headed.tsx",
-      "src/components/site/headed-scene.tsx",
     ],
   },
-  // Take D 6: the running photo and the week, the book and the film, this week in history and the GitHub year. The
-  // days are held word for word by the Training week table (verify-copy.mjs).
+  // The running photo, the book, the film and the GitHub year.
   "Off the clock": {
     on: true,
     modules: {
       heading: offTheClock.heading,
-      training: { title: training.title, week: training.week, photoCaption: training.photoCaption, alt: training.photo.alt },
-      labels: [reading.label, reading.fallback, watched.label, watched.fallback, curiosity.label, curiosity.fallback, nowMaking.label, github.heading, github.sourceName],
+      training: { photoCaption: training.photoCaption, alt: training.photo.alt },
+      labels: [reading.label, reading.fallback, watched.label, watched.fallback, nowMaking.label, github.heading, github.sourceName],
     },
     built: [
-      training.dayTitle("{Wednesday}"),
       reading.coverAlt("{title}", "{author}"),
       watched.posterAlt("{title}", "{year}"),
       watched.posterAlt("{title}", null),
       watchedOn.shown.replaceAll("\u00a0", " "),
       watchedOn.spoken,
       ...[reading.sourceName, watched.sourceName, github.sourceName].map((source) => offTheClock.fromAsOf(source, "{2 Nov}")),
-      curiosity.born("{28 September 1852}"),
-      curiosity.nextFact("{28 September 1924}"),
-      `${offTheClock.live(curiosity.sourceName)} · ${curiosity.imageCredit} {creator} · {licence}`,
       offTheClock.live(nowMaking.sourceName),
       github.contributions("{1,221}"),
       github.name("{1,221}"),
