@@ -151,3 +151,16 @@ The phone is confirmed. The band split the judges and is withdrawn. Both found t
 **Where it stands**: calm is met on Codex's scores (9.1 and up) and just short on Gemini's (8.3 to 8.7); memorable is met; `best` is 8.7 to 9.1 against a target of 9.3. The last three laptop layouts tried were withdrawn, so layout has stopped paying. What both now ask for is evidence: the opening's five short columns made three beats, and (Codex, both times) one specific thing he personally changed for each job, with its consequence.
 
 Allowance spent: 14 of 14 judge sessions.
+
+### Round 6: what he does at BNP Paribas, in his words
+
+Elias, 27 December: "what is more impressive is the work I'm doing with pricers, generating pricers into the new framework and integrating them". He chose "I generate pricers, the code that works out what a trade is worth, and integrate them into a new framework. One took a couple of days instead of about two weeks." The same morning, on the phone's scarf: "much better". He added four judge sessions.
+
+| best | the old line | the pricer line |
+| --- | --- | --- |
+| Codex, phone / laptop | 8.8 / 9.0 | 8.7 / 8.9 |
+| Gemini, phone / laptop | 8.5 / 8.7 | 8.6 / 8.8 |
+
+**The judges split, within a tenth.** Both say it tells more about him (up 0.3 to 0.4) and both want it at half the length, without "pricers" being explained mid-sentence. It stays on the preview, as his choice, while a shorter one is put to him. Both ask again for the five short columns under the path to be cut to three.
+
+Allowance spent: 16 of 18 judge sessions.
