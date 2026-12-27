@@ -8,7 +8,8 @@ test.describe("Homepage sign-off", () => {
   test("the page fits the length budget", async ({ page }) => {
     const width = page.viewportSize()!.width;
     test.skip(!(width in heightBudget), "The budget is set at 1440 × 900 and 390 × 844");
-    await page.goto("/");
+    // With every feed answering, as a visitor sees it: "/" is shorter wherever a feed can't be reached.
+    await page.goto("/fixtures/home");
     await expect(page.locator("#main-content > section")).toHaveCount(6);
     const budget = heightBudget[width as keyof typeof heightBudget];
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(budget);

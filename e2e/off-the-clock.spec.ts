@@ -87,6 +87,13 @@ test.describe("Off the clock: the book and the film", () => {
     await expect(book.getByRole("img", { name: reading.coverAlt("Dark Age", "Pierce Brown") })).toHaveCount(1);
   });
 
+  test("the book's and the film's words have room to be read as lines", async ({ page }) => {
+    await still(page);
+    for (const thing of ["book", "ticket"] as const) {
+      await expect.poll(async () => (await item(page, thing).locator(".still__words").boundingBox())!.width, { message: thing }).toBeGreaterThan(160);
+    }
+  });
+
   test("the film's line is the date it was watched, with its stars, and is heard in full", async ({ page }) => {
     await still(page, "film-long");
     const label = item(page, "ticket").locator(".still__quiet");

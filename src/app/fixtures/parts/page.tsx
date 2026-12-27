@@ -82,7 +82,8 @@ export default async function PartsFixtures() {
 
         <section className="section" aria-labelledby="rows">
           <h2 id="rows">Rows</h2>
-          <div data-shot="rows" style={{ marginTop: 32, padding: 16, background: "var(--page)" }}>
+          {/* The odd part of a pixel stands the rows where they stood when they were pictured, so the space above them can change and their edges still fall the same. */}
+          <div data-shot="rows" style={{ marginTop: 32.65625, padding: 16, background: "var(--page)" }}>
             <ul className="rows">
               {others.map((project) => (
                 <li key={project.slug}>
