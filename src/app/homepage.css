@@ -239,10 +239,6 @@
     width: 100%;
     height: auto;
   }
-  /* The thumbnail alone: the larger view, in the same frame, keeps its own light. */
-  & .zoom > img {
-    filter: var(--screenshot);
-  }
   & .row {
     grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) 5em;
   }

@@ -350,7 +350,7 @@ test.describe("White paper in the dark", () => {
   test("a screenshot is dimmed in the page and not in its larger view", async ({ page }) => {
     await page.goto("/fixtures/home");
     const thumbnail = page.locator(".pictured .zoom").first();
-    await expect(thumbnail.locator("img")).toHaveCSS("filter", "brightness(0.93)");
+    await expect(thumbnail.locator("> img")).toHaveCSS("filter", "brightness(0.93)");
     await expect(async () => {
       await thumbnail.click();
       await expect(page.locator(".zoom__dialog[open] .zoom__img")).toHaveCSS("filter", "none", { timeout: 2000 });
