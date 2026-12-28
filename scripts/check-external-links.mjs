@@ -23,7 +23,8 @@ export const BOT_HOSTILE_HOSTS = [
   'twitter.com',
 ];
 
-const SITE_HOSTS = ['eliasb.dev'];
+// Exact hosts: a product on a subdomain, such as flowtime.eliasb.dev, is its own site and is checked like any other.
+const SITE_HOSTS = ['eliasb.dev', 'www.eliasb.dev'];
 const USER_AGENT = 'eliasb.dev-link-check/1.0 (+https://github.com/3ixas/eliasb.dev)';
 const TIMEOUT_MS = 15_000;
 const CONCURRENCY = 4;
@@ -35,7 +36,7 @@ export const isBotHostile = (url) => {
   return BOT_HOSTILE_HOSTS.some((domain) => hostMatches(hostname, domain));
 };
 
-const isSiteHost = (host) => SITE_HOSTS.some((domain) => hostMatches(host, domain));
+const isSiteHost = (host) => SITE_HOSTS.includes(host);
 
 const decodeEntities = (text) =>
   text
