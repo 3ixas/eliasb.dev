@@ -463,6 +463,12 @@
     height: 2px;
     background: #b4703a;
   }
+  @media (forced-colors: active) {
+    [data-case-study] .case-seg button[aria-pressed="true"]::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
 
   /* ---- On paper: the spec's line on a sheet lying on the ground, two punched holes ---- */
 

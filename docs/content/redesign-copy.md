@@ -203,7 +203,7 @@ From the Take D deck ("Off the clock"): the running photo, the book and the film
 | Heading | Shown | Off the clock |
 | Training photo, caption and description | Shown · Description | Out on a run, central London. · Elias mid-run on a rainy street in central London |
 | Now reading, its cover, and between books | Shown · Description | Now reading · Cover of {title} by {author} · Between books. |
-| Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October}, rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
+| Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October} · Rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
 | Saved data gone stale | Shown | From Goodreads, as of {2 Nov} · From Letterboxd, as of {2 Nov} · From GitHub, as of {2 Nov} |
 | Now making | Shown | What I’m building now · Live from GitHub |
 | GitHub year, its count, its name (S6), and its link when GitHub has nothing | Shown · Name | GitHub, the past year · {1,221} contributions in the past year · GitHub contributions over the past year: {1,221}. · GitHub |

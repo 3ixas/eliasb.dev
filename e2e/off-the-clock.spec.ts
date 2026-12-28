@@ -99,8 +99,9 @@ test.describe("Off the clock: the book and the film", () => {
     const label = item(page, "ticket").locator(".still__quiet");
     // The date never splits.
     await expect(label.locator("[aria-hidden]")).toHaveText("Last watched 14\u00a0Sep");
-    await expect(item(page, "ticket").locator(".still__line")).toHaveText("★★★½");
-    await expect(label.locator(".sr-only")).toHaveText("Last watched 14 September, rated 3.5 out of 5");
+    await expect(item(page, "ticket").locator(".still__line [aria-hidden]")).toHaveText("★★★½");
+    await expect(item(page, "ticket").locator(".still__line .sr-only")).toHaveText("Rated 3.5 out of 5");
+    await expect(label.locator(".sr-only")).toHaveText("Last watched 14 September");
     await expect(item(page, "ticket").getByRole("link")).toHaveAccessibleName(/opens Letterboxd in a new tab/);
   });
 

@@ -237,10 +237,17 @@ for (const route of ["/work/bnp-paribas", "/things-i-make/threshold", "/things-i
 test("the second lines of the path's steps, and the titles off the clock, each share a line", async ({ page }) => {
   test.skip(page.viewportSize()!.width === 390, "One under another on a phone");
   await atRest(page, "/fixtures/home");
-  for (const siblings of [".line__steps span", ".still .still__named"]) {
+  // A title long enough to wrap, so the grid holds the lines and not luck.
+  await page.locator("[data-item='book'] .still__link").evaluate((link) => link.prepend("The longest title on the whole shelf, by some way: "));
+  for (const siblings of [".line__steps span", ".still .still__named", ".still .still__line"]) {
     const lines = page.locator(siblings);
     await expect.poll(() => lines.count()).toBeGreaterThan(1);
-    await expect.poll(() => lines.evaluateAll((all) => new Set(all.map((each) => Math.round(each.getBoundingClientRect().top))).size), { message: siblings }).toBe(1);
+    const spread = () =>
+      lines.evaluateAll((all) => {
+        const tops = all.map((each) => each.getBoundingClientRect().top);
+        return Math.max(...tops) - Math.min(...tops);
+      });
+    await expect.poll(spread, { message: siblings }).toBeLessThanOrEqual(1);
   }
 });
 
@@ -267,15 +274,17 @@ for (const route of rolePages) {
 
 test("no stroke takes its colour from a gradient its own box is too flat to hold", async ({ page }) => {
   await atRest(page, "/things-i-make/argus-risk");
-  const lost = () =>
-    page.locator("main svg path, main svg line").evaluateAll((all) =>
-      (all as SVGGraphicsElement[])
-        .filter((shape) => {
-          const id = getComputedStyle(shape).stroke.match(/#([^")]+)/)?.[1];
-          const box = shape.getBBox();
-          return id && shape.ownerSVGElement!.getBoundingClientRect().width > 0 && (box.width === 0 || box.height === 0) && document.getElementById(id)?.getAttribute("gradientUnits") !== "userSpaceOnUse";
-        })
-        .map((shape) => shape.getAttribute("d")),
-    );
-  await expect.poll(lost).toEqual([]);
+  const strokes = () =>
+    page.locator("main svg path, main svg line").evaluateAll((all) => {
+      const drawn = (all as SVGGraphicsElement[]).flatMap((shape) => {
+        const gradient = document.getElementById(getComputedStyle(shape).stroke.match(/#([^")]+)/)?.[1] ?? "");
+        return gradient && shape.ownerSVGElement!.getBoundingClientRect().width > 0 ? [{ shape, gradient }] : [];
+      });
+      const lost = drawn.filter(({ shape, gradient }) => {
+        const { width, height } = shape.getBBox();
+        return (width === 0 || height === 0) && gradient.getAttribute("gradientUnits") !== "userSpaceOnUse";
+      });
+      return { drawn: drawn.length > 0, lost: lost.map(({ shape }) => shape.getAttribute("d")) };
+    });
+  await expect.poll(strokes).toEqual({ drawn: true, lost: [] });
 });
