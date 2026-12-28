@@ -98,7 +98,7 @@ The block that holds one employer or project on the homepage and the archive, an
 4. **Work**: BNP Paribas, Joveen and Optegra, the words at the left and the object at the right of each.
 5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows, newest first, each with its picture, which opens large; then the archive link with the true count.
 6. **Where I'm headed**: one line, then the three things he is working towards in a row. It says what he wants to get better at, and never what he has done, which the path has told. Its anchor stays `#how-i-work`.
-7. **Off the clock**: the running photo (it opens larger), the book and the film, side by side. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now; it is knitted as it is scrolled to, and stays knitted. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
+7. **Off the clock**: the running photo (it opens larger), the book and the film, side by side. From 1025 px each stands beside its words, the film on the edge of what he is building now and the book halfway between its neighbours, so no column is left empty; narrower, the words come under. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now; it is knitted as it is scrolled to, and stays knitted. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
 8. **Say hello**, with the **visitor's pass** beside it: printed as the Staff pass is, with which visitor this is where the counter answers. London closes the page.
 
 Anchors stay `#work`, `#things-i-make`, `#how-i-work`, `#off-the-clock` and `#say-hello`; each employer in Work keeps its slug as its id.
@@ -193,7 +193,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 | Run again and New event | On the left edge of their object, 32 px under what it shows. | side: `page-craft.spec.ts`; distance: by eye |
 | A project's object | The same jar, tags and timer wherever the project is shown. The Résumé's are stills of them (`public/work/objects`, `pnpm share:assets`), taken again when an object changes | by eye |
 | The next page's panel | One flat colour, no gradient, its line and its name on one centre line | `page-craft.spec.ts` |
-| Siblings side by side (the path's steps, the things off the clock) | The same parts in the same order, and each part on its neighbours' line, however many lines the one over it takes | `page-craft.spec.ts` |
+| Siblings side by side (the path's steps, the things off the clock) | The same parts in the same order, and each part on its neighbours' line, however many lines the one over it takes; off the clock from 1025 px the words end on one line instead, so a long title grows upwards | `page-craft.spec.ts` |
 | A chapter's text | One ink, the muted one, round its leads and finds | `page-craft.spec.ts` |
 | The property types | One look, wherever they are chosen: 16 px, the chosen one heavier over a 2 px line | by eye |
 | Months | Three letters ("Jun 2023") | `verify:path` |
