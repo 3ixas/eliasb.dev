@@ -88,9 +88,9 @@ test.describe("Off the clock: the book and the film", () => {
   });
 
   test("the book's and the film's words have room to be read as lines", async ({ page }) => {
-    // A title that fills its lines: a short one's words are only as wide as it is.
-    await still(page, "book-long");
-    for (const thing of ["book", "ticket"] as const) {
+    // Titles that fill their lines: a short one's words are only as wide as it is.
+    for (const [thing, long] of [["book", "book-long"], ["ticket", "film-long"]] as const) {
+      await still(page, long);
       await expect.poll(async () => (await item(page, thing).locator(".still__words").boundingBox())!.width, { message: thing }).toBeGreaterThan(160);
     }
   });
