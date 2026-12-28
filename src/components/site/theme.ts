@@ -19,7 +19,7 @@ export type ThemePreference = Theme | "system";
 export const THEME_STORAGE_KEY = "elias-theme";
 
 /** The page background in each theme: `--page`. */
-export const TOOLBAR_COLOUR: Record<Theme, string> = { light: "#f7f7f5", dark: "#0d0d0f" };
+export const TOOLBAR_COLOUR: Record<Theme, string> = { light: "#f7f7f5", dark: "#0c0f17" };
 
 /**
  * Sets the browser's toolbar colour to the page's. The boot script in the root

@@ -33,7 +33,7 @@
 
   /* "both CPU and GPU": the same tests land on each, and each word goes green. */
   .essay .runs {
-    --ok: light-dark(#00764a, #3ecf8e);
+    --ok: light-dark(#00764a, #56c596);
   }
   .essay .runs__p {
     position: relative;

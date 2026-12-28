@@ -10,7 +10,7 @@
     margin-top: var(--section-gap);
     padding-block: 0;
     border-top: 0;
-    background: light-dark(#ecebe6, #17171a);
+    background: light-dark(#ecebe6, #131824);
   }
   body .say-hello__inner {
     display: flex;

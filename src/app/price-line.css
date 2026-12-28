@@ -6,7 +6,7 @@
 @layer calm {
   .essay__prose--line {
     /* The bank's green, as on the homepage's path. */
-    --line: light-dark(#008152, #3ecf8e);
+    --line: light-dark(#008152, #56c596);
   }
   .essay__along {
     position: relative;

@@ -30,7 +30,7 @@
   /* ======== The desk ======== */
 
   .resume__desk {
-    --sheet-edge: light-dark(#84837e, #ffffff);
+    --sheet-edge: light-dark(#84837e, var(--stock));
     position: relative;
     scroll-margin-top: 80px;
   }
@@ -136,7 +136,7 @@
   /* ======== The sheet ======== */
 
   .resume__sheet {
-    --sheet-paper: #ffffff;
+    --sheet-paper: var(--stock);
     --sheet-ink: #141416;
     --sheet-muted: #57564f;
     --sheet-rule: #dcd9d1;
@@ -146,9 +146,7 @@
     --sheet-focus: #2443d6;
     /* The rail under the knots, where each subject's object sits. */
     --rail: 110px;
-    /* The pass prints on light stock here, and its slot shows the sheet. */
-    --stock: #ffffff;
-    --stock-end: #f5f4f0;
+    /* The slot of the pass printed here shows the sheet. */
     --shadow: rgb(30 28 22 / 0.3);
     --page: var(--sheet-paper);
     position: relative;
@@ -924,6 +922,12 @@
   }
 
   @media print {
+    /* Printed from the dark theme, the paper is the printer's own white. */
+    .resume__sheet {
+      --stock: #ffffff;
+      --stock-end: #f5f4f0;
+    }
+
     html:has([data-resume]),
     html:has([data-resume]) body,
     [data-resume] {

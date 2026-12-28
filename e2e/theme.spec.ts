@@ -72,14 +72,14 @@ test.describe("Lights and theme", () => {
       await page.goto("/");
       const paint = await page.evaluate(() => (window as unknown as { firstPaint: { scheme: string; background: string; toolbar: string[] } }).firstPaint);
       expect(paint.scheme).toBe(chosen);
-      expect(paint.background).toBe(chosen === "dark" ? "rgb(13, 13, 15)" : "rgb(247, 247, 245)");
+      expect(paint.background).toBe(chosen === "dark" ? "rgb(12, 15, 23)" : "rgb(247, 247, 245)");
       // The toolbar colour is the page's, before the first paint.
       expect(paint.toolbar.length).toBeGreaterThan(0);
-      for (const colour of paint.toolbar) expect(colour).toBe(chosen === "dark" ? "#0d0d0f" : "#f7f7f5");
+      for (const colour of paint.toolbar) expect(colour).toBe(chosen === "dark" ? "#0c0f17" : "#f7f7f5");
     });
   }
 
-  for (const [device, expected, background] of [["dark", 1, "rgb(13, 13, 15)"], ["light", 0, "rgb(247, 247, 245)"]] as const) {
+  for (const [device, expected, background] of [["dark", 1, "rgb(12, 15, 23)"], ["light", 0, "rgb(247, 247, 245)"]] as const) {
     test(`with script off, a ${device} device still gets the ${device} page`, async ({ browser }) => {
       const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: device });
       const page = await context.newPage();
@@ -118,11 +118,11 @@ test.describe("Lights and theme", () => {
     await page.goto("/");
     const follows = async (label: string, theme: "light" | "dark") => {
       await expect(page.locator("html")).not.toHaveAttribute("data-theme-changing", "");
-      const background = theme === "dark" ? "#0d0d0f" : "#f7f7f5";
+      const background = theme === "dark" ? "#0c0f17" : "#f7f7f5";
       // WebKit may resolve a registered colour on the next rendering frame
       // after the timer clears. Wait for the palette's actual target as well.
       await expect.poll(() => token(page, "--page"), { message: label }).toBe(background);
-      await expect(page.locator("body")).toHaveCSS("background-color", theme === "dark" ? "rgb(13, 13, 15)" : "rgb(247, 247, 245)");
+      await expect(page.locator("body")).toHaveCSS("background-color", theme === "dark" ? "rgb(12, 15, 23)" : "rgb(247, 247, 245)");
       const colours = await toolbar(page);
       expect(colours.length, label).toBeGreaterThan(0);
       for (const colour of colours) expect(colour, label).toBe(background);
@@ -237,7 +237,7 @@ test.describe("Lights and theme", () => {
   test("with reduced motion both theme changes are instant", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
     await page.goto("/");
-    for (const target of ["rgb(13, 13, 15)", "rgb(247, 247, 245)"]) {
+    for (const target of ["rgb(12, 15, 23)", "rgb(247, 247, 245)"]) {
       const during = await page.evaluate(() => {
         document.querySelector<HTMLButtonElement>("[data-eclipse]")!.click();
         return {
@@ -258,7 +258,7 @@ test.describe("Lights and theme", () => {
     await page.goto("/");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     // The page's text is the shell's ink (tokens.css), which everything that does not set its own colour inherits.
-    for (const target of ["rgb(240, 239, 235)", "rgb(20, 20, 22)"]) {
+    for (const target of ["rgb(232, 231, 227)", "rgb(20, 20, 22)"]) {
       const samples = await page.evaluate(async () => {
         document.querySelector<HTMLButtonElement>("[data-eclipse]")!.click();
         // Sample fixed animation times so a busy runner cannot miss the
@@ -291,7 +291,7 @@ test.describe("Lights and theme", () => {
     await page.goto("/");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     for (const [pressed, target] of [
-      ["false", { page: "rgb(13, 13, 15)", band: "rgb(20, 21, 26)", ink: "rgb(240, 239, 235)" }],
+      ["false", { page: "rgb(12, 15, 23)", band: "rgb(19, 24, 36)", ink: "rgb(232, 231, 227)" }],
       ["true", { page: "rgb(247, 247, 245)", band: "rgb(228, 225, 218)", ink: "rgb(20, 20, 22)" }],
     ] as const) {
       // aria-pressed appears only once the Eclipse has hydrated, so the click below reaches its handler.
@@ -331,5 +331,29 @@ test.describe("Lights and theme", () => {
         )
         .toEqual(target);
     }
+  });
+});
+
+// White paper and white-ground screenshots are printed on the pass's stock in the dark, a little under white; the Résumé
+// still prints on the printer's own white, and a screenshot's larger view keeps its own light (DESIGN.md "The dark page").
+test.describe("White paper in the dark", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("the Résumé's sheet is the stock on screen and white in print", async ({ page }) => {
+    await page.goto("/resume");
+    const sheet = page.locator(".resume__sheet");
+    await expect(sheet).toHaveCSS("background-color", "rgb(238, 237, 232)");
+    await page.emulateMedia({ media: "print" });
+    await expect(sheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  });
+
+  test("a screenshot is dimmed in the page and not in its larger view", async ({ page }) => {
+    await page.goto("/fixtures/home");
+    const thumbnail = page.locator(".pictured .zoom").first();
+    await expect(thumbnail.locator("img")).toHaveCSS("filter", "brightness(0.93)");
+    await expect(async () => {
+      await thumbnail.click();
+      await expect(page.locator(".zoom__dialog[open] .zoom__img")).toHaveCSS("filter", "none", { timeout: 2000 });
+    }).toPass();
   });
 });

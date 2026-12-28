@@ -5,7 +5,7 @@
 
 @layer calm {
   .line {
-    --path-green: light-dark(#008152, #3ecf8e);
+    --path-green: light-dark(#008152, #56c596);
     --path-brown: light-dark(#a05a26, #dfa068);
     --path-soft: light-dark(#5c5d5f, #a3a39f);
     display: grid;
