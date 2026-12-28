@@ -216,3 +216,66 @@ test("Threshold's choices start on the edge of what they choose for", async ({ p
   expect(gaps.length).toBeGreaterThan(0);
   expect(gaps.filter((gap) => gap > 1)).toEqual([]);
 });
+
+/* The review of 28 December 2026: siblings that did not share a line, one text in two inks, and a drawing that never drew. */
+
+for (const route of ["/work/bnp-paribas", "/things-i-make/threshold", "/things-i-make/flowtime"]) {
+  test(`${route}'s next panel is flat, its two sides on one centre line`, async ({ page }) => {
+    await page.goto(route);
+    const panel = page.locator(".next-panel");
+    await expect(panel).toHaveCSS("background-image", "none");
+    test.skip(page.viewportSize()!.width === 390, "One over the other on a phone");
+    const apart = () =>
+      panel.evaluate((element) => {
+        const [line, name] = [...element.children].map((side) => side.getBoundingClientRect());
+        return Math.abs(line.top + line.height / 2 - (name.top + name.height / 2));
+      });
+    await expect.poll(apart).toBeLessThanOrEqual(1);
+  });
+}
+
+test("the second lines of the path's steps, and the titles off the clock, each share a line", async ({ page }) => {
+  test.skip(page.viewportSize()!.width === 390, "One under another on a phone");
+  await atRest(page, "/fixtures/home");
+  for (const siblings of [".line__steps span", ".still .still__named"]) {
+    const lines = page.locator(siblings);
+    await expect.poll(() => lines.count()).toBeGreaterThan(1);
+    await expect.poll(() => lines.evaluateAll((all) => new Set(all.map((each) => Math.round(each.getBoundingClientRect().top))).size), { message: siblings }).toBe(1);
+  }
+});
+
+for (const route of rolePages) {
+  test(`${route}'s chapters are read in one ink`, async ({ page }) => {
+    await atRest(page, route);
+    const inks = () =>
+      page.locator(".essay__prose .essay__words:visible").evaluateAll((all) => {
+        const found = new Set<string>();
+        for (const words of all) {
+          const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
+          while (walk.nextNode()) {
+            const parent = walk.currentNode.parentElement!;
+            // What stands out on purpose, a lead or a find, is in the ink.
+            if (!walk.currentNode.textContent!.trim() || parent.closest("b, strong, h2, h3, .essay__lead, .runs, .skip, .sf, .ph, .sr-only, figure, button, a")) continue;
+            found.add(getComputedStyle(parent).color);
+          }
+        }
+        return [...found];
+      });
+    await expect.poll(async () => (await inks()).length).toBe(1);
+  });
+}
+
+test("no stroke takes its colour from a gradient its own box is too flat to hold", async ({ page }) => {
+  await atRest(page, "/things-i-make/argus-risk");
+  const lost = () =>
+    page.locator("main svg path, main svg line").evaluateAll((all) =>
+      (all as SVGGraphicsElement[])
+        .filter((shape) => {
+          const id = getComputedStyle(shape).stroke.match(/#([^")]+)/)?.[1];
+          const box = shape.getBBox();
+          return id && shape.ownerSVGElement!.getBoundingClientRect().width > 0 && (box.width === 0 || box.height === 0) && document.getElementById(id)?.getAttribute("gradientUnits") !== "userSpaceOnUse";
+        })
+        .map((shape) => shape.getAttribute("d")),
+    );
+  await expect.poll(lost).toEqual([]);
+});

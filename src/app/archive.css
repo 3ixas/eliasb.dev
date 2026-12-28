@@ -1005,13 +1005,13 @@
       display: none;
     }
   }
-  /* Each project's name, line and link at the homepage's steps; one gap between projects, not two. */
+  /* Each project's name, line and link at the homepage's steps; one gap between projects, the site's own between subjects. */
   [data-work-archive] .tl .plate {
     margin-bottom: 0;
   }
   [data-work-archive] .tl .entry,
   [data-work-archive] .yr__row {
-    margin-bottom: var(--inside-gap);
+    margin-bottom: var(--subject-gap);
   }
   [data-work-archive] .tl .yr > :last-child,
   [data-work-archive] .tl .yr > .yr__row:last-child > :last-child {
@@ -1048,7 +1048,7 @@
       padding-top: 40px;
     }
     [data-work-archive] .yr + .yr {
-      padding-top: var(--inside-gap);
+      padding-top: var(--subject-gap);
     }
   }
   /* Say hello a section gap below the last project, as on the homepage. */

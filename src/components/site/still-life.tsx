@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { DotLine } from "@/components/parts/dot-line";
 import { CinemaTicket } from "@/components/site/cinema-ticket";
 import { Out, Stale } from "@/components/site/off-the-clock-cells";
 import { Paperback } from "@/components/site/paperback";
@@ -20,7 +19,7 @@ import type { FilmSignal, ReadingSignal } from "@/integrations/types";
 /** A title this long is set smaller. */
 const LONG = 44;
 /** The words under a thing: what it is, its name, linked, and a line. */
-function Words({ label, name, href, line, stale }: { label: ReactNode; name: string; href?: string; line?: string; stale?: ReactNode }) {
+function Words({ label, name, href, line, stale }: { label: ReactNode; name: string; href?: string; line?: ReactNode; stale?: ReactNode }) {
   return (
     <>
       <p className="still__quiet">{label}</p>
@@ -82,7 +81,7 @@ export function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
           label={
             watched ? (
               <>
-                <span aria-hidden="true"><DotLine facts={watched.shown} /></span>
+                <span aria-hidden="true">{watched.dated ?? label}</span>
                 <span className="sr-only">{watched.spoken}</span>
               </>
             ) : (
@@ -91,6 +90,7 @@ export function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
           }
           name={film.title}
           href={film.href}
+          line={watched?.stars && <span aria-hidden="true">{watched.stars}</span>}
           stale={<Stale source={sourceName} status={pinStatus("film", signal, now)} />}
         />
       }

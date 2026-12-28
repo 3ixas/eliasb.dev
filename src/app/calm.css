@@ -92,7 +92,8 @@
       .under *,
       .scarf *,
       .guest *,
-      [data-picture] *
+      [data-picture] *,
+      .essay__words *
     ) {
     color: var(--prose);
   }

@@ -4,14 +4,16 @@ function stars(rating: number) {
 }
 
 /**
- * The film's line, shown (by DotLine, which sets the dot) and spoken: "Watched 14 Sept · ★★★★", heard as
- * "Watched 14 September, rated 4 out of 5". Either half can be missing.
+ * The film's two lines, each missing where its half is, and both as they are heard: "Watched 14 Sept" over the title and
+ * "★★★★" under it, heard as "Watched 14 September, rated 4 out of 5".
  * The row leads with "Last watched" where the ticket says "Watched".
  */
 export function filmLine(watched: { short: string; long: string } | null, rating: number | null, lead = "Watched") {
-  const shown = [watched && `${lead} ${watched.short.replace(" ", "\u00a0")}`, rating && stars(rating)].filter(Boolean);
-  if (!shown.length) return null;
+  if (!watched && !rating) return null;
   const rated = rating && `rated ${rating} out of 5`;
-  const spoken = watched ? [`${lead} ${watched.long}`, rated].filter(Boolean).join(", ") : `Rated ${rating} out of 5`;
-  return { shown: shown.join(" · "), spoken };
+  return {
+    dated: watched && `${lead} ${watched.short.replace(" ", "\u00a0")}`,
+    stars: rating ? stars(rating) : null,
+    spoken: watched ? [`${lead} ${watched.long}`, rated].filter(Boolean).join(", ") : `Rated ${rating} out of 5`,
+  };
 }

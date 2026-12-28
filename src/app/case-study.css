@@ -157,7 +157,8 @@
     grid-template-rows: repeat(3, 3px);
     gap: 1.5px 1px;
     margin-left: 0.35em;
-    vertical-align: 0;
+    /* Its baseline is its first row's: up by the two under it, it stands on the line. */
+    vertical-align: 9px;
   }
   .essay .sf__min i {
     background: color-mix(in srgb, var(--ink) 22%, transparent);
@@ -433,24 +434,24 @@
   [data-case-study] .case-seg {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 2px;
     /* The first word, not its button's padding, stands on the edge of what it chooses for. */
-    margin: 0 0 8px -10px;
+    margin: 0 0 8px -8px;
   }
 
   [data-case-study] .case-seg button {
     position: relative;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 8px;
     border: 0;
     background: none;
-    font: 500 var(--type-note)/1 var(--sans);
+    font: 400 var(--type-ui)/1 var(--sans);
     color: var(--muted);
     cursor: pointer;
   }
 
   [data-case-study] .case-seg button[aria-pressed="true"] {
     color: var(--ink);
+    font-weight: 500;
   }
 
   [data-case-study] .case-seg button[aria-pressed="true"]::after {
@@ -458,10 +459,9 @@
     position: absolute;
     left: 8px;
     right: 8px;
-    bottom: 9px;
-    height: 3px;
-    border-radius: 2px;
-    background: #c08a5a;
+    bottom: 8px;
+    height: 2px;
+    background: #b4703a;
   }
 
   /* ---- On paper: the spec's line on a sheet lying on the ground, two punched holes ---- */

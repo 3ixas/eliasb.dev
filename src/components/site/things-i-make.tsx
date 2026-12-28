@@ -7,7 +7,6 @@ import { projectPanelTransition, titleLinkTypes, TitleTransition } from "@/compo
 import { Turnable } from "@/components/parts/turnable";
 import { objectNames } from "@/content/stretch/finds";
 import { BasePlate, NotebookBack, WiringCard } from "@/components/site/deferred-objects";
-import { TagWall } from "@/components/site/tag-wall";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
@@ -96,7 +95,6 @@ export function ArgusPlate(show: PlateShow) {
         under="argus"
         names={objectNames(entry.name)}
         ms={1000}
-        before={<TagWall />}
         front={<ArgusStream />}
         back={<WiringCard />}
       />

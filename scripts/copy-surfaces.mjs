@@ -240,7 +240,7 @@ export const copySurfaces = {
       reading.coverAlt("{title}", "{author}"),
       watched.posterAlt("{title}", "{year}"),
       watched.posterAlt("{title}", null),
-      watchedOn.shown.replaceAll("\u00a0", " "),
+      watchedOn.dated.replaceAll("\u00a0", " "),
       watchedOn.spoken,
       ...[reading.sourceName, watched.sourceName, github.sourceName].map((source) => offTheClock.fromAsOf(source, "{2 Nov}")),
       offTheClock.live(nowMaking.sourceName),

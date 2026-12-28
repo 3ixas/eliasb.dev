@@ -223,6 +223,17 @@
     min-width: 6.6em;
     white-space: nowrap;
   }
+  /* Beside its dial it has a third of the row, so the slider takes that whole and the minutes stand under it. */
+  @media (min-width: 721px) {
+    .wa__set {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .wa__slide {
+      flex: none;
+    }
+  }
   .wa__focus b {
     margin-left: 0.2em;
     color: var(--ink);

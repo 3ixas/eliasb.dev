@@ -1,15 +1,13 @@
 import type { CSSProperties } from "react";
-import { luminance, type PanelColours } from "@/content/stretch/story";
+import type { PanelColours } from "@/content/stretch/story";
 
 /**
  * The next page's panel at a long-form page's end (NextPanel): its classes and its colours, kept in both themes. Without
- * colours it is paper and follows the theme. A field whose ink is darker than it is bright, and parts.css never deepens
- * its foot.
+ * colours it is paper and follows the theme.
  */
 export function panelSurface(colours: PanelColours | undefined) {
   const style = colours ? ({ "--field": colours.field, "--panel-ink": colours.ink } as CSSProperties) : undefined;
-  const bright = colours && luminance(colours.ink) < luminance(colours.field);
-  return { className: bright ? "panel panel--bright" : "panel", style };
+  return { className: "panel", style };
 }
 
 /** ↗ with the text-presentation selector: iOS draws a bare ↗ as a colour emoji when the page's font lacks it. */
