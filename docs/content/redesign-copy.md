@@ -38,10 +38,10 @@ From the Take D deck, "404". The Visitor pass hangs beside the words, its back p
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Title, heading, line | Shown | Nothing here · This page doesn’t exist. · It’s moved, or it never did. Everything else is where you left it. |
+| Title, heading, line | Shown | Nothing here · This page doesn’t exist. · The link may be old or mistyped. |
 | Visitor pass print: its band, the address asked for (struck through), its line, and its metadata beside it | Shown | Visitor · {address} · Not on file · 404 |
 | Visitor pass, a button that turns over; without script it prints no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
-| Section title, note | Shown | Try one of these · The homepage, a section at a time. |
+| Section title | Shown | Try one of these |
 | Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · A run, a book, a film, my GitHub year · The email, the résumé, GitHub and LinkedIn |
 
 ## Opening
@@ -153,7 +153,7 @@ From the Take D deck ("Things I make"): Threshold, Argus Risk and Flowtime as pi
 | Where | Kind | Copy |
 | --- | --- | --- |
 | Screenshot (D8) | Description | Flowtime after a 38-minute focus session, offering the 8-minute break it earned |
-| Slider (the case study’s) | Shown | How long you focused · Focus · Break · {38} min |
+| Slider (the case study’s), and the kind of session on its dial | Shown | How long you focused · {38} min · Break · Focus |
 | Slider value (“an” for a break of 8, 11 or 18) | Name | {38} minutes of focus, {an} {8}-minute break |
 | Drawn back, heading | Shown | Pomodoro kept cutting me off mid-flow. |
 | Drawn back, rows | Shown | Pomodoro · cut off at 25 min, then 5 off · Flowtime · all 38 min, then 8 off |
@@ -203,7 +203,7 @@ From the Take D deck ("Off the clock"): the running photo, the book and the film
 | Heading | Shown | Off the clock |
 | Training photo, caption and description | Shown · Description | Out on a run, central London. · Elias mid-run on a rainy street in central London |
 | Now reading, its cover, and between books | Shown · Description | Now reading · Cover of {title} by {author} · Between books. |
-| Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October}, rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
+| Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October} · Rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
 | Saved data gone stale | Shown | From Goodreads, as of {2 Nov} · From Letterboxd, as of {2 Nov} · From GitHub, as of {2 Nov} |
 | Now making | Shown | What I’m building now · Live from GitHub |
 | GitHub year, its count, its name (S6), and its link when GitHub has nothing | Shown · Name | GitHub, the past year · {1,221} contributions in the past year · GitHub contributions over the past year: {1,221}. · GitHub |
@@ -279,11 +279,8 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | Moving box, inside | Shown | The rent is the easy part. · Security deposit · First month’s rent · Moving costs · Furniture & setup |
 | Moving box, inside | Description | Before you get the keys, for a {room} in {Hackney}: security deposit {£1,067}, five weeks’ deposit; first month’s rent {£925}; moving costs {£1,000}; furniture and setup {£2,500}. Total upfront {£5,492}. |
 | “five weeks’ deposit in London, or three months’ in Switzerland”, pressed | Announced | Five weeks’ deposit in London, three months’ in Switzerland. |
-| 01 Where it started, lead line | Shown | **The rent is the easy part.** |
 | 01 Where it started, paragraph | Shown | My friends had no clear idea what renting would cost by area, and one of them was about to move to Switzerland. Most rent calculators stop at the monthly figure. Before you get the keys you might need five weeks’ deposit in London, or three months’ in Switzerland, plus the first month’s rent, moving costs and furniture. Can I afford to move, and if not, how long until I can? |
-| 02 On paper, lead line | Shown | **The problem, on paper.** |
 | 02 On paper, the sheet: around the quote, the quote, its source | Shown | People in their 20s and 30s make the decision to move out … without a clear, honest view of what it will actually cost. · From the PRD · 16 April 2026 |
-| 03 Decisions, lead line | Shown | **Two totals and a straight answer.** |
 | 03 Decisions, point | Shown | *Upfront and monthly stay separate.* · You can often afford the monthly costs long before you’ve saved the upfront ones. |
 | 03 Decisions, point | Shown | *The answer is one of three.* · Move now; not yet, and how many months of saving; or your income doesn’t cover the monthly costs. |
 | 03 Decisions, point | Shown | *Each city keeps its own rules.* · Different deposits, local charges and transport passes, and every default can be changed. |
@@ -295,8 +292,6 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | 04 How it’s built, paragraph | Shown | Everything you choose lives in the URL: no account, no backend. The calculations are plain functions with no state of their own. The maps use real boundaries: 33 London boroughs, Zurich’s 12 Kreise and Basel in seven areas. |
 | The working link, after How it’s built: its choices (each city’s districts and places are Threshold’s data) | Shown | City · District · Place |
 | The working link, its actions | Shown | Copy link · Copied · Open this scenario ↗ |
-| The working link, caption | Shown | Change a choice and the link changes with it. Copy it, or open the scenario straight in Threshold. |
-| 05 Where it stands, lead line | Shown | **Used for real.** |
 | 05 Where it stands, paragraph | Shown | I used it during my own flat hunt, and friends have used it too. |
 | 06 What’s next, point | Shown | *Keep the data fresh.* · Move the April 2026 snapshot to a scheduled refresh where the sources allow it. |
 | 06 What’s next, point | Shown | *Show the sources in the app.* · Link every default to its source. |
@@ -320,7 +315,6 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | The tag’s back | Description | {AAPL}: {120} × ({182.40} − {171.20}) × {1.00} = {+$1,344}. Illustrative. |
 | 01 Where it started, lead line | Shown | **A total doesn’t say how old it is.** |
 | 01 Where it started, paragraph | Shown | I work on pricing and risk systems, and I wanted to build a small version of that world end to end, with a front end that makes it easy to see. Most risk dashboards show a portfolio’s value, but not how old it is, which feed it came from, or whether the system is keeping up. Argus is a simulator: its prices, FX rates and trades are generated, and it runs on your machine. |
-| 02 On paper, lead line | Shown | **Two users, on paper.** |
 | 02 On paper, the sheet: around the quote, the quote, its source | Shown | The spec names the simulated user, a risk or portfolio manager, and the real audience: · hiring managers and engineers at banks, hedge funds, and trading firms · From the PRD |
 | 03 Decisions, lead line | Shown | **Show the number with its history.** |
 | 03 Decisions, point | Shown | *Every change is an event.* · Replay them and you can see any position at any point in time. |
@@ -329,7 +323,6 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | 03 Decisions, point | Shown | *Check the answer.* · A reconciliation run replays history and compares it with the live state. |
 | Positions screenshot, after Decisions | Alt | Argus Risk positions table with live price and freshness data |
 | Positions screenshot, caption | Shown | Open positions, each with its live price and how fresh it is. |
-| 04 How it’s built, lead line | Shown | **Four services and a stream.** |
 | 04 How it’s built, paragraph | Shown | Two simulators publish prices, FX rates and trades to Kafka (Redpanda locally). The risk engine publishes a snapshot every second, and SignalR pushes it to a Next.js dashboard. Marten keeps position events in PostgreSQL, so history replays at up to 60 times speed. |
 | 05 Where it stands, lead line | Shown | **Runs locally with one command.** |
 | 05 Where it stands, paragraph | Shown | One Docker command runs the whole stack on your machine. I designed it for under 500 ms from a price change to the dashboard. |
@@ -352,16 +345,13 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 | The cup’s back | Description | {45} minutes of focus. The break at each setting, rounded up to the minute: a third, {15} min; a quarter, {12} min; a fifth, {9} min; a sixth, {8} min; a seventh, {7} min; an eighth, {6} min. A fifth is the default. |
 | 01 Where it started, lead line | Shown | **Pomodoro kept cutting me off.** |
 | 01 Where it started, paragraph | Shown | Twenty-five minutes in, the timer would cut me off mid-flow. Flowtime counts up while you focus, then sets a break in proportion. In a browser that has two catches: background tabs slow timers down, and closing the tab loses the session. |
-| 02 On paper, lead line | Shown | **The problem, on paper.** |
 | 02 On paper, the sheet: around the quote, the quote, its source | Shown | Practitioners manually time sessions with phone stopwatches, calculate break durations mentally. · The spec’s test: finish a first full cycle within two minutes of landing. · From the PRD · 3 January 2026 |
-| 03 Decisions, lead line | Shown | **Count from a fixed point, and ask instead of guessing.** |
 | 03 Decisions, point | Shown | *Time comes from a timestamp.* · A sleeping tab never loses minutes. |
 | 03 Decisions, point | Shown | *The break follows the focus.* · It is a fifth by default, adjustable from a third to an eighth. |
 | 03 Decisions, point | Shown | *Every state has a name.* · There are six, so the interface always knows what to show. |
 | 03 Decisions, point | Shown | *Ask, don’t assume.* · Come back to an unfinished session and Flowtime asks what to do. |
 | 04 How it’s built, lead line | Shown | **Everything stays in your browser.** |
 | 04 How it’s built, paragraph | Shown | Sessions, tags, notes and settings live on your device, with a CSV export. A service worker keeps it working offline. It works from the keyboard and announces changes to screen readers. |
-| 05 Where it stands, lead line | Shown | **Used for real.** |
 | 05 Where it stands, paragraph | Shown | I use it for my own focused work. |
 | 06 What’s next, point | Shown | *Move between devices.* · Sync or transfer sessions between devices while keeping local storage as the default. |
 | 06 What’s next, point | Shown | *See when you focus best.* · Show the time of day you tend to focus longest. |
@@ -394,17 +384,17 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
 | BNP Paribas, the role | DRAFT | The engines run large simulations across several asset classes, in a codebase of around 70 projects. · **I own implementation and delivery on the C# side**, from planning through review. |
 | BNP Paribas, the problems | DRAFT | Four things I’ve worked on, from market data coming in to a price coming out. · Loaders written in Java had to be ported to C#. · Live pricing relied on a file that was no longer reliably there. · Quantitative developers’ pricing code had to go into the engine. |
-| BNP Paribas, decisions | DRAFT | Live pricing relied on a file that was no longer reliably there. I built a path that doesn’t need it, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
+| BNP Paribas, decisions | APPROVED 28 December 2026 | I built a path that doesn’t need the file, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for. · The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation. · Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead. |
 | BNP Paribas, what changed | DRAFT | **With the workflow, integrating a pricer took me a couple of days.** It usually takes about two weeks. · **We cut a 30–40 minute data load to under 5**, with the dashboard we built for the competition. |
-| BNP Paribas, what i took with me | DRAFT | **Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award. · Write it down before you build it, and ship it so it’s safe to undo. |
+| BNP Paribas, what i took with me | APPROVED 28 December 2026 | **Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award. |
 | Joveen, lede | DRAFT | I worked across Joveen’s online shop, in React, Java with Spring Boot and MySQL. |
-| Joveen, results | DRAFT | −40% · page load · +30% · mobile retention · 230 ms · key API p95, down from 520 ms |
+| Joveen, results | APPROVED 28 December 2026 | −40% · page load · +30% · mobile retention · 230 ms · for 95% of key API calls, down from 520 ms |
 | Joveen, the role | DRAFT | **It was my first job as a software engineer**, and I did a coding bootcamp alongside it. |
 | Joveen, the problems | DRAFT | Pages were slow, layouts broke on some phones and browsers, and some modules were still in PHP. |
 | Joveen, what changed | DRAFT | **Deploys went from 10 minutes to under 2**, and cloud costs fell by 18%. |
 | Joveen, what i took with me | DRAFT | **I reviewed 1,000 code items for AI training** alongside the job, at 97% QA precision. It was my first sustained work with AI on code. |
 | Optegra, lede | DRAFT | I was in marketing, and the best part was working with the engineers who built our website. |
-| Optegra, results | DRAFT | 88% · Core Web Vitals pass rate, up from 62% · −30% · p95 page load · +15% · consultation conversion |
+| Optegra, results | APPROVED 28 December 2026 | 88% · Core Web Vitals pass rate, up from 62% · −30% · page load on the slowest visits · +15% · consultation conversion |
 | Optegra, the role | DRAFT | **I scoped website fixes with the engineers**, alongside campaign analysis, split tests and dashboards. |
 | Optegra, the problems | DRAFT | Only 62% passed Core Web Vitals. |
 | Optegra, what changed | DRAFT | (nothing: the results say it) |
@@ -418,8 +408,8 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | Argus Risk, how its built | DRAFT | **The risk engine publishes a snapshot every second.** Two simulators feed it through Kafka, and SignalR pushes it to the dashboard. History replays at up to 60 times speed. |
 | Argus Risk, whats next | DRAFT | Add a benchmark and publish the result. · Add a recorded replay or a hosted demo. · Shock a currency and watch the portfolio react. |
 | Flowtime, lede | DRAFT | A focus timer that counts up, then sets a break in proportion. |
-| Flowtime, where it started | DRAFT | **Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up while you focus, then sets a break in proportion. |
-| Flowtime, how its built | DRAFT | **It works offline**, and your sessions live on your device. |
+| Flowtime, where it started | APPROVED 28 December 2026 | **Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up instead. |
+| Flowtime, how its built | APPROVED 28 December 2026 | It works offline. |
 | Flowtime, whats next | DRAFT | Keep local storage as the default. · Show the time of day you focus longest. |
 
 ## Role stories
@@ -454,7 +444,6 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | What changed, paragraph 1 | Shown | I used that workflow to integrate a pricer into the calculation engine in a couple of days. For an experienced integration engineer it takes about two weeks, and I was new to it. |
 | What changed, paragraph 2 | Shown | The bank’s digitisation competition is the other half of this. I led a team of four and co-built a dashboard from our users’ requirements, which cut a 30–40 minute data load to under 5. We won, out of five groups, and presented it to the Head of Risk Systems. |
 | What I took with me, paragraph 1 | Shown | I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award. |
-| What I took with me, paragraph 2 | Shown | The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo. |
 | Simulation, under The role: heading and plot labels | Shown | How the pricing engines work · Today · Horizon · One price |
 | Simulation readout: labels, then one price against today (D4) | Shown | Paths · One price · 10th–90th spread · {1.2}% above today · {1.2}% below today · level with today |
 | Simulation controls (the path counts are figures) | Shown | Run again |
@@ -469,7 +458,6 @@ The stories run newest to oldest: BNP Paribas → Joveen → Optegra, which ends
 | “skipping ahead”, pressed | Announced | In order: grill the problem, plan, build test-first, self-review, then a health review. |
 | Flag figure, beside Decisions | Shown | Live pricing · today’s path · New path · no stale file · cached · off by default |
 | Flag figure, switched on, in place of “off by default” | Shown | on |
-| Flag figure, caption | Shown | Protect the blast radius. |
 | Flag, switched on (D2) and off (S10) | Announced | New path on. Requests are served from the cache. · New path off. Live pricing on today’s path. |
 | 6 months, beside What changed | Shown | 6 months · from never writing production C# to shipping it |
 | 6 months, a hold | Name | 6 months, from July 2025 |

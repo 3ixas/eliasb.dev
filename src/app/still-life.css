@@ -583,6 +583,14 @@
     width: calc(190 * var(--u));
     margin-top: 28px;
   }
+  /* What it is, its name, its line and how old it is each share a line with their neighbour's, however long a title runs. */
+  @media (min-width: 721px) {
+    .still__item > .still__words {
+      display: grid;
+      grid-row: 2 / span 4;
+      grid-template-rows: subgrid;
+    }
+  }
   [data-item="print"] > * {
     grid-column: 1;
   }

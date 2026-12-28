@@ -53,15 +53,14 @@ export const siteCopy = {
 export const notFound = {
   title: "Nothing here",
   heading: "This page doesn’t exist.",
-  line: "It’s moved, or it never did. Everything else is where you left it.",
+  line: "The link may be old or mistyped.",
   /** The visitor pass (#470): its band, then the address asked for, struck through, and its status; "404" is printed beside it. */
   pass: { band: "Visitor" },
   missing: { line: "Not on file", meta: "404" },
   /** The pass's name, its print in full: with the whole address once the browser has read it, without it before (or without script). */
   passName: (address: string | null) => (address === null ? "Visitor. Not on file." : `Visitor. ${address}, struck through. Not on file.`),
-  /** The section title and note above the five homepage sections, and each section's line, by its anchor. */
+  /** The section title above the five homepage sections, and each section's line, by its anchor. */
   tryTitle: "Try one of these",
-  tryNote: "The homepage, a section at a time.",
   tryLines: {
     work: "BNP Paribas, Joveen and Optegra",
     "things-i-make": "Threshold, Argus Risk, Flowtime and more",

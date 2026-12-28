@@ -62,7 +62,7 @@ const index = homepageMarkdown();
 // are the story's own words (roleStorySceneProblems holds them); the simulation the story shares with Work.
 const stories = roleStorySlugs.map((slug) => roleStories[slug]);
 const figureWords = (figure) => {
-  if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state, figure.caption];
+  if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state];
   if (figure.kind === "certificate") return [figure.alt, figure.caption];
   if (figure.kind === "screens") return [...figure.images.map(({ alt }) => alt), figure.source.label];
   if (figure.kind === "scale") return [...figure.rows.flatMap(({ what, before, after, description }) => [what, before.label, after.label, description ?? ""]), figure.caption];
@@ -240,8 +240,9 @@ export const copySurfaces = {
       reading.coverAlt("{title}", "{author}"),
       watched.posterAlt("{title}", "{year}"),
       watched.posterAlt("{title}", null),
-      watchedOn.shown.replaceAll("\u00a0", " "),
-      watchedOn.spoken,
+      watchedOn.dated.shown.replaceAll("\u00a0", " "),
+      watchedOn.dated.heard,
+      watchedOn.rated.heard,
       ...[reading.sourceName, watched.sourceName, github.sourceName].map((source) => offTheClock.fromAsOf(source, "{2 Nov}")),
       offTheClock.live(nowMaking.sourceName),
       github.contributions("{1,221}"),

@@ -63,7 +63,6 @@ export type RoleStoryFigure =
       toggled: string;
       /** "off by default". */
       state: string;
-      caption: string;
     }
   | {
       /** The pricing engines' simulation, which a visitor can run (#457); its words are `simulationCopy`. */

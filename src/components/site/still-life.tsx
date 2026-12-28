@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { DotLine } from "@/components/parts/dot-line";
 import { CinemaTicket } from "@/components/site/cinema-ticket";
 import { Out, Stale } from "@/components/site/off-the-clock-cells";
 import { Paperback } from "@/components/site/paperback";
@@ -19,8 +18,19 @@ import type { FilmSignal, ReadingSignal } from "@/integrations/types";
 
 /** A title this long is set smaller. */
 const LONG = 44;
+
+/** A line shown one way and heard another. */
+function Line({ shown, heard }: { shown: string; heard: string }) {
+  return (
+    <>
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{heard}</span>
+    </>
+  );
+}
+
 /** The words under a thing: what it is, its name, linked, and a line. */
-function Words({ label, name, href, line, stale }: { label: ReactNode; name: string; href?: string; line?: string; stale?: ReactNode }) {
+function Words({ label, name, href, line, stale }: { label: ReactNode; name: string; href?: string; line?: ReactNode; stale?: ReactNode }) {
   return (
     <>
       <p className="still__quiet">{label}</p>
@@ -73,24 +83,16 @@ export function Film({ signal, now }: { signal: FilmSignal; now: Date }) {
     );
   }
   const day = film.watchedOn ? asOfDate(new Date(`${film.watchedOn}T12:00:00Z`)) : null;
-  const watched = filmLine(day, film.rating, label);
+  const { dated, rated } = filmLine(day, film.rating, label);
   return (
     <StillThing
       thing="ticket"
       words={
         <Words
-          label={
-            watched ? (
-              <>
-                <span aria-hidden="true"><DotLine facts={watched.shown} /></span>
-                <span className="sr-only">{watched.spoken}</span>
-              </>
-            ) : (
-              label
-            )
-          }
+          label={<Line {...dated} />}
           name={film.title}
           href={film.href}
+          line={rated && <Line {...rated} />}
           stale={<Stale source={sourceName} status={pinStatus("film", signal, now)} />}
         />
       }

@@ -220,14 +220,22 @@
   }
   .wa__focus {
     /* As wide as its longest, so the slider keeps its length as it is drawn. */
-    min-width: 6.6em;
-    white-space: nowrap;
-  }
-  .wa__focus b {
-    margin-left: 0.2em;
+    min-width: 3.4em;
     color: var(--ink);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* Beside its dial it has a third of the row, so the slider takes that whole and the minutes stand under it. */
+  @media (min-width: 721px) {
+    .wa__set {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .wa__slide {
+      flex: none;
+    }
   }
   .wa .wa__break {
     margin-top: 14px;

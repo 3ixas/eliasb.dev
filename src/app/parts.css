@@ -17,20 +17,14 @@
     padding-top: var(--section-gap);
   }
 
-  /* ---- The next page's panel: a field in its page's colour, a touch lighter at the top ---- */
+  /* ---- The next page's panel: a flat field in its page's colour ---- */
 
   .panel {
     --field: var(--paper);
     --panel-ink: var(--ink);
-    --foot: color-mix(in srgb, var(--field), #000 8%);
     overflow: hidden;
     background-color: var(--field);
-    background-image: linear-gradient(180deg, light-dark(color-mix(in srgb, var(--field), #fff 5%), color-mix(in srgb, var(--field), #fff 7%)) 0%, var(--field) 55%, var(--foot) 100%);
     color: var(--panel-ink);
-  }
-  /* A field whose ink is darker than it is never deepened at its foot, where its words would fall under AA. */
-  .panel--bright {
-    --foot: var(--field);
   }
 
   /* ---- Controls ---- */

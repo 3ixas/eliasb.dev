@@ -77,7 +77,7 @@ export function EventTape({ name }: { /** The range's name: the decision's own w
 
 const upper = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 /** Where the four plates, the three pipes and Kafka's band lie: wide across a desk, or tall down a phone. */
-type Layout = { box: string; at: readonly (readonly [number, number])[]; pipes: readonly string[]; kafka: readonly [number, number] };
+type Layout = { box: string; at: readonly (readonly [number, number])[]; pipes: readonly string[]; /** The last pipe, which runs level or plumb: it has a gradient of its own, as a box with no height or width takes none. */ straight: string; kafka: readonly [number, number] };
 const WIDE: Layout = {
   box: "0 0 640 300",
   at: [
@@ -87,6 +87,7 @@ const WIDE: Layout = {
     [500, 110],
   ],
   pipes: ["M150 70C230 70 230 150 320 150", "M150 230C230 230 230 150 320 150", "M450 150L500 150"],
+  straight: "M450 150L500 150",
   kafka: [190, 135],
 };
 const TALL: Layout = {
@@ -98,8 +99,19 @@ const TALL: Layout = {
     [115, 380],
   ],
   pipes: ["M85 100C85 180 180 170 180 250", "M275 100C275 180 180 170 180 250", "M180 330L180 380"],
+  straight: "M180 330L180 380",
   kafka: [142, 170],
 };
+
+/** A steel pipe's light, from its top edge to its foot. */
+const STEEL = (
+  <>
+    <stop offset="0" stopColor="#9ea3a8" />
+    <stop offset=".3" stopColor="#f4f5f6" />
+    <stop offset=".6" stopColor="#c9ccd0" />
+    <stop offset="1" stopColor="#7f8086" />
+  </>
+);
 
 /** One drawing of the four services, the stream and the pulses, as `layout` lays them: a sheet for the pipes and one for each plate, so each comes to its place by itself (object-builds.ts). */
 function Plates({ layout, names, stream, kind }: { layout: Layout; names: readonly string[]; stream: string; kind: string }) {
@@ -111,7 +123,7 @@ function Plates({ layout, names, stream, kind }: { layout: Layout; names: readon
           {layout.pipes.map((d) => (
             <g key={d}>
               <path className="asr__shadow" d={d} pathLength={1} transform="translate(4 7)" />
-              <path className="asr__pipe" d={d} pathLength={1} stroke="url(#asr-pipe)" />
+              <path className="asr__pipe" d={d} pathLength={1} stroke={`url(#${d === layout.straight ? `asr-pipe-${kind}` : "asr-pipe"})`} />
             </g>
           ))}
         </g>
@@ -154,10 +166,13 @@ export function ServicePlates({ label, names, stream }: { label: string; /** The
       <svg className="asr__defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="asr-pipe" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#9ea3a8" />
-            <stop offset=".3" stopColor="#f4f5f6" />
-            <stop offset=".6" stopColor="#c9ccd0" />
-            <stop offset="1" stopColor="#7f8086" />
+            {STEEL}
+          </linearGradient>
+          <linearGradient id="asr-pipe-wide" gradientUnits="userSpaceOnUse" x1="0" y1="143" x2="0" y2="157">
+            {STEEL}
+          </linearGradient>
+          <linearGradient id="asr-pipe-tall" gradientUnits="userSpaceOnUse" x1="173" y1="0" x2="187" y2="0">
+            {STEEL}
           </linearGradient>
           <linearGradient id="asr-plate" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#f4f5f6" />

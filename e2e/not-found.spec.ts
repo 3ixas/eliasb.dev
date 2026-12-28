@@ -179,7 +179,6 @@ test.describe("The 404", () => {
   test("says what to try: the five sections as a list, in the page's order, each with its drawing and the copy deck's line", async ({ page }) => {
     await page.goto("/nothing-here");
     await expect(page.getByRole("heading", { level: 2, name: notFound.tryTitle })).toBeVisible();
-    await expect(page.getByText(notFound.tryNote)).toBeVisible();
     await expect(list(page)).toHaveCount(5);
     await expect(list(page).locator(".not-found__name")).toHaveText(siteCopy.menu.map(({ label }) => label));
     await expect(list(page).locator(".not-found__row-line")).toHaveText(siteCopy.menu.map(({ id }) => notFound.tryLines[id]));

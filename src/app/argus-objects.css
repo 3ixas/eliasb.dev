@@ -241,8 +241,6 @@
   }
   [data-case-study="argus-risk"] .asr__kafka text {
     font: 600 14px/1 var(--sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
     fill: #e9e6dc;
   }
   [data-case-study="argus-risk"] .asr__pulse {

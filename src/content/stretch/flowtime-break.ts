@@ -1,6 +1,6 @@
 /*
- * Flowtime's break that follows how long you focused (#464): the case study's working figure under "Count from a fixed
- * point, and ask instead of guessing.", beside its point "The break follows the focus." The rule is Flowtime's own,
+ * Flowtime's break that follows how long you focused (#464): the case study's working figure beside its
+ * point "The break follows the focus." The rule is Flowtime's own,
  * read from `3ixas/flowtime-focus-timer` on its `main`: `calculateBreakDuration` in `src/hooks/useTimer.ts` (work time
  * ÷ ratio, rounded up to the minute) with `DEFAULT_BREAK_RATIO` from `src/lib/constants.ts`.
  * `scripts/verify-flowtime-break.mjs` pins it to that repository's own cases (`src/lib/breakCalculation.test.ts`).

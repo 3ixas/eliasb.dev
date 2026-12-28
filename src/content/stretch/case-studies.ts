@@ -13,14 +13,12 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
     stack: ["React 19", "TypeScript", "MapLibre"],
     sections: {
       "where-it-started": {
-        heading: "The rent is the easy part.",
         paragraphs: [
           "My friends had no clear idea what renting would cost by area, and one of them was about to move to Switzerland. Most rent calculators stop at the monthly figure. Before you get the keys you might need five weeks’ deposit in London, or three months’ in Switzerland, plus the first month’s rent, moving costs and furniture. Can I afford to move, and if not, how long until I can?",
         ],
       },
-      "written-down-first": { heading: "The problem, on paper." },
+      "written-down-first": {},
       decisions: {
-        heading: "Two totals and a straight answer.",
         points: [
           {
             lead: "Upfront and monthly stay separate.",
@@ -61,7 +59,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
         },
       },
       "where-it-stands": {
-        heading: "Used for real.",
         paragraphs: [
           "I used it during my own flat hunt, and friends have used it too.",
         ],
@@ -102,7 +99,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
           "I work on pricing and risk systems, and I wanted to build a small version of that world end to end, with a front end that makes it easy to see. Most risk dashboards show a portfolio’s value, but not how old it is, which feed it came from, or whether the system is keeping up. Argus is a simulator: its prices, FX rates and trades are generated, and it runs on your machine.",
         ],
       },
-      "written-down-first": { heading: "Two users, on paper." },
+      "written-down-first": {},
       decisions: {
         heading: "Show the number with its history.",
         points: [
@@ -132,7 +129,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
         },
       },
       "how-its-built": {
-        heading: "Four services and a stream.",
         paragraphs: [
           "Two simulators publish prices, FX rates and trades to Kafka (Redpanda locally). The risk engine publishes a snapshot every second, and SignalR pushes it to a Next.js dashboard. Marten keeps position events in PostgreSQL, so history replays at up to 60 times speed.",
         ],
@@ -178,9 +174,8 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
           "Twenty-five minutes in, the timer would cut me off mid-flow. Flowtime counts up while you focus, then sets a break in proportion. In a browser that has two catches: background tabs slow timers down, and closing the tab loses the session.",
         ],
       },
-      "written-down-first": { heading: "The problem, on paper." },
+      "written-down-first": {},
       decisions: {
-        heading: "Count from a fixed point, and ask instead of guessing.",
         points: [
           { lead: "Time comes from a timestamp.", text: "A sleeping tab never loses minutes." },
           {
@@ -204,7 +199,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
         ],
       },
       "where-it-stands": {
-        heading: "Used for real.",
         paragraphs: [
           "I use it for my own focused work.",
         ],

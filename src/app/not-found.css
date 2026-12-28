@@ -30,19 +30,15 @@
     text-wrap: balance;
   }
 
-  .not-found__line,
-  .not-found__note {
+  .not-found__line {
+    grid-area: line;
+    margin: 18px 0 0;
     max-width: 28em;
     color: var(--muted);
     font-family: var(--serif);
     font-optical-sizing: auto;
     font-size: var(--type-prose);
     line-height: 1.35;
-  }
-
-  .not-found__line {
-    grid-area: line;
-    margin: 18px 0 0;
   }
 
   .not-found__try {
@@ -58,10 +54,6 @@
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.03em;
-  }
-
-  .not-found__note {
-    margin: -26px 0 32px;
   }
 
   /* The list: the header's menu, as on a phone, with each section's line. */
@@ -219,9 +211,6 @@
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.01em;
-  }
-  .not-found__note {
-    margin: 0 0 24px;
   }
   .not-found__list {
     padding: 0;

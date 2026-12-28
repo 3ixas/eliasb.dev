@@ -78,6 +78,17 @@
   @media (min-width: 721px) {
     .line__steps {
       grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, auto);
+      row-gap: 4px;
+    }
+    /* The three second lines share a line, however many the first ones take. */
+    .line__steps li {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    [data-home] .line .line__steps span {
+      margin-top: 0;
     }
   }
   @media (min-width: 1025px) {

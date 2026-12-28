@@ -18,7 +18,7 @@ export type PanelColours = { field: string; ink: string };
 const hexColour = /^#[0-9a-f]{6}$/;
 
 /** WCAG 2.2 relative luminance of a #rrggbb colour. */
-export function luminance(hex: string): number {
+function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((at) => {
     const c = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;

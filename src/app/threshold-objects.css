@@ -109,8 +109,6 @@
     border-bottom: 1px dashed #b9b5aa;
     text-align: center;
     font: 600 13px/1.3 var(--sans) !important;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: #3c3a35;
   }
   [data-case-study="threshold"] .tro-rc__row {
@@ -182,11 +180,6 @@
   .tlink-folder {
     container-type: inline-size;
     padding-top: 40px;
-  }
-  .tlink-folder > figcaption {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: var(--type-small);
   }
   .tlink-folder__leaf {
     position: relative;

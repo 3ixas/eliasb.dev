@@ -3,15 +3,17 @@ function stars(rating: number) {
   return "★".repeat(Math.floor(rating)) + (rating % 1 ? "½" : "");
 }
 
+/** A line as it is shown, and as it is heard. */
+type Line = { shown: string; heard: string };
+
 /**
- * The film's line, shown (by DotLine, which sets the dot) and spoken: "Watched 14 Sept · ★★★★", heard as
- * "Watched 14 September, rated 4 out of 5". Either half can be missing.
+ * The film's two lines: "Watched 14 Sept" over its title, heard as "Watched 14 September", and "★★★★" under it, heard as
+ * "Rated 4 out of 5". With no date the first is its lead alone, and with no rating there is no second.
  * The row leads with "Last watched" where the ticket says "Watched".
  */
-export function filmLine(watched: { short: string; long: string } | null, rating: number | null, lead = "Watched") {
-  const shown = [watched && `${lead} ${watched.short.replace(" ", "\u00a0")}`, rating && stars(rating)].filter(Boolean);
-  if (!shown.length) return null;
-  const rated = rating && `rated ${rating} out of 5`;
-  const spoken = watched ? [`${lead} ${watched.long}`, rated].filter(Boolean).join(", ") : `Rated ${rating} out of 5`;
-  return { shown: shown.join(" · "), spoken };
+export function filmLine(watched: { short: string; long: string } | null, rating: number | null, lead = "Watched"): { dated: Line; rated: Line | null } {
+  return {
+    dated: watched ? { shown: `${lead} ${watched.short.replace(" ", "\u00a0")}`, heard: `${lead} ${watched.long}` } : { shown: lead, heard: lead },
+    rated: rating ? { shown: stars(rating), heard: `Rated ${rating} out of 5` } : null,
+  };
 }

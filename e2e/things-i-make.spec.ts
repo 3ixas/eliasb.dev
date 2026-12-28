@@ -85,7 +85,7 @@ test.describe("Things I make", () => {
 
   test("Flowtime's break follows the focus, from the slider and from the dial", async ({ page }) => {
     await live(page);
-    const says = (focus: number) => expect(plate(page, "flowtime")).toContainText(new RegExp(`Focus\\s*${focus} min\\s*Break\\s*${breakMinutes(focus)} min`));
+    const says = (focus: number) => expect(plate(page, "flowtime")).toContainText(new RegExp(`${flowtimeBreakCopy.slider}\\s*${focus} min\\s*Break\\s*${breakMinutes(focus)} min`));
     await says(pictureSession);
     await minutes(page).press("ArrowRight");
     const next = Number(await minutes(page).inputValue());

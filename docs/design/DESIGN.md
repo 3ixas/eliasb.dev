@@ -192,6 +192,10 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 | The way back, the next page's panel | `StoryBack` and `NextPanel` (`story-parts.tsx`), on Role stories and case studies alike | `page-craft.spec.ts` |
 | Run again and New event | On the left edge of their object, 32 px under what it shows. | side: `page-craft.spec.ts`; distance: by eye |
 | A project's object | The same jar, tags and timer wherever the project is shown. The Résumé's are stills of them (`public/work/objects`, `pnpm share:assets`), taken again when an object changes | by eye |
+| The next page's panel | One flat colour, no gradient, its line and its name on one centre line | `page-craft.spec.ts` |
+| Siblings side by side (the path's steps, the things off the clock) | The same parts in the same order, and each part on its neighbours' line, however many lines the one over it takes | `page-craft.spec.ts` |
+| A chapter's text | One ink, the muted one, round its leads and finds | `page-craft.spec.ts` |
+| The property types | One look, wherever they are chosen: 16 px, the chosen one heavier over a 2 px line | by eye |
 | Months | Three letters ("Jun 2023") | `verify:path` |
 | Edges | Headings and paragraphs start on the page's edge or a grid line; 20 px from the screen's edge on a phone | `page-craft.spec.ts` |
 

@@ -11,7 +11,6 @@
 
 @layer site {
   .sw,
-  .sw__wall,
   .sw__defs {
     display: none;
   }
@@ -68,7 +67,7 @@
     display: none;
   }
 
-  /* ---- The wall, in the dark: a still pool of light behind the rail, which the shadows fall on (tag-wall.tsx) ---- */
+  /* ---- The shadows, in the dark: deeper, as the ground under them is nearly black already ---- */
 
   .plate__pic--argus {
     /* How much darker than in the light a shadow is on it. */
@@ -77,31 +76,11 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-lights], [data-theme]) .plate__pic--argus {
       --cast-more: 2.9;
-      --wall: block;
     }
   }
   :root[data-lights="on"]:not([data-theme="light"]) .plate__pic--argus,
   :root[data-theme="dark"] .plate__pic--argus {
     --cast-more: 2.9;
-    --wall: block;
-  }
-  .sw__wall {
-    position: absolute;
-    top: -146px;
-    left: -190px;
-    display: var(--wall, none);
-    /* At the right it has faded out by the edge of the screen. */
-    width: calc(100% + 190px + clamp(20px, 50vw - 650px, 190px));
-    height: calc(100% + 250px);
-    pointer-events: none;
-  }
-  @media (max-width: 720px) {
-    .sw__wall {
-      top: -92px;
-      left: -20px;
-      width: calc(100% + 40px);
-      height: calc(100% + 130px);
-    }
   }
 
   /* ---- The object: the rail, the tags, then New event under them on the ground ---- */
