@@ -357,3 +357,24 @@ test.describe("White paper in the dark", () => {
     }).toPass();
   });
 });
+
+test("the next page's charcoal panel never passes through the light paper as the theme changes", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/things-i-make/threshold");
+  const next = page.locator(".next-panel");
+  await expect(next).toHaveCSS("background-color", "rgb(26, 26, 31)");
+  await expect(page.locator(".theme-control")).toHaveAttribute("aria-pressed", "false");
+  // Pressed and read on every frame of the crossfade: the brightest channel stays near the two dark fields.
+  const brightest = await page.evaluate(async () => {
+    const panel = document.querySelector(".next-panel")!;
+    document.querySelector<HTMLButtonElement>(".theme-control")!.click();
+    let most = 0;
+    for (const end = performance.now() + 600; performance.now() < end; ) {
+      await new Promise(requestAnimationFrame);
+      most = Math.max(most, ...getComputedStyle(panel).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map(Number));
+    }
+    return most;
+  });
+  expect(brightest).toBeLessThanOrEqual(45);
+  await expect(next).toHaveCSS("background-color", "rgb(26, 32, 45)");
+});

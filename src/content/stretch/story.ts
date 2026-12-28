@@ -15,6 +15,11 @@ export type StoryColours = { field: string; ink: string; swatch: string };
  */
 export type PanelColours = { field: string; ink: string };
 
+/** The one neutral field: Joveen's, and the next project's. */
+export const CHARCOAL = "#1a1a1f";
+/** The dark page is a very dark blue, so the charcoal takes its paper there. Not `var(--paper)`: that fades from near-white when the theme changes. */
+export const CHARCOAL_IN_DARK = "#1a202d";
+
 const hexColour = /^#[0-9a-f]{6}$/;
 
 /** WCAG 2.2 relative luminance of a #rrggbb colour. */

@@ -1,4 +1,4 @@
-import { CHARCOAL } from "@/components/parts/panel";
+import { CHARCOAL } from "@/content/stretch/story";
 import { DotLine } from "@/components/parts/dot-line";
 import { Fragment, type ReactNode } from "react";
 import { Brief, shortened } from "@/components/parts/brief";

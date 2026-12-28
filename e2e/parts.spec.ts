@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
 import { featuredSlugs, projects } from "../src/content/projects";
-import { CHARCOAL } from "../src/components/parts/panel";
+import { CHARCOAL } from "../src/content/stretch/story";
 import { renderedContrast } from "./support/rendered-contrast";
 
 // The shared parts (src/app/parts.css and shared.css; docs/design/DESIGN.md "Controls" and "One of each"), on

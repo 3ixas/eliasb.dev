@@ -39,9 +39,9 @@
     --stock: #ffffff;
     --stock-end: #f5f4f0;
     --shadow: rgb(30 28 22 / 0.3);
-    /* A screenshot with a white ground, in the page: a little dimmer in the dark, level with the stock. The larger view keeps its own light.
-       Empty in the light, so a rule can add to it (the hover in shared.css) and one that only reads it draws no filter. */
-    --screenshot: ;
+    /* A screenshot with a white ground, in the page: a little dimmer in the dark, level with the stock. The larger view keeps its own light. */
+    --screenshot: none;
+    --screenshot-hover: brightness(0.95);
     /* The light a panel's top edge catches, in the dark only. */
     --top-light: 0 0 transparent;
     /* The brass an object is drawn in: printed, so the same in both themes. */
@@ -121,6 +121,7 @@
       --stock-end: #dfded8;
       --shadow: rgb(0 0 0 / 0.7);
       --screenshot: brightness(0.93);
+      --screenshot-hover: brightness(0.88);
       --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
     }
   }
@@ -147,6 +148,7 @@
     --stock-end: #dfded8;
     --shadow: rgb(0 0 0 / 0.7);
     --screenshot: brightness(0.93);
+    --screenshot-hover: brightness(0.88);
     --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
   }
 
@@ -172,6 +174,7 @@
     --stock-end: #dfded8;
     --shadow: rgb(0 0 0 / 0.7);
     --screenshot: brightness(0.93);
+    --screenshot-hover: brightness(0.88);
     --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
   }
 }

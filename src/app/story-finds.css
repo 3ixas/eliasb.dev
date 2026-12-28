@@ -45,7 +45,7 @@
 
   /* "Give AI work phases": each phase marked in turn, as its own stage. */
   .essay .phased {
-    --mk: light-dark(rgb(0 150 94 / 0.26), rgb(62 207 142 / 0.26));
+    --mk: light-dark(rgb(0 150 94 / 0.26), rgb(86 197 150 / 0.26));
   }
   .essay .ph {
     border-radius: 2px;

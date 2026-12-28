@@ -134,7 +134,10 @@
       text-decoration-color: var(--cobalt);
     }
     body .zoom:hover > img {
-      filter: var(--screenshot) brightness(0.95);
+      filter: brightness(0.95);
+    }
+    body [data-home] .zoom:hover > img {
+      filter: var(--screenshot-hover);
     }
     body .fs__plateBox:has(.fs__switch:hover) .fs__art {
       filter: brightness(1.06);
