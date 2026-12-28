@@ -545,7 +545,7 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
     // Drawn last, round the outside of its stitches, which stand past the block at its sides.
     on.restore();
     if (ringed) {
-      round(0.655, 0.24, dark ? "#0d0d0f" : "#fffdf6", 5.5);
+      round(0.655, 0.24, dark ? "#0c0f17" : "#fffdf6", 5.5);
       round(0.645, 0.23, dark ? "#f4f4f2" : "#141416", 2.5);
     } else round(0.6, 0.2, light(dark ? 0.6 : 0.95), 1.5);
     return [x - b * 0.08, y - b * 0.12];

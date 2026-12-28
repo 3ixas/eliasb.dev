@@ -3,7 +3,7 @@
     .tile { fill: #fbfbf9; stroke: rgba(20, 20, 22, 0.14); stroke-width: 1; }
     .mark { fill: #2443d6; }
     @media (prefers-color-scheme: dark) {
-      .tile { fill: #0d0d0f; stroke: rgba(240, 239, 235, 0.16); }
+      .tile { fill: #0c0f17; stroke: rgba(222, 230, 245, 0.16); }
       .mark { fill: #8c9eff; }
     }
   </style>

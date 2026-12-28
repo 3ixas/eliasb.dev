@@ -5,19 +5,19 @@
       "width": 650,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "3c89a98482aeb61df67330dd56bb5b2d067c03067f37dcb996c2f5c3b05e4442"
+      "fingerprint": "0ee329ac9be21f24de822a08aa2e5b775aeeb30c9fb3b3639b8d43d86637bc62"
     },
     "pass-joveen.png": {
       "width": 654,
       "height": 1180,
       "shadowPadX": 56,
-      "fingerprint": "c4263982c4bdd73711ff221de51f1ad2d98a1b7dbce4b69b8c2b7c7efdbfb243"
+      "fingerprint": "e9caf27f114813d53aea96faeda961b1f86abf7ea4939dcbaa9ec4835e828bcc"
     },
     "pass-optegra.png": {
       "width": 652,
       "height": 1178,
       "shadowPadX": 56,
-      "fingerprint": "c699dd21b791a3117d60b91f87f8c54a01c44a6fa153aa4347d262e9a4e76247"
+      "fingerprint": "6d4c4fe998d25d72e0ec0f07287f44f5f314cb2ca0f615c7a0ee7a50ac1eabcc"
     },
     "jar.png": {
       "width": 864,
@@ -28,7 +28,7 @@
         "width": 726,
         "height": 1191
       },
-      "fingerprint": "6ad52e84430d3ddc843e0c2907eabbe71a37fe1dd9121736032b4dbf0ef7dd27"
+      "fingerprint": "b03390b47b46aa5548dd10be9a3ce0f1d2f7bf1b45a84ff28f045f486d6265a3"
     },
     "swing-tag.png": {
       "width": 574,
@@ -39,7 +39,7 @@
         "width": 570,
         "height": 895
       },
-      "fingerprint": "ad38a0b888c77cb6d91081ea89338abcf1cc7047618e6fd2b8e37c033774f332"
+      "fingerprint": "d1b31669d54c99067b21b8dae6fa6f1a51826737d2836bfa1f6b2730216426cf"
     },
     "timer.png": {
       "width": 1192,
@@ -50,7 +50,7 @@
         "width": 1344,
         "height": 1344
       },
-      "fingerprint": "5875c98e20857b254bb8b6a1fea639640297f27d42f960208106097dbbae74f9"
+      "fingerprint": "2857c289f3a0c68a2a32e7fb3b593a72b0f593a0befef47d43b1f7e30da8a92a"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { roleStories, roleStorySlugs } from "../src/content/stretch/role-stories";
 import { featuredSlugs, projects } from "../src/content/projects";
+import { CHARCOAL } from "../src/content/stretch/story";
 import { renderedContrast } from "./support/rendered-contrast";
 
 // The shared parts (src/app/parts.css and shared.css; docs/design/DESIGN.md "Controls" and "One of each"), on
@@ -34,15 +35,15 @@ const style = (target: Locator, ...properties: string[]) =>
   }, properties);
 
 test.describe("The next page's panel", () => {
-  test("is its page's field and ink in both themes, with the site's one corner and no edge or shadow", async ({ page }) => {
+  test("is its page's field and ink in both themes, with the site's one corner, a lit top edge in the dark and the charcoal as raised paper there", async ({ page }, testInfo) => {
     await page.goto(fixture);
     for (const [slug, { field, ink }] of fields) {
       expect(await style(panel(page, slug), "border-top-left-radius", "background-color", "color", "border-top-width", "box-shadow"), slug).toEqual({
         "border-top-left-radius": "12px",
-        "background-color": rgb(field),
+        "background-color": field === CHARCOAL && dark(testInfo.project.name) ? "rgb(26, 32, 45)" : rgb(field),
         color: rgb(ink),
         "border-top-width": "0px",
-        "box-shadow": "none",
+        "box-shadow": dark(testInfo.project.name) ? "rgba(222, 230, 245, 0.12) 0px 1px 0px 0px inset" : "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
       });
     }
   });
@@ -58,7 +59,7 @@ test.describe("The next page's panel", () => {
 
   test("a paper panel follows the theme", async ({ page }, testInfo) => {
     await page.goto(fixture);
-    await expect(panel(page, "paper")).toHaveCSS("background-color", dark(testInfo.project.name) ? "rgb(25, 25, 28)" : "rgb(251, 251, 249)");
+    await expect(panel(page, "paper")).toHaveCSS("background-color", dark(testInfo.project.name) ? "rgb(26, 32, 45)" : "rgb(251, 251, 249)");
   });
 });
 

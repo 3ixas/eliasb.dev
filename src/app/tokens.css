@@ -39,6 +39,11 @@
     --stock: #ffffff;
     --stock-end: #f5f4f0;
     --shadow: rgb(30 28 22 / 0.3);
+    /* A screenshot with a white ground, in the page: a little dimmer in the dark, level with the stock. The larger view keeps its own light. */
+    --screenshot: none;
+    --screenshot-hover: brightness(0.95);
+    /* The light a panel's top edge catches, in the dark only. */
+    --top-light: 0 0 transparent;
     /* The brass an object is drawn in: printed, so the same in both themes. */
     --brass: #d1a546;
 
@@ -95,16 +100,16 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-lights]):not([data-theme]) {
-      --page: #0d0d0f;
-      --band: #14151a;
-      --paper: #19191c;
-      --ink: #f0efeb;
-      --muted: #a3a29c;
-      --hair: rgb(240 239 235 / 0.16);
-      --tint: rgb(240 239 235 / 0.07);
+      --page: #0c0f17;
+      --band: #131824;
+      --paper: #1a202d;
+      --ink: #e8e7e3;
+      --muted: #a2a4a8;
+      --hair: rgb(222 230 245 / 0.16);
+      --tint: rgb(222 230 245 / 0.07);
       --cobalt: #8c9eff;
-      --green: #3ecf8e;
-      --year-0: rgb(240 239 235 / 0.07);
+      --green: #56c596;
+      --year-0: rgb(222 230 245 / 0.07);
       --year-1: #1e5c42;
       --year-2: #23845a;
       --year-3: #2fb078;
@@ -115,20 +120,23 @@
       --stock: #eeede8;
       --stock-end: #dfded8;
       --shadow: rgb(0 0 0 / 0.7);
+      --screenshot: brightness(0.93);
+      --screenshot-hover: brightness(0.88);
+      --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
     }
   }
 
   :root[data-lights="on"]:not([data-theme="light"]) {
-    --page: #0d0d0f;
-    --band: #14151a;
-    --paper: #19191c;
-    --ink: #f0efeb;
-    --muted: #a3a29c;
-    --hair: rgb(240 239 235 / 0.16);
-    --tint: rgb(240 239 235 / 0.07);
+    --page: #0c0f17;
+    --band: #131824;
+    --paper: #1a202d;
+    --ink: #e8e7e3;
+    --muted: #a2a4a8;
+    --hair: rgb(222 230 245 / 0.16);
+    --tint: rgb(222 230 245 / 0.07);
     --cobalt: #8c9eff;
-    --green: #3ecf8e;
-    --year-0: rgb(240 239 235 / 0.07);
+    --green: #56c596;
+    --year-0: rgb(222 230 245 / 0.07);
     --year-1: #1e5c42;
     --year-2: #23845a;
     --year-3: #2fb078;
@@ -139,19 +147,22 @@
     --stock: #eeede8;
     --stock-end: #dfded8;
     --shadow: rgb(0 0 0 / 0.7);
+    --screenshot: brightness(0.93);
+    --screenshot-hover: brightness(0.88);
+    --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
   }
 
   :root[data-theme="dark"] {
-    --page: #0d0d0f;
-    --band: #14151a;
-    --paper: #19191c;
-    --ink: #f0efeb;
-    --muted: #a3a29c;
-    --hair: rgb(240 239 235 / 0.16);
-    --tint: rgb(240 239 235 / 0.07);
+    --page: #0c0f17;
+    --band: #131824;
+    --paper: #1a202d;
+    --ink: #e8e7e3;
+    --muted: #a2a4a8;
+    --hair: rgb(222 230 245 / 0.16);
+    --tint: rgb(222 230 245 / 0.07);
     --cobalt: #8c9eff;
-    --green: #3ecf8e;
-    --year-0: rgb(240 239 235 / 0.07);
+    --green: #56c596;
+    --year-0: rgb(222 230 245 / 0.07);
     --year-1: #1e5c42;
     --year-2: #23845a;
     --year-3: #2fb078;
@@ -162,5 +173,8 @@
     --stock: #eeede8;
     --stock-end: #dfded8;
     --shadow: rgb(0 0 0 / 0.7);
+    --screenshot: brightness(0.93);
+    --screenshot-hover: brightness(0.88);
+    --top-light: inset 0 1px 0 rgb(222 230 245 / 0.12);
   }
 }

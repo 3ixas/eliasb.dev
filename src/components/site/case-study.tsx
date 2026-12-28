@@ -1,3 +1,4 @@
+import { CHARCOAL } from "@/content/stretch/story";
 import { DotLine } from "@/components/parts/dot-line";
 import { Fragment, type ReactNode } from "react";
 import { Brief, shortened } from "@/components/parts/brief";
@@ -112,7 +113,7 @@ function CaseChapter({ study, chapter }: { study: CaseStudy; chapter: Chapter })
 }
 
 /** The next project's panel is the one dark panel on every study: the projects' own colours belong to their pictures. */
-const nextColours = { field: "#1a1a1f", ink: "#f7f7f5" };
+const nextColours = { field: CHARCOAL, ink: "#f7f7f5" };
 
 /**
  * A case study (GLOSSARY.md; DESIGN.md "Long-form pages"; Take D 8): "← Things I make", the project's name, its type

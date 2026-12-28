@@ -98,11 +98,11 @@ test.describe("The Résumé", () => {
     }
   });
 
-  test("is white paper, in either theme", async ({ page }) => {
+  test("is white paper, dimmed to the pass's stock in the dark", async ({ page }, testInfo) => {
     await expect(sheet(page)).toBeVisible();
     await expect
       .poll(() => sheet(page).evaluate((el) => ({ paper: getComputedStyle(el).backgroundColor, ink: getComputedStyle(el).color })))
-      .toEqual({ paper: "rgb(255, 255, 255)", ink: "rgb(20, 20, 22)" });
+      .toEqual({ paper: testInfo.project.name.endsWith("-dark") ? "rgb(238, 237, 232)" : "rgb(255, 255, 255)", ink: "rgb(20, 20, 22)" });
   });
 
   test("fits the screen: no sideways scroll, and no words clipped", async ({ page }) => {

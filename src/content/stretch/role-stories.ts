@@ -5,6 +5,7 @@
  * appraisal, pay or level terms.
  */
 import type { RoleStory, RoleStorySlug } from "./role-story";
+import { CHARCOAL } from "./story.ts";
 
 /** One story for every employer: a missing or misspelt key does not compile. */
 export const roleStories: Record<RoleStorySlug, RoleStory> = {
@@ -258,7 +259,7 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
       light: { field: "#0a0a0a", ink: "#f2f2f2", swatch: "#737373" },
       dark: { field: "#ececec", ink: "#0a0a0a", swatch: "#7a7a7a" },
     },
-    panel: { field: "#1a1a1f", ink: "#f4f4f2" },
+    panel: { field: CHARCOAL, ink: "#f4f4f2" },
     next: "optegra",
   },
   optegra: {

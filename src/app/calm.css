@@ -8,7 +8,7 @@
 
   :root {
     /* The page, near white (#656); the dark page is the tokens' own. */
-    --page: light-dark(#f7f7f5, #0d0d0f);
+    --page: light-dark(#f7f7f5, #0c0f17);
 
     /* Inks: names and links in --ink, prose in --prose, labels in --muted. */
     --prose: #3b3a37;
@@ -31,13 +31,13 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-lights]):not([data-theme]) {
-      --prose: #cfcec8;
+      --prose: #c9c9c6;
       --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
     }
   }
   :root[data-lights="on"]:not([data-theme="light"]),
   :root[data-theme="dark"] {
-    --prose: #cfcec8;
+    --prose: #c9c9c6;
     --raised: 0 0 0 1px var(--hair), 0 10px 22px -14px rgb(0 0 0 / 0.8);
   }
 
@@ -201,6 +201,9 @@
     box-shadow: none;
     border: 0;
   }
+  .next-panel {
+    box-shadow: var(--top-light);
+  }
   body :is(.plate__again, .key, .copy-button, .button, .row, .zoom, .zoom > img):not(.plate__pic *, .field *, .next-panel *) {
     border-radius: var(--r-small);
   }
@@ -256,7 +259,7 @@
   }
   :root[data-lights="on"]:not([data-theme="light"]),
   :root[data-theme="dark"] {
-    --tile: #26262b;
+    --tile: #242b3a;
     --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
   }
   .opening__line {

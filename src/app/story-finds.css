@@ -33,7 +33,7 @@
 
   /* "both CPU and GPU": the same tests land on each, and each word goes green. */
   .essay .runs {
-    --ok: light-dark(#00764a, #3ecf8e);
+    --ok: light-dark(#00764a, #56c596);
   }
   .essay .runs__p {
     position: relative;
@@ -45,7 +45,7 @@
 
   /* "Give AI work phases": each phase marked in turn, as its own stage. */
   .essay .phased {
-    --mk: light-dark(rgb(0 150 94 / 0.26), rgb(62 207 142 / 0.26));
+    --mk: light-dark(rgb(0 150 94 / 0.26), rgb(86 197 150 / 0.26));
   }
   .essay .ph {
     border-radius: 2px;

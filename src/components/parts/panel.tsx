@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
-import type { PanelColours } from "@/content/stretch/story";
+import { CHARCOAL, CHARCOAL_IN_DARK, type PanelColours } from "@/content/stretch/story";
 
 /**
- * The next page's panel at a long-form page's end (NextPanel): its classes and its colours, kept in both themes. Without
- * colours it is paper and follows the theme.
+ * The next page's panel at a long-form page's end (NextPanel): its classes and its colours, kept in both themes but for the
+ * charcoal. Without colours it is paper and follows the theme.
  */
 export function panelSurface(colours: PanelColours | undefined) {
-  const style = colours ? ({ "--field": colours.field, "--panel-ink": colours.ink } as CSSProperties) : undefined;
+  const field = colours?.field === CHARCOAL ? `light-dark(${CHARCOAL}, ${CHARCOAL_IN_DARK})` : colours?.field;
+  const style = colours ? ({ "--field": field, "--panel-ink": colours.ink } as CSSProperties) : undefined;
   return { className: "panel", style };
 }
 

@@ -119,6 +119,11 @@
 
   /* ---- Controls that are drawings or plain words, under a pointer ---- */
 
+  /* The homepage's thumbnails, not the larger view in the same frame. Here, so the hover below still wins. */
+  :where([data-home]) .zoom > img {
+    filter: var(--screenshot);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     body .case-seg button:hover {
       color: var(--ink);
@@ -130,6 +135,9 @@
     }
     body .zoom:hover > img {
       filter: brightness(0.95);
+    }
+    body [data-home] .zoom:hover > img {
+      filter: var(--screenshot-hover);
     }
     body .fs__plateBox:has(.fs__switch:hover) .fs__art {
       filter: brightness(1.06);

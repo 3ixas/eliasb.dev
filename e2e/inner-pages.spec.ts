@@ -67,7 +67,7 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
     await expect(page.locator(".price-line__cut").first()).toHaveCSS("fill", "none");
 
     await page.goto("/resume");
-    await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", /^rgb\((255, 255, 255|238, 237, 232)\)$/);
 
     await page.goto("/nothing-here");
     await expect(page.locator(".not-found")).toHaveCSS("display", "grid");
@@ -100,6 +100,6 @@ test.describe("route stylesheet loading and client navigation (#572)", () => {
 
     await page.locator('a[href="/resume"]').first().click();
     await expect(page).toHaveURL(/\/resume$/);
-    await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator(".resume__sheet")).toHaveCSS("background-color", /^rgb\((255, 255, 255|238, 237, 232)\)$/);
   });
 });

@@ -104,12 +104,13 @@
     display: block;
     overflow: hidden;
     border-radius: 8px;
-    background: #fff;
+    background: var(--stock);
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.16),
       0 22px 40px -18px rgb(0 0 0 / 0.55);
   }
   .crop img {
+    filter: var(--screenshot);
     position: absolute;
     display: block;
     max-width: none;
@@ -425,7 +426,7 @@
   }
   .apl-a > .crop__in {
     border-radius: 10px;
-    background: #fff;
+    background: var(--stock);
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.16),
       0 22px 40px -18px rgb(0 0 0 / 0.55);

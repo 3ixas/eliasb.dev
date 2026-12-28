@@ -225,7 +225,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 
 ## The Résumé
 
-`/resume`: an A4 sheet of white paper (`#ffffff`) on the desk, in both themes, set in Newsreader and Instrument Sans. The name is larger with a cobalt pen line; experience runs down a strand with a knot and a date tag per job; Awards, Skills and Education sit in three columns at the foot and stack on a phone.
+`/resume`: an A4 sheet of white paper (`#ffffff`, and `#eeede8` in the dark) on the desk, set in Newsreader and Instrument Sans. The name is larger with a cobalt pen line; experience runs down a strand with a knot and a date tag per job; Awards, Skills and Education sit in three columns at the foot and stack on a phone.
 
 - **Each subject's object** sits on the sheet, screen only: each employer's pass hangs from the strand under its date tag, and Threshold's jar, Argus Risk's tags and Flowtime's timer stand beside their projects. Each is a link to its story, named by its subject and outside the Tab order (the text link is the keyboard's stop). The passes are live and drop onto the strand in order; the projects' objects are stills of the real ones. Under a hover, or while its text link has focus, an object lifts or swings. At rest nothing moves.
 - **Screen and print share words, order and links, not spacing**: the screen sheet is roomier and slightly taller than A4. In print each project has a knot in its colour in its object's place, "Illustrative" never prints, and the page is one A4 sheet. `pnpm resume:pdf` regenerates `public/Elias-Bennett-Resume.pdf`, held by `verify:resume`.
@@ -242,7 +242,7 @@ The end of every page: the title; the email, large, set to the width of the page
 ## Share cards and favicon
 
 - **Share cards**: 1200 × 630. The seven inner cards put one large object at the left and the page's words in a column from x 600 (so a centre-square crop keeps the name), "ELIAS BENNETT" at the top of the column; the homepage card keeps its headline at the left from x 80, "ELIAS BENNETT" at its foot, with the BNP Paribas pass hanging at the right. All use Newsreader 400 only and still images only, so the production renderer draws them. Every card is on the page's own near-white with one object, as the site is. Eight cards: the homepage, the three Role stories (their passes), the three case studies (Threshold's jar, Argus Risk's swing tag, Flowtime's timer) and Things I make (all three together); the Résumé and the 404 use the homepage's. Words hold AA. The stills live in `public/share/` with a manifest, taken from the pages by `pnpm share:assets` with the Résumé's, and held fresh by `verify:share-assets`.
-- **Favicon**: an outlined Newsreader 18pt SemiBold "E" in cobalt (`#2443d6`) on paper (`#fbfbf9`) with a hairline tile edge (`src/app/icon.svg`), `#8c9eff` on `#0d0d0f` in dark, with a 32 px PNG fallback and a 180 px Apple touch icon.
+- **Favicon**: an outlined Newsreader 18pt SemiBold "E" in cobalt (`#2443d6`) on paper (`#fbfbf9`) with a hairline tile edge (`src/app/icon.svg`), `#8c9eff` on `#0c0f17` in dark, with a 32 px PNG fallback and a 180 px Apple touch icon.
 
 ## Tokens
 
@@ -250,19 +250,21 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| page | `#f7f7f5` | `#0d0d0f` | Page background |
-| paper | `#fbfbf9` | `#19191c` | Cards that follow the theme |
-| ink | `#141416` | `#f0efeb` | Text |
-| muted | `#5f5e5a` | `#a3a29c` | Secondary text |
-| hair | ink at 14% | ink at 16% | Hairlines and 1 px outlines (not text) |
-| tint | ink at 5% | ink at 7% | Hover fills |
+| page | `#f7f7f5` | `#0c0f17` | Page background |
+| paper | `#fbfbf9` | `#1a202d` | Cards that follow the theme |
+| ink | `#141416` | `#e8e7e3` | Text |
+| muted | `#5f5e5a` | `#a2a4a8` | Secondary text |
+| hair | ink at 14% | `#dee6f5` at 16% | Hairlines and 1 px outlines (not text) |
+| tint | ink at 5% | `#dee6f5` at 7% | Hover fills |
 | cobalt | `#2443d6` | `#8c9eff` | The accent |
-| green | `#00965e` | `#3ecf8e` | BNP Paribas's green as a mark on the page |
+| green | `#00965e` | `#56c596` | BNP Paribas's green as a mark on the page |
 | GitHub year, 0 to 4 | tint, `#a8e6c4`, `#5fcf98`, `#1fae70`, `#00804f` | tint, `#1e5c42`, `#23845a`, `#2fb078`, `#46d996` | Contribution levels |
+
+**The dark page** is a very dark blue, the colour the sky over London at the foot of every page starts from, and not a neutral black. What is nearer is lighter: page, then the page's end (`#131824`), then paper. Text stops at about 90% white. A next-page panel's top edge catches a hairline of light, and the charcoal panel (`CHARCOAL`, story.ts) takes the page's own paper there. White paper and screenshots with a white ground are printed on the pass's stock (`--stock`, `#eeede8`; `--screenshot`), the Résumé's sheet included, except in print and in the larger view, which keep their own white. There is no glow of a picture's colour behind a heading.
 
 **Employer fields** (field, ink): BNP Paribas `#00965e`, `#04140d`; Joveen `#1a1a1f`, `#f4f4f2`; Optegra `#07535b` (or `#006765`), `#f0fbf9` / `#ffffff`. **Project fields**: Threshold `#c58f5e`, `#1a1714`; Argus Risk `#4f86f7`, `#060a14`; Flowtime `#2a211b`, `#ece4d8`. They are data on each Role story and project, worn by the pass's band, the pen strokes, the share cards and the next-page panel, never as a panel behind an object. Lanyards: BNP Paribas `#0b6b47`, Joveen `#2b2b2d`, Optegra `#00aa90`.
 
-**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (`--brass` in `tokens.css`; the rest of an object's colours are its own stylesheet's), and are the same in both themes. Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
+**Objects** are drawn in paper and brass with a crisp near-black edge, so the body or the edge holds 3:1 on any field (`--brass` in `tokens.css`; the rest of an object's colours are its own stylesheet's), and are the same in both themes, white paper aside. Every text pair passes WCAG 2.2 AA, measured on the rendered page, on every field and over every glow.
 
 ## Colour rules
 
