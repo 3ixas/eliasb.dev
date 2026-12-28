@@ -12,6 +12,7 @@ const html = `
   <a class="y" href="https://example.com/a?b=1&amp;c=2">query</a>
   <a href="https://www.eliasb.dev/work/x">own site</a>
   <a href="https://eliasb.dev/">own apex</a>
+  <a href="https://flowtime.eliasb.dev/">product on a subdomain</a>
   <a href="/work/relative">relative</a>
   <a href="mailto:me@eliasb.dev">mail</a>
   <a href="#top">fragment</a>
@@ -20,6 +21,7 @@ const html = `
 assert.deepEqual(externalLinks(html), [
   'https://github.com/3ixas/eliasb.dev',
   'https://example.com/a?b=1&c=2',
+  'https://flowtime.eliasb.dev/',
   'https://single.example/q',
 ]);
 assert.deepEqual(
@@ -27,6 +29,7 @@ assert.deepEqual(
   [
     ['https://github.com/3ixas/eliasb.dev', ['/']],
     ['https://example.com/a?b=1&c=2', ['/', '/resume']],
+    ['https://flowtime.eliasb.dev/', ['/']],
     ['https://single.example/q', ['/']],
   ],
 );

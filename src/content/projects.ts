@@ -109,7 +109,7 @@ const entries = [
     category: "products",
     links: {
       caseStudy: "/things-i-make/flowtime",
-      live: "https://flowtime-focus-timer.vercel.app",
+      live: "https://flowtime.eliasb.dev/",
       code: "https://github.com/3ixas/flowtime-focus-timer",
     },
     screenshot: {

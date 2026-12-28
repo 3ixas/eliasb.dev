@@ -296,7 +296,7 @@ for (const [href, expected] of [
   ["https://www.goodreads.com/user/show/1", "Goodreads"],
   ["https://letterboxd.com/3lxas/", "Letterboxd"],
   ["https://threshold-beta.vercel.app/london", "Threshold"],
-  ["https://flowtime-focus-timer.vercel.app", "Flowtime"],
+  ["https://flowtime.eliasb.dev/", "Flowtime"],
   ["https://web.archive.org/web/20240605112227/https://www.optegra.com/", "the Wayback Machine"],
   ["https://www.joveen.com/", "joveen.com"],
 ]) {

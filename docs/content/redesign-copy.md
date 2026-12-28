@@ -601,7 +601,7 @@ What only a machine or a screen reader is given (`src/content/markdown.ts`, `src
 | Host label | letterboxd.com → Letterboxd |
 | Host label | web.archive.org → the Wayback Machine |
 | Host label | threshold-beta.vercel.app → Threshold |
-| Host label | flowtime-focus-timer.vercel.app → Flowtime |
+| Host label | flowtime.eliasb.dev → Flowtime |
 
 ## Checks
 
