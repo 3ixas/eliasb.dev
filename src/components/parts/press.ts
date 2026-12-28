@@ -29,7 +29,7 @@ const IDLE = 1000;
 const REST = 170;
 /** How fast a finger's first move goes up or down to be a swipe (px/ms), and how far, as one that trembles does neither. */
 const SWIPE = { speed: 0.12, far: 2 } as const;
-/** How long after a press the browser's own click for it may still come (ms). */
+/** How long after a press the browser's own click for it may still be made (ms). */
 const QUIET = { touch: 800, mouse: 400 } as const;
 
 export type Press = {
@@ -222,7 +222,8 @@ export function handlePresses(targets: readonly HTMLElement[], width: () => numb
   };
   const swallow = (event: MouseEvent) => {
     // A click from a key or assistive technology (detail 0) is never a press's own, however soon after one it comes.
-    if (event.detail === 0 || (!press && performance.now() > quiet) || skipped(event)) return;
+    // The press's own is known by when the hand made it: a slow page can deliver it long after.
+    if (event.detail === 0 || (!press && event.timeStamp > quiet) || skipped(event)) return;
     event.preventDefault();
     event.stopPropagation();
   };

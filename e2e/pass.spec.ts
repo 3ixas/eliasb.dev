@@ -127,6 +127,19 @@ test.describe("The flat pass", () => {
     await expect(button).toHaveAttribute("aria-pressed", "false");
   });
 
+  test("a hold let go on a slow page is still not a turn, though its click comes late", async ({ page }) => {
+    // The page is busy from the moment the hand lets go, so the browser's click for the press arrives well after it.
+    await page.evaluate(() =>
+      window.addEventListener("pointerup", () => {
+        for (const start = performance.now(); performance.now() - start < 600; );
+      }),
+    );
+    const clicked = page.evaluate(() => new Promise<void>((done) => window.addEventListener("click", () => done(), { capture: true, once: true })));
+    await drag(page, pass(page).locator(".pass__card"), 40, 0);
+    await clicked;
+    await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
+  });
+
   test("a sideways drag or a short pull leaves the theme as it was", async ({ page }) => {
     const card = pass(page).locator(".pass__card");
     const width = (await card.boundingBox())!.width;
