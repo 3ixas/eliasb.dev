@@ -642,8 +642,18 @@
       column-gap: 24px;
       align-items: end;
     }
+    /* The photo has its words on it. */
+    [data-item="print"] {
+      column-gap: 0;
+    }
+    /* Its lean takes some of the room beside it. It keeps its column when there is no book. */
+    [data-item="ticket"] {
+      grid-column: 3;
+      column-gap: 30px;
+    }
     /* Nearer the others' height: a book's cover is the heaviest thing here. */
     [data-item="book"] {
+      grid-column: 2;
       --u: 0.86px;
       justify-self: center;
       column-gap: 36px;

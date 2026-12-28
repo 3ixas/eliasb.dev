@@ -106,6 +106,17 @@ test.describe("Off the clock: the book and the film", () => {
     await expect(item(page, "ticket").getByRole("link")).toHaveAccessibleName(/opens Letterboxd in a new tab/);
   });
 
+  test("on a wide screen the ticket stands on the edge of What I'm building now, with a book or without", async ({ page }) => {
+    test.skip(width(page) < 1025, "Over their words, on columns of their own, when narrower");
+    const left = async (of: ReturnType<typeof item>) => (await of.boundingBox())?.x ?? NaN;
+    const edges = async () => [await left(item(page, "ticket")), await left(section(page).locator(".scarf__making"))];
+    await page.goto("/fixtures/home");
+    await expect.poll(async () => { const [ticket, making] = await edges(); return making > 0 && Math.abs(ticket - making) <= 1; }).toBe(true);
+    const [edge] = await edges();
+    await still(page, "book-none");
+    await expect.poll(async () => Math.abs((await left(item(page, "ticket"))) - edge)).toBeLessThanOrEqual(1);
+  });
+
   for (const [name, thing, fallback] of [["book-none", "book", reading.fallback], ["film-none", "ticket", watched.fallback]] as const) {
     test(`${name}: the words say so, with no object and nothing to open`, async ({ page }) => {
       await still(page, name);
