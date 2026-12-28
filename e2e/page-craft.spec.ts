@@ -237,16 +237,16 @@ for (const route of ["/work/bnp-paribas", "/things-i-make/threshold", "/things-i
 test("the second lines of the path's steps, and the titles off the clock, each share a line", async ({ page }) => {
   test.skip(page.viewportSize()!.width === 390, "One under another on a phone");
   await atRest(page, "/fixtures/home");
-  // A title long enough to wrap, so the grid holds the lines and not luck.
+  // A title long enough to wrap, so the layout holds the lines and not luck. It may end level with its neighbour, not start.
   await page.locator("[data-item='book'] .still__link").evaluate((link) => link.prepend("The longest title on the whole shelf, by some way: "));
-  for (const siblings of [".line__steps span", ".still .still__named", ".still .still__line"]) {
+  for (const [siblings, edge] of [[".line__steps span", "top"], [".still .still__named", "bottom"], [".still .still__line", "top"]] as const) {
     const lines = page.locator(siblings);
     await expect.poll(() => lines.count()).toBeGreaterThan(1);
     const spread = () =>
-      lines.evaluateAll((all) => {
-        const tops = all.map((each) => each.getBoundingClientRect().top);
-        return Math.max(...tops) - Math.min(...tops);
-      });
+      lines.evaluateAll((all, side) => {
+        const edges = all.map((each) => each.getBoundingClientRect()[side]);
+        return Math.max(...edges) - Math.min(...edges);
+      }, edge);
     await expect.poll(spread, { message: siblings }).toBeLessThanOrEqual(1);
   }
 });

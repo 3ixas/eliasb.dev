@@ -88,8 +88,9 @@ test.describe("Off the clock: the book and the film", () => {
   });
 
   test("the book's and the film's words have room to be read as lines", async ({ page }) => {
-    await still(page);
-    for (const thing of ["book", "ticket"] as const) {
+    // Titles that fill their lines: a short one's words are only as wide as it is.
+    for (const [thing, long] of [["book", "book-long"], ["ticket", "film-long"]] as const) {
+      await still(page, long);
       await expect.poll(async () => (await item(page, thing).locator(".still__words").boundingBox())!.width, { message: thing }).toBeGreaterThan(160);
     }
   });
@@ -103,6 +104,17 @@ test.describe("Off the clock: the book and the film", () => {
     await expect(item(page, "ticket").locator(".still__line .sr-only")).toHaveText("Rated 3.5 out of 5");
     await expect(label.locator(".sr-only")).toHaveText("Last watched 14 September");
     await expect(item(page, "ticket").getByRole("link")).toHaveAccessibleName(/opens Letterboxd in a new tab/);
+  });
+
+  test("on a wide screen the ticket stands on the edge of What I'm building now, with a book or without", async ({ page }) => {
+    test.skip(width(page) < 1025, "Over their words, on columns of their own, when narrower");
+    const left = async (of: ReturnType<typeof item>) => (await of.boundingBox())?.x ?? NaN;
+    const edges = async () => [await left(item(page, "ticket")), await left(section(page).locator(".scarf__making"))];
+    await page.goto("/fixtures/home");
+    await expect.poll(async () => { const [ticket, making] = await edges(); return making > 0 && Math.abs(ticket - making) <= 1; }).toBe(true);
+    const [edge] = await edges();
+    await still(page, "book-none");
+    await expect.poll(async () => Math.abs((await left(item(page, "ticket"))) - edge)).toBeLessThanOrEqual(1);
   });
 
   for (const [name, thing, fallback] of [["book-none", "book", reading.fallback], ["film-none", "ticket", watched.fallback]] as const) {

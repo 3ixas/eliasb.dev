@@ -151,10 +151,29 @@ test.describe("Things I make with motion", () => {
     await expect(jar).toHaveAttribute("data-lid", "up");
     await expect(jar).not.toHaveAttribute("data-lid", "up");
     const full = (await shown()).length;
-    await pick("Room");
-    // Watched every frame, since the notes are gone within a second.
-    await page.waitForFunction(() => [...document.querySelectorAll("#threshold .gj--front [data-lands]")].some((note) => Number(getComputedStyle(note).opacity) < 0.5));
-    await pick("3-bed");
+    // The notes are gone within a second, less than one slow frame can take. So the answer goes back from inside the page, as
+    // the first note leaves and most of the way through its going.
+    const fading = await room(page, "3-bed").evaluate((back: HTMLInputElement) => {
+      const animate = Element.prototype.animate;
+      return new Promise<number>((resolve) => {
+        Element.prototype.animate = function (...how) {
+          const lift = animate.apply(this, how);
+          if (this.matches("#threshold .gj--front [data-lands]")) {
+            Element.prototype.animate = animate;
+            lift.currentTime = Number(lift.effect!.getTiming().duration) * 0.9;
+            const opacity = Number(getComputedStyle(this).opacity);
+            // Once the jar has kept hold of the note's going.
+            queueMicrotask(() => {
+              back.click();
+              resolve(opacity);
+            });
+          }
+          return lift;
+        };
+        [...document.querySelectorAll<HTMLInputElement>(`input[name="${back.name}"]`)].find((radio) => radio.value === "room")!.click();
+      });
+    });
+    expect(fading).toBeLessThan(0.5);
     await expect(jar).not.toHaveAttribute("data-lid", "up");
     await expect.poll(shown).toEqual(Array.from({ length: full }, () => 1));
   });
