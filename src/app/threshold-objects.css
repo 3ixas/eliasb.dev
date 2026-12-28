@@ -181,11 +181,6 @@
     container-type: inline-size;
     padding-top: 40px;
   }
-  .tlink-folder > figcaption {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: var(--type-small);
-  }
   .tlink-folder__leaf {
     position: relative;
     /* The tab and the print stand out of the folder's top. */

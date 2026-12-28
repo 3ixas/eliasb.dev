@@ -539,3 +539,4 @@ Signed off by Elias on 8 December 2026 ([#594](https://github.com/3ixas/eliasb.d
 | Date | Issue | What changed |
 | --- | --- | --- |
 | 11 Dec 2026 | [#608](https://github.com/3ixas/eliasb.dev/issues/608) | A picture's open view keeps its button's word, Close, the site's word since #471 |
+| 28 Dec 2026 | [#665](https://github.com/3ixas/eliasb.dev/pull/665) | Eleven cuts that Elias approved after a review of every live page: seven lead lines on the case studies that only introduced their section, four captions and mottoes, what was said twice on Flowtime and BNP Paribas, “p95” in the results in plain words, and the 404’s two lines |

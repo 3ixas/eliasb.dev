@@ -643,7 +643,7 @@ async function verifyNotFound(baseUrl) {
   }
   const heading = markup.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "";
   equal(plainText(heading), "This page doesn’t exist.", "404 heading");
-  check(plainText(markup).includes("It’s moved, or it never did. Everything else is where you left it."), "404 line");
+  check(plainText(markup).includes("The link may be old or mistyped."), "404 line");
   check(hrefs(markup).some(({ href }) => href === "/#work"), "The 404 should link to the homepage's sections");
   // Prerendered once for every address: the pass prints none until the browser reads it.
   check(markup.includes('aria-label="Visitor. Not on file."'), "The 404's Visitor pass should be named Visitor. Not on file. before script");

@@ -38,7 +38,6 @@ export function NotFoundView() {
           <h2 id="try-title" className="not-found__try-title">
             {copy.tryTitle}
           </h2>
-          <p className="not-found__note">{copy.tryNote}</p>
           <ul className="not-found__list">
             {sectionLinks.map(({ id, label }) => (
               <li key={id}>

@@ -233,9 +233,7 @@ export function FocusAnswer() {
               </span>
             </span>
           </div>
-          <p className="wa__focus">
-            {flowCopy.focus} <b>{flowCopy.minutes(shown.focus)}</b>
-          </p>
+          <p className="wa__focus">{flowCopy.minutes(shown.focus)}</p>
         </div>
         <p className="wa__break">
           {flowCopy.break} <span>{flowCopy.minutes(shown.break)}</span>

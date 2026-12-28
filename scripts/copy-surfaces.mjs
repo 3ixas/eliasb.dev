@@ -62,7 +62,7 @@ const index = homepageMarkdown();
 // are the story's own words (roleStorySceneProblems holds them); the simulation the story shares with Work.
 const stories = roleStorySlugs.map((slug) => roleStories[slug]);
 const figureWords = (figure) => {
-  if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state, figure.caption];
+  if (figure.kind === "flag") return [figure.live, figure.toggled, figure.state];
   if (figure.kind === "certificate") return [figure.alt, figure.caption];
   if (figure.kind === "screens") return [...figure.images.map(({ alt }) => alt), figure.source.label];
   if (figure.kind === "scale") return [...figure.rows.flatMap(({ what, before, after, description }) => [what, before.label, after.label, description ?? ""]), figure.caption];

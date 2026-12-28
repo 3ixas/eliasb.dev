@@ -69,7 +69,6 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
       "what-i-took-with-me": {
         paragraphs: [
           "I was nominated as an AI Champion in the risk division, and the workflow is now used by several teams across the department. I also won a Take Ownership award.",
-          "The habit underneath all of it: write down what you’re doing before you build it, and ship it so it’s safe to undo.",
         ],
       },
     },
@@ -80,7 +79,6 @@ export const roleStories: Record<RoleStorySlug, RoleStory> = {
         live: "Live pricing · today’s path",
         toggled: "New path · no stale file · cached",
         state: "off by default",
-        caption: "Protect the blast radius.",
       },
       // Each row in its own unit: working days (two weeks taken as ten), and minutes, 30–40 as a range and under 5 as a bound.
       "what-changed": {

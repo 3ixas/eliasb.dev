@@ -128,7 +128,8 @@ export function caseStudyProblems(studies: readonly CaseStudy[], catalogue: read
     }
     for (const key of caseStudySectionKeys) {
       const section = study.sections[key];
-      if (!storySectionHasContent(section)) {
+      // On paper holds the line from the spec, which every study has.
+      if (key !== "written-down-first" && !storySectionHasContent(section)) {
         problems.push(`Case study "${study.slug}" has an empty "${key}" section.`);
       }
     }

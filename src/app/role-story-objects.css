@@ -171,11 +171,6 @@
     text-align: center;
     white-space: nowrap;
   }
-  body [data-role-story="bnp-paribas"] .fs .fs__cap {
-    margin: 30px 0 0 var(--plate);
-    color: var(--ink);
-    font: 400 18px/1.4 var(--serif);
-  }
 
   @media (max-width: 719.98px) {
     /* The diagram full width, its switch a small thing over it. */
@@ -199,9 +194,6 @@
       top: 83.8%;
       left: 8%;
       transform: none;
-    }
-    body [data-role-story="bnp-paribas"] .fs .fs__cap {
-      margin: 30px 0 0;
     }
   }
 

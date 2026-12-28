@@ -42,7 +42,6 @@ export function FlagObject() {
   return (
     <figure className="fs" data-picture="">
       <FlagSwitch live={flag.live} toggled={flag.toggled} state={flag.state} on={roleStoryScenes["bnp-paribas"].flagOn} said={howIWork.flag.said} />
-      <figcaption className="fs__cap">{flag.caption}</figcaption>
     </figure>
   );
 }

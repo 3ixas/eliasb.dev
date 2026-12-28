@@ -58,7 +58,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
       },
       decisions: {
         points: [
-          "Live pricing relied on a file that was no longer reliably there. I built a path that doesn’t need it, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for.",
+          "I built a path that doesn’t need the file, behind a feature flag that defaults to off, with an end-to-end test nobody had asked for.",
           "The commodity loader reads ten file types. I check the links between records, so an orphaned one is caught on load and not in a simulation.",
           "Each stage has its own agent, which only sees what that stage needs. That keeps it from skipping ahead.",
         ],
@@ -70,7 +70,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
         ],
       },
       "what-i-took-with-me": {
-        paragraphs: ["**Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award.", "Write it down before you build it, and ship it so it’s safe to undo."],
+        paragraphs: ["**Several teams across the department now use the workflow.** I was nominated as an AI Champion and won a Take Ownership award."],
       },
     },
   },
@@ -79,7 +79,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
     results: [
       { value: "−40%", label: "page load" },
       { value: "+30%", label: "mobile retention" },
-      { value: "230 ms", label: "key API p95, down from 520 ms" },
+      { value: "230 ms", label: "for 95% of key API calls, down from 520 ms" },
     ],
     sections: {
       "the-role": { paragraphs: ["**It was my first job as a software engineer**, and I did a coding bootcamp alongside it."] },
@@ -92,7 +92,7 @@ export const roleGlance: Record<RoleStorySlug, Glance<RoleStoryChapter> & { resu
     lede: "I was in marketing, and the best part was working with the engineers who built our website.",
     results: [
       { value: "88%", label: "Core Web Vitals pass rate, up from 62%" },
-      { value: "−30%", label: "p95 page load" },
+      { value: "−30%", label: "page load on the slowest visits" },
       { value: "+15%", label: "consultation conversion" },
     ],
     sections: {
@@ -126,8 +126,8 @@ export const caseGlance: Record<CaseStudySlug, Glance<CaseStudySectionKey>> = {
   flowtime: {
     lede: "A focus timer that counts up, then sets a break in proportion.",
     sections: {
-      "where-it-started": { paragraphs: ["**Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up while you focus, then sets a break in proportion."] },
-      "how-its-built": { paragraphs: ["**It works offline**, and your sessions live on your device."] },
+      "where-it-started": { paragraphs: ["**Twenty-five minutes in, the timer would cut me off mid-flow.** Flowtime counts up instead."] },
+      "how-its-built": { paragraphs: ["It works offline."] },
       "whats-next": { points: ["Keep local storage as the default.", "Show the time of day you focus longest."] },
     },
   },

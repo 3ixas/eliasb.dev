@@ -6,7 +6,6 @@ import { CardIndex, TimeCard } from "@/components/site/flowtime-deferred";
 import { Receipts } from "@/components/site/threshold-deferred";
 import { projects } from "@/content/projects";
 import { caseStudies } from "@/content/stretch/case-studies";
-import { thresholdLinkCopy } from "@/content/stretch/threshold-link";
 
 /*
  * What stands beside the case studies' words, after the object each opens on: one decision's, and how it's built. Every
@@ -47,11 +46,10 @@ export function LinkFolder({ children = <ThresholdLink /> }: { children?: ReactN
         )}
         {children}
       </div>
-      <figcaption>{thresholdLinkCopy.caption}</figcaption>
     </figure>
   );
 }
 export const ArgusTape = () => beside("tp", <EventTape name={event} />);
-export const ArgusBuilt = () => beside("sr", <ServicePlates label={`${built.heading} ${paragraph}`} names={services} stream={own(paragraph, /to (Kafka)/)} />);
+export const ArgusBuilt = () => beside("sr", <ServicePlates label={paragraph} names={services} stream={own(paragraph, /to (Kafka)/)} />);
 export const FlowtimeCard = () => beside("tc", <TimeCard />);
 export const FlowtimeStore = () => beside("sx", <CardIndex />);
