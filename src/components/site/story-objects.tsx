@@ -40,7 +40,7 @@ export function FlagObject() {
   const flag = roleStories["bnp-paribas"].figures?.decisions;
   if (flag?.kind !== "flag") throw new Error('Role story "bnp-paribas": its decisions figure should be a flag');
   return (
-    <figure className="fs" data-asm="picture" data-picture="">
+    <figure className="fs" data-picture="">
       <FlagSwitch live={flag.live} toggled={flag.toggled} state={flag.state} on={roleStoryScenes["bnp-paribas"].flagOn} said={howIWork.flag.said} />
       <figcaption className="fs__cap">{flag.caption}</figcaption>
     </figure>
@@ -49,14 +49,14 @@ export function FlagObject() {
 
 /**
  * The Take Ownership certificate as a print held to the ground by one drawing pin, its lower corners lifting off, under
- * the homepage's light (board 6, run 37). The print is the site's zoomable image: pressing it opens it large in place
- * and back, Escape too. Scroll lays the print and then the pin (`data-asm="picture"`); reduced motion rests it.
+ * the homepage's light (board 6). The print is the site's zoomable image: pressing it opens it large in place
+ * and back, Escape too.
  */
 export function TakenPrint() {
   const certificate = roleStories["bnp-paribas"].figures?.["what-i-took-with-me"];
   if (certificate?.kind !== "certificate") throw new Error('Role story "bnp-paribas": what I took with me should be a certificate');
   return (
-    <figure className="tp" data-asm="picture" data-picture="">
+    <figure className="tp" data-picture="">
       <div className="tp__obj">
         <div className="tp__paper">
           <ZoomableImage src={certificate.src} alt={certificate.alt} width={certificate.width} height={certificate.height} sizes={columnImageSizes} />

@@ -6,8 +6,7 @@
  *
  * Arrival: the desk, the sheet, the name's pen line and the strand play in once, on their own clocks, as the page opens.
  * Each animates --ra, a registered number, from 0 to 1 and reads it as --a; with reduced motion, in print and wherever
- * nothing animates, --ra is 1, the sheet at rest. The projects and the awards read ScrollAssembly's --a as they are
- * scrolled to. Only transforms, opacity and the pen line's width move, so no layout waits on them.
+ * nothing animates, --ra is 1, the sheet at rest. Only transforms, opacity and the pen line's width move, so no layout waits on them.
  */
 
 @import "./pass.css";
@@ -488,7 +487,7 @@
   }
 
   .resume__project {
-    --l: clamp(0, calc((var(--a, 1) * 3.3 - var(--i)) / 1.1), 1);
+    --l: 1;
     display: grid;
     grid-template-columns: var(--rail) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
@@ -719,7 +718,7 @@
   }
 
   .resume__awards li {
-    --l: clamp(0, calc((var(--a, 1) * 3.3 - var(--i)) / 1.1), 1);
+    --l: 1;
     display: grid;
     grid-template-columns: 16px minmax(0, 1fr);
     align-items: start;
@@ -961,8 +960,7 @@
       -webkit-print-color-adjust: exact;
     }
 
-    .resume__sheet,
-    .resume__sheet [data-asm] {
+    .resume__sheet {
       --a: 1 !important;
     }
 

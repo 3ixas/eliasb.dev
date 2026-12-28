@@ -2,24 +2,26 @@ import { assemble, type Pose, type Track } from "@/components/parts/assembly-eng
 import { STAGES, WINDOW } from "@/components/site/string-ink";
 
 /*
- * How Argus Risk's tags open (calm climb): they hang from their rail edge on, their strings a little wound. As the page
- * scrolls each turns to face you, slowly, the next on its way before the last is still, like one breath of air along the
- * rail; and as they come to rest the stale one takes its stamp. In place, in under a screen.
+ * Argus Risk's tags, hung as they come up the screen: each is slid along the rail to its place edge on, its string wound,
+ * and turns to face you as the string runs down, the next on its way before the last is still, like one breath of air
+ * along the rail; and as they come to rest the stale one takes its stamp.
  */
 
-/** The least room over the rail, in px, once the tags are whole. */
-const RAIL_CLEAR = 110;
 /** The tag that opens already stale, whose stamp is the build's last moment; any other is stamped as its price ages. */
 export const OPENS_STALE = 2;
-/** Each tag: how far round it is wound, in degrees, and when it sets off and is still. Each starts edge on. */
+
+/** Each tag: how far round it is wound, in degrees, and when it sets off and is still. */
 const SPINS = [
-  { wound: 90, from: 0.06, until: 0.66 },
-  { wound: -90, from: 0.16, until: 0.78 },
-  { wound: 90, from: 0.26, until: 0.9 },
+  { wound: 90, from: 0.04, until: 0.64 },
+  { wound: -90, from: 0.14, until: 0.76 },
+  { wound: 90, from: 0.24, until: 0.88 },
 ] as const;
-const STAMPS = 0.86;
-/** How much shorter a wound string is, in px. */
+/** A quarter turn winds a string as far as its strip is drawn, and shortens it by this, in px. */
+const QUARTER = 90;
 const WINDS_UP = 7;
+const STAMPS = 0.84;
+/** How far along the rail the first comes, in px, and each after it that much further. */
+const SLIDES = 34;
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const between = (t: number, from: number, until: number) => clamp((t - from) / (until - from));
@@ -47,10 +49,10 @@ const READY = 0.003;
 
 const sampled = (part: string, places: number, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: places + 1 }, (_, k) => ({ at: k / places, ...poseAt(k / places) })) });
 
-export function tagTracks(): Track[] {
+function unwinding(): Track[] {
   return SPINS.flatMap(({ wound, from, until }, k): Track[] => {
     const angle = (t: number) => wound * unwound(between(t, from, until));
-    const tight = (t: number) => Math.abs(angle(t) / wound);
+    const tight = (t: number) => Math.abs(angle(t)) / QUARTER;
     const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, 90, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
     // The strip is stepped, never slid: each place shows one stage of the twist.
     const stages: { at: number; stage: number }[] = [];
@@ -68,32 +70,12 @@ export function tagTracks(): Track[] {
       face("front", 0, "lit"),
       face("back", 180, "dark"),
       face("back", 180, "lit"),
+      { part: `rail-${k}`, keys: [{ at: from - 0.04, translate: `${SLIDES * (k + 1)}px 0`, ease: "cubic-bezier(.3,0,.2,1)" }, { at: until - 0.12, translate: "0px 0" }] },
     ];
   }).concat(
     // The ink comes up as the stamp is eased down on to the paper.
-    {
-      part: "stamp",
-      keys: [
-        { at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" },
-        { at: STAMPS + 0.12, opacity: 1, transform: "scale(1)" },
-      ],
-    },
+    { part: "stamp", keys: [{ at: STAMPS, opacity: 0, transform: "scale(1.08)", ease: "cubic-bezier(.4,0,.2,1)" }, { at: 1, opacity: 1, transform: "scale(1)" }] },
   );
 }
 
-export function buildTags(row: HTMLElement, settled: (progress: number) => void) {
-  return assemble(
-    row,
-    {
-      tracks: tagTracks(),
-      // From the rail showing at the foot of the screen to the whole of it standing well above the middle, or, where it
-      // is nearly as tall as the screen, to its rail nearing the top: the stamp lands while all three tags are in view.
-      range: () => {
-        const start = row.offsetHeight * 0.1;
-        const whole = Math.min(window.innerHeight * 0.62 + row.offsetHeight / 2, window.innerHeight - RAIL_CLEAR);
-        return { start, length: whole - start };
-      },
-    },
-    settled,
-  );
-}
+export const buildTags = (row: HTMLElement) => assemble(row, { tracks: unwinding() });

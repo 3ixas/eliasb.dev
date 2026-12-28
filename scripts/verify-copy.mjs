@@ -53,9 +53,9 @@ const leaves = (value, path = "") => {
 };
 const modules = {
   simulationCopy,
-  // The homepage's path: its words, its rows and its lines' names.
+  // The homepage's path: its words and its lines' names.
   pathCopy,
-  pathLines: pathLines.map(({ name, row, show }) => ({ name, row, show })),
+  pathLines: pathLines.map(({ name }) => ({ name })),
   // The site for a glance.
   homeGlance,
   problemsLine,
@@ -112,7 +112,7 @@ const built = [
   siteCopy.londonTime("14:28"),
   thingsIMake.allThings(6),
   offTheClock.github.contributions("1,221"),
-  ...["GitHub", "Wikipedia"].map(offTheClock.live),
+  offTheClock.live("GitHub"),
   offTheClock.fromAsOf("Goodreads", "2 Nov"),
 ];
 for (const text of built) assert.ok(plain.includes(text), `Built string is not in the approved copy: "${text}"`);
@@ -149,23 +149,6 @@ assert.equal(opening.headlineRuns.map((run) => run.text).join(""), opening.headl
 
 // The four habits, whose notes and live proofs /index.md keeps (S2).
 assert.equal(habits.length, 4, "There are four habits");
-
-// Off the clock: the compact 7-day cue labels (R-50, R-55) match the deck table and come from each day's session.
-{
-  const otcFrom = raw.indexOf("## Off the clock");
-  const otcNext = raw.indexOf("\n## ", otcFrom + 1);
-  const otcSection = raw.slice(otcFrom, otcNext === -1 ? undefined : otcNext);
-  const cueRows = rows(otcSection, "### Training week");
-  assert.deepEqual(
-    offTheClock.training.days.map(({ short, long, cue, session }) => [short, long, cue, session]),
-    cueRows,
-    "Off the clock: the 7-day workout cue table",
-  );
-  for (const day of offTheClock.training.days) {
-    assert.ok(day.session.toLowerCase().includes(day.cue.toLowerCase()), `Off the clock: ${day.short} cue "${day.cue}" is not sourced from "${day.session}"`);
-  }
-}
-
 
 assert.equal(work.heading, workPictures.heading, "Work's pictures keep Work's heading");
 
@@ -321,7 +304,7 @@ for (const [href, expected] of [
 }
 
 // Machine surfaces: what only a machine or a screen reader is given, line for line and in order. The Work and Case
-// studies links of llms.txt and the training week of /index.md are built from copy checked above.
+// studies links of llms.txt and /index.md's lines are built from copy checked above.
 {
   const table = rows(raw, "## Machine surfaces");
   const listed = (surface) => table.filter(([name]) => name === surface).map(([, text]) => text);

@@ -3,9 +3,9 @@ import { frameStart, PITCH } from "@/components/site/film-ink";
 import { filmsStart } from "@/components/site/lightbox-state";
 
 /*
- * How Joveen's lightbox switches on (calm climb): the box is simply there, dark. Its light comes up slowly, from the ends
- * of the tube, and the glass, the film and the ground are lit by it. Two films glide in from the right, the second a
- * little behind the first, and slow into register; the pencil goes round the sixth frame and writes. It opens in place, in less than a screen, and then keeps still.
+ * Joveen's lightbox, switched on as it comes up the screen: its light comes up from the ends of the tube, two films glide
+ * in from the right, the second a little behind the first, and slow into register, and the pencil rings the sixth frame
+ * and writes.
  */
 
 /** The films on this box, in px from its left edge: where their register is, where they go round, and their own size. */
@@ -51,23 +51,16 @@ const sweep = (side: "near" | "far", from: number, until: number): Track[] => [
   part(`still-${side}`, [{ at: from, transform: "rotate(0deg)", ease: ROUNDS[side] }, { at: until, transform: "rotate(-180deg)" }]),
 ];
 
-export function buildLightbox(row: HTMLElement, box: HTMLElement, gate: Gate, settled: (progress: number) => void) {
-  return assemble(
-    row,
-    {
-      tracks: [
-        strike("ends", [[0.1, OUT], [0.24, 0.8], [0.34, 0.8], [0.5, OUT]]),
-        strike("light", [[0.16, OUT], [0.5, 1]]),
-        ...run(gate, 0, 0.18, 0.76),
-        ...run(gate, 1, 0.24, 0.84),
-        ...sweep("near", ROUND.from, ROUND.half),
-        ...sweep("far", ROUND.half, ROUND.until),
-        part("write", [{ at: 0.86, transform: "translateX(-100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 0.98, transform: "translateX(0%)" }]),
-        part("written", [{ at: 0.86, transform: "translateX(100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 0.98, transform: "translateX(0%)" }]),
-      ],
-      // From its top edge coming up at the foot of the screen to the box standing well above the middle of it.
-      range: () => ({ start: 0, length: window.innerHeight * 0.64 + box.offsetHeight / 2 }),
-    },
-    settled,
-  );
-}
+export const buildLightbox = (row: HTMLElement, gate: Gate) =>
+  assemble(row, {
+    tracks: [
+      strike("ends", [[0, OUT], [0.12, 0.8], [0.2, 0.8], [0.36, OUT]]),
+      strike("light", [[0.02, OUT], [0.36, 1]]),
+      ...run(gate, 0, 0.04, 0.72),
+      ...run(gate, 1, 0.12, 0.82),
+      ...sweep("near", ROUND.from, ROUND.half),
+      ...sweep("far", ROUND.half, ROUND.until),
+      part("write", [{ at: 0.86, transform: "translateX(-100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 1, transform: "translateX(0%)" }]),
+      part("written", [{ at: 0.86, transform: "translateX(100%)", ease: "cubic-bezier(.4,0,.3,1)" }, { at: 1, transform: "translateX(0%)" }]),
+    ],
+  });

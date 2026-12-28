@@ -258,7 +258,6 @@
     background: linear-gradient(170deg, light-dark(#b4b8b6, #45484b), light-dark(#c2c6c3, #52565a) 60%, light-dark(#b0b4b1, #3f4245));
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
   }
-  /* The tube behind the opal: its ends strike first. */
   .lb__ends {
     position: absolute;
     inset: 0;
@@ -389,7 +388,7 @@
     visibility: hidden;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .lb :is(.lb__film, .lb__fall, .lb__run, .lb__curl, .lb__glow, .lb__opal, .lb__ends, [data-lamp]) {
+    .lb :is(.lb__film, .lb__fall, .lb__run, .lb__curl, .lb__glow, .lb__opal, [data-lamp]) {
       will-change: transform, opacity;
     }
   }
@@ -575,7 +574,7 @@
   .lb__neon span {
     height: 100%;
   }
-  .lb__neon [data-part] {
+  .lb__neon span > span {
     border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, #fff3d0, #ffb13b 45%, #d9720e);
     box-shadow: 0 0 7px 2px rgb(255 168 58 / 0.65);

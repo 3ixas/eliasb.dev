@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { DotLine } from "@/components/parts/dot-line";
-import { ScrollAssembly } from "@/components/parts/scroll-assembly";
 import { PassPicture } from "@/components/parts/staff-pass";
 import { SayHello } from "@/components/site/say-hello";
 import { SiteHeader } from "@/components/site/site-header";
@@ -104,7 +103,7 @@ export function ResumePage() {
                   <Heading id="resume-projects" mark="proj">
                     {resumeCopy.sections.projects}
                   </Heading>
-                  <ul className="resume__projects" data-asm="0.45">
+                  <ul className="resume__projects">
                     {sheet.projects.map((project, i) => (
                       <li key={project.slug} className="resume__project" data-subject={project.slug} style={{ "--i": i } as CSSProperties}>
                         <i className="resume__knot" aria-hidden="true" />
@@ -131,7 +130,7 @@ export function ResumePage() {
                   <Heading id="resume-awards" mark="awards">
                     {resumeCopy.sections.awards}
                   </Heading>
-                  <ul className="resume__awards" data-asm="0.4">
+                  <ul className="resume__awards">
                     {sheet.awards.map(({ label, detail }, i) => (
                       <li key={label} style={{ "--i": i } as CSSProperties}>
                         <i className="resume__pin" aria-hidden="true" />
@@ -178,7 +177,6 @@ export function ResumePage() {
         </div>
       </main>
       <SayHello includeResume={false} />
-      <ScrollAssembly />
     </div>
   );
 }

@@ -29,9 +29,6 @@
       top 0.65s var(--spring),
       transform 0.5s var(--spring);
   }
-  [data-asm-state="assembling"] > .handle {
-    opacity: clamp(0, calc((var(--a, 1) - 0.8) * 5), 1);
-  }
   .handle[aria-expanded="true"] {
     left: calc(100% - 72px);
     top: 12px;

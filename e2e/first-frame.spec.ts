@@ -16,22 +16,22 @@ declare global {
  * Lists every element a visitor would see that is faded or hidden, and every
  * hold mark left on the document. It skips what is meant to be out of sight
  * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London and its windows), hidden,
- * template or closed-dialog content, a scroll assembly still coming in (`data-asm-state="assembling"`), which
- * ScrollAssembly writes only once the page has hydrated, and a picture's back while it is turned away. On a fresh visit
- * with motion only the pass arrives. The path shows its captions one at a time as the page scrolls (path.spec), and a
- * switch, a slider or a radio button is unseen where a drawing of it stands in its place, so both are skipped, and so is what is drawn in a thin ink: a stamp's face, a tag's light and shade, the shade at a
- * film's ends. A copy button holds both of its words in one place and shows one.
+ * template or closed-dialog content, the pieces of an object below the fold, which is built when it is scrolled to, and a picture's back while it is turned away. On a fresh visit with motion
+ * only the pass arrives. A switch, a slider or a radio button is unseen where a drawing of it stands in its place, so it
+ * is skipped, and so is what is drawn in a thin ink: a stamp's face, a tag's light and shade. A copy button holds both of
+ * its words in one place and shows one.
  * It runs in the page, so it is self-contained.
  */
 const findHeld = (): Sample => {
   const describe = (element: Element) => element.tagName.toLowerCase() + (element.className ? `.${String(element.className).split(" ")[0]}` : "");
   const held: string[] = [];
   for (const element of document.querySelectorAll("body *")) {
-    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-asm-state='assembling'], [data-under]:not([data-open]) > .under, .path__pin, .lb__ends, .sw__stamps, .sw__own, .sw__face, .copy-button__word, .stack__pin, input, [inert]")) continue;
+    if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-under]:not([data-open]) > .under, .lb__ends, .sw__stamps, .sw__own, .sw__face, .copy-button__word, input, [inert]")) continue;
     const style = getComputedStyle(element);
     if (style.display === "none") continue;
     const arriving = (node: Element | null): boolean => !!node && (getComputedStyle(node).animationName.split(", ").some((name) => name.startsWith("arrive-")) || arriving(node.parentElement));
     if (document.documentElement.hasAttribute("data-arrive") && arriving(element)) continue;
+    if (element.getAnimations().some(({ playState }) => playState === "paused") && element.getBoundingClientRect().top >= innerHeight) continue;
     if (Number(style.opacity) < 1 || style.visibility === "hidden") held.push(describe(element));
   }
   const marked = [...document.querySelectorAll("[data-entrance], [data-entrance-layer]")].map(describe);

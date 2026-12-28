@@ -42,7 +42,7 @@ From the Take D deck, "404". The Visitor pass hangs beside the words, its back p
 | Visitor pass print: its band, the address asked for (struck through), its line, and its metadata beside it | Shown | Visitor · {address} · Not on file · 404 |
 | Visitor pass, a button that turns over; without script it prints no address | Name | Visitor. {address}, struck through. Not on file. · Visitor. Not on file. |
 | Section title, note | Shown | Try one of these · The homepage, a section at a time. |
-| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · Training, a book, a film, this week in history · The email, the résumé, GitHub and LinkedIn |
+| Rows: Work, Things I make, Where I’m headed (S1), Off the clock, Say hello | Shown | BNP Paribas, Joveen and Optegra · Threshold, Argus Risk, Flowtime and more · What I’m working towards · A run, a book, a film, my GitHub year · The email, the résumé, GitHub and LinkedIn |
 
 ## Opening
 
@@ -192,37 +192,21 @@ From the Take D deck ("Where I’m headed and the four habits"): the section is 
 | Heading | Shown | Where I’m headed |
 | Line | Shown | I want to understand software all the way down, and build great things with it. |
 | Over the three points | Shown | What I’m working towards: |
-| The three points; the bold words of each are a button that draws its cord out of the rope | Shown | **Knowing how computers, networks and databases work** underneath · **Designing whole systems**, and finding the real cause when one breaks · **Building products people would miss** |
+| The three points | Shown | **Knowing how computers, networks and databases work** underneath · **Designing whole systems**, and finding the real cause when one breaks · **Building products people would miss** |
 
 ## Off the clock
 
-From the Take D deck ("Off the clock"): the running photo and the training week, the book and the film each as a picture, this week in history, and the GitHub year as one named picture. The section has no note under its heading, and no line under the workout heading (S7).
+From the Take D deck ("Off the clock"): the running photo, the book and the film, each as a thing, and the GitHub year as one named picture. The training week and this week in history came off on 27 December 2026 with the calmer homepage. The section has no note under its heading.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
 | Heading | Shown | Off the clock |
-| Training, today and with another day chosen | Shown | Today’s workout · {Wednesday}’s workout |
 | Training photo, caption and description | Shown · Description | Out on a run, central London. · Elias mid-run on a rainy street in central London |
-| Training week, a day to choose; each day reads its full name and session (below) | Name | My training week |
 | Now reading, its cover, and between books | Shown · Description | Now reading · Cover of {title} by {author} · Between books. |
 | Last watched, by the date watched (D6), as heard, its poster, and with an empty diary | Shown · Name · Description | Last watched · Last watched {9 Oct} · Last watched {9 October}, rated {3.5} out of 5 · Poster for {title} ({year}) · Poster for {title} · Nothing logged yet. |
 | Saved data gone stale | Shown | From Goodreads, as of {2 Nov} · From Letterboxd, as of {2 Nov} · From GitHub, as of {2 Nov} |
-| This week in history: title, a birth’s date, and the date, a leaf that turns to the next fact (D7) | Shown · Name | Odd but true, from this week in history · Born {28 September 1852} · {28 September 1924}, next fact |
-| This week in history: fetched or not (D7), then the image credit “{creator} · {licence}” (D6) | Shown | Live from Wikipedia · From the archive · Image: {creator} |
 | Now making | Shown | What I’m building now · Live from GitHub |
 | GitHub year, its count, its name (S6), and its link when GitHub has nothing | Shown · Name | GitHub, the past year · {1,221} contributions in the past year · GitHub contributions over the past year: {1,221}. · GitHub |
-
-### Training week
-
-| Day | Full | Cue | Session |
-|---|---|---|---|
-| Mon | Monday | Upper | Upper body gym |
-| Tue | Tuesday | Lower | Lower body gym |
-| Wed | Wednesday | Zone 2 | Zone 2, assault bike |
-| Thu | Thursday | Upper | Upper body gym |
-| Fri | Friday | Lower | Lower body gym |
-| Sat | Saturday | Rope | Skipping rope intervals |
-| Sun | Sunday | Bike | Assault bike intervals |
 
 ## Receipt
 
@@ -384,35 +368,13 @@ The name in each title is the catalogue’s. Each opens on its homepage picture,
 
 ## The path
 
-The homepage's path (`?v=1`): one caption a beat as the page holds, the lines' names, a row a line, then what he does now (his idea for the end, 24 December 2026). Every row marked DRAFT is awaiting his yes.
+The homepage's path: the lines' names, the names over the whole line and its description. The three steps under it are in "At a glance". Its beats, rows and end came off on 27 December 2026 with the calmer homepage.
 
 | Where | Kind | Copy |
 | --- | --- | --- |
-| Beat 1: the line begins | DRAFT | I started out in marketing. · The best part was working with the engineers. |
-| Beat 2: the second line leaves it | DRAFT | In early 2024 I started coding in my spare time. · A friend loved his work, and I wanted that from mine. |
-| Beat 3: Joveen | DRAFT | That August I got my first job as a software engineer. · It was at Joveen, an online shop. |
-| Beat 4: BNP Paribas | DRAFT | In July 2025 I joined BNP Paribas. · Now I’m the team’s only C# engineer. |
-| Beat 5: the workflow leaves it | DRAFT | I built an AI workflow that makes the work quicker. · Several teams use it now. |
-| Beat 6: his own work | DRAFT | I also build products of my own. · Threshold started because my friends had no clear idea what renting would cost. |
-| Beat 7: beside the rows | DRAFT | What I’ve worked on so far |
-| The figure beside beat 4 | DRAFT | 6 months · from never writing production C# to shipping it. |
-| The figure beside beat 5, counting down | DRAFT | 2 weeks · {2} days · or so to add a pricing model. It usually takes about two weeks. |
-| The lines' names, at their tips | DRAFT | Marketing · Coding · Pricing engines · AI workflow · Digitisation competition · Risk Event Tracker · Threshold · Argus Risk · Flowtime · Ask Professor Past |
-| The names over the whole line | DRAFT | Marketing · Coding · Joveen · BNP Paribas |
-| Row: Optegra | DRAFT | Optegra · Google speed checks: 62% to 88% |
-| Row: Joveen | DRAFT | Joveen · We cut page load by 40% |
-| Row: BNP Paribas | DRAFT | BNP Paribas · Production C# within six months · 6 mo |
-| Row: the workflow | DRAFT | My AI workflow · A two-week job in a couple of days · Days |
-| Row: the competition | DRAFT | The bank’s competition · I led a team of four and we won · 1st |
-| Row: Risk Event Tracker | DRAFT | Risk Event Tracker · My C# practice before the bank |
-| Row: Threshold | DRAFT | Threshold · A clearer view of what moving could cost |
-| Row: Argus Risk | DRAFT | Argus Risk · Shows where its numbers come from |
-| Row: Flowtime | DRAFT | Flowtime · Breaks that match how long you focused |
-| Row: Ask Professor Past | DRAFT | Ask Professor Past · History you can talk to |
-| The end | DRAFT | What I do now |
-| The end, at the bank's lines | DRAFT | At BNP Paribas · I look after the C# side of the pricing and risk engines. |
-| The end, at his own | DRAFT | In my own time · I **build projects to solve problems I’ve run into**, and I’m completing a computing degree. |
-| The drawing's description | DRAFT | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
+| The lines' names, at their tips | Shown | Marketing · Coding · Pricing engines · AI workflow · Digitisation competition · Risk Event Tracker · Threshold · Argus Risk · Flowtime · Ask Professor Past |
+| The names over the whole line | Shown | Marketing · Coding · Joveen · BNP Paribas |
+| The drawing's description | Description | A line drawn to scale from September 2021 to now. It is a single line until early 2024, then it branches with each new thing I took on: ten lines by the end. |
 
 ## At a glance
 
@@ -422,8 +384,11 @@ The short words the site shows a visitor who skims (`?v=1`; his aim of 24 Decemb
 | --- | --- | --- |
 | Under the opening line | DRAFT | I started coding in early 2024. **Now I’m the team’s only C# engineer.** |
 | BNP Paribas, on the line under its problems | DRAFT | Java · C# · Live pricing no longer goes through the file. |
-| Work, the result beside BNP Paribas | DRAFT | I work on the engines that price trades by simulating what markets could do |
-| Work, the result beside Joveen | DRAFT | Cut a key API from 520 ms to 230 ms |
+| Under the path: marketing | APPROVED 27 December 2026 | I started out in marketing. · The best part was working with the engineers. |
+| Under the path: the first job | APPROVED 27 December 2026 | In August 2024 I got my first job as a software engineer. · It was at Joveen, an online shop. |
+| Under the path: the degree | APPROVED 27 December 2026 | I’m completing a computing degree. · Part-time, in my own time. |
+| Work, the result beside BNP Paribas | APPROVED 27 December 2026 | I generate and integrate the code that prices trades. One piece took me days instead of about two weeks. |
+| Work, the result beside Joveen | APPROVED 26 December 2026 | We cut page load by 40% |
 | Work, the result beside Optegra | DRAFT | Took the Core Web Vitals pass rate from 62% to 88% |
 | BNP Paribas, lede | DRAFT | I work in C# on the engines that price and risk-manage trades, and I’m the team’s only C# engineer. |
 | BNP Paribas, results | DRAFT | 6 months · from never writing production C# to shipping it · 2 weeks · of work done in a couple of days, with my AI workflow · 1st · in the bank’s digitisation competition, leading a team of four |
@@ -608,7 +573,7 @@ From the Take D deck, "Résumé". The sheet and its PDF keep every word, date, f
 
 ## Machine surfaces
 
-What only a machine or a screen reader is given (`src/content/markdown.ts`, `src/components/site/host-label.ts`). `verify:copy` holds these line for line and in order. The Work and Case studies links of `llms.txt`, and the lead, strands, habits and training week of `/index.md`, are built from copy listed above; `/index.md` keeps the strands’ labels and, under “How I work”, each habit with its live proof (S2). A host label is the name in a link’s screen-reader suffix, “opens {name} in a new tab”; any other host is read without its “www.”.
+What only a machine or a screen reader is given (`src/content/markdown.ts`, `src/components/site/host-label.ts`). `verify:copy` holds these line for line and in order. The Work and Case studies links of `llms.txt`, and the lead, strands and habits of `/index.md`, are built from copy listed above; `/index.md` keeps the strands’ labels and, under “How I work”, each habit with its live proof (S2). A host label is the name in a link’s screen-reader suffix, “opens {name} in a new tab”; any other host is read without its “www.”.
 
 | Surface | Copy |
 | --- | --- |
@@ -624,8 +589,7 @@ What only a machine or a screen reader is given (`src/content/markdown.ts`, `src
 | llms.txt | - [GitHub](https://github.com/3ixas) |
 | llms.txt | - [LinkedIn](https://linkedin.com/in/elias-t-bennett/) |
 | /index.md | ## Off the clock |
-| /index.md | My usual training week: |
-| /index.md | The page also shows what I’m reading, the last film I watched, an odd fact from this week in history, what I’m building now and my GitHub year, live from Goodreads, Letterboxd, Wikipedia and GitHub. |
+| /index.md | The page shows what I’m reading, the last film I watched, what I’m building now and my GitHub year, live from Goodreads, Letterboxd and GitHub. |
 | /index.md, How I work | How I work |
 | /index.md, How I work | Threshold started because my friends had no clear idea what renting would cost by area. Flowtime started because Pomodoro kept cutting me off mid-flow. |
 | /index.md, How I work | Before I build, I write down the problem, who it’s for, and what’s out of scope. Threshold had 57 user stories before any code. |

@@ -16,7 +16,10 @@ export const opening = () => (first ??= simulate(SIM.seed, MOST));
 
 type Stats = ReturnType<typeof statsOf>;
 /** Where Run again finds the engine: the canvas registers its run, the button calls it. */
-type Engine = { register: (again: (() => void) | null) => void; again: () => void };
+type Engine = {
+  register: (again: (() => void) | null) => void;
+  again: () => void;
+};
 export const EngineContext = createContext<Engine | null>(null);
 
 /**

@@ -6,7 +6,7 @@ import { HAND_HELD, handlePresses } from "@/components/parts/press";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Assembly } from "@/components/parts/assembly-engine";
 import { blurSource, drawGlass, LARGER, paintPrint, paintSource, type Ground, type Source } from "@/components/site/lens-ink";
-import { buildLens, lensTracks, type Bench } from "@/components/site/trial-lens-build";
+import { buildLens } from "@/components/site/trial-lens-build";
 import {
   BLURS,
   flip,
@@ -77,7 +77,6 @@ export function TrialLens({
   glass: number;
 }) {
   const object = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const lens = useRef<Lens>(lensStart);
   const reach = useRef<Reach>({ x: [0, PRINT.wide], y: [0, PRINT.high] });
@@ -106,8 +105,6 @@ export function TrialLens({
     /** What each page was last drawn for, so a still one is not drawn again. */
     const drawn = BLURS.map(() => "");
     let filling = 0;
-    /** Where the lens was when the build was last told. */
-    let laidFor = "";
 
     const show = () => {
       const { x, y, swing } = lens.current;
@@ -140,39 +137,10 @@ export function TrialLens({
       filling = alive && resting(lens.current) && pages.some((_, k) => look(k)) ? requestAnimationFrame(fill) : 0;
     };
 
-    /** The lens on this screen, for the build: it opens from where the glass lies, and swings only if it is at After. */
-    const bench = (): Bench => {
-      const { to, stop: at } = lens.current;
-      const style = getComputedStyle(here);
-      const number = (name: string) => Number(style.getPropertyValue(name));
-      const mm = here.offsetWidth / PRINT.wide;
-      return {
-        unit: grip.offsetWidth / 200,
-        along: number("--along"),
-        scale: number("--open-scale"),
-        spread: number("--open-spread"),
-        off: { x: (PRINT.wide * number("--open-x") - to.x) * mm, y: (PRINT.high * number("--open-y") - to.y) * mm },
-        stop: at ?? "after",
-        swing: lever.swing,
-      };
-    };
-    const laid = () => `${lens.current.to.x} ${lens.current.to.y} ${lens.current.stop}`;
     const lay = () => {
-      laidFor = laid();
       build.current?.stop();
-      build.current = buildLens(row, bench(), (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
-    };
-    /** Still, and out of the hand: the build is told where the lens lies now, and the lens is the scroll's again. */
-    const rested = () => {
-      if (lens.current.held || lens.current.stop === null) return;
-      if (laidFor !== laid()) {
-        laidFor = laid();
-        build.current?.retell(lensTracks(bench()));
-      }
-      build.current?.letGo();
+      const along = Number(getComputedStyle(here).getPropertyValue("--along"));
+      build.current = buildLens(row, { unit: grip.offsetWidth / 200, along, stop: lens.current.stop ?? "after", swing: lever.swing });
     };
 
     const tick = (now: number) => {
@@ -181,14 +149,14 @@ export function TrialLens({
       last = now;
       moving = resting(lens.current) ? 0 : requestAnimationFrame(tick);
       show();
-      if (!moving) rested();
     };
     go.current = () => {
+      build.current?.finish();
       if (stillness()) lens.current = put(lens.current);
       if (lens.current.stop) shown(lens.current.stop);
       show();
       if (moving) return;
-      if (resting(lens.current)) return rested();
+      if (resting(lens.current)) return;
       last = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -312,7 +280,6 @@ export function TrialLens({
         // A finger that has rested on the glass has it: it comes up off the print, so the hand knows.
         rest: () => onGlass && here.setAttribute("data-held", "glass"),
         hold: ({ x, y }) => {
-          build.current?.hold();
           here.setAttribute("data-held", onGlass ? "glass" : "lever");
           at = { x: lens.current.x, y: lens.current.y };
           from = round(x, y) - lens.current.swing;
@@ -333,7 +300,6 @@ export function TrialLens({
         tap: () => {
           here.removeAttribute("data-held");
           if (onGlass) return;
-          build.current?.hold();
           lens.current = flip(lens.current);
           go.current();
         },
@@ -415,7 +381,6 @@ export function TrialLens({
           />
         </div>
       </div>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

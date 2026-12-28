@@ -78,9 +78,13 @@
 
 @layer calm {
   /* ---- The end of the page: London, its time, and the sky it has at that hour, in either theme (site-foot.tsx). The
-     colours are the hour's (london-sky.ts), and the sky comes out of the page's own ground. ---- */
+     colours are the hour's (london-sky.ts), let down with the page's own, and each layer is a cut of paper lying on the
+     one behind. ---- */
 
   .site-foot {
+    --paper-cut: light-dark(#f3f0e8, #1d1d1f);
+    --cut-far: color-mix(in oklab, var(--city-far), var(--paper-cut) 34%);
+    --cut-near: color-mix(in oklab, var(--city), var(--paper-cut) 12%);
     margin-top: clamp(24px, 4vw, 56px);
     overflow: clip;
   }
@@ -90,10 +94,9 @@
     background: linear-gradient(
       in oklab,
       transparent,
-      color-mix(in oklab, var(--sky-high) 45%, transparent) 9%,
-      color-mix(in oklab, var(--sky-high) 88%, transparent) 20%,
-      var(--sky-high) 30%,
-      var(--sky-low) 92%
+      color-mix(in oklab, var(--sky-high) 26%, transparent) 26%,
+      color-mix(in oklab, var(--sky-high) 52%, transparent) 62%,
+      color-mix(in oklab, var(--sky-low) 60%, transparent)
     );
   }
   .skyline {
@@ -101,14 +104,17 @@
     inset: auto 0 -1px;
     width: 100%;
     height: clamp(200px, 15vw, 270px);
+    overflow: visible;
   }
   .skyline__far {
-    fill: var(--city-far);
+    fill: var(--cut-far);
+    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.55)) drop-shadow(0 3px 5px rgb(20 30 50 / 0.28));
   }
   .skyline__near {
-    fill: var(--city);
-    stroke: var(--city);
+    fill: var(--cut-near);
+    stroke: var(--cut-near);
     stroke-width: 1.4;
+    filter: drop-shadow(0 -0.8px 0 rgb(255 255 255 / 0.4)) drop-shadow(0 4px 6px rgb(20 30 50 / 0.36));
   }
   .skyline__near > :last-child {
     fill: none;
@@ -138,7 +144,7 @@
    */
   body .site-foot .theme-control.theme-control {
     position: absolute;
-    inset: 92px auto auto -7px;
+    inset: 92px auto auto calc(var(--gutter) - 7px);
     color: color-mix(in srgb, #f4efdc calc(var(--moon) * 100%), #ffd873);
     translate: calc((100cqw - 30px) * var(--at)) calc(-240px * var(--at) * (1 - var(--at)));
   }
@@ -158,8 +164,8 @@
     min-height: calc(2 * 24px + 20px);
     margin-block: 0;
     padding-block: 24px;
-    background: var(--city);
-    box-shadow: 0 0 0 100vmax var(--city);
+    background: var(--cut-near);
+    box-shadow: 0 0 0 100vmax var(--cut-near);
     clip-path: inset(0 -100vmax);
     color: #fff;
     font: 500 var(--type-ui) / 20px var(--sans);
@@ -307,7 +313,7 @@
     --ring: var(--cobalt);
     --ring-on-paper: #2443d6;
   }
-  .tp__paper {
+  :is(.tp__paper, .tlink) {
     --ring: var(--ring-on-paper);
   }
   /* On the homepage Argus Risk's New event stands on the page's own ground, not on its picture's blue. */

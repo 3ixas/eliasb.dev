@@ -1,24 +1,21 @@
 import { DotLine } from "@/components/parts/dot-line";
 import { Fragment, type ReactNode } from "react";
 import { Brief, shortened } from "@/components/parts/brief";
-import { SectionHeading } from "@/components/parts/section-heading";
 import { projectPanelTransition, projectTitleTransition, titleLinkTypes, TitleTransition } from "@/components/parts/title-transition";
+import { ObjectBuilder } from "@/components/site/object-builder";
 import { CityFind, Cut, Deposit, Latency, Sleep, Speed, ThresholdLinkState, Wohnviertel } from "@/components/site/case-study-finds";
 import { caseStudyMarks } from "@/components/site/case-study-marks";
-import { LinkScene } from "@/components/site/case-study-scenes";
-import { thresholdDecisions } from "@/components/site/threshold-rows";
-import { flowtimeDecisions, FlowtimeStore } from "@/components/site/flowtime-rows";
-import type { CaseRowObject } from "@/components/site/case-rows";
 import { ArgusStream, FocusTimer } from "@/components/site/things-plates";
-import { argusDecisions, ArgusBuilt } from "@/components/site/argus-rows";
+import { ArgusBuilt, ArgusTape, FlowtimeCard, FlowtimeStore, LinkFolder, ThresholdReceipts } from "@/components/site/case-objects";
 import { CaseJar } from "@/components/site/case-jar";
 import { siteCopy } from "@/content/stretch/site-copy";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
+import { EssayChapter } from "@/components/site/essay";
 import { LongForm } from "@/components/site/long-form";
 import { OutLink } from "@/components/site/site-link";
 import { NextPanel, StoryBack } from "@/components/site/story-parts";
 import { projects, type CaseStudySlug, type Project } from "@/content/projects";
-import { caseStudyCopy, caseStudySectionLabels, type CaseStudy, type CaseStudySectionKey as Chapter } from "@/content/stretch/case-study";
+import { caseStudyCopy, caseStudySectionKeys, caseStudySectionLabels, type CaseStudy, type CaseStudySectionKey as Chapter } from "@/content/stretch/case-study";
 import { caseGlance } from "@/content/stretch/glance";
 import { caseStudyPictures } from "@/content/stretch/case-study-pictures";
 import { workArchive } from "@/content/stretch/site-copy";
@@ -29,42 +26,6 @@ function projectFor(slug: string): Project & Required<Pick<Project, "panel" | "s
   if (!project?.panel || !project.screenshot) throw new Error(`Case study "${slug}" needs its project's panel and screenshot.`);
   return project as Project & Required<Pick<Project, "panel" | "screenshot">>;
 }
-
-/** The page in reading order: a chapter's prose, set off-centre to the left or right, or a scene between them. */
-type Step = { chapter: Chapter; side: "l" | "r" } | { scene: () => ReactNode };
-const prose = (chapter: Chapter, side: "l" | "r"): Step => ({ chapter, side });
-const scene = (draw: () => ReactNode): Step => ({ scene: draw });
-
-/** Each study's chapters and scenes, as the prototypes lay them out. */
-const pages: Record<CaseStudySlug, Step[]> = {
-  threshold: [
-    prose("where-it-started", "l"),
-    prose("written-down-first", "r"),
-    prose("decisions", "l"),
-    prose("how-its-built", "r"),
-    scene(LinkScene),
-    prose("where-it-stands", "l"),
-    prose("whats-next", "r"),
-  ],
-  "argus-risk": [
-    prose("where-it-started", "l"),
-    prose("written-down-first", "r"),
-    prose("decisions", "l"),
-    prose("how-its-built", "r"),
-    scene(ArgusBuilt),
-    prose("where-it-stands", "l"),
-    prose("whats-next", "r"),
-  ],
-  flowtime: [
-    prose("where-it-started", "l"),
-    prose("written-down-first", "r"),
-    prose("decisions", "l"),
-    prose("how-its-built", "r"),
-    scene(FlowtimeStore),
-    prose("where-it-stands", "l"),
-    prose("whats-next", "r"),
-  ],
-};
 
 /** The phrases in each study's words that are finds. */
 type Inline = { phrase: string; find: ReactNode };
@@ -114,11 +75,6 @@ function PrdSheet({ study }: { study: CaseStudy }) {
   );
 }
 
-/**
- * The studies' objects: each decision in a row of its own beside its object,
- * or set as type across its row when it has none; the opening's object from the homepage; the next project a plain line.
- */
-const decisionObjects: Record<CaseStudySlug, CaseRowObject[]> = { threshold: thresholdDecisions, "argus-risk": argusDecisions, flowtime: flowtimeDecisions };
 const openings: Record<CaseStudySlug, () => ReactNode> = {
   threshold: () => <CaseJar newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
   "argus-risk": () => (
@@ -129,42 +85,29 @@ const openings: Record<CaseStudySlug, () => ReactNode> = {
   flowtime: () => <FocusTimer />,
 };
 
-/** A chapter: its heading beside its own drawing, its lead line, then its paragraphs or its points (On paper: the sheet). */
-function ChapterProse({ study, chapter, side }: { study: CaseStudy; chapter: Chapter; side: "l" | "r" }) {
+/** How each study is built, and its decisions, by the objects that show them: a decision without one is words. */
+const objects: Record<CaseStudySlug, Partial<Record<Chapter, { object?: ReactNode; points?: readonly ReactNode[] }>>> = {
+  threshold: { decisions: { points: [<ThresholdReceipts key="receipts" />] }, "how-its-built": { object: <LinkFolder /> } },
+  "argus-risk": { decisions: { points: [<ArgusTape key="tape" />] }, "how-its-built": { object: <ArgusBuilt /> } },
+  flowtime: { decisions: { points: [<FlowtimeCard key="card" />] }, "how-its-built": { object: <FlowtimeStore /> } },
+};
+
+/** A chapter by its short words (glance.ts); On paper has the line from the spec beside it. */
+function CaseChapter({ study, chapter }: { study: CaseStudy; chapter: Chapter }) {
   const { heading, paragraphs, points } = study.sections[chapter];
-  const said = (text: string) => <Said slug={study.slug} text={text} />;
+  const say = (text: string) => <Said slug={study.slug} text={text} />;
   const brief = caseGlance[study.slug].sections[chapter];
-  const objects = chapter === "decisions" ? decisionObjects[study.slug] : undefined;
+  const placed = objects[study.slug][chapter];
   return (
-    <section className={`essay__prose essay__prose--${side}`} id={chapter} aria-labelledby={`${chapter}-heading`} data-asm="0.55" tabIndex={-1}>
-      <SectionHeading id={`${chapter}-heading`} mark={caseStudyMarks[study.slug][chapter]}>
-        {caseStudySectionLabels[chapter]}
-      </SectionHeading>
-      {heading && <p className="essay__lead">{heading}</p>}
-      {paragraphs?.map((paragraph, index) => (
-        <p key={paragraph}>{shortened(paragraph, brief?.paragraphs?.[index], said)}</p>
-      ))}
-      {points && (
-        <ul>
-          {points.map(({ lead, text }, index) => {
-            const Beside = objects?.[index];
-            return objects ? (
-              <li key={lead} className={Beside ? "case-row" : "case-row case-row--type"}>
-                <span className="case-row__words">
-                  <strong>{said(lead)}</strong> {said(text)}
-                </span>
-                {Beside && <Beside />}
-              </li>
-            ) : (
-              <li key={lead}>
-                <strong>{said(lead)}</strong> {shortened(text, brief?.points?.[index], said)}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {chapter === "written-down-first" && <PrdSheet study={study} />}
-    </section>
+    <EssayChapter
+      id={chapter}
+      label={caseStudySectionLabels[chapter]}
+      mark={caseStudyMarks[study.slug][chapter]}
+      lead={heading && <p className="essay__lead">{heading}</p>}
+      paragraphs={paragraphs?.map((paragraph, index) => shortened(paragraph, brief?.paragraphs?.[index], say))}
+      points={points?.map(({ lead, text }, index) => ({ key: lead, lead: say(lead), text: shortened(text, brief?.points?.[index], say), object: placed?.points?.[index] }))}
+      object={chapter === "written-down-first" ? <PrdSheet study={study} /> : placed?.object}
+    />
   );
 }
 
@@ -173,10 +116,10 @@ const nextColours = { field: "#1a1a1f", ink: "#f7f7f5" };
 
 /**
  * A case study (GLOSSARY.md; DESIGN.md "Long-form pages"; Take D 8): "← Things I make", the project's name, its type
- * and year, its outcome, stack and links, above its homepage picture grown and working, with an object of its own that
- * turns it over; then the essay, the chapters' prose set off-centre between drawn scenes, with small finds in the words
- * and sentences that set the picture at the top; then the next project, or All projects on the last. Styles are in
- * case-study.css, with the essay's in role-story.css and the finds' in story-finds.css.
+ * and year, its outcome, stack and links, beside its homepage
+ * object; then its chapters (essay.tsx), with small finds in the words and sentences that set the object at the top; then
+ * the next project, or All projects on the last. Styles are in case-study.css, with the chapters' in essay.css and
+ * the finds' in story-finds.css.
  */
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const project = projectFor(study.slug);
@@ -185,7 +128,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const opening = openings[study.slug];
   const essay = (
     <div className="essay">
-      {pages[study.slug].map((step, index) => ("chapter" in step ? <ChapterProse key={step.chapter} study={study} chapter={step.chapter} side={step.side} /> : <step.scene key={index} />))}
+      {caseStudySectionKeys.map((chapter) => (
+        <CaseChapter key={chapter} study={study} chapter={chapter} />
+      ))}
     </div>
   );
 
@@ -200,23 +145,21 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                 {project.name}
               </h1>
             </TitleTransition>
-            <div className="case-open__side">
-              <p className="story-open__meta case-open__meta">
-                <DotLine facts={`${project.type} · ${project.year}`} />
-              </p>
-              <p className="case-open__lede">
-                <Brief short={caseGlance[study.slug].lede} />
-              </p>
-              <div className="case-open__acts">
-                <ul className="case-open__stack">
-                  {study.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {project.links.live && <OutLink href={project.links.live} label={caseStudyCopy.live} className="case-open__act case-open__act--main" />}
-                {project.links.code && <OutLink href={project.links.code} label={caseStudyCopy.code} className={`case-open__act${project.links.live ? "" : " case-open__act--main"}`} />}
-                {study.note && <p className="case-open__note">{study.note}</p>}
-              </div>
+            <p className="story-open__meta case-open__meta">
+              <DotLine facts={`${project.type} · ${project.year}`} />
+            </p>
+            <p className="case-open__lede">
+              <Brief short={caseGlance[study.slug].lede} />
+            </p>
+            <div className="case-open__acts">
+              <ul className="case-open__stack">
+                {study.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {project.links.live && <OutLink href={project.links.live} label={caseStudyCopy.live} className="case-open__act case-open__act--main" />}
+              {project.links.code && <OutLink href={project.links.code} label={caseStudyCopy.code} className={`case-open__act${project.links.live ? "" : " case-open__act--main"}`} />}
+              {study.note && <p className="case-open__note">{study.note}</p>}
             </div>
           </div>
           {opening()}
@@ -231,6 +174,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         colours={nextColours}
         transition={next ? projectPanelTransition(next.slug) : undefined}
       />
+      <ObjectBuilder within="#main-content" />
     </LongForm>
   );
 }

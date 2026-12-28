@@ -291,8 +291,7 @@ test.describe("The Résumé's objects", () => {
   test("the resize check: the objects sit the same after 25 height changes as on a fresh load", async ({ page, browserName }, info) => {
     test.skip(!/-(390|1440)-light$/.test(info.project.name), "Phone and desktop widths");
     if (browserName === "webkit") test.slow();
-    // Layout: the objects' places, zoomed from the live components. ScrollAssembly's --a on the projects and the awards is
-    // history (what has assembled stays whole), so it is not compared.
+    // Layout: the objects' places, zoomed from the live components.
     const measure = () =>
       page.evaluate(() => ({
         objects: [...document.querySelectorAll<HTMLElement>(".resume__obj")].map((element) => {

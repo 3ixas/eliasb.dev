@@ -105,7 +105,6 @@ export function SwingTags({
   /** The visitor has pulled for a price. */ asked: () => void;
 }) {
   const object = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const tags = useRef<readonly Tag[]>(tagsStart(ticks.length));
   const rig = useRef<Rig>({ hangs: ticks.map(() => ({ at: 0, long: 1, row: 0 })), wide: 1, high: 1, thick: 1 });
@@ -134,7 +133,7 @@ export function SwingTags({
   const bring = (tick: ArgusTick) => {
     const index = ticks.findIndex(({ symbol }) => symbol === tick.symbol);
     waiting.current[index] = tick;
-    build.current?.hold();
+    build.current?.finish();
     tags.current = flick(tags.current, index, WAYS[index]);
     go.current();
   };
@@ -226,8 +225,6 @@ export function SwingTags({
         part.far.style.opacity = `calc(${(SHADE.far * (1 + off * 0.35)).toFixed(3)} * var(--cast-more))`;
       });
 
-    /** Hanging still, and out of the hand: the tags are the scroll's again. */
-    const rested = () => build.current?.letGo();
     const moved = (to: readonly Tag[]) => {
       const was = tags.current;
       tags.current = to;
@@ -241,15 +238,11 @@ export function SwingTags({
       last = now;
       moving = resting(on.tags) ? 0 : requestAnimationFrame(tick);
       moved(on.tags);
-      if (!moving) rested();
     };
     go.current = () => {
       if (stillness()) moved(settle(tags.current));
       if (moving) return;
-      if (resting(tags.current)) {
-        show();
-        return rested();
-      }
+      if (resting(tags.current)) return show();
       last = left = 0;
       moving = requestAnimationFrame(tick);
     };
@@ -282,10 +275,7 @@ export function SwingTags({
         hangs: parts.map(({ hung, drop }) => ({ at: hung.offsetLeft, long: drop.offsetTop + card.offsetHeight / 2, row: Number(getComputedStyle(hung).getPropertyValue("--row")) })),
       };
       build.current?.stop();
-      build.current = buildTags(row, (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
+      build.current = buildTags(row);
       if (near) paint();
     };
     fit();
@@ -337,7 +327,7 @@ export function SwingTags({
         return;
       }
       grip.pulling = true;
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.closest(".sw__hung")!.setAttribute("data-held", "");
       tags.current = take(tags.current, index);
     }
@@ -359,7 +349,7 @@ export function SwingTags({
     // The tags are worked, not pressed through: only the rail turns the picture over.
     event.stopPropagation();
     if (pulledJustNow.current && event.detail > 0) return;
-    build.current?.hold();
+    build.current?.finish();
     tags.current = turnOver(tags.current, index);
     setTurned((all) => all.map((on, at) => (at === index ? !on : on)));
     go.current();
@@ -375,7 +365,7 @@ export function SwingTags({
     <div ref={object} className="sw sw--front">
       <div className="sw__casts" aria-hidden="true">
         {ticks.map(({ symbol }, index) => (
-          <div key={symbol} className="sw__cast" data-k={index}>
+          <div key={symbol} className="sw__cast" data-k={index} data-part={`rail-${index}`}>
             <div data-part={`cast-${index}`}>
               <div className="sw__cast-turn">
                 <div className="sw__near">{art.near}</div>
@@ -388,7 +378,7 @@ export function SwingTags({
       {art.rail}
       <ul className="sw__tags" aria-label={copy.description}>
         {shown.map((tick, index) => (
-          <li key={tick.symbol} className="sw__hung" data-k={index} style={{ "--k": index } as CSSProperties}>
+          <li key={tick.symbol} className="sw__hung" data-k={index} data-part={`rail-${index}`} style={{ "--k": index } as CSSProperties}>
             <div className="sw__twine" aria-hidden="true">
               <div data-part={`twist-${index}`}>
                 <div className="sw__half">
@@ -430,7 +420,6 @@ export function SwingTags({
           </li>
         ))}
       </ul>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

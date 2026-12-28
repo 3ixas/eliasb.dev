@@ -1,7 +1,5 @@
 import { DotLine } from "@/components/parts/dot-line";
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { Arrow, OUT } from "@/components/parts/panel";
 import { SectionHeading } from "@/components/parts/section-heading";
 import { sectionMarks } from "@/components/parts/section-marks";
@@ -13,16 +11,17 @@ import { TagWall } from "@/components/site/tag-wall";
 import { hostLabel } from "@/components/site/host-label";
 import { isInternalHref, SiteLink } from "@/components/site/site-link";
 import { ArgusStream, FlowtimeDial, FlowtimeFrame, FocusAnswer, ThresholdAnswer, ThresholdFrame, ThresholdJar } from "@/components/site/things-plates";
+import { ObjectBuilder } from "@/components/site/object-builder";
+import { ZoomableImage } from "@/components/site/zoomable-image";
 import { HOMEPAGE_INDEX_ROWS, featuredSlugs, projectHref, projectIndex, projects, type Project } from "@/content/projects";
 import { siteCopy, thingsIMake } from "@/content/stretch/site-copy";
 import { caseStudyLink } from "@/content/stretch/things-pictures";
 import { thresholdLinkParts, thresholdStart } from "@/content/stretch/threshold-link";
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** A row's line: the shorter one the homepage gives a project, else its own outcome. */
 const rowOutcomes: Readonly<Partial<Record<string, string>>> = thingsIMake.rowOutcomes;
-const rowLine = (project: Project) => rowOutcomes[project.slug] ?? project.outcome;
+export const rowLine = (project: Project) => rowOutcomes[project.slug] ?? project.outcome;
 
 const project = (slug: string) => projects.find((entry) => entry.slug === slug)!;
 
@@ -41,11 +40,11 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
       <TitleTransition name={transition?.name} share={transition?.share}>
         <h3 className="plate__name">{entry.name}</h3>
       </TitleTransition>
-      <p className="plate__line" style={order(1)}>
+      <p className="plate__line">
         {line}
       </p>
       {meta && (
-        <p className="plate__meta" style={order(2)}>
+        <p className="plate__meta">
           <DotLine facts={meta} />
         </p>
       )}
@@ -53,13 +52,10 @@ export function PlateHead({ project: entry, line, meta }: PlateShow) {
   );
 }
 
-/** Where a plate's next part comes in its words' order: after the line, and the type when it shows. */
-export const after = ({ meta }: PlateShow, at: number) => (meta ? at + 1 : at);
-
-function CaseStudyLink({ project: entry, at }: { project: Project; at: number }) {
+export function CaseStudyLink({ project: entry }: { project: Project }) {
   const transition = projectPanelTransition(entry.slug);
   return (
-    <Link className="plate__link" href={entry.links.caseStudy!} style={order(at)} transitionTypes={transition && titleLinkTypes(transition.name)}>
+    <Link className="plate__link" href={entry.links.caseStudy!} transitionTypes={transition && titleLinkTypes(transition.name)}>
       {caseStudyLink(entry.name)}
     </Link>
   );
@@ -81,9 +77,9 @@ export function ThresholdPlate(show: PlateShow) {
         between={<ThresholdAnswer />}
         back={<NotebookBack />}
       />
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 3)} />
+        <CaseStudyLink project={entry} />
       </div>
     </ThresholdFrame>
   );
@@ -104,9 +100,9 @@ export function ArgusPlate(show: PlateShow) {
         front={<ArgusStream />}
         back={<WiringCard />}
       />
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 2)} />
+        <CaseStudyLink project={entry} />
       </div>
     </article>
   );
@@ -119,9 +115,9 @@ export function FlowtimePlate(show: PlateShow) {
   const entry = show.project;
   return (
     <FlowtimeFrame className="plate plate--f" id={entry.slug}>
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CaseStudyLink project={entry} at={after(show, 3)} />
+        <CaseStudyLink project={entry} />
       </div>
       <Turnable
         className="plate__pic plate__pic--flowtime plate__pic--crafted"
@@ -136,33 +132,40 @@ export function FlowtimePlate(show: PlateShow) {
   );
 }
 
-/** One of the other projects: a bordered paper strip with a 60 × 40 px thumbnail, name, line and year, marked ↗ when it leaves the site. */
-export function ProjectRow({ project: entry, at = 0 }: { project: Project; at?: number }) {
+/** One of the other projects' name, line and year as one link, marked ↗ when it leaves the site. */
+function RowLink({ project: entry }: { project: Project }) {
   const href = projectHref(entry);
   const external = !isInternalHref(href);
   return (
-    <li style={order(at)}>
-      <SiteLink href={href} className="row">
-        {entry.screenshot && (
-          <span className="row__thumb" aria-hidden="true">
-            <Image src={entry.screenshot.src} alt="" width={120} height={80} sizes="60px" />
-          </span>
+    <SiteLink href={href} className="row">
+      <span className="row__name">{entry.name}</span>
+      <span className="row__line">{rowLine(entry)}</span>
+      <span className="row__meta">
+        {entry.year}
+        {external && (
+          <>
+            {" "}
+            <span className="arrow arrow--out" aria-hidden="true">
+              {OUT}
+            </span>
+            <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
+          </>
         )}
-        <span className="row__name">{entry.name}</span>
-        <span className="row__line">{rowLine(entry)}</span>
-        <span className="row__meta">
-          {entry.year}
-          {external && (
-            <>
-              {" "}
-              <span className="arrow arrow--out" aria-hidden="true">
-                {OUT}
-              </span>
-              <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
-            </>
-          )}
-        </span>
-      </SiteLink>
+      </span>
+    </SiteLink>
+  );
+}
+
+/** One of the other projects with its screenshot beside it, which a press opens large; the words are the link. */
+export function ProjectRow({ project: entry }: { project: Project }) {
+  return (
+    <li className="pictured">
+      {entry.screenshot && (
+        <div className="pictured__shot">
+          <ZoomableImage {...entry.screenshot} sizes="(max-width: 720px) 112px, 144px" />
+        </div>
+      )}
+      <RowLink project={entry} />
     </li>
   );
 }
@@ -170,7 +173,7 @@ export function ProjectRow({ project: entry, at = 0 }: { project: Project; at?: 
 /**
  * Things I make (DESIGN.md "The homepage, in order" 4; Take D 5): its heading in the gallery's run, then Threshold,
  * Argus Risk and Flowtime as pictures, each doing what the product does with a drawn back behind its object; the other
- * projects as rows with a thumbnail, newest first; then the archive link with the true count. Styles are in things.css
+ * projects as rows, each with its screenshot, newest first; then the archive link with the true count. Styles are in things.css
  * and objects.css; the drawn backs load after the page is up (drawn.tsx).
  */
 export function ThingsIMake() {
@@ -185,17 +188,18 @@ export function ThingsIMake() {
         <ArgusPlate project={project("argus-risk")} line={rowLine(project("argus-risk"))} />
         <FlowtimePlate project={project("flowtime")} line={rowLine(project("flowtime"))} />
         {others.length > 0 && (
-          <ul className="rows things__rows" data-asm="0.55">
-            {others.map((entry, index) => (
-              <ProjectRow key={entry.slug} project={entry} at={index} />
+          <ul className="rows things__rows">
+            {others.map((entry) => (
+              <ProjectRow key={entry.slug} project={entry} />
             ))}
           </ul>
         )}
-        <Link className="text-link things__all" href="/things-i-make" data-asm="0.55">
+        <Link className="text-link things__all" href="/things-i-make">
           {thingsIMake.allThings(projects.length)}
           <Arrow />
         </Link>
       </div>
+      <ObjectBuilder within=".things__rows" />
     </section>
   );
 }

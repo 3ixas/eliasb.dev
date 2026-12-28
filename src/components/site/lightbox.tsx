@@ -45,7 +45,6 @@ const DIES: Keyframe[] = [{ opacity: 1, easing: "cubic-bezier(0,.7,.2,1)" }, { o
  */
 export function Lightbox({ description, of, name, shot }: { description: string; of: string; name: string; shot: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLSpanElement>(null);
   const build = useRef<Assembly | null>(null);
   const films = useRef<Films>(filmsStart);
   const [frame, setFrame] = useState(frameAt(filmsStart));
@@ -122,10 +121,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
         }
       }
       build.current?.stop();
-      build.current = buildLightbox(row, here, gate, (progress) => {
-        // How far the build is, read off its own animations whenever the scroll rests, on an element with nothing in it.
-        mark.current?.style.setProperty("--a", progress.toFixed(3));
-      });
+      build.current = buildLightbox(row, gate);
       show();
       here.setAttribute("data-laid", "");
       if (!picture) return;
@@ -199,7 +195,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       grip.at = films.current.at;
       grip.x = event.clientX;
       films.current = grab(films.current);
-      build.current?.hold();
+      build.current?.finish();
       event.currentTarget.setAttribute("data-held", "");
     }
     grip.trail = [...grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS), { x: event.clientX, t: event.timeStamp }];
@@ -214,7 +210,6 @@ export function Lightbox({ description, of, name, shot }: { description: string;
     const [first] = grip.trail.filter(({ t }) => event.timeStamp - t < SPEED_MS);
     const span = first ? (event.timeStamp - first.t) / 1000 : 0;
     films.current = letGo(films.current, span > 0.008 ? -(event.clientX - first.x) / grip.pitch / span : 0);
-    build.current?.letGo();
     go.current();
   };
   // A drag ends in a click, which is not a press; nor is one on the film lying out past the box.
@@ -333,7 +328,6 @@ export function Lightbox({ description, of, name, shot }: { description: string;
           <i />
         </span>
       </button>
-      <span ref={mark} hidden data-asm="engine" />
     </div>
   );
 }

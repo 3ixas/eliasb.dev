@@ -9,7 +9,7 @@ import { roleStoryScenes } from "@/content/stretch/role-story-scenes";
  * without script it is the plain phrase (its small drawing beside it, hidden from assistive technology); once the page
  * has hydrated it is the control. A span with a button's role wraps with its sentence, unlike a <button>, and keeps the
  * button's name, focus, Enter and Space. With reduced motion every find goes straight to its end. Styles are in
- * role-story.css.
+ * story-finds.css.
  */
 
 /** Nothing to subscribe to: hydration is the only change, and React reads the client snapshot then. */

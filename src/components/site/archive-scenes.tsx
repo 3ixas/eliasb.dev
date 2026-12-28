@@ -4,7 +4,7 @@ import { Arrow } from "@/components/parts/panel";
 import { hostLabel } from "@/components/site/host-label";
 import { SceneReplay } from "@/components/site/scene-replay";
 import { SiteLink } from "@/components/site/site-link";
-import { after, PlateHead, type PlateShow } from "@/components/site/things-i-make";
+import { PlateHead, type PlateShow } from "@/components/site/things-i-make";
 import type { ProjectImage } from "@/content/projects";
 import { siteCopy, workArchive } from "@/content/stretch/site-copy";
 
@@ -12,11 +12,9 @@ import { siteCopy, workArchive } from "@/content/stretch/site-copy";
  * The Work archive's three new scenes (DESIGN.md "The Work archive"; Take D 9), from the prototype
  * (docs/review/2026-12-07-archive/shared/archive.css): Home Secretary's noticeboard, Risk Event Tracker's request and
  * response, and Ask Professor Past's answer written out with a quill. Each is built from crops of its project's real
- * screenshot and a drawn thing of its own, assembles from --a as it climbs the screen (ScrollAssembly), and plays again
- * when its object is pressed (SceneReplay). Its words link to its code. Styles are in archive.css.
+ * screenshot and a drawn thing of its own, stands whole, and plays from --a when its object is pressed (SceneReplay). Its words link to its code. Styles are in archive.css.
  */
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Where a crop sits in its screenshot, in the image's pixels. */
 type CropBox = { x: number; y: number; w: number; h: number };
@@ -34,9 +32,9 @@ function Crop({ className, shot, box, inner = false, children }: { className: st
 }
 
 /** The link under a scene's words, to its code in a new tab. */
-function CodeLink({ href, at }: { href: string; at: number }) {
+function CodeLink({ href }: { href: string }) {
   return (
-    <SiteLink className="plate__link" href={href} style={order(at)}>
+    <SiteLink className="plate__link" href={href}>
       {workArchive.codeLink}
       <Arrow out />
       <span className="sr-only"> {siteCopy.newTab(hostLabel(href))}</span>
@@ -50,15 +48,15 @@ function ScenePlate({ show, plate, scene, Art, object }: { show: PlateShow; plat
   const shot = project.screenshot!;
   return (
     <article className={`plate ${plate}`} id={project.slug}>
-      <div className={`plate__pic plate__pic--${scene}`} data-asm="picture" data-scene={scene}>
+      <div className={`plate__pic plate__pic--${scene}`} data-scene={scene}>
         <div className="sc-img" role="img" aria-label={shot.alt}>
           <Art shot={shot} />
         </div>
         {object}
       </div>
-      <div className="plate__text" data-asm="0.55">
+      <div className="plate__text">
         <PlateHead {...show} />
-        <CodeLink href={project.links.code!} at={after(show, 2)} />
+        <CodeLink href={project.links.code!} />
       </div>
     </article>
   );

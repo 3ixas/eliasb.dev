@@ -272,7 +272,6 @@ test.describe("Work archive with motion", () => {
     const object = picture.locator(".sc-obj");
     await object.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     await hydrated(object);
-    // A press finishes the scene's assembly before it plays it again, wherever the scroll had it.
     await object.click();
     await expect(picture).toHaveAttribute("data-sent", "");
     await expect(picture).not.toHaveAttribute("data-sent", "", { timeout: 5_000 });

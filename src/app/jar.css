@@ -24,50 +24,24 @@
   /* ---- Its row: under its words, to the left as the timer is to the right, with room to rise more slowly than the page ---- */
 
   body .plate--d .plate__pic--crafted.plate__pic--threshold {
-    --u: min(2.42px, 0.285vh);
+    --u: 1.5px;
     --wide: calc(100 * var(--u));
     --tall: calc(164 * var(--u));
     /* Where the jar's middle stands across its row, and where its answer starts. */
-    --stands-at: 24%;
-    --answers-at: 52%;
+    --stands-at: 14%;
+    --answers-at: 53%;
     /* What stands under the jar rather than beside it. */
     --below: 0px;
     --answers-y: 0px;
     --answers-tall: var(--tall);
     --answers-rest: center;
-    /* The notebook behind it, and where that starts. */
-    --sheet: min(584px, 100%);
+    /* The notebook behind it, as wide as leaves it about as tall as the jar, and where that starts. */
+    --sheet: min(440px, 100%);
     --sheet-at: max(0px, calc(var(--stands-at) - var(--sheet) / 2));
-    --room: 0px;
-    height: calc(var(--tall) + var(--below) + var(--room));
+    height: calc(var(--tall) + var(--below));
     padding: 0;
     perspective: none;
     /* Where everything goes as it opens, in the jar's millimetres (glass-jar-build.ts). */
-    --open-x: 0;
-    --open-y: 0;
-    --open-scale: 0.86;
-    --lid-x: -76;
-    --lid-y: -30;
-    --lid-turn: -16;
-    --seal-x: -82;
-    --seal-y: 24;
-    --roll: -3;
-    --label-x: 262;
-    --label-y: 60;
-    --label-turn: -2;
-    --label-scale: 1;
-    --label-by: 0;
-    --twine-x: 0;
-    --twine-y: 74;
-    --by-x: 68;
-    --by-y: 16;
-    --air-x: 102;
-    --air-y: 52;
-    --air-dx: 95;
-    --air-dy: -11;
-    --air-scale: 0.86;
-    --air-fan: 5;
-    --air-most: 3;
   }
   body .things .plate--d .plate__text {
     padding-top: 0;
@@ -75,11 +49,6 @@
   body .things .plate--d .plate__pic--threshold {
     grid-row: 2;
     grid-column: 1 / -1;
-  }
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --room: 88vh;
-    }
   }
   body .plate__pic--crafted.plate__pic--threshold > :is(.turn__front, .under) {
     position: absolute;
@@ -103,13 +72,6 @@
     container-type: inline-size;
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
-  /* Beside Threshold's notes it keeps to the five columns before them. */
-  @media (min-width: 1025px) {
-    body .things .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --sheet: min(584px, 40%);
-      --sheet-at: 0px;
-    }
-  }
   /* Pressed, the jar itself turns over; its button is the same press for the keyboard, ringed round the jar. */
   body .plate__pic--crafted.plate__pic--threshold > .handle:is([aria-expanded]) {
     top: 0;
@@ -128,104 +90,23 @@
     display: none;
   }
 
-  /* Whole from the start it has no room to ride down, and Threshold's notes stand beside its lid: its answer keeps to its foot. */
-  @media (min-width: 1025px) and (prefers-reduced-motion: reduce), (min-width: 1025px) and (scripting: none) {
-    body .things .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --answers-rest: end;
-    }
-  }
-  @media (max-width: 1200px) {
-    body .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --u: min(2px, 0.26vh);
-      --air-dx: 84;
-      --air-scale: 0.78;
-      --label-x: 200;
-    }
-  }
   @media (max-width: 1024px) {
     body .plate--d .plate__pic--crafted.plate__pic--threshold {
+      --u: 1.3px;
       --stands-at: 22%;
       --answers-at: 58%;
-      --lid-x: -56;
-      --lid-y: -52;
-      --seal-x: -64;
-      --seal-y: 6;
-      --air-x: 92;
-      --air-dx: 54;
-      --label-x: 186;
-      --label-scale: 0.8;
     }
   }
-  /* On a phone its answer stands under it, and its notes come out down its side, which is the way there is room. */
+  /* On a phone its answer stands under it. */
   @media (max-width: 720px) {
     body .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --u: min(1.62px, 0.44vw, 0.24vh);
-      --stands-at: 27%;
+      --u: min(1.36px, 0.35vw);
+      --stands-at: calc(50 * var(--u));
       --below: 244px;
       --answers-at: 0%;
       --answers-y: calc(var(--tall) + 16px);
       --answers-tall: calc(var(--below) - 16px);
       --answers-rest: start;
-      margin: 20px 0 0;
-      --open-y: 14;
-      --open-scale: 0.82;
-      --lid-x: 0;
-      --lid-y: -76;
-      --lid-turn: -7;
-      --seal-x: 2;
-      --seal-y: -44;
-      --roll: -2;
-      --label-x: -14;
-      --label-y: 176;
-      --label-scale: 0.84;
-      --label-by: -20;
-      --twine-y: 60;
-      --by-x: 58;
-      --by-y: -32;
-      --air-x: 92;
-      --air-y: -46;
-      --air-dx: 5;
-      --air-dy: 43;
-      --air-scale: 0.74;
-      --air-fan: 4;
-    }
-  }
-  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --room: 70vh;
-    }
-  }
-
-  /* In the archive it keeps to its own column beside the years' line, so it opens less far and over a shorter run. */
-  @media (min-width: 721px) {
-    body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --stands-at: 17%;
-      --answers-at: 57%;
-      --air-x: 92;
-      --air-dx: 50;
-      --air-scale: 0.74;
-      --label-x: 150;
-      --label-scale: 0.8;
-      --open-scale: 0.74;
-      --lid-x: -50;
-      --lid-y: -56;
-      --seal-x: -58;
-      --seal-y: 4;
-    }
-  }
-  @media (min-width: 721px) and (max-width: 1280px) {
-    body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --below: 244px;
-      --answers-at: 0%;
-      --answers-y: calc(var(--tall) + 16px);
-      --answers-tall: calc(var(--below) - 16px);
-      --answers-rest: start;
-      --stands-at: 24%;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .arc .plate--d .plate__pic--crafted.plate__pic--threshold {
-      --room: 44vh;
     }
   }
 
@@ -498,26 +379,17 @@
 
   /* ---- The ground under it: glass casts a thin shadow with the light it gathers in the middle of it ---- */
 
-  .gj__stands,
-  .gj__floats {
+  .gj__stands {
     position: absolute;
     top: calc(146 * var(--u));
-    left: calc(0 * var(--u));
+    left: 0;
     width: calc(124 * var(--u));
     height: calc(24 * var(--u));
     pointer-events: none;
-  }
-  .gj__stands {
     background:
       radial-gradient(34% 20% at 46% 58%, light-dark(rgb(255 255 248 / 0.75), rgb(190 232 215 / 0.16)), transparent),
       radial-gradient(36% 28% at 40% 50%, light-dark(rgb(22 30 20 / 0.5), rgb(0 0 0 / 0.75)), transparent),
       radial-gradient(50% 46% at 50% 54%, light-dark(rgb(22 30 20 / 0.24), rgb(0 0 0 / 0.5)), transparent);
-  }
-  .gj__floats {
-    opacity: 0;
-    left: calc(-12 * var(--u));
-    width: calc(150 * var(--u));
-    background: radial-gradient(50% 40% at 50% 60%, light-dark(rgb(22 30 20 / 0.12), rgb(0 0 0 / 0.3)), transparent);
   }
 
   /* ---- Its answer ---- */
@@ -569,6 +441,11 @@
     font-size: var(--type-ui);
     white-space: nowrap;
     cursor: pointer;
+  }
+  @media (min-width: 1025px) {
+    .plate--d .ja__type {
+      padding-inline: 6px;
+    }
   }
   .ja__type input {
     position: absolute;
@@ -653,7 +530,7 @@
   }
   .nb__page {
     box-sizing: border-box;
-    padding: var(--rule) 4.4cqi 0 calc(var(--wire) * 1.5);
+    padding: calc(var(--rule) * 0.8) 12px 4px calc(var(--wire) * 1.5);
     border-radius: 2px 9px 9px 2px;
     /* A margin rule, then the feint lines, on cream paper; two more leaves under it. */
     background:
@@ -678,18 +555,15 @@
     padding: 0;
   }
   .nb__h {
-    margin-bottom: var(--rule);
+    margin-bottom: calc(var(--rule) * 0.5);
     font-family: var(--serif);
     font-size: clamp(17px, 3.7cqi, 24px);
     line-height: inherit;
   }
-  .nb__row {
-    margin-bottom: var(--rule);
-  }
   .nb__row svg {
     display: block;
     width: 100%;
-    height: calc(var(--rule) * var(--lines));
+    height: calc(var(--rule) * (var(--lines) - 1));
     stroke: #3a3936;
     stroke-width: 1.1;
     overflow: visible;
@@ -732,23 +606,11 @@
       min-height: 100%;
       rotate: -0.6deg;
     }
-    .nb__page {
-      padding: calc(var(--rule) * 0.8) 12px 4px calc(var(--wire) * 1.5);
-    }
-    .nb__h {
-      margin-bottom: calc(var(--rule) * 0.5);
-    }
-    .nb__row {
-      margin-bottom: 0;
-    }
-    .nb__row svg {
-      height: calc(var(--rule) * (var(--lines) - 1));
-    }
   }
 
   /* The jar keeps its drawing, as a picture of a thing; the page and the tag take the system's colours. */
   @media (forced-colors: active) {
-    .gj :is(.gj__art, .gj__art *, .gj__stands, .gj__floats) {
+    .gj :is(.gj__art, .gj__art *, .gj__stands) {
       forced-color-adjust: none;
     }
     .nb__page {

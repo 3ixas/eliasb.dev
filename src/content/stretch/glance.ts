@@ -15,14 +15,20 @@ type Glance<Section extends string> = { lede: string; sections: Partial<Record<S
 /** A result: its figure, and what it is of. */
 export type Result = { value: string; label: string };
 
-/** The homepage's words: the line under the opening's, and each job in a line: BNP Paribas's says what its sheet is drawing, the other two what they changed. */
+/** The homepage's words: the line under the opening's, and each job in a line: what came of it. */
 export const homeGlance = {
   support: "I started coding in early 2024. **Now I’m the team’s only C# engineer.**",
   results: {
-    "bnp-paribas": "I work on the engines that price trades by simulating what markets could do",
-    joveen: "Cut a key API from 520 ms to 230 ms",
+    "bnp-paribas": "I generate and integrate the code that prices trades. One piece took me days instead of about two weeks.",
+    joveen: "We cut page load by 40%",
     optegra: "Took the Core Web Vitals pass rate from 62% to 88%",
   },
+  /** Under the path: only what the opening over it doesn't say. */
+  path: [
+    { lead: "I started out in marketing.", text: "The best part was working with the engineers." },
+    { lead: "In August 2024 I got my first job as a software engineer.", text: "It was at Joveen, an online shop." },
+    { lead: "I’m completing a computing degree.", text: "Part-time, in my own time." },
+  ],
 } as const;
 
 /** What the line under BNP Paribas's problems says for itself; its other words are the story's (price-line.tsx). */

@@ -123,16 +123,6 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         moved = true;
         if (ahead) now();
       };
-      // An object on the assembly engine reports how far its build is on a hidden mark (`data-asm="engine"`), which reads
-      // as whole until the engine writes it. Waiting below the window, its build has not begun: the mark says 0, as the
-      // engine will once laid, so the same place on the page reads the same before and after the code comes (run 34).
-      const marks = here.querySelectorAll<HTMLElement>('[data-asm="engine"]');
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const below = new IntersectionObserver(([entry]) => {
-        const waiting = !reduced.matches && !entry.isIntersecting && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? innerHeight);
-        marks.forEach((mark) => (waiting ? mark.style.setProperty("--a", "0") : mark.style.removeProperty("--a")));
-      });
-      if (marks.length) below.observe(here);
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
       // Heard on the window as it captures, before React's root, which stops an event aimed at markup not yet hydrated.
@@ -142,7 +132,6 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       function stop() {
         callOff();
         far.disconnect();
-        below.disconnect();
         window.removeEventListener("scroll", scrolled);
         window.removeEventListener("focusin", inside, true);
         window.removeEventListener("pointerdown", inside, true);

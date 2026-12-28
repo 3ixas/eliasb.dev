@@ -1,8 +1,6 @@
 /*
- * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7), from the Take D prototype (take-d/take.css): the running
- * photo, the training week, the book and the film, this week in history and the GitHub year, staggered across twelve
- * columns from 1025 px and stacked narrower. Each piece reads --a from ScrollAssembly as it assembles; without script,
- * before it runs and with reduced motion it reads 1, its end. The larger view is zoom.css's.
+ * Off the clock (DESIGN.md "The homepage, in order" 6; D6, D7), from the Take D prototype (take-d/take.css): the run, the
+ * book and the film on one shelf (still-life.css), then the GitHub year. The larger view is zoom.css's.
  */
 
 @layer site {
@@ -28,32 +26,6 @@
     color: var(--muted);
     font-size: var(--type-small);
   }
-  /* The date is a calendar leaf: a slip of paper with a red binding along its top, which turns to the next fact. */
-  .leaf {
-    position: relative;
-    display: inline-grid;
-    margin: -5px 0 -2px -8px;
-    padding: 5px 8px 2px;
-    border: 0;
-    border-radius: 5px;
-    background: var(--paper);
-    box-shadow:
-      inset 0 3px 0 #b8452c,
-      0 0 0 1px var(--hair),
-      0 3px 0 -1px var(--paper),
-      0 3px 0 0 var(--hair);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    perspective: 500px;
-    touch-action: manipulation;
-  }
-  .leaf::after {
-    content: "";
-    position: absolute;
-    inset: -9px -4px;
-  }
 }
 @layer site {
   /* ---- The GitHub year ---- */
@@ -63,15 +35,6 @@
     gap: 10px;
     align-self: end;
     min-width: 0;
-  }
-  .otc__gh > :not(.gh-year) {
-    opacity: clamp(0, calc(var(--a, 1) * 3 - var(--n, 0) * 0.5), 1);
-  }
-  .otc__gh > :nth-child(2) {
-    --n: 1;
-  }
-  .otc__gh > :nth-child(3) {
-    --n: 2;
   }
   .otc__making,
   .otc__making p {
@@ -179,14 +142,11 @@
     }
   }
 
-  /* Forced colours keep the week's days, the chosen day and the year's data: each cell has a hairline so an empty day still shows. */
+  /* Forced colours keep the year's data: each cell has a hairline so an empty day still shows. */
   @media (forced-colors: active) {
     .otc__dot {
       forced-color-adjust: none;
       background: CanvasText;
-    }
-    .leaf {
-      border: 1px solid ButtonText;
     }
     .gh-year__day {
       forced-color-adjust: none;

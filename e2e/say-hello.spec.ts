@@ -177,6 +177,22 @@ test.describe("Say hello", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
+  test("the sun is on the screen as it rises and as it sets", async ({ page }) => {
+    for (const time of ["2026-12-27T08:08:00Z", "2026-12-27T15:56:00Z"]) {
+      await page.clock.setFixedTime(new Date(time));
+      await page.reload();
+      await hydrated(page);
+      await expect
+        .poll(() =>
+          page.locator(".site-foot .theme-control").evaluate((control) => {
+            const { left, right } = control.getBoundingClientRect();
+            return left >= 0 && right <= document.documentElement.clientWidth;
+          }),
+        )
+        .toBe(true);
+    }
+  });
+
   test("focus is the one ring, 2 px cobalt at 3 px offset, on the email, Copy and each link", async ({ page, browserName }) => {
     await hydrated(page);
     // Safari does not Tab to links by default, so there only Copy is reached from the keyboard.

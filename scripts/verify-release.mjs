@@ -88,52 +88,52 @@ const firstLoadBudgets = {
   "/": {
     maxCss: 60_000,
     maxTransfer: 185_000,
-    requiredCss: [".opening__line", ".pass__card", ".lanyard__hit", ".path__pin", ".headed__stage", ".still__stage", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".handle"],
-    forbiddenCss: [".resume__sheet", ".yr__card", ".essay__decision", ".price-line", ".tlink__cells", ".not-found__list"],
+    requiredCss: [".opening__line", ".pass__card", ".lanyard__hit", ".line__steps", ".headed__parts", ".still__thing", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".handle"],
+    forbiddenCss: [".resume__sheet", ".yr__card", ".essay__row", ".price-line", ".tlink__cells", ".not-found__list"],
   },
   // The timeline and its six pictures. Work's pictures are the homepage's and the Role stories'.
   "/things-i-make": {
     maxCss: 38_500,
     maxTransfer: 111_000,
     requiredCss: [".tl__ink", ".yr__card", ".hs-board", ".ret-rack", ".apl-quill", ".sc-obj", ".sw--front", ".wt--front", ".handle"],
-    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".lb--front", ".tl--front", ".headed__stage", ".still__stage", ".tlink__cells", ".essay__decision"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".lb--front", ".tl--front", ".headed__parts", ".still__thing", ".tlink__cells", ".essay__row"],
   },
-  // The three case studies share one route, so one set of styles: every project's own objects are in it.
+  // The three case studies share one route, so one set of styles: every project's own objects are in it. The chapters' sheet is the Role stories' too.
   "/things-i-make/threshold": {
-    requiredCss: [".case-open", ".essay", ".handle", ".tro-st", ".tlink__cells"],
-    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
+    requiredCss: [".case-open", ".essay", ".handle", ".tro-rc", ".tlink__cells"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__parts", ".still__thing", ".yr__card", ".price-line"],
   },
   "/things-i-make/argus-risk": {
-    requiredCss: [".case-open", ".essay", ".handle", ".sw--front", ".atp__tape", ".afr__key"],
-    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
+    requiredCss: [".case-open", ".essay", ".handle", ".sw--front", ".atp__tape", ".atp__range"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__parts", ".still__thing", ".yr__card", ".price-line"],
   },
   "/things-i-make/flowtime": {
     requiredCss: [".case-open", ".essay", ".handle", ".wt--front", ".ftc__obj", ".fsx__box"],
-    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
+    forbiddenCss: [".resume__sheet", ".lanyard__hit", ".sheet__calliper", ".headed__parts", ".still__thing", ".yr__card", ".price-line"],
   },
   // The Role stories share one route too.
   "/work/bnp-paribas": {
-    requiredCss: [".story-open", ".essay__decision", ".lanyard__hit", ".sheet__calliper", ".price-line", ".fs__switch", ".handle"],
-    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
+    requiredCss: [".story-open", ".essay__row", ".lanyard__hit", ".sheet__calliper", ".price-line", ".fs__switch", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__parts", ".still__thing", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
   "/work/joveen": {
-    requiredCss: [".story-open", ".essay__decision", ".lb--front", ".pf__part", ".handle"],
-    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
+    requiredCss: [".story-open", ".essay__row", ".lb--front", ".dw__drawer", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__parts", ".still__thing", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
   "/work/optegra": {
-    requiredCss: [".story-open", ".essay__decision", ".tl--front", ".sp__photo", ".handle"],
-    forbiddenCss: [".resume__sheet", ".headed__stage", ".still__stage", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
+    requiredCss: [".story-open", ".essay__row", ".tl--front", ".sp__photo", ".handle"],
+    forbiddenCss: [".resume__sheet", ".headed__parts", ".still__thing", ".yr__card", ".sw--front", ".wt--front", ".tlink__cells"],
   },
   // The sheet, its strands and its small printed objects; none of the pictures.
   "/resume": {
     requiredCss: [".resume__sheet", ".resume__strand", ".resume__obj", ".pass--still", ".pass__card"],
-    forbiddenCss: [".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
+    forbiddenCss: [".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__parts", ".still__thing", ".yr__card", ".essay__row"],
   },
   // The 404's words, its list and its Visitor pass.
   "/nothing-here-at-all": {
     status: 404,
     requiredCss: [".not-found__list", ".visitor__rail", ".pass__address"],
-    forbiddenCss: [".resume__sheet", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__stage", ".still__stage", ".yr__card", ".essay__decision"],
+    forbiddenCss: [".resume__sheet", ".sheet__calliper", ".lb--front", ".tl--front", ".sw--front", ".wt--front", ".headed__parts", ".still__thing", ".yr__card", ".essay__row"],
   },
 };
 const failures = [];

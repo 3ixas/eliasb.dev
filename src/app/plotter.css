@@ -29,7 +29,6 @@
     /* Eight columns of twelve, or as tall as two thirds of the screen. */
     --sheet-w: min(calc((100% - 264px) / 12 * 8 + 168px), 94vh);
     --below: 64px;
-    --room: 0px;
     grid-row: 2;
     grid-column: 1 / -1;
     container-type: normal;
@@ -43,13 +42,8 @@
     position: static;
     display: block;
     width: var(--sheet-w);
-    margin-bottom: calc(var(--below) + var(--room));
+    margin-bottom: var(--below);
     aspect-ratio: 297 / 210;
-  }
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
-      --room: 88vh;
-    }
   }
   body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under) {
     position: absolute;
@@ -89,7 +83,7 @@
   .sheet__again {
     position: absolute;
     right: 0;
-    bottom: calc(var(--room));
+    bottom: 0;
     display: flex;
     align-items: end;
     width: var(--sheet-w);
@@ -136,16 +130,8 @@
   }
   .sheet--front {
     /* How it lies on the desk before it turns: where, how large, how far back and how far round. */
-    --desk-x: -10;
-    --desk-y: -14;
-    --desk-scale: 0.84;
-    --desk-back: 58;
-    --desk-round: -36;
     /* Where the calliper lies on the paper until it is picked up, in its own widths and heights. */
-    --rest-x: -252;
-    --rest-y: 40;
     /* How far the wall of pins is squeezed as it folds flat (its beads to the pitch of the dots). */
-    --fold: 0.33;
     /* How long a jaw of the calliper is, from its point to the end of its pad. */
     --jaw: 160px;
     /* What its wires are made of, over paper and page alike. */
@@ -172,9 +158,20 @@
   }
   /* Drawn once, at their full size, and only moved from then on. */
   @media (prefers-reduced-motion: no-preference) {
-    .sheet :is(.sheet__stage, .sheet__paper, .sheet__wires, .sheet__shadow, .sheet__pins, .sheet__taut, .sheet__bite, .sheet__calliper, .sheet__jaw, .sheet__ink) {
+    .sheet :is(.sheet__jaw, .sheet__ink) {
       will-change: transform;
     }
+  }
+  /* The one light's shadow, down and a little to the right. It is a box's, since a filter on the paper would blur the
+     whole drawing again each time it is painted; its corner is rounded until the arc meets the curl's cut. */
+  .sheet__cast {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 8.3% 0 / 0 0 13.8% 0;
+    box-shadow:
+      0 0.5px 1px light-dark(rgb(30 22 8 / 0.3), rgb(0 0 0 / 0.5)),
+      1.5px 3px 5px light-dark(rgb(30 22 8 / 0.12), rgb(0 0 0 / 0.3)),
+      5px 15px 30px light-dark(rgb(30 22 8 / 0.19), rgb(0 0 0 / 0.55));
   }
   .sheet__paper {
     position: absolute;
@@ -182,7 +179,6 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: var(--shade);
   }
   .sheet__paper--narrow {
     display: none;
@@ -277,37 +273,13 @@
     position: absolute;
     inset: 0;
   }
-  /* Everything that lifts is hinged at Today; until it does, only the ink is there. */
-  .sheet__plot :is(.sheet__wires, .sheet__shadow, .sheet__taut) {
-    transform-origin: 0 50%;
-    opacity: 0;
-  }
-  .sheet__plot .sheet__wires {
-    color: var(--wire);
-  }
-  .sheet__plot .sheet__shadow {
-    color: #23362b;
+  /* The build slides the run in under its right edge; a run opened by hand may stand past its top and foot. */
+  .sheet__run[data-part="run"] {
+    overflow-x: clip;
   }
   .sheet__plot .sheet__ends {
     left: calc(83% + 6px);
     width: calc(var(--jaw) * 0.6);
-  }
-  /* The wall of pins, lying on its side from the horizon until it stands. */
-  .sheet__plot .sheet__pins {
-    left: 83%;
-    width: 46%;
-    color: var(--wire);
-    transform-origin: 0 50%;
-    opacity: 0;
-  }
-  .sheet__taut {
-    position: absolute;
-    left: 0;
-    width: 83%;
-    height: 5px;
-    margin-top: -2.5px;
-    /* Dark against the paper, with a lit edge that carries it over a dark page. */
-    background: linear-gradient(light-dark(#8fa79b, #fff) 30%, #0c1a14 50%);
   }
   .sheet__price {
     position: absolute;
@@ -373,10 +345,11 @@
     height: 100%;
     overflow: visible;
   }
-  /* Ringed round the tool itself, jaws and beam, wherever the hand has them. The paper is white by day and by night, so the
-   ring keeps the day's cobalt in both: the night's is 2.2:1 on it. The outline is forced colours' own. */
+  /* Ringed round the tool itself, jaws and beam, wherever the hand has them. Its jaws lie on white paper and
+   its heads can stand past the paper's edge, so by night the ring is a cobalt between the day's and the night's, 3:1 or
+   more on both. The outline is forced colours' own. */
   .sheet__calliper:focus-visible {
-    --ring: var(--ring-on-paper);
+    --ring: light-dark(var(--ring-on-paper), #3a56e6);
     outline: none;
     filter: drop-shadow(1.5px 0 var(--ring)) drop-shadow(-1.5px 0 var(--ring)) drop-shadow(0 1.5px var(--ring)) drop-shadow(0 -1.5px var(--ring));
   }
@@ -398,6 +371,26 @@
 
   /* ---- The plotter, there only while it draws ---- */
 
+  /* While the build plots, the rail goes across at the edge of what is drawn. */
+  .sheet__across {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .sheet__across > span {
+    position: absolute;
+    top: -2%;
+    left: 100%;
+    width: 13px;
+    height: 104%;
+    opacity: 0;
+  }
+  .sheet__across svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
   :is(.sheet__rail, .sheet__pen) {
     position: absolute;
     top: 0;
@@ -439,6 +432,9 @@
     body .plate__pic--crafted.plate__pic--bnp > :is(.turn__front, .under, .handle:is([aria-expanded])) {
       aspect-ratio: 210 / 236;
     }
+    .sheet__cast {
+      border-radius: 0 0 11.7% 0 / 0 0 12.2% 0;
+    }
     .sheet__paper--wide {
       display: none;
     }
@@ -446,13 +442,7 @@
       display: block;
     }
     .sheet--front {
-      --desk-x: -3;
-      --desk-y: -7;
-      --desk-scale: 0.7;
-      --rest-x: -165;
-      --rest-y: 35;
       --jaw: 88px;
-      --fold: 0.54;
     }
     .sheet__rail {
       width: 10px;
@@ -471,11 +461,6 @@
     }
     .sheet__calliper {
       width: calc(17% + 30px);
-    }
-  }
-  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    body .gallery .plate--a .plate__pic--crafted.plate__pic--bnp {
-      --room: 70vh;
     }
   }
 
@@ -705,7 +690,8 @@
   }
   @media (max-width: 720px) {
     body .plate__pic--crafted.plate__pic--bnp {
-      --longer: 40px;
+      /* As tall as its words, which keep their size, and its drawing, which narrows with the screen. */
+      --longer: max(36px, 414px - 90vw);
     }
     .sheet--back {
       --slip-top: 12px;
@@ -755,12 +741,6 @@
     }
     .sheet__readout :is(dt, dd) {
       padding-inline: 0.42em;
-    }
-  }
-  /* On the narrowest phones the back is as tall as its words and its drawing. */
-  @media (max-width: 360px) {
-    body .plate__pic--crafted.plate__pic--bnp {
-      --longer: 84px;
     }
   }
   .sheet--back .sheet__clip {

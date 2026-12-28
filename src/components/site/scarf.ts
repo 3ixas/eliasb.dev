@@ -1,6 +1,7 @@
 import { assemble } from "@/components/parts/assembly-engine";
 import { formatContributionDate } from "@/components/site/contribution-calendar-model";
 import { makeScarf, type Scarf, type Stand } from "@/components/site/scarf-ink";
+import { offTheClock } from "@/content/stretch/off-the-clock";
 import { counted, dayAt, middle, newest, reach, stepped, type Lie, type Year } from "@/components/site/scarf-state";
 
 /*
@@ -16,6 +17,8 @@ const STANDS_AT = 0.16;
 /** The room over the needles where the day stands on a phone, of the window, and what the day needs of it in px. */
 const DAY_ROOM = NEEDLES_AT - 0.28;
 const DAY_PX = 190;
+/** How far the right needle's end stands over the row it works, in days. */
+const NEEDLE_RISES = 4;
 /** How long keyboard focus takes to knit what is left, in ms. */
 const FINISH_MS = 700;
 /** A finger this still for this long has taken hold of the cloth; one that moves sooner has the page, or the cloth if it sets off across. */
@@ -23,6 +26,7 @@ const HOLD = { ms: 220, px: 8 } as const;
 /** How much of a frame the making takes: idle time up to this, and this when it is about to be seen. */
 const SLICE_MS = { idle: 5, soon: 10 } as const;
 
+const units = offTheClock.github.unit;
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 /** Says something new in the words' own text node: a node taken out and put in restyles the page, and this runs as it scrolls. */
@@ -32,10 +36,10 @@ const write = (element: HTMLElement, words: string) => {
 };
 
 /** What the scarf is given of the page: its stretch of it, what stands in it, the ground, and where the words say a day. */
-export type ScarfParts = { row: HTMLElement; stage: HTMLElement; ground: HTMLElement; hit: HTMLElement; total: HTMLElement; day: HTMLElement; swatch: HTMLElement; count: HTMLElement; date: HTMLElement };
+export type ScarfParts = { row: HTMLElement; stage: HTMLElement; ground: HTMLElement; hit: HTMLElement; total: HTMLElement; day: HTMLElement; swatch: HTMLElement; count: HTMLElement; unit: HTMLElement; date: HTMLElement };
 
 /** Lays the year on its ground; returns how to take it away. */
-export function layScarf(year: Year, { row, stage, ground, hit, total, day, swatch, count, date }: ScarfParts) {
+export function layScarf(year: Year, { row, stage, ground, hit, total, day, swatch, count, unit, date }: ScarfParts) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const months = [...ground.querySelectorAll<HTMLElement>("[data-week]")];
   const today = year.days.length - 1;
@@ -43,12 +47,16 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   let alive = true;
   let lie: Lie = { b: 1, across: true, weeks: year.weeks };
   let groundAt = 0;
+  /** How much of the window it goes by in as it is knitted, across a window that doesn't stand still for it. */
+  let passes = 0.5;
+  /** What stands beside the cloth, and how far the knitting is when the needles, which reach over it, have gone by. */
+  const words = [...row.querySelectorAll<HTMLElement>(".scarf__words, .scarf__day, .scarf__making")].map((element) => ({ element, clear: 0 }));
   /** Whether the day stands in the room beside the cloth, above the needles, and not among the words. */
   let beside = false;
   let scarf: Scarf | null = null;
   let drawnLie = lie;
   let progress = 0;
-  /** How far a hand on the keyboard has it towards whole, over the scroll's progress. */
+  /** How far a hand on the keyboard has it towards whole, over the scroll's progress; begun, it is finished. */
   let finished = 0;
   let near = false;
 
@@ -75,6 +83,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     said = at;
     const { count: many, date: on, level } = year.days[at];
     write(count, grouped(many));
+    write(unit, many === 1 ? units.one : units.many);
     write(date, formatContributionDate(on, { month: drawnLie.across ? "long" : "short" }));
     if (showing !== level) scarf.swatches.forEach((one, n) => (one.style.display = n === level ? "" : "none"));
     showing = level;
@@ -148,6 +157,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     // Down a phone the day stands beside the cloth, once there is cloth for it to stand beside.
     day.style.opacity = beside && Math.min(window.innerHeight * DAY_ROOM, along) < DAY_PX ? "0" : "";
 
+    for (const { element, clear } of words) element.toggleAttribute("data-passed", whole || along >= clear);
+
     now = whole ? today : newest(year, drawnLie, along);
     write(total, grouped(counted(year, now)));
     if (chosen > now) choose(-1);
@@ -214,11 +225,14 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const over = hit.getBoundingClientRect();
     // On paper it has no box, and what is drawn stays for when the page is back.
     if (!over.height) return;
-    const across = getComputedStyle(row).getPropertyValue("--across").trim() === "1";
+    const style = getComputedStyle(row);
+    const across = style.getPropertyValue("--across").trim() === "1";
+    passes = Number(style.getPropertyValue("--passes")) || 0.5;
     lie = { b: (across ? over.width : over.height) / year.weeks, across, weeks: year.weeks };
     const box = ground.getBoundingClientRect();
     groundAt = box.top - row.getBoundingClientRect().top;
     beside = !across && day.getBoundingClientRect().left > box.left;
+    for (const one of words) one.clear = across ? 0 : one.element.getBoundingClientRect().bottom - box.top + NEEDLE_RISES * lie.b;
     make();
   };
   measure();
@@ -230,7 +244,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
       if (!lie.across) return { start: high * (1 - NEEDLES_AT) + groundAt, length: lie.b * lie.weeks };
       // The window stands still while it is knitted, for as long as the row has room over what stands in it.
       const room = row.offsetHeight - stage.offsetHeight;
-      return room > 1 ? { start: high * (1 - STANDS_AT), length: high * STANDS_AT + room * 0.94 } : { start: groundAt + 2 * lie.b, length: high * 0.5 };
+      return room > 1 ? { start: high * (1 - STANDS_AT), length: high * STANDS_AT + room * 0.94 } : { start: groundAt + 2 * lie.b, length: high * passes };
     },
     exact: true,
     paint: (at) => {
@@ -334,10 +348,8 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     finishing = requestAnimationFrame(run);
   });
   on("blur", () => {
-    cancelAnimationFrame(finishing);
-    finished = 0;
+    if (finished) finish();
     choose(-1);
-    knit();
   });
   on("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
