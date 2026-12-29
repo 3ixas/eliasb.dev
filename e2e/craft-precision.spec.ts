@@ -124,11 +124,17 @@ test.describe("Alignment and consistency", () => {
     await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "stable");
   });
 
-  test("the projects' pictures are one size, whatever shape each screenshot is", async ({ page }) => {
+  test("the projects' pictures are one size, whatever shape each screenshot is, and open whole", async ({ page }) => {
     await page.goto("/");
     const pictures = page.locator(".pictured .zoom");
-    await expect(pictures).not.toHaveCount(0);
-    await expect.poll(() => pictures.evaluateAll((all) => new Set(all.map((one) => Math.round(one.getBoundingClientRect().height))).size)).toBe(1);
+    await expect(pictures).toHaveCount(3);
+    const shapes = () => pictures.evaluateAll((all) => all.map((one) => one.getBoundingClientRect()).map(({ width, height }) => Math.round((width / height) * 10) / 10));
+    await expect.poll(shapes).toEqual([1.6, 1.6, 1.6]);
+
+    await pictures.first().click();
+    const large = page.locator(".pictured .zoom__dialog[open] .zoom__img");
+    await expect(large).toBeVisible();
+    await expect(large).toHaveCSS("object-fit", "fill");
   });
 
   test("Joveen's phones keep an even rim round the screen, and the page clear of the camera", async ({ page }) => {

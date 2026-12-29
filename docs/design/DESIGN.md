@@ -186,7 +186,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 
 | Thing | The one version | Held by |
 |---|---|---|
-| Corners | 12 px (`--r-small`) on boxes, pictures and buttons; 6 px (`--r-thumb`) on thumbnails and small controls. Drawn objects (paper, card, wood, steel) keep the corners they are drawn with. A rounded box inside another takes the outer corner less the gap between them, so the rim stays even | `page-craft.spec.ts` |
+| Corners | 12 px (`--r-small`) on boxes, pictures and buttons; 6 px (`--r-thumb`) on thumbnails and small controls. Drawn objects (paper, card, wood, steel) keep the corners they are drawn with. A rounded box inside another takes the outer corner less the gap between them, so the rim stays even | `page-craft.spec.ts`, `craft-precision.spec.ts` |
 | Buttons, links that lead on, the opening's lede and its line of facts | `shared.css`, the last cascade layer, so no page's sheet can draw another | `page-craft.spec.ts` |
 | Facts with a dot between them | `DotLine` (`parts/dot-line.tsx`); never a dot typed in a string on the page | `page-craft.spec.ts` |
 | The way back, the next page's panel | `StoryBack` and `NextPanel` (`story-parts.tsx`), on Role stories and case studies alike | `page-craft.spec.ts` |
