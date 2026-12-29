@@ -123,6 +123,39 @@ test.describe("Alignment and consistency", () => {
     await page.goto("/things-i-make");
     await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "stable");
   });
+
+  test("the projects' pictures are one size, whatever shape each screenshot is, and open whole", async ({ page }) => {
+    await page.goto("/");
+    const pictures = page.locator(".pictured .zoom");
+    await expect(pictures).toHaveCount(3);
+    const shapes = () => pictures.evaluateAll((all) => all.map((one) => one.getBoundingClientRect()).map(({ width, height }) => Math.round((width / height) * 10) / 10));
+    await expect.poll(shapes).toEqual([1.6, 1.6, 1.6]);
+
+    await pictures.first().click();
+    const large = page.locator(".pictured .zoom__dialog[open] .zoom__img");
+    await expect(large).toBeVisible();
+    await expect(large).toHaveCSS("object-fit", "fill");
+  });
+
+  test("Joveen's phones keep an even rim round the screen, and the page clear of the camera", async ({ page }) => {
+    await page.goto("/work/joveen");
+    const devices = page.locator(".dv__dev");
+    await expect(devices).toHaveCount(5);
+    const faults = () =>
+      devices.evaluateAll((all) =>
+        all.flatMap((device) => {
+          const name = device.className;
+          const px = (value: string) => parseFloat(value);
+          const [outer, inner, camera] = [getComputedStyle(device), getComputedStyle(device.querySelector(".dv__screen")!), getComputedStyle(device, "::after")];
+          // A phone with a chin has a screen with corners of its own.
+          const even = device.matches(".dv__dev--small") || Math.abs(px(outer.borderTopLeftRadius) - px(outer.paddingTop) - px(inner.borderTopLeftRadius)) < 0.5;
+          const shopTop = px(outer.paddingTop) + px(getComputedStyle(device.querySelector(".dv__page")!).top);
+          const clear = !device.matches(".dv__dev--tall, .dv__dev--round") || px(camera.top) + px(camera.height) <= shopTop;
+          return [...(even ? [] : [`${name}: uneven rim`]), ...(clear ? [] : [`${name}: camera over the page`])];
+        }),
+      );
+    await expect.poll(faults).toEqual([]);
+  });
 });
 
 test.describe("Colour", () => {

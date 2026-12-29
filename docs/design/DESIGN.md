@@ -96,7 +96,7 @@ The block that holds one employer or project on the homepage and the archive, an
 2. **The opening**: the opening line as the `h1`, with a pen stroke under "BNP Paribas" (the bank's green) and one under "products of my own." (the brown of his own work), each phrase a link to its section; the supporting line; and the live **Staff pass**, at the right from 721 px and at the left above the words on a phone. There are no buttons.
 3. **The path** (below).
 4. **Work**: BNP Paribas, Joveen and Optegra, the words at the left and the object at the right of each.
-5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows, newest first, each with its picture, which opens large; then the archive link with the true count.
+5. **Things I make**: Threshold, Argus Risk and Flowtime; the other three projects as rows, newest first, each with its picture, all at one size (8:5, cropped at the foot), which opens large and whole; then the archive link with the true count.
 6. **Where I'm headed**: one line, then the three things he is working towards in a row. It says what he wants to get better at, and never what he has done, which the path has told. Its anchor stays `#how-i-work`.
 7. **Off the clock**: the running photo (it opens larger), the book and the film, side by side. From 1025 px each stands beside its words, the film on the edge of what he is building now and the book halfway between its neighbours, so no column is left empty; narrower, the words come under. Under them GitHub's year is a knitted scarf, one stitch a day, with what he is building now; it is knitted as it is scrolled to, and stays knitted. Every item is live with a fallback, and stale data says where and when it is from. Where the scarf can't be drawn (no script, no WebGL), the year is plain squares.
 8. **Say hello**, with the **visitor's pass** beside it: printed as the Staff pass is, with which visitor this is where the counter answers. London closes the page.
@@ -186,7 +186,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 
 | Thing | The one version | Held by |
 |---|---|---|
-| Corners | 12 px (`--r-small`) on boxes, pictures and buttons; 6 px (`--r-thumb`) on thumbnails and small controls. Drawn objects (paper, card, wood, steel) keep the corners they are drawn with | `page-craft.spec.ts` |
+| Corners | 12 px (`--r-small`) on boxes, pictures and buttons; 6 px (`--r-thumb`) on thumbnails and small controls. Drawn objects (paper, card, wood, steel) keep the corners they are drawn with. A rounded box inside another takes the outer corner less the gap between them, so the rim stays even | `page-craft.spec.ts`, `craft-precision.spec.ts` |
 | Buttons, links that lead on, the opening's lede and its line of facts | `shared.css`, the last cascade layer, so no page's sheet can draw another | `page-craft.spec.ts` |
 | Facts with a dot between them | `DotLine` (`parts/dot-line.tsx`); never a dot typed in a string on the page | `page-craft.spec.ts` |
 | The way back, the next page's panel | `StoryBack` and `NextPanel` (`story-parts.tsx`), on Role stories and case studies alike | `page-craft.spec.ts` |

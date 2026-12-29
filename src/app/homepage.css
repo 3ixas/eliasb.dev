@@ -239,6 +239,12 @@
     width: 100%;
     height: auto;
   }
+  /* One size of thumbnail, whatever the screenshot's own shape, so the rows are evenly spaced. It is cropped at its foot. */
+  & .zoom img {
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
   & .row {
     grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) 5em;
   }

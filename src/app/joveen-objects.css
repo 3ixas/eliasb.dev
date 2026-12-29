@@ -289,8 +289,10 @@
     display: block;
     width: 100%;
     height: calc(var(--h) * var(--u));
-    padding: calc(7 * var(--u));
-    border-radius: calc(15 * var(--u));
+    --case: calc(15 * var(--u));
+    --rim: calc(7 * var(--u));
+    padding: var(--rim);
+    border-radius: var(--case);
     background: light-dark(linear-gradient(135deg, #4a4c52, #1b1c20 30%, #111214 70%, #2b2d31), linear-gradient(135deg, #8a8d95, #4a4c53 30%, #34363c 70%, #63666e));
     box-shadow:
       inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.3)),
@@ -300,15 +302,15 @@
       10px 20px 30px var(--cast-far);
   }
   [data-role-story="joveen"] .dv__dev--tablet {
-    padding: calc(10 * var(--u));
-    border-radius: calc(12 * var(--u));
+    --case: calc(12 * var(--u));
+    --rim: calc(10 * var(--u));
   }
   [data-role-story="joveen"] .dv__dev--round {
-    border-radius: calc(20 * var(--u));
+    --case: calc(20 * var(--u));
   }
   [data-role-story="joveen"] .dv__dev--small {
+    --case: calc(12 * var(--u));
     padding: calc(20 * var(--u)) calc(6 * var(--u));
-    border-radius: calc(12 * var(--u));
   }
   [data-role-story="joveen"] .dv__dev--small::after {
     position: absolute;
@@ -338,10 +340,12 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: calc(9 * var(--u));
+    /* The case's corner less its rim, so the rim is as wide round a corner as along a side. */
+    border-radius: calc(var(--case) - var(--rim));
     background: #fff;
   }
-  [data-role-story="joveen"] :is(.dv__dev--tablet, .dv__dev--small) .dv__screen {
+  /* A screen with a chin has nearly square corners of its own. */
+  [data-role-story="joveen"] .dv__dev--small .dv__screen {
     border-radius: calc(3 * var(--u));
   }
   [data-role-story="joveen"] .dv__screen::after {
@@ -355,11 +359,28 @@
     position: absolute;
     inset: 0;
     display: block;
-    background: 50% 0 / cover no-repeat #fff;
-    transform-origin: 0 0;
+    background: 0 0 / 100% auto no-repeat #fff;
   }
-  [data-role-story="joveen"] .dv__dev--tablet .dv__page {
+  /*
+   * A phone fills its height with the picture, cropped to the side its words are on, so they read whole. The shop's bar is
+   * drawn again over it at the screen's width: 66 of the shot's 585 px, taller than what is left of the picture's own.
+   */
+  [data-role-story="joveen"] .dv__dev--phone .dv__page {
+    background-position: 12.5% 100%;
+    background-size: auto 104%;
+  }
+  [data-role-story="joveen"] .dv__dev--phone .dv__page::before {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 585 / 66;
+    background: inherit;
+    background-position: 0 0;
     background-size: 100% auto;
+    content: "";
+  }
+  /* The page starts under the camera, never behind it. */
+  [data-role-story="joveen"] :is(.dv__dev--tall, .dv__dev--round) .dv__page {
+    top: calc(14 * var(--u));
   }
   [data-role-story="joveen"] .dv__tick {
     display: block;
