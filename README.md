@@ -58,25 +58,25 @@ The opening hung the single current BNP Paribas pass, and each subject drew its 
 
 ![Passes and pictures: a large green panel with black simulated price paths fanning out across it, beside the name BNP Paribas, two pairs of before and after figures, and a "Run again" button.](docs/screenshots/history/passes-and-pictures.webp)
 
-The panels became pictures: a drawn scene in each subject's own colour that assembled as you scrolled, with small objects to find and a receipt that counted them. The long pages became narrow prose between drawn scenes. It went live on 13 December 2026, and the same day I went back to the sites that had informed the quiet index, to work out what made them feel calm and bring that here without bringing the quiet index back.
+The panels became pictures: a drawn scene in each subject's own colour that assembled as you scrolled, with small objects to find and a receipt that counted them. The long pages became narrow prose between drawn scenes. It went live on 13 December 2026, and the same day I went back to the sites that had informed the quiet index. I wanted their calm, but not the quiet index itself.
 
-I tried paler panels first, then took the panels away and laid each object straight on the page ([`PASSES-AND-PICTURES.md`](docs/design/history/PASSES-AND-PICTURES.md)).
+Making the panels paler got most of the calm, but it also showed me the bigger problem. The staff pass was the only thing on the site with real detail and thought in it, and next to it everything else looked like a first attempt: a coloured panel with an image on top. So I took the panels away and had every subject redrawn as an object to the standard of the pass, straight on the page ([`PASSES-AND-PICTURES.md`](docs/design/history/PASSES-AND-PICTURES.md)).
 
 ### Objects on a quiet page, at full size (26 to 28 December 2026)
 
 ![The first version of objects on a quiet page: a large sheet of plotter paper tilted in space, with green price paths lifting off it towards a wall of pins, a clip and a steel calliper loose around it.](docs/screenshots/history/objects-full-size.webp)
 
-Each subject became one real object on a near-white page. The biggest change was to what the homepage is about. I had planned to build it around a working pricing engine, and had a sketch of it running, when I asked what a simulation of an option price tells anyone about me. It explained options. So I dropped the engine and drew the path instead, because I wanted the page to show how fast I learn.
+Each subject became one real object on a near-white page. The biggest change was to what the homepage is about. I had planned to build it around a working pricing engine, and had a sketch of it running, but it was telling people about options and not about me. So I dropped the engine and used the path instead, because I wanted the page to show how fast I learn.
 
-The objects came apart and went back together at full size as you scrolled, and the homepage went from about 10 screens long to about 25. The feedback once it was live was that the design was good but had been taken too far: too big, too in your face and a bit chaotic, especially on a phone. I agreed.
+The objects came apart and went back together at full size as you scrolled, and the homepage went from about 10 screens long to about 25. Once it was live, the feedback was that the design and approach were good but I'd taken them too far: a bit too big, a bit too chaotic and too in your face, especially on a phone. I agreed.
 
 ### Objects on a quiet page, calmer (28 December 2026 to now)
 
 ![The live version: the same plotter sheet lying flat and smaller at the right, finished, with the name BNP Paribas and one sentence about the work at its left.](docs/screenshots/history/objects-calmer.webp)
 
-I compared three ways to calm it down: the same page turned down, every object still, and a shelf of small objects. The shelf was the shortest, but the objects lost their detail and I would have had to keep zooming in. I chose the still one, then scrolled through it on my phone and wanted some movement back.
+I compared three ways to calm it down: the same page turned down, every object still, and a shelf of small objects. I chose the still one. I quite liked the shelf, but at that size you'd have to keep zooming in to see any detail. Then I scrolled through the still version on my phone and it felt too static, so some movement came back.
 
-The GitHub scarf settled how much should move. It knits itself as you scroll to it, once, and stays knitted. Every object now works that way, in its own place and at its own size, and nothing holds the screen. The homepage is about 8.5 screens on a laptop and 10.5 on a phone, down from about 25 on both. The rounds, with what was kept and what was dropped, are in [`2026-12-26-calmer/CLIMB.md`](docs/review/2026-12-26-calmer/CLIMB.md).
+The GitHub scarf had the right amount: it knits itself once as you scroll to it, then stays knitted. Every object now works that way, in its own place and at its own size, and nothing holds the screen. The homepage is about 8.5 screens on a laptop and 10.5 on a phone, down from about 25 on both. The rounds, with what was kept and what was dropped, are in [`2026-12-26-calmer/CLIMB.md`](docs/review/2026-12-26-calmer/CLIMB.md).
 
 Since then the changes have been small: lining up things that should match, cutting words that repeated, and giving dark mode a very dark blue page in place of near-black.
 
