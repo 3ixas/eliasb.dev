@@ -113,3 +113,7 @@ Seven findings, all fixed: an object still to be drawn is drawn at once for prin
 ### Second review (GPT-6.3 Astra, at `d324f99`)
 
 Five findings, all fixed: a pass turned over while its scene gets ready hangs on that face; nothing moves or draws the scene before it is ready; the hologram really compiles on a frame of its own; an error while it gets ready takes the scene away; and a picture whose back is still coming turns once it is drawn. The getting ready moved to `warm-up.ts`, which takes `scene.ts` back under 1,000 lines. CI's WebKit also showed that it drops the keys of a click made by script, so a Command-click that cuts a page change short now opens its tab directly.
+
+### Third review (GPT-6.3 Astra, at `8b1df51`)
+
+Two small findings, both fixed: the last change of face is inside the clean-up too, and a click made again keeps the marks of a press. CI's WebKit found one more: "Run again" pressed before BNP Paribas's sheet had woken was lost (6 of 12 runs there; 0 of 12 on `main`, which has the same gap but rarely met it). The press is now kept and run. The times above were not taken again after these fixes.

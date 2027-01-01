@@ -838,6 +838,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     await nextFrames();
     const others = [pass.clip, pass.plies[0].mesh, backdrop, ...(pool.visible ? [pool] : [])];
     if (isWanted()) cost = await warmUp({ renderer, scene, camera, card: pass.card, others, draw, isWanted });
+    // The printed pass was turned over meanwhile: the card starts on the face it shows now.
+    if (cost !== undefined && pass.lanyard.facing !== facing()) layout(true);
   } catch (error) {
     dispose();
     throw error;
@@ -847,8 +849,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     return undefined;
   }
   stage.dataset.lanyardFrame = `${Math.round(cost)} ms`;
-  // The printed pass was turned over meanwhile: the card starts on the face it shows now.
-  if (pass.lanyard.facing !== facing()) layout(true);
   ready = true;
   stage.append(...hits);
   canvas.style.removeProperty("visibility");

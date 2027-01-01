@@ -29,11 +29,19 @@ export const EngineContext = createContext<Engine | null>(null);
 export function BnpEngine({ children }: { children: ReactNode }) {
   const [engine] = useState<Engine>(() => {
     let run: (() => void) | null = null;
+    // The button is live before the sheet's code has come (deferred.tsx): a press made by then is kept until it can run.
+    let owed = false;
     return {
       register: (again) => {
         run = again;
+        if (!run || !owed) return;
+        owed = false;
+        run();
       },
-      again: () => run?.(),
+      again: () => {
+        if (run) run();
+        else owed = true;
+      },
     };
   });
   return <EngineContext value={engine}>{children}</EngineContext>;

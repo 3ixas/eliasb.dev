@@ -74,6 +74,28 @@ test.describe("Work", () => {
     await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
   });
 
+  test("Run again pressed before the sheet is live is run once it is", async ({ page }) => {
+    // An object becomes live in a frame of its own (deferred.tsx), so with the frames held the button is there first.
+    await page.addInitScript(() => {
+      const frame = window.requestAnimationFrame.bind(window);
+      const held: FrameRequestCallback[] = [];
+      window.requestAnimationFrame = (run) => held.push(run);
+      Object.assign(window, {
+        letGo: () => {
+          window.requestAnimationFrame = frame;
+          held.forEach((run) => frame(run));
+        },
+      });
+    });
+    await page.goto("/");
+    await hydrated(again(page));
+    await again(page).evaluate((button: HTMLElement) => button.click());
+    expect(await loupe(page).evaluate((slider) => Object.keys(slider).some((key) => key.startsWith("__reactProps$")))).toBe(false);
+    await page.evaluate(() => (window as unknown as { letGo: () => void }).letGo());
+    const { change, spread } = statsOf(simulate(SIM.seed + NEXT_SEED, MOST), MOST);
+    await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
+  });
+
   test("the lightbox switches off and on, and its loupe and Optegra's lever answer the arrow keys", async ({ page }) => {
     await live(page);
     await expect(light(page)).toHaveAttribute("aria-checked", "true");

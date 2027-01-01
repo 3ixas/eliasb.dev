@@ -74,7 +74,11 @@ export function RoutePrefetch() {
         ?.closest<HTMLElement>("a[href], button, input, select, summary, [role=button], [role=switch]");
       // With Command, Control or Shift held a link still opens beside this page: WebKit ignores the keys of a click made here.
       if (control instanceof HTMLAnchorElement && (event.metaKey || event.ctrlKey || event.shiftKey)) window.open(control.href, "_blank", "noopener");
-      else control?.click();
+      else {
+        // The same press again, so a control still tells it from the keyboard's (`detail`) and knows where it landed.
+        const { detail, button, clientX, clientY } = event;
+        control?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, detail, button, clientX, clientY }));
+      }
     };
     document.addEventListener("pointerover", onIntent, { passive: true });
     document.addEventListener("focusin", onIntent, { passive: true });
