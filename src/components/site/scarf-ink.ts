@@ -19,7 +19,6 @@ const WOOL: { light: readonly Colour[]; dark: readonly Colour[] } = {
   dark: [[190, 183, 164], [128, 188, 128], [66, 160, 88], [36, 126, 64], [24, 94, 54], [160, 151, 130]],
 };
 const PLAIN = 5;
-const LEVELS = [0, 1, 2, 3, 4] as const;
 /** A needle's length, and the day beside the total: its side and the room round it for its shadow. */
 const NEEDLE = 10.6;
 const SWATCH = { across: 62, down: 48, pad: 12 } as const;
@@ -39,7 +38,8 @@ export type Scarf = {
   lift: Piece;
   wool: Piece;
   under: Piece;
-  swatches: readonly HTMLCanvasElement[];
+  /** Builds and caches one level's swatch canvas on demand (skipped when hidden). */
+  swatch: (level: number) => HTMLCanvasElement;
   ball: number;
   /** Draws the needles where the cloth is `along` long, its middle row at 0, 0. */
   stand: (along: number, tick: number) => Stand;
@@ -343,24 +343,57 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
   const above = NEEDLE * b - still.working.t + 0.9 * b;
   const pins = piece(10 * b, above + still.resting.t + NEEDLE * b + 0.9 * b, 6 * b, above);
 
+  // Pre-render the needles' blurred shadow capsules once so per-frame stand() never runs ctx.shadowBlur.
+  const needleShadow = (blur: number, alpha: number) => {
+    const pad = Math.ceil((blur * 3 + thick) * 1.1);
+    const length = 9.75 * b;
+    const wide = pad * 2;
+    const high = length + pad * 2;
+    const canvas = sheet(wide * k, high * k);
+    const g = canvas.getContext("2d")!;
+    g.setTransform(k, 0, 0, k, pad * k, (pad + 10.1 * b) * k);
+    cast(
+      g,
+      (pen) => {
+        trace(pen, [[0, -10.1 * b], [0, -0.35 * b]]);
+        pen.lineWidth = (thick / 2) * 1.8;
+        pen.lineCap = "round";
+        pen.stroke();
+      },
+      { k, x: 0, y: 0, blur, alpha, dark },
+    );
+    return { canvas, x: pad, y: pad + 10.1 * b, w: canvas.width / k, h: canvas.height / k };
+  };
+  const strong = dark ? 0.8 : 1;
+  const pinShadows = [
+    { ...needleShadow(b * 0.12, 0.42 * strong), ox: b * 0.08, oy: b * 0.1 },
+    { ...needleShadow(b * 0.5, 0.2 * strong), ox: b * 0.26, oy: b * 0.34 },
+  ] as const;
+  yield;
+
   const stand = (length: number, tick: number): Stand => {
     const on = pins.g;
     const pair = needles(year, b, tick);
     const r = thick / 2;
     const week = Math.min(weeks - 1, Math.max(0, Math.ceil(length / b - 0.02) - 1));
     wipe(pins);
-    on.rotate(Math.atan(lean(lie, length)));
-    const shadowOf = (which: Needle, from: number, to: number) => (pen: Pen) => {
-      trace(pen, [[onNeedle(which, from), from], [onNeedle(which, to), to]]);
-      pen.lineWidth = r * 1.8;
-      pen.lineCap = "round";
-      pen.stroke();
+    const base = on.getTransform();
+    const leanAngle = Math.atan(lean(lie, length));
+    const drawShadow = ({ s, t, a }: Needle, up: boolean) => {
+      for (const sh of pinShadows) {
+        on.setTransform(base);
+        on.translate(sh.ox, sh.oy);
+        on.rotate(leanAngle);
+        on.translate(s, t);
+        on.rotate(a);
+        if (up) on.scale(1, -1);
+        on.drawImage(sh.canvas, -sh.x, -sh.y, sh.w, sh.h);
+      }
     };
-    const strong = dark ? 0.8 : 1;
-    for (const thrown of [shadowOf(pair.resting, pair.resting.t + 0.35 * b, pair.resting.t + 9.95 * b), shadowOf(pair.working, pair.working.t - 10.1 * b, pair.working.t - 0.35 * b)]) {
-      cast(on, thrown, throwing(0.08, 0.1, 0.12, 0.42 * strong));
-      cast(on, thrown, throwing(0.26, 0.34, 0.5, 0.2 * strong));
-    }
+    drawShadow(pair.resting, true);
+    drawShadow(pair.working, false);
+    on.setTransform(base);
+    on.rotate(leanAngle);
     const draw = ({ s, t, a }: Needle, canvas: HTMLCanvasElement, up: boolean) => {
       const m = on.getTransform();
       on.translate(s, t);
@@ -492,15 +525,34 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
           })
         : [[x, y], [x + sets, y + 0.9 * b], [x + far * 0.34, (y + 0.9 * b + low) / 2], [x + far * 0.56, low], [x + far * 0.76, Math.max(3.85 * b, y + 0.7 * b)], end];
     const lies = curve(tight.map(([s, t], n): Point => [s + (loose[n][0] - s) * slack, t + (loose[n][1] - t) * slack]), 26);
-    const whole = (pen: Pen) => {
-      trace(pen, lies);
-      pen.lineWidth = width;
-      pen.lineCap = pen.lineJoin = "round";
-      pen.stroke();
+    const shadowInk = dark ? "0,0,0" : "18,12,5";
+    const softStroke = (ox: number, oy: number, passes: readonly (readonly [number, number])[]) => {
+      on.save();
+      on.translate(ox, oy);
+      on.lineCap = on.lineJoin = "round";
+      trace(on, lies);
+      for (const [w, alpha] of passes) {
+        on.strokeStyle = `rgba(${shadowInk},${alpha.toFixed(3)})`;
+        on.lineWidth = w;
+        on.stroke();
+      }
+      on.restore();
     };
+    const tightAlpha = dark ? 0.8 : 0.45;
+    const wideAlpha = dark ? 0.6 : 0.2;
     wipe(lead);
-    cast(on, whole, throwing(0.05, 0.07, 0.07, dark ? 0.8 : 0.45));
-    cast(on, whole, throwing(0.1, 0.15, 0.28, dark ? 0.6 : 0.2));
+    // Widening translucent strokes match the soft falloff of ctx.shadowBlur without CPU blur readback on every scroll frame.
+    softStroke(b * 0.1, b * 0.15, [
+      [width + b * 0.84, wideAlpha * 0.06],
+      [width + b * 0.58, wideAlpha * 0.14],
+      [width + b * 0.34, wideAlpha * 0.24],
+      [width + b * 0.14, wideAlpha * 0.3],
+    ]);
+    softStroke(b * 0.05, b * 0.07, [
+      [width + b * 0.2, tightAlpha * 0.16],
+      [width + b * 0.1, tightAlpha * 0.34],
+      [width + b * 0.02, tightAlpha * 0.46],
+    ]);
     yarn(on, skein, lies, width, dye, k);
   };
 
@@ -550,15 +602,14 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
     } else round(0.6, 0.2, light(dark ? 0.6 : 0.95), 1.5);
     return [x - b * 0.08, y - b * 0.12];
   };
-  const swatches: HTMLCanvasElement[] = [];
+  const swatches: (HTMLCanvasElement | undefined)[] = [];
   const big = SWATCH[across ? "across" : "down"];
-  for (const level of LEVELS) {
+  const swatchOf = (level: number): HTMLCanvasElement => {
+    const existing = swatches[level];
+    if (existing) return existing;
     const size = big / PER;
     const some: Stitch[] = [];
-    for (let n = 0; n < 5; n += 1) {
-      some.push(stitch(size * k, wool[level], 400 + n + level * 9));
-      yield;
-    }
+    for (let n = 0; n < 5; n += 1) some.push(stitch(size * k, wool[level], 400 + n + level * 9));
     const whole = big + SWATCH.pad * 2;
     const { canvas, g: on } = piece(whole, whole, SWATCH.pad, SWATCH.pad);
     const square = (pen: Pen) => pen.fillRect(2, 2, big - 4, big - 4);
@@ -576,21 +627,26 @@ export function* makeScarf(year: Year, lie: Lie, k: number, dark: boolean): Gene
         on.drawImage(one.canvas, -one.x / k, -one.y / k, one.canvas.width / k, one.canvas.height / k);
         on.setTransform(m);
       }
-    swatches.push(canvas);
-    yield;
-  }
+    swatches[level] = canvas;
+    return canvas;
+  };
 
-  // Every length of yarn the needles and the lead will ask for, cut now so that no scroll waits for one.
-  for (let turn = 0; turn < 16; turn += 1) {
+  // Pre-cut the yarn angles the needle loops (along s) and the lead ask for, so scroll frames never stall cutting strips.
+  for (const turn of [14, 15, 0, 1, 2]) {
     for (const colour of wool) strip(skein, W * 0.62 * k, colour, turn);
     yield;
+  }
+  for (let turn = 0; turn < 16; turn += 1) {
     strip(skein, b * 0.185 * k, dye, turn);
+    if (turn % 4 === 3) yield;
   }
 
   const all = [cloth, pins, lead, lift, ball, under].map(({ canvas }) => canvas);
   const free = () => {
-    for (const canvas of [...all, ...swatches, working, resting]) canvas.width = canvas.height = 0;
+    for (const canvas of [...all, ...swatches.filter((c): c is HTMLCanvasElement => Boolean(c)), working, resting, ...pinShadows.map((sh) => sh.canvas)]) {
+      canvas.width = canvas.height = 0;
+    }
     skein.clear();
   };
-  return { cloth, pins, lead, lift, wool: ball, under, swatches, ball: radius, stand, pay, raise, free };
+  return { cloth, pins, lead, lift, wool: ball, under, swatch: swatchOf, ball: radius, stand, pay, raise, free };
 }

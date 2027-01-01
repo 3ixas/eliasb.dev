@@ -24,7 +24,7 @@ const FINISH_MS = 700;
 /** A finger this still for this long has taken hold of the cloth; one that moves sooner has the page, or the cloth if it sets off across. */
 const HOLD = { ms: 220, px: 8 } as const;
 /** How much of a frame the making takes: idle time up to this, and this when it is about to be seen. */
-const SLICE_MS = { idle: 5, soon: 10 } as const;
+const SLICE_MS = { idle: 4, soon: 5 } as const;
 
 const units = offTheClock.github.unit;
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -50,7 +50,11 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
   /** How much of the window it goes by in as it is knitted, across a window that doesn't stand still for it. */
   let passes = 0.5;
   /** What stands beside the cloth, and how far the knitting is when the needles, which reach over it, have gone by. */
-  const words = [...row.querySelectorAll<HTMLElement>(".scarf__words, .scarf__day, .scarf__making")].map((element) => ({ element, clear: 0 }));
+  const words = [...row.querySelectorAll<HTMLElement>(".scarf__words, .scarf__day, .scarf__making")].map((element) => ({ element, clear: 0, passed: false }));
+  const monthOpacity = months.map(() => "");
+  let dayOpacity = "";
+  let totalNow = -1;
+  let swatchVisible = false;
   /** Whether the day stands in the room beside the cloth, above the needles, and not among the words. */
   let beside = false;
   let scarf: Scarf | null = null;
@@ -85,8 +89,10 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     write(count, grouped(many));
     write(unit, many === 1 ? units.one : units.many);
     write(date, formatContributionDate(on, { month: drawnLie.across ? "long" : "short" }));
-    if (showing !== level) scarf.swatches.forEach((one, n) => (one.style.display = n === level ? "" : "none"));
-    showing = level;
+    if (swatchVisible && showing !== level) {
+      swatch.replaceChildren(scarf.swatch(level));
+      showing = level;
+    }
   };
   /** Told to a screen reader only when someone chooses: what the scroll has reached is not news. */
   const tell = () => {
@@ -126,25 +132,28 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const stand: Stand = scarf.stand(along, tick);
     const off = middle(drawnLie, along);
     place(scarf.pins.canvas, along - scarf.pins.s, off - scarf.pins.t);
-    // Uncovered up to the needles: past the last row nothing was drawn, so its own stitches are its edge.
-    const step = (year.last - 3.5) * b;
-    const over = whole ? 0.06 * b : 0;
-    const { s: s0, t: t0 } = scarf.cloth;
-    const corner = (s: number, t: number) => {
-      const [x, y] = [`${(s + s0).toFixed(1)}px`, `${(t + t0 + off).toFixed(1)}px`];
-      return across ? `${x} ${y}` : `${y} ${x}`;
-    };
-    const edges: [number, number][] = [
-      [-s0, -7 * b],
-      [stand.working(-4 * b) + over, -7 * b],
-      [stand.working(-4 * b) + over, -4 * b],
-      [stand.working(step) + over, step],
-      [stand.resting(step) - (whole ? 0 : 0.1 * b), step],
-      [stand.resting(4 * b) + over, 4 * b],
-      [stand.resting(4 * b) + over, 7 * b],
-      [-s0, 7 * b],
-    ];
-    scarf.cloth.canvas.style.clipPath = `polygon(${edges.map(([s, t]) => corner(s, t)).join()})`;
+    // Uncovered up to the needles: past the last row nothing was drawn, so once whole the clip-path can be dropped.
+    if (whole) {
+      if (scarf.cloth.canvas.style.clipPath) scarf.cloth.canvas.style.clipPath = "";
+    } else {
+      const step = (year.last - 3.5) * b;
+      const { s: s0, t: t0 } = scarf.cloth;
+      const corner = (s: number, t: number) => {
+        const [x, y] = [`${(s + s0).toFixed(1)}px`, `${(t + t0 + off).toFixed(1)}px`];
+        return across ? `${x} ${y}` : `${y} ${x}`;
+      };
+      const edges: [number, number][] = [
+        [-s0, -7 * b],
+        [stand.working(-4 * b), -7 * b],
+        [stand.working(-4 * b), -4 * b],
+        [stand.working(step), step],
+        [stand.resting(step) - 0.1 * b, step],
+        [stand.resting(4 * b), 4 * b],
+        [stand.resting(4 * b), 7 * b],
+        [-s0, 7 * b],
+      ];
+      scarf.cloth.canvas.style.clipPath = `polygon(${edges.map(([s, t]) => corner(s, t)).join()})`;
+    }
 
     const left = 1 - along / full;
     const rests: [number, number] = across ? [full + 6.1 * b, 1.5 * b] : [along + 5.6 * b, 1.3 * b];
@@ -153,14 +162,34 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     const origin: [number, number] = across ? [0, 2 * b] : [b - along, 5 * b];
     scarf.pay(stand.from, rests, origin);
     place(scarf.lead.canvas, -origin[0], -origin[1]);
-    for (const month of months) month.style.opacity = clamp((along - Number(month.dataset.week) * b) / b - 0.6).toFixed(2);
+    for (let i = 0; i < months.length; i += 1) {
+      const month = months[i];
+      const nextOpacity = clamp((along - Number(month.dataset.week) * b) / b - 0.6).toFixed(2);
+      if (monthOpacity[i] !== nextOpacity) {
+        monthOpacity[i] = nextOpacity;
+        month.style.opacity = nextOpacity;
+      }
+    }
     // Down a phone the day stands beside the cloth, once there is cloth for it to stand beside.
-    day.style.opacity = beside && Math.min(window.innerHeight * DAY_ROOM, along) < DAY_PX ? "0" : "";
+    const nextDayOpacity = beside && Math.min(window.innerHeight * DAY_ROOM, along) < DAY_PX ? "0" : "";
+    if (dayOpacity !== nextDayOpacity) {
+      dayOpacity = nextDayOpacity;
+      day.style.opacity = nextDayOpacity;
+    }
 
-    for (const { element, clear } of words) element.toggleAttribute("data-passed", whole || along >= clear);
+    for (const item of words) {
+      const nextPassed = whole || along >= item.clear;
+      if (item.passed !== nextPassed) {
+        item.passed = nextPassed;
+        item.element.toggleAttribute("data-passed", nextPassed);
+      }
+    }
 
     now = whole ? today : newest(year, drawnLie, along);
-    write(total, grouped(counted(year, now)));
+    if (now !== totalNow) {
+      totalNow = now;
+      write(total, grouped(counted(year, now)));
+    }
     if (chosen > now) choose(-1);
     say();
   };
@@ -187,15 +216,23 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     ball.style.setProperty("--r", `${next.ball - of.b * 0.03}px`);
     next.lift.canvas.style.visibility = "hidden";
     ground.append(next.lead.canvas, ball, next.pins.canvas, next.lift.canvas);
-    swatch.replaceChildren(...next.swatches);
+    swatch.replaceChildren();
     for (const month of months) month.style.setProperty("--drift", `${middle(of, Number(month.dataset.week) * of.b).toFixed(1)}px`);
-    drawnTo = said = showing = chosen = -1;
+    row.dataset.drawn = "";
+    const swatchStyle = getComputedStyle(swatch);
+    swatchVisible = swatchStyle.visibility !== "hidden" && swatchStyle.display !== "none";
+    drawnTo = said = showing = chosen = totalNow = -1;
+    monthOpacity.fill("");
+    dayOpacity = "";
+    for (const item of words) {
+      item.passed = false;
+      item.element.removeAttribute("data-passed");
+    }
     // Drawn where it stands even if that is out of sight, so nothing is first drawn as it comes into view.
     const seen = near;
     near = true;
     knit();
     near = seen;
-    row.dataset.drawn = "";
   };
   const make = () => {
     const k = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
@@ -233,6 +270,15 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     groundAt = box.top - row.getBoundingClientRect().top;
     beside = !across && day.getBoundingClientRect().left > box.left;
     for (const one of words) one.clear = across ? 0 : one.element.getBoundingClientRect().bottom - box.top + NEEDLE_RISES * lie.b;
+    if (scarf && row.dataset.drawn !== undefined) {
+      const style = getComputedStyle(swatch);
+      const nextVisible = style.visibility !== "hidden" && style.display !== "none";
+      if (nextVisible && !swatchVisible) {
+        swatchVisible = true;
+        said = showing = -1;
+        say();
+      } else swatchVisible = nextVisible;
+    }
     make();
   };
   measure();
