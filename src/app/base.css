@@ -15,7 +15,9 @@
 
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    /* Only a link into the same page glides (site-document.tsx). On the whole page, this made Back run down from the
+     * top to where the visitor was, building every object it passed. */
+    html[data-glide] {
       scroll-behavior: smooth;
     }
   }

@@ -379,9 +379,16 @@ test.describe("Panel to page title transitions", () => {
     // React 19.3 intentionally flushes synchronous popstate restorations without startViewTransition
     // (avoiding double-animation with native swipe-back gestures); verify browser Back still returns cleanly
     // and restores the homepage's scroll position.
+    await page.evaluate(() => {
+      const seen = new Set<number>();
+      document.addEventListener("scroll", () => seen.add(Math.round(scrollY)));
+      Object.assign(window, { seen });
+    });
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate((before) => Math.abs(window.scrollY - before), scrollBefore)).toBeLessThan(120);
+    // It is there at once: gliding down from the top would pass, and build, every object on the way.
+    expect(await page.evaluate(() => (window as unknown as { seen: Set<number> }).seen.size)).toBeLessThan(4);
 
     // Also verify browser Back after a NextPanel hop (Joveen -> Optegra -> Back to Joveen).
     await page.goto("/work/joveen");
