@@ -58,6 +58,8 @@ export async function paintPrint(pass: HTMLElement, foilImage: HTMLImageElement 
     const print = paint(card, copy.dataset.state === "returned", foilImage, holo);
     paintSlotShadow(print.canvas, card);
     if (!back) throw new Error("The pass has no back to paint");
+    // Yield between painting the front and back faces so neither pass chains into a single long frame.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     return { ...print, back: await paintBack(back, print.canvas.height) };
   } finally {
     holder.remove();
@@ -161,48 +163,57 @@ function paint(card: HTMLElement, returned: boolean, foilImage: HTMLImageElement
   return { canvas, holo: withHolo && holo && foilImage ? holoMaps(box, holo, foilImage) : null, aspect: box.height / box.width };
 }
 
+const holoCache = new Map<string, { surface: HTMLCanvasElement; film: HTMLCanvasElement }>();
+
 /**
  * The hologram's metal foil and thin film, derived from the generated guilloche texture (#486). Square over
- * the disc alone, for the disc the scene lays on the print (hanging.ts).
+ * the disc alone, for the disc the scene lays on the print (hanging.ts). Cached per foil URL because the maps depend
+ * only on the shared foil image, not the pass's text or theme.
  */
 function holoMaps(box: DOMRect, holo: HTMLElement, foilImage: HTMLImageElement): Holo {
   const rect = holo.getBoundingClientRect();
-  const size = 256;
-  const r = size / 2;
-  const surface = document.createElement("canvas");
-  const film = document.createElement("canvas");
-  for (const canvas of [surface, film]) canvas.width = canvas.height = size;
-  const paint = surface.getContext("2d");
-  const thin = film.getContext("2d");
-  if (!paint || !thin) throw new Error("No 2D canvas");
-  const sample = document.createElement("canvas");
-  sample.width = sample.height = size;
-  const sampleContext = sample.getContext("2d")!;
-  sampleContext.drawImage(foilImage, 0, 0, size, size);
-  const src = sampleContext.getImageData(0, 0, size, size).data;
-  const surfacePatch = paint.createImageData(size, size);
-  const filmPatch = thin.createImageData(size, size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const dx = x + 0.5 - r;
-      const dy = y + 0.5 - r;
-      const i = (y * size + x) * 4;
-      const luma = pixelLuma(src, i) / 255;
-      // Raised guilloche waves stay glossier than the recessed diamond mesh.
-      surfacePatch.data[i + 1] = Math.round(58 + (1 - luma) * 38);
-      surfacePatch.data[i + 3] = 255;
-      // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
-      // face-on and a clean diffraction band sweeps across the waves as the card turns.
-      const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
-      const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
-      filmPatch.data[i] = Math.round(145 + luma * 75);
-      filmPatch.data[i + 1] = Math.round(255 * thickness);
-      filmPatch.data[i + 3] = 255;
+  const key = foilImage.currentSrc || foilImage.src;
+  let cached = key ? holoCache.get(key) : undefined;
+  if (!cached) {
+    const size = 256;
+    const r = size / 2;
+    const surface = document.createElement("canvas");
+    const film = document.createElement("canvas");
+    for (const canvas of [surface, film]) canvas.width = canvas.height = size;
+    const paint = surface.getContext("2d");
+    const thin = film.getContext("2d");
+    if (!paint || !thin) throw new Error("No 2D canvas");
+    const sample = document.createElement("canvas");
+    sample.width = sample.height = size;
+    const sampleContext = sample.getContext("2d", { willReadFrequently: true })!;
+    sampleContext.drawImage(foilImage, 0, 0, size, size);
+    const src = sampleContext.getImageData(0, 0, size, size).data;
+    const surfacePatch = paint.createImageData(size, size);
+    const filmPatch = thin.createImageData(size, size);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = x + 0.5 - r;
+        const dy = y + 0.5 - r;
+        const i = (y * size + x) * 4;
+        const luma = pixelLuma(src, i) / 255;
+        // Raised guilloche waves stay glossier than the recessed diamond mesh.
+        surfacePatch.data[i + 1] = Math.round(58 + (1 - luma) * 38);
+        surfacePatch.data[i + 3] = 255;
+        // Smooth optical thickness across the disc, shifted subtly by the guilloche relief so the silver pattern stays crisp
+        // face-on and a clean diffraction band sweeps across the waves as the card turns.
+        const sweep = 0.5 + (dx * 0.55 + dy * 0.35) / (2.2 * r);
+        const thickness = Math.max(0, Math.min(1, sweep + (luma - 0.72) * 0.45));
+        filmPatch.data[i] = Math.round(145 + luma * 75);
+        filmPatch.data[i + 1] = Math.round(255 * thickness);
+        filmPatch.data[i + 3] = 255;
+      }
     }
+    paint.putImageData(surfacePatch, 0, 0);
+    thin.putImageData(filmPatch, 0, 0);
+    cached = { surface, film };
+    if (key) holoCache.set(key, cached);
   }
-  paint.putImageData(surfacePatch, 0, 0);
-  thin.putImageData(filmPatch, 0, 0);
-  return { image: foilImage, surface, film, x: (rect.left + rect.width / 2 - box.left) / box.width, y: (rect.top + rect.height / 2 - box.top) / box.height, r: rect.width / 2 / box.width };
+  return { image: foilImage, surface: cached.surface, film: cached.film, x: (rect.left + rect.width / 2 - box.left) / box.width, y: (rect.top + rect.height / 2 - box.top) / box.height, r: rect.width / 2 / box.width };
 }
 
 /**
@@ -283,7 +294,7 @@ function greyscale(image: HTMLImageElement): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return canvas;
   context.drawImage(image, 0, 0);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);

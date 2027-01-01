@@ -47,7 +47,10 @@ export class HangingPass {
   private readonly backTexture: CanvasTexture;
 
   static async paint(pass: HTMLElement, shared: Shared) {
-    return new HangingPass(pass, await paintPrint(pass, shared.foil), shared);
+    const print = await paintPrint(pass, shared.foil);
+    // Yield before building geometry and weaving the strap texture so painting and mesh setup stay in separate frames.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    return new HangingPass(pass, print, shared);
   }
 
   private constructor(private readonly pass: HTMLElement, print: Print, shared: Shared) {

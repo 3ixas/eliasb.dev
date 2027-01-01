@@ -46,7 +46,7 @@ export function createWebbing(image: HTMLImageElement, anisotropy: number): Webb
     const canvas = document.createElement("canvas");
     canvas.width = size;
     canvas.height = size;
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
     if (!context) throw new Error("No 2D canvas");
     context.drawImage(image, 0, 0);
     const data = context.getImageData(0, 0, size, size).data;
@@ -247,19 +247,29 @@ function weaveReliefCanvas(luma: Float32Array, size: number) {
   return canvas;
 }
 
+let swatchContext: CanvasRenderingContext2D | null = null;
+function sampleColour(colour: string): readonly [number, number, number] {
+  if (!swatchContext) {
+    const swatch = document.createElement("canvas");
+    swatch.width = swatch.height = 1;
+    swatchContext = swatch.getContext("2d", { willReadFrequently: true })!;
+  }
+  swatchContext.clearRect(0, 0, 1, 1);
+  swatchContext.fillStyle = colour;
+  swatchContext.fillRect(0, 0, 1, 1);
+  const { data } = swatchContext.getImageData(0, 0, 1, 1);
+  return [data[0], data[1], data[2]];
+}
+
 /** Tints the neutral grey webbing tile into an employer's dye, keeping yarn-crown sheen and softly rolled selvedge edges. */
 function weave(colour: string, { size, luma, mean }: Webbing, anisotropy: number) {
+  const [br, bg, bb] = sampleColour(colour);
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
   const context = canvas.getContext("2d")!;
-  context.fillStyle = colour;
-  context.fillRect(0, 0, size, size);
-  const image = context.getImageData(0, 0, size, size);
+  const image = context.createImageData(size, size);
   const data = image.data;
-  const br = data[0];
-  const bg = data[1];
-  const bb = data[2];
   for (let i = 0; i < luma.length; i++) {
     const delta = luma[i] - mean;
     const shade = 1 + delta * 1.45;
@@ -269,6 +279,7 @@ function weave(colour: string, { size, luma, mean }: Webbing, anisotropy: number
     data[p] = Math.max(0, Math.min(255, br * shade + sheen));
     data[p + 1] = Math.max(0, Math.min(255, bg * shade + sheen));
     data[p + 2] = Math.max(0, Math.min(255, bb * shade + sheen));
+    data[p + 3] = 255;
   }
   context.putImageData(image, 0, 0);
   const edges = context.createLinearGradient(0, 0, size, 0);
