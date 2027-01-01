@@ -29,7 +29,7 @@ for (const [path, objects] of Object.entries(pages)) {
     test.slow();
     const glide = { timeout: 30_000 };
     await page.goto(path);
-    // The page is in one piece: streamed parts stand twice until they are put in place.
+    // Each object is sent once, where it stands.
     for (const object of objects) await expect(page.locator(object)).toHaveCount(1);
     await page.waitForLoadState("networkidle");
     for (const object of objects) {

@@ -98,31 +98,4 @@
       --drop: 148px;
     }
   }
-
-  /*
-   * The arrival (DESIGN.md "Motion"), on a fresh visit to the homepage only: the boot script sets `data-arrive` before
-   * the first paint when there is motion, no hash, no return through history and no scroll, and lifts it once played or
-   * at the first key press. The words paint whole; only the pass falls from the top and swings.
-   */
-  @media (prefers-reduced-motion: no-preference) {
-    /* The printed pass falls from the rule under its weight, then swings to rest as it always does. Only where it stays
-     printed (no WebGL, or a scene too slow to come): while the 3D scene loads it measures the printed pass's place, and
-     then hangs its own (pass.css), so the drop stays off both. */
-    :root[data-arrive] .opening .lanyard:is([data-lanyard="failed"], [data-lanyard="slow"]) .pass {
-      --arrive-drop: 0.6s;
-      animation:
-        arrive-drop 0.42s cubic-bezier(0.55, 0, 0.9, 0.45) var(--arrive-drop) backwards,
-        pass-swing 1.8s cubic-bezier(0.3, 1.35, 0.4, 1) calc(var(--arrive-drop) + 0.42s) backwards;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1025px) {
-    :root[data-arrive] .opening .lanyard:is([data-lanyard="failed"], [data-lanyard="slow"]) .pass {
-      --arrive-drop: 0.42s;
-    }
-  }
-}
-@keyframes arrive-drop {
-  from {
-    translate: 0 calc(-100% - 120px);
-  }
 }

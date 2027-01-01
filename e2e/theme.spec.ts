@@ -5,10 +5,6 @@ const eclipse = (page: Page) => page.locator("[data-eclipse]");
 const dark = (page: Page) => page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--dark")));
 const scheme = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
 const stored = (page: Page) => page.evaluate(() => localStorage.getItem("elias-theme"));
-const token = (page: Page, name: string) =>
-  page.evaluate((property) => getComputedStyle(document.documentElement).getPropertyValue(property).trim().toLowerCase()
-    .replace(/^rgb\((\d+), (\d+), (\d+)\)$/, (_, r, g, b) => `#${[r, g, b].map((channel) => Number(channel).toString(16).padStart(2, "0")).join("")}`)
-    .replace("rgba(0, 0, 0, 0)", "transparent"), name);
 /** The colours of every theme-color meta, which must all be the page background. */
 const toolbar = (page: Page) =>
   page.evaluate(() => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => meta.content.toLowerCase()));
@@ -119,10 +115,9 @@ test.describe("Lights and theme", () => {
     const follows = async (label: string, theme: "light" | "dark") => {
       await expect(page.locator("html")).not.toHaveAttribute("data-theme-changing", "");
       const background = theme === "dark" ? "#0c0f17" : "#f7f7f5";
-      // WebKit may resolve a registered colour on the next rendering frame
-      // after the timer clears. Wait for the palette's actual target as well.
-      await expect.poll(() => token(page, "--page"), { message: label }).toBe(background);
-      await expect(page.locator("body")).toHaveCSS("background-color", theme === "dark" ? "rgb(12, 15, 23)" : "rgb(247, 247, 245)");
+      // WebKit may resolve a registered colour on the next rendering frame after the timer clears, so wait for the page's
+      // painted colour; the token itself reads as it was written until the first crossfade registers it.
+      await expect(page.locator("body"), label).toHaveCSS("background-color", theme === "dark" ? "rgb(12, 15, 23)" : "rgb(247, 247, 245)");
       const colours = await toolbar(page);
       expect(colours.length, label).toBeGreaterThan(0);
       for (const colour of colours) expect(colour, label).toBe(background);
@@ -137,6 +132,28 @@ test.describe("Lights and theme", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await expect.poll(() => scheme(page)).toBe("dark");
     await follows("the device went dark", "dark");
+  });
+
+  test("opening a page registers no palette property, which would restyle every element on it", async ({ page }) => {
+    await page.addInitScript(() => {
+      const register = CSS.registerProperty.bind(CSS);
+      const names = ((window as unknown as { registered: string[] }).registered = [] as string[]);
+      CSS.registerProperty = (definition) => {
+        names.push(definition.name);
+        register(definition);
+      };
+    });
+    const registered = () => page.evaluate(() => (window as unknown as { registered: string[] }).registered);
+    await page.goto("/");
+    // Pressed appears once the Eclipse has hydrated and is watching the device's setting.
+    await expect(eclipse(page)).toHaveAttribute("aria-pressed", /true|false/);
+    expect(await registered()).toEqual([]);
+    // Nor does a change with reduced motion, which has no crossfade to register it for.
+    await eclipse(page).click();
+    expect(await registered()).toEqual([]);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await eclipse(page).click();
+    expect(await registered()).toContain("--page");
   });
 
   test("a change of device setting crossfades the page too", async ({ page }) => {

@@ -164,8 +164,7 @@ test.describe("Colour", () => {
     await page.goto("/");
     // The homepage has no quiet column to wait on since #416: wait for the theme control itself to hydrate.
     await page.waitForFunction(() => Object.keys(document.querySelector("[data-eclipse]")!).some((key) => key.startsWith("__reactProps$")));
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--year-1").trim().startsWith("rgb"))).toBe(true);
-    // The press and the read share a task, so a slow runner cannot miss the 300 ms crossfade.
+    // The press registers the palette and starts the crossfade. The press and the read share a task, so a slow runner cannot miss the 300 ms crossfade.
     const animated = await page.locator("[data-eclipse]").evaluate(async (button) => {
       (button as HTMLElement).click();
       // WebKit can start the crossfade a frame or two after the press: read as soon as it has, well inside its 300 ms.
