@@ -1,7 +1,8 @@
 /*
- * Route view transitions (#472, re-scoped by #493): only the title carries across between a panel and its page,
- * in under 300 ms on --out, and instantly with reduced motion. The page root never fades (#364 holds for every
- * other part of the page). Scoped with :not([data-zoom-transition]) so #471's screenshot zoom rules never collide.
+ * Route view transitions (#472, #493, updated for the smooth climb): clicking through is one calm movement instead of a
+ * cut. The old page yields gently while the new page settles in over 280 ms total on --out, with no flash between them;
+ * the header stays anchored with no double image, and the clicked title carries across in 240 ms. Input passes through
+ * while it plays, reduced motion changes at once, and :not([data-zoom-transition]) keeps #471's screenshot zoom untouched.
  */
 
 @layer site {
@@ -9,14 +10,15 @@
     display: inline-block;
   }
 
-  /* Everything except the shared title changes at once: the page itself never fades. */
-  :root:not([data-zoom-transition])::view-transition-group(root),
-  :root:not([data-zoom-transition])::view-transition-new(root) {
-    animation: none;
+  /* Let input pass through while a transition plays, and hold the page surface behind it so light/dark never flashes. */
+  :root:not([data-zoom-transition])::view-transition {
+    background-color: var(--page);
+    pointer-events: none;
   }
 
-  :root:not([data-zoom-transition])::view-transition-old(root) {
-    display: none;
+  :root:not([data-zoom-transition])::view-transition-group(root) {
+    animation: none;
+    z-index: 1;
   }
 
   /* Never leave an unpaired exit or entry title fading on its own (e.g. an off-screen next panel on browser Back). */
@@ -31,8 +33,38 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* Anchor the header so it stays put with no double image while the page beneath it yields and arrives. */
+    :root:not([data-zoom-transition]) .site-header {
+      view-transition-name: site-header;
+    }
+
+    :root:not([data-zoom-transition])::view-transition-group(site-header) {
+      animation: none;
+      z-index: 2;
+    }
+
+    :root:not([data-zoom-transition])::view-transition-old(site-header) {
+      display: none;
+    }
+
+    :root:not([data-zoom-transition])::view-transition-new(site-header) {
+      animation: none;
+    }
+
+    /* Calm page handoff: old page gives way quickly, new page settles in over 280 ms total on --out, with no flash. */
+    :root:not([data-zoom-transition])::view-transition-old(root) {
+      mix-blend-mode: normal;
+      animation: route-leave 140ms var(--out) both;
+    }
+
+    :root:not([data-zoom-transition])::view-transition-new(root) {
+      mix-blend-mode: normal;
+      animation: route-arrive 240ms var(--out) 40ms both;
+    }
+
     /* Same text on both sides: scales cleanly on its tight box without distortion. */
     ::view-transition-group(.route-title) {
+      z-index: 3;
       animation-duration: 240ms;
       animation-timing-function: var(--out);
     }
@@ -47,6 +79,7 @@
 
     /* Short panel name to longer full h1 (Optegra): crossfades unstretched while its box moves. */
     ::view-transition-group(.route-title-swap) {
+      z-index: 3;
       animation-duration: 240ms;
       animation-timing-function: var(--out);
       overflow: clip;
@@ -65,10 +98,36 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :root:not([data-zoom-transition])::view-transition-old(root) {
+      display: none;
+    }
+
     :root:not([data-zoom-transition])::view-transition-group(*),
     :root:not([data-zoom-transition])::view-transition-old(*),
     :root:not([data-zoom-transition])::view-transition-new(*) {
       animation: none;
     }
+  }
+}
+
+@keyframes route-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes route-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -309,7 +309,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 - **Nothing runs on its own** once it has arrived.
 - **Figures** arrive once, in their own unit, and never roll. The simulation is plotted as its sheet is scrolled to; after that it runs only when Run again is pressed, and a screen reader is told each settled run.
 - **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).
-- **Between pages** only the title is carried across: a pass's employer, or a project's name on the homepage or in a next-page panel, becomes its page's title in under 300 ms, and at once with reduced motion (`transitions.css`). Everything else changes at once, and the page that opens plays its own arrival. Browser Back keeps native history.
+- **Between pages** the old page gives way and the new one arrives gently in under 300 ms on `--out`, while the header stays put and the clicked employer or project title carries across to its page's heading (`transitions.css`). Input is never blocked while it plays, reduced motion changes at once, and browser Back keeps native history.
 - **Theme changes** crossfade over 0.3 s.
 - **Reduced motion** shows every end state from the first frame: nothing comes in, swings or draws; the passes hang still and turn at once; finds still work. Content never waits for motion.
 

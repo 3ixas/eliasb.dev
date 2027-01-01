@@ -104,15 +104,18 @@ test.describe("Threshold's link rewrites itself", () => {
   });
 });
 
-// Panel to page (#472, quietened in #493): only the clicked employer or project title carries across,
-// in 240 ms (< 300 ms) on --out; the root never fades, screenshots do not travel, and reduced motion
-// or browsers without View Transitions change at once.
+// Panel to page (#472, #493, smooth climb): the old page yields gently while the new page settles in over 280 ms
+// total (< 300 ms) on --out, the header stays anchored without doubling, the clicked employer or project title
+// carries across in 240 ms, input passes through, and reduced motion or browsers without View Transitions change at once.
 test.describe("Panel to page title transitions", () => {
   type GroupFrame = { x: number; y: number; w: number; h: number };
+  type RootAnim = { pseudo: string; duration: number; delay: number; easing: string; name: string };
   type RouteTransitionSample = {
     groups: { pseudo: string; duration: number; easing: string; newObjectFit: string }[];
     animatedPseudos: string[];
-    rootAnimated: boolean;
+    rootAnims: RootAnim[];
+    headerAnimated: boolean;
+    overlayPointerEvents: string;
     start: GroupFrame | null;
     mid: GroupFrame | null;
     end: GroupFrame | null;
@@ -148,7 +151,7 @@ test.describe("Panel to page title transitions", () => {
 
   /**
    * Intercepts the next `document.startViewTransition` call, pauses the shared title group once ready,
-   * seeks to 0%, 25% and 100%, and skips the transition so the spec proves the morph without waiting it out.
+   * seeks to 0%, 25% and 100%, and skips the transition so the spec proves the morph and calm root handoff without waiting it out.
    */
   async function sampleRouteTransition(page: Page, action: () => Promise<unknown>, expectedUrl: RegExp): Promise<RouteTransitionSample> {
     const sample = page.evaluate(
@@ -172,10 +175,28 @@ test.describe("Panel to page title transitions", () => {
                 const animatedPseudos = vtAnims
                   .filter((animation) => (Number(animation.effect!.getComputedTiming().duration) || 0) > 0)
                   .map((animation) => (animation.effect as KeyframeEffect).pseudoElement!);
-                const rootAnimated = animatedPseudos.some((pe) => pe.includes("(root)"));
+                const rootAnims: RootAnim[] = vtAnims
+                  .filter((animation) => {
+                    const pe = (animation.effect as KeyframeEffect).pseudoElement!;
+                    return (pe === "::view-transition-old(root)" || pe === "::view-transition-new(root)") && (Number(animation.effect!.getComputedTiming().duration) || 0) > 0;
+                  })
+                  .map((animation) => {
+                    const pseudo = (animation.effect as KeyframeEffect).pseudoElement!;
+                    const timing = animation.effect!.getComputedTiming();
+                    const style = getComputedStyle(document.documentElement, pseudo);
+                    return {
+                      pseudo,
+                      duration: Number(timing.duration) || 0,
+                      delay: Number(timing.delay) || 0,
+                      easing: style.animationTimingFunction,
+                      name: (animation as CSSAnimation).animationName ?? "",
+                    };
+                  });
+                const headerAnimated = animatedPseudos.some((pe) => pe.includes("(site-header)"));
+                const overlayPointerEvents = getComputedStyle(document.documentElement, "::view-transition").pointerEvents;
                 const groupAnims = vtAnims.filter((animation) => {
                   const pe = (animation.effect as KeyframeEffect).pseudoElement!;
-                  return pe.startsWith("::view-transition-group(") && pe !== "::view-transition-group(root)";
+                  return pe.startsWith("::view-transition-group(") && pe !== "::view-transition-group(root)" && pe !== "::view-transition-group(site-header)";
                 });
                 const groups = groupAnims.map((animation) => {
                   const pseudo = (animation.effect as KeyframeEffect).pseudoElement!;
@@ -206,7 +227,7 @@ test.describe("Panel to page title transitions", () => {
                 }
 
                 vt.skipTransition();
-                resolve({ groups, animatedPseudos, rootAnimated, start, mid, end });
+                resolve({ groups, animatedPseudos, rootAnims, headerAnimated, overlayPointerEvents, start, mid, end });
               })
               .catch((error) => {
                 vt.skipTransition();
@@ -225,7 +246,15 @@ test.describe("Panel to page title transitions", () => {
   }
 
   function expectSingleTitleMorph(sample: RouteTransitionSample, expectedName: string, expectedObjectFit: "fill" | "none" = "fill") {
-    expect(sample.rootAnimated).toBe(false);
+    // Calm page handoff: old page yields (140 ms), new page arrives (240 ms after 40 ms = 280 ms total) on --out.
+    expect(sample.overlayPointerEvents).toBe("none");
+    expect(sample.headerAnimated).toBe(false);
+    const oldRoot = sample.rootAnims.find((a) => a.pseudo === "::view-transition-old(root)");
+    const newRoot = sample.rootAnims.find((a) => a.pseudo === "::view-transition-new(root)");
+    expect(oldRoot).toMatchObject({ name: "route-leave", duration: 140, delay: 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    expect(newRoot).toMatchObject({ name: "route-arrive", duration: 240, delay: 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    expect(newRoot!.duration + newRoot!.delay).toBeLessThanOrEqual(300);
+
     expect(sample.groups).toHaveLength(1);
     expect(sample.groups[0].pseudo).toBe(`::view-transition-group(${expectedName})`);
     expect(sample.groups[0].duration).toBe(240);
