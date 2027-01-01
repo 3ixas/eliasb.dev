@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { whenIdle } from "@/components/parts/when-idle";
 import { EventTape, ServicePlates } from "@/components/site/argus-deferred";
-import { GlassJar, Lightbox, NotebookBack, PlotterSheet, SwingTags, TrialLens, WindUpTimer } from "@/components/site/deferred-objects";
+import { GlassJar, Lightbox, PlotterSheet, SwingTags, TrialLens, WindUpTimer } from "@/components/site/deferred-objects";
 import { CardIndex, TimeCard } from "@/components/site/flowtime-deferred";
 import { FlagSwitch } from "@/components/site/story-deferred";
 import { Receipts } from "@/components/site/threshold-deferred";
@@ -17,7 +17,7 @@ const CHUNKS: Readonly<Record<string, readonly (() => void)[]>> = {
   "/work/bnp-paribas": [PlotterSheet.preload, FlagSwitch.preload],
   "/work/joveen": [Lightbox.preload],
   "/work/optegra": [TrialLens.preload],
-  "/things-i-make": [GlassJar.preload, NotebookBack.preload],
+  "/things-i-make": [GlassJar.preload],
   "/things-i-make/threshold": [GlassJar.preload, Receipts.preload],
   "/things-i-make/argus-risk": [SwingTags.preload, EventTape.preload, ServicePlates.preload],
   "/things-i-make/flowtime": [WindUpTimer.preload, TimeCard.preload, CardIndex.preload],
@@ -72,9 +72,9 @@ export function RoutePrefetch() {
       const control = document
         .elementFromPoint(event.clientX, event.clientY)
         ?.closest<HTMLElement>("a[href], button, input, select, summary, [role=button], [role=switch]");
-      // The same click again, its keys with it, so Command-click still opens a tab.
-      const { detail, button, clientX, clientY, ctrlKey, metaKey, shiftKey, altKey } = event;
-      control?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, detail, button, clientX, clientY, ctrlKey, metaKey, shiftKey, altKey }));
+      // With Command, Control or Shift held a link still opens beside this page: WebKit ignores the keys of a click made here.
+      if (control instanceof HTMLAnchorElement && (event.metaKey || event.ctrlKey || event.shiftKey)) window.open(control.href, "_blank", "noopener");
+      else control?.click();
     };
     document.addEventListener("pointerover", onIntent, { passive: true });
     document.addEventListener("focusin", onIntent, { passive: true });

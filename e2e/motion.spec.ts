@@ -489,6 +489,28 @@ test.describe("Panel to page title transitions", () => {
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
   });
 
+  test("a back whose code is still coming is turned to once it is drawn, never shown empty", async ({ page }) => {
+    await page.goto("/work/joveen");
+    await waitForHydration(page, "header a[href='/']");
+    // The script that draws the notebook's back waits.
+    let letGo = () => {};
+    const gate = new Promise<void>((open) => (letGo = open));
+    await page.route("**/_next/static/chunks/*.js", async (route) => {
+      const response = await route.fetch();
+      if (/"tj tj--back"/.test(await response.text())) await gate;
+      await route.fulfill({ response });
+    });
+    await page.locator("header a[href='/']").first().click();
+    await expect(page).toHaveURL(/\/$/);
+    const handle = page.locator("#threshold .handle").first();
+    await handle.press("Enter");
+    await expect(page.locator("#threshold .tj--back")).toHaveCount(0);
+    await expect(handle).toHaveAttribute("aria-expanded", "false");
+    letGo();
+    await expect(page.locator("#threshold .tj--back")).toHaveCount(1);
+    await expect(handle).toHaveAttribute("aria-expanded", "true");
+  });
+
   test("an object still to be drawn after a click through is there for print, and its back for a turn", async ({ page }) => {
     await page.goto("/things-i-make/threshold");
     await waitForHydration(page, ".story-back");

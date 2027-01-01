@@ -49,14 +49,10 @@ import { HangingPass, type Look as Laminate } from "./hanging";
 import { FACE_Z, em } from "./models";
 import { STEP, type Vec3 } from "./physics";
 import { createWebbing, strapMaterial } from "./strap";
+import { nextFrames, warmUp } from "./warm-up";
 
 /** The camera's vertical field of view: long, so the cards are not distorted near the edges of the view. */
 const FOV = 20;
-/**
- * A frame that takes longer than this (ms) is drawn on the processor, not a graphics chip. A graphics chip draws the
- * scene in a few ms; CI's headless WebKit, which draws in software and names a GPU, takes about 35 ms at 390 px.
- */
-const SLOW = 25;
 /** How far the canvas draws below its stage: as far as the rails' clip lets a card hang (opening.css, story.css). At the sides it reaches the window's edges. */
 const BLEED = 320;
 /** The card's lower edge in pass.css. */
@@ -242,7 +238,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
 
   try {
     // Split WebGL context creation, PMREM prefiltering, webbing relief and card painting across frames so setup never forms one long task.
-    await nextFrame();
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -266,7 +262,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     metal.envMap = environment;
     rivet.envMap = environment;
 
-    await nextFrame();
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -280,7 +276,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
       fabric.emissiveMap = fabric.map;
       return fabric;
     };
-    await nextFrame();
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -292,7 +288,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     }
     scene.add(...hanging.meshes);
     // Yield before the first shader compile and render so painting the card texture does not chain into GPU upload.
-    await nextFrame();
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -302,6 +298,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     throw error;
   }
   const pass = hanging;
+  /** True once the scene may be seen: until then it draws only as it warms up, and nothing moves it. */
+  let ready = false;
 
   // Laying out: the stage's pixels map to world units at the card's plane, where its width is 1 (`view.unit` px). Where the
   // stage scrolls sideways (the homepage's rail on a phone), the canvas spans all it scrolls through. `top` is how far
@@ -393,7 +391,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const { left, top } = offsetWithin(card, stage);
     const centre = toWorld(left + card.offsetWidth / 2, top + card.offsetHeight / 2);
     // A card already turned over stays turned over when it is laid out again; at first it shows what the flat pass shows.
-    pass.layout(centre, 1, tall / 2 + 0.3, pass.lanyard ? pass.lanyard.facing : facing());
+    pass.layout(centre, 1, tall / 2 + 0.3, ready ? pass.lanyard.facing : facing());
     if (arrive) pass.lanyard.push(ARRIVAL.velocity, ARRIVAL.spin);
     // The pool of light sits behind the card, a little up and to the light's side, never larger than the canvas has room
     // for round the card, so it never meets the canvas's edge.
@@ -573,7 +571,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // A card off its clip is drawn all the way home, even when the stage it hangs in has scrolled away.
   const live = () => visible || pass.lanyard.free;
   const run = () => {
-    if (frame || !live()) return;
+    if (!ready || frame || !live()) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   };
@@ -712,7 +710,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let scrolled = window.scrollY;
   let draught = 0;
   let brush = { x: 0, y: 0, t: 0 };
-  const settled = () => visible && !presses.pressed;
+  const settled = () => ready && visible && !presses.pressed;
   const breathe = () => {
     draught = 0;
     const dy = window.scrollY - scrolled;
@@ -743,7 +741,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   window.addEventListener("pointermove", onPointer, { passive: true });
 
   // Off screen the loop stops; a resize lays the pass out again at rest; a theme change reprints the card stock.
-  // Observed only after initial shader warm-up and timing complete so tick() cannot preempt staged compilation.
   const seen = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) return;
@@ -788,14 +785,14 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let printing = 0;
   const rethemed = async () => {
     shade();
-    draw();
+    if (ready) draw();
     // A newer change outdates any print still being made.
     const run = ++printing;
     if (document.documentElement.hasAttribute("data-theme-changing")) return;
     const shown = await pass.reprint(() => !disposed && run === printing).catch(() => false);
     if (!shown) return;
     shade();
-    draw();
+    if (ready) draw();
   };
   const themed = new MutationObserver(() => void rethemed());
   themed.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-theme-changing"] });
@@ -830,70 +827,30 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   }
 
   shade();
-  // Keep the canvas hidden across async shader compilation and the frame-cost check so it fades in cleanly on onReady().
+  // Hidden, and with nothing to press, until it is ready; then it fades in over the printed pass.
   canvas.style.visibility = "hidden";
-  stage.append(canvas, ...hits, ringSvg);
-  prepareLayout(true);
-  pass.draw();
-  wallBehind();
-  await nextFrame();
-  if (!isWanted()) {
+  let cost: number | undefined;
+  try {
+    stage.append(canvas, ringSvg);
+    prepareLayout(true);
+    pass.draw();
+    wallBehind();
+    await nextFrames();
+    const others = [pass.clip, pass.plies[0].mesh, backdrop, ...(pool.visible ? [pool] : [])];
+    if (isWanted()) cost = await warmUp({ renderer, scene, camera, card: pass.card, others, draw, isWanted });
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  if (cost === undefined) {
     dispose();
     return undefined;
   }
-  // Compile each material group on its own frame, flush so Metal links them off-thread, then split the first uniform
-  // reflection + texture upload pass from the VSM shadow-map pass so no single frame stalls past budget.
-  const holoMesh = pass.card.children[0];
-  if (holoMesh) holoMesh.visible = false;
-  const parts = [pass.card, ...(holoMesh ? [holoMesh] : []), pass.clip, pass.plies[0].mesh, backdrop, ...(pool.visible ? [pool] : [])];
-  for (const part of parts) {
-    if (part === holoMesh) holoMesh.visible = true;
-    renderer.compile(part, camera, scene);
-    renderer.getContext().flush();
-    await nextFrame();
-    if (!isWanted()) {
-      dispose();
-      return undefined;
-    }
-  }
-  // Warm scene materials' uniform reflection and textures without running VSM shadow shaders in the same frame.
-  renderer.shadowMap.autoUpdate = false;
-  renderer.render(scene, camera);
-  await nextFrame();
-  if (!isWanted()) {
-    dispose();
-    return undefined;
-  }
-  renderer.shadowMap.autoUpdate = true;
-  renderer.shadowMap.needsUpdate = true;
-  draw(true);
-  await nextFrames(3);
-  if (!isWanted()) {
-    dispose();
-    return undefined;
-  }
-  // The shaders and VSM shadow map are now compiled; the next frame, read back once drawn, says what a steady frame
-  // costs here, and a slow one is timed again (the faster counts, so one hiccup does not). Drawn on the processor (a
-  // software renderer that names itself as a GPU), it would take the page's time from everything else, so the printed
-  // pass stays. Reading one pixel waits for the frame to finish, as finish() does not everywhere.
-  const gl = renderer.getContext();
-  const timed = () => {
-    const started = performance.now();
-    draw();
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    return performance.now() - started;
-  };
-  const first = timed();
-  const cost = first > SLOW ? Math.min(first, timed()) : first;
   stage.dataset.lanyardFrame = `${Math.round(cost)} ms`;
-  if (gl.isContextLost()) {
-    dispose();
-    throw new Error("WebGL context lost");
-  }
-  if (cost > SLOW) {
-    dispose();
-    throw new Error(`Too slow to draw (${Math.round(cost)} ms a frame)`);
-  }
+  // The printed pass was turned over meanwhile: the card starts on the face it shows now.
+  if (pass.lanyard.facing !== facing()) layout(true);
+  ready = true;
+  stage.append(...hits);
   canvas.style.removeProperty("visibility");
   canvas.addEventListener("webglcontextlost", lost);
   seen.observe(stage);
@@ -914,16 +871,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     },
     dispose,
   };
-}
-
-/** Yields one animation frame so heavy setup stages do not chain into one long task. */
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
-}
-
-/** Yields `count` animation frames so background GPU shader linking and command buffers settle off the main thread. */
-async function nextFrames(count: number): Promise<void> {
-  for (let i = 0; i < count; i++) await nextFrame();
 }
 
 /** The element's layout position within the stage, ignoring transforms (the CSS pass is turned by its tilt). */

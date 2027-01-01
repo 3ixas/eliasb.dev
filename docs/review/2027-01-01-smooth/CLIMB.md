@@ -91,6 +91,25 @@ Not better: the way down at the Mac's own speed, which still has one freeze of a
 
 With the visitor's own 3D pass at the page's foot taken away, no frame was held at all on the way down at the Mac's own speed; with it, one task ran 74 ms. Setting it up compiled every shader in one go and asked the graphics chip for errors after each, which waits for it; it painted both faces and redid the hologram's maps in one go too. Now each is done once, kept for the next pass, and spread over hidden frames before the pass fades in. Longest task on the way down, development build on the Mac: 73 → 15 ms (the middle of three runs). Lost: a shader that fails to compile no longer says so in the console.
 
-### Review (GPT-6.3 Astra, at `0448f92`)
+### Rounds 1 to 4 on the Mac, production builds
+
+`main` against `d324f99`, `/fixtures/home`, the middle of three alternating runs: late ms, worst ms.
+
+| | Laptop, own speed | Phone, 4x slower |
+|---|---|---|
+| Load | 226 → 209, 113 → 108 | 830 → 890, 164 → 163 |
+| Assembly at the top | 399 → 48, 121 → 26 | 1150 → 825, 185 → 88 |
+| Scrolling down | 199 → 34, 78 → 28 | 807 → 386, 131 → 49 |
+| Scrolling up | 33 → 12, 24 → 20 | 300 → 100, **32 → 63** |
+| Clicking through | 323 → 14, 89 → 23 | 1414 → 288, 262 → 69 |
+| Back | 265 → 78, 93 → 50 | 1067 → 213, 328 → 120 |
+
+Not better: the load itself, on either; and the worst single frame scrolling up on the slowed phone (76, 19 and 63 ms in its three runs), though its total lateness fell by two thirds. Splitting long tasks leaves more, much shorter, late frames in the phone's opening (33 → 61).
+
+### First review (GPT-6.3 Astra, at `0448f92`)
 
 Seven findings, all fixed: an object still to be drawn is drawn at once for print, and its back at once for a turn, however early; a scarf resized from a phone to a laptop mid-knit keeps its day; a click that cuts a page change short keeps its Command key; the header is pinned only when all of it shows; a click fetches code only for objects on the page; and the test of a click mid-change holds the change open. Left: a print in the moment before an object's code has come shows its empty place.
+
+### Second review (GPT-6.3 Astra, at `d324f99`)
+
+Five findings, all fixed: a pass turned over while its scene gets ready hangs on that face; nothing moves or draws the scene before it is ready; the hologram really compiles on a frame of its own; an error while it gets ready takes the scene away; and a picture whose back is still coming turns once it is drawn. The getting ready moved to `warm-up.ts`, which takes `scene.ts` back under 1,000 lines. CI's WebKit also showed that it drops the keys of a click made by script, so a Command-click that cuts a page change short now opens its tab directly.

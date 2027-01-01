@@ -48,6 +48,7 @@ export function Turnable({
   const backId = useId();
   const [open, setOpen] = useState(false);
   const turn = useRef({ rv: 0, stop: () => {} });
+  const coming = useRef<MutationObserver>(null);
 
   /** Tweens --rv to `to` over `duration` ms for a full turn (less for part of one); `done` runs at the end. */
   const go = useCallback((to: number, duration: number, curve: (t: number) => number, done?: () => void) => {
@@ -80,10 +81,18 @@ export function Turnable({
   }, []);
 
   const turnTo = useCallback(
-    (on: boolean) => {
+    function turnTo(on: boolean) {
       const box = picture.current;
       const object_ = button.current;
       if (!box || !object_) return;
+      coming.current?.disconnect();
+      // A back whose code is still on its way (deferred.tsx) is turned to as soon as it is drawn, never shown empty.
+      const under = backBox.current;
+      if (on && under && !under.firstElementChild?.firstElementChild) {
+        coming.current = new MutationObserver(() => turnTo(true));
+        coming.current.observe(under, { childList: true, subtree: true });
+        return;
+      }
       setOpen(on);
       box.removeAttribute("data-shown");
       if (on) {
@@ -124,7 +133,10 @@ export function Turnable({
 
   useEffect(() => {
     const state = turn.current;
-    return () => state.stop();
+    return () => {
+      state.stop();
+      coming.current?.disconnect();
+    };
   }, []);
 
   return (
