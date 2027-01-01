@@ -133,7 +133,13 @@
       flex-direction: column;
       align-items: start;
       gap: 8px;
-      padding: 26px 22px;
+      padding: 22px 20px;
+    }
+    .next-panel__name {
+      font-size: 24px;
+    }
+    .story-open__title[data-long] {
+      font-size: var(--type-heading);
     }
   }
 

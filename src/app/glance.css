@@ -39,8 +39,8 @@
     display: none;
   }
 
-  /* A story's results: a row of its own under its opening, each figure with room round it. On a phone they stand one under
-   another, the figure large and what it is of beside it. */
+  /* A story's results: a row of its own under its opening, each figure with room round it. On a phone they are three
+   short rows, each figure with what it is of beside it, so all three are read at once. */
   .results {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -68,8 +68,24 @@
   }
   @media (max-width: 720px) {
     .results {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 44px;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 18px 20px;
+    }
+    .results > div {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: baseline;
+      max-width: none;
+    }
+    .results dd {
+      grid-area: 1 / 1;
+      font-size: var(--type-heading);
+      letter-spacing: -0.02em;
+    }
+    .results dt {
+      grid-area: 1 / 2;
+      margin-top: 0;
     }
   }
 }

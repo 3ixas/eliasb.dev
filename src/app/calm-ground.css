@@ -234,6 +234,9 @@
       align-self: stretch;
       padding: clamp(14px, 6svh - 24px, 30px) 0 0;
     }
+    body .opening__line {
+      font-size: clamp(28px, 7.95vw, 32px);
+    }
     body .opening__support {
       margin-top: 14px;
     }
@@ -502,6 +505,19 @@
     font-weight: 400;
     line-height: 1.08;
     letter-spacing: -0.018em;
+  }
+
+  @media (max-width: 720px) {
+    body .section-heading {
+      gap: 11px;
+    }
+    body :is(.section-heading__mark, [data-home] .section-heading__mark) {
+      width: 32px;
+      height: 24px;
+    }
+    body [data-home] .gallery .plate .plate__name {
+      font-size: 25px;
+    }
   }
 
   /* A subject's role and dates, and the way back, read at the interface step, so no screen holds more than four sizes. */

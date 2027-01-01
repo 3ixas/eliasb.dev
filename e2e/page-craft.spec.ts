@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { atRest, casePages, crowdedText, mismatchedParts, pages, rolePages, sideClips, slantedText, spoiltText, strayEdges, typedDots } from "./support/page-craft";
+import { isPhone } from "./support/phone";
 
 /*
  * The close inspection of 24 December 2026 found 49 small faults, most of them a few habits repeated from page to page.
@@ -56,7 +57,7 @@ test.describe("The same part is the same on every page", () => {
     test(`${route} has the one back link`, async ({ page }) => {
       await page.goto(route);
       const link = page.locator(".story-back:visible").first();
-      await expect(link).toHaveCSS("font-size", "16px");
+      await expect(link).toHaveCSS("font-size", isPhone(page) ? "15px" : "16px");
       // The pen underline: a drawn mark under the words, not a rule.
       await expect.poll(() => link.evaluate((element) => getComputedStyle(element, "::after").maskImage)).toContain("svg");
     });
@@ -118,11 +119,12 @@ for (const route of pages) {
   test(`${route}'s links, facts and foot are the site's own`, async ({ page }) => {
     await page.goto(route);
 
-    // Links that lead on, 16 px with the stroke of a pen under them.
+    // Links that lead on, 16 px (15 on a phone) with the stroke of a pen under them.
+    const size = isPhone(page) ? "15px" : "16px";
     const links = page.locator("main :is(.story-back, .plate__link, .things__all):visible");
     await expect
       .poll(() =>
-        links.evaluateAll((all) => all.filter((link) => getComputedStyle(link).fontSize !== "16px" || !getComputedStyle(link, "::after").maskImage.includes("svg")).map((link) => link.textContent)),
+        links.evaluateAll((all, size) => all.filter((link) => getComputedStyle(link).fontSize !== size || !getComputedStyle(link, "::after").maskImage.includes("svg")).map((link) => link.textContent), size),
       )
       .toEqual([]);
 

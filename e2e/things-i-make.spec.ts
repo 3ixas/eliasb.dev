@@ -8,6 +8,7 @@ import { thingsIMake } from "../src/content/stretch/site-copy";
 import { caseStudyLink } from "../src/content/stretch/things-pictures";
 import { hydrated, turned } from "./support/plates";
 import { failingContrast } from "./support/rendered-contrast";
+import { isPhone } from "./support/phone";
 
 /*
  * Things I make (docs/design/DESIGN.md "The homepage, in order"): Threshold's jar, Argus Risk's price tags and Flowtime's
@@ -72,8 +73,10 @@ test.describe("Things I make", () => {
   test("every tag shows where its number came from and how old it is; New event prices the oldest afresh and says so", async ({ page }) => {
     await live(page);
     const tags = plate(page, "argus-risk").getByRole("listitem");
-    await expect(tags).toHaveCount(argusPositions.length);
-    for (const [index, { symbol }] of argusPositions.entries()) {
+    // A phone hangs two of the three (DESIGN.md "The phone").
+    const hanging = isPhone(page) ? argusPositions.filter(({ symbol }) => symbol !== "HSBA.L") : argusPositions;
+    await expect(tags).toHaveCount(hanging.length);
+    for (const [index, { symbol }] of hanging.entries()) {
       await expect(tags.nth(index)).toContainText(symbol);
       await expect(tags.nth(index)).toContainText(/From[\s\S]*Age[\s\S]*Illustrative/);
     }
@@ -81,6 +84,11 @@ test.describe("Things I make", () => {
     await fresh(page).click();
     await expect(tags.filter({ hasText: "TTE.PA" })).toContainText(/Age\s*0\s*s/);
     await expect(plate(page, "argus-risk").getByRole("status")).toContainText("TTE.PA");
+    // The next one goes to another tag that is showing, never to one a phone leaves out.
+    await fresh(page).click();
+    await expect(plate(page, "argus-risk").getByRole("status")).not.toContainText("TTE.PA");
+    const named = await plate(page, "argus-risk").getByRole("status").textContent();
+    expect(hanging.some(({ symbol }) => named!.includes(symbol))).toBe(true);
   });
 
   test("Flowtime's break follows the focus, from the slider and from the dial", async ({ page }) => {

@@ -54,7 +54,7 @@
   body .say-hello__address::before {
     content: "";
     position: absolute;
-    inset: -10px 0;
+    inset: -12px 0;
   }
 
   /* ======== Copy and the links ======== */
@@ -192,6 +192,7 @@
   @media (max-width: 720px) {
     body .say-hello__address {
       margin-top: 0;
+      font-size: var(--type-section);
     }
     body .say-hello :is(.copy-button, .say-hello__things) {
       grid-column: 1 / -1;

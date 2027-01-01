@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isPhone } from "./support/phone";
 
 // The passes and panels faces (layout.tsx, tokens.css; docs/design/DESIGN.md "Type"), on /fixtures/tokens and the pages.
 // Bricolage Grotesque, DM Mono, JetBrains Mono and the Fine cut are all retired (#420, #468).
@@ -44,15 +45,15 @@ test.describe("Faces", () => {
 });
 
 // A face that arrives late must not move what is already on screen (R-02, R-36). next/font gives each face a
-// fallback sized from the font's own metrics; this blocks the font files, measures two paragraphs in their
-// fallbacks, loads the page again with the real faces and compares. Chromium only, like font-swap.spec.ts:
+// fallback sized from the font's own metrics; this blocks the font files, measures each step in its
+// fallback, loads the page again with the real faces and compares; what a late face moves on the pages is layout-shift.spec.ts's. Chromium only, like font-swap.spec.ts:
 // the fallbacks are local faces WebKit on Linux does not have.
 test.describe("Fallback faces", () => {
   test.beforeEach(({}, testInfo) => {
     test.skip(!/^chromium-(390|1440)-light$/.test(testInfo.project.name), "Measured at a phone and a desktop width, in Chromium");
   });
 
-  type Measure = Record<"heading" | "prose" | "ui", { lines: number; height: number }>;
+  type Measure = Record<"heading" | "prose" | "ui", { width: number; height: number }>;
 
   async function measure(page: Page, { blockFonts }: { blockFonts: boolean }): Promise<Measure> {
     if (blockFonts) await page.route(/\.woff2(\?|$)/, (route) => route.abort());
@@ -64,25 +65,27 @@ test.describe("Fallback faces", () => {
     }
     expect(await loaded(page, "Newsreader"), blockFonts ? "the fallback run had the font" : "the real run lacks the font").toBe(!blockFonts);
     return page.evaluate(() => {
+      // Set on one line: how wide the face runs, whatever the sample's box. Where a paragraph happens to wrap turns on one word at one width.
       const read = (step: string) => {
         const element = document.querySelector<HTMLElement>(`[data-type='${step}']`)!;
-        const height = element.getBoundingClientRect().height;
-        return { lines: Math.round(height / Number.parseFloat(getComputedStyle(element).lineHeight)), height };
+        const line = element.cloneNode(true) as HTMLElement;
+        Object.assign(line.style, { position: "absolute", whiteSpace: "nowrap", width: "max-content", maxWidth: "none" });
+        element.parentElement!.append(line);
+        const { width, height } = line.getBoundingClientRect();
+        line.remove();
+        return { width, height };
       };
       return { heading: read("heading"), prose: read("prose"), ui: read("ui") };
     });
   }
 
-  test("the opening line, prose and body text keep their lines and height when the real faces replace their fallbacks", async ({ page, context }) => {
+  test("the opening line, prose and body text run as wide (within 6%) and as tall when the real faces replace their fallbacks", async ({ page, context }) => {
     const fallback = await measure(page, { blockFonts: true });
     // A new page: a font that failed to load can stay failed for the life of the page.
     const real = await measure(await context.newPage(), { blockFonts: false });
-    for (const step of ["prose", "ui"] as const) {
-      expect(fallback[step].lines, `${step} wraps over more than one line`).toBeGreaterThan(1);
-    }
     // The opening line's size too: the homepage's h1 is Newsreader since #412 (font-swap.spec.ts measured its old face).
     for (const step of ["heading", "prose", "ui"] as const) {
-      expect(fallback[step].lines, `${step}: the same number of lines in either face`).toBe(real[step].lines);
+      expect(Math.abs(fallback[step].width / real[step].width - 1), `${step} width`).toBeLessThanOrEqual(0.06);
       expect(Math.abs(fallback[step].height - real[step].height), `${step} height`).toBeLessThanOrEqual(1);
     }
   });
@@ -143,7 +146,7 @@ test.describe("Faces on the pages", () => {
 test("the skip link is on the type scale", async ({ page }) => {
   await page.goto("/things-i-make/threshold");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.locator(".skip-link").evaluate((element) => getComputedStyle(element).fontSize)).toBe("16px");
+  expect(await page.locator(".skip-link").evaluate((element) => getComputedStyle(element).fontSize)).toBe(isPhone(page) ? "15px" : "16px");
 });
 
 test("dark mode smooths text to greyscale and light mode keeps the default", async ({ page }, testInfo) => {
@@ -153,11 +156,11 @@ test("dark mode smooths text to greyscale and light mode keeps the default", asy
   expect(smoothing).toBe(/-dark$/.test(testInfo.project.name) ? "antialiased" : "auto");
 });
 
-test("Work and Things I make are spaced by the section gap: 112 to 160 px (DESIGN.md \"Layout\")", async ({ page }) => {
+test("Work and Things I make are spaced by the section gap: 96 px on a phone, 112 to 160 px above it (DESIGN.md \"Layout\")", async ({ page }) => {
   await page.goto("/");
   const width = page.viewportSize()!.width;
   for (const id of ["work", "things-i-make"]) {
     const padding = await page.locator(`section#${id}`).evaluate((element) => Number.parseFloat(getComputedStyle(element).paddingTop));
-    expect(padding, id).toBeCloseTo(Math.min(160, Math.max(112, 0.11 * width)), 0);
+    expect(padding, id).toBeCloseTo(isPhone(page) ? 96 : Math.min(160, Math.max(112, 0.11 * width)), 0);
   }
 });

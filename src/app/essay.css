@@ -61,6 +61,20 @@
     min-width: 0;
     margin: 0;
   }
+  @media (max-width: 720px) {
+    /* An object stands short of its words' edge, with the page showing round it. What is drawn across the column, or is a
+       table already at its smallest print, keeps the whole of it. */
+    .essay__row > figure:not(.price-line, .dv, .dw, .sp, .rl, .fs, .tlink-folder, .case-obj--rc, .case-obj--tp, .case-obj--sx) {
+      width: min(88%, 320px);
+    }
+    .essay__prose .essay__lead {
+      font-size: var(--type-takeaway);
+    }
+    .essay__prose ul {
+      gap: 30px;
+      margin-top: 22px;
+    }
+  }
   @media (min-width: 1025px) {
     .essay__row:has(> figure) {
       display: grid;

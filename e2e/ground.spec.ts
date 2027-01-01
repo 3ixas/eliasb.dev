@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { sectionLinks } from "../src/components/site/sections";
 import { expectMarksShow } from "./support/forced-colors";
+import { isPhone } from "./support/phone";
 
 /*
  * The ground (docs/design/DESIGN.md "Section headings"): the section heading, on /fixtures/parts and the homepage.
@@ -23,7 +24,7 @@ test.describe("The section heading", () => {
     const width = page.viewportSize()!.width;
     await page.goto("/");
     const type = await page.locator("#work h2").evaluate((element) => ({ size: Number.parseFloat(getComputedStyle(element).fontSize), weight: getComputedStyle(element).fontWeight }));
-    expect(type.size).toBeCloseTo(Math.min(34, Math.max(24, 0.024 * width)), 0);
+    expect(type.size).toBeCloseTo(isPhone(page) ? 23 : Math.min(34, Math.max(24, 0.024 * width)), 0);
     expect(type.weight).toBe("400");
   });
 });
