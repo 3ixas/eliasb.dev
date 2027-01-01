@@ -36,3 +36,9 @@ Four rounds or five hours, whichever is first, with the last hour kept for the f
 What the trace blames: on the homepage's way down, `Commit` (1638 ms) and `Layerize` (1241 ms), which is the number and size of the layers and canvases, not script (870 ms). On every click through, React putting the whole next page in at once (`update`, 560 to 720 ms) and its first layout (350 to 630 ms).
 
 ## Rounds
+
+### Round 1 (Neon): the homepage's scroll
+
+On the M1 Mac's graphics chip (live site, 4x slower) scrolling down held 99 frames and up 146. Neon took suspects away one at a time: the 3D staff passes were 68% of the lateness going down and 91% going up, nearly all of it from resizing their unseen hit targets every frame; then the scarf (blurred shadows redrawn on every scroll step); then hidden 3D slices of finished objects. SVG noise and drop-shadows cost nothing. Fixed in `5f81678`, `e11316b`, `24d4d06`, `2fed7c4`, with the same look.
+
+The cloud can't judge this: it has no graphics chip, so it never draws the 3D passes, and painting in software hides the rest (178 held before, 195 after, one run each). So both builds are timed in turn on the Mac.
