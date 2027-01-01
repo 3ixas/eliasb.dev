@@ -58,18 +58,17 @@
   }
   body .plate__pic--crafted.plate__pic--threshold > .turn__front {
     cursor: pointer;
-    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
   }
-  /* Flat until it turns: the jar's own depth is drawn without perspective. */
-  body .plate__pic--crafted.plate__pic--threshold:not([data-open]) > .turn__front {
-    transform: none;
-    backface-visibility: visible;
+  body .plate__pic--crafted.plate__pic--threshold[data-open] > .turn__front {
+    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
   }
   /* Its back is a notebook, wider than the jar, that turns about the jar's own middle. */
   body .plate__pic--crafted.plate__pic--threshold > .under {
     left: var(--sheet-at);
     width: var(--sheet);
     container-type: inline-size;
+  }
+  body .plate__pic--crafted.plate__pic--threshold[data-open] > .under {
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
   /* Pressed, the jar itself turns over; its button is the same press for the keyboard, ringed round the jar. */
@@ -156,6 +155,9 @@
     .gj :is(.gj__stage, .gj__p[data-part], .gj__note, .gj__leaf, .gj__label, .gj__lid, .gj__hang, .gj__spin) {
       will-change: transform;
     }
+  }
+  [data-engine][data-built] .gj :is(.gj__stage, .gj__p[data-part], .gj__note, .gj__leaf, .gj__label, .gj__lid, .gj__hang, .gj__spin, .gj__frame[data-part]) {
+    will-change: auto;
   }
   .gj__edge {
     stroke: var(--g-deep);

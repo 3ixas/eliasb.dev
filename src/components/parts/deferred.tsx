@@ -1,6 +1,7 @@
 "use client";
 
-import { Activity, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
+import { Activity, startTransition, use, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ahead as getReady } from "@/components/parts/ahead";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
@@ -10,6 +11,21 @@ const NEAR = "100% 0px";
  * and working before any of it enters (two and four screens left Things I make's jar and tags still waiting at 1432).
  */
 const AHEAD = "600% 0px";
+
+export type DeferredOptions = {
+  /**
+   * Lightweight height-exact placeholder rendered on client navigations when the object is below the fold (`eager` is false),
+   * so route commits and Back do not render thousands of off-screen SVG nodes at once while preserving scroll restoration and 0 CLS.
+   */
+  placeholder?: () => ReactNode;
+  /** True for drawn backs inside `.under`: no placeholder box needed, mounted in idle time or on first interaction with `.plate__pic`. */
+  hidden?: boolean;
+};
+
+export type DeferredComponent<P extends object> = ComponentType<P & { eager?: boolean }> & {
+  /** Warms the dynamic chunk ahead of a click (hover, focus, touchstart, or visible next-panel). */
+  preload: () => void;
+};
 
 /**
  * An object whose code comes as it approaches (calm climb, run 32). The server renders it whole, in its place; while
@@ -26,16 +42,21 @@ const AHEAD = "600% 0px";
  * So the boundary is one element made once, and the props reach the object through a small store: the object hydrates
  * with the props it was rendered with on the server, and takes any that came since straight after.
  *
- * When a link is followed, the code of an object still waiting is fetched all the same: the browser puts a visitor who comes
- * Back where they were reading only if the page is drawn at once, waiting for nothing.
+ * On client navigations and Back, an object with fixed CSS dimensions (`options`) mounts a height-exact placeholder (or nothing
+ * for hidden backs) unless `eager` is passed for an above-the-fold hero, then fills in via `inTurn` after the route commits.
  */
-export function deferred<P extends object>(load: () => Promise<ComponentType<P>>, at: string): ComponentType<P> {
+export function deferred<P extends object>(load: () => Promise<ComponentType<P>>, at: string, options?: DeferredOptions): DeferredComponent<P> {
   let shown: ComponentType<P> | null = null;
   let fetching: Promise<ComponentType<P>> | null = null;
   const fetch = () => (fetching ??= load().then((part) => (shown = part)));
-  let release = () => {};
+  let released = false;
+  let resolveAsked = () => {};
   let spot: Element | null = null;
-  const asked = new Promise<void>((done) => (release = done));
+  const asked = new Promise<void>((done) => (resolveAsked = done));
+  const release = () => {
+    released = true;
+    resolveAsked();
+  };
   // A press on a control inside the object before its code has come (run 36): kept, and made once the object is live.
   // Heard from the moment the code that names the object runs, before the page hydrates: a click (a press, or Space or
   // Enter on a focused control) on markup with no handlers yet. It is heard on the window as it captures, before
@@ -43,7 +64,9 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let pressed: HTMLElement | null = null;
   const keep = (event: Event) => {
     if (!(event.target instanceof Element)) return;
-    if (event.target.closest("a[href]")) void fetch();
+    // An object of this page without a client-nav placeholder renders synchronously on browser Back, so its code comes
+    // before the visitor leaves.
+    if (!options && event.target.closest("a[href]") && document.querySelector(at)) void fetch();
     const control = event.target.closest<HTMLElement>("button, [role=switch]");
     if (!control?.closest(at)) return;
     pressed = control;
@@ -67,42 +90,57 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       ),
   );
 
+  function LivePart({ Shown, store }: { Shown: ComponentType<P>; store: Store<P> }) {
+    const props = useSyncExternalStore(store.subscribe, store.now, store.first);
+    useEffect(live, []);
+    return <Shown {...props} />;
+  }
+
   function Part({ store, later }: { store: Store<P>; later: boolean }) {
     const props = useSyncExternalStore(store.subscribe, store.now, store.first);
     useEffect(live, []);
     // The server waits for the code and renders the object; the browser, while hydrating, waits until it is asked for
-    // and its turn comes; on a page drawn in the browser (a client navigation) it waits for the code before the page shows.
-    // `use` is called only while the code has not come, so it is the last hook (run 37, React #467): when the code comes
-    // in the middle of a render that waited for it, React replays the render, and `shown` is set by then, so `use` is
-    // skipped; a hook after it would then be a hook the first pass never made, on a first render, which React refuses.
-    const Shown = shown ?? use(typeof window === "undefined" || !later ? fetch() : ready);
+    // and its turn comes; on a client navigation without a preloaded module it waits for the code unconditionally so
+    // React 19 never sees `use()` skipped when a suspended render replays.
+    const Shown = use(typeof window === "undefined" || !later ? fetch() : ready);
     return <Shown {...props} />;
   }
 
-  return function Deferred(props: P) {
+  function Deferred({ eager, ...rest }: P & { eager?: boolean }) {
+    const props = rest as P;
     const [store] = useState(() => storeOf(props));
     const hydrating = useSyncExternalStore(
       never,
       () => false,
       () => true,
     );
+    // Capture mount mode once: `hydrating` flips from true to false immediately after hydration, before effects run.
+    const [initial] = useState(() => ({
+      hydrating,
+      deferNav: !hydrating && !eager && Boolean(options),
+    }));
+    const [mounted, setMounted] = useState(() => !initial.deferNav);
+    const slot = useRef<HTMLSpanElement>(null);
     // Hydrating, the boundary keeps the server's markup while the object waits. Drawn in the browser, there is no
-    // boundary of its own: the object suspends the navigation, which keeps the last page shown until the code has come.
-    // Drawn in the browser under `main`'s page, which hides the objects, there is nothing to draw or wait for (run 34).
+    // Activity of its own: eager or already-loaded objects render at once (`LivePart` when loaded so Back's flushSync
+    // never suspends), while below-the-fold objects with fixed CSS height mount a placeholder first and fill in via `inTurn`.
     const [boundary] = useState(() =>
-      hydrating ? (
+      initial.hydrating ? (
         <Activity>
           <Part store={store} later />
         </Activity>
+      ) : shown ? (
+        <LivePart Shown={shown} store={store} />
       ) : (
         <Part store={store} later={false} />
       ),
     );
     useLayoutEffect(() => store.put(props));
+
+    // Initial SSR hydration trigger (unchanged Activity path).
     useEffect(() => {
-      if (shown) return;
+      if (!initial.hydrating || released) return;
       const here = (spot = document.querySelector(at));
-      // Not in the server markup (a page that mounted it in the browser): fetch at once, unless `main`'s page hides it.
       if (!here) return release();
       const now = () => {
         release();
@@ -136,9 +174,86 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         window.removeEventListener("pointerdown", inside, true);
       }
       return stop;
-    }, []);
-    return boundary;
+    }, [initial.hydrating]);
+
+    // Client-navigation deferred trigger: mounts after the route commits via `inTurn`, or at once on interaction. A layout
+    // effect, as React holds the others back until the page's transition has played, and a press or print may come sooner.
+    useLayoutEffect(() => {
+      if (mounted || !initial.deferNav) return;
+      let alive = true;
+      const container = slot.current;
+      const here = (options?.hidden ? container?.closest(".plate__pic") : container?.firstElementChild) ?? container?.parentElement;
+      const reveal = () => {
+        stop();
+        void fetch().then(() => alive && inTurn(() => here ?? null, () => alive && startTransition(() => setMounted(true))));
+      };
+      /** Wanted this moment: drawn before whatever asked for it goes on, if its code has come. */
+      const now = () => {
+        if (shown) flushSync(() => setMounted(true));
+        else void fetch().then(() => alive && setMounted(true));
+      };
+      if (!here) {
+        reveal();
+        return () => {
+          alive = false;
+        };
+      }
+      let ahead = false;
+      let moved = window.scrollY > 0;
+      const callOff = getReady(here, NEAR, reveal);
+      const far = new IntersectionObserver(
+        (entries) => {
+          ahead = entries.some((entry) => entry.isIntersecting);
+          if (ahead && moved) reveal();
+        },
+        { rootMargin: AHEAD },
+      );
+      const scrolled = () => {
+        moved = true;
+        // Back puts the page where it was after it has mounted, and says so before that frame is painted: an object
+        // standing in the window is drawn in the same frame, not seen arriving.
+        const { top, bottom } = here.getBoundingClientRect();
+        if (shown && !options?.hidden && top < innerHeight && bottom > 0) {
+          stop();
+          return now();
+        }
+        if (ahead) reveal();
+      };
+      far.observe(here);
+      window.addEventListener("scroll", scrolled, { passive: true });
+      function stop() {
+        callOff();
+        far.disconnect();
+        window.removeEventListener("scroll", scrolled);
+      }
+      // A press, focus or print may come while it waits its turn, so these are heard until it is drawn.
+      const inside = (event: Event) => event.target instanceof Node && here.contains(event.target) && now();
+      const urgent = ["focusin", "pointerdown", "click"] as const;
+      urgent.forEach((kind) => window.addEventListener(kind, inside, true));
+      window.addEventListener("beforeprint", now);
+      return () => {
+        alive = false;
+        stop();
+        urgent.forEach((kind) => window.removeEventListener(kind, inside, true));
+        window.removeEventListener("beforeprint", now);
+      };
+    }, [mounted, initial.deferNav]);
+
+    if (!mounted) {
+      return (
+        <span ref={slot} style={{ display: "contents" }}>
+          {options?.placeholder?.() ?? null}
+        </span>
+      );
+    }
+    return initial.deferNav && shown ? <LivePart Shown={shown} store={store} /> : boundary;
+  }
+
+  Deferred.preload = () => {
+    void fetch();
   };
+
+  return Deferred;
 }
 
 const never = () => () => {};

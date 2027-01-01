@@ -54,14 +54,11 @@
   }
   body .plate__pic--crafted.plate__pic--bnp > .turn__front {
     cursor: pointer;
+  }
+  body .plate__pic--crafted.plate__pic--bnp[data-open] > .turn__front {
     transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
   }
-  /* Flat until it turns: the sheet's own depth is drawn in a perspective of its own. */
-  body .plate__pic--crafted.plate__pic--bnp:not([data-open]) > .turn__front {
-    transform: none;
-    backface-visibility: visible;
-  }
-  body .plate__pic--crafted.plate__pic--bnp > .under {
+  body .plate__pic--crafted.plate__pic--bnp[data-open] > .under {
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
   /* Pressed, the sheet itself turns over; its button is the same press for the keyboard, ringed round the sheet. */
@@ -137,8 +134,6 @@
     /* What its wires are made of, over paper and page alike. */
     --wire: light-dark(#0b6a45, #12955f);
     --lit: light-dark(#8fd6b4, #9fe8c6);
-    perspective: 1900px;
-    perspective-origin: 50% 40%;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
@@ -149,9 +144,6 @@
   .sheet--front[data-held]:not([data-held="sheet"]) {
     cursor: ns-resize;
   }
-  .sheet :is(.sheet__stage, .sheet__print, .sheet__plot) {
-    transform-style: preserve-3d;
-  }
   .sheet__stage {
     position: absolute;
     inset: 0;
@@ -161,6 +153,10 @@
     .sheet :is(.sheet__jaw, .sheet__ink) {
       will-change: transform;
     }
+  }
+  /* Once flat on the desk, release standing GPU layers. */
+  [data-engine][data-built] .sheet :is(.sheet__jaw, .sheet__ink) {
+    will-change: auto;
   }
   /* The one light's shadow, down and a little to the right. It is a box's, since a filter on the paper would blur the
      whole drawing again each time it is painted; its corner is rounded until the arc meets the curl's cut. */

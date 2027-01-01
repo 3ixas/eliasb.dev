@@ -31,6 +31,8 @@
     aspect-ratio: auto;
     overflow: visible;
     padding: 0 calc(var(--tile-size) + 20px) 0 0;
+  }
+  body .plate .plate__pic--crafted[data-open] {
     perspective: 1800px;
   }
   @media (max-width: 720px) {
@@ -41,9 +43,11 @@
   body .plate__pic--crafted > .turn__front {
     display: block;
     position: relative;
+    transform-origin: 50% 50%;
+  }
+  body .plate__pic--crafted[data-open] > .turn__front {
     backface-visibility: hidden;
     transform: rotateY(calc(var(--rv, 0) * 180deg));
-    transform-origin: 50% 50%;
     /* Past edge-on, the front is gone: its own layers would otherwise show through, mirrored. */
     opacity: clamp(0, calc((0.5 - var(--rv, 0)) * 1000), 1);
   }
@@ -70,6 +74,8 @@
     clip-path: none;
     mask: none;
     color: #10241a;
+  }
+  body .plate__pic--crafted[data-open] > .under {
     opacity: clamp(0, calc((var(--rv, 0) - 0.5) * 1000), 1);
     backface-visibility: hidden;
     transform: rotateY(calc((var(--rv, 0) - 1) * 180deg));

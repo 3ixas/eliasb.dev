@@ -28,18 +28,18 @@
         "width": 726,
         "height": 1191
       },
-      "fingerprint": "5425fb73be3a1a903bcd8ad2a405d07ff60661192d1e8a7f7f81f28b9468bb38"
+      "fingerprint": "0cad06675671f0dc8c6d7ccd300eea880a7c94575b47ed5584086fc36bcfd0ac"
     },
     "swing-tag.png": {
-      "width": 574,
-      "height": 1294,
+      "width": 573,
+      "height": 1293,
       "box": {
         "x": 0,
         "y": 390,
         "width": 570,
         "height": 895
       },
-      "fingerprint": "77f1e6eb52f4fb410d991132524ac0d220b9a871ba6f8a06ab842f839d2387c3"
+      "fingerprint": "71d22d848b75f2a323b5285b9e01f3e37b96a66724d141a7a7d98c121260aae0"
     },
     "timer.png": {
       "width": 1192,
@@ -50,7 +50,7 @@
         "width": 1344,
         "height": 1344
       },
-      "fingerprint": "4c2845439e5522e3bdb239035e3ed4f2a027769f558d6eaa87e94026391ad8c4"
+      "fingerprint": "a145f4b22947c8a7194e36ff5ddec89470dcce2b441feef3c692889feea9b826"
     }
   }
 }

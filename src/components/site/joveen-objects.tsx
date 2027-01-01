@@ -27,7 +27,7 @@ export function StoryLightbox() {
   return (
     <div className="story-lb" data-engine="" data-picture="">
       <PlotterDefs />
-      <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop} />
+      <Lightbox description={filmstrip.description} of={passRecords.joveen.short} name={passRecords.joveen.headline.label} shot={desktop} eager />
     </div>
   );
 }

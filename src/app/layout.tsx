@@ -1,3 +1,4 @@
+import { RoutePrefetch } from "@/components/site/route-prefetch";
 import { homeTitle, siteDescription, siteName } from "@/content/site";
 import type { Metadata } from "next";
 import { SiteDocument } from "./site-document";
@@ -32,5 +33,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <SiteDocument>{children}</SiteDocument>;
+  return (
+    <SiteDocument>
+      {children}
+      <RoutePrefetch />
+    </SiteDocument>
+  );
 }

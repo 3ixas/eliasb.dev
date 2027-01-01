@@ -320,7 +320,7 @@
     inset: 0;
     visibility: hidden;
   }
-  .book__leaves {
+  [data-playing] .book__leaves {
     transform-style: preserve-3d;
   }
   .book .book__leaves i {
@@ -336,6 +336,8 @@
     text-align: center;
     overflow-wrap: anywhere;
     transform-origin: 0 50%;
+  }
+  [data-playing] .book .book__leaves i {
     transform: translateZ(calc((var(--thick) / 2 - 1.6 + 0.4 * var(--n, 0)) * var(--u)));
   }
   /* Lines of type, too small to read; the first leaf is the title page. */
@@ -358,6 +360,8 @@
     background: linear-gradient(90deg, #cdbf9f, #e9dfc6 14%);
     border-radius: 1px calc(3 * var(--u)) calc(3 * var(--u)) 1px;
     transform-origin: 0 50%;
+  }
+  [data-playing] .book .book__inside {
     transform: translateZ(calc((var(--thick) / 2 - 0.2) * var(--u)));
   }
   .book__front {

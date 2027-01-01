@@ -228,12 +228,13 @@ export function PlotterSheet({
       };
       plotting = requestAnimationFrame(tick);
     };
-    engine?.register(again);
     const laid = still ? null : buildSheet(picture);
     build.current = laid;
 
     const resized = new ResizeObserver(() => {
       plotH = ink.offsetHeight;
+      // Only a sheet that knows its size can plot, so Run again finds it from here.
+      engine?.register(again);
       if (plotting) return;
       show(shown, true);
       haunt();

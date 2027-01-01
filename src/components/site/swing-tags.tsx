@@ -213,7 +213,8 @@ export function SwingTags({
         part.twine.style.transform = `scaleY(${(1 + (tag.drop * 1.04) / string).toFixed(4)})`;
         part.half.style.transform = stageAt(Math.max(0, Math.round(tag.turn * halfTurn(string))));
         part.drop.style.transform = `translateY(${tag.drop.toFixed(2)}px) rotate(${degrees(-tag.lean).toFixed(3)}deg)`;
-        part.turned.style.transform = `rotateY(${round.toFixed(2)}deg)`;
+        part.hung.toggleAttribute("data-3d", tag.turn !== 0);
+        part.turned.style.transform = tag.turn !== 0 ? `rotateY(${round.toFixed(2)}deg)` : "";
         // Turned by hand, it changes sides edge on: Safari shows a face's own layers through its back, mirrored, for a moment.
         const away = Math.cos((round * Math.PI) / 180) < 0;
         part.faces.forEach((face, side) => {
@@ -283,11 +284,10 @@ export function SwingTags({
       build.current = buildTags(row);
       if (near) paint();
     };
-    fit();
-    // The strings are painted a screen or two before the rail is reached.
+    // ResizeObserver fires before first paint after Blink's own layout, avoiding a forced layout during route commits.
     const callOff = ahead(here, "200% 0px", () => {
       near = true;
-      paint();
+      if (laidAt) paint();
     });
     const resized = new ResizeObserver(fit);
     resized.observe(here);

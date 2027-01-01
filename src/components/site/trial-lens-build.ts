@@ -39,8 +39,13 @@ const SWINGS = { from: 0.64, until: 1 };
 const READY = 0.003;
 const seen = (opacity: number) => Math.max(READY, opacity);
 
-const PLACES = 64;
-const sampled = (part: string, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: PLACES + 1 }, (_, k) => ({ at: k / PLACES, ...poseAt(k / PLACES) })) });
+const sampled = (part: string, from: number, until: number, places: number, poseAt: (t: number) => Pose): Track => ({
+  part,
+  keys: Array.from({ length: places + 1 }, (_, k) => {
+    const at = from + ((until - from) * k) / places;
+    return { at, ...poseAt(at) };
+  }),
+});
 const px = (value: number) => `${value.toFixed(2)}px`;
 
 function lensTracks({ unit, along, stop, swing }: Bench): Track[] {
@@ -60,27 +65,37 @@ function lensTracks({ unit, along, stop, swing }: Bench): Track[] {
   // Lying at Before already, it has nowhere to swing: it lands with the page soft under it, and that is whole.
   const swings = stop === "after" ? swing : 0;
   const turning = (t: number) => -swings * (1 - swung(t));
+  const focusTracks: Track[] =
+    stop === "after"
+      ? [
+          sampled("swing", SWINGS.from, SWINGS.until, 32, (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
+          sampled("still", SWINGS.from, SWINGS.until, 32, (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
+          ...BLURS.slice(1).map((_, index) => sampled(`focus-${index + 1}`, SWINGS.from, SWINGS.until, 32, (t) => ({ opacity: seen(shownAt(focusAt(swung(t)), index + 1)) }))),
+        ]
+      : [];
   return [
-    sampled("turn", (t) => {
+    sampled("turn", TURNS.from, TURNS.until, 48, (t) => {
       const { x, y, scale, tilt } = pose(t);
       return { transform: `translate(${px(x)}, ${px(y)}) scale(${scale.toFixed(4)}) rotate3d(${axis}, ${tilt.toFixed(3)}deg)` };
     }),
-    ...ELEMENTS.flatMap(({ part, dark }, index) => [
-      sampled(part, (t) => ({ transform: `translateZ(${px(out(t, index))})` })),
-      sampled(`shade-${part}`, (t) => {
-        const { x, y, scale, lean, lift } = pose(t);
-        const z = out(t, index) * scale;
-        const high = z * Math.cos(lean) + lift * unit * scale + 6;
-        const grown = scale * (1 + high / 2600);
-        const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.06)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.34)})`;
-        return { transform: `${fall} rotate(${along}deg) scale(${(grown * Math.cos(lean)).toFixed(4)}, ${grown.toFixed(4)}) rotate(${-along}deg)`, opacity: seen(dark * (1 - between(t, LANDS - 0.14, LANDS))) };
-      }),
-    ]),
+    ...ELEMENTS.flatMap(({ part, dark }, index) => {
+      const closeFrom = CLOSES.from + CLOSES.apart * index;
+      const closeUntil = closeFrom + CLOSES.takes;
+      return [
+        sampled(part, closeFrom, closeUntil, 32, (t) => ({ transform: `translateZ(${px(out(t, index))})` })),
+        sampled(`shade-${part}`, Math.min(TURNS.from, closeFrom), LANDS, 48, (t) => {
+          const { x, y, scale, lean, lift } = pose(t);
+          const z = out(t, index) * scale;
+          const high = z * Math.cos(lean) + lift * unit * scale + 6;
+          const grown = scale * (1 + high / 2600);
+          const fall = `translate(${px(x + z * Math.sin(lean) * Math.cos(a) + high * 0.06)}, ${px(y + z * Math.sin(lean) * Math.sin(a) + high * 0.34)})`;
+          return { transform: `${fall} rotate(${along}deg) scale(${(grown * Math.cos(lean)).toFixed(4)}, ${grown.toFixed(4)}) rotate(${-along}deg)`, opacity: seen(dark * (1 - between(t, LANDS - 0.14, LANDS))) };
+        }),
+      ];
+    }),
     { part: "lies", keys: [{ at: LANDS - 0.16, opacity: READY }, { at: LANDS, opacity: 1 }] },
     { part: "takes", keys: [{ at: LANDS - 0.2, opacity: READY }, { at: LANDS - 0.02, opacity: 1 }] },
-    sampled("swing", (t) => ({ transform: `rotate(${turning(t).toFixed(2)}deg)` })),
-    sampled("still", (t) => ({ transform: `rotate(${(-turning(t)).toFixed(2)}deg)` })),
-    ...BLURS.slice(1).map((_, index) => sampled(`focus-${index + 1}`, (t) => ({ opacity: stop === "after" ? seen(shownAt(focusAt(swung(t)), index + 1)) : 1 }))),
+    ...focusTracks,
   ];
 }
 

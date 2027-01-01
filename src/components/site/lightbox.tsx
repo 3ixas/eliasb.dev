@@ -138,8 +138,7 @@ export function Lightbox({ description, of, name, shot }: { description: string;
       };
       next();
     };
-    lay();
-    // The page's screenshot is asked for a screen or two before the box is reached.
+    // ResizeObserver fires before first paint after Blink's own layout, avoiding a forced layout during route commits.
     const callOff = ahead(here, "200% 0px", () => {
       const image = new Image();
       image.src = shot;

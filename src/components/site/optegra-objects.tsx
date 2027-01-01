@@ -29,7 +29,7 @@ export function StoryLens() {
   return (
     <div className="story-tl" data-engine="" data-picture="">
       <PlotterDefs />
-      <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} />
+      <TrialLens photo={home.src} described={home.alt} subject={passRecords.optegra.short} name={vitals.title} rates={lensRates} lever={LEVER} glass={GLASS} eager />
     </div>
   );
 }

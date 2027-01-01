@@ -42,14 +42,11 @@
   }
   body .plate__pic--crafted.plate__pic--argus > .turn__front {
     cursor: pointer;
+  }
+  body .plate__pic--crafted.plate__pic--argus[data-open] > .turn__front {
     transform: perspective(2000px) rotateY(calc(var(--rv, 0) * 180deg));
   }
-  /* Flat until it turns: each tag has a depth of its own. */
-  body .plate__pic--crafted.plate__pic--argus:not([data-open]) > .turn__front {
-    transform: none;
-    backface-visibility: visible;
-  }
-  body .plate__pic--crafted.plate__pic--argus > .under {
+  body .plate__pic--crafted.plate__pic--argus[data-open] > .under {
     transform: perspective(2000px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
   /* Pressed, the rail turns the whole picture over; its button is the same press for the keyboard, ringed round the rail. */
@@ -381,6 +378,38 @@
     }
     .sw--front :is(.sw__near, .sw__far, .sw__own, [data-part^="dark"], [data-part^="lit"]) {
       will-change: opacity;
+    }
+  }
+  /* Once hanging face-on (or with reduced motion), an unturned tag needs no 3D scene, hidden reverse layers or standing will-change. */
+  [data-engine][data-built] .sw__hung:not([data-3d]) .sw__drop {
+    perspective: none;
+  }
+  [data-engine][data-built] .sw__hung:not([data-3d]) :is(.sw__spun, .sw__turned) {
+    transform-style: flat;
+  }
+  [data-engine][data-built] .sw__hung:not([data-3d]) .sw__face {
+    backface-visibility: visible;
+  }
+  [data-engine][data-built] .sw__hung:not([data-3d]) :is(.sw__face--back, .sw__edge) {
+    visibility: hidden;
+    transform: none;
+  }
+  [data-engine][data-built] .sw--front :is(.sw__hung, .sw__cast, .sw__cast > div, .sw__cast-turn, .sw__twine > div, .sw__half, .sw__twine, .sw__drop, .sw__spun, .sw__turned, .sw__face > .sw__card, .sw__ink, .sw__stamps, .sw__near, .sw__far, .sw__own, [data-part^="dark"], [data-part^="lit"]) {
+    will-change: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sw__hung:not([data-3d]) .sw__drop {
+      perspective: none;
+    }
+    .sw__hung:not([data-3d]) :is(.sw__spun, .sw__turned) {
+      transform-style: flat;
+    }
+    .sw__hung:not([data-3d]) .sw__face {
+      backface-visibility: visible;
+    }
+    .sw__hung:not([data-3d]) :is(.sw__face--back, .sw__edge) {
+      visibility: hidden;
+      transform: none;
     }
   }
 

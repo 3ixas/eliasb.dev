@@ -47,29 +47,35 @@ export const stageAt = (stage: number) => `translateX(${-stage * WINDOW.wide}px)
 /** Too little to see, and enough that the browser has a layer ready before it is wanted. */
 const READY = 0.003;
 
-const sampled = (part: string, places: number, poseAt: (t: number) => Pose): Track => ({ part, keys: Array.from({ length: places + 1 }, (_, k) => ({ at: k / places, ...poseAt(k / places) })) });
+const sampled = (part: string, from: number, until: number, places: number, poseAt: (t: number) => Pose): Track => ({
+  part,
+  keys: Array.from({ length: places + 1 }, (_, k) => {
+    const at = from + ((until - from) * k) / places;
+    return { at, ...poseAt(at) };
+  }),
+});
 
 function unwinding(): Track[] {
   return SPINS.flatMap(({ wound, from, until }, k): Track[] => {
     const angle = (t: number) => wound * unwound(between(t, from, until));
     const tight = (t: number) => Math.abs(angle(t)) / QUARTER;
-    const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, 90, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
+    const face = (part: string, turned: number, which: "dark" | "lit") => sampled(`${which}-${part}-${k}`, from, until, 48, (t) => ({ opacity: Math.max(READY, lightOn(angle(t) + turned)[which]) }));
     // The strip is stepped, never slid: each place shows one stage of the twist.
     const stages: { at: number; stage: number }[] = [];
-    for (let at = 0; at <= 1; at += 1 / 400) {
+    for (let i = 0; i <= 240; i++) {
+      const at = from + ((until - from) * i) / 240;
       const stage = Math.round(tight(at) * STAGES);
       if (stages.at(-1)?.stage !== stage) stages.push({ at, stage });
     }
     return [
-      sampled(`spin-${k}`, 120, (t) => ({
+      sampled(`spin-${k}`, from, until, 60, (t) => ({
         transform: `translateY(${(-WINDS_UP * tight(t)).toFixed(2)}px) rotateY(${angle(t).toFixed(2)}deg)`,
       })),
       { part: `twist-${k}`, keys: stages.map(({ at, stage }) => ({ at, transform: stageAt(stage), ease: "step-end" })) },
-      sampled(`cast-${k}`, 120, (t) => ({ transform: `scaleX(${castOf(angle(t)).toFixed(3)})` })),
+      sampled(`cast-${k}`, from, until, 60, (t) => ({ transform: `scaleX(${castOf(angle(t)).toFixed(3)})` })),
+      // Tags stay within ±90° during the build, so only the front face's shading tracks change; back shading stays at rest.
       face("front", 0, "dark"),
       face("front", 0, "lit"),
-      face("back", 180, "dark"),
-      face("back", 180, "lit"),
       { part: `rail-${k}`, keys: [{ at: from - 0.04, translate: `${SLIDES * (k + 1)}px 0`, ease: "cubic-bezier(.3,0,.2,1)" }, { at: until - 0.12, translate: "0px 0" }] },
     ];
   }).concat(

@@ -3,14 +3,23 @@ import { whenIdle } from "@/components/parts/when-idle";
 /** How long after the page has loaded it is taken to be settled, in ms: past its first drawing and hydration. */
 const SETTLED_MS = 1200;
 
+let settledPath = "";
 let settled: Promise<void> | null = null;
-/** Once the page has loaded and gone quiet: while the visitor is still at its opening, on nearly every visit. */
-const pageSettled = () =>
-  (settled ??= new Promise<void>((done) => {
+/**
+ * Once the current route has loaded and gone quiet: while the visitor is still at its opening, on nearly every visit.
+ * Scoped per pathname so client navigations and Back do not immediately pre-paint off-screen canvases on the arrival frame.
+ */
+const pageSettled = () => {
+  const path = window.location.pathname;
+  if (settled && settledPath === path) return settled;
+  settledPath = path;
+  settled = new Promise<void>((done) => {
     const wait = () => window.setTimeout(done, SETTLED_MS);
     if (document.readyState === "complete") wait();
     else window.addEventListener("load", wait, { once: true });
-  }));
+  });
+  return settled;
+};
 
 /**
  * Gets something ready before the scroll reaches it: in a quiet moment once the page has settled, or as it comes within

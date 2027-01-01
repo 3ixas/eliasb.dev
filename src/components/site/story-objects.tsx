@@ -23,7 +23,7 @@ export function StorySheet() {
       <div className="story-sheet" data-engine="" data-picture="">
         <PlotterDefs />
         <div className="story-sheet__paper">
-          <PlotterSheet description={workPictures.bnp.simulation.description} still />
+          <PlotterSheet description={workPictures.bnp.simulation.description} still eager />
         </div>
         <div className="story-sheet__again">
           <RunAgain />

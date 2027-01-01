@@ -66,15 +66,14 @@
   }
   body .plate__pic--crafted.plate__pic--flowtime > .turn__front {
     cursor: pointer;
-    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
   }
-  /* Flat until it turns: the timer's own depth is drawn without perspective. */
-  body .plate__pic--crafted.plate__pic--flowtime:not([data-open]) > .turn__front {
-    transform: none;
-    backface-visibility: visible;
+  body .plate__pic--crafted.plate__pic--flowtime[data-open] > .turn__front {
+    transform: perspective(1800px) rotateY(calc(var(--rv, 0) * 180deg));
   }
   body .plate__pic--crafted.plate__pic--flowtime > .under {
     left: calc(var(--back-at) - var(--stand) / 2);
+  }
+  body .plate__pic--crafted.plate__pic--flowtime[data-open] > .under {
     transform: perspective(1800px) rotateY(calc((var(--rv, 0) - 1) * 180deg));
   }
   /* Pressed, the timer itself turns over; its button is the same press for the keyboard, ringed round the timer. */
@@ -275,6 +274,30 @@
   .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice) {
     transform-style: preserve-3d;
   }
+  /* Once flat at rest (or with reduced motion), depth slices and the occluded case back need no 3D compositing or filter passes. */
+  [data-engine][data-built] .wt :is(.wt__cap, .wt__slice, [data-part="back"]) {
+    display: none;
+  }
+  [data-engine][data-built] .wt :is(.wt__turn, .wt__part, .wt__beats) {
+    transform-style: flat;
+  }
+  [data-engine][data-built] .wt .wt__f {
+    transform: none;
+  }
+  [data-engine][data-built] .wt :is(.wt__turn, .wt__part) {
+    will-change: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wt :is(.wt__cap, .wt__slice, [data-part="back"]) {
+      display: none;
+    }
+    .wt :is(.wt__turn, .wt__part, .wt__beats) {
+      transform-style: flat;
+    }
+    .wt .wt__f {
+      transform: none;
+    }
+  }
   /* Drawn once, at their full size, and only moved from then on: never drawn again as the timer steps back or leans. */
   @media (prefers-reduced-motion: no-preference) {
     .wt :is(.wt__turn, .wt__part) {
@@ -357,12 +380,14 @@
     stop-color: light-dark(rgb(255 226 200 / 0.22), rgb(255 222 192 / 0.6));
   }
   /* The back's own shell keeps the shadow it stands on. */
-  .wt__cast {
-    fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
+  .wt__cast-s {
+    stop-color: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
   }
   .wt__contact {
-    fill: light-dark(rgb(26 18 8), #000);
     opacity: 0.55;
+  }
+  .wt__contact-s {
+    stop-color: light-dark(rgb(26 18 8), #000);
   }
   .wt__art {
     position: absolute;

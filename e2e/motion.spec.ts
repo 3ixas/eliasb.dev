@@ -104,15 +104,19 @@ test.describe("Threshold's link rewrites itself", () => {
   });
 });
 
-// Panel to page (#472, quietened in #493): only the clicked employer or project title carries across,
-// in 240 ms (< 300 ms) on --out; the root never fades, screenshots do not travel, and reduced motion
-// or browsers without View Transitions change at once.
+// Panel to page (#472, #493, smooth climb): the old page yields gently while the new page settles in over 280 ms
+// total (< 300 ms) on --out, the header stays anchored without doubling, the clicked employer or project title
+// carries across in 240 ms, input passes through, and reduced motion or browsers without View Transitions change at once.
 test.describe("Panel to page title transitions", () => {
   type GroupFrame = { x: number; y: number; w: number; h: number };
+  type RootAnim = { pseudo: string; duration: number; delay: number; easing: string; name: string };
   type RouteTransitionSample = {
     groups: { pseudo: string; duration: number; easing: string; newObjectFit: string }[];
     animatedPseudos: string[];
-    rootAnimated: boolean;
+    rootAnims: RootAnim[];
+    pageGroupOpacity: string;
+    headerAnimated: boolean;
+    overlayPointerEvents: string;
     start: GroupFrame | null;
     mid: GroupFrame | null;
     end: GroupFrame | null;
@@ -148,7 +152,7 @@ test.describe("Panel to page title transitions", () => {
 
   /**
    * Intercepts the next `document.startViewTransition` call, pauses the shared title group once ready,
-   * seeks to 0%, 25% and 100%, and skips the transition so the spec proves the morph without waiting it out.
+   * seeks to 0%, 25% and 100%, and skips the transition so the spec proves the morph and calm root handoff without waiting it out.
    */
   async function sampleRouteTransition(page: Page, action: () => Promise<unknown>, expectedUrl: RegExp): Promise<RouteTransitionSample> {
     const sample = page.evaluate(
@@ -172,10 +176,29 @@ test.describe("Panel to page title transitions", () => {
                 const animatedPseudos = vtAnims
                   .filter((animation) => (Number(animation.effect!.getComputedTiming().duration) || 0) > 0)
                   .map((animation) => (animation.effect as KeyframeEffect).pseudoElement!);
-                const rootAnimated = animatedPseudos.some((pe) => pe.includes("(root)"));
+                const rootAnims: RootAnim[] = vtAnims
+                  .filter((animation) => {
+                    const pe = (animation.effect as KeyframeEffect).pseudoElement!;
+                    return (pe === "::view-transition-old(route-page)" || pe === "::view-transition-new(route-page)") && (Number(animation.effect!.getComputedTiming().duration) || 0) > 0;
+                  })
+                  .map((animation) => {
+                    const pseudo = (animation.effect as KeyframeEffect).pseudoElement!;
+                    const timing = animation.effect!.getComputedTiming();
+                    const style = getComputedStyle(document.documentElement, pseudo);
+                    return {
+                      pseudo,
+                      duration: Number(timing.duration) || 0,
+                      delay: Number(timing.delay) || 0,
+                      easing: style.animationTimingFunction,
+                      name: (animation as CSSAnimation).animationName ?? "",
+                    };
+                  });
+                const pageGroupOpacity = getComputedStyle(document.documentElement, "::view-transition-group(route-page)").opacity;
+                const headerAnimated = animatedPseudos.some((pe) => pe.includes("(site-header)"));
+                const overlayPointerEvents = getComputedStyle(document.documentElement, "::view-transition").pointerEvents;
                 const groupAnims = vtAnims.filter((animation) => {
                   const pe = (animation.effect as KeyframeEffect).pseudoElement!;
-                  return pe.startsWith("::view-transition-group(") && pe !== "::view-transition-group(root)";
+                  return pe.startsWith("::view-transition-group(") && pe !== "::view-transition-group(root)" && pe !== "::view-transition-group(route-page)" && pe !== "::view-transition-group(site-header)";
                 });
                 const groups = groupAnims.map((animation) => {
                   const pseudo = (animation.effect as KeyframeEffect).pseudoElement!;
@@ -206,7 +229,7 @@ test.describe("Panel to page title transitions", () => {
                 }
 
                 vt.skipTransition();
-                resolve({ groups, animatedPseudos, rootAnimated, start, mid, end });
+                resolve({ groups, animatedPseudos, rootAnims, pageGroupOpacity, headerAnimated, overlayPointerEvents, start, mid, end });
               })
               .catch((error) => {
                 vt.skipTransition();
@@ -225,7 +248,16 @@ test.describe("Panel to page title transitions", () => {
   }
 
   function expectSingleTitleMorph(sample: RouteTransitionSample, expectedName: string, expectedObjectFit: "fill" | "none" = "fill") {
-    expect(sample.rootAnimated).toBe(false);
+    // Calm page handoff: old page yields (140 ms), new page arrives (240 ms after 40 ms = 280 ms total) on --out.
+    expect(sample.overlayPointerEvents).toBe("none");
+    expect(sample.pageGroupOpacity).toBe("1");
+    expect(sample.headerAnimated).toBe(false);
+    const oldRoot = sample.rootAnims.find((a) => a.pseudo === "::view-transition-old(route-page)");
+    const newRoot = sample.rootAnims.find((a) => a.pseudo === "::view-transition-new(route-page)");
+    expect(oldRoot).toMatchObject({ name: "route-leave", duration: 140, delay: 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    expect(newRoot).toMatchObject({ name: "route-arrive", duration: 240, delay: 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    expect(newRoot!.duration + newRoot!.delay).toBeLessThanOrEqual(300);
+
     expect(sample.groups).toHaveLength(1);
     expect(sample.groups[0].pseudo).toBe(`::view-transition-group(${expectedName})`);
     expect(sample.groups[0].duration).toBe(240);
@@ -347,9 +379,24 @@ test.describe("Panel to page title transitions", () => {
     // React 19.3 intentionally flushes synchronous popstate restorations without startViewTransition
     // (avoiding double-animation with native swipe-back gestures); verify browser Back still returns cleanly
     // and restores the homepage's scroll position.
+    await page.evaluate(() => {
+      const seen = new Set<number>();
+      Object.assign(window, { seen, drawn: -1 });
+      document.addEventListener("scroll", () => {
+        seen.add(Math.round(scrollY));
+        requestAnimationFrame(() => {
+          const back = window as unknown as { drawn: number };
+          if (back.drawn < 0) back.drawn = document.querySelector("#threshold .gj--front")?.childElementCount ?? 0;
+        });
+      });
+    });
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate((before) => Math.abs(window.scrollY - before), scrollBefore)).toBeLessThan(120);
+    // It is there at once: gliding down from the top would pass, and build, every object on the way.
+    expect(await page.evaluate(() => (window as unknown as { seen: Set<number> }).seen.size)).toBeLessThan(4);
+    // So is the object standing there: drawn in the frame that puts the page back, not seen arriving after it.
+    expect(await page.evaluate(() => (window as unknown as { drawn: number }).drawn)).toBeGreaterThan(0);
 
     // Also verify browser Back after a NextPanel hop (Joveen -> Optegra -> Back to Joveen).
     await page.goto("/work/joveen");
@@ -393,5 +440,106 @@ test.describe("Panel to page title transitions", () => {
     await expect(page).toHaveURL(/\/things-i-make$/);
     await expect(page.getByRole("heading", { level: 1, name: "Things I make" })).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  /** From Things I make to Threshold, with the page's transition held open part way until something skips it. */
+  async function heldOnTheWay(page: Page) {
+    await page.goto("/things-i-make");
+    await waitForHydration(page, "#threshold .plate__link");
+    await page.evaluate(() => {
+      const start = document.startViewTransition.bind(document);
+      const held = Object.assign(window, { held: false });
+      document.startViewTransition = (arg: Parameters<Document["startViewTransition"]>[0]) => {
+        const transition = start(arg);
+        void transition.ready.then(() => {
+          for (const animation of document.getAnimations())
+            if ((animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition")) animation.pause();
+          held.held = true;
+        });
+        void transition.finished.then(() => (held.held = false));
+        return transition;
+      };
+    });
+    await page.locator("#threshold .plate__link").click();
+    await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
+    await expect.poll(() => isHeld(page)).toBe(true);
+  }
+  const isHeld = (page: Page) => page.evaluate(() => (window as unknown as { held: boolean }).held);
+
+  test("scrolling and clicking another link both work while a route transition is playing", async ({ page, context }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await heldOnTheWay(page);
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    expect(await isHeld(page)).toBe(true);
+
+    await heldOnTheWay(page);
+    const back = (await page.locator(".story-back").first().boundingBox())!;
+    const middle = [back.x + back.width / 2, back.y + back.height / 2] as const;
+    await page.mouse.click(...middle);
+    await expect(page).toHaveURL(/\/things-i-make$/, { timeout: 10000 });
+
+    // With its key held, it opens a tab and this page stays.
+    await heldOnTheWay(page);
+    const opened = context.waitForEvent("page");
+    await page.keyboard.down("ControlOrMeta");
+    await page.mouse.click(...middle);
+    await page.keyboard.up("ControlOrMeta");
+    await expect(await opened).toHaveURL(/\/things-i-make$/);
+    await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
+  });
+
+  test("a back whose code is still coming is turned to once it is drawn, never shown empty", async ({ page }) => {
+    await page.goto("/work/joveen");
+    await waitForHydration(page, "header a[href='/']");
+    // The script that draws the notebook's back waits.
+    let letGo = () => {};
+    const gate = new Promise<void>((open) => (letGo = open));
+    await page.route("**/_next/static/chunks/*.js", async (route) => {
+      const response = await route.fetch();
+      if (/"tj tj--back"/.test(await response.text())) await gate;
+      await route.fulfill({ response });
+    });
+    await page.locator("header a[href='/']").first().click();
+    await expect(page).toHaveURL(/\/$/);
+    const handle = page.locator("#threshold .handle").first();
+    await handle.press("Enter");
+    await expect(page.locator("#threshold .tj--back")).toHaveCount(0);
+    await expect(handle).toHaveAttribute("aria-expanded", "false");
+    letGo();
+    await expect(page.locator("#threshold .tj--back")).toHaveCount(1);
+    await expect(handle).toHaveAttribute("aria-expanded", "true");
+    // Other scripts may still be on their way: a fetch cut off by the test's end fails the whole run.
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+  });
+
+  test("an object still to be drawn after a click through is there for print, and its back for a turn", async ({ page }) => {
+    await page.goto("/things-i-make/threshold");
+    await waitForHydration(page, ".story-back");
+    // Nothing gets a quiet moment or a turn of its own, so whatever appears was asked for.
+    await page.evaluate(() => {
+      window.requestIdleCallback = () => 0;
+      window.IntersectionObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      } as unknown as typeof IntersectionObserver;
+    });
+    await page.locator(".story-back").first().click();
+    await expect(page).toHaveURL(/\/things-i-make$/);
+    const back = page.locator("#threshold .tj--back");
+    const handle = page.locator("#threshold .handle").first();
+    await expect(handle).toBeVisible();
+    await expect(back).toHaveCount(0);
+    await handle.focus();
+    await expect(back).toHaveCount(1);
+
+    await page.goBack();
+    await page.locator("header a[href='/']").first().click();
+    await expect(page).toHaveURL(/\/$/);
+    const jar = page.locator("#threshold .gj--front");
+    await expect(jar).toBeAttached();
+    expect(await jar.evaluate((front) => front.childElementCount)).toBe(0);
+    expect(await page.evaluate(() => (window.dispatchEvent(new Event("beforeprint")), document.querySelector("#threshold .gj--front")!.childElementCount))).toBeGreaterThan(0);
   });
 });

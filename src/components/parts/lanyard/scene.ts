@@ -49,14 +49,10 @@ import { HangingPass, type Look as Laminate } from "./hanging";
 import { FACE_Z, em } from "./models";
 import { STEP, type Vec3 } from "./physics";
 import { createWebbing, strapMaterial } from "./strap";
+import { nextFrames, warmUp } from "./warm-up";
 
 /** The camera's vertical field of view: long, so the cards are not distorted near the edges of the view. */
 const FOV = 20;
-/**
- * A frame that takes longer than this (ms) is drawn on the processor, not a graphics chip. A graphics chip draws the
- * scene in a few ms; CI's headless WebKit, which draws in software and names a GPU, takes about 35 ms at 390 px.
- */
-const SLOW = 25;
 /** How far the canvas draws below its stage: as far as the rails' clip lets a card hang (opening.css, story.css). At the sides it reaches the window's edges. */
 const BLEED = 320;
 /** The card's lower edge in pass.css. */
@@ -138,6 +134,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // six times the frame (37 ms against 6). On a 2x screen the pixels themselves smooth the card's edges, so it is kept
   // for 1x screens, where the canvas has a quarter of the pixels.
   const renderer = new WebGLRenderer({ antialias: window.devicePixelRatio < 2, alpha: true, failIfMajorPerformanceCaveat: true });
+  // Skip synchronous getProgramInfoLog / getShaderInfoLog IPC stalls on every new shader program.
+  renderer.debug.checkShaderErrors = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -168,12 +166,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   ringSvg.append(ringPath);
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(studio(), 0.035).texture;
-  pmrem.dispose();
-  scene.environment = environment;
-  scene.environmentIntensity = LOOK.room * 0.4;
-
+  let environment: ReturnType<PMREMGenerator["fromScene"]>["texture"] | null = null;
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
   // The key stays high to the left, where its highlight keeps off the print. The shadow comes from its own light, which
   // adds none, cast from nearer the viewer, so it sits close under the card on a wall far enough back for it to turn.
@@ -208,8 +201,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // The card's edge (the white core between two films: satin, a touch glossy), the clip's
   // nickel-plated steel, brushed along it, and the darker steel of its rivet, lit more by the room than the card is.
   const edge = new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3 });
-  const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMap: environment, envMapIntensity: LOOK.metalEnv });
-  const rivet = new MeshPhysicalMaterial({ color: 0x55565c, metalness: 1, roughness: 0.4, envMap: environment, envMapIntensity: 1 });
+  const metal = new MeshPhysicalMaterial({ color: 0xb9bcc3, metalness: 1, roughness: 0.24, anisotropy: 0.6, envMapIntensity: LOOK.metalEnv });
+  const rivet = new MeshPhysicalMaterial({ color: 0x55565c, metalness: 1, roughness: 0.4, envMapIntensity: 1 });
   const look: Laminate = {
     holoEnv: LOOK.holoEnv,
     holoFilm: LOOK.holoFilm,
@@ -238,14 +231,38 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     fabric?.map?.dispose();
     fabric?.dispose();
     webbing?.normalMap.dispose();
-    environment.dispose();
+    environment?.dispose();
     renderer.dispose();
     renderer.getContext().getExtension("WEBGL_lose_context")?.loseContext();
   };
 
   try {
-    // Yield after WebGL/PMREM creation so setup splits across frames instead of forming one long main-thread task.
-    await nextFrame();
+    // Split WebGL context creation, PMREM prefiltering, webbing relief and card painting across frames so setup never forms one long task.
+    await nextFrames();
+    if (!isWanted()) {
+      cleanupInit();
+      return undefined;
+    }
+    const pmrem = new PMREMGenerator(renderer);
+    const room = studio();
+    // Kick off studio and cubemap shader compilation and flush to the GPU process so Metal links them off-thread.
+    renderer.compile(room, camera);
+    pmrem.compileCubemapShader();
+    renderer.getContext().flush();
+    await nextFrames(3);
+    if (!isWanted()) {
+      pmrem.dispose();
+      cleanupInit();
+      return undefined;
+    }
+    environment = pmrem.fromScene(room, 0.035).texture;
+    pmrem.dispose();
+    scene.environment = environment;
+    scene.environmentIntensity = LOOK.room * 0.4;
+    metal.envMap = environment;
+    rivet.envMap = environment;
+
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -259,6 +276,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
       fabric.emissiveMap = fabric.map;
       return fabric;
     };
+    await nextFrames();
+    if (!isWanted()) {
+      cleanupInit();
+      return undefined;
+    }
     hanging = await HangingPass.paint(element, { edge, metal, rivet, look, environment, anisotropy, foil: foilImage, fabric: dyed });
     if (!isWanted()) {
       cleanupInit();
@@ -266,7 +288,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     }
     scene.add(...hanging.meshes);
     // Yield before the first shader compile and render so painting the card texture does not chain into GPU upload.
-    await nextFrame();
+    await nextFrames();
     if (!isWanted()) {
       cleanupInit();
       return undefined;
@@ -276,6 +298,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     throw error;
   }
   const pass = hanging;
+  /** True once the scene may be seen: until then it draws only as it warms up, and nothing moves it. */
+  let ready = false;
 
   // Laying out: the stage's pixels map to world units at the card's plane, where its width is 1 (`view.unit` px). Where the
   // stage scrolls sideways (the homepage's rail on a phone), the canvas spans all it scrolls through. `top` is how far
@@ -340,7 +364,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let glint = 0;
   const point = new Vector3();
 
-  function layout(arrive: boolean) {
+  function prepareLayout(arrive: boolean) {
     view = measure();
     const { width, height } = size();
     reach = 0;
@@ -367,7 +391,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const { left, top } = offsetWithin(card, stage);
     const centre = toWorld(left + card.offsetWidth / 2, top + card.offsetHeight / 2);
     // A card already turned over stays turned over when it is laid out again; at first it shows what the flat pass shows.
-    pass.layout(centre, 1, tall / 2 + 0.3, pass.lanyard ? pass.lanyard.facing : facing());
+    pass.layout(centre, 1, tall / 2 + 0.3, ready ? pass.lanyard.facing : facing());
     if (arrive) pass.lanyard.push(ARRIVAL.velocity, ARRIVAL.spin);
     // The pool of light sits behind the card, a little up and to the light's side, never larger than the canvas has room
     // for round the card, so it never meets the canvas's edge.
@@ -375,7 +399,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const across = Math.min(LOOK.poolSize, room);
     pool.scale.set(across, across, 1);
     pool.position.set(centre.x - across * 0.03, centre.y + across * 0.03, pool.position.z);
-    draw();
+  }
+
+  function layout(arrive: boolean) {
+    prepareLayout(arrive);
+    draw(true);
   }
 
   /** Grows the canvas down to the window's foot (`out`), or puts it back, without moving anything in the scene. */
@@ -429,7 +457,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     backdrop.position.set((box.left + box.right) / 2, (top + box.bottom - margin) / 2, -LOOK.wall);
   }
 
-  function draw() {
+  function draw(resetHits = false) {
     pass.draw();
     // The shadow softens and fades as the card swings away from the wall; the clip glints when the cord clicks; the
     // ring and the hit targets follow the card.
@@ -443,7 +471,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     if (!shine) glint = 0;
     renderer.render(scene, camera);
     if (ringOn) traceRing();
-    place();
+    place(resetHits, resetHits);
   }
 
   // A point in world space, in the stage's pixels.
@@ -460,23 +488,45 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const rest = stagePoint(lanyard.home);
     return !lanyard.held && !lanyard.free && Math.hypot(now.x - rest.x, now.y - rest.y) <= 2 && Math.abs(lanyard.turned - lanyard.settlesOn) <= Math.PI / 180;
   };
-  const lay = (element: HTMLElement, a: { x: number; y: number }, b: { x: number; y: number }, wide: number) => {
+  // Base dimensions of each hit target, set on layout so per-frame updates use transform alone and never trigger Layout.
+  const hitBase = hits.map(() => ({ w: 0, h: 0 }));
+  let lastPlaced = { x: NaN, y: NaN, a: NaN };
+  const lay = (index: number, a: { x: number; y: number }, b: { x: number; y: number }, wide: number, reset: boolean) => {
+    const element = hits[index];
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const long = Math.max(1, Math.hypot(dx, dy));
-    element.style.width = `${wide.toFixed(1)}px`;
-    element.style.height = `${long.toFixed(1)}px`;
-    element.style.transform = `translate(${((a.x + b.x) / 2 - wide / 2).toFixed(1)}px, ${((a.y + b.y) / 2 - long / 2).toFixed(1)}px) rotate(${Math.atan2(-dx, dy).toFixed(4)}rad)`;
+    const angle = Math.atan2(-dx, dy);
+    const base = hitBase[index];
+    if (reset || !base.h) {
+      base.w = wide;
+      base.h = long;
+      element.style.width = `${wide.toFixed(1)}px`;
+      element.style.height = `${long.toFixed(1)}px`;
+      element.style.transform = `translate3d(${((a.x + b.x) / 2 - wide / 2).toFixed(1)}px, ${((a.y + b.y) / 2 - long / 2).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
+      return;
+    }
+    const sy = long / base.h;
+    element.style.transform = `translate3d(${((a.x + b.x) / 2 - base.w / 2).toFixed(1)}px, ${((a.y + b.y) / 2 - base.h / 2).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad) scaleY(${sy.toFixed(4)})`;
   };
   /**
    * Lays the hit targets over the card and its plies as drawn, in the stage's pixels: the card's outline (as wide as the
    * card however far it has turned, so a second tap lands mid-turn; as tall and as leaning as drawn), and each ply from
-   * the stage's top edge to the card's slot, the ply's width and LOOK.strapReach either side. Only moved while the scene
-   * draws, so at rest it costs nothing.
+   * the stage's top edge to the card's slot, the ply's width and LOOK.strapReach either side. Skips DOM writes during
+   * small passive sway so WebGL frames never force full-document layerization; exact on layout, drag, focus and settle.
    */
-  function place() {
+  function place(reset = false, force = false) {
     const { top, bottom } = pass.outline();
-    lay(hits[0], stagePoint(top), stagePoint(bottom), view.unit);
+    const topPt = stagePoint(top);
+    const botPt = stagePoint(bottom);
+    const cx = (topPt.x + botPt.x) / 2;
+    const cy = (topPt.y + botPt.y) / 2;
+    const angle = Math.atan2(-(botPt.x - topPt.x), botPt.y - topPt.y);
+    if (!reset && !force && !presses.pressed && !pass.lanyard.free && !ringOn && Math.hypot(cx - lastPlaced.x, cy - lastPlaced.y) < 3 && Math.abs(angle - lastPlaced.a) < 0.03) {
+      return;
+    }
+    lastPlaced = { x: cx, y: cy, a: angle };
+    lay(0, topPt, botPt, view.unit, reset);
     const { lanyard } = pass;
     const slot = stagePoint(lanyard.hook);
     const wide = view.unit * em + 2 * LOOK.strapReach;
@@ -493,7 +543,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
         }
         end = from = next;
       }
-      lay(hits[1 + i], end, slot, wide);
+      lay(1 + i, end, slot, wide, reset);
     });
   }
 
@@ -514,13 +564,14 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let frame = 0;
   let last = 0;
   let owed = 0;
-  let visible = true;
+  const startRect = stage.getBoundingClientRect();
+  let visible = startRect.top < window.innerHeight && startRect.bottom > 0;
   let lift = 0;
   let out = false;
   // A card off its clip is drawn all the way home, even when the stage it hangs in has scrolled away.
   const live = () => visible || pass.lanyard.free;
   const run = () => {
-    if (frame || !live()) return;
+    if (!ready || frame || !live()) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   };
@@ -552,6 +603,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
         draw();
       }
     }
+    if (!moving) place(false, true);
     if (live() && moving) frame = requestAnimationFrame(tick);
   }
 
@@ -658,7 +710,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let scrolled = window.scrollY;
   let draught = 0;
   let brush = { x: 0, y: 0, t: 0 };
-  const settled = () => visible && !presses.pressed;
+  const settled = () => ready && visible && !presses.pressed;
   const breathe = () => {
     draught = 0;
     const dy = window.scrollY - scrolled;
@@ -669,7 +721,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     run();
   };
   const onScroll = () => {
-    if (!draught) draught = requestAnimationFrame(breathe);
+    if (!settled() || draught) return;
+    draught = requestAnimationFrame(breathe);
   };
   const onPointer = (event: PointerEvent) => {
     if (event.pointerType !== "mouse" || !settled()) return;
@@ -690,9 +743,10 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // Off screen the loop stops; a resize lays the pass out again at rest; a theme change reprints the card stock.
   const seen = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) run();
+    if (!visible) return;
+    scrolled = window.scrollY;
+    if (!!glint || !pass.lanyard.asleep || !pass.calm) run();
   });
-  seen.observe(stage);
   // The stage resizing, or the window around it (which moves the stage and so how far the canvas reaches past it), lays
   // the pass out again, and a press on the old layout ends; if a media query hides the stage (`0×0`), dispose it and
   // let `useLanyard` re-arm for when it returns. Observing reports the stage's size once at the start, so only a real
@@ -731,14 +785,14 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let printing = 0;
   const rethemed = async () => {
     shade();
-    draw();
+    if (ready) draw();
     // A newer change outdates any print still being made.
     const run = ++printing;
     if (document.documentElement.hasAttribute("data-theme-changing")) return;
     const shown = await pass.reprint(() => !disposed && run === printing).catch(() => false);
     if (!shown) return;
     shade();
-    draw();
+    if (ready) draw();
   };
   const themed = new MutationObserver(() => void rethemed());
   themed.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-theme-changing"] });
@@ -773,31 +827,33 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   }
 
   shade();
-  stage.append(canvas, ...hits, ringSvg);
-  layout(true);
-  // The first frame compiled the shaders; the next, read back once drawn, says what a frame costs here, and a slow one is
-  // timed again (the faster counts, so one hiccup does not). Drawn on the processor (a software renderer that names itself as a GPU), it
-  // would take the page's time from everything else, so the printed pass stays. Reading one pixel waits for the frame to
-  // finish, as finish() does not everywhere.
-  const gl = renderer.getContext();
-  const timed = () => {
-    const started = performance.now();
-    draw();
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    return performance.now() - started;
-  };
-  const first = timed();
-  const cost = first > SLOW ? Math.min(first, timed()) : first;
+  // Hidden, and with nothing to press, until it is ready; then it fades in over the printed pass.
+  canvas.style.visibility = "hidden";
+  let cost: number | undefined;
+  try {
+    stage.append(canvas, ringSvg);
+    prepareLayout(true);
+    pass.draw();
+    wallBehind();
+    await nextFrames();
+    const others = [pass.clip, pass.plies[0].mesh, backdrop, ...(pool.visible ? [pool] : [])];
+    if (isWanted()) cost = await warmUp({ renderer, scene, camera, card: pass.card, others, draw, isWanted });
+    // The printed pass was turned over meanwhile: the card starts on the face it shows now.
+    if (cost !== undefined && pass.lanyard.facing !== facing()) layout(true);
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  if (cost === undefined) {
+    dispose();
+    return undefined;
+  }
   stage.dataset.lanyardFrame = `${Math.round(cost)} ms`;
-  if (gl.isContextLost()) {
-    dispose();
-    throw new Error("WebGL context lost");
-  }
-  if (cost > SLOW) {
-    dispose();
-    throw new Error(`Too slow to draw (${Math.round(cost)} ms a frame)`);
-  }
+  ready = true;
+  stage.append(...hits);
+  canvas.style.removeProperty("visibility");
   canvas.addEventListener("webglcontextlost", lost);
+  seen.observe(stage);
   resized.observe(stage);
   window.addEventListener("resize", relayout);
   onReady();
@@ -815,11 +871,6 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     },
     dispose,
   };
-}
-
-/** Yields one animation frame so heavy setup stages do not chain into one long task. */
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
 }
 
 /** The element's layout position within the stage, ignoring transforms (the CSS pass is turned by its tilt). */

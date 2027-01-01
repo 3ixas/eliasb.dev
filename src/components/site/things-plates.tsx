@@ -40,9 +40,9 @@ export function ThresholdFrame({ className, id, children }: { className: string;
 }
 
 /** The savings jar in the picture, drawn from `art`. */
-export function ThresholdJar({ newTab }: { newTab: string }) {
+export function ThresholdJar({ newTab, eager }: { newTab: string; eager?: boolean }) {
   const state = useContext(JarContext);
-  return state && <GlassJar jar={state.jar} reading={state.reading} counted={state.counted} put={state.put} newTab={newTab} />;
+  return state && <GlassJar jar={state.jar} reading={state.reading} counted={state.counted} put={state.put} newTab={newTab} eager={eager} />;
 }
 
 /** What the jar answers, and the property type it answers for, beside it in its row. */
@@ -68,7 +68,7 @@ export function ThresholdAnswer() {
  * the third of them stale, until the visitor asks for a price, by New event or by a pull; from then every age counts, and a
  * new price is said once it has printed. Once the whole picture has left the screen it is as it was printed again.
  */
-export function ArgusStream() {
+export function ArgusStream({ eager }: { eager?: boolean } = {}) {
   const box = useRef<HTMLDivElement>(null);
   const tags = useRef<SwingTagsHandle>(null);
   const [asked, setAsked] = useState(false);
@@ -118,7 +118,7 @@ export function ArgusStream() {
 
   return (
     <div ref={box} className="stream">
-      <SwingTags ref={hold} ticks={ticks} next={nextPrice} said={say} asked={() => setAsked(true)} />
+      <SwingTags ref={hold} ticks={ticks} next={nextPrice} said={say} asked={() => setAsked(true)} eager={eager} />
       <div className="stream__src">
         <button type="button" className="key key--field" onClick={newEvent}>
           {argusCopy.newEvent}
@@ -169,7 +169,7 @@ export function FocusTimer() {
     <FocusContext value={{ ...clock, focus: clock.timer.focus, move }}>
       <div className="case-timer" data-engine="" data-picture="">
         <div className="case-timer__stands">
-          <WindUpTimer timer={clock.timer} wind={clock.wind} release={clock.release} grab={clock.grab} />
+          <WindUpTimer timer={clock.timer} wind={clock.wind} release={clock.release} grab={clock.grab} eager />
         </div>
         <FocusAnswer />
         <span className="sr-only" role="status">

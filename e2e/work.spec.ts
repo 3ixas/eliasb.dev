@@ -53,11 +53,46 @@ test.describe("Work", () => {
     }
   });
 
+  test("nothing of an object's lies over its story link, so a tap anywhere on the link is the link's", async ({ page }) => {
+    for (const slug of slugs) {
+      const link = plate(page, slug).locator(".plate__link");
+      await link.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      const taps = () =>
+        link.evaluate((element) => {
+          const { left, top, width, height } = element.getBoundingClientRect();
+          return [0.05, 0.5, 0.95].map((across) => element.contains(document.elementFromPoint(left + width * across, top + height / 2)));
+        });
+      await expect.poll(taps, slug).toEqual([true, true, true]);
+    }
+  });
+
   test("Run again prices a new set and says so once", async ({ page }) => {
     await live(page);
     await again(page).click();
     const { change, spread } = statsOf(simulate(SIM.seed + NEXT_SEED, MOST), MOST);
     await expect(plate(page, "bnp-paribas").getByRole("definition").first()).toHaveText("1,000");
+    await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
+  });
+
+  test("Run again pressed before the sheet is live is run once it is", async ({ page }) => {
+    // An object becomes live in a frame of its own (deferred.tsx), so with the frames held the button is there first.
+    await page.addInitScript(() => {
+      const frame = window.requestAnimationFrame.bind(window);
+      const held: FrameRequestCallback[] = [];
+      window.requestAnimationFrame = (run) => held.push(run);
+      Object.assign(window, {
+        letGo: () => {
+          window.requestAnimationFrame = frame;
+          held.forEach((run) => frame(run));
+        },
+      });
+    });
+    await page.goto("/");
+    await hydrated(again(page));
+    await again(page).evaluate((button: HTMLElement) => button.click());
+    expect(await plate(page, "bnp-paribas").getByRole("slider").evaluate((slider) => Object.keys(slider).some((key) => key.startsWith("__reactProps$")))).toBe(false);
+    await page.evaluate(() => (window as unknown as { letGo: () => void }).letGo());
+    const { change, spread } = statsOf(simulate(SIM.seed + NEXT_SEED, MOST), MOST);
     await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
   });
 

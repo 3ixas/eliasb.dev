@@ -432,6 +432,23 @@ test.describe("The 3D staff pass", () => {
     await page.mouse.up();
   });
 
+  test("turned over while its scene is still getting ready, it hangs on that face", async ({ page }) => {
+    await page.addInitScript(() => {
+      new MutationObserver((_, watch) => {
+        const pass = document.querySelector<HTMLElement>('.lanyard[data-lanyard="loading"]:has(.lanyard__scene) .pass');
+        if (!pass) return;
+        watch.disconnect();
+        pass.click();
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/");
+    await hung(page);
+    await expect(pass(page)).toHaveAttribute("aria-pressed", "true");
+    // The scene says which face it turned to, so the next press shows the front only if the card hung on its back.
+    await pass(page).press("Enter");
+    await expect(pass(page)).toHaveAttribute("aria-pressed", "false");
+  });
+
   test("losing the WebGL context disposes the scene and restores the flat pass, on the face it showed", async ({ page }) => {
     await page.goto("/");
     await hung(page);
