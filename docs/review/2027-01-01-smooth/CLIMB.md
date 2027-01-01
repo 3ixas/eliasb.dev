@@ -73,3 +73,24 @@ Cloud, laptop, 2x slower, main and this build measured one after the other, one 
 | Things I make | 327 → 111 | 348 → 114 |
 
 Before the last changes to Back, BNP Paribas's click read 115 and Threshold's 118, against 361 and 281 at the baseline.
+
+### Rounds 1 to 3 together, on the Mac
+
+Neon, main against `0448f92`, homepage, run in turn on the M1 (laptop: the middle of three runs; phone: one run). Longest task, and lateness in all, in ms:
+
+| | Laptop, 4x slower | Laptop, its own speed | Phone, 4x slower |
+|---|---|---|---|
+| Down | 168 → 142, 2063 → 809 | 79 → 82, 201 → 207 | 153 → 120, 1268 → 824 |
+| Up | 42 → 33, 1564 → 195 | 24 → 20, 41 → 13 | 35 → 23, 454 → 55 |
+| Click through | 310 → 127, 2049 → 739 | 83 → 80, 315 → 236 | 288 → 145, 1339 → 938 |
+| Back | 383 → 151, 1236 → 517 | 95 → 76, 264 → 215 | 324 → 182, 1071 → 598 |
+
+Not better: the way down at the Mac's own speed, which still has one freeze of about 80 ms, and the phone's load (held 14 → 20, longest 145 → 168, one run). Round 4 goes after the first.
+
+### Round 4 (Neon): the last freeze on the way down
+
+With the visitor's own 3D pass at the page's foot taken away, no frame was held at all on the way down at the Mac's own speed; with it, one task ran 74 ms. Setting it up compiled every shader in one go and asked the graphics chip for errors after each, which waits for it; it painted both faces and redid the hologram's maps in one go too. Now each is done once, kept for the next pass, and spread over hidden frames before the pass fades in. Longest task on the way down, development build on the Mac: 73 → 15 ms (the middle of three runs). Lost: a shader that fails to compile no longer says so in the console.
+
+### Review (GPT-6.3 Astra, at `0448f92`)
+
+Seven findings, all fixed: an object still to be drawn is drawn at once for print, and its back at once for a turn, however early; a scarf resized from a phone to a laptop mid-knit keeps its day; a click that cuts a page change short keeps its Command key; the header is pinned only when all of it shows; a click fetches code only for objects on the page; and the test of a click mid-change holds the change open. Left: a print in the moment before an object's code has come shows its empty place.

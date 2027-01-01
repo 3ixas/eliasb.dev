@@ -442,25 +442,80 @@ test.describe("Panel to page title transitions", () => {
     expect(errors).toEqual([]);
   });
 
-  test("scrolling and clicking another link both work while a route transition is playing", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
+  /** From Things I make to Threshold, with the page's transition held open part way until something skips it. */
+  async function heldOnTheWay(page: Page) {
     await page.goto("/things-i-make");
     await waitForHydration(page, "#threshold .plate__link");
+    await page.evaluate(() => {
+      const start = document.startViewTransition.bind(document);
+      const held = Object.assign(window, { held: false });
+      document.startViewTransition = (arg: Parameters<Document["startViewTransition"]>[0]) => {
+        const transition = start(arg);
+        void transition.ready.then(() => {
+          for (const animation of document.getAnimations())
+            if ((animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition")) animation.pause();
+          held.held = true;
+        });
+        void transition.finished.then(() => (held.held = false));
+        return transition;
+      };
+    });
     await page.locator("#threshold .plate__link").click();
     await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
-    await page.waitForTimeout(50);
+    await expect.poll(() => isHeld(page)).toBe(true);
+  }
+  const isHeld = (page: Page) => page.evaluate(() => (window as unknown as { held: boolean }).held);
+
+  test("scrolling and clicking another link both work while a route transition is playing", async ({ page, context }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await heldOnTheWay(page);
     await page.mouse.wheel(0, 200);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    expect(await isHeld(page)).toBe(true);
 
-    // Click another link mid-transition (fresh transition from /things-i-make -> /things-i-make/threshold).
-    await page.goto("/things-i-make");
-    await waitForHydration(page, "#threshold .plate__link");
-    await page.locator("#threshold .plate__link").click();
-    await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
-    await page.waitForTimeout(50);
-    const box = await page.locator(".story-back").first().boundingBox();
-    expect(box).not.toBeNull();
-    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await heldOnTheWay(page);
+    const back = (await page.locator(".story-back").first().boundingBox())!;
+    const middle = [back.x + back.width / 2, back.y + back.height / 2] as const;
+    await page.mouse.click(...middle);
     await expect(page).toHaveURL(/\/things-i-make$/, { timeout: 10000 });
+
+    // With its key held, it opens a tab and this page stays.
+    await heldOnTheWay(page);
+    const opened = context.waitForEvent("page");
+    await page.keyboard.down("ControlOrMeta");
+    await page.mouse.click(...middle);
+    await page.keyboard.up("ControlOrMeta");
+    await expect(await opened).toHaveURL(/\/things-i-make$/);
+    await expect(page).toHaveURL(/\/things-i-make\/threshold$/);
+  });
+
+  test("an object still to be drawn after a click through is there for print, and its back for a turn", async ({ page }) => {
+    await page.goto("/things-i-make/threshold");
+    await waitForHydration(page, ".story-back");
+    // Nothing gets a quiet moment or a turn of its own, so whatever appears was asked for.
+    await page.evaluate(() => {
+      window.requestIdleCallback = () => 0;
+      window.IntersectionObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      } as unknown as typeof IntersectionObserver;
+    });
+    await page.locator(".story-back").first().click();
+    await expect(page).toHaveURL(/\/things-i-make$/);
+    const back = page.locator("#threshold .tj--back");
+    const handle = page.locator("#threshold .handle").first();
+    await expect(handle).toBeVisible();
+    await expect(back).toHaveCount(0);
+    await handle.focus();
+    await expect(back).toHaveCount(1);
+
+    await page.goBack();
+    await page.locator("header a[href='/']").first().click();
+    await expect(page).toHaveURL(/\/$/);
+    const jar = page.locator("#threshold .gj--front");
+    await expect(jar).toBeAttached();
+    expect(await jar.evaluate((front) => front.childElementCount)).toBe(0);
+    expect(await page.evaluate(() => (window.dispatchEvent(new Event("beforeprint")), document.querySelector("#threshold .gj--front")!.childElementCount))).toBeGreaterThan(0);
   });
 });

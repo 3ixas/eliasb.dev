@@ -223,7 +223,7 @@ export function layScarf(year: Year, { row, stage, ground, hit, total, day, swat
     swatchVisible = swatchStyle.visibility !== "hidden" && swatchStyle.display !== "none";
     drawnTo = said = showing = chosen = totalNow = -1;
     monthOpacity.fill("");
-    dayOpacity = "";
+    dayOpacity = day.style.opacity;
     for (const item of words) {
       item.passed = false;
       item.element.removeAttribute("data-passed");

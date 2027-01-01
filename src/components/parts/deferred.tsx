@@ -64,8 +64,9 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let pressed: HTMLElement | null = null;
   const keep = (event: Event) => {
     if (!(event.target instanceof Element)) return;
-    // Objects without a client-nav placeholder render synchronously on browser Back, so warm their chunk before leaving.
-    if (!options && event.target.closest("a[href]")) void fetch();
+    // An object of this page without a client-nav placeholder renders synchronously on browser Back, so its code comes
+    // before the visitor leaves.
+    if (!options && event.target.closest("a[href]") && document.querySelector(at)) void fetch();
     const control = event.target.closest<HTMLElement>("button, [role=switch]");
     if (!control?.closest(at)) return;
     pressed = control;
@@ -175,33 +176,35 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       return stop;
     }, [initial.hydrating]);
 
-    // Client-navigation deferred trigger: mounts after the route commits via `inTurn`, or at once on interaction.
-    useEffect(() => {
+    // Client-navigation deferred trigger: mounts after the route commits via `inTurn`, or at once on interaction. A layout
+    // effect, as React holds the others back until the page's transition has played, and a press or print may come sooner.
+    useLayoutEffect(() => {
       if (mounted || !initial.deferNav) return;
       let alive = true;
       const container = slot.current;
       const here = (options?.hidden ? container?.closest(".plate__pic") : container?.firstElementChild) ?? container?.parentElement;
-      const reveal = (urgent: boolean) => {
+      const reveal = () => {
         stop();
-        void fetch().then(() => {
-          if (!alive) return;
-          if (urgent) startTransition(() => setMounted(true));
-          else inTurn(() => here ?? null, () => alive && startTransition(() => setMounted(true)));
-        });
+        void fetch().then(() => alive && inTurn(() => here ?? null, () => alive && startTransition(() => setMounted(true))));
+      };
+      /** Wanted this moment: drawn before whatever asked for it goes on, if its code has come. */
+      const now = () => {
+        if (shown) flushSync(() => setMounted(true));
+        else void fetch().then(() => alive && setMounted(true));
       };
       if (!here) {
-        reveal(false);
+        reveal();
         return () => {
           alive = false;
         };
       }
       let ahead = false;
       let moved = window.scrollY > 0;
-      const callOff = getReady(here, NEAR, () => reveal(false));
+      const callOff = getReady(here, NEAR, reveal);
       const far = new IntersectionObserver(
         (entries) => {
           ahead = entries.some((entry) => entry.isIntersecting);
-          if (ahead && moved) reveal(false);
+          if (ahead && moved) reveal();
         },
         { rootMargin: AHEAD },
       );
@@ -212,27 +215,27 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         const { top, bottom } = here.getBoundingClientRect();
         if (shown && !options?.hidden && top < innerHeight && bottom > 0) {
           stop();
-          return flushSync(() => setMounted(true));
+          return now();
         }
-        if (ahead) reveal(false);
+        if (ahead) reveal();
       };
       far.observe(here);
       window.addEventListener("scroll", scrolled, { passive: true });
-      const inside = (event: Event) => event.target instanceof Node && here.contains(event.target) && reveal(true);
-      window.addEventListener("focusin", inside, true);
-      window.addEventListener("pointerdown", inside, true);
-      window.addEventListener("click", inside, true);
       function stop() {
         callOff();
         far.disconnect();
         window.removeEventListener("scroll", scrolled);
-        window.removeEventListener("focusin", inside, true);
-        window.removeEventListener("pointerdown", inside, true);
-        window.removeEventListener("click", inside, true);
       }
+      // A press, focus or print may come while it waits its turn, so these are heard until it is drawn.
+      const inside = (event: Event) => event.target instanceof Node && here.contains(event.target) && now();
+      const urgent = ["focusin", "pointerdown", "click"] as const;
+      urgent.forEach((kind) => window.addEventListener(kind, inside, true));
+      window.addEventListener("beforeprint", now);
       return () => {
         alive = false;
         stop();
+        urgent.forEach((kind) => window.removeEventListener(kind, inside, true));
+        window.removeEventListener("beforeprint", now);
       };
     }, [mounted, initial.deferNav]);
 
