@@ -12,8 +12,8 @@ import { caseStudies } from "@/content/stretch/case-studies";
  * word on them is the study's own or its project's; a word they need must be in the prose, or this fails to build.
  */
 
-const beside = (kind: string, object: ReactNode) => (
-  <figure className={`case-obj case-obj--${kind}`} data-picture="">
+const beside = (kind: string, object: ReactNode, { column = false } = {}) => (
+  <figure className={`case-obj case-obj--${kind}`} data-picture="" data-column={column ? "" : undefined}>
     {object}
   </figure>
 );
@@ -32,12 +32,12 @@ const event = own(decisions.points?.[0]?.lead, /^(.*)$/);
 const simulator = own(paragraph, /Two (simulator)s/);
 const services = [simulator, simulator, own(paragraph, /(risk engine)/), own(paragraph, /(dashboard)/)];
 
-export const ThresholdReceipts = () => beside("rc", <Receipts />);
+export const ThresholdReceipts = () => beside("rc", <Receipts />, { column: true });
 /** The link is the save file: a manila folder with a print of Threshold tucked in it, the choices and the link on its label. */
 export function LinkFolder({ children = <ThresholdLink /> }: { children?: ReactNode }) {
   const print = projects.find(({ slug }) => slug === "threshold")?.screenshot;
   return (
-    <figure className="tlink-folder" id="threshold-link">
+    <figure className="tlink-folder" data-column="" id="threshold-link">
       <div className="tlink-folder__leaf">
         {print && (
           <span className="tlink__print" aria-hidden="true">
@@ -49,7 +49,7 @@ export function LinkFolder({ children = <ThresholdLink /> }: { children?: ReactN
     </figure>
   );
 }
-export const ArgusTape = () => beside("tp", <EventTape name={event} />);
+export const ArgusTape = () => beside("tp", <EventTape name={event} />, { column: true });
 export const ArgusBuilt = () => beside("sr", <ServicePlates label={paragraph} names={services} stream={own(paragraph, /to (Kafka)/)} />);
 export const FlowtimeCard = () => beside("tc", <TimeCard />);
-export const FlowtimeStore = () => beside("sx", <CardIndex />);
+export const FlowtimeStore = () => beside("sx", <CardIndex />, { column: true });

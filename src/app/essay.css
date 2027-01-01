@@ -63,8 +63,8 @@
   }
   @media (max-width: 720px) {
     /* An object stands short of its words' edge, with the page showing round it. What is drawn across the column, or is a
-       table already at its smallest print, keeps the whole of it. */
-    .essay__row > figure:not(.price-line, .dv, .dw, .sp, .rl, .fs, .tlink-folder, .case-obj--rc, .case-obj--tp, .case-obj--sx) {
+       table already at its smallest print, keeps the whole of it and says so (`data-column`). */
+    .essay__row > figure:not([data-column]) {
       width: min(88%, 320px);
     }
     .essay__prose .essay__lead {
