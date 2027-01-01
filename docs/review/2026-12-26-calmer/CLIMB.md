@@ -4,7 +4,7 @@ Started 26 December 2026 from `main` at `eaee2bd`. An exploration, on its own br
 
 ## The outcome
 
-Elias, passing on what his father (a creative director) and his wife said, and agreeing with it: the design and the approach are good, but it has gone too far. "A bit too much going on", "too in your face, a bit too big and a bit too chaotic", on both sizes and "especially the phone version".
+Elias, passing on feedback on the live site and agreeing with it: the design and the approach are good, but it has gone too far. "A bit too much going on", "too in your face, a bit too big and a bit too chaotic", on both sizes and "especially the phone version".
 
 - **Keep**: real objects on a calm ground, the staff pass, the type, the colours, the words and every fact. It must still be recognisably this site.
 - **Change**: pull it back until it is calm without being boring.
