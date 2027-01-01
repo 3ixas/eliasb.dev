@@ -90,7 +90,7 @@ test.describe("Work", () => {
     await page.goto("/");
     await hydrated(again(page));
     await again(page).evaluate((button: HTMLElement) => button.click());
-    expect(await loupe(page).evaluate((slider) => Object.keys(slider).some((key) => key.startsWith("__reactProps$")))).toBe(false);
+    expect(await plate(page, "bnp-paribas").getByRole("slider").evaluate((slider) => Object.keys(slider).some((key) => key.startsWith("__reactProps$")))).toBe(false);
     await page.evaluate(() => (window as unknown as { letGo: () => void }).letGo());
     const { change, spread } = statsOf(simulate(SIM.seed + NEXT_SEED, MOST), MOST);
     await expect(plate(page, "bnp-paribas").getByText(simulationCopy.settled("1,000", change, spread), { exact: true })).toHaveCount(1);
