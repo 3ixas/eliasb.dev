@@ -138,6 +138,8 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   // six times the frame (37 ms against 6). On a 2x screen the pixels themselves smooth the card's edges, so it is kept
   // for 1x screens, where the canvas has a quarter of the pixels.
   const renderer = new WebGLRenderer({ antialias: window.devicePixelRatio < 2, alpha: true, failIfMajorPerformanceCaveat: true });
+  // Skip synchronous getProgramInfoLog / getShaderInfoLog IPC stalls on every new shader program.
+  renderer.debug.checkShaderErrors = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -246,7 +248,18 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
       return undefined;
     }
     const pmrem = new PMREMGenerator(renderer);
-    environment = pmrem.fromScene(studio(), 0.035).texture;
+    const room = studio();
+    // Kick off studio and cubemap shader compilation and flush to the GPU process so Metal links them off-thread.
+    renderer.compile(room, camera);
+    pmrem.compileCubemapShader();
+    renderer.getContext().flush();
+    await nextFrames(3);
+    if (!isWanted()) {
+      pmrem.dispose();
+      cleanupInit();
+      return undefined;
+    }
+    environment = pmrem.fromScene(room, 0.035).texture;
     pmrem.dispose();
     scene.environment = environment;
     scene.environmentIntensity = LOOK.room * 0.4;
@@ -353,7 +366,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   let glint = 0;
   const point = new Vector3();
 
-  function layout(arrive: boolean) {
+  function prepareLayout(arrive: boolean) {
     view = measure();
     const { width, height } = size();
     reach = 0;
@@ -388,6 +401,10 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
     const across = Math.min(LOOK.poolSize, room);
     pool.scale.set(across, across, 1);
     pool.position.set(centre.x - across * 0.03, centre.y + across * 0.03, pool.position.z);
+  }
+
+  function layout(arrive: boolean) {
+    prepareLayout(arrive);
     draw(true);
   }
 
@@ -726,13 +743,13 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   window.addEventListener("pointermove", onPointer, { passive: true });
 
   // Off screen the loop stops; a resize lays the pass out again at rest; a theme change reprints the card stock.
+  // Observed only after initial shader warm-up and timing complete so tick() cannot preempt staged compilation.
   const seen = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) return;
     scrolled = window.scrollY;
     if (!!glint || !pass.lanyard.asleep || !pass.calm) run();
   });
-  seen.observe(stage);
   // The stage resizing, or the window around it (which moves the stage and so how far the canvas reaches past it), lays
   // the pass out again, and a press on the old layout ends; if a media query hides the stage (`0×0`), dispose it and
   // let `useLanyard` re-arm for when it returns. Observing reports the stage's size once at the start, so only a real
@@ -813,19 +830,52 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   }
 
   shade();
-  // Keep the canvas hidden across the compile-to-readPixels frame yield so it fades in cleanly on onReady().
+  // Keep the canvas hidden across async shader compilation and the frame-cost check so it fades in cleanly on onReady().
   canvas.style.visibility = "hidden";
   stage.append(canvas, ...hits, ringSvg);
-  layout(true);
+  prepareLayout(true);
+  pass.draw();
+  wallBehind();
   await nextFrame();
   if (!isWanted()) {
     dispose();
     return undefined;
   }
-  // The first frame compiled the shaders; the next, read back once drawn, says what a frame costs here, and a slow one is
-  // timed again (the faster counts, so one hiccup does not). Drawn on the processor (a software renderer that names itself as a GPU), it
-  // would take the page's time from everything else, so the printed pass stays. Reading one pixel waits for the frame to
-  // finish, as finish() does not everywhere.
+  // Compile each material group on its own frame, flush so Metal links them off-thread, then split the first uniform
+  // reflection + texture upload pass from the VSM shadow-map pass so no single frame stalls past budget.
+  const holoMesh = pass.card.children[0];
+  if (holoMesh) holoMesh.visible = false;
+  const parts = [pass.card, ...(holoMesh ? [holoMesh] : []), pass.clip, pass.plies[0].mesh, backdrop, ...(pool.visible ? [pool] : [])];
+  for (const part of parts) {
+    if (part === holoMesh) holoMesh.visible = true;
+    renderer.compile(part, camera, scene);
+    renderer.getContext().flush();
+    await nextFrame();
+    if (!isWanted()) {
+      dispose();
+      return undefined;
+    }
+  }
+  // Warm scene materials' uniform reflection and textures without running VSM shadow shaders in the same frame.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.render(scene, camera);
+  await nextFrame();
+  if (!isWanted()) {
+    dispose();
+    return undefined;
+  }
+  renderer.shadowMap.autoUpdate = true;
+  renderer.shadowMap.needsUpdate = true;
+  draw(true);
+  await nextFrames(3);
+  if (!isWanted()) {
+    dispose();
+    return undefined;
+  }
+  // The shaders and VSM shadow map are now compiled; the next frame, read back once drawn, says what a steady frame
+  // costs here, and a slow one is timed again (the faster counts, so one hiccup does not). Drawn on the processor (a
+  // software renderer that names itself as a GPU), it would take the page's time from everything else, so the printed
+  // pass stays. Reading one pixel waits for the frame to finish, as finish() does not everywhere.
   const gl = renderer.getContext();
   const timed = () => {
     const started = performance.now();
@@ -846,6 +896,7 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
   }
   canvas.style.removeProperty("visibility");
   canvas.addEventListener("webglcontextlost", lost);
+  seen.observe(stage);
   resized.observe(stage);
   window.addEventListener("resize", relayout);
   onReady();
@@ -868,6 +919,11 @@ export async function mountLanyard({ stage, pass: element, textures, facing, isW
 /** Yields one animation frame so heavy setup stages do not chain into one long task. */
 function nextFrame(): Promise<void> {
   return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+/** Yields `count` animation frames so background GPU shader linking and command buffers settle off the main thread. */
+async function nextFrames(count: number): Promise<void> {
+  for (let i = 0; i < count; i++) await nextFrame();
 }
 
 /** The element's layout position within the stage, ignoring transforms (the CSS pass is turned by its tilt). */
