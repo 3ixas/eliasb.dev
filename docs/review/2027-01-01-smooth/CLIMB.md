@@ -117,3 +117,32 @@ Five findings, all fixed: a pass turned over while its scene gets ready hangs on
 ### Third review (GPT-6.3 Astra, at `8b1df51`)
 
 Two small findings, both fixed: the last change of face is inside the clean-up too, and a click made again keeps the marks of a press. CI's WebKit found one more: "Run again" pressed before BNP Paribas's sheet had woken was lost (6 of 12 runs there; 0 of 12 on `main`, which has the same gap but rarely met it). The press is now kept and run. The times above were not taken again after these fixes.
+
+### Closing review (GPT-6.3 Astra, at `8059b92`)
+
+Nothing blocking. One optional finding, fixed: a test now looks at BNP Paribas's own slider.
+
+### Round 5 (Neon): what reaches the screen on the way down
+
+Elias, on his Mac in the Aside browser: a little better, still "quite a bit of stutter" scrolling down. The rounds before timed the page's own thread at 1x; this one counts presented frames at the Mac's real 2x. Method and raw table: `round-5/`.
+
+- **Kept: 3D only while it is used.** The objects stood in 3D, with their own layers, long after they were built (about 330 layers, 540 MB). Now they are flat until they turn and let their layers go once built.
+- **Dropped: waiting for the scroll to rest** before drawing an object or setting up the 3D pass. It bunched the work up: on a slowed Mac, frames with a part not yet drawn went 30 → 44.
+- **Kept: fewer blurs.** The timer's blurs are gradients, and the lightbox's brushed metal is two small images (8 KB, fetched when near). The timer's highlights have a slightly crisper edge, seen only when enlarged.
+- **Dropped: fewer depth slices** on the timer and the trial lens while they build (105 → 42 and 29 → 16). Less graphics work, but no fewer unfinished frames.
+
+The middle of three alternating runs, 1200 px/s down, laptop at its own speed:
+
+| | 3D only while used, 60 Hz | Fewer blurs, 30 Hz |
+|---|---|---|
+| Frames with a part not yet drawn | 46 → 35 | 22 → 22 |
+| Graphics time, ms | 124 → 105 | 72 → 66 |
+| Drawing passes per frame | 3.7 → 3.5 | 3.5 → 2.6 |
+
+The two columns can't be compared with each other: the browser fell to 30 Hz between them, as the Mac's battery passed 20%. That fits Chromium's Energy Saver; low power mode was off and nothing was hot. It was seen in the test browser, not in Aside.
+
+What is left: every remaining unfinished frame comes as the trial lens or the timer enters the screen while it builds. They need their 3D for that, so the cure would change the approved movement. None of this was timed in Aside itself, and WebKit still stutters on the way down, on `main` and here alike.
+
+### Fourth review (GPT-6.3 Astra, at `0b0db05`)
+
+Two findings, both fixed: the timer's shadow mixed light and dark as numbers, which `light-dark()` doesn't take; and the front no longer carries gradients only the back uses.

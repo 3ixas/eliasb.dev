@@ -57,24 +57,6 @@ export function ShellDefs({ id }: { id: string }) {
         <stop offset=".72" stopColor="#8f6a24" />
         <stop offset="1" stopColor="#4e360d" />
       </linearGradient>
-      <radialGradient id={`${id}-cast-g`} cx="50%" cy="50%" r="50%">
-        <stop className="wt__cast-s" offset="0" stopOpacity="1" />
-        <stop className="wt__cast-s" offset=".46" stopOpacity=".95" />
-        <stop className="wt__cast-s" offset=".64" stopOpacity=".74" />
-        <stop className="wt__cast-s" offset=".78" stopOpacity=".42" />
-        <stop className="wt__cast-s" offset=".9" stopOpacity=".14" />
-        <stop className="wt__cast-s" offset="1" stopOpacity="0" />
-      </radialGradient>
-      <radialGradient id={`${id}-contact-g`} cx="50%" cy="50%" r="50%">
-        <stop className="wt__contact-s" offset="0" stopOpacity="1" />
-        <stop className="wt__contact-s" offset=".55" stopOpacity=".92" />
-        <stop className="wt__contact-s" offset=".76" stopOpacity=".56" />
-        <stop className="wt__contact-s" offset=".9" stopOpacity=".18" />
-        <stop className="wt__contact-s" offset="1" stopOpacity="0" />
-      </radialGradient>
-      <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="1.1" />
-      </filter>
     </defs>
   );
 }
@@ -144,6 +126,24 @@ function PlateArt() {
           <stop offset=".5" stopColor="#000" stopOpacity=".05" />
           <stop offset="1" stopColor="#fff" stopOpacity=".2" />
         </radialGradient>
+        <radialGradient id="wb-cast-g" cx="50%" cy="50%" r="50%">
+          <stop className="wt__cast-s" offset="0" stopOpacity="1" />
+          <stop className="wt__cast-s" offset=".46" stopOpacity=".95" />
+          <stop className="wt__cast-s" offset=".64" stopOpacity=".74" />
+          <stop className="wt__cast-s" offset=".78" stopOpacity=".42" />
+          <stop className="wt__cast-s" offset=".9" stopOpacity=".14" />
+          <stop className="wt__cast-s" offset="1" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="wb-contact-g" cx="50%" cy="50%" r="50%">
+          <stop className="wt__contact-s" offset="0" stopOpacity="1" />
+          <stop className="wt__contact-s" offset=".55" stopOpacity=".92" />
+          <stop className="wt__contact-s" offset=".76" stopOpacity=".56" />
+          <stop className="wt__contact-s" offset=".9" stopOpacity=".18" />
+          <stop className="wt__contact-s" offset="1" stopOpacity="0" />
+        </radialGradient>
+        <filter id="wb-soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.1" />
+        </filter>
       </defs>
       <Shell id="wb" />
       <circle cx="1" cy="2" r="157" fill="#000" opacity=".6" filter="url(#wb-soft)" />
