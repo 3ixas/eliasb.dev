@@ -138,9 +138,6 @@
     .next-panel__name {
       font-size: 24px;
     }
-    .story-open__title[data-long] {
-      font-size: var(--type-heading);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -343,9 +343,9 @@
     width: min(100%, 290px);
   }
 }
-/* The narrowest phones have no width to spare: an object's back needs all it can have. */
+/* The narrowest phones have no width to spare: the backs of these two need more of it. */
 @media (max-width: 360px) {
-  [data-home] .gallery .plate:not(.plate--e) .plate__pic {
+  [data-home] .gallery :is(.plate--a, .plate--b) .plate__pic {
     width: 88%;
   }
 }

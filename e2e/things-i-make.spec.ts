@@ -91,6 +91,13 @@ test.describe("Things I make", () => {
     expect(hanging.some(({ symbol }) => named!.includes(symbol))).toBe(true);
   });
 
+  test("a phone hangs two tags in the archive too, and all three in the case study", async ({ page }) => {
+    for (const [route, phone] of [["/things-i-make", 2], ["/things-i-make/argus-risk", 3]] as const) {
+      await page.goto(route);
+      await expect(page.getByRole("listitem").filter({ hasText: /From[\s\S]*Age[\s\S]*Illustrative/ })).toHaveCount(isPhone(page) ? phone : argusPositions.length);
+    }
+  });
+
   test("Flowtime's break follows the focus, from the slider and from the dial", async ({ page }) => {
     await live(page);
     const says = (focus: number) => expect(plate(page, "flowtime")).toContainText(new RegExp(`${flowtimeBreakCopy.slider}\\s*${focus} min\\s*Break\\s*${breakMinutes(focus)} min`));

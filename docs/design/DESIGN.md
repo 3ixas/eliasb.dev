@@ -177,7 +177,7 @@ At the top of the page, and it scrolls away with it. The name in Newsreader 500 
 | Control | Spec |
 |---|---|
 | Button | One button everywhere (`shared.css`): 44 px tall, 12 px corners, 18 px side padding, Instrument Sans 16 px / 500 (15 px on a phone), a 1 px edge. A changing label (Copy → Copied) keeps the longer word's width, with zero shift |
-| Link that leads on | The way back, "The … story", "Everything I've built": Instrument Sans 16 px / 500 with one stroke of a pen under it |
+| Link that leads on | The way back, "The … story", "Everything I've built": Instrument Sans 16 px / 500 (15 px on a phone) with one stroke of a pen under it |
 | Row | Things I make's other projects: picture, name, line and arrow. The picture opens large; the rest of the row is its link |
 | Choice | A row of words, the chosen one with a stroke of its subject's colour under it; "How long you focused" is a slider |
 | Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
