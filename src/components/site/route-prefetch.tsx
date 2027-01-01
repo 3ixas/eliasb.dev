@@ -54,15 +54,59 @@ export function RoutePrefetch() {
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
       if (link) warm(link.href);
     };
+    // Let a second click or tap interrupt an in-flight route transition immediately: per CSS View Transitions, a
+    // captured root skips hit-testing its children until the transition finishes, so skip on pointerdown and forward
+    // the resulting click to the control under the pointer if the browser still targeted <html>.
+    let skippedAt: { x: number; y: number } | null = null;
+    const onPointerDown = (event: PointerEvent) => {
+      const vt = (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition;
+      if (!vt || document.documentElement.hasAttribute("data-zoom-transition")) return;
+      vt.skipTransition();
+      skippedAt = { x: event.clientX, y: event.clientY };
+    };
+    const onInterruptedClick = (event: MouseEvent) => {
+      const at = skippedAt;
+      skippedAt = null;
+      if (!at || !event.isTrusted || event.target !== document.documentElement) return;
+      if (Math.hypot(event.clientX - at.x, event.clientY - at.y) > 12) return;
+      const control = document
+        .elementFromPoint(event.clientX, event.clientY)
+        ?.closest<HTMLElement>("a[href], button, input, select, summary, [role=button], [role=switch]");
+      control?.click();
+    };
     document.addEventListener("pointerover", onIntent, { passive: true });
     document.addEventListener("focusin", onIntent, { passive: true });
     document.addEventListener("touchstart", onIntent, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("click", onInterruptedClick, true);
     return () => {
       document.removeEventListener("pointerover", onIntent);
       document.removeEventListener("focusin", onIntent);
       document.removeEventListener("touchstart", onIntent);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("click", onInterruptedClick, true);
     };
   }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const header = document.querySelector(".site-header");
+    if (!header) {
+      delete root.dataset.headerPinned;
+      return;
+    }
+    // Pin the header across a route transition only while it is fully in view, so a scrolled page's click does not
+    // stamp the incoming header over the leaving page's text on frame 0.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) root.dataset.headerPinned = "";
+        else delete root.dataset.headerPinned;
+      },
+      { threshold: 1 },
+    );
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".plate__link, .next-panel, .story-back, .things__all")];

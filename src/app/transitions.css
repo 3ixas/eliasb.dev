@@ -16,7 +16,7 @@
     pointer-events: none;
   }
 
-  :root:not([data-zoom-transition])::view-transition-group(root) {
+  :root:not([data-zoom-transition])::view-transition-group(route-page) {
     animation: none;
     z-index: 1;
   }
@@ -34,15 +34,19 @@
 
   @media (prefers-reduced-motion: no-preference) {
     /*
-     * React 19's <ViewTransition> writes inline `view-transition-name: none` on :root inside startViewTransition so
-     * only named boundaries morph; keeping `root` lets the viewport hand off calmly while the header stays put.
+     * React 19's <ViewTransition> sets inline `view-transition-name: none` on :root and hides
+     * ::view-transition-group(root) with a WAAPI opacity:0 animation. Naming the viewport snapshot `route-page`
+     * keeps it viewport-sized while letting the whole page hand off calmly beneath the anchored header and title.
      */
     :root:not([data-zoom-transition]) {
-      view-transition-name: root !important;
+      view-transition-name: route-page !important;
     }
 
-    /* Anchor the header so it stays put with no double image while the page beneath it yields and arrives. */
-    :root:not([data-zoom-transition]) .site-header {
+    /*
+     * Anchor the header when it is already on screen so it stays put with no double image while the page beneath it
+     * yields and arrives; when scrolled past, let the incoming header arrive cleanly with the new page instead.
+     */
+    :root[data-header-pinned]:not([data-zoom-transition]) .site-header {
       view-transition-name: site-header;
     }
 
@@ -60,12 +64,12 @@
     }
 
     /* Calm page handoff: old page gives way quickly, new page settles in over 280 ms total on --out, with no flash. */
-    :root:not([data-zoom-transition])::view-transition-old(root) {
+    :root:not([data-zoom-transition])::view-transition-old(route-page) {
       mix-blend-mode: normal;
       animation: route-leave 140ms var(--out) both;
     }
 
-    :root:not([data-zoom-transition])::view-transition-new(root) {
+    :root:not([data-zoom-transition])::view-transition-new(route-page) {
       mix-blend-mode: normal;
       animation: route-arrive 240ms var(--out) 40ms both;
     }
