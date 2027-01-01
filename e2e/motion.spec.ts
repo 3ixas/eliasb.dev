@@ -509,6 +509,8 @@ test.describe("Panel to page title transitions", () => {
     letGo();
     await expect(page.locator("#threshold .tj--back")).toHaveCount(1);
     await expect(handle).toHaveAttribute("aria-expanded", "true");
+    // Other scripts may still be on their way: a fetch cut off by the test's end fails the whole run.
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   });
 
   test("an object still to be drawn after a click through is there for print, and its back for a turn", async ({ page }) => {
