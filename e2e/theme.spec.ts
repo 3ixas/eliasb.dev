@@ -153,6 +153,10 @@ test.describe("Lights and theme", () => {
     // Pressed appears once the Eclipse has hydrated and is watching the device's setting.
     await expect(eclipse(page)).toHaveAttribute("aria-pressed", /true|false/);
     expect(await registered()).toEqual([]);
+    // Nor does a change with reduced motion, which has no crossfade to register it for.
+    await eclipse(page).click();
+    expect(await registered()).toEqual([]);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await eclipse(page).click();
     expect(await registered()).toContain("--page");
   });

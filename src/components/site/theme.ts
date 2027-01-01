@@ -67,7 +67,7 @@ export function systemTheme(): Theme {
 let changeTimer: number | undefined;
 let paletteRegistered = false;
 
-/** Registered as the first change begins, never at load: registering a property restyles every element on the page, which
+/** Registered as the first crossfade begins, never at load: registering a property restyles every element on the page, which
  * held a phone's main thread for a tenth of a second or more just as the page became usable. Not in the stylesheet either:
  * WebKit can briefly inherit stale colours when @property and the pre-paint preference script both run while the
  * document is parsing. */
@@ -87,7 +87,6 @@ function registerPalette() {
 
 /** Marks the room as changing, so the stylesheet crossfades it. */
 function markRoomChanging() {
-  registerPalette();
   const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.clearTimeout(changeTimer);
@@ -95,6 +94,7 @@ function markRoomChanging() {
     delete root.dataset.themeChanging;
     return;
   }
+  registerPalette();
   root.dataset.themeChanging = "";
   changeTimer = window.setTimeout(() => delete root.dataset.themeChanging, ROOM_CHANGE_MS + 100);
 }
