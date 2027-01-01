@@ -318,12 +318,12 @@ export function useStrand(timeline: RefObject<HTMLDivElement | null>, layout: st
     window.addEventListener("resize", queue);
     narrow.addEventListener("change", shape);
     reduced.addEventListener("change", settle);
+    // ResizeObserver fires its initial callback before first paint, avoiding a forced layout during route commits.
     const observer = new ResizeObserver(shape);
     observer.observe(tl);
     years.forEach(({ tag }) => observer.observe(tag));
     let alive = true;
     void document.fonts?.ready.then(() => alive && shape());
-    shape();
 
     // On arrival the ink runs down from the pin to where the reading is.
     let frame = 0;

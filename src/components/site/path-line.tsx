@@ -31,7 +31,7 @@ function Drawing() {
     const marks = [...element.querySelectorAll<HTMLElement>(".line__mark")];
     const now = monthOf(Date.now());
     const tracks = layTracks(pathLines, now);
-    let inks: Inks;
+    let inks: Inks | null = null;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let drawn = reduced.matches ? 1 : 0;
     let frame = 0;
@@ -46,13 +46,16 @@ function Drawing() {
       canvas.style.color = "";
     };
     const paint = () => {
+      if (!inks) readInks();
       const shot = shotAt({ width: canvas.clientWidth, height: canvas.clientHeight }, now, now * ease(0, 1, drawn));
-      drawPath(pen, shot, tracks, inks);
+      drawPath(pen, shot, tracks, inks!);
       const starts = marks.map((_, k) => shot.place(copy.marks[k].at, placeOf(pathLines[k ? 1 : 0], copy.marks[k].at)));
+      // Batch label width reads before writing transforms so paint() never forces interleaved layouts.
+      const widths = marks.map((mark) => mark.offsetWidth);
       marks.forEach((mark, k) => {
         const from = starts[k];
         const next = starts[k + 1]?.x ?? shot.W;
-        const x = Math.min(from.x, next - mark.offsetWidth - 8);
+        const x = Math.min(from.x, next - widths[k] - 8);
         const lift = LIFTS[k][shot.tall ? 0 : 1];
         mark.style.transform = `translate(${x.toFixed(1)}px, ${(from.y - lift - 20).toFixed(1)}px)`;
         mark.style.setProperty("--stem-at", `${(from.x - x).toFixed(1)}px`);
@@ -80,8 +83,7 @@ function Drawing() {
       if (time < relitUntil) requestAnimationFrame(relight);
     };
 
-    readInks();
-    fit();
+    // ResizeObserver fires before first paint after Blink's own layout, avoiding six forced style recalcs on mount.
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;

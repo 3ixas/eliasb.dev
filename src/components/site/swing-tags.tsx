@@ -283,11 +283,10 @@ export function SwingTags({
       build.current = buildTags(row);
       if (near) paint();
     };
-    fit();
-    // The strings are painted a screen or two before the rail is reached.
+    // ResizeObserver fires before first paint after Blink's own layout, avoiding a forced layout during route commits.
     const callOff = ahead(here, "200% 0px", () => {
       near = true;
-      paint();
+      if (laidAt) paint();
     });
     const resized = new ResizeObserver(fit);
     resized.observe(here);

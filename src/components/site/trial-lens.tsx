@@ -218,8 +218,7 @@ export function TrialLens({
       };
       next();
     };
-    fit();
-    // The page's screenshot is asked for a screen or two before the print is reached.
+    // ResizeObserver fires before first paint after Blink's own layout, avoiding a forced layout during route commits.
     const callOff = ahead(here, "250% 0px", () => {
       const asked = new Image();
       asked.src = photo;

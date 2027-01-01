@@ -54,6 +54,24 @@ type Follower = { /** Reads the page and says whether there is still somewhere t
 const following = new Set<Follower>();
 let ticking = 0;
 let ticked = 0;
+
+/** Queued initial mount measurements, flushed in one read-then-write frame so navigation commits never force layout. */
+type Boot = { read: (viewport: { high: number; scrollY: number; scrollHeight: number }) => void; write: () => void };
+const booting = new Set<Boot>();
+let bootFrame = 0;
+function flushBoot() {
+  bootFrame = 0;
+  const all = [...booting];
+  booting.clear();
+  if (!all.length) return;
+  const viewport = { high: window.innerHeight, scrollY: window.scrollY, scrollHeight: document.documentElement.scrollHeight };
+  all.forEach((item) => item.read(viewport));
+  all.forEach((item) => item.write());
+}
+function queueBoot(item: Boot) {
+  booting.add(item);
+  bootFrame ||= requestAnimationFrame(flushBoot);
+}
 /** One frame for every object that is on its way: all read first, then all moved, so the page is laid out once. */
 function tick(now: number) {
   const seconds = ticked ? Math.min(0.034, (now - ticked) / 1000) : 1 / 60;
@@ -104,8 +122,8 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
   let whole = row.hasAttribute("data-built");
 
   // Every animation laid is stepped on every frame, wherever its object is, so only an object near the window has any.
-  const box = row.getBoundingClientRect();
-  let near = box.top < window.innerHeight * (1 + NEAR) && box.bottom > -window.innerHeight * NEAR;
+  // Initial geometry is read in the shared boot frame rather than synchronously on mount, avoiding forced layout during route commits.
+  let near = false;
 
   /** Where the scroll has the build now; says whether any of it can be seen. */
   const look = () => {
@@ -242,6 +260,7 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     { rootMargin: `${NEAR * 100}% 0px` },
   );
   const unlisten = () => {
+    booting.delete(boot);
     nearing.disconnect();
     reduced.removeEventListener("change", onReduced);
     row.removeEventListener("focusin", onFocusIn);
@@ -257,22 +276,36 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     lay();
   };
 
-  nearing.observe(row);
-  reduced.addEventListener("change", onReduced);
-  row.addEventListener("focusin", onFocusIn);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  // On paper everything is whole.
-  window.addEventListener("beforeprint", settle);
-  measure();
-  look();
-  // Built before, at another size; or seen already, and not to be taken apart under the reader's eyes.
-  if (whole || (asked > 0 && !exact && !reduced.matches)) settle();
-  resized.observe(row);
-  onFocusIn();
+  let bootSettle = false;
+  const boot: Boot = {
+    read: ({ high, scrollY, scrollHeight }) => {
+      const rect = row.getBoundingClientRect();
+      near = rect.top < high * (1 + NEAR) && rect.bottom > -high * NEAR;
+      at = range();
+      const most = high - rect.top + (scrollHeight - high - scrollY) - at.start;
+      at.length = Math.max(1, Math.min(at.length, most));
+      asked = Math.max(asked, Math.min(1, Math.max(0, (high - rect.top - at.start) / at.length)));
+      bootSettle = whole || (asked > 0 && !exact && !reduced.matches);
+    },
+    write: () => {
+      if (whole && !bootSettle) return;
+      nearing.observe(row);
+      reduced.addEventListener("change", onReduced);
+      row.addEventListener("focusin", onFocusIn);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      // On paper everything is whole.
+      window.addEventListener("beforeprint", settle);
+      if (bootSettle) settle();
+      resized.observe(row);
+      onFocusIn();
+    },
+  };
+  queueBoot(boot);
 
   return {
     finish,
     stop: () => {
+      booting.delete(boot);
       resized.disconnect();
       unlisten();
       clear();
