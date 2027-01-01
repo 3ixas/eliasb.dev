@@ -43,15 +43,6 @@ export function LightboxDefs() {
             <stop key={offset} offset={offset} stopColor={colour} />
           ))}
         </linearGradient>
-        {/* Brushed along its length: fine streaks, light and dark. */}
-        <filter id="lb-brush" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency=".006 1.1" numOctaves="3" seed="4" />
-          <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .11  0 0 0 0 .13  0 0 0 -2.4 1.36" />
-        </filter>
-        <filter id="lb-brush-up" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.1 .006" numOctaves="3" seed="9" />
-          <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .11  0 0 0 0 .13  0 0 0 -2.4 1.36" />
-        </filter>
       </defs>
     </svg>
   );
@@ -66,9 +57,14 @@ export function LightboxFrame() {
       <i className="lb__side" />
       {(["top", "left", "right", "foot"] as const).map((rail) => (
         <i key={rail} className={`lb__rail lb__rail--${rail}`}>
-          <svg width="100%" height="100%" aria-hidden="true" focusable="false">
-            <rect width="100%" height="100%" filter={`url(#lb-brush${rail === "left" || rail === "right" ? "-up" : ""})`} />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Static 3.7 KB brushed-metal grain baked from feTurbulence to avoid four GPU filter passes. */}
+          <img
+            className="lb__grain"
+            src={`/textures/lb-brush${rail === "left" || rail === "right" ? "-up" : ""}.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </i>
       ))}
       <i className="lb__bevel" />

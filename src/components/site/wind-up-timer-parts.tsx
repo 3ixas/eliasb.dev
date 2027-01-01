@@ -57,12 +57,21 @@ export function ShellDefs({ id }: { id: string }) {
         <stop offset=".72" stopColor="#8f6a24" />
         <stop offset="1" stopColor="#4e360d" />
       </linearGradient>
-      <filter id={`${id}-near`} x="-30%" y="-150%" width="160%" height="400%">
-        <feGaussianBlur stdDeviation="3.2" />
-      </filter>
-      <filter id={`${id}-far`} x="-30%" y="-250%" width="160%" height="600%">
-        <feGaussianBlur stdDeviation="10" />
-      </filter>
+      <radialGradient id={`${id}-cast-g`} cx="50%" cy="50%" r="50%">
+        <stop className="wt__cast-s" offset="0" stopOpacity="1" />
+        <stop className="wt__cast-s" offset=".46" stopOpacity=".95" />
+        <stop className="wt__cast-s" offset=".64" stopOpacity=".74" />
+        <stop className="wt__cast-s" offset=".78" stopOpacity=".42" />
+        <stop className="wt__cast-s" offset=".9" stopOpacity=".14" />
+        <stop className="wt__cast-s" offset="1" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={`${id}-contact-g`} cx="50%" cy="50%" r="50%">
+        <stop className="wt__contact-s" offset="0" stopOpacity="1" />
+        <stop className="wt__contact-s" offset=".55" stopOpacity=".92" />
+        <stop className="wt__contact-s" offset=".76" stopOpacity=".56" />
+        <stop className="wt__contact-s" offset=".9" stopOpacity=".18" />
+        <stop className="wt__contact-s" offset="1" stopOpacity="0" />
+      </radialGradient>
       <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
         <feGaussianBlur stdDeviation="1.1" />
       </filter>
@@ -74,8 +83,8 @@ export function ShellDefs({ id }: { id: string }) {
 function Shell({ id }: { id: string }) {
   return (
     <>
-      <ellipse className="wt__cast" cx="12" cy="199" rx="146" ry="13" filter={`url(#${id}-far)`} />
-      <ellipse className="wt__contact" cx="2" cy="197" rx="112" ry="4.6" filter={`url(#${id}-near)`} />
+      <ellipse className="wt__cast" cx="12" cy="199" rx="170" ry="37" fill={`url(#${id}-cast-g)`} />
+      <ellipse className="wt__contact" cx="2" cy="197" rx="120" ry="12" fill={`url(#${id}-contact-g)`} />
       <g className="wt__down">
         <path d="M-84 140C-88 166 -100 182 -112 191.5H112C100 182 88 166 84 140Z" fill={`url(#${id}-foot)`} />
         <path d="M-84 140C-88 166 -100 182 -112 191.5H112C100 182 88 166 84 140Z" fill={`url(#${id}-under)`} />

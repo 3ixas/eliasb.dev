@@ -165,11 +165,14 @@
       var(--alu-e)
     );
   }
-  .lb__rail svg {
+  .lb__rail .lb__grain {
     position: absolute;
     inset: 0;
-    opacity: light-dark(0.3, 0.45);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0.32;
+    pointer-events: none;
   }
   .lb__rail--top,
   .lb__rail--foot {
@@ -374,12 +377,18 @@
     top: 0;
     height: 100%;
   }
-  /* Off the box a film hangs over the ground, so its shadow falls lower and softer there. */
+  /* Off the box a film hangs over the ground, so its shadow falls lower and softer there (box-shadow avoids a blur render pass). */
   .lb__fall {
+    --fall: light-dark(rgb(40 30 14 / 0.32), rgb(0 0 0 / 0.62));
     inset-block: var(--room);
     translate: 4px 15px;
-    background: light-dark(rgb(40 30 14 / 0.32), rgb(0 0 0 / 0.62));
-    filter: blur(9px);
+  }
+  .lb__fall::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    background: var(--fall);
+    box-shadow: 0 0 18px 9px var(--fall);
   }
   /* Where the films and the pencil lie is worked out at the box's own size; until then they are not on it. */
   :root[data-script] .lb:not([data-laid]) :is(.lb__film, .lb__fall, .lb__pencil) {

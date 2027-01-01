@@ -274,8 +274,8 @@
   .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice) {
     transform-style: preserve-3d;
   }
-  /* Once flat at rest (or with reduced motion), depth slices lie occluded behind their faces and need no 3D compositing. */
-  [data-engine][data-built] .wt :is(.wt__cap, .wt__slice) {
+  /* Once flat at rest (or with reduced motion), depth slices and the occluded case back need no 3D compositing or filter passes. */
+  [data-engine][data-built] .wt :is(.wt__cap, .wt__slice, [data-part="back"]) {
     display: none;
   }
   [data-engine][data-built] .wt :is(.wt__turn, .wt__part, .wt__beats) {
@@ -288,7 +288,7 @@
     will-change: auto;
   }
   @media (prefers-reduced-motion: reduce) {
-    .wt :is(.wt__cap, .wt__slice) {
+    .wt :is(.wt__cap, .wt__slice, [data-part="back"]) {
       display: none;
     }
     .wt :is(.wt__turn, .wt__part, .wt__beats) {
@@ -381,11 +381,16 @@
   }
   /* The back's own shell keeps the shadow it stands on. */
   .wt__cast {
-    fill: light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.7));
+    opacity: light-dark(0.26, 0.7);
+  }
+  .wt__cast-s {
+    stop-color: #000;
   }
   .wt__contact {
-    fill: light-dark(rgb(26 18 8), #000);
     opacity: 0.55;
+  }
+  .wt__contact-s {
+    stop-color: light-dark(rgb(26 18 8), #000);
   }
   .wt__art {
     position: absolute;

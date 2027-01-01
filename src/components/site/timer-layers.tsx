@@ -127,9 +127,12 @@ function Paints() {
           <stop offset=".5" stopColor="#a9abaf" />
           <stop offset="1" stopColor="#5c5e63" />
         </radialGradient>
-        <filter id="wm-cast" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.6" />
-        </filter>
+        <radialGradient id="wm-cast-g" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#15161a" stopOpacity="1" />
+          <stop offset=".85" stopColor="#15161a" stopOpacity=".95" />
+          <stop offset=".93" stopColor="#15161a" stopOpacity=".45" />
+          <stop offset="1" stopColor="#15161a" stopOpacity="0" />
+        </radialGradient>
       </defs>
     </svg>
   );
@@ -176,7 +179,7 @@ function CaseBack() {
         {around(137, [45, 135, 225, 315]).map(([x, y], k) => (
           <Screw key={k} x={x} y={y} r={6.4} turn={k * 47 + 20} />
         ))}
-        <circle cx="7" cy="9" r="76" fill="#15161a" opacity=".42" filter="url(#wm-cast)" />
+        <circle cx="7" cy="9" r="83" fill="url(#wm-cast-g)" opacity=".42" />
       </Face>
       <Body r={74} z={-88} deep={17} caps={4} metal="brass" />
       <Face r={74} z={-71}>
@@ -188,7 +191,7 @@ function CaseBack() {
             <circle cx=".6" cy=".7" r={r} stroke="#fff6d2" strokeOpacity=".5" strokeWidth=".7" />
           </g>
         ))}
-        <path d={patch(43, 61, 296, 340)} fill="#fff" opacity=".5" filter="url(#wt-soft)" />
+        <path d={patch(43, 61, 296, 340)} fill="#fff" opacity=".45" />
         <Screw x={0} y={0} r={9} turn={-32} />
       </Face>
     </Part>
@@ -246,14 +249,15 @@ function ShellLayer() {
         <path d={ring(SHELL, HOLE + 8)} fillRule="evenodd" transform="translate(2.4 3.4)" fill="#0d0907" />
         <path d={ring(SHELL, HOLE)} fillRule="evenodd" fill="url(#wt-enamel)" />
         <circle r={SHELL - 1} fill="none" stroke="url(#wt-rim)" strokeWidth="2" />
-        <path d={patch(163, 171, 118, 172)} fill="#e8c9ac" opacity=".16" filter="url(#wt-soft)" />
-        <g fill="url(#wt-window)" filter="url(#wt-soft)">
+        <path d={patch(163, 171, 118, 172)} fill="#e8c9ac" opacity=".14" />
+        <g fill="url(#wt-window)">
           <path d={patch(155, 170, 297, 313)} />
           <path d={patch(155, 170, 315.4, 334)} />
         </g>
-        <path d={patch(160.5, 162, 284, 294)} fill="#fff" opacity=".3" filter="url(#wt-soft)" />
+        <path d={patch(160.5, 162, 284, 294)} fill="#fff" opacity=".28" />
         {/* The bezel sits in the shell: a dark line round it and the shade it throws down and to the right. */}
-        <circle cx="2.4" cy="4" r="149" fill="none" stroke="#000" strokeWidth="5.5" opacity=".62" filter="url(#wt-soft)" />
+        <circle cx="2.4" cy="4" r="149" fill="none" stroke="#000" strokeWidth="8.5" opacity=".24" />
+        <circle cx="2.4" cy="4" r="149" fill="none" stroke="#000" strokeWidth="5.2" opacity=".46" />
         <circle r={HOLE} fill="none" stroke="#b99a80" strokeOpacity=".5" strokeWidth=".8" />
       </Face>
     </Part>
@@ -312,7 +316,7 @@ function Hand() {
         <Body r={137} hole={131.4} z={-6} deep={3.4} caps={2} metal="brass" />
         <Face r={138} z={-2.6}>
           <path d={ring(137, 131.4)} fillRule="evenodd" fill="url(#wm-wheel)" />
-          <path d="M2.5 -107L-8 -134H14Z" fill="#2a1c08" opacity=".4" filter="url(#wt-soft)" />
+          <path d="M2.5 -107L-8 -134H14Z" fill="#2a1c08" opacity=".36" />
           <path d="M0 -111L-9.4 -136H9.4Z" fill="#2a211b" />
           <path d="M0 -111L-9.4 -136H-1Z" fill="#6d5544" />
           <path d="M-9.4 -136L0 -111L9.4 -136" fill="none" stroke="#f3dc98" strokeOpacity=".75" strokeWidth=".8" />
@@ -341,8 +345,8 @@ function Bezel() {
         <circle r="131" fill="#dfe9f2" opacity=".07" />
         <circle r="128.5" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="1" />
         {/* One arc of light on the dome, thick in its middle and running out at both ends. */}
-        <path d={`M${at(125, 274)}A125 125 0 0 1 ${at(125, 356)}A168 168 0 0 0 ${at(125, 274)}Z`} fill="url(#wt-glare)" filter="url(#wt-soft)" />
-        <path d={patch(121.5, 123, 122, 160)} fill="#fff" opacity=".6" filter="url(#wt-soft)" />
+        <path d={`M${at(125, 274)}A125 125 0 0 1 ${at(125, 356)}A168 168 0 0 0 ${at(125, 274)}Z`} fill="url(#wt-glare)" />
+        <path d={patch(121.5, 123, 122, 160)} fill="#fff" opacity=".55" />
       </Face>
       {/* What the knob throws on the crystal, once it is home. */}
       <div className="wt__f wt__shade" style={{ "--r": 56, "--z": 12.5 } as CSSProperties} />
