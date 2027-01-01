@@ -42,3 +42,7 @@ What the trace blames: on the homepage's way down, `Commit` (1638 ms) and `Layer
 On the M1 Mac's graphics chip (live site, 4x slower) scrolling down held 99 frames and up 146. Neon took suspects away one at a time: the 3D staff passes were 68% of the lateness going down and 91% going up, nearly all of it from resizing their unseen hit targets every frame; then the scarf (blurred shadows redrawn on every scroll step); then hidden 3D slices of finished objects. SVG noise and drop-shadows cost nothing. Fixed in `5f81678`, `e11316b`, `24d4d06`, `2fed7c4`, with the same look.
 
 The cloud can't judge this: it has no graphics chip, so it never draws the 3D passes, and painting in software hides the rest (178 held before, 195 after, one run each). So both builds are timed in turn on the Mac.
+
+### Round 3 (lead, while the Mac was out of reach): the curve a build follows the scroll on
+
+A build took a share of what was left each frame, so it set off at full speed on every step of a wheel. It now gathers speed and gives it up, as on a spring that never swings past (`assembly-engine.ts`). In a simulation of a wheel, a flick and a sudden jump, the sharpest change of speed falls by 20 to 70%, at 60 and at 120 frames a second, and a build is home within 0.1 s of when it was before. Unchanged on a slow, steady drag at 120, which was already smooth.

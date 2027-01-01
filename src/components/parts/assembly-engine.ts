@@ -36,8 +36,12 @@ export type Build = {
 /** A laid build: brought whole at once by a hand, and taken away. */
 export type Assembly = { finish: () => void; stop: () => void };
 
-/** How fast the build catches up with the scroll, per second, and the most of the page it goes through in one, in px. */
-const FOLLOWS = 7;
+/**
+ * How tightly the build is drawn to where the scroll has it, per second, and the most of the page it goes through in one,
+ * in px. It is drawn as by a spring that never swings past: it gathers speed and gives it up, where a build that took a
+ * share of what was left each frame set off at full speed, which shows as a jerk on every step of a wheel.
+ */
+const FOLLOWS = 11;
 const MOST = 850;
 /** Nearer than this, in px of scroll, it is there. */
 const THERE = 0.4;
@@ -119,6 +123,8 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
   /** How far the scroll has ever asked the build to be, how far it has got, and whether it is over. */
   let asked = 0;
   let shown = 0;
+  /** How fast it is going, in builds a second. */
+  let speed = 0;
   let whole = row.hasAttribute("data-built");
 
   // Every animation laid is stepped on every frame, wherever its object is, so only an object near the window has any.
@@ -178,8 +184,18 @@ export function assemble(row: HTMLElement, { tracks, range = () => crossing(row)
     read: (seconds) => {
       const seen = look();
       const left = asked - shown;
-      if (exact || !seen || left * at.length < THERE) shown = asked;
-      else shown += Math.min((MOST / at.length) * seconds, left * (1 - Math.exp(-FOLLOWS * seconds)));
+      if (exact || !seen || left * at.length < THERE) {
+        shown = asked;
+        speed = 0;
+      } else {
+        // A critically damped spring, solved for the frame and so the same at 60 and 120 frames a second.
+        const pull = speed - FOLLOWS * left;
+        const gives = Math.exp(-FOLLOWS * seconds);
+        const most = MOST / at.length;
+        const next = asked + (pull * seconds - left) * gives;
+        speed = Math.min(most, Math.max(0, (speed - FOLLOWS * pull * seconds) * gives));
+        shown = Math.min(asked, next, shown + most * seconds);
+      }
       return shown !== asked;
     },
     write: () => {
