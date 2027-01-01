@@ -479,9 +479,10 @@ async function verifyFirstLoadBudget(baseUrl) {
     !imagePreloadTags(home.document).some((tag) => hasImageTarget(tag, "elias-evening-pass")),
     "Homepage should not preload the staff pass portrait in <head>",
   );
+  // The printed pass shows in the first frame, so its small portrait is fetched as the browser reads it, never ahead of the words.
   const passPhoto = tags(home.markup, "img").find((tag) => (attribute(tag, "class") ?? "").split(/\s+/).includes("pass__photo"));
   check(Boolean(passPhoto), "Homepage should render the printed staff pass portrait");
-  equal(attribute(passPhoto ?? "", "loading"), "lazy", "Homepage staff pass portrait should defer preload without blocking LCP");
+  equal(attribute(passPhoto ?? "", "loading"), "eager", "Homepage staff pass portrait should load with the first frame");
   check(attribute(passPhoto ?? "", "fetchpriority") !== "high", "Homepage staff pass portrait should not claim high fetchpriority");
 
   // The archive opens on drawn objects. Its photographs come further down, so none is fetched ahead of the drawings.

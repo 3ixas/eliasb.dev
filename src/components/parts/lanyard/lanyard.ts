@@ -11,8 +11,6 @@ const WEBBING_URL = "/lanyard/webbing.webp";
 const FOIL_URL = "/lanyard/foil.webp";
 /** How long the scene waits for a material texture before falling back to the printed pass (ms). */
 const TEXTURE_WAIT = 4000;
-/** How long the scene may take to arrive before the print shows meanwhile (ms). */
-const SLOW_MS = 5000;
 /** How far below the window a stage is when its scene is got ready (three screens: the visitor's pass, at the page's end). */
 const NEAR = "300%";
 /** How long the page has to have been still before the scene is built, in ms: building it takes frames the scroll needs. */
@@ -112,9 +110,9 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       HAND_HELD,
     );
 
-    // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`, or
-    // slow; the scene adds what a frame cost, `data-lanyard-frame`). Waiting, loading and 3d keep the printed passes
-    // unseen (pass.css), so the print never shows and is then swapped; failed and slow show it. /fixtures/lanyard prints
+    // The stage says how far the scene got (`data-lanyard`: waiting, loading, 3d, or failed with `data-lanyard-error`; the
+    // scene adds what a frame cost, `data-lanyard-frame`). The printed passes show from the first frame; waiting and
+    // loading keep them still, and 3d lays the scene over them (pass.css). /fixtures/lanyard prints
     // the state, so a phone with no console can still say what happened. One scene per stage at a time: none starts while
     // one is up or loading.
     const cannot = cannotDraw();
@@ -130,8 +128,7 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       delete element.dataset.lanyardFrame;
       show(facing);
     };
-    let slow = 0;
-    // The print waits unseen from here, unless the scene cannot draw at all.
+    // The print waits, still, from here, unless the scene cannot draw at all.
     const wait = () => {
       if (cannot) fail(cannot);
       else if (!scene && !loading) element.setAttribute("data-lanyard", "waiting");
@@ -151,8 +148,6 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
       near.disconnect();
       element.dataset.lanyard = "loading";
       loading = true;
-      // A scene that takes this long to arrive shows the print meanwhile; it still takes over when it draws.
-      slow = window.setTimeout(() => element.dataset.lanyard === "loading" && (element.dataset.lanyard = "slow"), SLOW_MS);
       const needsFoil = Boolean(pass.querySelector(".pass__holo"));
       Promise.all([import("./scene"), loadImage(WEBBING_URL, TEXTURE_WAIT), needsFoil ? loadImage(FOIL_URL, TEXTURE_WAIT) : Promise.resolve(null)])
         .then(([{ mountLanyard }, webbing, foil]) => {
@@ -180,7 +175,6 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
         })
         .then((mounted) => {
           loading = false;
-          clearTimeout(slow);
           if (!mounted) return rearm();
           if (!wanted()) return mounted.dispose();
           scene = mounted;
@@ -188,7 +182,6 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
         })
         .catch((error: unknown) => {
           loading = false;
-          clearTimeout(slow);
           if (wanted()) fail(error instanceof Error ? error.message : String(error));
         });
     };
@@ -225,7 +218,6 @@ export function useLanyard(stage: RefObject<HTMLElement | null>) {
 
     return () => {
       cancelled = true;
-      clearTimeout(slow);
       near.disconnect();
       still.removeEventListener("change", changed);
       pass.removeEventListener("click", click);

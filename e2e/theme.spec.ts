@@ -139,6 +139,24 @@ test.describe("Lights and theme", () => {
     await follows("the device went dark", "dark");
   });
 
+  test("opening a page registers no palette property, which would restyle every element on it", async ({ page }) => {
+    await page.addInitScript(() => {
+      const register = CSS.registerProperty.bind(CSS);
+      const names = ((window as unknown as { registered: string[] }).registered = [] as string[]);
+      CSS.registerProperty = (definition) => {
+        names.push(definition.name);
+        register(definition);
+      };
+    });
+    const registered = () => page.evaluate(() => (window as unknown as { registered: string[] }).registered);
+    await page.goto("/");
+    // Pressed appears once the Eclipse has hydrated and is watching the device's setting.
+    await expect(eclipse(page)).toHaveAttribute("aria-pressed", /true|false/);
+    expect(await registered()).toEqual([]);
+    await eclipse(page).click();
+    expect(await registered()).toContain("--page");
+  });
+
   test("a change of device setting crossfades the page too", async ({ page }) => {
     // Motion goes on after the page has loaded.
     await page.emulateMedia({ colorScheme: "light" });

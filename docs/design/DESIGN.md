@@ -149,7 +149,7 @@ A laminated ID card on a woven two-ply lanyard from a metal clip. It is an objec
 - **Where it hangs**: the homepage opening (BNP Paribas, current) and each Role story beside its title (that employer's pass). The lanyard runs out of view at the top of the screen.
 - **A strap never crosses a word in the top bar.** On a phone every strap hangs at `--strap-x`, between the name and Work; that one measure is in `calm-ground.css`, and `not-found.spec.ts` checks the 404's.
 - **Handling**: the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. With a mouse, a press that moves takes hold. With a finger, a quick swipe up or down scrolls the page as it does anywhere; a finger that rests on the card for 170 ms, trembling or not, or sets off slowly or sideways, takes hold. At the very top of the page a pull down is always the pass's, as there is nothing above to scroll to. Held, the card follows, swinging and tugging on a spring. Pulled down past 0.3 of its width and let go, it switches the theme; pulled further, the clip gives, and the card can be carried and put down anywhere on the screen. It goes home on a tap of its lanyard, or by itself after 8 s. A press can never leave it stuck: every end of a hold goes through one release.
-- **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
+- **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and is what a visitor sees first: it hangs in the first frame, still, until the scene has drawn and fades in over it in the same place, and it stays if the scene fails or is lost. The pass is never missing while something loads (1 January 2027). The scene loads right after the first paint.
 - **One input and spring module** drives every pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. They let a vertical swipe scroll (`touch-action: pan-y`), and so does Optegra's magnifying glass, which is held by the same rule (`HAND_HELD`). Whose a touch is, is settled by its first move: Safari on iOS asks once, and only if the touch's `touchstart` met a listener that is not passive, so `press.ts` never registers a passive one (`e2e/support/finger.ts` plays Safari's rule).
 
 ## The header (every page)
@@ -159,7 +159,7 @@ At the top of the page, and it scrolls away with it. The name in Newsreader 500 
 **The end of every page** is London as it is now (`site-foot.tsx`). A skyline stands along the bottom edge under a sky the colour of the hour there, from the real sunrise and sunset of the day (`london-sky.ts`, checked by `scripts/verify-london-sky.mjs`), with "It's 14:05 here in London" on it. Its windows come on at dusk. The sky never follows the theme, only the clock (Elias, 25 December 2026). It repeats nothing from the header.
 
 - **Eclipse**: the sun by day and a crescent moon by night, where London's hour has it in that sky: gold or pale whatever the theme, with no ground at rest, and it keeps its focus ring. Pressing it switches the theme and leaves the sky alone. Pulling the pass down is a second way to switch.
-- **Arrival on load**: only the pass moves, dropping onto its lanyard. The words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
+- **Arrival on load**: only the pass moves, a sway where it hangs. The pass and the words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
 
@@ -294,7 +294,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 - **Nothing is painted by the scroll**: what moves with the page may only move, turn, scale or fade, as a native animation, and a shadow keeps its resting shape. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near.
 - **Nothing holds the screen.**
 - **An object** holds still once it is whole, until it is worked or turned over; the turn plays the subject's own reveal.
-- **The passes** drop onto their lanyards on arrival, and swing, tug and turn on a spring when handled.
+- **The passes** sway once on arrival, where they hang, and swing, tug and turn on a spring when handled.
 - **Nothing runs on its own** once it has arrived.
 - **Figures** arrive once, in their own unit, and never roll. The simulation is plotted as its sheet is scrolled to; after that it runs only when Run again is pressed, and a screen reader is told each settled run.
 - **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).

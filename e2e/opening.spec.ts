@@ -5,7 +5,6 @@ import { opening } from "../src/content/stretch/opening";
 import { passName } from "../src/content/stretch/pass-name";
 import { passHang, passRecords, passStatus } from "../src/content/stretch/staff-pass";
 import { renderedContrast } from "./support/rendered-contrast";
-import { expectEndState } from "./support/reduced-motion";
 import { withoutScene } from "./support/scene";
 
 /*
@@ -184,7 +183,6 @@ test.describe("The staff pass", () => {
       await withoutScene(context);
       const page = await context.newPage();
       await page.goto("/");
-      // On a fresh arrival it drops from the rule first (the arrival, below); either way it swings once.
       const swings = () =>
         passes(page).evaluateAll((all) =>
           all.map((pass) => {
@@ -256,57 +254,18 @@ test.describe("The staff pass", () => {
 });
 
 /*
- * The arrival (DESIGN.md "Motion"): on a fresh visit to the homepage with motion, the boot script sets `data-arrive`
- * before the first paint. The words paint whole and only the pass drops and swings. It lifts after 3 s or at the first
- * key press, and never plays on a return, a hash or with reduced motion.
+ * The arrival (DESIGN.md "Motion"): the words and the pass are both there with the first frame, whatever is still loading.
  */
-test.describe("The arrival", () => {
-  const arriving = (page: Page) => page.evaluate(() => document.documentElement.hasAttribute("data-arrive"));
-
-  test("on a fresh visit the pass drops and swings, the words paint whole, and it lifts within 3 s", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "no-preference" });
-    await withoutScene(context);
+for (const javaScriptEnabled of [true, false]) {
+  test(`the words and the pass show in the first frame ${javaScriptEnabled ? "while the page's scripts are held" : "without script"}`, async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "no-preference", javaScriptEnabled });
     const page = await context.newPage();
-    // Read as soon as the document is in: the arrival lifts 3 s after the boot script runs, whatever is still loading.
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(passes(page).first()).toHaveCSS("animation-name", /arrive-drop/);
-    for (const words of [heading(page), page.locator(".opening__support"), page.locator(".site-header__name")]) await expect(words).toHaveCSS("animation-name", "none");
-    await expect.poll(() => arriving(page), { timeout: 5000 }).toBe(false);
-    await context.close();
-  });
-
-  test("a key press lifts it at once", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "no-preference" });
-    await withoutScene(context);
-    const page = await context.newPage();
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect.poll(() => arriving(page), { message: "the arrival is playing" }).toBe(true);
-    await page.keyboard.press("Tab");
-    await expect.poll(() => arriving(page)).toBe(false);
-    await context.close();
-  });
-
-  test("does not play with a hash, on another page, or with reduced motion, and the opening shows its end state", async ({ browser }) => {
-    const moving = await browser.newContext({ reducedMotion: "no-preference" });
-    await withoutScene(moving);
-    const page = await moving.newPage();
-    for (const path of ["/#work", "/things-i-make"]) {
-      await page.goto(path);
-      await expect.poll(() => arriving(page), { message: path }).toBe(false);
+    await page.route("**/_next/static/chunks/*.js", () => {});
+    await page.goto("/", { waitUntil: "commit" });
+    for (const seen of [heading(page), page.locator(".opening__support"), page.locator(".site-header__name"), page.locator(".opening .pass__card"), page.locator(".opening .pass__lanyard")]) {
+      await expect(seen).toHaveCSS("opacity", "1");
     }
-    await moving.close();
-
-    const still = await browser.newContext({ reducedMotion: "reduce" });
-    await withoutScene(still);
-    const reduced = await still.newPage();
-    await reduced.goto("/");
-    expect(await arriving(reduced)).toBe(false);
-    const opening_ = reduced.locator(".opening");
-    await expectEndState(
-      opening_,
-      () => opening_.locator(".opening__line, .opening__support").evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).opacity))]),
-      ["1"],
-    );
-    await still.close();
+    await expect.poll(() => page.locator(".opening .pass__photo").evaluate((photo: HTMLImageElement) => photo.complete && photo.naturalWidth > 0)).toBe(true);
+    await context.close();
   });
-});
+}

@@ -18,7 +18,7 @@ export default async function SharePassesFixture() {
     <main id="main-content" tabIndex={-1} style={{ display: "flex", gap: 48, padding: 48, background: "transparent" }}>
       {roleStorySlugs.map((slug) => (
         <div key={slug} data-share-pass={slug}>
-          <StaffPass slug={slug} lead priority />
+          <StaffPass slug={slug} lead />
         </div>
       ))}
     </main>

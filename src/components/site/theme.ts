@@ -67,8 +67,10 @@ export function systemTheme(): Theme {
 let changeTimer: number | undefined;
 let paletteRegistered = false;
 
-/** Register after boot: WebKit can briefly inherit stale colours when @property
- * and the pre-paint preference script both run while the document is parsing. */
+/** Registered as the first change begins, never at load: registering a property restyles every element on the page, which
+ * held a phone's main thread for a tenth of a second or more just as the page became usable. Not in the stylesheet either:
+ * WebKit can briefly inherit stale colours when @property and the pre-paint preference script both run while the
+ * document is parsing. */
 function registerPalette() {
   if (paletteRegistered || typeof CSS.registerProperty !== "function") return;
   // tokens.css: the palette, and the lit windows'.
@@ -79,7 +81,7 @@ function registerPalette() {
     CSS.registerProperty({ name, syntax: "<color>", inherits: true, initialValue: "transparent" });
   }
   paletteRegistered = true;
-  // Resolve the current palette before a click or device change supplies its target.
+  // Resolve the current palette before the change supplies its target.
   getComputedStyle(document.documentElement).getPropertyValue("--page");
 }
 
@@ -122,7 +124,6 @@ export function flipLights() {
 
 /** Follows the device appearance while the visitor has made no choice. */
 export function watchSystemTheme() {
-  registerPalette();
   const media = window.matchMedia(darkQuery);
   const onChange = () => {
     if (readPreference() !== "system") return;
