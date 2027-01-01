@@ -13,7 +13,7 @@ export function CaseJar({ newTab }: { newTab: string }) {
   return (
     <div className="case-jar" data-engine="" data-picture="">
       <div className="case-jar__stands">
-        <GlassJar jar={jar} reading={reading} counted={counted} put={put} newTab={newTab} />
+        <GlassJar jar={jar} reading={reading} counted={counted} put={put} newTab={newTab} eager />
       </div>
       <div className="ja__ride">
         <JarAnswer jar={jar} reading={reading} put={put} />

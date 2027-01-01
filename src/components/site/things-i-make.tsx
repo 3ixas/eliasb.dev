@@ -72,7 +72,7 @@ export function ThresholdPlate(show: PlateShow) {
         under="threshold"
         names={objectNames(entry.name)}
         ms={1150}
-        front={<ThresholdJar newTab={siteCopy.newTab(host)} />}
+        front={<ThresholdJar newTab={siteCopy.newTab(host)} eager={show.eager} />}
         between={<ThresholdAnswer />}
         back={<NotebookBack />}
       />

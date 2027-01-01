@@ -80,7 +80,7 @@ const openings: Record<CaseStudySlug, () => ReactNode> = {
   threshold: () => <CaseJar newTab={siteCopy.newTab(thresholdLinkParts(thresholdStart).host)} />,
   "argus-risk": () => (
     <div className="case-tags plate__pic--argus" data-engine="" data-picture="">
-      <ArgusStream />
+      <ArgusStream eager />
     </div>
   ),
   flowtime: () => <FocusTimer />,
