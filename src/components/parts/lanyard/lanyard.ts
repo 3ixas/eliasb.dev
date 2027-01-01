@@ -290,18 +290,22 @@ const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 /** What a browser says when it hides its renderer's name. */
 const UNNAMED = /^(webkit )?webgl$|^webkit$|^mozilla$/i;
 
+/** Cached per page load so later passes (the homepage's guest pass, Role stories) do not spin up a probe WebGL2 context during scroll. */
+let drawCapability: string | null | undefined;
+
 /** Why this browser should keep the printed passes, or nothing if it can draw the scene on a graphics chip. */
 function cannotDraw() {
+  if (drawCapability !== undefined) return drawCapability;
   try {
     const context = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (!context) return "No hardware WebGL 2";
+    if (!context) return (drawCapability = "No hardware WebGL 2");
     const info = context.getExtension("WEBGL_debug_renderer_info");
     const renderer = info ? String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
     context.getExtension("WEBGL_lose_context")?.loseContext();
     // A browser that will not name its renderer, or names only itself, may be drawing on the processor; Safari names Apple's GPU.
-    if (!renderer || UNNAMED.test(renderer)) return `Unnamed renderer (${renderer})`;
-    return SOFTWARE.test(renderer) ? `Software renderer (${renderer})` : null;
+    if (!renderer || UNNAMED.test(renderer)) return (drawCapability = `Unnamed renderer (${renderer})`);
+    return (drawCapability = SOFTWARE.test(renderer) ? `Software renderer (${renderer})` : null);
   } catch {
-    return "No WebGL 2";
+    return (drawCapability = "No WebGL 2");
   }
 }
