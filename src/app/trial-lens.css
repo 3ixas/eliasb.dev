@@ -188,10 +188,15 @@
       height: var(--back-high);
     }
   }
+  @media (max-width: 389px) {
+    .plate__pic--optegra {
+      --back-high: 297px;
+    }
+  }
   @media (max-width: 360px) {
     .plate__pic--optegra {
       --back-y: 54;
-      --back-high: 311px;
+      --back-high: 327px;
     }
     body .gallery .plate .plate__pic--crafted.plate__pic--optegra {
       margin-bottom: 116px;

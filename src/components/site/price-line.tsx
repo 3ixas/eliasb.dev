@@ -26,7 +26,7 @@ const each = <T,>(count: number, draw: (k: number) => T) => Array.from({ length:
 
 function Piece({ label, cuts }: { label: string; cuts: readonly (readonly [Cut, ReactNode])[] }) {
   return (
-    <figure className="price-line" role="img" aria-label={label}>
+    <figure className="price-line" data-column="" role="img" aria-label={label}>
       {cuts.map(([{ w, h, name }, drawing]) => (
         <svg key={name} className={`price-line__cut price-line__cut--${name}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
           {drawing}

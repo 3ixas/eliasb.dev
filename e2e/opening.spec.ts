@@ -7,6 +7,7 @@ import { passHang, passRecords, passStatus } from "../src/content/stretch/staff-
 import { renderedContrast } from "./support/rendered-contrast";
 import { expectEndState } from "./support/reduced-motion";
 import { withoutScene } from "./support/scene";
+import { isPhone } from "./support/phone";
 
 /*
  * The homepage's opening (docs/design/DESIGN.md "The homepage, in order" and "The staff pass"): the opening line as the
@@ -49,7 +50,7 @@ test.describe("The opening line", () => {
   test("the supporting line follows under it, and nothing else does", async ({ page }) => {
     const support = page.locator(".opening__support");
     await expect(support).toHaveText(supportLine);
-    expect(parseFloat(await support.evaluate((element) => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(18);
+    expect(parseFloat(await support.evaluate((element) => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(isPhone(page) ? 17 : 18);
     const [h1, line] = [(await heading(page).boundingBox())!, (await support.boundingBox())!];
     expect(line.y, "under the opening line").toBeGreaterThanOrEqual(h1.y + h1.height);
     await expect(page.locator(".opening__text > *")).toHaveCount(2);

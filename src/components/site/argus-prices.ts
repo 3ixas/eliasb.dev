@@ -59,5 +59,5 @@ export function useArgusPrices(box: RefObject<HTMLElement | null>, awake = true)
     setClock(0);
   };
 
-  return { ticks, newEvent, reset, oldest: () => oldest(held).symbol };
+  return { ticks, newEvent, reset, oldest: (among: readonly string[]) => oldest(held.filter(({ symbol }) => among.includes(symbol))).symbol };
 }

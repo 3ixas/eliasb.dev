@@ -27,6 +27,12 @@
     container-type: inline-size;
   }
 
+  @media (max-width: 720px) {
+    [data-role-story="optegra"] .story-tl {
+      width: min(88%, 330px);
+    }
+  }
+
   /* ---- The role: two staff passes, the second laid on the first ---- */
   [data-role-story="optegra"] .ps__obj {
     --card: 188px;

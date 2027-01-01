@@ -40,7 +40,7 @@ export function FlagObject() {
   const flag = roleStories["bnp-paribas"].figures?.decisions;
   if (flag?.kind !== "flag") throw new Error('Role story "bnp-paribas": its decisions figure should be a flag');
   return (
-    <figure className="fs" data-picture="">
+    <figure className="fs" data-picture="" data-column="">
       <FlagSwitch live={flag.live} toggled={flag.toggled} state={flag.state} on={roleStoryScenes["bnp-paribas"].flagOn} said={howIWork.flag.said} />
     </figure>
   );

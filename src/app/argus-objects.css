@@ -16,6 +16,11 @@
   [data-case-study="argus-risk"] .case-tags .stream__src {
     padding-top: 28px;
   }
+  @media (max-width: 720px) {
+    [data-case-study="argus-risk"] .case-tags {
+      width: min(100%, 300px);
+    }
+  }
   /* A 44 px target, as every control on the page. */
   [data-case-study="argus-risk"] .case-tags .stream__src .key {
     min-height: 44px;

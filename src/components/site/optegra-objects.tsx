@@ -115,7 +115,7 @@ function Tick({ box }: { box: 0 | 1 }) {
  */
 export function TicketRail() {
   return (
-    <figure className="rl" data-picture="">
+    <figure className="rl" data-picture="" data-column="">
       <div className="rl__obj" role="img" aria-label={scope?.text ?? ""}>
         <svg className="rl__defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
@@ -181,7 +181,7 @@ export function TicketRail() {
 export function SplitTest() {
   if (!amd) return null;
   return (
-    <figure className="sp" data-picture="">
+    <figure className="sp" data-picture="" data-column="">
       <div className="sp__obj" role="img" aria-label={`${test?.text ?? ""} ${amd.alt}`}>
         <i className="sp__light" aria-hidden="true" />
         <svg className="sp__fork" viewBox="0 0 400 70" aria-hidden="true" focusable="false">

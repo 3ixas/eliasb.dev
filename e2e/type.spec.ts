@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isPhone } from "./support/phone";
 
 // The passes and panels faces (layout.tsx, tokens.css; docs/design/DESIGN.md "Type"), on /fixtures/tokens and the pages.
 // Bricolage Grotesque, DM Mono, JetBrains Mono and the Fine cut are all retired (#420, #468).
@@ -143,7 +144,7 @@ test.describe("Faces on the pages", () => {
 test("the skip link is on the type scale", async ({ page }) => {
   await page.goto("/things-i-make/threshold");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.locator(".skip-link").evaluate((element) => getComputedStyle(element).fontSize)).toBe("16px");
+  expect(await page.locator(".skip-link").evaluate((element) => getComputedStyle(element).fontSize)).toBe(isPhone(page) ? "15px" : "16px");
 });
 
 test("dark mode smooths text to greyscale and light mode keeps the default", async ({ page }, testInfo) => {
@@ -153,11 +154,11 @@ test("dark mode smooths text to greyscale and light mode keeps the default", asy
   expect(smoothing).toBe(/-dark$/.test(testInfo.project.name) ? "antialiased" : "auto");
 });
 
-test("Work and Things I make are spaced by the section gap: 112 to 160 px (DESIGN.md \"Layout\")", async ({ page }) => {
+test("Work and Things I make are spaced by the section gap: 96 px on a phone, 112 to 160 px above it (DESIGN.md \"Layout\")", async ({ page }) => {
   await page.goto("/");
   const width = page.viewportSize()!.width;
   for (const id of ["work", "things-i-make"]) {
     const padding = await page.locator(`section#${id}`).evaluate((element) => Number.parseFloat(getComputedStyle(element).paddingTop));
-    expect(padding, id).toBeCloseTo(Math.min(160, Math.max(112, 0.11 * width)), 0);
+    expect(padding, id).toBeCloseTo(isPhone(page) ? 96 : Math.min(160, Math.max(112, 0.11 * width)), 0);
   }
 });

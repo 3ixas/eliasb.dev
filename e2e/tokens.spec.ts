@@ -64,7 +64,8 @@ const readColours = (page: Page) =>
 
 /** DESIGN.md "Type": the scale's sizes at a given viewport width. */
 const clamp = (least: number, fluid: number, most: number) => Math.min(most, Math.max(least, fluid));
-const scale = (width: number): Record<string, number> => ({
+const phoneScale = { heading: 27, section: 23, takeaway: 19, aside: 17, name: 18, prose: 17, ui: 15, note: 14, label: 13 };
+const scale = (width: number): Record<string, number> => (width <= 720 ? phoneScale : {
   heading: clamp(30, 0.0076 * width + 27, 38),
   section: clamp(26, 0.0038 * width + 24.5, 30),
   takeaway: clamp(22, 0.019 * width, 27),

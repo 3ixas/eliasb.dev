@@ -25,6 +25,7 @@ const degrees = (radians: number) => (radians * 180) / Math.PI;
 /** The drawn parts a tag is made of, from the server. */
 export type SwingTagsHandle = {
   /** A new price for a symbol: its tag is flicked, and prints it at the top of the swing. */ bring: (tick: ArgusTick) => void;
+  /** The symbols whose tags are on show: a phone hangs fewer (swing-tags.css). */ hanging: () => readonly string[];
   /** Out of sight, the tags are as they were printed, fronts out and still. */ rest: () => void;
 };
 
@@ -145,7 +146,11 @@ export function SwingTags({
     setTurned(ticks.map(() => false));
     go.current();
   };
-  useImperativeHandle(ref, () => ({ bring, rest }));
+  const hanging = () => {
+    const hungs = [...object.current!.querySelectorAll<HTMLElement>(".sw__hung")];
+    return ticks.filter((_, index) => hungs[index].offsetParent).map(({ symbol }) => symbol);
+  };
+  useImperativeHandle(ref, () => ({ bring, hanging, rest }));
 
   // Argus's rule stamps a price there and then, and the stamp moves its tag.
   const stale = shown.map(({ age }) => isStale(age)).join();

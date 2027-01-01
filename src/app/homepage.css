@@ -127,7 +127,7 @@
     & .scarf__number {
       display: block;
       margin-bottom: 4px;
-      font-size: clamp(46px, 14.4vw, 56px);
+      font-size: 40px;
       line-height: 1;
       letter-spacing: -0.035em;
     }
@@ -328,14 +328,38 @@
   }
 }
 @media (max-width: 720px) {
-  /* From one edge of the words to the other, with what each object reaches past itself. */
+  [data-home] .section-heading {
+    font-size: var(--type-section);
+  }
+  /* Short of the words' edge, so the page shows round it; no smaller, or its print can't be read. */
   [data-home] .gallery .plate .plate__pic {
+    width: min(82%, 300px);
+  }
+  /* Two whose smallest print needs a little more of it. */
+  [data-home] .gallery .plate--c .plate__pic {
+    width: min(92%, 320px);
+  }
+  [data-home] .gallery .plate--e .plate__pic {
+    width: min(100%, 290px);
+  }
+}
+/* The narrowest phones have no width to spare: the backs of these two need more of it. */
+@media (max-width: 360px) {
+  [data-home] .gallery :is(.plate--a, .plate--b) .plate__pic {
     width: 88%;
   }
 }
-/* Turned over, Optegra's print is as tall as its words, which on the narrowest phones reach further down. */
+/* Turned over, a sheet is as tall as its words, which on the narrower phones reach further down. */
+@media (max-width: 389px) {
+  [data-home] .gallery .plate.plate--c:last-child {
+    margin-bottom: 24px !important;
+  }
+}
 @media (max-width: 360px) {
   [data-home] .gallery .plate.plate--c:last-child {
-    margin-bottom: 72px !important;
+    margin-bottom: 88px !important;
+  }
+  [data-home] .gallery .plate__pic--bnp {
+    margin-bottom: 28px;
   }
 }

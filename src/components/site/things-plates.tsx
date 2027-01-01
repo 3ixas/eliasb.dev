@@ -72,7 +72,7 @@ export function ArgusStream() {
   const box = useRef<HTMLDivElement>(null);
   const tags = useRef<SwingTagsHandle>(null);
   const [asked, setAsked] = useState(false);
-  const { ticks, newEvent: nextPrice, reset } = useArgusPrices(box, asked);
+  const { ticks, newEvent: nextPrice, oldest, reset } = useArgusPrices(box, asked);
   const [said, setSaid] = useState("");
 
   const rest = useRef(() => {});
@@ -106,7 +106,7 @@ export function ArgusStream() {
   useEffect(() => {
     bring.current = () => {
       setAsked(true);
-      tags.current?.bring(nextPrice());
+      if (tags.current) tags.current.bring(nextPrice(oldest(tags.current.hanging())));
     };
   });
   const hold = useCallback((handle: SwingTagsHandle | null) => {

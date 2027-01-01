@@ -204,7 +204,7 @@ export function Cabinets() {
     </div>
   );
   return (
-    <figure className="dw" data-picture="">
+    <figure className="dw" data-picture="" data-column="">
       <div className="dw__obj" role="img" aria-label={`${php} to ${spring}: ${scenes.modules.of(DRAWERS)}`}>
         <div className="dw__box">
           {cabinet(php, "php")}
@@ -249,7 +249,7 @@ const DEVICES = [
 export function Devices() {
   const decision = story.sections.decisions.points?.[2];
   return (
-    <figure className="dv" data-picture="">
+    <figure className="dv" data-picture="" data-column="">
       <div className="dv__obj" role="img" aria-label={decision?.text ?? ""}>
         {DEVICES.map((device) => (
           <div key={device.kind + device.w} className="dv__slot" style={style({ "--w": device.w, "--h": device.h })}>

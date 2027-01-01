@@ -509,6 +509,9 @@
     .ja__big {
       margin-top: 10px !important;
     }
+    .ja__big b {
+      font-size: 24px;
+    }
     .ja__line {
       margin-top: 8px !important;
     }

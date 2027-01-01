@@ -697,6 +697,16 @@
     body .plate__pic--argus .stream__src {
       padding-top: 26px;
     }
+    body .plate .plate__pic--crafted.plate__pic--argus {
+      width: min(100%, 300px);
+    }
+    /* On a phone the homepage and the archive hang two, one fresh and one stale, in one row; the case study hangs all three. */
+    body .plate :is(.sw__hung, .sw__cast)[data-k="1"] {
+      display: none;
+    }
+    body .plate .sw--front {
+      height: calc(var(--mid) + var(--len) + 14px + 322 * var(--u));
+    }
   }
 
   /* ---- The back: the wiring card, hung from the same rail by two strings ---- */
