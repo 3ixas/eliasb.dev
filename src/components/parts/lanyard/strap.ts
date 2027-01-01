@@ -27,28 +27,46 @@ export type Webbing = {
   normalMap: CanvasTexture;
 };
 
-/** Decodes the seamless webbing tile and derives its tangent-space normal map once for the scene. */
+type CachedWebbing = {
+  size: number;
+  luma: Float32Array;
+  mean: number;
+  relief: HTMLCanvasElement;
+};
+
+const webbingCache = new Map<string, CachedWebbing>();
+
+/** Decodes the seamless webbing tile and derives its tangent-space normal map once per tile URL. */
 export function createWebbing(image: HTMLImageElement, anisotropy: number): Webbing {
-  const size = image.naturalWidth;
-  if (!size || size !== image.naturalHeight) throw new Error(`Webbing tile must be square (${image.naturalWidth}×${image.naturalHeight})`);
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("No 2D canvas");
-  context.drawImage(image, 0, 0);
-  const data = context.getImageData(0, 0, size, size).data;
-  const luma = new Float32Array(size * size);
-  let sum = 0;
-  for (let i = 0; i < luma.length; i++) {
-    const p = i * 4;
-    const value = (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2]) / 255;
-    luma[i] = value;
-    sum += value;
+  const key = image.currentSrc || image.src;
+  let cached = key ? webbingCache.get(key) : undefined;
+  if (!cached) {
+    const size = image.naturalWidth;
+    if (!size || size !== image.naturalHeight) throw new Error(`Webbing tile must be square (${image.naturalWidth}×${image.naturalHeight})`);
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No 2D canvas");
+    context.drawImage(image, 0, 0);
+    const data = context.getImageData(0, 0, size, size).data;
+    const luma = new Float32Array(size * size);
+    let sum = 0;
+    for (let i = 0; i < luma.length; i++) {
+      const p = i * 4;
+      const value = (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2]) / 255;
+      luma[i] = value;
+      sum += value;
+    }
+    const mean = sum / luma.length;
+    cached = { size, luma, mean, relief: weaveReliefCanvas(luma, size) };
+    if (key) webbingCache.set(key, cached);
   }
-  const mean = sum / luma.length;
-  const normalMap = weaveRelief(luma, size, anisotropy);
-  return { size, luma, mean, normalMap };
+  const normalMap = new CanvasTexture(cached.relief);
+  normalMap.wrapS = ClampToEdgeWrapping;
+  normalMap.wrapT = RepeatWrapping;
+  normalMap.anisotropy = anisotropy;
+  return { size: cached.size, luma: cached.luma, mean: cached.mean, normalMap };
 }
 
 export function strapMaterial(colour: string, webbing: Webbing, anisotropy: number) {
@@ -198,7 +216,7 @@ export class Strap {
 const vertex = (sample: number, face: number, side: 0 | 1) => (sample * FACES + face) * 2 + side;
 
 /** A tangent-space normal map derived from the webbing tile's luminance via a periodic 3×3 Scharr filter. */
-function weaveRelief(luma: Float32Array, size: number, anisotropy: number) {
+function weaveReliefCanvas(luma: Float32Array, size: number) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -226,11 +244,7 @@ function weaveRelief(luma: Float32Array, size: number, anisotropy: number) {
     }
   }
   context.putImageData(image, 0, 0);
-  const texture = new CanvasTexture(canvas);
-  texture.wrapS = ClampToEdgeWrapping;
-  texture.wrapT = RepeatWrapping;
-  texture.anisotropy = anisotropy;
-  return texture;
+  return canvas;
 }
 
 /** Tints the neutral grey webbing tile into an employer's dye, keeping yarn-crown sheen and softly rolled selvedge edges. */
