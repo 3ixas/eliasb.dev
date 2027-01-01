@@ -381,14 +381,22 @@ test.describe("Panel to page title transitions", () => {
     // and restores the homepage's scroll position.
     await page.evaluate(() => {
       const seen = new Set<number>();
-      document.addEventListener("scroll", () => seen.add(Math.round(scrollY)));
-      Object.assign(window, { seen });
+      Object.assign(window, { seen, drawn: -1 });
+      document.addEventListener("scroll", () => {
+        seen.add(Math.round(scrollY));
+        requestAnimationFrame(() => {
+          const back = window as unknown as { drawn: number };
+          if (back.drawn < 0) back.drawn = document.querySelector("#threshold .gj--front")?.childElementCount ?? 0;
+        });
+      });
     });
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate((before) => Math.abs(window.scrollY - before), scrollBefore)).toBeLessThan(120);
     // It is there at once: gliding down from the top would pass, and build, every object on the way.
     expect(await page.evaluate(() => (window as unknown as { seen: Set<number> }).seen.size)).toBeLessThan(4);
+    // So is the object standing there: drawn in the frame that puts the page back, not seen arriving after it.
+    expect(await page.evaluate(() => (window as unknown as { drawn: number }).drawn)).toBeGreaterThan(0);
 
     // Also verify browser Back after a NextPanel hop (Joveen -> Optegra -> Back to Joveen).
     await page.goto("/work/joveen");

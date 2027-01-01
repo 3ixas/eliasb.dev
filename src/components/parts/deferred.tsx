@@ -1,6 +1,7 @@
 "use client";
 
 import { Activity, startTransition, use, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ahead as getReady } from "@/components/parts/ahead";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
@@ -206,6 +207,13 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       );
       const scrolled = () => {
         moved = true;
+        // Back puts the page where it was after it has mounted, and says so before that frame is painted: an object
+        // standing in the window is drawn in the same frame, not seen arriving.
+        const { top, bottom } = here.getBoundingClientRect();
+        if (shown && !options?.hidden && top < innerHeight && bottom > 0) {
+          stop();
+          return flushSync(() => setMounted(true));
+        }
         if (ahead) reveal(false);
       };
       far.observe(here);

@@ -46,3 +46,30 @@ The cloud can't judge this: it has no graphics chip, so it never draws the 3D pa
 ### Round 3 (lead, while the Mac was out of reach): the curve a build follows the scroll on
 
 A build took a share of what was left each frame, so it set off at full speed on every step of a wheel. It now gathers speed and gives it up, as on a spring that never swings past (`assembly-engine.ts`). In a simulation of a wheel, a flick and a sudden jump, the sharpest change of speed falls by 20 to 70%, at 60 and at 120 frames a second, and a build is home within 0.1 s of when it was before. Unchanged on a slow, steady drag at 120, which was already smooth.
+
+### Round 1 on the Mac
+
+Neon timed main and round 1's production builds in turn on the M1, homepage, 4x slower (laptop: the middle of three runs; phone: one run).
+
+| | Down: held, late | Up: held, late |
+|---|---|---|
+| Laptop | 105 → 57, 1146 → 711 ms | 154 → 22, 1307 → 120 ms |
+| Phone | 73 → 46, 715 → 617 ms | 87 → 14, 245 → 16 ms |
+
+At the Mac's own speed there was little to win going down (5 → 8 held, 193 → 183 ms late), and the way up fell from 45 to 11 ms late.
+
+### Round 2 (Neon, finished by the lead): clicking through
+
+- **What held it.** Every object on the next page was built inside the click, off-screen ones and their unseen backs too, each measuring itself and so laying the page out again. Now what is off the screen stands as an empty box of its own size and is filled in just after, and all of them are measured together in one frame.
+- **What is seen.** The old page gives way in 140 ms while the new one arrives, 280 ms in all, with the title carried across. The first try cut to an empty page, because React hides the group named `root` during a transition; filming it showed that, and the page's picture now has a name of its own. Seen frame by frame in Chromium (1440 light, 390 dark) and WebKit (390 light).
+- **Back.** On the live site too, Back started at the top and ran down to where the visitor was for about a second, building every object it passed: `scroll-behavior: smooth` was on the whole page. Now only a link into the same page glides. Back lands in one step, with the objects in the window drawn in that same frame. Canvas details (the tags' strings, the film) still come two or three frames later.
+- Found on the way, also live: on a phone the shadow of Optegra's lens lay over most of its story link, so a tap there missed.
+
+Cloud, laptop, 2x slower, main and this build measured one after the other, one run each, the longest task (ms):
+
+| Page | Click through | Back |
+|---|---|---|
+| Home | 231 → 73 | 343 → 108 |
+| Things I make | 327 → 111 | 348 → 114 |
+
+Before the last changes to Back, BNP Paribas's click read 115 and Threshold's 118, against 361 and 281 at the baseline.
