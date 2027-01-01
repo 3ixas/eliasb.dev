@@ -46,6 +46,22 @@
       padding-top: 48px;
     }
   }
+  /* On a phone it is the homepage's: smaller, its films cut just past the light table's edge, and no cord. */
+  @media (max-width: 720px) {
+    [data-role-story="joveen"] .story-lb {
+      width: min(84%, 320px);
+      padding-top: 8px;
+    }
+    [data-role-story="joveen"] .lb__cord {
+      display: none;
+    }
+    [data-role-story="joveen"] .lb__win {
+      width: calc(100% - var(--line) + 10px);
+    }
+    [data-role-story="joveen"] .lb__win:has(.lb__tape) {
+      width: calc(100% - var(--line) + 60px);
+    }
+  }
 
   /* ---- The role: the cutaway, beside its words ---- */
   [data-role-story="joveen"] .st__art {

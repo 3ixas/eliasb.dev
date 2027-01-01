@@ -28,6 +28,13 @@
     --inside-gap: clamp(32px, 2.8vw, 40px);
     --heading-gap: 16px;
   }
+  @media (max-width: 720px) {
+    :root {
+      --section-gap: 96px;
+      --subject-gap: 80px;
+      --inside-gap: 28px;
+    }
+  }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-lights]):not([data-theme]) {

@@ -62,6 +62,14 @@
     color: var(--ink);
   }
 
+  @media (max-width: 720px) {
+    .headed__lead {
+      font-size: var(--type-section);
+    }
+    .headed__intro {
+      margin-top: 28px;
+    }
+  }
   @media (min-width: 721px) {
     .headed__parts {
       grid-template-columns: repeat(3, 1fr);

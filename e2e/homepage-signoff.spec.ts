@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// The page's length (DESIGN.md "Layout"): about 8.6 screens at 1440 × 900 and 10.8 at 390 × 844. The guard sits a little past that, so a section can't grow unnoticed, and each run reports the length.
+// The page's length (DESIGN.md "Layout"): about 8.6 screens at 1440 × 900 and 9.8 at 390 × 844. The guard sits a little past that, so a section can't grow unnoticed, and each run reports the length.
 
-const heightBudget = { 1440: 8.7 * 900, 390: 10.8 * 844 } as const;
+const heightBudget = { 1440: 8.7 * 900, 390: 10 * 844 } as const;
 
 test.describe("Homepage sign-off", () => {
   test("the page fits the length budget", async ({ page }) => {
