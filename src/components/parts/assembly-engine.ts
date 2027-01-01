@@ -44,7 +44,7 @@ const THERE = 0.4;
 /** The length of an animation that is set and not run: any number, since only its place matters. */
 const SPAN = 1000;
 /** How near the window a row is, in windows, when its animations are laid; further off they are taken away. */
-const NEAR = 1.5;
+const NEAR = 0.6;
 /** How long a hand or focus takes to bring the object whole, in ms. */
 const FINISH_MS = 420;
 /** An animation of the build's, the stretch of the build it moves in, and where it was last put: outside its stretch it is left alone. */
