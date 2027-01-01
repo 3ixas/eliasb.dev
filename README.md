@@ -76,9 +76,9 @@ The objects came apart and went back together at full size as you scrolled, and 
 
 I compared three ways to calm it down: the same page turned down, every object still, and a shelf of small objects. I chose the still one. I quite liked the shelf, but at that size you'd have to keep zooming in to see any detail. Then I scrolled through the still version on my phone and it felt too static, so some movement came back.
 
-The GitHub scarf had the right amount: it knits itself once as you scroll to it, then stays knitted. Every object now works that way, in its own place and at its own size, and nothing holds the screen. The homepage is about 8.5 screens on a laptop and 10.5 on a phone, down from about 25 on both. The rounds, with what was kept and what was dropped, are in [`2026-12-26-calmer/CLIMB.md`](docs/review/2026-12-26-calmer/CLIMB.md).
+The GitHub scarf had the right amount: it knits itself once as you scroll to it, then stays knitted. Every object now works that way, in its own place and at its own size, and nothing holds the screen. The homepage is about 8.5 screens on a laptop and just under 10 on a phone, down from about 25 on both. The rounds, with what was kept and what was dropped, are in [`2026-12-26-calmer/CLIMB.md`](docs/review/2026-12-26-calmer/CLIMB.md).
 
-Since then the changes have been small: lining up things that should match, cutting words that repeated, and giving dark mode a very dark blue page in place of near-black.
+Since then the changes have been small: lining up things that should match, cutting words that repeated, giving dark mode a very dark blue page in place of near-black, giving the phone its own type and object sizes, and showing the staff pass from the first frame.
 
 ## What is on the site
 
@@ -101,7 +101,7 @@ Since then the changes have been small: lining up things that should match, cutt
 - [Next.js](https://nextjs.org) 16 (App Router) and React 19, written in TypeScript
 - Tailwind CSS 4 for the reset, with the design in plain CSS custom properties (`src/app/tokens.css`, `parts.css`, and route-split stylesheets)
 - Self-hosted Newsreader (subsetted variable Latin WOFF2) and Instrument Sans through `next/font`, used across the whole site including the Résumé sheet and PDF
-- [Three.js](https://threejs.org) for the interactive 3D Staff pass, loaded lazily after first paint with parallel texture fetches so the page opens fast, with a CSS printed pass fallback
+- [Three.js](https://threejs.org) for the interactive 3D Staff pass, loaded after first paint with parallel texture fetches. A printed CSS pass shows in the first frame, and stays where 3D isn't available
 - CSS custom-property curves (`--out`, `--spring`) for UI motion; [`motion`](https://motion.dev) is a dev-only dependency used by `verify:springs`
 - [`@vercel/speed-insights`](https://vercel.com/docs/speed-insights) on the free tier for real-visitor performance data (no cookies)
 - A small inline script sets light or dark before paint, so nothing flashes or waits on hydration
@@ -166,7 +166,7 @@ pnpm exec playwright test --project=chromium-1440-light e2e/work-archive.spec.ts
 
 Playwright starts `pnpm start` itself on port 3100 (change it with `E2E_PORT`) and sets `BOARD_FIXTURES=1`, which turns on the `/fixtures` pages some specs use. Locally it runs one worker at a time; [`docs/runbooks/local-testing.md`](docs/runbooks/local-testing.md) says what to run and what to avoid on a laptop.
 
-`e2e/homepage-signoff.spec.ts` enforces the homepage's length budget (8.7 screens at 1440 × 900, 10.8 at 390 × 844), and `pnpm verify:retired` fails if a retired font, token or component from an earlier design comes back.
+`e2e/homepage-signoff.spec.ts` enforces the homepage's length budget (8.7 screens at 1440 × 900, 10 at 390 × 844), and `pnpm verify:retired` fails if a retired font, token or component from an earlier design comes back.
 
 Static and build checks run by CI (`pnpm check` runs the first group together):
 
