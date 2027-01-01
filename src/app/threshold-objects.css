@@ -293,7 +293,7 @@
     border-radius: 10px;
     background: #fffdf7;
     color: #1a1714;
-    font: 400 var(--type-body) / 1.2 var(--sans);
+    font: 400 16px / 1.2 var(--sans);
     text-overflow: ellipsis;
     appearance: none;
   }
@@ -489,8 +489,8 @@
   }
   @media (max-width: 720px) {
     [data-case-study="threshold"] .case-jar {
-      --u: min(1.62px, 0.44vw, 0.24vh);
-      --stands-at: 27%;
+      --u: min(1.4px, 0.36vw);
+      --stands-at: calc(50 * var(--u));
       --below: 244px;
       --answers-at: 0%;
       --answers-y: calc(var(--tall) + 16px);

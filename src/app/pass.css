@@ -504,35 +504,41 @@
     animation: none;
   }
 
+  /* The print stands in the first frame, and the scene is laid over it where it hangs, at its size: the canvas fades in on
+   top, and only once it is whole does the print under it go, so the card is never missing and never seen to jump. */
   .lanyard[data-lanyard="3d"] .pass > * {
     opacity: 0;
+    animation: lanyard-out var(--hand-over) step-end;
   }
 
-  /* While the scene is on its way, the printed passes wait unseen, so a visitor never sees the print and then the swap.
-   The boot script marks the page (data-script) before it paints; lanyard.ts marks the stage waiting, then loading. Before
-   it has, the print shows after 4 s regardless, in case the app's script never runs. The print shows at once with
-   reduced motion, with no script, and when the scene cannot draw, fails or is slow (data-lanyard failed or slow). Only
-   the pass's drawing waits; the pass, its name and its box stay, so nothing shifts. */
+  .lanyard {
+    --hand-over: 0.24s;
+  }
+
+  .lanyard[data-lanyard="3d"] .lanyard__scene {
+    animation: lanyard-in var(--hand-over) linear backwards;
+  }
+
+  /* Until the scene has come or is known not to be coming, the print hangs still and level, as the scene lays its card, so
+   the scene takes it over at rest. */
   @media (prefers-reduced-motion: no-preference) {
-    :root[data-script] .lanyard:not([data-lanyard]) .pass > * {
-      opacity: 0;
-      animation: lanyard-print 0s 4s forwards;
-    }
-
-    .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass > * {
-      opacity: 0;
-    }
-
-    /* Nor does it swing yet: the swing starts when the print shows, so a slow page doesn't spend it unseen or play it twice. */
     :root[data-script] .lanyard:not([data-lanyard]) .pass,
     .lanyard:is([data-lanyard="waiting"], [data-lanyard="loading"]) .pass {
+      transform: none;
+      transition: none;
       animation: none;
     }
   }
 }
 
-@keyframes lanyard-print {
-  to {
+@keyframes lanyard-out {
+  from {
     opacity: 1;
+  }
+}
+
+@keyframes lanyard-in {
+  from {
+    opacity: 0;
   }
 }

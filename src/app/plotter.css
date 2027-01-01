@@ -691,7 +691,7 @@
   @media (max-width: 720px) {
     body .plate__pic--crafted.plate__pic--bnp {
       /* As tall as its words, which keep their size, and its drawing, which narrows with the screen. */
-      --longer: max(36px, 414px - 90vw);
+      --longer: max(72px, 318px - 57vw);
     }
     .sheet--back {
       --slip-top: 12px;

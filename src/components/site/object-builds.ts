@@ -105,30 +105,10 @@ const uncover = (line: HTMLElement) =>
   });
 
 /** Builds every drawn object in `page`; returns how to stop. */
-export function buildObjects(page: ParentNode & Node) {
-  const builds = new Map<HTMLElement, Assembly>();
-  const build = () => {
-    const each = (name: string, start: (object: HTMLElement) => Assembly) =>
-      page.querySelectorAll<HTMLElement>(name).forEach((object) => builds.has(object) || builds.set(object, start(object)));
-    for (const [name, pieces] of Object.entries(BUILDS)) each(name, (object) => assemble(object, { tracks: () => tracksOf(object, pieces) }));
-    each(".essay__along", uncover);
-  };
-  build();
-  // An object, or some of its pieces, can be swapped for a twin once the page has been sent whole (deferred.tsx): it is
-  // built afresh from the twin's. One already whole stays whole.
-  const swapped = new MutationObserver((changes) => {
-    const taken = changes.filter(({ removedNodes }) => [...removedNodes].some((node) => node instanceof Element)).map(({ target }) => target);
-    const gone = taken.length ? [...builds.keys()].filter((object) => !object.isConnected || taken.some((target) => object.contains(target))) : [];
-    if (!gone.length) return;
-    gone.forEach((object) => {
-      builds.get(object)!.stop();
-      builds.delete(object);
-    });
-    build();
-  });
-  swapped.observe(page, { childList: true, subtree: true });
-  return () => {
-    swapped.disconnect();
-    builds.forEach((each) => each.stop());
-  };
+export function buildObjects(page: ParentNode) {
+  const builds: Assembly[] = [];
+  const each = (name: string, start: (object: HTMLElement) => Assembly) => page.querySelectorAll<HTMLElement>(name).forEach((object) => builds.push(start(object)));
+  for (const [name, pieces] of Object.entries(BUILDS)) each(name, (object) => assemble(object, { tracks: () => tracksOf(object, pieces) }));
+  each(".essay__along", uncover);
+  return () => builds.forEach((build) => build.stop());
 }

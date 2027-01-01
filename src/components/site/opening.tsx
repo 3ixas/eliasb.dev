@@ -35,7 +35,6 @@ export function Opening() {
         </p>
       </div>
       <PassLight className="opening__rail">
-        {/* Omit priority so the homepage does not preload the portrait in <head> ahead of LCP; the pass is above the fold so the browser still loads it promptly where the printed pass shows (reduced motion, no WebGL, no script). */}
         <StaffPass slug="bnp-paribas" lead />
       </PassLight>
     </section>

@@ -470,20 +470,25 @@ test.describe("The 3D staff pass", () => {
     await expect(scene(page)).toHaveCount(1);
   });
 
-  test("the flat pass never shows before the scene takes over, and the scene shifts nothing", async ({ page }) => {
-    // Every frame from the first paint: the print's opacity, until the scene has drawn; and layout shift throughout.
+  test("the pass is seen in every frame as the scene takes over from the print, and nothing shifts", async ({ page }) => {
+    // Every frame from the first paint to the scene's own: the print whole, or the scene whole over it; and layout shift throughout.
     await page.addInitScript(() => {
-      const watch = window as unknown as { printSeen: string[]; shift: number };
-      watch.printSeen = [];
-      watch.shift = 0;
+      const watch = window as unknown as { missing: string[]; frames: number; shift: number };
+      Object.assign(watch, { missing: [], frames: 0, shift: 0 });
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!entry.hadRecentInput) watch.shift += entry.value;
       }).observe({ type: "layout-shift", buffered: true });
       const sample = () => {
         const stage = document.querySelector<HTMLElement>(".opening__rail");
         const card = stage?.querySelector(".pass__card");
-        if (card && stage!.dataset.lanyard !== "3d") watch.printSeen.push(getComputedStyle(card).opacity);
-        if (stage?.dataset.lanyard !== "3d") requestAnimationFrame(sample);
+        if (card) {
+          const print = getComputedStyle(card).opacity;
+          const canvas = stage!.querySelector(".lanyard__scene");
+          const scene = canvas ? getComputedStyle(canvas).opacity : "none";
+          watch.frames++;
+          if (print !== "1" && scene !== "1") watch.missing.push(`${stage!.dataset.lanyard}: print ${print}, scene ${scene}`);
+        }
+        requestAnimationFrame(sample);
       };
       requestAnimationFrame(sample);
     });
@@ -491,13 +496,13 @@ test.describe("The 3D staff pass", () => {
     // No input at all (as on a phone): it leaves "waiting" right after the first paint.
     await expect(rail(page)).toHaveAttribute("data-lanyard", /^(loading|3d)$/, { timeout: 2_000 });
     await hung(page);
-    await page.waitForTimeout(2000);
-    const { printSeen, shift } = await page.evaluate(() => {
-      const watch = window as unknown as { printSeen: string[]; shift: number };
-      return { printSeen: watch.printSeen, shift: watch.shift };
+    await expect(pass(page).locator(".pass__card")).toHaveCSS("opacity", "0");
+    const { missing, frames, shift } = await page.evaluate(() => {
+      const watch = window as unknown as { missing: string[]; frames: number; shift: number };
+      return { missing: watch.missing, frames: watch.frames, shift: watch.shift };
     });
-    expect(printSeen.length).toBeGreaterThan(0);
-    expect(printSeen.filter((opacity) => opacity !== "0")).toEqual([]);
+    expect(frames).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
     expect(shift).toBeLessThanOrEqual(0.01);
   });
 });

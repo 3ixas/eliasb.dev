@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
+import { Activity, use, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 import { ahead as getReady } from "@/components/parts/ahead";
 
 /** An object this near the window fetches its code at once, though the page has not moved. */
@@ -12,15 +12,15 @@ const NEAR = "100% 0px";
 const AHEAD = "600% 0px";
 
 /**
- * An object whose code comes as it approaches (calm climb, run 32). The server renders it whole; while hydrating, React
- * keeps that markup as it is inside a suspended boundary, so nothing moves or blanks. The code is fetched when the
+ * An object whose code comes as it approaches (calm climb, run 32). The server renders it whole, in its place; while
+ * hydrating, React keeps that markup as it is inside a boundary that is still waiting, so nothing moves or blanks. The code is fetched when the
  * page has settled, or sooner if the object (found by `at`, its root's selector in the server markup) is within a screen,
  * or within six once the page scrolls, or on focus or a press inside it, and the object then hydrates in place. A part the stylesheet hides (`display: none`, as under `main`'s
  * page) never comes near, so its code never loads.
  *
- * React sends a boundary this large at the foot of the page, for its script to put in place, which can be a moment after
- * the page is first seen, and without script is never. Its fallback is therefore the same object again: it stands there
- * from the first paint, at its own size, and is swapped for the one that hydrates.
+ * The boundary is an Activity, not a Suspense. React sends a large Suspense boundary at the foot of the page, for its script
+ * to put in place, so each object had to be sent twice, once as its own fallback: twice the markup to read, lay out and
+ * paint before the page was usable. An Activity hydrates on its own in the same way and is sent once, where it stands.
  *
  * A boundary still waiting must receive no update, or React drops its markup and draws it blank until the code comes.
  * So the boundary is one element made once, and the props reach the object through a small store: the object hydrates
@@ -91,9 +91,9 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     // Drawn in the browser under `main`'s page, which hides the objects, there is nothing to draw or wait for (run 34).
     const [boundary] = useState(() =>
       hydrating ? (
-        <Suspense fallback={typeof window === "undefined" && <Part store={store} later />}>
+        <Activity>
           <Part store={store} later />
-        </Suspense>
+        </Activity>
       ) : (
         <Part store={store} later={false} />
       ),
@@ -101,8 +101,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
     useLayoutEffect(() => store.put(props));
     useEffect(() => {
       if (shown) return;
-      // The last of them: until the page's script has put the object in place, the one standing in for it comes first.
-      const here = (spot = [...document.querySelectorAll(at)].at(-1) ?? null);
+      const here = (spot = document.querySelector(at));
       // Not in the server markup (a page that mounted it in the browser): fetch at once, unless `main`'s page hides it.
       if (!here) return release();
       const now = () => {

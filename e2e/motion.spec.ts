@@ -47,10 +47,9 @@ test.describe("Nothing runs on its own", () => {
     // The pass samples every 240 px, so it takes as long as the homepage is tall.
     test.setTimeout(90_000);
     await page.goto("/");
-    // The arrival (the pass drops in and swings) plays once on every load, from when the page knows it will hang the printed
+    // The arrival (the pass swings) plays once on every load, from when the page knows it will hang the printed
     // pass; what the scroll looks for is what keeps running after it.
     await expect(page.locator(".opening__rail")).toHaveAttribute("data-lanyard", "failed");
-    // The pass waits above the screen before it drops, so its own animations are asked for, not only those in view.
     await expect.poll(() => page.locator(".opening .pass").evaluate((pass) => pass.getAnimations().length)).toBe(0);
     await expect.poll(() => selfRunning(page)).toEqual([]);
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });

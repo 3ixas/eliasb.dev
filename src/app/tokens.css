@@ -91,9 +91,21 @@
     --measure: 640px;
   }
 
-  /* On a phone, sections close up. */
+  /*
+   * A phone has a scale of its own (DESIGN.md "The phone"), not the desktop's at its least: it is read from a hand away, so
+   * prose is the 17 px iOS reads at, and the headings come down with it. 320 px keeps its 20 px gutters.
+   */
   @media (max-width: 720px) {
     :root {
+      --type-heading: 27px;
+      --type-section: 23px;
+      --type-takeaway: 19px;
+      --type-aside: 17px;
+      --type-name: 18px;
+      --type-prose: 17px;
+      --type-ui: 15px;
+      --type-note: 14px;
+      --gutter: clamp(20px, 6.2vw, 28px);
       --section-gap: 56px;
     }
   }

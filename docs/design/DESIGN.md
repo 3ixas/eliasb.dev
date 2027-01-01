@@ -58,10 +58,21 @@ These hold whatever the design does, and a change that fails one is not finished
 - **Breakpoints.** Three for the site, each written as the prototype writes it:
   - **Wide, from 1025 px** (`min-width: 1025px`; narrow is `max-width: 1024px`): objects and their words sit side by side, words in columns 1 to 4 and the object in 6 to 12, the same way round every time, and the archive hangs busy years in rows. At 1024 px and under, a subject's words come first with its object under them, and openings stack.
   - **Tablet, under 900 px** (`max-width: 899px`): the case studies' openings change their columns.
-  - **Phone, 720 px and under** (`max-width: 720px`): 20 px gutters, and the header leaves "Things I make" to the page.
+  - **Phone, 720 px and under** (`max-width: 720px`): its own sizes, in "The phone" below, and the header leaves "Things I make" to the page.
   A part may add a width of its own where its content needs one, named here when it shapes a page: the Résumé sheet off-centre from 1100 px and its phone layout under 760 px, a case study's opening words stacking between 900 and 1100 px. Smaller fixes (the opening line's underlined phrases wrapping under 360 px) stay local to their part.
 - **Sections** open with a section heading (below) and share one distance between them (`--section-gap`, 112 to 160 px). Inside one, two subjects stand `--subject-gap` apart (88 to 120 px), an object and its words `--inside-gap` (32 to 40 px), and a heading 16 px above what it names. Empty space is what stops two things competing, so a page that feels crowded gets more of it before anything is made louder (Elias, 25 December 2026).
-- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 8.5 screens at 1440 × 900 and 10.5 at 390 × 844, which `homepage-signoff.spec.ts` keeps; a story or a case study for 5 to 8.5.
+- **Length**: no fixed limit, but a screen has to earn its place. The homepage scrolls for about 8.5 screens at 1440 × 900 and 9.8 at 390 × 844, which `homepage-signoff.spec.ts` keeps; a story or a case study for 5 to 8.5.
+
+## The phone
+
+Designed for the phone, not the desktop squeezed into it (Elias, 1 January 2027: "a little too big, too in-your-face"). At 720 px and under:
+
+- **Type** has its own scale in `tokens.css`, set round the 17 px a phone's own apps read at: heading 27 px, section 23, takeaway 19, aside 17, name 18, prose 17, interface text 15, note 14, label 13. The opening line is 28 to 32 px. Each step stays plainly apart from the next; nothing goes below 13 px.
+- **Space**: gutters of 20 to 28 px, and 96 px between sections, 80 between subjects, 28 between an object and its words.
+- **Objects** leave the page showing at their side: about 300 px wide on a 390 px screen, and never so small that their print drops under 13 px, which is the floor that decides how far an object may shrink (Elias, 26 December 2026: small detailed objects make him "constantly zoom in"). One whose print needs the width, such as a receipt or a price tape, keeps the full column.
+- **Fewer, not smaller**: where an object can't shrink, it shows less. Argus Risk hangs two tags on the homepage and the archive, and all three in its case study. New event only ever prices a tag that is showing.
+- **Results** stand in three rows, each figure beside its words.
+- **A select** keeps 16 px type at every width, or an iPhone zooms the page when it is touched.
 
 ## Section headings
 
@@ -149,24 +160,24 @@ A laminated ID card on a woven two-ply lanyard from a metal clip. It is an objec
 - **Where it hangs**: the homepage opening (BNP Paribas, current) and each Role story beside its title (that employer's pass). The lanyard runs out of view at the top of the screen.
 - **A strap never crosses a word in the top bar.** On a phone every strap hangs at `--strap-x`, between the name and Work; that one measure is in `calm-ground.css`, and `not-found.spec.ts` checks the 404's.
 - **Handling**: the pass is a button. A tap, click, Enter or Space turns it to its back and again turns it back. With a mouse, a press that moves takes hold. With a finger, a quick swipe up or down scrolls the page as it does anywhere; a finger that rests on the card for 170 ms, trembling or not, or sets off slowly or sideways, takes hold. At the very top of the page a pull down is always the pass's, as there is nothing above to scroll to. Held, the card follows, swinging and tugging on a spring. Pulled down past 0.3 of its width and let go, it switches the theme; pulled further, the clip gives, and the card can be carried and put down anywhere on the screen. It goes home on a tap of its lanyard, or by itself after 8 s. A press can never leave it stuck: every end of a hold goes through one release.
-- **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and shows if the scene fails, is lost or takes more than 5 s. The scene loads right after the first paint.
+- **In 3D** where the browser has WebGL 2 on a graphics chip and motion is on; otherwise the **flat pass**, the same print and back in the same box, which turns and switches the theme the same way. The flat pass stays in the page for the pass's accessible name and takes no press while the 3D one shows, and is what a visitor sees first: it hangs in the first frame, still, until the scene has drawn and fades in over it in the same place, and it stays if the scene fails or is lost. The pass is never missing while something loads (1 January 2027). The scene loads right after the first paint.
 - **One input and spring module** drives every pass: `parts/press.ts` reads every press, and `spring.ts` springs the flat pass home. They let a vertical swipe scroll (`touch-action: pan-y`), and so does Optegra's magnifying glass, which is held by the same rule (`HAND_HELD`). Whose a touch is, is settled by its first move: Safari on iOS asks once, and only if the touch's `touchstart` met a listener that is not passive, so `press.ts` never registers a passive one (`e2e/support/finger.ts` plays Safari's rule).
 
 ## The header (every page)
 
-At the top of the page, and it scrolls away with it. The name in Newsreader 500 at 20 px, a link to the homepage; then Work, Things I make and Say hello (on a phone, Work and Say hello) in a navigation landmark. It needs no script. On an inner page the links go to the homepage's sections.
+At the top of the page, and it scrolls away with it. The name in Newsreader 500 at 20 px (18 px on a phone), a link to the homepage; then Work, Things I make and Say hello (on a phone, Work and Say hello) in a navigation landmark. It needs no script. On an inner page the links go to the homepage's sections.
 
 **The end of every page** is London as it is now (`site-foot.tsx`). A skyline stands along the bottom edge under a sky the colour of the hour there, from the real sunrise and sunset of the day (`london-sky.ts`, checked by `scripts/verify-london-sky.mjs`), with "It's 14:05 here in London" on it. Its windows come on at dusk. The sky never follows the theme, only the clock (Elias, 25 December 2026). It repeats nothing from the header.
 
 - **Eclipse**: the sun by day and a crescent moon by night, where London's hour has it in that sky: gold or pale whatever the theme, with no ground at rest, and it keeps its focus ring. Pressing it switches the theme and leaves the sky alone. Pulling the pass down is a second way to switch.
-- **Arrival on load**: only the pass moves, dropping onto its lanyard. The words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
+- **Arrival on load**: only the pass moves, a sway where it hangs. The pass and the words are there with the first frame, so the page can be read at once, with no layout shift. The content is in the HTML throughout.
 
 ## Controls
 
 | Control | Spec |
 |---|---|
-| Button | One button everywhere (`shared.css`): 44 px tall, 12 px corners, 18 px side padding, Instrument Sans 16 px / 500, a 1 px edge. A changing label (Copy → Copied) keeps the longer word's width, with zero shift |
-| Link that leads on | The way back, "The … story", "Everything I've built": Instrument Sans 16 px / 500 with one stroke of a pen under it |
+| Button | One button everywhere (`shared.css`): 44 px tall, 12 px corners, 18 px side padding, Instrument Sans 16 px / 500 (15 px on a phone), a 1 px edge. A changing label (Copy → Copied) keeps the longer word's width, with zero shift |
+| Link that leads on | The way back, "The … story", "Everything I've built": Instrument Sans 16 px / 500 (15 px on a phone) with one stroke of a pen under it |
 | Row | Things I make's other projects: picture, name, line and arrow. The picture opens large; the rest of the row is its link |
 | Choice | A row of words, the chosen one with a stroke of its subject's colour under it; "How long you focused" is a slider |
 | Chip | A case study's stack item: small text in muted ink in a round outline of ink at 28% |
@@ -197,7 +208,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 | A chapter's text | One ink, the muted one, round its leads and finds | `page-craft.spec.ts` |
 | The property types | One look, wherever they are chosen: 16 px, the chosen one heavier over a 2 px line | by eye |
 | Months | Three letters ("Jun 2023") | `verify:path` |
-| Edges | Headings and paragraphs start on the page's edge or a grid line; 20 px from the screen's edge on a phone | `page-craft.spec.ts` |
+| Edges | Headings and paragraphs start on the page's edge or a grid line; the gutter from the screen's edge on a phone | `page-craft.spec.ts` |
 
 - **Only the screen's edge cuts anything off.** A page clips sideways on its outermost element and nowhere inside it, so a tilted paper, a tag or a shadow is always whole. An exception is a frame that is meant to crop, named with its reason in `e2e/support/page-craft.ts`.
 - **Neighbours keep clear**: 24 px between words and the object beside them, 8 px between a label and any line, pin or handle.
@@ -211,7 +222,7 @@ What repeats is drawn once and used everywhere. The inspection of 24 December 20
 - **A Role story** (`/work/[employer]`): `← Work`, the employer as the `h1`, the role and dates and the summary as the lede, beside its homepage object; its three results in a row; then its chapters. BNP Paribas's opens with the plotter, draws The problems as the price line, and has the flag, the tray of phases and the award. Joveen's has the cutaway, the two cabinets and the five devices; Optegra's the returned passes, the ticket rail and the split test. Small finds sit in the prose.
 - **A case study** (`/things-i-make/[slug]`): "← Things I make", the title with the meta, lede, stack and actions beside the project's object, large and working. Threshold's calculator runs the product's own calculation, Argus Risk's numbers show the price they came from and its age, and Flowtime's dial follows the focus slider. The chapters read underneath with the sheet from the project's spec and two more objects. Threshold's working link stays in the body, under "The link is the save file.".
 - **Endings**: the next role or project as a **panel** ("Next role" in the role's colour, "Next project" in one dark), then Say hello. The last Role story (Optegra) ends on `← Work`; the last case study (Flowtime) ends on an "All projects" panel to `/things-i-make`.
-- Prose is Newsreader 19 px (18 px under 720 px) at line height 1.5. No section numbers.
+- Prose is Newsreader 19 px (17 px on a phone) at line height 1.5. No section numbers.
 
 ## The Work archive
 
@@ -277,7 +288,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 ## Type
 
 - **Newsreader** (variable in weight and optical size) for the opening line, headings, names, figures, ledes, prose, the email and the Résumé's name; **Instrument Sans** for interface text, labels, captions and the rest of the Résumé. Both self-hosted through `next/font` (Newsreader subset by `scripts/subset-newsreader.sh`). No other face loads anywhere.
-- **Scale**: one list, in `tokens.css`. Two headings (30 to 38 px, 26 to 30 px), a takeaway (22 to 27 px, the line to read on the way past), an aside (18 to 23 px, the words beside a drawing), a name (20 px), prose (19 px at every width), interface text (16 px), a note (15 px) and a label (13 px). The other `--type-*` names say what a text is and point at one of those. A page's own title and the big moment may be larger, fluid from 24 px up.
+- **Scale**: one list, in `tokens.css`. Two headings (30 to 38 px, 26 to 30 px), a takeaway (22 to 27 px, the line to read on the way past), an aside (18 to 23 px, the words beside a drawing), a name (20 px), prose (19 px), interface text (16 px), a note (15 px) and a label (13 px). A phone has its own sizes for the same list ("The phone"). The other `--type-*` names say what a text is and point at one of those. A page's own title and the big moment may be larger, fluid from 24 px up.
 - **Print on an object** is drawn to the object, in its own unit, so it may be any size from the floor up. `verify:type-scale` reads every size, in `font-size` and in the `font` shorthand, and names the stylesheets that draw objects.
 - **One floor.** Nothing a visitor reads is smaller than 13 px: on the page, printed on a pass, on an object or in a drawn back. A drawing hidden from assistive technology behind a named link, such as a Résumé object drawn at its rail's size, is a picture: its print is part of the picture, as the Résumé prototype's stills were.
 - **Figures** are lining and tabular wherever they are compared or roll.
@@ -294,7 +305,7 @@ Dark follows the device unless a visitor has chosen. Once script runs, the theme
 - **Nothing is painted by the scroll**: what moves with the page may only move, turn, scale or fade, as a native animation, and a shadow keeps its resting shape. Code, canvases and pictures are made ready once the page has settled (`ahead.ts`), not as the object comes near.
 - **Nothing holds the screen.**
 - **An object** holds still once it is whole, until it is worked or turned over; the turn plays the subject's own reveal.
-- **The passes** drop onto their lanyards on arrival, and swing, tug and turn on a spring when handled.
+- **The passes** sway once on arrival, where they hang, and swing, tug and turn on a spring when handled.
 - **Nothing runs on its own** once it has arrived.
 - **Figures** arrive once, in their own unit, and never roll. The simulation is plotted as its sheet is scrolled to; after that it runs only when Run again is pressed, and a screen reader is told each settled run.
 - **Larger views**: a photo or illustration that opens larger grows from where it sits into a modal view and returns there ([#471](https://github.com/3ixas/eliasb.dev/issues/471)).

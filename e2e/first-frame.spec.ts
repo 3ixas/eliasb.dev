@@ -16,8 +16,7 @@ declare global {
  * Lists every element a visitor would see that is faded or hidden, and every
  * hold mark left on the document. It skips what is meant to be out of sight
  * until asked for: aria-hidden decoration (the mini marks, a row's arrow, London and its windows), hidden,
- * template or closed-dialog content, the pieces of an object below the fold, which is built when it is scrolled to, and a picture's back while it is turned away. On a fresh visit with motion
- * only the pass arrives. A switch, a slider or a radio button is unseen where a drawing of it stands in its place, so it
+ * template or closed-dialog content, the pieces of an object below the fold, which is built when it is scrolled to, and a picture's back while it is turned away. A switch, a slider or a radio button is unseen where a drawing of it stands in its place, so it
  * is skipped, and so is what is drawn in a thin ink: a stamp's face, a tag's light and shade. A copy button holds both of
  * its words in one place and shows one.
  * It runs in the page, so it is self-contained.
@@ -29,8 +28,6 @@ const findHeld = (): Sample => {
     if (element.closest("[hidden], dialog, noscript, template, [aria-hidden='true'], [data-under]:not([data-open]) > .under, .lb__ends, .sw__stamps, .sw__own, .sw__face, .copy-button__word, input, [inert]")) continue;
     const style = getComputedStyle(element);
     if (style.display === "none") continue;
-    const arriving = (node: Element | null): boolean => !!node && (getComputedStyle(node).animationName.split(", ").some((name) => name.startsWith("arrive-")) || arriving(node.parentElement));
-    if (document.documentElement.hasAttribute("data-arrive") && arriving(element)) continue;
     if (element.getAnimations().some(({ playState }) => playState === "paused") && element.getBoundingClientRect().top >= innerHeight) continue;
     if (Number(style.opacity) < 1 || style.visibility === "hidden") held.push(describe(element));
   }
@@ -116,5 +113,13 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(headline);
       await expect.poll(async () => flatten([await page.evaluate(findHeld)])).toEqual([]);
     });
+  });
+}
+
+// React sends a large Suspense boundary at the foot of the page for its script to move into place, and its fallback where it
+// stands. The objects' boundaries must not be of that kind (parts/deferred.tsx), or every object is sent twice.
+for (const path of ["/", "/things-i-make", "/things-i-make/threshold", "/work/bnp-paribas"]) {
+  test(`${path} sends each object once, where it stands`, async ({ request }) => {
+    expect(await (await request.get(path)).text()).not.toMatch(/<div hidden="" id="S:|<div hidden id="S:/);
   });
 }

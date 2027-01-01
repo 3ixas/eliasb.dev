@@ -40,7 +40,7 @@
   }
   @media (max-width: 720px) {
     [data-case-study="flowtime"] .case-timer {
-      --u: min(0.86px, 0.22vw, 0.132vh);
+      --u: min(0.6px, 0.155vw);
       --stands-at: 50%;
       --below: 190px;
       --answers-at: 0%;
