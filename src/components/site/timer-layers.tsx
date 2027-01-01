@@ -329,8 +329,6 @@ function Bezel() {
     <Part part="bezel">
       <Body r={147} hole={130} z={-1} deep={17} caps={4} metal="brass" ribs={144} />
       <div className="wt__f wt__well" style={{ "--r": 130, "--z": 1 } as CSSProperties} />
-      <div className="wt__f wt__knurl" style={{ "--r": 147, "--z": 16 } as CSSProperties} />
-      <div className="wt__f wt__lip" style={{ "--r": 137.5, "--z": 16.3 } as CSSProperties} />
       <Face r={132} z={12} className="wt__glass">
         <defs>
           <linearGradient id="wt-glare" gradientUnits="userSpaceOnUse" x1="-110" y1="10" x2="10" y2="-110">
@@ -348,6 +346,8 @@ function Bezel() {
       </Face>
       {/* What the knob throws on the crystal, once it is home. */}
       <div className="wt__f wt__shade" style={{ "--r": 56, "--z": 12.5 } as CSSProperties} />
+      <div className="wt__f wt__knurl" style={{ "--r": 147, "--z": 16 } as CSSProperties} />
+      <div className="wt__f wt__lip" style={{ "--r": 137.5, "--z": 16.3 } as CSSProperties} />
     </Part>
   );
 }

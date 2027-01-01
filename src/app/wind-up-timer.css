@@ -275,6 +275,21 @@
   .wt :is(.wt__turn, .wt__part, .wt__beats, .wt__slice) {
     transform-style: preserve-3d;
   }
+  /* Once flat at rest (or with reduced motion), depth slices lie occluded behind their faces and need no 3D compositing. */
+  [data-engine][data-built] .wt :is(.wt__cap, .wt__slice) {
+    display: none;
+  }
+  [data-engine][data-built] .wt :is(.wt__turn, .wt__part, .wt__beats) {
+    transform-style: flat;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wt :is(.wt__cap, .wt__slice) {
+      display: none;
+    }
+    .wt :is(.wt__turn, .wt__part, .wt__beats) {
+      transform-style: flat;
+    }
+  }
   /* Drawn once, at their full size, and only moved from then on: never drawn again as the timer steps back or leans. */
   @media (prefers-reduced-motion: no-preference) {
     .wt :is(.wt__turn, .wt__part) {

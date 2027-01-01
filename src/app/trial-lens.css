@@ -271,6 +271,21 @@
     transform-origin: 0 0;
     transform-style: preserve-3d;
   }
+  /* Once flat on the print (or with reduced motion), cylinder walls and mid-build element shadows are occluded or invisible. */
+  [data-engine][data-built] .tl :is(.tl__cap, .tl__shade) {
+    display: none;
+  }
+  [data-engine][data-built] .tl :is(.tl__stage, .tl__p, .tl__turns) {
+    transform-style: flat;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl :is(.tl__cap, .tl__shade) {
+      display: none;
+    }
+    .tl :is(.tl__stage, .tl__p, .tl__turns) {
+      transform-style: flat;
+    }
+  }
   /* Drawn once, at full size, and only moved from then on. */
   @media (prefers-reduced-motion: no-preference) {
     .tl :is(.tl__place, .tl__stage, .tl__p, .tl__shade) {
