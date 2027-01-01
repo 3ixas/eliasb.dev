@@ -33,6 +33,14 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /*
+     * React 19's <ViewTransition> writes inline `view-transition-name: none` on :root inside startViewTransition so
+     * only named boundaries morph; keeping `root` lets the viewport hand off calmly while the header stays put.
+     */
+    :root:not([data-zoom-transition]) {
+      view-transition-name: root !important;
+    }
+
     /* Anchor the header so it stays put with no double image while the page beneath it yields and arrives. */
     :root:not([data-zoom-transition]) .site-header {
       view-transition-name: site-header;
