@@ -458,6 +458,8 @@
     left: calc(-156 * var(--u));
     width: calc(320 * var(--u));
     height: calc(320 * var(--u));
+    /* The shadow's empty box reaches past the print, over the story's link on a phone. */
+    pointer-events: none;
   }
   .tl__lever svg {
     display: block;

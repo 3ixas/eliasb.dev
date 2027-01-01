@@ -53,6 +53,19 @@ test.describe("Work", () => {
     }
   });
 
+  test("nothing of an object's lies over its story link, so a tap anywhere on the link is the link's", async ({ page }) => {
+    for (const slug of slugs) {
+      const link = plate(page, slug).locator(".plate__link");
+      await link.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      const taps = () =>
+        link.evaluate((element) => {
+          const { left, top, width, height } = element.getBoundingClientRect();
+          return [0.05, 0.5, 0.95].map((across) => element.contains(document.elementFromPoint(left + width * across, top + height / 2)));
+        });
+      await expect.poll(taps, slug).toEqual([true, true, true]);
+    }
+  });
+
   test("Run again prices a new set and says so once", async ({ page }) => {
     await live(page);
     await again(page).click();

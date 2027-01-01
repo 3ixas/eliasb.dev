@@ -45,7 +45,8 @@ const instrumentSans = Instrument_Sans({
 // - Restores remembered theme (elias-theme) and sets data-lights so the theme controller decides when the room changes.
 // - Creates <meta name="theme-color"> matching TOOLBAR_COLOUR (components/site/theme.ts; theme.spec.ts keeps them level)
 //   imperatively rather than in JSX so React does not recreate a hoisted meta whose content script has changed.
-const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0c0f17':'#f7f7f5';document.head.appendChild(m);}catch(_){}`;
+// - Sets data-glide for the second after a press on a link into the same page, which is all that scrolls smoothly (base.css).
+const siteBootScript = `try{const r=document.documentElement;r.dataset.script='';let s=null;try{s=localStorage.getItem('elias-theme');}catch(_){}if(s==='light'||s==='dark')r.dataset.theme=s;else delete r.dataset.theme;const d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.lights=d?'on':'off';const m=document.createElement('meta');m.name='theme-color';m.content=d?'#0c0f17':'#f7f7f5';document.head.appendChild(m);let g=0;document.addEventListener('click',(e)=>{const a=e.target.closest('a[href*="#"]');if(!a||!a.hash||a.pathname!==location.pathname)return;r.dataset.glide='';clearTimeout(g);g=setTimeout(()=>delete r.dataset.glide,1000);},true);}catch(_){}`;
 
 /**
  * The document every page is drawn in: the shared stylesheets, the two faces and the theme boot script. The root layout
