@@ -97,6 +97,8 @@
   }
   body .plate__pic--crafted.plate__pic--optegra > .under {
     z-index: 1;
+  }
+  body .plate__pic--crafted.plate__pic--optegra[data-open] > .under {
     opacity: clamp(0, calc((var(--over) - 0.5) * 1000), 1);
     transform: perspective(1800px) rotateY(calc((var(--over) - 1) * 180deg));
   }
@@ -278,12 +280,21 @@
   [data-engine][data-built] .tl :is(.tl__stage, .tl__p, .tl__turns) {
     transform-style: flat;
   }
+  [data-engine][data-built] .tl .tl__f {
+    transform: none;
+  }
+  [data-engine][data-built] .tl :is(.tl__place, .tl__stage, .tl__p, .tl__shade) {
+    will-change: auto;
+  }
   @media (prefers-reduced-motion: reduce) {
     .tl :is(.tl__cap, .tl__shade) {
       display: none;
     }
     .tl :is(.tl__stage, .tl__p, .tl__turns) {
       transform-style: flat;
+    }
+    .tl .tl__f {
+      transform: none;
     }
   }
   /* Drawn once, at full size, and only moved from then on. */

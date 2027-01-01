@@ -52,14 +52,12 @@
   }
   body .plate__pic--crafted.plate__pic--joveen > .turn__front {
     cursor: pointer;
+  }
+  body .plate__pic--crafted.plate__pic--joveen[data-open] > .turn__front {
     opacity: clamp(0, calc((0.5 - var(--over)) * 1000), 1);
     transform: perspective(1800px) rotateY(calc(var(--over) * 180deg));
   }
-  body .plate__pic--crafted.plate__pic--joveen:not([data-open]) > .turn__front {
-    transform: none;
-    backface-visibility: visible;
-  }
-  body .plate__pic--crafted.plate__pic--joveen > .under {
+  body .plate__pic--crafted.plate__pic--joveen[data-open] > .under {
     opacity: clamp(0, calc((var(--over) - 0.5) * 1000), 1);
     transform: perspective(1800px) rotateY(calc((var(--over) - 1) * 180deg));
   }
@@ -391,6 +389,9 @@
     .lb :is(.lb__film, .lb__fall, .lb__run, .lb__curl, .lb__glow, .lb__opal, [data-lamp]) {
       will-change: transform, opacity;
     }
+  }
+  [data-engine][data-built] .lb :is(.lb__film, .lb__fall, .lb__run, .lb__curl, .lb__glow, .lb__opal, [data-lamp]) {
+    will-change: auto;
   }
   /* The curl: as much film as has gone round into it. */
   .lb__curl {
