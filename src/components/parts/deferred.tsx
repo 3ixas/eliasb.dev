@@ -48,9 +48,14 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let shown: ComponentType<P> | null = null;
   let fetching: Promise<ComponentType<P>> | null = null;
   const fetch = () => (fetching ??= load().then((part) => (shown = part)));
-  let release = () => {};
+  let released = false;
+  let resolveAsked = () => {};
   let spot: Element | null = null;
-  const asked = new Promise<void>((done) => (release = done));
+  const asked = new Promise<void>((done) => (resolveAsked = done));
+  const release = () => {
+    released = true;
+    resolveAsked();
+  };
   // A press on a control inside the object before its code has come (run 36): kept, and made once the object is live.
   // Heard from the moment the code that names the object runs, before the page hydrates: a click (a press, or Space or
   // Enter on a focused control) on markup with no handlers yet. It is heard on the window as it captures, before
@@ -58,6 +63,8 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
   let pressed: HTMLElement | null = null;
   const keep = (event: Event) => {
     if (!(event.target instanceof Element)) return;
+    // Objects without a client-nav placeholder render synchronously on browser Back, so warm their chunk before leaving.
+    if (!options && event.target.closest("a[href]")) void fetch();
     const control = event.target.closest<HTMLElement>("button, [role=switch]");
     if (!control?.closest(at)) return;
     pressed = control;
@@ -81,15 +88,19 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       ),
   );
 
+  function LivePart({ Shown, store }: { Shown: ComponentType<P>; store: Store<P> }) {
+    const props = useSyncExternalStore(store.subscribe, store.now, store.first);
+    useEffect(live, []);
+    return <Shown {...props} />;
+  }
+
   function Part({ store, later }: { store: Store<P>; later: boolean }) {
     const props = useSyncExternalStore(store.subscribe, store.now, store.first);
     useEffect(live, []);
     // The server waits for the code and renders the object; the browser, while hydrating, waits until it is asked for
-    // and its turn comes; on a page drawn in the browser (a client navigation) it waits for the code before the page shows.
-    // `use` is called only while the code has not come, so it is the last hook (run 37, React #467): when the code comes
-    // in the middle of a render that waited for it, React replays the render, and `shown` is set by then, so `use` is
-    // skipped; a hook after it would then be a hook the first pass never made, on a first render, which React refuses.
-    const Shown = shown ?? use(typeof window === "undefined" || !later ? fetch() : ready);
+    // and its turn comes; on a client navigation without a preloaded module it waits for the code unconditionally so
+    // React 19 never sees `use()` skipped when a suspended render replays.
+    const Shown = use(typeof window === "undefined" || !later ? fetch() : ready);
     return <Shown {...props} />;
   }
 
@@ -101,17 +112,23 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
       () => false,
       () => true,
     );
-    const deferNav = Boolean(!hydrating && !eager && options);
-    const [mounted, setMounted] = useState(() => !deferNav);
+    // Capture mount mode once: `hydrating` flips from true to false immediately after hydration, before effects run.
+    const [initial] = useState(() => ({
+      hydrating,
+      deferNav: !hydrating && !eager && Boolean(options),
+    }));
+    const [mounted, setMounted] = useState(() => !initial.deferNav);
     const slot = useRef<HTMLSpanElement>(null);
     // Hydrating, the boundary keeps the server's markup while the object waits. Drawn in the browser, there is no
-    // Activity of its own: eager objects render at once, while below-the-fold objects with fixed CSS height mount a
-    // placeholder first and fill in via `inTurn` after the route commits.
+    // Activity of its own: eager or already-loaded objects render at once (`LivePart` when loaded so Back's flushSync
+    // never suspends), while below-the-fold objects with fixed CSS height mount a placeholder first and fill in via `inTurn`.
     const [boundary] = useState(() =>
-      hydrating ? (
+      initial.hydrating ? (
         <Activity>
           <Part store={store} later />
         </Activity>
+      ) : shown ? (
+        <LivePart Shown={shown} store={store} />
       ) : (
         <Part store={store} later={false} />
       ),
@@ -120,7 +137,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
 
     // Initial SSR hydration trigger (unchanged Activity path).
     useEffect(() => {
-      if (!hydrating || shown) return;
+      if (!initial.hydrating || released) return;
       const here = (spot = document.querySelector(at));
       if (!here) return release();
       const now = () => {
@@ -155,11 +172,11 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         window.removeEventListener("pointerdown", inside, true);
       }
       return stop;
-    }, [hydrating]);
+    }, [initial.hydrating]);
 
     // Client-navigation deferred trigger: mounts after the route commits via `inTurn`, or at once on interaction.
     useEffect(() => {
-      if (mounted || !deferNav) return;
+      if (mounted || !initial.deferNav) return;
       let alive = true;
       const container = slot.current;
       const here = (options?.hidden ? container?.closest(".plate__pic") : container?.firstElementChild) ?? container?.parentElement;
@@ -209,7 +226,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         alive = false;
         stop();
       };
-    }, [mounted, deferNav]);
+    }, [mounted, initial.deferNav]);
 
     if (!mounted) {
       return (
@@ -218,7 +235,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
         </span>
       );
     }
-    return boundary;
+    return initial.deferNav && shown ? <LivePart Shown={shown} store={store} /> : boundary;
   }
 
   Deferred.preload = () => {
